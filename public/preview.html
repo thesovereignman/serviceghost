@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Ghost — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f1e8; --bg-2: #efe9d8; --ink: #1a1a1a; --ink-2: #2a2a2a;
+  --muted: #6b6b67; --muted-2: #9c978a; --line: #d8d2c1; --line-2: #c6bfa9;
+  --box: #e6dfc9; --box-2: #d8d0b6; --accent: #ffd631; --mint: #2bd482;
+  --coral: #ff6b4a; --ghost: #6b7bff; --ok: #1a7f4c;
+  --radius: 4px; --radius-lg: 8px;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; font-size: 15px; }
+a { color: inherit; text-decoration: none; }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 56px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.nav-left { display: flex; align-items: center; gap: 36px; }
+.nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--ink-2); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; font-family: var(--font-display); letter-spacing: -.01em; }
+.glyph { width: 22px; height: 22px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--ink); position: relative; flex-shrink: 0; }
+.glyph::before, .glyph::after { content: ''; position: absolute; top: 7px; width: 4px; height: 4px; background: var(--bg); border-radius: 50%; }
+.glyph::before { left: 5px; } .glyph::after { right: 5px; }
+
+/* btns */
+.btn { font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.15s; text-decoration: none; white-space: nowrap; font-family: var(--font-sans); }
+.btn:hover { opacity: 0.75; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.accent { background: var(--accent); border-color: var(--ink); color: var(--ink); }
+.btn.sm { padding: 6px 10px; font-size: 12px; }
+.btn.lg { padding: 12px 22px; font-size: 14px; }
+
+/* layout */
+.inner { max-width: 1180px; margin: 0 auto; padding: 0 56px; }
+.sec { padding: 80px 0; border-bottom: 1px solid var(--line); }
+.sec.tight { padding: 56px 0; }
+.sec.lg { padding: 120px 0; }
+
+/* type */
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; font-weight: 500; }
+.h1 { font-family: var(--font-display); font-size: 58px; line-height: 1.0; letter-spacing: -.01em; font-weight: 700; margin: 0; font-variation-settings: 'wdth' 100, 'opsz' 72; }
+.h1.xl { font-size: 76px; font-variation-settings: 'wdth' 100, 'opsz' 96; }
+.h2 { font-family: var(--font-display); font-size: 38px; line-height: 1.08; letter-spacing: -.008em; font-weight: 700; margin: 0; font-variation-settings: 'wdth' 100, 'opsz' 48; }
+.h3 { font-family: var(--font-display); font-size: 22px; line-height: 1.2; font-weight: 600; margin: 0; font-variation-settings: 'wdth' 100, 'opsz' 24; }
+.h4 { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin: 0; }
+.lead { font-size: 17px; line-height: 1.6; color: var(--ink-2); margin: 20px 0 0; max-width: 620px; }
+.body { font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+
+/* cards */
+.card { background: #fbf8ee; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-family: var(--font-mono); padding: 3px 10px; border-radius: 100px; background: var(--bg-2); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.chip.ghost-chip { background: #e2e5ff; border-color: #b4b9f5; color: #2d36a8; }
+.chip.yellow { background: #fff1a8; border-color: #e8c93b; color: #5a4400; }
+.chip.mint { background: #d6f5e3; border-color: #9bd9b6; color: #0c5c34; }
+.chip.coral { background: #ffe2d8; border-color: #ffb8a0; color: #8a2c10; }
+
+/* placeholder box */
+.box { background: var(--box); border: 1px solid var(--line-2); border-radius: var(--radius); position: relative; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; font-family: var(--font-mono); overflow: hidden; }
+.box.diag::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(135deg, transparent 49.5%, var(--line-2) 49.5%, var(--line-2) 50.5%, transparent 50.5%), linear-gradient(45deg, transparent 49.5%, var(--line-2) 49.5%, var(--line-2) 50.5%, transparent 50.5%); pointer-events: none; opacity: .6; }
+.ribbon { position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--bg); padding: 3px 8px; border: 1px solid var(--line); border-radius: 2px; }
+
+/* stat */
+.stat .num { font-family: var(--font-display); font-size: 48px; font-weight: 700; letter-spacing: -.01em; font-variation-settings: 'wdth' 100, 'opsz' 48; }
+.stat .lbl { font-size: 12px; color: var(--muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; margin-top: 4px; }
+
+/* page switcher */
+.switcher { background: #fbf8ee; border-bottom: 1px solid var(--line); padding: 10px 56px; display: flex; gap: 8px; }
+.switcher a { font-size: 12px; font-family: var(--font-mono); padding: 5px 12px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+.switcher a.active, .switcher a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* footer */
+.foot { background: #161616; color: #c5c1b5; padding: 64px 56px 32px; display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; font-size: 13px; }
+.foot h5 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 14px; font-family: var(--font-mono); font-weight: 500; }
+.foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.foot-bot { grid-column: 1 / -1; border-top: 1px solid #2a2a2a; padding-top: 22px; margin-top: 20px; display: flex; justify-content: space-between; color: #8a8579; font-size: 12px; }
+
+/* page containers */
+.page { display: none; }
+.page.active { display: block; }
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+<!-- Page switcher -->
+<div class="switcher">
+  <a class="active" onclick="show('home',this)">Home</a>
+  <a onclick="show('pricing',this)">Pricing</a>
+  <a onclick="show('products',this)">Products</a>
+  <a onclick="show('manifesto',this)">Manifesto</a>
+  <a onclick="show('contact',this)">Contact</a>
+  <a onclick="show('blog',this)">Blog</a>
+</div>
+
+<!-- Shared nav -->
+<nav class="nav">
+  <div class="nav-left">
+    <div class="logo"><div class="glyph"></div> Service Ghost</div>
+    <div class="nav-links">
+      <a>Products ▾</a><a>Solutions ▾</a><a>Pricing</a><a>Customers</a><a>Blog</a><a>Docs</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <span style="font-size:12px;color:var(--muted)">Sign in</span>
+    <a class="btn accent sm">Get a demo →</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ HOME ═══ -->
+<div class="page active" id="home">
+
+  <section class="sec" style="padding-top:60px;padding-bottom:60px">
+    <div class="inner" style="display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center">
+      <div>
+        <span class="chip ghost-chip">v4 · now with Custom Agents</span>
+        <h1 class="h1" style="margin-top:16px">
+          The marketing stack that
+          <em style="font-style:normal;color:var(--coral);font-variation-settings:'wdth' 75,'opsz' 72">runs itself</em>
+          — and tells you what it did.
+        </h1>
+        <p class="lead">Ads, content, lifecycle, creative and attribution on one runtime. Outcomes shipped weekly. A human on Slack whenever the numbers do something interesting.</p>
+        <div style="display:flex;gap:10px;margin-top:28px">
+          <a class="btn accent lg">Get a demo →</a>
+          <a class="btn lg">Watch 2-min tour</a>
+        </div>
+        <div style="display:flex;gap:24px;margin-top:32px;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--box);border:1px solid var(--line-2);flex-shrink:0"></div>
+          <div class="body muted" style="font-size:13px"><strong style="color:var(--ink)">★ 4.9</strong> from 240+ G2 reviews · SOC 2 Type II · GDPR</div>
+        </div>
+      </div>
+      <div style="background:#fbf8ee;border:1px solid var(--line-2);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:6px;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--muted)">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--mint);flex-shrink:0"></span>
+          campaign · running · auto-bidding
+        </div>
+        <div style="background:var(--bg-2);padding:10px;border-radius:4px">
+          <div style="font-family:var(--font-mono);color:var(--muted);font-size:10px;margin-bottom:6px;letter-spacing:.08em">BUDGET → ROAS</div>
+          <div style="display:flex;gap:3px;align-items:flex-end;height:64px">
+            <div style="flex:1;background:var(--muted-2);height:20%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--muted-2);height:32%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--muted-2);height:28%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--muted-2);height:45%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--muted-2);height:38%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--muted-2);height:56%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--muted-2);height:48%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--ink);height:62%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--ink);height:70%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--ink);height:65%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--ink);height:78%;border-radius:1px 1px 0 0"></div>
+            <div style="flex:1;background:var(--ink);height:82%;border-radius:1px 1px 0 0"></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="background:var(--bg-2);padding:10px;border-radius:4px">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.08em">SPEND TODAY</div>
+            <div style="font-size:18px;font-weight:600;margin-top:2px;font-family:var(--font-display)">$412.80</div>
+          </div>
+          <div style="background:var(--bg-2);padding:10px;border-radius:4px">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.08em">BOOKED JOBS</div>
+            <div style="font-size:18px;font-weight:600;margin-top:2px;font-family:var(--font-display)">17 <span style="font-size:11px;color:var(--ok);font-family:var(--font-mono)">+24%</span></div>
+          </div>
+        </div>
+        <div style="background:var(--ink);color:#e8e3d6;padding:10px;border-radius:4px;font-family:var(--font-mono);font-size:11px;line-height:1.5">
+          <span style="color:var(--accent)">ghost</span> &gt; CPL dropped 38%. Reallocating $40/day from Set #4 → Set #2. <span style="color:var(--mint)">✓ applied</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight" style="background:var(--bg-2)">
+    <div class="inner">
+      <div style="display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center">
+        <div class="mono muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;max-width:140px">Powering growth for</div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:24px">
+          <div style="background:transparent;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-family:var(--font-mono);font-size:13px">logo</div>
+          <div style="background:transparent;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-family:var(--font-mono);font-size:13px">logo</div>
+          <div style="background:transparent;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-family:var(--font-mono);font-size:13px">logo</div>
+          <div style="background:transparent;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-family:var(--font-mono);font-size:13px">logo</div>
+          <div style="background:transparent;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-family:var(--font-mono);font-size:13px">logo</div>
+          <div style="background:transparent;height:26px;display:flex;align-items:center;justify-content:center;color:var(--muted-2);font-family:var(--font-mono);font-size:13px">logo</div>
+        </div>
+        <a class="mono" style="font-size:12px">see all →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="inner">
+      <div style="text-align:center;max-width:720px;margin:0 auto 56px">
+        <div class="eyebrow">The full stack</div>
+        <h2 class="h2" style="margin-top:8px">Five vendors, one invoice line, zero status meetings.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        <div class="card" style="position:relative">
+          <div class="ribbon">01</div>
+          <div class="box diag" style="aspect-ratio:16/10;margin-bottom:16px"><span style="position:relative;z-index:1;background:var(--box);padding:2px 8px;border-radius:2px;border:1px dashed var(--line-2);color:var(--muted)"></span></div>
+          <span class="chip yellow">Acquisition</span>
+          <div class="h3" style="margin-top:10px;margin-bottom:6px">Ad Campaigns AI</div>
+          <div class="body muted">Auto-build, bid, and rotate Meta & Google ads against your ROAS target.</div>
+          <div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore →</div>
+        </div>
+        <div class="card" style="position:relative">
+          <div class="ribbon">02</div>
+          <div class="box diag" style="aspect-ratio:16/10;margin-bottom:16px"></div>
+          <span class="chip mint">SEO</span>
+          <div class="h3" style="margin-top:10px;margin-bottom:6px">Content Engine</div>
+          <div class="body muted">Programmatic pages and posts that compound in search every week.</div>
+          <div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore →</div>
+        </div>
+        <div class="card" style="position:relative">
+          <div class="ribbon">03</div>
+          <div class="box diag" style="aspect-ratio:16/10;margin-bottom:16px"></div>
+          <span class="chip coral">Retention</span>
+          <div class="h3" style="margin-top:10px;margin-bottom:6px">Lifecycle Loops</div>
+          <div class="body muted">Email + SMS flows that detect intent, dormancy and churn signals.</div>
+          <div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore →</div>
+        </div>
+        <div class="card" style="position:relative">
+          <div class="ribbon">04</div>
+          <div class="box diag" style="aspect-ratio:16/10;margin-bottom:16px"></div>
+          <span class="chip ghost-chip">Brand</span>
+          <div class="h3" style="margin-top:10px;margin-bottom:6px">Creative Studio</div>
+          <div class="body muted">On-brand visuals, video cutdowns and copy in your house style.</div>
+          <div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore →</div>
+        </div>
+        <div class="card" style="position:relative">
+          <div class="ribbon">05</div>
+          <div class="box diag" style="aspect-ratio:16/10;margin-bottom:16px"></div>
+          <span class="chip">Analytics</span>
+          <div class="h3" style="margin-top:10px;margin-bottom:6px">Attribution Lens</div>
+          <div class="body muted">A single source of truth across ads, web, CRM and POS.</div>
+          <div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore →</div>
+        </div>
+        <div class="card" style="position:relative">
+          <div class="ribbon">06</div>
+          <div class="box diag" style="aspect-ratio:16/10;margin-bottom:16px"></div>
+          <span class="chip yellow">Platform</span>
+          <div class="h3" style="margin-top:10px;margin-bottom:6px">Custom Agents</div>
+          <div class="body muted">Build agents on our runtime — or ship a workflow we already wrote.</div>
+          <div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg-2)">
+    <div class="inner">
+      <div class="eyebrow" style="text-align:center">How it works</div>
+      <h2 class="h2" style="text-align:center;max-width:640px;margin:8px auto 56px">Hook it up once. Compound on autopilot.</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+        <div class="card"><div class="mono" style="font-size:32px;font-weight:500;color:var(--coral)">01</div><div class="h3" style="margin-top:8px;margin-bottom:8px">Connect</div><div class="body muted">Hook up your ad accounts, CRM, site and inbox. 12-minute setup, one call.</div></div>
+        <div class="card"><div class="mono" style="font-size:32px;font-weight:500;color:var(--coral)">02</div><div class="h3" style="margin-top:8px;margin-bottom:8px">Calibrate</div><div class="body muted">We train agents on your offer, ICP, pricing and tone. You approve before anything goes live.</div></div>
+        <div class="card"><div class="mono" style="font-size:32px;font-weight:500;color:var(--coral)">03</div><div class="h3" style="margin-top:8px;margin-bottom:8px">Compound</div><div class="body muted">Campaigns, content and flows ship weekly. You see what changed and why, every Friday.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--ink);color:#e8e3d6;border-bottom:none">
+    <div class="inner" style="text-align:center">
+      <h2 class="h2" style="color:#fff;max-width:700px;margin:0 auto">The agency you wish you'd found three retainers ago.</h2>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:28px">
+        <a class="btn accent lg">Get a demo →</a>
+        <a class="btn lg" style="border-color:#fff;color:#fff">Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><div class="logo" style="color:#fff"><div class="glyph" style="background:#fff"></div> Service Ghost</div><div style="font-size:13px;margin-top:14px;color:#bdb59d;max-width:280px">We are the growth team SMBs hire when they don't want to hire a growth team.</div></div>
+    <div><h5>Products</h5><ul><li>Ad Campaigns AI</li><li>Content Engine</li><li>Lifecycle Loops</li><li>Creative Studio</li><li>Attribution Lens</li></ul></div>
+    <div><h5>Solutions</h5><ul><li>Local services</li><li>Restaurants</li><li>eCommerce</li><li>Home services</li><li>Franchises</li></ul></div>
+    <div><h5>Resources</h5><ul><li>Blog</li><li>Case studies</li><li>Manifesto</li><li>Changelog</li></ul></div>
+    <div><h5>Company</h5><ul><li>About</li><li>Customers</li><li>Pricing</li><li>Careers</li><li>Contact</li></ul></div>
+    <div class="foot-bot"><div>© 2026 Service Ghost, Inc. · SOC 2 Type II</div><div style="display:flex;gap:16px"><a>Terms</a><a>Privacy</a><a>Security</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════ PRICING ═══ -->
+<div class="page" id="pricing">
+  <section class="sec" style="text-align:center">
+    <div class="inner">
+      <div class="eyebrow">Pricing</div>
+      <h1 class="h1" style="max-width:760px;margin:10px auto 0">Priced like an operator, not an agency. We refund the swing months.</h1>
+      <p class="lead" style="margin:20px auto 0">One contract. Cancel any month. We earn renewal in the work, not the paperwork.</p>
+      <div style="display:inline-flex;margin-top:28px;background:var(--bg-2);border:1px solid var(--line);border-radius:100px;padding:4px">
+        <span style="padding:6px 14px;border-radius:100px;background:var(--ink);color:var(--bg);font-size:13px">Monthly</span>
+        <span style="padding:6px 14px;font-size:13px;color:var(--muted)">Quarterly (save 10%)</span>
+      </div>
+    </div>
+  </section>
+  <div style="padding:0 0 80px">
+    <div class="inner" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <div style="background:#fbf8ee;border:1px solid var(--line);border-radius:12px;padding:28px">
+        <div class="h3">Solo</div>
+        <div class="body muted" style="margin-top:6px;min-height:40px">For owner-operators getting their first 1,000 customers.</div>
+        <div style="margin-top:22px;display:flex;align-items:baseline;gap:6px"><span style="font-size:44px;font-weight:700;letter-spacing:-.02em;font-family:var(--font-display)">$1,490</span><span class="mono muted" style="font-size:13px">/mo</span></div>
+        <div style="margin-top:18px"><a class="btn primary lg">Start free audit →</a></div>
+        <div style="margin-top:24px;padding-top:22px;border-top:1px solid var(--line)">
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>2 channels (you pick)</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Up to $5k/mo ad spend managed</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Weekly async review</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Email + SMS support</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>30 creatives / mo</div>
+        </div>
+      </div>
+      <div style="background:var(--ink);color:#e8e3d6;border:1px solid var(--ink);border-radius:12px;padding:28px;position:relative">
+        <div style="position:absolute;top:-12px;left:28px;background:var(--accent);color:var(--ink);padding:4px 10px;border-radius:4px;font-size:11px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em">Most popular</div>
+        <div class="h3" style="color:#fff">Growth</div>
+        <div class="body" style="color:#bdb59d;margin-top:6px;min-height:40px">For SMBs spending $5–25k/mo and ready to compound.</div>
+        <div style="margin-top:22px;display:flex;align-items:baseline;gap:6px"><span style="font-size:44px;font-weight:700;letter-spacing:-.02em;color:#fff;font-family:var(--font-display)">$3,490</span><span class="mono" style="font-size:13px;color:#bdb59d">/mo</span></div>
+        <div style="margin-top:18px"><a class="btn accent lg">Get a demo →</a></div>
+        <div style="margin-top:24px;padding-top:22px;border-top:1px solid #2a2a2a">
+          <div style="padding:7px 0;font-size:13px;color:#e8e3d6;display:flex;gap:10px"><span style="color:var(--accent);font-family:var(--font-mono)">✓</span>All 6 products</div>
+          <div style="padding:7px 0;font-size:13px;color:#e8e3d6;display:flex;gap:10px"><span style="color:var(--accent);font-family:var(--font-mono)">✓</span>Up to $25k/mo ad spend managed</div>
+          <div style="padding:7px 0;font-size:13px;color:#e8e3d6;display:flex;gap:10px"><span style="color:var(--accent);font-family:var(--font-mono)">✓</span>Weekly live review w/ PM</div>
+          <div style="padding:7px 0;font-size:13px;color:#e8e3d6;display:flex;gap:10px"><span style="color:var(--accent);font-family:var(--font-mono)">✓</span>Slack channel + on-call</div>
+          <div style="padding:7px 0;font-size:13px;color:#e8e3d6;display:flex;gap:10px"><span style="color:var(--accent);font-family:var(--font-mono)">✓</span>Programmatic SEO (100 pages/mo)</div>
+          <div style="padding:7px 0;font-size:13px;color:#e8e3d6;display:flex;gap:10px"><span style="color:var(--accent);font-family:var(--font-mono)">✓</span>Lifecycle: email + SMS</div>
+        </div>
+      </div>
+      <div style="background:#fbf8ee;border:1px solid var(--line);border-radius:12px;padding:28px">
+        <div class="h3">Outcomes</div>
+        <div class="body muted" style="margin-top:6px;min-height:40px">For SMBs spending $25k+/mo. We share the upside.</div>
+        <div style="margin-top:22px;display:flex;align-items:baseline;gap:6px"><span style="font-size:44px;font-weight:700;letter-spacing:-.02em;font-family:var(--font-display)">Custom</span><span class="mono muted" style="font-size:13px">+ % of lift</span></div>
+        <div style="margin-top:18px"><a class="btn primary lg">Talk to founders →</a></div>
+        <div style="margin-top:24px;padding-top:22px;border-top:1px solid var(--line)">
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Everything in Growth</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Unlimited ad spend</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Custom Agents</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Dedicated PM + strategist</div>
+          <div style="padding:7px 0;font-size:13px;color:var(--ink-2);display:flex;gap:10px"><span style="color:var(--mint);font-family:var(--font-mono)">✓</span>Outcome-based billing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ MANIFESTO ═══ -->
+<div class="page" id="manifesto">
+  <section class="sec lg" style="background:var(--ink);color:#e8e3d6;border-bottom:none;position:relative;overflow:hidden">
+    <div class="inner" style="position:relative">
+      <div class="mono" style="font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.16em">The SaaS Intentionality Manifesto</div>
+      <div class="mono" style="font-size:12px;color:#8a8579;margin-top:6px">Version 2024.Q2.0 · published from Austin</div>
+      <h1 class="h1 xl" style="color:#fff;margin-top:36px;max-width:920px;line-height:1.02">
+        Move beyond clinical utility.
+        <em style="font-style:normal;font-variation-settings:'wdth' 75,'opsz' 96;color:var(--accent)">Encode soul</em>
+        into the SaaS development lifecycle.
+      </h1>
+      <p class="lead" style="color:#bdb59d;max-width:720px;margin-top:28px;font-size:20px">Most SaaS feels like a terminal in a tab. Useful. Cold. Forgettable. We think software should feel like it was made by someone who has met a human before. This is how we build it — and how every Service Ghost agent ships work.</p>
+      <div style="display:flex;gap:12px;margin-top:36px;align-items:center">
+        <a class="btn accent lg">Apply this to my product →</a>
+        <span class="mono" style="font-size:12px;color:#8a8579">or <span style="color:#e8e3d6;border-bottom:1px dashed #8a8579;cursor:pointer">read the PDF →</span></span>
+      </div>
+      <div style="position:absolute;right:0;top:-20px;opacity:.08;font-size:280px;font-family:var(--font-display);font-variation-settings:'wdth' 75;color:var(--accent);line-height:1;pointer-events:none;user-select:none">§</div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg)">
+    <div class="inner" style="display:grid;grid-template-columns:1fr 1.6fr;gap:80px;align-items:start">
+      <div style="position:sticky;top:32px">
+        <div class="mono" style="font-size:96px;font-weight:500;color:var(--line-2);line-height:1;font-variation-settings:'wdth' 75">I</div>
+        <span class="chip yellow">Friction reduction</span>
+        <h2 class="h2" style="margin-top:14px;font-size:38px">The Cognitive Layer</h2>
+      </div>
+      <div>
+        <div style="padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)">
+          <div style="display:flex;align-items:baseline;gap:14px"><span class="mono" style="font-size:12px;color:var(--coral);font-weight:600;letter-spacing:.08em">01</span><div class="h3" style="font-size:22px">Progressive disclosure</div></div>
+          <p style="margin-top:10px;margin-left:36px;font-size:17px;line-height:1.6;color:var(--ink-2)">Components default to Simple View. Advanced settings stay hidden until the user asks for them. No analysis paralysis.</p>
+        </div>
+        <div style="padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)">
+          <div style="display:flex;align-items:baseline;gap:14px"><span class="mono" style="font-size:12px;color:var(--coral);font-weight:600;letter-spacing:.08em">02</span><div class="h3" style="font-size:22px">Contextual scaffolding</div></div>
+          <p style="margin-top:10px;margin-left:36px;font-size:17px;line-height:1.6;color:var(--ink-2)">Empty states act as mini-tutorials. We ship "Action Starters," never "No Data" screens.</p>
+        </div>
+        <div>
+          <div style="display:flex;align-items:baseline;gap:14px"><span class="mono" style="font-size:12px;color:var(--coral);font-weight:600;letter-spacing:.08em">03</span><div class="h3" style="font-size:22px">Undo &gt; Confirm</div></div>
+          <p style="margin-top:10px;margin-left:36px;font-size:17px;line-height:1.6;color:var(--ink-2)">Optimistic UI with an undo stack — not blocking modals. Respect the flow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--ink);color:#e8e3d6;border-bottom:none">
+    <div class="inner" style="display:grid;grid-template-columns:1fr 1.6fr;gap:80px;align-items:start">
+      <div><div class="mono" style="font-size:96px;font-weight:500;color:#2a2a2a;line-height:1;font-variation-settings:'wdth' 75">V</div><span class="chip yellow">Master matrix</span><h2 class="h2" style="color:#fff;margin-top:14px;font-size:38px">The "Soul" matrix.</h2></div>
+      <div style="background:#0e0e0e;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden">
+        <div style="display:grid;grid-template-columns:1fr 1.4fr 1.4fr;padding:16px 22px;background:#161616;border-bottom:1px solid #2a2a2a;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8a8579"><div>Element</div><div>Soulless</div><div>Soulful</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr 1.4fr;padding:20px 22px;border-bottom:1px solid #2a2a2a;align-items:start;gap:14px"><div style="color:#fff;font-weight:600;font-size:15px">Error</div><div style="color:#8a8579;font-size:14px;font-family:var(--font-mono);font-style:italic">"Invalid Input (Code 404)"</div><div style="color:var(--accent);font-size:14px;font-family:var(--font-display)">"Oops, that link wandered off."</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr 1.4fr;padding:20px 22px;border-bottom:1px solid #2a2a2a;align-items:start;gap:14px"><div style="color:#fff;font-weight:600;font-size:15px">Loading</div><div style="color:#8a8579;font-size:14px;font-family:var(--font-mono);font-style:italic">"Generic spinning circle"</div><div style="color:var(--accent);font-size:14px;font-family:var(--font-display)">"Skeleton screen + progress tip"</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr 1.4fr;padding:20px 22px;align-items:start;gap:14px"><div style="color:#fff;font-weight:600;font-size:15px">Onboarding</div><div style="color:#8a8579;font-size:14px;font-family:var(--font-mono);font-style:italic">"10-step forced tour"</div><div style="color:var(--accent);font-size:14px;font-family:var(--font-display)">"Conversation-led discovery"</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════ CONTACT ═══ -->
+<div class="page" id="contact">
+  <section class="sec" style="border-bottom:none">
+    <div class="inner">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h1 class="h1" style="margin-top:10px">15 minutes. Your accounts open. No deck.</h1>
+          <p class="lead">We'll show you exactly what we'd change in week one. The audit is yours either way — take it to another agency if you want.</p>
+          <div style="margin-top:40px;display:grid;gap:18px">
+            <div style="border-top:1px solid var(--line);padding-top:14px"><div class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Sales</div><div class="h4" style="margin-top:4px">hello@serviceghost.com</div><div class="body muted" style="margin-top:4px">Demos, pricing, anything sales.</div></div>
+            <div style="border-top:1px solid var(--line);padding-top:14px"><div class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Support</div><div class="h4" style="margin-top:4px">help@serviceghost.com</div><div class="body muted" style="margin-top:4px">Customers: open a ticket from your dashboard.</div></div>
+            <div style="border-top:1px solid var(--line);padding-top:14px"><div class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Press</div><div class="h4" style="margin-top:4px">press@serviceghost.com</div><div class="body muted" style="margin-top:4px">Comments, quotes, interviews.</div></div>
+          </div>
+        </div>
+        <div style="background:#fbf8ee;border:1px solid var(--line);border-radius:12px;padding:32px">
+          <div class="h3">Tell us about your business.</div>
+          <p class="body muted" style="margin-top:6px">A real human reads every form. We reply within 4 hours during the week.</p>
+          <div style="display:grid;gap:16px;margin-top:24px">
+            <label style="display:grid;gap:6px"><span class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Your name</span><input placeholder="Mira Davies" style="padding:12px 14px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);font-size:14px;font-family:var(--font-sans);outline:none"></label>
+            <label style="display:grid;gap:6px"><span class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Work email</span><input placeholder="mira@yourbusiness.com" style="padding:12px 14px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);font-size:14px;font-family:var(--font-sans);outline:none"></label>
+            <label style="display:grid;gap:6px"><span class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Monthly ad spend</span>
+              <div style="display:flex;gap:6px">
+                <button style="flex:1;padding:10px 4px;border:1px solid var(--line-2);background:var(--bg);border-radius:4px;font-size:12px;font-family:var(--font-mono);cursor:pointer">&lt; $2k</button>
+                <button style="flex:1;padding:10px 4px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;font-size:12px;font-family:var(--font-mono);cursor:pointer">$2–10k</button>
+                <button style="flex:1;padding:10px 4px;border:1px solid var(--line-2);background:var(--bg);border-radius:4px;font-size:12px;font-family:var(--font-mono);cursor:pointer">$10–25k</button>
+                <button style="flex:1;padding:10px 4px;border:1px solid var(--line-2);background:var(--bg);border-radius:4px;font-size:12px;font-family:var(--font-mono);cursor:pointer">$25k+</button>
+              </div>
+            </label>
+            <label style="display:grid;gap:6px"><span class="mono muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">What are you trying to grow?</span><textarea rows="4" placeholder="More booked jobs in Q3..." style="padding:12px 14px;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);font-size:14px;font-family:var(--font-sans);resize:vertical;outline:none"></textarea></label>
+            <a class="btn accent lg" style="margin-top:8px">Send — book a demo →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════ PRODUCTS ═══ -->
+<div class="page" id="products">
+  <section class="sec"><div class="inner"><div class="eyebrow">Products</div><h1 class="h1" style="margin-top:10px;max-width:780px">A marketing team, unbundled into six things you can actually buy.</h1><p class="lead">Pick one. Pick all six. Composable AI agents, one human PM, one Friday email that summarizes what shipped.</p></div></section>
+  <section class="sec" style="padding-top:0">
+    <div class="inner">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
+        <div class="card" style="display:grid;grid-template-columns:180px 1fr;gap:22px;padding:22px"><div class="box diag" style="aspect-ratio:1/1"></div><div><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="chip yellow">Acquisition</span><span class="mono muted" style="font-size:11px">01 of 06</span></div><div class="h3">Ad Campaigns AI</div><p class="body muted" style="margin-top:6px">Auto-build, bid, and rotate Meta & Google ads against your ROAS target.</p><div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore Ad Campaigns AI →</div></div></div>
+        <div class="card" style="display:grid;grid-template-columns:180px 1fr;gap:22px;padding:22px"><div class="box diag" style="aspect-ratio:1/1"></div><div><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="chip mint">SEO</span><span class="mono muted" style="font-size:11px">02 of 06</span></div><div class="h3">Content Engine</div><p class="body muted" style="margin-top:6px">Programmatic pages and posts that compound in search every week.</p><div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore Content Engine →</div></div></div>
+        <div class="card" style="display:grid;grid-template-columns:180px 1fr;gap:22px;padding:22px"><div class="box diag" style="aspect-ratio:1/1"></div><div><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="chip coral">Retention</span><span class="mono muted" style="font-size:11px">03 of 06</span></div><div class="h3">Lifecycle Loops</div><p class="body muted" style="margin-top:6px">Email + SMS flows that detect intent, dormancy and churn signals.</p><div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore Lifecycle Loops →</div></div></div>
+        <div class="card" style="display:grid;grid-template-columns:180px 1fr;gap:22px;padding:22px"><div class="box diag" style="aspect-ratio:1/1"></div><div><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><span class="chip ghost-chip">Brand</span><span class="mono muted" style="font-size:11px">04 of 06</span></div><div class="h3">Creative Studio</div><p class="body muted" style="margin-top:6px">On-brand visuals, video cutdowns and copy in your house style.</p><div class="mono" style="font-size:12px;display:inline-block;margin-top:14px">Explore Creative Studio →</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════ BLOG ═══ -->
+<div class="page" id="blog">
+  <section class="sec"><div class="inner"><div class="eyebrow">Blog</div><h1 class="h1" style="margin-top:10px;max-width:720px">Field notes from inside the funnel.</h1><p class="lead">Playbooks, teardowns and the occasional rant — from operators who run growth for 600+ SMBs every day.</p></div></section>
+  <section style="padding:0 0 80px">
+    <div class="inner">
+      <div class="card" style="padding:0;display:grid;grid-template-columns:1.1fr 1fr;gap:0;overflow:hidden;margin-bottom:32px">
+        <div class="box diag" style="aspect-ratio:4/3;border-radius:0;border:none"></div>
+        <div style="padding:40px;display:flex;flex-direction:column;justify-content:center">
+          <span class="chip coral">Featured · Teardown</span>
+          <div class="h2" style="font-size:32px;margin-top:14px;line-height:1.15">The 90-day teardown: how we got a 12-table restaurant to a 6-week waitlist with $1,200 of ad spend.</div>
+          <div class="body muted" style="margin-top:14px">A full breakdown of what shipped, what flopped, and the three SMS flows that did most of the work.</div>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:22px"><div style="width:32px;height:32px;border-radius:50%;background:var(--box);border:1px solid var(--line-2)"></div><span class="body">Wren Halevi · 14 min</span></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+        <article><div class="box diag" style="aspect-ratio:4/3"></div><div class="mono muted" style="font-size:11px;margin-top:14px;letter-spacing:.08em;text-transform:uppercase">Playbook · 7 min</div><div class="h3" style="font-size:19px;margin-top:8px;line-height:1.25">Why ROAS is a lying metric for SMBs</div><div class="body muted" style="margin-top:10px;font-size:13px">Sam Okafor · May 2026</div></article>
+        <article><div class="box diag" style="aspect-ratio:4/3"></div><div class="mono muted" style="font-size:11px;margin-top:14px;letter-spacing:.08em;text-transform:uppercase">Playbook · 11 min</div><div class="h3" style="font-size:19px;margin-top:8px;line-height:1.25">The 12 emails every local service business should send</div><div class="body muted" style="margin-top:10px;font-size:13px">Mira Davies · May 2026</div></article>
+        <article><div class="box diag" style="aspect-ratio:4/3"></div><div class="mono muted" style="font-size:11px;margin-top:14px;letter-spacing:.08em;text-transform:uppercase">Field notes · 5 min</div><div class="h3" style="font-size:19px;margin-top:8px;line-height:1.25">We replaced our paid-ads agency with 4 prompts</div><div class="body muted" style="margin-top:10px;font-size:13px">Sam Okafor · May 2026</div></article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.switcher a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
