@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<title>Service Ghost — Site Mockup (Agent-Operated Growth)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#0a0d14;
+  --bg-2:#0f131c;
+  --bg-3:#161b28;
+  --bg-hover:#1e2536;
+  --border:rgba(255,255,255,0.08);
+  --border-strong:rgba(255,255,255,0.18);
+  --text:#ffffff;
+  --text-2:rgba(255,255,255,0.72);
+  --text-3:rgba(255,255,255,0.50);
+  --accent:#7c5cff;
+  --accent-2:#22d3ee;
+  --good:#10b981;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.shell{max-width:1240px;margin:0 auto;padding:0 28px}
+.mockup-nav{position:sticky;top:0;z-index:30;background:rgba(10,13,20,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 0}
+.mockup-nav .row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:-0.01em;font-size:18px}
+.brand .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-right:8px;vertical-align:middle}
+.pageswitch{display:flex;gap:4px;flex-wrap:wrap;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:4px}
+.pageswitch button{background:transparent;color:var(--text-2);border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;transition:0.18s}
+.pageswitch button:hover{background:var(--bg-hover);color:var(--text)}
+.pageswitch button.active{background:var(--accent);color:#fff;font-weight:600}
+.cta-row{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;transition:0.18s}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#6c4ef5}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--border-strong)}
+.btn.ghost:hover{background:var(--bg-hover)}
+.btn.lg{padding:14px 22px;font-size:15px}
+
+.page{display:none;padding:48px 0 96px;animation:fade 0.25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Site-style top nav (shown inside each mockup page) */
+.sitenav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;margin-bottom:8px;border-bottom:1px solid var(--border)}
+.sitenav .logo{font-weight:700;letter-spacing:-0.01em}
+.sitenav .links{display:flex;gap:24px;color:var(--text-2);font-size:14px}
+.sitenav .links a{cursor:pointer;transition:0.18s}
+.sitenav .links a:hover{color:var(--text)}
+.sitenav .actions{display:flex;gap:10px}
+
+.hero{padding:80px 0;text-align:center}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(124,92,255,0.12);color:var(--accent-2);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;border:1px solid rgba(124,92,255,0.3)}
+.h1{font-size:64px;font-weight:700;letter-spacing:-0.03em;margin:24px 0 18px;line-height:1.05}
+.h1 .grad{background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lede{font-size:19px;color:var(--text-2);max-width:680px;margin:0 auto 32px}
+.proof{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--text-3);font-size:13px;margin-top:42px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:48px 0}
+.stat{background:var(--bg-2);border:1px solid var(--border);padding:24px;border-radius:14px;text-align:center}
+.stat .n{font-size:36px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .l{color:var(--text-3);font-size:13px;margin-top:6px;text-transform:uppercase;letter-spacing:0.06em}
+
+.section{padding:72px 0;border-top:1px solid var(--border)}
+.section h2{font-size:36px;font-weight:700;letter-spacing:-0.02em;margin:0 0 16px;text-align:center}
+.section .sub{color:var(--text-2);text-align:center;max-width:640px;margin:0 auto 48px}
+
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:820px){.cards-3,.cards-2,.stats{grid-template-columns:1fr}.h1{font-size:42px}}
+.feat{background:var(--bg-2);border:1px solid var(--border);padding:24px;border-radius:14px;transition:0.18s}
+.feat:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.feat .icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(124,92,255,0.2),rgba(34,211,238,0.15));display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:20px}
+.feat h3{margin:0 0 8px;font-size:17px;font-weight:600}
+.feat p{margin:0;color:var(--text-2);font-size:14px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+
+.callout{background:linear-gradient(135deg,rgba(124,92,255,0.12),rgba(34,211,238,0.06));border:1px solid rgba(124,92,255,0.25);padding:32px;border-radius:18px;margin:48px 0}
+.callout h3{margin:0 0 8px;font-size:22px}
+
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:14px}
+table.cmp th,table.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+table.cmp thead th{background:var(--bg-2);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-2)}
+table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp tbody tr:hover{background:var(--bg-hover)}
+.you{background:rgba(124,92,255,0.06)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600}
+.chip.good{background:rgba(16,185,129,0.16);color:var(--good)}
+.chip.bad{background:rgba(239,68,68,0.14);color:var(--bad)}
+.chip.tie{background:rgba(245,158,11,0.14);color:var(--warn)}
+
+.price-card{background:var(--bg-2);border:1px solid var(--border);padding:32px;border-radius:18px;height:100%}
+.price-card.featured{border:1px solid rgba(124,92,255,0.5);background:linear-gradient(180deg,rgba(124,92,255,0.10),rgba(124,92,255,0.02))}
+.price-card h3{margin:0 0 6px;font-size:18px}
+.price-card .price{font-size:42px;font-weight:700;margin:14px 0 4px}
+.price-card .price small{font-size:14px;color:var(--text-3);font-weight:400}
+.price-card ul{margin:18px 0 0;padding:0;list-style:none}
+.price-card li{padding:8px 0;color:var(--text-2);font-size:14px;display:flex;gap:8px}
+.price-card li::before{content:"✓";color:var(--good);font-weight:700}
+
+.changelog-item{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--border)}
+.changelog-item .date{color:var(--text-3);font-size:13px}
+.changelog-item h4{margin:0 0 6px;font-size:16px}
+.changelog-item p{margin:0;color:var(--text-2);font-size:14px}
+
+.post-meta{display:flex;gap:14px;color:var(--text-3);font-size:13px;margin-top:18px}
+.post-body{max-width:720px;margin:48px auto;color:var(--text-2);font-size:17px;line-height:1.75}
+.post-body h2{color:var(--text);font-size:28px;margin-top:48px;letter-spacing:-0.01em}
+.post-body h3{color:var(--text);font-size:20px;margin-top:32px}
+.post-body blockquote{border-left:3px solid var(--accent);padding:14px 20px;background:rgba(124,92,255,0.07);border-radius:8px;font-style:italic;margin:24px 0}
+.post-body p{margin:18px 0}
+
+.toc-card{background:var(--bg-2);border:1px solid var(--border);padding:18px;border-radius:12px;margin-bottom:24px}
+.toc-card h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-3)}
+.toc-card ul{margin:0;padding-left:18px;color:var(--text-2);font-size:13px}
+
+.footer{padding:64px 0;border-top:1px solid var(--border);color:var(--text-3);font-size:13px}
+.footer .row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:24px}
+.footer h5{color:var(--text);text-transform:uppercase;letter-spacing:0.06em;font-size:11px;margin:0 0 14px}
+.footer ul{list-style:none;margin:0;padding:0}
+.footer li{padding:5px 0}
+@media(max-width:820px){.footer .row{grid-template-columns:1fr 1fr}}
+
+.label-tag{display:inline-block;padding:4px 10px;border-radius:6px;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;background:rgba(124,92,255,0.18);color:#c4b5fd;font-weight:700}
+
+.mockup-banner{background:linear-gradient(90deg,rgba(245,158,11,0.18),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.3);padding:12px 18px;border-radius:10px;color:var(--warn);font-size:13px;margin:24px 0;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="mockup-nav">
+  <div class="shell row">
+    <span class="brand"><span class="dot"></span>Service Ghost · Site Mockup v1</span>
+    <div class="pageswitch">
+      <button data-page="home" class="active">Home</button>
+      <button data-page="pricing">Pricing</button>
+      <button data-page="product">Product</button>
+      <button data-page="vs">vs Scorpion</button>
+      <button data-page="case">Case Study</button>
+      <button data-page="manifesto">Manifesto</button>
+      <button data-page="partners">GHL Partners</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== HOME ====================== -->
+<div class="page active" id="home">
+  <div class="shell">
+    <nav class="sitenav">
+      <div class="logo"><span class="brand"><span class="dot"></span>Service Ghost</span></div>
+      <div class="links"><a>Product</a><a>Solutions</a><a>Pricing</a><a>Customers</a><a>Manifesto</a><a>Changelog</a></div>
+      <div class="actions"><a class="btn ghost">Sign in</a><a class="btn primary">Get a demo</a></div>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Agent-Operated Growth</span>
+      <h1 class="h1">Marketing that ships every Friday.<br><span class="grad">Billed only when it works.</span></h1>
+      <p class="lede">Service Ghost is the first agent-operated growth team built for SMBs. Ads, content, email, creative, and attribution run as one compounding system — and you only pay for the bookings, leads, and revenue we actually move.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn primary lg">Book a strategy call →</a>
+        <a class="btn ghost lg">See how outcome-billing works</a>
+      </div>
+      <div class="proof"><span>★ Trusted by 600+ SMBs</span><span>· SOC 2 Type II</span><span>· 12 new clients per quarter</span></div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><div class="n">3.4×</div><div class="l">ROAS lift, 90 days</div></div>
+      <div class="stat"><div class="n">62%</div><div class="l">More same-week bookings</div></div>
+      <div class="stat"><div class="n">11 hrs</div><div class="l">Saved per week vs in-house</div></div>
+    </div>
+
+    <section class="section">
+      <h2>You've seen agencies. You've seen tools.<br>This is the third thing.</h2>
+      <p class="sub">Agencies bill you whether or not the phone rings. AI tools require you to operate them. Service Ghost is a fully agent-operated growth team — done for you, billed on outcomes, shipping weekly.</p>
+      <div class="cards-3">
+        <div class="feat"><div class="icon">⚡</div><h3>Done-for-you, agent-operated</h3><p>Agents do the work. A small human team stewards the strategy. Zero operator burden on you.</p></div>
+        <div class="feat"><div class="icon">💸</div><h3>Outcome-billed</h3><p>You pay for booked jobs, qualified leads, and revenue moved — not for hours, retainers, or seats.</p></div>
+        <div class="feat"><div class="icon">📦</div><h3>One compounding system</h3><p>Ads, content, email, creative, and attribution as a single stack. Every week, smarter than the last.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>The growth stack, fully operated.</h2>
+      <p class="sub">Six products. One system. Every component feeds the next.</p>
+      <div class="cards-3">
+        <div class="feat"><span class="label-tag">Acquisition</span><h3 style="margin-top:10px">Ad Campaigns AI</h3><p>Auto-build, bid, and rotate Meta + Google ads against your ROAS target.</p></div>
+        <div class="feat"><span class="label-tag">Acquisition</span><h3 style="margin-top:10px">SEO Content Engine</h3><p>Programmatic pages and posts that compound in search every week.</p></div>
+        <div class="feat"><span class="label-tag">Retention</span><h3 style="margin-top:10px">Lifecycle Loops</h3><p>Email + SMS flows that detect intent, dormancy, and churn signals.</p></div>
+        <div class="feat"><span class="label-tag">Brand</span><h3 style="margin-top:10px">Creative Studio</h3><p>On-brand visuals, video cutdowns, and copy in your house style.</p></div>
+        <div class="feat"><span class="label-tag">Measurement</span><h3 style="margin-top:10px">Attribution Lens</h3><p>A single source of truth across ads, web, CRM, and POS.</p></div>
+        <div class="feat"><span class="label-tag">Platform</span><h3 style="margin-top:10px">Custom Agents</h3><p>Build agents on our runtime — or ship a workflow we already wrote.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Pinecrest Plumbing 3×'d booked jobs in 90 days.</h2>
+      <p class="sub">$18 cost-per-booking. Cost-per-lead cut in half by week 3. Built on the same six products you'd get on day one.</p>
+      <div class="callout">
+        <h3>Read the playbook →</h3>
+        <p>The full breakdown of the funnel, the agent workflows, and the weekly cadence that delivered the lift.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>The Friday Changelog</h2>
+      <p class="sub">We don't email quarterly recaps. We ship every Friday, publicly.</p>
+      <div class="changelog-item"><div class="date">May 23, 2026</div><div><h4>Attribution Lens v2.3</h4><p>Cross-channel join now collapses paid + organic + email + SMS into a single booked-job number per customer.</p></div></div>
+      <div class="changelog-item"><div class="date">May 16, 2026</div><div><h4>HVAC Creative Pack</h4><p>Forty new ad creatives rotated into Pinecrest, Three Rivers, and Apex accounts.</p></div></div>
+      <div class="changelog-item"><div class="date">May 9, 2026</div><div><h4>Lifecycle Loops: Win-back v4</h4><p>Detection model now flags 14-day dormancy with 38% higher precision than v3.</p></div></div>
+    </section>
+
+    <section class="section">
+      <h2>We take 12 new clients per quarter.</h2>
+      <p class="sub">Most start seeing results in week 1. We work with you only if we believe we can beat your current baseline.</p>
+      <div style="text-align:center"><a class="btn primary lg">Book a strategy call →</a></div>
+    </section>
+
+    <footer class="footer">
+      <div class="shell row">
+        <div>
+          <div class="brand"><span class="dot"></span>Service Ghost</div>
+          <p style="margin-top:14px;max-width:280px">Agent-operated growth for SMBs. Done-for-you. Billed on outcomes. Shipped every Friday.</p>
+        </div>
+        <div><h5>Product</h5><ul><li>Ad Campaigns AI</li><li>Content Engine</li><li>Lifecycle Loops</li><li>Creative Studio</li><li>Attribution Lens</li><li>Custom Agents</li></ul></div>
+        <div><h5>Solutions</h5><ul><li>Home Services</li><li>Local Services</li><li>Restaurants</li><li>eCommerce</li><li>Franchises</li><li>Agencies</li></ul></div>
+        <div><h5>Resources</h5><ul><li>Manifesto</li><li>Playbooks</li><li>Customers</li><li>Changelog</li><li>vs Scorpion</li><li>vs Your Agency</li></ul></div>
+        <div><h5>Company</h5><ul><li>About</li><li>Pricing</li><li>Careers</li><li>Contact</li><li>SOC 2 Type II</li></ul></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ====================== PRICING ====================== -->
+<div class="page" id="pricing">
+  <div class="shell">
+    <nav class="sitenav">
+      <div class="logo"><span class="brand"><span class="dot"></span>Service Ghost</span></div>
+      <div class="links"><a>Product</a><a>Solutions</a><a>Pricing</a><a>Customers</a><a>Manifesto</a></div>
+      <div class="actions"><a class="btn primary">Get a demo</a></div>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Outcome-Based Pricing</span>
+      <h1 class="h1">Pay for the <span class="grad">bookings</span>, not the work.</h1>
+      <p class="lede">Most agencies invoice the same whether your phones ring or not. Service Ghost charges only when the system moves a number you care about — booked jobs, qualified leads, paid customers.</p>
+    </section>
+
+    <section class="section">
+      <h2>How outcome-billing actually works</h2>
+      <p class="sub">No mystery. No "performance bonus" buried in a retainer. Here's the math.</p>
+      <div class="cards-2">
+        <div class="feat"><div class="icon">1</div><h3>Baseline week</h3><p>We measure your last 90 days. That's your baseline — what you'd book without us.</p></div>
+        <div class="feat"><div class="icon">2</div><h3>Define the metric</h3><p>Booked jobs, qualified leads, or revenue. One number, picked by you, tracked in Attribution Lens.</p></div>
+        <div class="feat"><div class="icon">3</div><h3>Per-outcome price</h3><p>Together we set the unit price ($X per booked job, $Y per qualified lead). Locked for 90 days.</p></div>
+        <div class="feat"><div class="icon">4</div><h3>Pay on the lift</h3><p>Every month you only pay on outcomes above the baseline. Bad month, low bill. Great month, we share in the upside.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Plans</h2>
+      <p class="sub">A small platform access fee + outcome pricing. Everything else is performance.</p>
+      <div class="cards-3">
+        <div class="price-card">
+          <h3>Local</h3>
+          <p style="color:var(--text-3)">For single-location SMBs</p>
+          <div class="price">$1,200<small>/mo platform</small></div>
+          <p style="color:var(--accent-2);font-size:13px;margin:6px 0">+ $30–$80 per booked job</p>
+          <ul><li>Ad Campaigns AI</li><li>Lifecycle Loops</li><li>Attribution Lens</li><li>Weekly Friday ship</li><li>Slack support</li></ul>
+        </div>
+        <div class="price-card featured">
+          <h3>Growth</h3>
+          <p style="color:var(--text-3)">For 2–10 location SMBs</p>
+          <div class="price">$3,500<small>/mo platform</small></div>
+          <p style="color:var(--accent-2);font-size:13px;margin:6px 0">+ $25–$60 per booked job</p>
+          <ul><li>Everything in Local</li><li>SEO Content Engine</li><li>Creative Studio</li><li>Quarterly business reviews</li><li>Dedicated growth lead</li></ul>
+        </div>
+        <div class="price-card">
+          <h3>Franchise / Multi-Location</h3>
+          <p style="color:var(--text-3)">For 10+ locations</p>
+          <div class="price">Custom</div>
+          <p style="color:var(--accent-2);font-size:13px;margin:6px 0">Custom outcome unit pricing</p>
+          <ul><li>Everything in Growth</li><li>Custom Agents</li><li>Multi-market attribution</li><li>SSO, SOC 2 docs</li><li>Co-marketing pool</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What we don't do</h2>
+      <div class="cards-3">
+        <div class="feat"><h3>❌ Retainers without outcomes</h3><p>If we don't move the needle, we don't get paid.</p></div>
+        <div class="feat"><h3>❌ Pay-per-lead spam</h3><p>You own the customer. We build assets that compound — not rented demand.</p></div>
+        <div class="feat"><h3>❌ Long lock-ins</h3><p>30-day notice, always. The product holds you, not the contract.</p></div>
+      </div>
+    </section>
+
+    <div class="callout">
+      <h3>FAQ: "Isn't this risky for you?"</h3>
+      <p>Only if we're not confident in the system. We take 12 new clients per quarter precisely so we can only onboard accounts we believe will hit baseline-plus. If we don't beat the baseline, we don't bill — and that's our problem to solve, not yours.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== PRODUCT ====================== -->
+<div class="page" id="product">
+  <div class="shell">
+    <nav class="sitenav">
+      <div class="logo"><span class="brand"><span class="dot"></span>Service Ghost</span></div>
+      <div class="links"><a>Product</a><a>Solutions</a><a>Pricing</a><a>Customers</a></div>
+      <div class="actions"><a class="btn primary">Get a demo</a></div>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Attribution Lens</span>
+      <h1 class="h1">One number tells you<br>if marketing is <span class="grad">working today.</span></h1>
+      <p class="lede">Most SMBs have six dashboards and one question they can't answer: <em>which dollar booked the last job?</em> Attribution Lens collapses every channel — paid, organic, email, SMS, referral — into a single cost-per-booked-job, in real time.</p>
+    </section>
+
+    <section class="section">
+      <h2>What you get on day 7</h2>
+      <div class="cards-3">
+        <div class="feat"><div class="icon">📊</div><h3>One dashboard</h3><p>Replaces six. Connected to your CRM, POS, GA4, Meta, Google, GSC, and your email tool.</p></div>
+        <div class="feat"><div class="icon">🔗</div><h3>Cross-channel joins</h3><p>Every customer journey stitched across paid, organic, email, SMS, and referral — into one ID.</p></div>
+        <div class="feat"><div class="icon">🎯</div><h3>Booked-job attribution</h3><p>Not "leads." Jobs. The metric your bank account cares about.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Built into the growth system, not bolted on</h2>
+      <p class="sub">Attribution Lens isn't a standalone analytics tool. It's the nervous system that lets every other Service Ghost product get smarter every week.</p>
+      <div class="split">
+        <div>
+          <h3 style="font-size:22px">Ad Campaigns AI uses it to bid.</h3>
+          <p style="color:var(--text-2)">Real conversion signal — not Meta's confidence score — feeds the bidding agent. Worst-performing creatives get killed Friday. Best get scaled Monday.</p>
+        </div>
+        <div>
+          <h3 style="font-size:22px">Lifecycle Loops use it to trigger.</h3>
+          <p style="color:var(--text-2)">Detect 14-day dormancy, intent spikes, churn signals — and fire the right email + SMS the same hour. Bills only when revenue lands.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout">
+      <h3>Plug into what you already have</h3>
+      <p>Works inside HubSpot, Salesforce, ServiceTitan, Jobber, Housecall Pro, and GoHighLevel — without replacing your CRM. We sit on top.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== VS SCORPION ====================== -->
+<div class="page" id="vs">
+  <div class="shell">
+    <nav class="sitenav">
+      <div class="logo"><span class="brand"><span class="dot"></span>Service Ghost</span></div>
+      <div class="links"><a>Product</a><a>Solutions</a><a>Pricing</a><a>Customers</a></div>
+      <div class="actions"><a class="btn primary">Get a demo</a></div>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Comparison</span>
+      <h1 class="h1">Service Ghost vs Scorpion</h1>
+      <p class="lede">If you're a home-services operator paying Scorpion a retainer, here's the honest, side-by-side. No badmouthing — just the dimensions buyers actually care about.</p>
+    </section>
+
+    <section class="section">
+      <table class="cmp">
+        <thead><tr><th>Dimension</th><th class="you">Service Ghost</th><th>Scorpion</th></tr></thead>
+        <tbody>
+          <tr><td>Pricing model</td><td class="you"><span class="chip good">Outcome-billed</span></td><td><span class="chip bad">Retainer</span></td></tr>
+          <tr><td>Shipping cadence</td><td class="you"><span class="chip good">Weekly</span></td><td><span class="chip tie">Monthly</span></td></tr>
+          <tr><td>AI architecture</td><td class="you"><span class="chip good">Agent-native</span></td><td><span class="chip tie">Bolted on</span></td></tr>
+          <tr><td>Public changelog</td><td class="you"><span class="chip good">Yes</span></td><td><span class="chip bad">No</span></td></tr>
+          <tr><td>Onboarding time</td><td class="you"><span class="chip good">7 days</span></td><td><span class="chip bad">30–60 days</span></td></tr>
+          <tr><td>Notice period</td><td class="you"><span class="chip good">30 days</span></td><td><span class="chip tie">Annual contract</span></td></tr>
+          <tr><td>Attribution depth</td><td class="you"><span class="chip good">Cross-channel, real-time</span></td><td><span class="chip tie">Proprietary, opaque</span></td></tr>
+          <tr><td>SOC 2 Type II</td><td class="you"><span class="chip good">Yes</span></td><td><span class="chip good">Yes</span></td></tr>
+          <tr><td>Brand recognition in HVAC</td><td class="you"><span class="chip tie">Growing</span></td><td><span class="chip good">Strongest</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Where Scorpion is genuinely better</h2>
+      <div class="cards-2">
+        <div class="feat"><h3>Brand recognition</h3><p>If your peers in the HVAC association have all used Scorpion, that social proof matters. They built the category.</p></div>
+        <div class="feat"><h3>Enterprise procurement</h3><p>Multi-state franchises with legal teams that ask for things beyond SOC 2 — Scorpion's been answering those RFPs for a decade.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Where Service Ghost wins</h2>
+      <div class="cards-2">
+        <div class="feat"><h3>Pricing alignment</h3><p>Their retainer bills the same in your best and worst month. Ours bills more when you book more, less when you don't.</p></div>
+        <div class="feat"><h3>Speed</h3><p>Their cycle is enterprise time — quarterly campaigns, monthly reports. We ship every Friday, on the changelog.</p></div>
+        <div class="feat"><h3>Stack unification</h3><p>Their attribution is proprietary and opaque. Ours collapses paid + organic + email + SMS into one cost-per-booked-job, in real time.</p></div>
+        <div class="feat"><h3>Modern operations</h3><p>Theirs is agents bolted onto a 2015 platform. Ours is agent-native — the labor model is the product.</p></div>
+      </div>
+    </section>
+
+    <div class="callout">
+      <h3>The parallel-test offer</h3>
+      <p>Run us alongside Scorpion for one quarter on a single channel. We'll only invoice on the <em>lift</em> above their baseline. If we don't beat them, the bill is zero.</p>
+      <a class="btn primary" style="margin-top:18px">Book the parallel test →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== CASE STUDY ====================== -->
+<div class="page" id="case">
+  <div class="shell">
+    <nav class="sitenav">
+      <div class="logo"><span class="brand"><span class="dot"></span>Service Ghost</span></div>
+      <div class="links"><a>Product</a><a>Solutions</a><a>Pricing</a><a>Customers</a></div>
+      <div class="actions"><a class="btn primary">Get a demo</a></div>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Case Study · Home Services</span>
+      <h1 class="h1">Pinecrest Plumbing<br><span class="grad">3×'d booked jobs in 90 days.</span></h1>
+      <p class="lede">Hyper-local funnel. Cold ad to confirmed appointment. Cost-per-booking dropped by half in week 3 and held.</p>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><div class="n">3.4×</div><div class="l">ROAS lift</div></div>
+      <div class="stat"><div class="n">$18</div><div class="l">Cost per booking</div></div>
+      <div class="stat"><div class="n">90 days</div><div class="l">From kickoff to results</div></div>
+    </div>
+
+    <section class="section">
+      <h2>The setup</h2>
+      <p class="sub">Family-owned plumbing operation in a 200k-population metro. Strong service reputation, weak digital. Spending $7k/mo on a local marketing shop. Lead flow was flat for 18 months.</p>
+    </section>
+
+    <section class="section">
+      <h2>What we changed in week 1</h2>
+      <div class="cards-3">
+        <div class="feat"><h3>Killed 60% of ad spend</h3><p>Audit showed most spend was on branded keywords from people already calling. Reallocated to high-intent emergency terms.</p></div>
+        <div class="feat"><h3>Rebuilt the landing page</h3><p>Phone number above the fold. One offer. Trust badges. Conversion 1.8% → 6.4% by day 5.</p></div>
+        <div class="feat"><h3>Wired Attribution Lens</h3><p>Plugged into Housecall Pro. First time the owner saw cost-per-booked-job (not just cost-per-click) in real time.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>The compounding through weeks 4–12</h2>
+      <div class="cards-2">
+        <div class="feat"><h3>Lifecycle Loops</h3><p>SMS sequence to dormant customers (12+ months no service). Recovered 41 jobs in month 2 at $2 cost-per-text.</p></div>
+        <div class="feat"><h3>SEO Content Engine</h3><p>Programmatic city + service pages ("Emergency plumber in [neighborhood]"). 14 ranked top-3 by day 75.</p></div>
+        <div class="feat"><h3>Creative Studio</h3><p>40 ad creatives rotated weekly. Winners scaled, losers killed every Friday.</p></div>
+        <div class="feat"><h3>Custom Agent</h3><p>After-hours intake agent answered calls when the team was on jobs. 23 bookings/week previously lost.</p></div>
+      </div>
+    </section>
+
+    <div class="callout">
+      <h3>The owner's quote</h3>
+      <blockquote style="margin:0;font-style:italic;color:var(--text-2)">"I've burned $200k on three different agencies in five years. None of them could tell me what a customer cost. Service Ghost showed me on day 14. Now we book the next truck by what the dashboard says, not what the agency says."</blockquote>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== MANIFESTO ====================== -->
+<div class="page" id="manifesto">
+  <div class="shell">
+    <nav class="sitenav">
+      <div class="logo"><span class="brand"><span class="dot"></span>Service Ghost</span></div>
+      <div class="links"><a>Product</a><a>Solutions</a><a>Pricing</a><a>Customers</a><a>Manifesto</a></div>
+      <div class="actions"><a class="btn primary">Get a demo</a></div>
+    </nav>
+
+    <article class="post-body">
+      <span class="eyebrow">Manifesto · May 2026</span>
+      <h1 class="h1" style="font-size:48px;margin:18px 0">Introducing<br><span class="grad">Agent-Operated Growth.</span></h1>
+      <div class="post-meta"><span>By Jason · Founder</span><span>·</span><span>9 min read</span></div>
+
+      <p style="margin-top:36px"><em>(See the standalone manifesto file for the full ~1,200-word essay. This page is the canonical URL where it will live: <code>serviceghost.co/manifesto</code>.)</em></p>
+
+      <h2>The marketing agency is unbundling</h2>
+      <p>For thirty years, the deal was simple. Small business hires marketing agency. Agency does the work. Agency sends a retainer invoice. Whether the phone rings or not.</p>
+      <p>That deal is breaking. AI compressed 60–80% of the execution cost of marketing in 18 months. The retainer didn't move. Something has to give.</p>
+
+      <h2>AI tools won't save SMBs</h2>
+      <p>The first wave of replacement was self-serve. Jasper, AdCreative, Copy.ai. All real businesses. None of them solve the actual SMB problem: the owner is on a job site at 7 a.m., not in front of a prompt window. Tools require operators. SMBs don't have one to spare.</p>
+
+      <h2>The third category: Agent-Operated Growth</h2>
+      <p>Agents do the labor. A small human team stewards the strategy. You pay only on the outcomes the system moves. The work ships every Friday, in public, on a changelog.</p>
+
+      <blockquote>You're not buying software. You're not renting an agency. You're hiring a growth team that happens to be made of agents.</blockquote>
+
+      <p>This is what we built. It's called Service Ghost. The full essay continues below, with proof and the line in the sand →</p>
+    </article>
+  </div>
+</div>
+
+<!-- ====================== GHL PARTNERS ====================== -->
+<div class="page" id="partners">
+  <div class="shell">
+    <nav class="sitenav">
+      <div class="logo"><span class="brand"><span class="dot"></span>Service Ghost</span></div>
+      <div class="links"><a>Product</a><a>Solutions</a><a>Partners</a><a>Pricing</a></div>
+      <div class="actions"><a class="btn primary">Partner with us</a></div>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">For HighLevel Agencies</span>
+      <h1 class="h1">You ship HighLevel.<br>We ship the <span class="grad">growth engine</span>.</h1>
+      <p class="lede">If you run a GoHighLevel agency, your clients love the CRM, the automation, and the sub-account experience. They also keep asking why the lead flow is flat. Service Ghost is the agent-operated growth team you white-label on top of your HighLevel build — paid on outcomes, billed weekly, shipped Friday.</p>
+      <div class="cta-row" style="justify-content:center"><a class="btn primary lg">Apply to partner →</a><a class="btn ghost lg">See the marketplace app</a></div>
+    </section>
+
+    <section class="section">
+      <h2>Two ways to work together</h2>
+      <div class="cards-2">
+        <div class="price-card">
+          <h3>Wholesale Tier</h3>
+          <p style="color:var(--text-3)">You keep the client. We run the growth.</p>
+          <ul><li>White-labeled growth engine under your brand</li><li>Outcome-based wholesale pricing — you keep the margin</li><li>Plugged into your existing HighLevel sub-accounts</li><li>Friday changelog delivered to your client, branded</li><li>Slack channel with your team</li></ul>
+        </div>
+        <div class="price-card featured">
+          <h3>Marketplace App</h3>
+          <p style="color:var(--text-3)">Install Service Ghost on a single sub-account</p>
+          <ul><li>Service Ghost native in the HighLevel marketplace</li><li>Pulls leads, pushes attribution, fires lifecycle loops</li><li>Wholesale or co-sold via you</li><li>Built on HighLevel API v2 + Agent Studio</li><li>Available Q3 2026</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>The pitch to your existing clients</h2>
+      <div class="callout">
+        <h3>"You're already paying for HighLevel. Now get the growth engine that fills it."</h3>
+        <p>Your clients keep what they love — the CRM, the funnels, the automation. You add the agent layer that runs paid acquisition, content, and lifecycle without a retainer increase. Outcome-billed, so they only feel the cost when bookings move up.</p>
+      </div>
+    </section>
+
+    <div class="callout">
+      <h3>Why HighLevel agencies partner with us</h3>
+      <p>You're great at setup, automation, and customer success inside HighLevel. You're stretched on paid acquisition and content velocity. We close that gap, with no retainer creep, no platform conflict, no churn risk — and you keep the client relationship.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.pageswitch button');
+const pages = document.querySelectorAll('.page');
+buttons.forEach(b => b.addEventListener('click', () => {
+  buttons.forEach(x=>x.classList.remove('active'));
+  pages.forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>

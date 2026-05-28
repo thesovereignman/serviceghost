@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<title>Service Ghost — Marketing Master Strategy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0a0d14;--bg-2:#0f131c;--bg-3:#161b28;--bg-hover:#1e2536;--border:rgba(255,255,255,0.08);--text:#fff;--text-2:rgba(255,255,255,0.72);--text-3:rgba(255,255,255,0.5);--accent:#7c5cff;--accent-2:#22d3ee;--good:#10b981;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -20%,rgba(124,92,255,0.18),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(34,211,238,0.10),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;line-height:1.55;min-height:100vh}
+.container{max-width:1240px;margin:0 auto;padding:48px 28px 96px}
+header.hero{padding:36px 32px;border-radius:20px;background:linear-gradient(180deg,rgba(124,92,255,0.12),rgba(124,92,255,0.02));border:1px solid var(--border);margin-bottom:32px}
+.eyebrow{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+h1{font-size:36px;font-weight:700;margin:0;letter-spacing:-0.02em}
+h2{font-size:22px;font-weight:700;margin:0 0 14px;letter-spacing:-0.01em}
+h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--text-2);font-size:15px;max-width:760px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:var(--text-3);font-size:13px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;padding:6px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px}
+.tab{background:transparent;color:var(--text-2);border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.18s}
+.tab:hover{background:var(--bg-hover);color:var(--text)}
+.tab.active{background:var(--accent);color:#fff;font-weight:600}
+.tab-content{display:none;animation:fade 0.25s ease}
+.tab-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--bg-3);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
+.card.elevated{background:var(--bg-2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:820px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+.stat{background:var(--bg-2);border:1px solid var(--border);padding:18px;border-radius:12px}
+.stat .n{font-size:26px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .l{color:var(--text-3);font-size:12px;margin-top:4px;text-transform:uppercase;letter-spacing:0.06em}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg-3);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:14px;margin:14px 0}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{background:var(--bg-2);font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--bg-hover)}
+ul.clean{margin:0;padding-left:18px;color:var(--text-2)}
+ul.clean li{margin-bottom:8px}
+ul.clean li strong{color:var(--text)}
+.callout{border-left:3px solid var(--accent);padding:14px 18px;background:rgba(124,92,255,0.07);border-radius:8px;color:var(--text-2);margin:14px 0}
+.callout strong{color:var(--text)}
+.chip{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-right:6px;margin-bottom:4px}
+.chip.acq{background:rgba(124,92,255,0.18);color:#c4b5fd}
+.chip.ret{background:rgba(16,185,129,0.18);color:#6ee7b7}
+.chip.brand{background:rgba(34,211,238,0.18);color:#67e8f9}
+.chip.measure{background:rgba(245,158,11,0.18);color:#fbbf24}
+.chip.found{background:rgba(239,68,68,0.18);color:#fca5a5}
+.chip.partner{background:rgba(244,114,182,0.18);color:#fbcfe8}
+.skill-pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;background:rgba(255,255,255,0.06);color:var(--text-2);margin-right:4px;margin-bottom:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.priority{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase}
+.p-now{background:rgba(239,68,68,0.18);color:#fca5a5}
+.p-30{background:rgba(245,158,11,0.18);color:#fbbf24}
+.p-60{background:rgba(34,211,238,0.18);color:#67e8f9}
+.p-90{background:rgba(124,92,255,0.18);color:#c4b5fd}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-3);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <span class="eyebrow">Marketing Master Strategy · Internal Operating Doc</span>
+  <h1>Service Ghost: Agent-Operated Growth Playbook</h1>
+  <p class="sub">The single source of truth for every marketing workstream — what we ship, who owns it, what skill stack powers it, and what number it has to move. Built against the 42-skill marketing library.</p>
+  <div class="meta"><span>v1.0 · May 27, 2026</span><span>·</span><span>Owner: Jason</span><span>·</span><span>Refresh: monthly</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="north">North Star</button>
+  <button class="tab" data-tab="position">Positioning</button>
+  <button class="tab" data-tab="funnel">Funnel & ICP</button>
+  <button class="tab" data-tab="channels">Channel Plan</button>
+  <button class="tab" data-tab="skills">Skill ↔ Workstream Map</button>
+  <button class="tab" data-tab="content">Content Engine</button>
+  <button class="tab" data-tab="calendar">90-Day Calendar</button>
+  <button class="tab" data-tab="kpis">KPIs & Operating Model</button>
+</nav>
+
+<!-- NORTH STAR -->
+<section id="north" class="tab-content active">
+  <div class="card elevated">
+    <h2>North Star</h2>
+    <p class="sub">Become the category-defining company for <strong>Agent-Operated Growth</strong> in the SMB market over the next 24 months.</p>
+    <div class="grid-3" style="margin-top:18px">
+      <div class="stat"><div class="n">3,000</div><div class="l">SMB clients by EOY 2027</div></div>
+      <div class="stat"><div class="n">$50M</div><div class="l">ARR run-rate by EOY 2027</div></div>
+      <div class="stat"><div class="n">#1</div><div class="l">Branded search for "Agent-Operated Growth"</div></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>What "winning" looks like 12 months from now</h3>
+      <ul class="clean">
+        <li><strong>Agent-Operated Growth</strong> is a phrase one analyst (G2 / Forrester / Gartner adjacent) uses unprompted.</li>
+        <li><strong>1,200 clients</strong>, 80% from home services + local services.</li>
+        <li><strong>50+ HighLevel agencies</strong> active on wholesale tier.</li>
+        <li><strong>30+ home-services case studies</strong> published with named customers.</li>
+        <li><strong>Weekly changelog</strong> has 8,000+ subscribers and is referenced by competitors.</li>
+        <li><strong>Founder voice (Jason)</strong> has 25,000+ LinkedIn followers as the face of the category.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What we are explicitly not doing</h3>
+      <ul class="clean">
+        <li>No enterprise / mid-market expansion this year. SMB only.</li>
+        <li>No horizontal positioning. "Agency for everyone" is the loss state.</li>
+        <li>No retainer-only product. Outcome billing is the moat.</li>
+        <li>No paid social brand campaigns. Owned and earned distribution first.</li>
+        <li>No 12-month contracts. 30-day notice is on-brand.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><strong>One sentence to repeat in every meeting:</strong> "We're building the third category — not an agency, not a tool. Every decision either plants the flag or dilutes it."</div>
+</section>
+
+<!-- POSITIONING -->
+<section id="position" class="tab-content">
+  <div class="card elevated">
+    <h2>Positioning Statement</h2>
+    <p class="sub">For SMB owners who are losing money to misaligned marketing partners, Service Ghost is the agent-operated growth team that ships every Friday and bills only on outcomes — because the retainer is the bug, not the feature.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Category</h3>
+      <p style="color:var(--text-2)"><strong>Agent-Operated Growth</strong> — the third category alongside "agency" and "AI tool." Defended by: AI-native labor model, done-for-you delivery, outcome billing, unified compounding stack, weekly shipping cadence, public changelog.</p>
+    </div>
+    <div class="card">
+      <h3>POV (one sentence)</h3>
+      <p style="color:var(--text-2)">The marketing agency is unbundling, AI tools require operators SMBs don't have, and outcome-billed agent operations is the only honest model that aligns the SMB's bank account with the vendor's invoice.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Five public pillars (every piece of content maps to one)</h3>
+    <table>
+      <thead><tr><th>#</th><th>Pillar</th><th>Anchor message</th><th>Proof asset</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>The retainer is broken</strong></td><td>Agencies bill the same in best and worst month. Outcome alignment is the only honest pricing.</td><td>Pricing page mechanics + manifesto</td></tr>
+        <tr><td>2</td><td><strong>Tools require operators</strong></td><td>SMBs don't have an extra hour to drive AI. Done-for-you is the only viable consumption model.</td><td>"We replaced our paid-ads agency with 4 prompts" post</td></tr>
+        <tr><td>3</td><td><strong>Ship every Friday</strong></td><td>Quarterly campaigns die. Weekly compounding wins.</td><td>The public changelog itself</td></tr>
+        <tr><td>4</td><td><strong>One number > six dashboards</strong></td><td>Attribution Lens collapses every channel into cost-per-booked-job.</td><td>Pinecrest case study, product page</td></tr>
+        <tr><td>5</td><td><strong>SMBs deserve agent-grade operators</strong></td><td>Enterprise has had operational AI for 3 years. SMBs are next, and they're underserved.</td><td>State of Agent-Operated Growth report (H2 2026)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout"><strong>Skill:</strong> <span class="skill-pill">marketing-master</span> <span class="skill-pill">growth-playbook</span> <span class="skill-pill">marketing-psychology</span> — all three feed positioning. Use marketing-master for category design, growth-playbook for revenue ladder, marketing-psychology for narrative framing.</div>
+</section>
+
+<!-- FUNNEL & ICP -->
+<section id="funnel" class="tab-content">
+  <div class="card elevated">
+    <h2>Ideal Customer Profile</h2>
+    <div class="grid-3" style="margin-top:18px">
+      <div class="stat"><div class="n">Tier 1</div><div class="l">Home services (HVAC, plumbing, electrical, roofing)</div></div>
+      <div class="stat"><div class="n">Tier 2</div><div class="l">Local services (med spa, dental, fitness)</div></div>
+      <div class="stat"><div class="n">Tier 3</div><div class="l">Restaurants, eCommerce, franchises</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Tier 1 ICP (focus 80% of attention)</h3>
+      <ul class="clean">
+        <li><strong>Vertical:</strong> HVAC, plumbing, roofing, electrical</li>
+        <li><strong>Size:</strong> $1M–$15M annual revenue, 5–80 trucks</li>
+        <li><strong>Geo:</strong> US metros 250k–2M population</li>
+        <li><strong>Pain:</strong> currently pays Scorpion / Hibu / regional agency $2k–$10k/mo, flat lead flow 12+ months</li>
+        <li><strong>Buyer:</strong> owner-operator, 35–60, kids in the business</li>
+        <li><strong>Stack:</strong> ServiceTitan, Housecall Pro, Jobber, or HighLevel CRM</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Disqualifiers</h3>
+      <ul class="clean">
+        <li>Under $500k revenue (won't survive performance ramp)</li>
+        <li>No CRM / no booking system (no signal to attribute against)</li>
+        <li>Pure B2B services (we don't have the playbook yet)</li>
+        <li>Owner who insists on owning Meta ad account "for control" (incompatible)</li>
+        <li>Multi-state franchise with legal RFP process (not yet — needs enterprise motion)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Funnel — TOFU / MOFU / BOFU mapped to skills</h3>
+    <table>
+      <thead><tr><th>Stage</th><th>Job to be done</th><th>Assets</th><th>Skills</th><th>KPI</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip acq">TOFU</span></td><td>Educate the buyer on the new category</td><td>Manifesto, blog posts, founder LinkedIn, podcast tour, State of Agent-Operated Growth report</td><td><span class="skill-pill">content-strategy</span><span class="skill-pill">copywriting</span><span class="skill-pill">ai-seo</span><span class="skill-pill">social</span></td><td>Branded search lift, organic blog traffic, LinkedIn impressions</td></tr>
+        <tr><td><span class="chip acq">TOFU</span></td><td>Get found by SMBs searching solutions</td><td>Programmatic SEO city + vertical pages, comparison vs pages, schema markup</td><td><span class="skill-pill">programmatic-seo</span><span class="skill-pill">competitors</span><span class="skill-pill">schema</span><span class="skill-pill">seo-audit</span></td><td>Non-branded organic, top-3 rankings for "vs Scorpion" etc.</td></tr>
+        <tr><td><span class="chip acq">TOFU</span></td><td>Earn backlinks + trust signals</td><td>Directory submissions (MCP registry, SaaS dirs, vertical dirs), co-marketing with HighLevel agencies, free tools</td><td><span class="skill-pill">directory-submissions</span><span class="skill-pill">co-marketing</span><span class="skill-pill">free-tools</span></td><td>Referring domains, DR, partner-sourced demos</td></tr>
+        <tr><td><span class="chip ret">MOFU</span></td><td>Capture intent at decision moment</td><td>Pricing page, comparison pages, case study hub, ROI calculator, exit popups</td><td><span class="skill-pill">cro</span><span class="skill-pill">copy-editing</span><span class="skill-pill">popups</span><span class="skill-pill">lead-magnets</span></td><td>Demo bookings, MQL → SQL rate</td></tr>
+        <tr><td><span class="chip ret">MOFU</span></td><td>Nurture warm but undecided leads</td><td>Email drip after demo no-show, lifecycle SMS for warm leads, retargeting</td><td><span class="skill-pill">emails</span><span class="skill-pill">sms</span><span class="skill-pill">ads</span><span class="skill-pill">ad-creative</span></td><td>Demo→close, time-to-close</td></tr>
+        <tr><td><span class="chip brand">BOFU</span></td><td>Convert demo to signed</td><td>Sales decks, ROI mockup, customer references, parallel-test offer, signup flow</td><td><span class="skill-pill">sales-enablement</span><span class="skill-pill">signup</span><span class="skill-pill">customer-research</span></td><td>Close rate, ACV</td></tr>
+        <tr><td><span class="chip ret">RETAIN</span></td><td>Activate fast, retain, expand</td><td>Onboarding flow, week-1 setup playbook, churn-prevention triggers, referrals program</td><td><span class="skill-pill">onboarding</span><span class="skill-pill">churn-prevention</span><span class="skill-pill">referrals</span><span class="skill-pill">community-marketing</span></td><td>Week-1 activation, 90-day retention, NRR</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CHANNEL PLAN -->
+<section id="channels" class="tab-content">
+  <div class="card elevated">
+    <h2>Channel Mix (where the demand comes from)</h2>
+    <p class="sub">Owned and earned first. Paid amplifies what's working. No paid spend on cold awareness until pillar content has 6 months of compounding behind it.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Owned</h3>
+      <ul class="clean">
+        <li><strong>Manifesto + blog:</strong> 1 pillar post / month, 4 supporting posts / month</li>
+        <li><strong>Friday changelog:</strong> ship every Friday no exceptions</li>
+        <li><strong>Programmatic SEO:</strong> city × vertical pages (300+ within 90 days)</li>
+        <li><strong>Comparison pages:</strong> vs Scorpion, Thryv, Hibu, GHL agencies, AI tools, lead aggregators</li>
+        <li><strong>Free tools:</strong> Outcome-billing calculator, Cost-per-booked-job benchmark tool, GHL ROI estimator</li>
+        <li><strong>Lead magnets:</strong> "State of Agent-Operated Growth H2 2026" report, HVAC marketing playbook PDF</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Earned</h3>
+      <ul class="clean">
+        <li><strong>Founder LinkedIn (Jason):</strong> 4 posts / week — pillar essays + field notes + customer wins</li>
+        <li><strong>Podcast tour:</strong> 2 podcasts / month on SMB-operator shows (not marketing podcasts)</li>
+        <li><strong>Conference talks:</strong> 1 per quarter at vertical conferences (Service World Expo, HVAC Comfortech, AHR Expo)</li>
+        <li><strong>Press / analyst:</strong> coined-in-print strategy with one G2 / Forrester adjacent analyst</li>
+        <li><strong>Customer community:</strong> private Slack for SG operators + GHL partner channel</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Partner</h3>
+      <ul class="clean">
+        <li><strong>HighLevel wholesale tier:</strong> 50 active partners by EOY</li>
+        <li><strong>HighLevel marketplace app:</strong> ship Q3 2026</li>
+        <li><strong>Vertical software co-marketing:</strong> ServiceTitan, Housecall Pro, Jobber integrations + co-webinars</li>
+        <li><strong>Referrals:</strong> 15% revenue share for first 12 months on referred clients</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Paid (later — once owned compounds)</h3>
+      <ul class="clean">
+        <li><strong>Brand search defense:</strong> bid on "Service Ghost" + competitor brand terms (from month 1)</li>
+        <li><strong>Retargeting:</strong> blog visitor + demo no-show retargeting (from month 2)</li>
+        <li><strong>LinkedIn thought leadership ads:</strong> amplify top-performing Jason posts (from month 3)</li>
+        <li><strong>YouTube founder-led video:</strong> manifesto talk + customer interviews (month 4+)</li>
+        <li><strong>No cold paid social brand spend before month 6.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Skill stack for channels:</strong> <span class="skill-pill">ads</span><span class="skill-pill">ad-creative</span><span class="skill-pill">social</span><span class="skill-pill">cold-email</span><span class="skill-pill">prospecting</span><span class="skill-pill">community-marketing</span><span class="skill-pill">co-marketing</span><span class="skill-pill">referrals</span><span class="skill-pill">video</span></div>
+</section>
+
+<!-- SKILL MAP -->
+<section id="skills" class="tab-content">
+  <div class="card elevated">
+    <h2>Skill ↔ Workstream Map</h2>
+    <p class="sub">Every one of the 42 installed marketing skills is mapped to a Service Ghost workstream — or flagged as not yet active. This is the operating manual: when a workstream lights up, the assigned skill is the first thing the operator reaches for.</p>
+  </div>
+
+  <div class="card">
+    <h3>Skill assignments (all 42)</h3>
+    <table>
+      <thead><tr><th>Skill</th><th>Workstream</th><th>Priority</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td><span class="skill-pill">marketing-master</span></td><td>Positioning, category design, manifesto, sales decks</td><td><span class="priority p-now">Now</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">growth-playbook</span></td><td>Revenue ladder, monthly revenue plan, six-pillar audit</td><td><span class="priority p-now">Now</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">marketing-psychology</span></td><td>Pricing page framing, manifesto narrative, ad creative angles</td><td><span class="priority p-now">Now</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">copywriting</span></td><td>Homepage, pricing, product pages, manifesto</td><td><span class="priority p-now">Now</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">copy-editing</span></td><td>Friday changelog sweep, post-launch copy refresh</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">content-strategy</span></td><td>Editorial calendar, topic clusters around 5 pillars</td><td><span class="priority p-now">Now</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">marketing-ideas</span></td><td>Monthly brainstorm, unblocking stuck channels</td><td><span class="priority p-30">30d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">product-marketing</span></td><td>Six-product positioning, integration messaging</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">customer-research</span></td><td>Win/loss interviews, JTBD on home-services owners, G2/Reddit mining of Scorpion + GHL agency complaints</td><td><span class="priority p-30">30d</span></td><td>Jason + ops</td></tr>
+        <tr><td><span class="skill-pill">competitor-profiling</span></td><td>Quarterly profile refresh for Scorpion, Thryv, Hibu, top 3 GHL agencies</td><td><span class="priority p-60">60d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">competitors</span></td><td>Comparison pages: vs Scorpion, Thryv, Hibu, Your Agency, GHL reseller</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">pricing</span></td><td>Outcome-billing mechanics explainer, plan tier review quarterly</td><td><span class="priority p-now">Now</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">cro</span></td><td>Homepage, pricing, demo page conversion sweeps every 30d</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">popups</span></td><td>Exit-intent on pricing, lead magnet capture on blog</td><td><span class="priority p-60">60d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">signup</span></td><td>Demo booking flow + post-call qualification</td><td><span class="priority p-60">60d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">onboarding</span></td><td>Week-1 client setup playbook + agent activation</td><td><span class="priority p-60">60d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">paywalls</span></td><td>Self-serve plan upgrade screens once self-serve ships</td><td><span class="priority p-90">90d+</span></td><td>Product</td></tr>
+        <tr><td><span class="skill-pill">launch</span></td><td>Category launch + Q3 marketplace app launch + State report launch</td><td><span class="priority p-30">30d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">churn-prevention</span></td><td>Cancellation flow, save offer, dunning for client side</td><td><span class="priority p-90">90d+</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">referrals</span></td><td>15% rev-share referral program for clients + GHL agencies</td><td><span class="priority p-60">60d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">co-marketing</span></td><td>ServiceTitan, Housecall Pro, Jobber, HighLevel joint webinars</td><td><span class="priority p-60">60d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">community-marketing</span></td><td>SG Operators private Slack + GHL Partners channel</td><td><span class="priority p-60">60d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">directory-submissions</span></td><td>SaaS directories, MCP registry, vertical home-services dirs</td><td><span class="priority p-30">30d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">lead-magnets</span></td><td>State of Agent-Operated Growth report, HVAC marketing playbook PDF</td><td><span class="priority p-30">30d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">free-tools</span></td><td>Outcome-billing calculator, cost-per-booked-job benchmark, GHL ROI estimator</td><td><span class="priority p-60">60d</span></td><td>Eng</td></tr>
+        <tr><td><span class="skill-pill">ads</span></td><td>Brand defense + retargeting + LinkedIn TL ads</td><td><span class="priority p-30">30d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">ad-creative</span></td><td>Bulk LinkedIn ad copy + retargeting variations</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">emails</span></td><td>Demo no-show drip, partner nurture, monthly investor-style update</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">sms</span></td><td>Warm lead booking nudge, partner alert when client adds product</td><td><span class="priority p-60">60d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">cold-email</span></td><td>Outbound to GHL agencies for wholesale tier recruitment</td><td><span class="priority p-30">30d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">prospecting</span></td><td>Build list of top 200 GHL agencies + top 500 HVAC operators in target metros</td><td><span class="priority p-30">30d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">seo-audit</span></td><td>Quarterly audit on serviceghost.co</td><td><span class="priority p-30">30d</span></td><td>Ops</td></tr>
+        <tr><td><span class="skill-pill">ai-seo</span></td><td>Optimize all pillar content for AI citation (ChatGPT, Perplexity, Google AI Overviews)</td><td><span class="priority p-30">30d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">programmatic-seo</span></td><td>City × vertical pages — 300+ pages within 90 days</td><td><span class="priority p-60">60d</span></td><td>Eng + brand voice</td></tr>
+        <tr><td><span class="skill-pill">schema</span></td><td>JSON-LD on case studies, pricing, FAQs, comparison pages</td><td><span class="priority p-30">30d</span></td><td>Eng</td></tr>
+        <tr><td><span class="skill-pill">site-architecture</span></td><td>Sitemap + nav redesign aligned to mockup v1</td><td><span class="priority p-now">Now</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">analytics</span></td><td>GA4 + GTM + UTM convention + funnel events for the new site</td><td><span class="priority p-30">30d</span></td><td>Eng</td></tr>
+        <tr><td><span class="skill-pill">ab-testing</span></td><td>Homepage H1 test (Agent-Operated Growth vs current), pricing CTA test</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">sales-enablement</span></td><td>Sales deck, ROI mockup, parallel-test one-pager, GHL partner deck</td><td><span class="priority p-30">30d</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">social</span></td><td>Jason LinkedIn editorial calendar + Friday changelog social repurpose</td><td><span class="priority p-now">Now</span></td><td>Jason</td></tr>
+        <tr><td><span class="skill-pill">video</span></td><td>Manifesto talk video + 60s customer interviews</td><td><span class="priority p-60">60d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">image</span></td><td>OG images, hero illustrations, blog graphics, social cards</td><td><span class="priority p-30">30d</span></td><td>Brand voice</td></tr>
+        <tr><td><span class="skill-pill">revops</span></td><td>Lead scoring, MQL/SQL definitions, demo→close pipeline</td><td><span class="priority p-60">60d</span></td><td>Ops</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout"><strong>One skill is NOT in the active stack:</strong> <span class="skill-pill">aso</span> (App Store Optimization) — Service Ghost has no consumer mobile app. Will activate if/when the mobile dashboard ships.</div>
+</section>
+
+<!-- CONTENT ENGINE -->
+<section id="content" class="tab-content">
+  <div class="card elevated">
+    <h2>Content Engine — what gets shipped weekly</h2>
+    <p class="sub">A repeatable weekly content rhythm, mapped to the 5 pillars. Every piece either lives on serviceghost.co or on Jason's LinkedIn.</p>
+  </div>
+
+  <div class="card">
+    <h3>Weekly cadence (every week, no exceptions)</h3>
+    <table>
+      <thead><tr><th>Day</th><th>Asset</th><th>Owner</th><th>Pillar</th></tr></thead>
+      <tbody>
+        <tr><td>Monday</td><td>1 LinkedIn post — field note from last week</td><td>Jason</td><td>varies</td></tr>
+        <tr><td>Tuesday</td><td>1 blog post — playbook / teardown</td><td>Brand voice</td><td>varies</td></tr>
+        <tr><td>Tuesday</td><td>1 LinkedIn post — repurpose blog into thread</td><td>Jason</td><td>varies</td></tr>
+        <tr><td>Wednesday</td><td>1 LinkedIn post — pillar essay</td><td>Jason</td><td>1, 2, or 5</td></tr>
+        <tr><td>Thursday</td><td>1 LinkedIn post — customer win / number</td><td>Jason</td><td>4</td></tr>
+        <tr><td>Friday</td><td>📦 Friday Changelog post (blog + email + LinkedIn)</td><td>Brand voice</td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Monthly + quarterly drops</h3>
+    <table>
+      <thead><tr><th>Cadence</th><th>Asset</th><th>Goal</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly</td><td>1 pillar manifesto-grade essay</td><td>Plant a sub-flag in the category</td></tr>
+        <tr><td>Monthly</td><td>1 named case study with metrics</td><td>Stack proof</td></tr>
+        <tr><td>Monthly</td><td>1 podcast appearance</td><td>New audience</td></tr>
+        <tr><td>Quarterly</td><td>State of Agent-Operated Growth report</td><td>Own the category narrative + earn backlinks</td></tr>
+        <tr><td>Quarterly</td><td>Conference talk at a vertical event</td><td>Position Jason as the voice of the category</td></tr>
+        <tr><td>Quarterly</td><td>New free tool launched</td><td>Earn backlinks + capture top-of-funnel leads</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Content backlog — first 12 pieces</h3>
+    <ol style="color:var(--text-2)">
+      <li><strong>Introducing Agent-Operated Growth</strong> (the manifesto — already drafted)</li>
+      <li><strong>Why ROAS is a lying metric for SMBs</strong></li>
+      <li><strong>The 12 emails every local service business should send</strong></li>
+      <li><strong>We replaced our paid-ads agency with 4 prompts</strong></li>
+      <li><strong>Pinecrest Plumbing: the 90-day breakdown</strong> (case study)</li>
+      <li><strong>Service Ghost vs Scorpion: the honest comparison</strong></li>
+      <li><strong>Service Ghost vs your GoHighLevel agency</strong></li>
+      <li><strong>How outcome-billing actually works</strong> (the math, transparent)</li>
+      <li><strong>The retainer is the bug</strong></li>
+      <li><strong>What "ships every Friday" actually means</strong> (operational deep-dive)</li>
+      <li><strong>Three home-services agencies that became Agent-Operated</strong> (partner spotlights)</li>
+      <li><strong>State of Agent-Operated Growth, H2 2026</strong> (long-form report)</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 90 DAY CALENDAR -->
+<section id="calendar" class="tab-content">
+  <div class="card elevated">
+    <h2>90-Day Activation Calendar</h2>
+    <p class="sub">Three sprints, each 30 days. Plant flag → stack proof → own conversation. Everything maps to a skill.</p>
+  </div>
+
+  <div class="card">
+    <h3>Days 1–30 — Plant the flag</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Ship</th><th>Skill</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Publish manifesto post at /manifesto. Pin to site, push to LinkedIn.</td><td><span class="skill-pill">copywriting</span><span class="skill-pill">marketing-master</span></td><td>Jason</td></tr>
+        <tr><td>1</td><td>Homepage H1 + pricing page rewrite live. Old site archived.</td><td><span class="skill-pill">copywriting</span><span class="skill-pill">cro</span></td><td>Brand voice + eng</td></tr>
+        <tr><td>2</td><td>Friday changelog rituals: stand up blog category, email list, LinkedIn template.</td><td><span class="skill-pill">content-strategy</span><span class="skill-pill">social</span></td><td>Brand voice</td></tr>
+        <tr><td>2</td><td>Jason LinkedIn editorial calendar live. First 14 posts queued.</td><td><span class="skill-pill">social</span></td><td>Jason</td></tr>
+        <tr><td>3</td><td>Comparison pages: vs Scorpion, vs Thryv, vs Your Agency, vs Your GHL Reseller.</td><td><span class="skill-pill">competitors</span><span class="skill-pill">copywriting</span></td><td>Brand voice</td></tr>
+        <tr><td>3</td><td>Lead magnet: "The Retainer Is the Bug" 18-page PDF for capture.</td><td><span class="skill-pill">lead-magnets</span></td><td>Jason</td></tr>
+        <tr><td>4</td><td>Sales deck v1 + parallel-test one-pager + GHL partner deck.</td><td><span class="skill-pill">sales-enablement</span></td><td>Jason</td></tr>
+        <tr><td>4</td><td>Schema markup + GA4 + AI-SEO audit on all new pages.</td><td><span class="skill-pill">schema</span><span class="skill-pill">analytics</span><span class="skill-pill">ai-seo</span></td><td>Eng</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Days 31–60 — Stack proof</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Ship</th><th>Skill</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>3 case studies live (Pinecrest + 2 more named home-services).</td><td><span class="skill-pill">customer-research</span><span class="skill-pill">copywriting</span></td><td>Jason + brand voice</td></tr>
+        <tr><td>5</td><td>Outbound to top 100 GHL agencies for wholesale tier interest.</td><td><span class="skill-pill">cold-email</span><span class="skill-pill">prospecting</span></td><td>Jason</td></tr>
+        <tr><td>6</td><td>Email drip + SMS for demo no-shows live. Brand search ads on.</td><td><span class="skill-pill">emails</span><span class="skill-pill">sms</span><span class="skill-pill">ads</span></td><td>Brand voice</td></tr>
+        <tr><td>7</td><td>Referrals program live. 15% rev share for first 12 months.</td><td><span class="skill-pill">referrals</span></td><td>Jason</td></tr>
+        <tr><td>7</td><td>SG Operators private Slack open. Invite first 50 clients.</td><td><span class="skill-pill">community-marketing</span></td><td>Ops</td></tr>
+        <tr><td>8</td><td>Free tool v1 launched: Outcome-Billing Calculator.</td><td><span class="skill-pill">free-tools</span><span class="skill-pill">cro</span></td><td>Eng + brand voice</td></tr>
+        <tr><td>8</td><td>Programmatic SEO: first 50 city × vertical pages live.</td><td><span class="skill-pill">programmatic-seo</span></td><td>Eng</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Days 61–90 — Own the conversation</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Ship</th><th>Skill</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td>9</td><td>State of Agent-Operated Growth H2 2026 report drops. Press push.</td><td><span class="skill-pill">launch</span><span class="skill-pill">copywriting</span><span class="skill-pill">image</span></td><td>Jason + brand voice</td></tr>
+        <tr><td>9</td><td>HighLevel marketplace app v1 ships.</td><td><span class="skill-pill">product-marketing</span><span class="skill-pill">launch</span></td><td>Eng</td></tr>
+        <tr><td>10</td><td>Jason on 3 SMB-operator podcasts.</td><td><span class="skill-pill">social</span></td><td>Jason</td></tr>
+        <tr><td>10</td><td>First A/B test results live: homepage H1, pricing CTA.</td><td><span class="skill-pill">ab-testing</span></td><td>Brand voice</td></tr>
+        <tr><td>11</td><td>Service World Expo / vertical conference talk submitted + accepted.</td><td><span class="skill-pill">marketing-master</span></td><td>Jason</td></tr>
+        <tr><td>12</td><td>Quarterly review. Refresh battlecard, restate strategy, set next 90.</td><td><span class="skill-pill">competitor-profiling</span><span class="skill-pill">marketing-master</span></td><td>Jason</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis" class="tab-content">
+  <div class="card elevated">
+    <h2>KPIs & Operating Model</h2>
+    <p class="sub">What we measure weekly, monthly, quarterly. Every team meeting opens with these numbers.</p>
+  </div>
+
+  <div class="card">
+    <h3>Weekly review (every Friday after changelog ships)</h3>
+    <ul class="clean">
+      <li><strong>Demos booked</strong> (target: 8/week by day 60, 15/week by day 90)</li>
+      <li><strong>Demos held → SAL rate</strong> (target: 60%)</li>
+      <li><strong>SAL → signed rate</strong> (target: 35%)</li>
+      <li><strong>New clients signed</strong></li>
+      <li><strong>Friday changelog shipped</strong> (binary — yes/no, no excuses)</li>
+      <li><strong>Jason LinkedIn impressions</strong></li>
+      <li><strong>New referring domains</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Monthly review</h3>
+    <ul class="clean">
+      <li><strong>MRR add / churn / net new</strong></li>
+      <li><strong>Branded search volume</strong> for "Service Ghost" + "Agent-Operated Growth"</li>
+      <li><strong>Organic blog sessions</strong> + top 10 pages</li>
+      <li><strong>Comparison-page conversion rate</strong></li>
+      <li><strong>HighLevel wholesale partners active</strong></li>
+      <li><strong>Average client week-1 activation score</strong></li>
+      <li><strong>Customer NPS</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Quarterly review</h3>
+    <ul class="clean">
+      <li><strong>Net Revenue Retention</strong></li>
+      <li><strong>Category awareness study</strong> (run a 200-person survey of HVAC owners: have you heard of Agent-Operated Growth?)</li>
+      <li><strong>Top 5 competitor ranking deltas</strong> (vs Scorpion, Thryv, etc on Google)</li>
+      <li><strong>Press / analyst mentions</strong></li>
+      <li><strong>State of Agent-Operated Growth report downloads + leads attributed</strong></li>
+    </ul>
+  </div>
+
+  <div class="callout"><strong>Operating cadence:</strong> Monday standup (15min, blockers), Friday changelog ship (60min, public), Last-Thursday-of-month review (90min, numbers), End-of-quarter offsite (full day, strategy refresh + battlecard update).</div>
+</section>
+
+<footer>Service Ghost Marketing Master Strategy · v1.0 · Refresh monthly</footer>
+</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const contents = document.querySelectorAll('.tab-content');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  contents.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>

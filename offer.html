@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<title>Service Ghost — Offer Architecture: First 100 Customers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0a0d14;--bg-2:#0f131c;--bg-3:#161b28;--bg-hover:#1e2536;--border:rgba(255,255,255,0.08);--text:#fff;--text-2:rgba(255,255,255,0.72);--text-3:rgba(255,255,255,0.5);--accent:#7c5cff;--accent-2:#22d3ee;--good:#10b981;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -20%,rgba(124,92,255,0.18),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(34,211,238,0.10),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;line-height:1.55;min-height:100vh}
+.container{max-width:1240px;margin:0 auto;padding:48px 28px 96px}
+header.hero{padding:36px 32px;border-radius:20px;background:linear-gradient(180deg,rgba(124,92,255,0.12),rgba(124,92,255,0.02));border:1px solid var(--border);margin-bottom:32px}
+.eyebrow{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+h1{font-size:36px;font-weight:700;margin:0;letter-spacing:-0.02em}
+h2{font-size:22px;font-weight:700;margin:0 0 14px;letter-spacing:-0.01em}
+h3{font-size:17px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--text-2);font-size:15px;max-width:760px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:var(--text-3);font-size:13px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;padding:6px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px}
+.tab{background:transparent;color:var(--text-2);border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.18s}
+.tab:hover{background:var(--bg-hover);color:var(--text)}
+.tab.active{background:var(--accent);color:#fff;font-weight:600}
+.tab-content{display:none;animation:fade 0.25s ease}
+.tab-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--bg-3);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
+.card.elevated{background:var(--bg-2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.stat{background:var(--bg-2);border:1px solid var(--border);padding:18px;border-radius:12px}
+.stat .n{font-size:26px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .l{color:var(--text-3);font-size:12px;margin-top:4px;text-transform:uppercase;letter-spacing:0.06em}
+ul.clean{margin:0;padding-left:18px;color:var(--text-2)}
+ul.clean li{margin-bottom:8px}
+ul.clean li strong{color:var(--text)}
+.callout{border-left:3px solid var(--accent);padding:14px 18px;background:rgba(124,92,255,0.07);border-radius:8px;color:var(--text-2);margin:14px 0}
+.callout strong{color:var(--text)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg-3);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:14px;margin:14px 0}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{background:var(--bg-2);font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--bg-hover)}
+.tier{border:1px solid var(--border);border-radius:18px;padding:28px;background:var(--bg-3);position:relative;display:flex;flex-direction:column;height:100%}
+.tier.flag{background:linear-gradient(180deg,rgba(124,92,255,0.10),rgba(124,92,255,0.02));border-color:rgba(124,92,255,0.4)}
+.tier.outcome{background:linear-gradient(180deg,rgba(34,211,238,0.08),rgba(34,211,238,0.02));border-color:rgba(34,211,238,0.3)}
+.tier-name{font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.tier h3{font-size:24px;margin:0 0 8px}
+.tier .price{font-size:38px;font-weight:700;margin:14px 0 4px}
+.tier .price small{font-size:14px;color:var(--text-3);font-weight:400}
+.tier .who{color:var(--accent-2);font-size:13px;margin:6px 0 14px}
+.tier ul{margin:0;padding:0;list-style:none}
+.tier li{padding:8px 0;color:var(--text-2);font-size:14px;display:flex;gap:8px;border-bottom:1px solid var(--border)}
+.tier li:last-child{border-bottom:0}
+.tier li::before{content:"✓";color:var(--good);font-weight:700;flex-shrink:0}
+.tier .commit{margin-top:14px;padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:8px;font-size:13px;color:var(--text-2)}
+.ladder-arrow{text-align:center;color:var(--accent-2);font-size:24px;margin:12px 0}
+.scenario-pill{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;background:rgba(124,92,255,0.18);color:#c4b5fd;margin-right:4px}
+.month-pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;background:rgba(34,211,238,0.15);color:#67e8f9;font-weight:700;letter-spacing:0.04em}
+.script{background:rgba(124,92,255,0.05);border:1px solid rgba(124,92,255,0.2);border-radius:10px;padding:16px;color:var(--text-2);font-size:14px;margin:10px 0;line-height:1.65}
+.script strong{color:var(--text)}
+.script em{color:var(--accent-2);font-style:normal;font-weight:600}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-3);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <span class="eyebrow">Offer Architecture · The Path from 1 to 100 Customers</span>
+  <h1>Service Ghost: Three Tiers, One Ladder, 100 Customers</h1>
+  <p class="sub">A productized three-tier offer designed for AI-native startups. Built around the Mediloop proof point. Tiered so the wedge funds the team and the outcome tier carries the category-of-one positioning.</p>
+  <div class="meta"><span>v1.0 · May 27, 2026</span><span>·</span><span>Owner: Jason</span><span>·</span><span>Target: 100 customers · 12 months</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="reality">Where We Actually Are</button>
+  <button class="tab" data-tab="offer">The Offer Ladder</button>
+  <button class="tab" data-tab="paths">Tier Path & Upgrade</button>
+  <button class="tab" data-tab="math">100-Customer Math</button>
+  <button class="tab" data-tab="gtm">GTM — Where the 100 Come From</button>
+  <button class="tab" data-tab="sales">Sales Motion & Scripts</button>
+  <button class="tab" data-tab="ops">Delivery & Operating Model</button>
+  <button class="tab" data-tab="hormozi">$100M Brain</button>
+  <button class="tab" data-tab="calendar">90-Day Calendar</button>
+</nav>
+
+<!-- REALITY CHECK -->
+<section id="reality" class="tab-content active">
+  <div class="card elevated">
+    <h2>The honest baseline</h2>
+    <p class="sub">Before we plan, name where we are. The offer needs to be calibrated to this reality, not to the aspirational copy on the current site.</p>
+  </div>
+  <div class="grid-3">
+    <div class="stat"><div class="n">1</div><div class="l">Paying customer (Mediloop)</div></div>
+    <div class="stat"><div class="n">$500/mo</div><div class="l">Current ACV · $6k ARR</div></div>
+    <div class="stat"><div class="n">3–5</div><div class="l">Team headcount</div></div>
+  </div>
+  <div class="card">
+    <h3>What we know works (proven, 1 customer)</h3>
+    <ul class="clean">
+      <li><strong>Mediloop bought:</strong> Facebook ads management + 1 weekly video using their animated brand character. $500/mo.</li>
+      <li><strong>Why they bought:</strong> AI-native B2C startup, growth-stage, needed paid + creative without a $10k/mo agency commit.</li>
+      <li><strong>Why we won:</strong> productized, fast, low friction, fit their brand mascot use case, founder-led trust.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>What we DON'T have yet (be honest)</h3>
+    <ul class="clean">
+      <li>No 600 customers — that was site placeholder copy. Remove it.</li>
+      <li>No SOC 2 Type II — don't claim it on the site until it's true.</li>
+      <li>No Pinecrest Plumbing case study — Pinecrest doesn't exist as a customer. Either find a real home-services customer or pull the case.</li>
+      <li>No vertical wedge in home services — that ICP came from the old site footer, not from where customers actually came from.</li>
+      <li>No public changelog yet — start shipping Friday updates publicly from week 1 of this plan.</li>
+    </ul>
+    <div class="callout"><strong>Action this week:</strong> Strip the site of any unsubstantiated stat. Replace with Mediloop logo + one real outcome from your work with them. The category-of-one positioning is real; the proof must be too.</div>
+  </div>
+  <div class="card">
+    <h3>What the Mediloop deal actually tells you about the ICP</h3>
+    <ul class="clean">
+      <li><strong>AI-native, post-launch but pre-mass-scale:</strong> 100k+ users, raising or just raised, needs paid acquisition to grow.</li>
+      <li><strong>Has a brand IP they want to amplify</strong> (Agent Loop character).</li>
+      <li><strong>Won't pay $10k/mo to a traditional agency</strong> — they want productized, fast, scoped.</li>
+      <li><strong>Founder is technical / AI-literate</strong> — comfortable buying from another AI-native company.</li>
+      <li><strong>B2C or PLG motion</strong> — paid + creative is the right wedge.</li>
+    </ul>
+    <div class="callout"><strong>Implication:</strong> The next 99 customers should look like Mediloop. Don't pivot until 30+ customers prove the ICP holds.</div>
+  </div>
+</section>
+
+<!-- THE OFFER -->
+<section id="offer" class="tab-content">
+  <div class="card elevated">
+    <h2>The three-tier ladder</h2>
+    <p class="sub">Each tier is a productized SKU. Buyer self-selects. Upgrades happen on outcomes, not on a sales push.</p>
+  </div>
+
+  <div class="grid-3">
+    <!-- TIER 1 -->
+    <div class="tier">
+      <span class="tier-name">Tier 1 · Entry</span>
+      <h3>The Spark</h3>
+      <div class="price">$500<small>/mo</small></div>
+      <p class="who">For AI-native startups testing paid acquisition. The Mediloop deal.</p>
+      <ul>
+        <li>1 paid channel managed (Meta OR Google), up to $5k/mo ad budget</li>
+        <li>1 branded video per week (AI-generated, your character/mascot)</li>
+        <li>Weekly Friday changelog</li>
+        <li>Async Slack support (24-hr response)</li>
+        <li>Cost-per-X dashboard (Attribution Lens lite)</li>
+        <li>30-day notice, no contract</li>
+      </ul>
+      <div class="commit">Goal: prove value in 30 days, qualify into Growth.</div>
+    </div>
+
+    <!-- TIER 2 -->
+    <div class="tier flag">
+      <span class="tier-name" style="color:#c4b5fd">Tier 2 · Flagship</span>
+      <h3>The Engine</h3>
+      <div class="price">$3,000<small>/mo</small></div>
+      <p class="who">For AI startups with traction, ready to scale acquisition + creative.</p>
+      <ul>
+        <li>Multi-channel paid (Meta + Google, LinkedIn or YouTube optional)</li>
+        <li>Up to $30k/mo managed ad budget</li>
+        <li>4 videos/month + 8 static ad creatives</li>
+        <li>1 landing page CRO sprint per quarter</li>
+        <li>1 lifecycle email sequence per quarter</li>
+        <li>Attribution Lens — full multi-channel attribution</li>
+        <li>Weekly Friday changelog + monthly strategy call</li>
+        <li>Dedicated growth lead (human + agent pod)</li>
+        <li>90-day onboarding commit, then 30-day notice</li>
+      </ul>
+      <div class="commit">Goal: compounding growth, qualify into Outcome.</div>
+    </div>
+
+    <!-- TIER 3 -->
+    <div class="tier outcome">
+      <span class="tier-name" style="color:#67e8f9">Tier 3 · Outcome</span>
+      <h3>Outcome Mode</h3>
+      <div class="price">$5,000+<small>/mo platform</small></div>
+      <p class="who">For proven accounts with stable attribution + clear unit economics.</p>
+      <ul>
+        <li>Everything in The Engine</li>
+        <li><strong>Outcome-based billing on top of platform fee</strong> — $X per qualified signup, booked job, paid customer, or activated account</li>
+        <li>Custom agents built for the specific funnel</li>
+        <li>Biweekly strategy call + dedicated growth team</li>
+        <li>Priority access to new product features</li>
+        <li>Co-marketing — featured in Friday changelog, case studies, conference talks</li>
+        <li>Up to $100k/mo managed ad budget</li>
+        <li>90-day baseline measurement, then outcome billing kicks in</li>
+      </ul>
+      <div class="commit">Goal: the category-defining offer; flagship case studies live here.</div>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Why three tiers, not two or five:</strong> Two doesn't give the buyer a "good / better / best" frame. Five overwhelms early-stage founders. Three lets you say "most customers start with Spark, graduate to Engine, the best graduate to Outcome." That's a clean narrative for sales, marketing, and investors.</div>
+
+  <div class="card">
+    <h3>What's NOT in any tier (intentionally)</h3>
+    <ul class="clean">
+      <li>SEO content, programmatic SEO, blog production. (Hold for v2 — too unpredictable in outcome timing.)</li>
+      <li>Influencer / PR. (Wrong skill, not the moat.)</li>
+      <li>Brand strategy / rebrand work. (Conversion Factory's space — refer it out.)</li>
+      <li>One-off projects without a recurring engagement. (Refer to a freelancer network or VIP Day if you add one later.)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PATHS -->
+<section id="paths" class="tab-content">
+  <div class="card elevated">
+    <h2>The upgrade path is the product</h2>
+    <p class="sub">If every customer stays at $500 forever, you have a content-volume problem. The offer is designed so the customer self-selects into the next tier when ready — and you don't have to "sell up." The outcomes pull them up.</p>
+  </div>
+
+  <div class="card">
+    <h3>Spark → Engine (typical path: 30–90 days)</h3>
+    <p style="color:var(--text-2)">Customer signs at $500. Week 4 review shows the channel is hitting cost-per-target. They want a second channel + more creative. That's Engine.</p>
+    <ul class="clean">
+      <li><strong>Trigger:</strong> CAC stabilizes below target on the first channel. Customer has budget to scale to a second.</li>
+      <li><strong>The conversation:</strong> "You're hitting numbers on Meta. Google is the next $1 you should put down. That requires a second channel + double the creative — that's Engine. Same team, same Friday cadence, more surface area."</li>
+      <li><strong>Conversion rate to plan for:</strong> 50%+ of Spark customers who hit 30-day outcomes should upgrade.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Engine → Outcome Mode (typical path: 90–180 days)</h3>
+    <p style="color:var(--text-2)">Customer has been on Engine 3+ months. Attribution is dialed in, unit economics are stable, ad budget is at $30k+/mo. They want skin in the game on growth.</p>
+    <ul class="clean">
+      <li><strong>Trigger:</strong> ad budget growing, CAC trending down, founder asking "can we pay you on performance?"</li>
+      <li><strong>The conversation:</strong> "We've got 90 days of clean attribution data. You're paying us $3k/mo for execution. Let's restructure: $5k platform that covers our minimum, plus $X per qualified signup above your 90-day baseline. You pay more when growth accelerates. We share the upside."</li>
+      <li><strong>Conversion rate to plan for:</strong> 30%+ of Engine customers at 6 months should graduate to Outcome.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Why you don't sell Outcome Mode cold</h3>
+    <p style="color:var(--text-2)">Outcome billing without 90 days of clean attribution data is a financial death trap for Service Ghost. You'd be betting on a number you can't predict. Outcome is always the upgrade, never the entry. Marketing-wise: <strong>lead with "we offer outcome-based pricing"</strong> (it's the category POV) but operationally: <strong>everyone starts on Spark or Engine</strong>.</p>
+    <div class="callout"><strong>Sales rule:</strong> "Outcome Mode is the upgrade path. Everyone graduates into it once attribution proves the model. We don't offer it on day 1 because we're not in the business of guessing — we're in the business of measuring, then committing."</div>
+  </div>
+</section>
+
+<!-- 100-CUSTOMER MATH -->
+<section id="math" class="tab-content">
+  <div class="card elevated">
+    <h2>The 100-customer math (12 months)</h2>
+    <p class="sub">What 100 customers actually looks like if the ladder works as designed.</p>
+  </div>
+
+  <div class="card">
+    <h3>Customer mix at month 12</h3>
+    <table>
+      <thead><tr><th>Tier</th><th>Count</th><th>ACV/mo</th><th>MRR</th><th>ARR</th></tr></thead>
+      <tbody>
+        <tr><td>Spark ($500)</td><td>60</td><td>$500</td><td>$30,000</td><td>$360,000</td></tr>
+        <tr><td>Engine ($3,000)</td><td>30</td><td>$3,000</td><td>$90,000</td><td>$1,080,000</td></tr>
+        <tr><td>Outcome Mode ($5k base + $3k avg outcome)</td><td>10</td><td>$8,000</td><td>$80,000</td><td>$960,000</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td><strong>—</strong></td><td><strong>$200,000</strong></td><td><strong>$2,400,000</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Acquisition pace required</h3>
+    <ul class="clean">
+      <li><strong>Year 1 total:</strong> 100 new customers</li>
+      <li><strong>Average:</strong> 8–9 new customers per month</li>
+      <li><strong>Realistic ramp:</strong> 2/mo (Q1) → 6/mo (Q2) → 12/mo (Q3) → 14/mo (Q4)</li>
+      <li><strong>Mostly Spark in early months</strong> — wedge converts faster. Engine + Outcome stack later as customers graduate.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>The delivery cost reality check</h3>
+    <table>
+      <thead><tr><th>Tier</th><th>Estimated delivery cost / customer / month</th><th>Gross margin / customer</th></tr></thead>
+      <tbody>
+        <tr><td>Spark ($500)</td><td>$300 (mostly agent + light human review)</td><td>40% — tight</td></tr>
+        <tr><td>Engine ($3,000)</td><td>$1,200 (dedicated lead + agent pod)</td><td>60% — sustainable</td></tr>
+        <tr><td>Outcome ($8k blended)</td><td>$2,500 (full team + custom agents)</td><td>69% — healthy</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Critical:</strong> Spark only works as a wedge if it's truly agent-operated. If you're spending 2 hours of human time per Spark customer per week, the unit economics break. Agents must do 80%+ of Spark delivery.</div>
+  </div>
+
+  <div class="card">
+    <h3>What this implies for the team</h3>
+    <ul class="clean">
+      <li><strong>1 growth lead per ~15 Engine customers</strong> — at 30 Engine customers you need 2 dedicated leads.</li>
+      <li><strong>1 outcome-tier lead per ~5 Outcome customers</strong> — 10 customers = 2 senior leads.</li>
+      <li><strong>Agent infrastructure</strong> needs real investment in months 1–6 to make Spark scale.</li>
+      <li><strong>By month 12:</strong> team probably looks like Jason + 2 growth leads + 1 ops/PM + 1 creative + agent infra. ~5 people.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- GTM -->
+<section id="gtm" class="tab-content">
+  <div class="card elevated">
+    <h2>Where the first 100 customers come from</h2>
+    <p class="sub">AI-native founders don't hang out where blue-collar SMBs do. The acquisition strategy looks completely different from the original site positioning.</p>
+  </div>
+
+  <div class="card">
+    <h3>The five channels (ranked by likely impact, first 100)</h3>
+    <table>
+      <thead><tr><th>#</th><th>Channel</th><th>What it looks like</th><th>Target % of new customers</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Founder-led on X / LinkedIn</strong></td><td>Jason posts the build-in-public story of Service Ghost. Mediloop case study. Numbers, screenshots, real work. AI-native founders live on X.</td><td>40%</td></tr>
+        <tr><td>2</td><td><strong>Targeted outbound to AI startups</strong></td><td>Curated list of recently-funded seed / Series A AI startups (Crunchbase, Product Hunt launches, YC batches, Founders Fund / a16z portfolio). Cold + warm intros.</td><td>25%</td></tr>
+        <tr><td>3</td><td><strong>Customer referrals (Mediloop + every new customer)</strong></td><td>15% rev-share for 12 months on any referred customer. Make it easy + lucrative.</td><td>15%</td></tr>
+        <tr><td>4</td><td><strong>AI tool / infra co-marketing</strong></td><td>Partner with Resend, PostHog, Vercel, OpenAI Startup Program, Anthropic Startup Program, Linear — adjacent vendors selling to the same buyer. Joint webinars, content swaps, directory listings.</td><td>15%</td></tr>
+        <tr><td>5</td><td><strong>Inbound from owned content</strong></td><td>Service Ghost manifesto, blog, free tools, case studies. Compounds slowly — meaningful by month 6.</td><td>5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>The outbound playbook (channel #2 detail)</h3>
+      <ul class="clean">
+        <li><strong>List:</strong> 500 AI startups raised in last 12 months. Source: Crunchbase, Y Combinator, Pitchbook, AI Grant batches, Pioneer/Indie Hackers.</li>
+        <li><strong>Qualifier:</strong> Has shipped a product, has a website, growth-stage (not pre-seed). Bonus signal: has a brand mascot, AI agent product, or animated explainer video.</li>
+        <li><strong>Channels:</strong> Cold email + LinkedIn DM + X DM. Two-touch follow-up.</li>
+        <li><strong>Hook:</strong> 60-second Loom video showing what a Spark engagement would look like for THEIR product specifically. Mediloop is the proof.</li>
+        <li><strong>Goal:</strong> 3 demos/week from outbound by month 3. 1 close/week by month 4.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The partner playbook (channel #4 detail)</h3>
+      <ul class="clean">
+        <li><strong>Tier 1 partners (do this first):</strong> Resend (email infra for AI startups), PostHog (analytics, OSS-friendly), Vercel (the AI startup hosting default), Linear (project mgmt for builders).</li>
+        <li><strong>Tier 2 partners:</strong> OpenAI Startup Program, Anthropic Startup Program, AI Grant alumni network.</li>
+        <li><strong>The pitch to them:</strong> "Your customers ask you how to grow. We're the only growth team built for AI-native founders. Refer to us and we'll run a Friday-changelog co-marketing slot for your portfolio."</li>
+        <li><strong>What they get:</strong> branded mention, customer attribution, optional rev-share.</li>
+        <li><strong>Asset:</strong> partner one-pager + a Notion or Mintlify hub for partner resources.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>What we are NOT doing for first 100</h3>
+    <ul class="clean">
+      <li><strong>No paid acquisition for Service Ghost itself.</strong> Brand defense only. Spend the dollars on the team and creative.</li>
+      <li><strong>No conference sponsorships</strong> until month 9. Maybe a speaking slot if cheap/free.</li>
+      <li><strong>No SEO sprint.</strong> Compound asset for 2027, not 2026.</li>
+      <li><strong>No general agency directory listings</strong> (Clutch, Sortlist). Wrong buyers.</li>
+      <li><strong>No GoHighLevel marketplace play yet</strong> — that's for the home-services pivot if/when it happens. Different ICP.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SALES -->
+<section id="sales" class="tab-content">
+  <div class="card elevated">
+    <h2>Sales motion — fast, founder-led, productized</h2>
+    <p class="sub">At this stage, Jason runs all sales. Discovery + demo + close in one 30-minute call. No SDR, no SAL/SQL stages, no pipeline theater. The offer is productized enough to be self-evident.</p>
+  </div>
+
+  <div class="card">
+    <h3>The single-call sales flow</h3>
+    <table>
+      <thead><tr><th>Minute</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>0–3</td><td>Intro. "Tell me what you're building and where growth is stuck."</td></tr>
+        <tr><td>3–10</td><td>Discovery. Three questions: (1) What's your current acquisition channel? (2) What's your monthly ad spend / target? (3) Do you have a brand mascot / character / brand IP you want to amplify?</td></tr>
+        <tr><td>10–18</td><td>Walk through the Mediloop work. Show the videos. Show the dashboard. Show the Friday changelog.</td></tr>
+        <tr><td>18–24</td><td>Recommend a tier. 80% land on Spark. 15% on Engine if they already have channels running. Outcome is graduation, not entry — name it but don't sell it.</td></tr>
+        <tr><td>24–28</td><td>Close. "We can start next Monday. I need 48 hours to spin up your agent pod. Want me to send the agreement?"</td></tr>
+        <tr><td>28–30</td><td>Logistics: Stripe link, kickoff call scheduled for Thursday, Slack channel created.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Talk track — "We're already trying [Jasper / Adcreative / a freelancer]"</h3>
+    <div class="script">"Totally fair — those tools are real businesses. The difference: <em>tools require you to be the operator</em>. Your team is shipping product. We do the work. <strong>You touch nothing</strong> except the Friday changelog email. If you ever want to bring it in-house, you'll have 90 days of attribution data, all the ad accounts, and all the creative — yours, not locked behind our login."</div>
+  </div>
+
+  <div class="card">
+    <h3>Talk track — "What if it doesn't work?"</h3>
+    <div class="script">"30-day notice. No contract. If month 1 doesn't move the needle on the metric we agreed to, you cancel. <strong>We've designed the pricing so you can.</strong> The reason the next-tier offer is outcome-billed is because we believe the system works — but we don't ask you to believe that until you've seen it for 30 days."</div>
+  </div>
+
+  <div class="card">
+    <h3>Talk track — "Can we do outcome billing from day one?"</h3>
+    <div class="script">"Love that you want skin in the game on us. <strong>The answer is no, and here's why</strong>: we need 30–90 days of clean attribution before outcome pricing is fair to either of us. If we structure it on day 1, we're both guessing. Run Spark or Engine for a quarter, then we'll restructure on real numbers. Most of our outcome customers came through this exact path."</div>
+  </div>
+
+  <div class="card">
+    <h3>Talk track — "Pinecrest Plumbing was a fake case study"</h3>
+    <div class="script">"You're right to ask. The site you saw had aspirational copy from an earlier phase. <strong>We're rebuilding it now around real customers</strong> — Mediloop is our anchor, and we'll publish every new customer we ship with permission. If you want to be in the next batch, we'll comp 25% of month one in exchange for a case study at month four."</div>
+  </div>
+
+  <div class="card">
+    <h3>The "Founding 100" frame (use sparingly, only on first 30)</h3>
+    <p style="color:var(--text-2)">For early customers, position them as <strong>Founding 100</strong>: get a permanent 15% discount on Spark/Engine for the life of the account, in exchange for being a public case study at month 4 and providing a testimonial. This converts price-sensitive founders, locks in early proof, and creates a tier of public advocates.</p>
+  </div>
+</section>
+
+<!-- OPS -->
+<section id="ops" class="tab-content">
+  <div class="card elevated">
+    <h2>Delivery model — how each tier actually runs</h2>
+    <p class="sub">The unit economics only work if delivery is productized. Each tier has a fixed weekly rhythm and a fixed asset count. No bespoke work without a tier upgrade.</p>
+  </div>
+
+  <div class="card">
+    <h3>Week 1 — every new customer (any tier)</h3>
+    <ul class="clean">
+      <li><strong>Day 1 (Mon):</strong> Kickoff call (30 min). Access exchange (Meta, Google, Stripe, analytics). Brand brief upload.</li>
+      <li><strong>Day 2:</strong> Account audit. Set baseline metric. Wire Attribution Lens.</li>
+      <li><strong>Day 3:</strong> Agent pod spun up for account. First 4 ad creatives drafted.</li>
+      <li><strong>Day 4 (Thu):</strong> Creatives approved (async, 2-hour SLA on customer approval). Ads live.</li>
+      <li><strong>Day 5 (Fri):</strong> First Friday changelog. Customer is in the public proof.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Spark weekly rhythm</h3>
+    <ul class="clean">
+      <li><strong>Mon:</strong> Agent reviews weekend ad performance. Kill bottom 20% of creatives.</li>
+      <li><strong>Tue:</strong> 1 new video generated using customer's brand character.</li>
+      <li><strong>Wed:</strong> Human review of new creative + tweaks. Customer notification.</li>
+      <li><strong>Thu:</strong> New video + 2 ad variations live.</li>
+      <li><strong>Fri:</strong> Friday changelog. Numbers vs. baseline. Next week's plan.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Engine weekly rhythm</h3>
+    <p style="color:var(--text-2)">Spark rhythm plus: dedicated growth lead runs Monday standup with customer. Multi-channel optimization. Landing page experiments queued. Lifecycle email triggers monitored. Monthly call.</p>
+  </div>
+
+  <div class="card">
+    <h3>Outcome Mode weekly rhythm</h3>
+    <p style="color:var(--text-2)">Engine rhythm plus: custom agents tuned to customer's funnel. Biweekly strategy. Quarterly attribution + outcome reconciliation (this is where outcome billing settles up).</p>
+  </div>
+
+  <div class="card">
+    <h3>The agent vs. human boundary (be ruthless about this)</h3>
+    <table>
+      <thead><tr><th>Task</th><th>Agent</th><th>Human</th></tr></thead>
+      <tbody>
+        <tr><td>Daily ad performance check + bid adjustments</td><td>✅</td><td></td></tr>
+        <tr><td>Creative variation generation (video + static)</td><td>✅</td><td></td></tr>
+        <tr><td>Landing page draft + variant suggestions</td><td>✅</td><td></td></tr>
+        <tr><td>Attribution data joins</td><td>✅</td><td></td></tr>
+        <tr><td>Lifecycle email draft + trigger setup</td><td>✅</td><td></td></tr>
+        <tr><td>Weekly changelog draft</td><td>✅</td><td>Review only</td></tr>
+        <tr><td>Strategic call with customer</td><td></td><td>✅</td></tr>
+        <tr><td>Account audit + diagnostic</td><td>Draft</td><td>Final ✅</td></tr>
+        <tr><td>Brand-sensitive creative approval</td><td>Draft</td><td>Final ✅</td></tr>
+        <tr><td>Outcome pricing negotiation</td><td></td><td>✅ (Jason)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="hormozi" class="tab-content">
+  <div class="card elevated" style="background:linear-gradient(135deg,rgba(124,92,255,0.12),rgba(34,211,238,0.06));border:1px solid rgba(124,92,255,0.35)">
+    <span class="eyebrow">$100M Offers + $100M Leads · Applied</span>
+    <h2 style="font-size:26px">Run the offer through the Hormozi brain</h2>
+    <p class="sub">Hormozi's frameworks were built for exactly this stage — 1 to 100 customers, productized, recurring, founder-led. Below: the three tiers run through the Value Equation, Grand Slam construction, bonus stack, quad guarantees, scarcity/urgency, MAGIC naming, and the four core lead channels.</p>
+  </div>
+
+  <!-- VALUE EQUATION -->
+  <div class="card">
+    <h2>1 · The Value Equation per tier</h2>
+    <p class="sub" style="margin-bottom:14px">Hormozi: <strong>Value = (Dream Outcome × Perceived Likelihood) ÷ (Time Delay × Effort &amp; Sacrifice)</strong>. Increase the numerator, shrink the denominator. Score each tier 1–10 on each variable.</p>
+    <table>
+      <thead><tr><th>Variable</th><th>Spark ($500)</th><th>Engine ($3,000)</th><th>Outcome ($5k+)</th><th>How we increase it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dream Outcome</strong></td><td>7 — "growth without hiring"</td><td>9 — "compounding system"</td><td>10 — "I only pay when I grow"</td><td>Name the specific outcome per ICP: "100 qualified AI signups/mo" not "growth"</td></tr>
+        <tr><td><strong>Perceived Likelihood</strong></td><td>6 — 1 case (Mediloop)</td><td>5 — no case yet</td><td>4 — no case yet</td><td>Ship case studies fast. Stack proof. Use Mediloop video front-and-center.</td></tr>
+        <tr><td><strong>Time Delay</strong> (lower = better)</td><td>3 — week 1 ads live</td><td>5 — 30 days to baseline</td><td>7 — 90 days for outcome</td><td>Promise "ads live within 7 days or month 1 is free." Compress time-to-first-value.</td></tr>
+        <tr><td><strong>Effort &amp; Sacrifice</strong> (lower = better)</td><td>2 — kickoff + brand brief</td><td>3 — same + monthly call</td><td>4 — biweekly + data handoff</td><td>Productize onboarding to under 90 minutes of customer time week 1.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Biggest lever right now:</strong> Perceived Likelihood. Score 5/10 across all tiers because we have one case. Every additional named case study raises this number directly. <strong>Action:</strong> ship 3 case studies in first 60 days (use Founding-100 discount to buy them).</div>
+  </div>
+
+  <!-- GRAND SLAM OFFER -->
+  <div class="card">
+    <h2>2 · Grand Slam Offer construction</h2>
+    <p class="sub" style="margin-bottom:14px">Hormozi: a Grand Slam Offer is one people <em>feel stupid saying no to</em>. Built from: (1) the core service, (2) bonuses worth more than the price, (3) scarcity, (4) urgency, (5) guarantees, (6) naming.</p>
+
+    <h3 style="margin-top:18px">The Grand Slam version of "The Engine" ($3,000/mo)</h3>
+    <table>
+      <thead><tr><th>Element</th><th>Stated value</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Core: Multi-channel paid ads management (Meta + Google + optional 3rd)</td><td>$3,500/mo equivalent agency cost</td><td>Anchor</td></tr>
+        <tr><td>4 brand-character videos / month (AI-generated)</td><td>$2,000/mo equivalent</td><td>The Mediloop-proven asset</td></tr>
+        <tr><td>8 static ad creatives / month</td><td>$1,200/mo equivalent</td><td>Tested + iterated</td></tr>
+        <tr><td>Attribution Lens dashboard (multi-channel)</td><td>$500/mo equivalent</td><td>Replaces 3+ tools</td></tr>
+        <tr><td>Quarterly landing page CRO sprint</td><td>$3,000 / quarter</td><td>One conversion lift per quarter</td></tr>
+        <tr><td>Quarterly lifecycle email sequence build</td><td>$2,000 / quarter</td><td>Email is the highest-ROI channel they're not running</td></tr>
+        <tr><td><strong>BONUS 1:</strong> Founding 100 — lifetime 15% discount</td><td>$540/mo locked in for life of account</td><td>Reciprocity + locks customer</td></tr>
+        <tr><td><strong>BONUS 2:</strong> Free Service Ghost AI-SEO Audit (one-time)</td><td>$1,000 one-time</td><td>Lifts perceived value, takes 1 hr</td></tr>
+        <tr><td><strong>BONUS 3:</strong> Slack channel with Jason — direct line during business hours</td><td>$2,500/mo equivalent (founder access)</td><td>Costs nothing, signals premium</td></tr>
+        <tr><td><strong>BONUS 4:</strong> Public co-marketing slot in Friday Changelog (with permission)</td><td>$500/mo equivalent in exposure</td><td>You get a case study, they get distribution</td></tr>
+        <tr><td><strong>BONUS 5:</strong> Brand character starter pack (3 hero animations + style guide)</td><td>$2,000 one-time</td><td>Hits the Mediloop-style sweet spot</td></tr>
+        <tr><td><strong>Stated stack value</strong></td><td><strong>$15,000+ in month 1 / $7,200+/mo ongoing</strong></td><td>Hormozi rule: stated value &gt; 10× price</td></tr>
+        <tr><td><strong>Price</strong></td><td><strong>$3,000/mo</strong></td><td>2.4× value-to-price ratio is wrong; we want 10×</td></tr>
+        <tr><td><strong>Real price after Founding 100 discount</strong></td><td><strong>$2,550/mo</strong></td><td>Now ~6× value-to-price — still under 10× target</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Hormozi fix to hit 10× ratio:</strong> Either (a) drop Engine to $1,500/mo (kills margin) or (b) add 2 more bonuses worth $3k+. Recommendation: add "First-month attribution sprint" ($2,500 value, 1 week of senior attention) + "AI-Agent Playbook PDF" ($500 value, already exists internally). New ratio: ~10×. Now the price feels stupid to refuse.</div>
+  </div>
+
+  <!-- GUARANTEES -->
+  <div class="card">
+    <h2>3 · The Quad Guarantee stack</h2>
+    <p class="sub" style="margin-bottom:14px">Hormozi: stack <strong>unconditional</strong>, <strong>conditional</strong>, <strong>anti-guarantee</strong>, and <strong>implied</strong> guarantees. One alone is weak. Together they remove every reasonable risk.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Unconditional — "The Friday Guarantee"</h3>
+        <p style="color:var(--text-2);font-size:14px">If we miss a single Friday changelog ship in your first 90 days, that month is free. No exceptions. We ship every Friday or you don't pay.</p>
+      </div>
+      <div class="card">
+        <h3>Conditional — "The Baseline Guarantee"</h3>
+        <p style="color:var(--text-2);font-size:14px">If after 90 days on Engine you haven't beaten your 30-day acquisition baseline by at least 25%, we'll work the next 30 days free until you do — or refund 100% of month 3.</p>
+      </div>
+      <div class="card">
+        <h3>Anti-guarantee — "We pick our customers"</h3>
+        <p style="color:var(--text-2);font-size:14px">We don't take 100 customers a quarter. We take 25. If you don't fit the ICP we'll say no — and refer you to someone better. This is a feature, not a flaw.</p>
+      </div>
+      <div class="card">
+        <h3>Implied — "Outcome Mode is the upgrade"</h3>
+        <p style="color:var(--text-2);font-size:14px">The fact that our flagship pricing tier is outcome-billed signals that we believe the system works. If we didn't, we'd cap our risk. We don't — we share it.</p>
+      </div>
+    </div>
+    <div class="callout"><strong>Why this works:</strong> Each guarantee removes a different objection. Unconditional kills "what if you ghost?" Conditional kills "what if it doesn't work?" Anti-guarantee kills "are they desperate?" Implied kills "are you confident in your own product?" Stacked, they cover everything a buyer worries about silently.</div>
+  </div>
+
+  <!-- SCARCITY URGENCY -->
+  <div class="card">
+    <h2>4 · Scarcity &amp; urgency (honest version)</h2>
+    <p class="sub" style="margin-bottom:14px">Hormozi: scarcity = limited <em>supply</em>; urgency = limited <em>time</em>. Both must be true or trust collapses. For Service Ghost, both ARE true at this stage.</p>
+    <table>
+      <thead><tr><th>Mechanic</th><th>What it is</th><th>How to communicate it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cohort cap</strong></td><td>Take 12 new customers per quarter — hard cap</td><td>"4 of 12 spots open this quarter" — counter on pricing page</td></tr>
+        <tr><td><strong>Founding 100 cohort</strong></td><td>First 100 customers get a lifetime 15% discount</td><td>"<strong>#7 of 100 Founding seats taken</strong>" — visible counter, updates with each signup</td></tr>
+        <tr><td><strong>Onboarding queue</strong></td><td>Once full for a month, next start date is the 1st of next month</td><td>"Next onboarding cohort: June 1. Reserve a seat now."</td></tr>
+        <tr><td><strong>Price ladder lock</strong></td><td>Prices for Engine/Outcome go up when first 100 fill</td><td>"Current Engine pricing locks at customer #100. After that, $3k → $4k."</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Critical:</strong> Every scarcity claim must be true and verifiable. If we say "4 of 12 spots open" the counter must be real. Hormozi: <em>"Fake scarcity destroys trust faster than no scarcity at all."</em></div>
+  </div>
+
+  <!-- NAMING / MAGIC -->
+  <div class="card">
+    <h2>5 · MAGIC naming audit</h2>
+    <p class="sub" style="margin-bottom:14px">Hormozi's MAGIC framework for naming offers: <strong>M</strong>agnetic Reason Why · <strong>A</strong>nnounce Avatar · <strong>G</strong>oal · <strong>I</strong>ndicate Container Word · <strong>C</strong>ontainer.</p>
+    <table>
+      <thead><tr><th>Tier</th><th>Current name</th><th>MAGIC-grade name option</th><th>What's better</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>The Spark</td><td><strong>The AI Founder's First Channel Sprint</strong></td><td>Names avatar (AI founder), goal (first channel), container (sprint). Premium feel.</td></tr>
+        <tr><td>2</td><td>The Engine</td><td><strong>The Agent-Operated Growth System for Funded AI Startups</strong></td><td>Hits all 5: magnetic (Agent-Operated), avatar (funded AI startups), goal (growth), indicator (System), container (System).</td></tr>
+        <tr><td>3</td><td>Outcome Mode</td><td><strong>The Performance-Locked Growth Partnership</strong></td><td>"Performance-Locked" is magnetic, "Partnership" is the container, signals tier of commitment.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Recommendation:</strong> Keep simple names (Spark / Engine / Outcome) as the SKUs in marketing/sales conversations, but use the longer MAGIC names on the pricing page and in cold outbound subject lines. Simple = memorable, MAGIC = converting.</div>
+  </div>
+
+  <!-- $100M LEADS -->
+  <div class="card">
+    <h2>6 · $100M Leads — the four channels, ranked for our stage</h2>
+    <p class="sub" style="margin-bottom:14px">Hormozi's 4 core acquisition channels: <strong>Warm Outreach · Posting Content · Cold Outreach · Paid Ads</strong>. Then 3 amplifiers: <strong>Customers · Employees · Agencies/Affiliates</strong>. Sequence them in this exact order based on customer count.</p>
+    <table>
+      <thead><tr><th>Stage</th><th>Customers</th><th>Primary lead channel</th><th>Why this one now</th></tr></thead>
+      <tbody>
+        <tr><td>0–10</td><td>1–10</td><td><strong>Warm Outreach</strong> (Jason's existing network)</td><td>Free, fast, highest conversion. Every AI founder Jason knows or can warm-intro to gets the pitch. Mediloop was warm.</td></tr>
+        <tr><td>10–30</td><td>10–30</td><td><strong>Posting Content</strong> (X + LinkedIn + Friday Changelog)</td><td>Build-in-public the journey. Mediloop case + first 10 customers = inbound flywheel begins.</td></tr>
+        <tr><td>30–60</td><td>30–60</td><td><strong>Cold Outreach</strong> (curated AI startup list)</td><td>Now we have proof to point to. Cold works because the email links to a real case + Friday Changelog.</td></tr>
+        <tr><td>60–100</td><td>60–100</td><td><strong>Paid Ads</strong> + amplifiers (Customers / Affiliates)</td><td>Now LTV is known, CAC math closes. Paid amplifies winning content. Referral program activates.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Hormozi rule:</strong> "Don't add channel #2 until channel #1 is saturated." We're at customer 1 — don't run ads, don't build an SEO engine, don't sponsor podcasts. <strong>Drain warm outreach first.</strong> Jason should have a list of every AI founder he knows or is 1 intro away from, and contact all of them in 30 days.</div>
+  </div>
+
+  <div class="card">
+    <h2>7 · The "Better, Different, More" trifecta — applied</h2>
+    <p class="sub" style="margin-bottom:14px">Hormozi: a winning offer must be at least one of: <strong>10× better</strong>, <strong>completely different</strong>, or <strong>10× more</strong> than alternatives. Best offers are all three.</p>
+    <div class="grid-3">
+      <div class="card"><h3>Better (vs traditional agency)</h3><ul class="clean"><li>Ships every Friday vs quarterly</li><li>Productized scope vs custom each time</li><li>Outcome-aligned vs retainer</li><li>30-day notice vs annual contract</li></ul></div>
+      <div class="card"><h3>Different (vs everyone)</h3><ul class="clean"><li>Agent-operated labor model</li><li>Outcome-billed graduation path</li><li>Public Friday Changelog</li><li>Cohort caps (12/qtr)</li></ul></div>
+      <div class="card"><h3>More (vs DIY tools)</h3><ul class="clean"><li>Done-for-you vs "you operate"</li><li>Multi-channel vs one tool</li><li>Senior strategy + agent execution</li><li>5 bonuses stacked on core</li></ul></div>
+    </div>
+    <div class="callout"><strong>Verdict:</strong> Service Ghost hits all three. That's a Grand Slam profile. <em>Now we just have to ship the proof.</em></div>
+  </div>
+
+  <div class="card elevated" style="background:rgba(124,92,255,0.06)">
+    <h2>The Hormozi-hardened version of the elevator</h2>
+    <div class="script">"For funded AI startups doing $10k–$100k/mo in ad spend who don't want to hire a growth team — <strong>Agent-Operated Growth System</strong>. We run your paid + creative as one productized system, ship every Friday, and you graduate to outcome billing at month 3. <em>Founding 100 customers get lifetime 15% off.</em> 12 new accounts per quarter — Q3 has 4 seats open."</div>
+    <p style="color:var(--text-2);margin-top:14px;font-size:14px">Hits: avatar, dream outcome, mechanism, cadence, upgrade path, scarcity, urgency, social proof container, in 50 seconds.</p>
+  </div>
+</section>
+
+<!-- 90 DAY CALENDAR -->
+<section id="calendar" class="tab-content">
+  <div class="card elevated">
+    <h2>90-day launch calendar</h2>
+    <p class="sub">From today (1 customer) to ~25 customers by day 90. The first 30 days are about getting the offer assets live and outbound running. Days 31–90 are pure execution.</p>
+  </div>
+
+  <div class="card">
+    <h3>Days 1–30 — Asset build + first outbound</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Ship</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Strip site of false claims. Publish Spark / Engine / Outcome tier pages with real Mediloop proof. Pull Pinecrest, 600 customers, SOC 2.</td><td>Honest baseline live</td></tr>
+        <tr><td>1</td><td>Build outbound list — 200 AI startups raised in last 12 months.</td><td>List ready</td></tr>
+        <tr><td>2</td><td>Manifesto live at /manifesto. Jason X + LinkedIn launch the category.</td><td>Category planted</td></tr>
+        <tr><td>2</td><td>First 50 outbound emails sent. 5 demos booked.</td><td>1 close target</td></tr>
+        <tr><td>3</td><td>Friday changelog goes public for the first time. Mediloop work visible.</td><td>Cadence proven</td></tr>
+        <tr><td>3</td><td>Partner outreach to Resend, PostHog, Vercel, OpenAI Startup Program.</td><td>2 partner convos</td></tr>
+        <tr><td>4</td><td>2 new customers signed. Both on Spark. Stripe + onboarding tested.</td><td>3 customers total</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Days 31–60 — Volume + first upgrade</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Ship</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>Mediloop case study published. Real numbers.</td><td>Proof asset live</td></tr>
+        <tr><td>5</td><td>Outbound to next 200 AI startups. Build-in-public posts daily on X.</td><td>10 demos / week</td></tr>
+        <tr><td>6</td><td>First Spark → Engine upgrade. Pricing math validated.</td><td>1 upgrade</td></tr>
+        <tr><td>7</td><td>1 partner co-marketing event (webinar / newsletter swap).</td><td>20 demos sourced</td></tr>
+        <tr><td>8</td><td>10 customers total. Friday changelog now features 3+ customers.</td><td>10 customers</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Days 61–90 — Compound + position</h3>
+    <table>
+      <thead><tr><th>Week</th><th>Ship</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>9</td><td>Publish "From 1 to 10 Customers: The Service Ghost Story" — second pillar post. Drives more inbound + outbound conversions.</td><td>Brand lift</td></tr>
+        <tr><td>10</td><td>3 case studies live. First Engine customer hits 90-day attribution baseline.</td><td>Outcome readiness</td></tr>
+        <tr><td>11</td><td>First Outcome Mode customer signed. Restructure first Engine customer.</td><td>1 Outcome customer</td></tr>
+        <tr><td>12</td><td>~25 customers. Quarterly review. Adjust mix / channels / pricing based on data.</td><td>25 customers · ~$45–60k MRR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>What "25 customers in 90 days" actually requires</h3>
+    <ul class="clean">
+      <li><strong>Founder time:</strong> ~15 hrs/week on sales (12 demos, 8 close calls, follow-ups). Sustainable for 90 days. Need to delegate by day 100.</li>
+      <li><strong>Outbound list quality:</strong> 400+ qualified AI startups identified. Quality of list determines conversion.</li>
+      <li><strong>Mediloop is live</strong> as the public proof. Their permission to publish work + brand is critical.</li>
+      <li><strong>Delivery doesn't fall over</strong> at 10+ customers. Agent infra holds. If it doesn't, scaling stops until it does.</li>
+      <li><strong>Honest pricing communication:</strong> no "billed on outcomes" lead unless we caveat that Spark/Engine are step 1.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Service Ghost · Offer Architecture v1.0 · The Path from 1 to 100 Customers · Refresh after every 25 customers signed</footer>
+</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const contents = document.querySelectorAll('.tab-content');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  contents.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>

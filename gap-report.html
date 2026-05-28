@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<title>Service Ghost — Gap & Risk Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0a0d14;--bg-2:#0f131c;--bg-3:#161b28;--bg-hover:#1e2536;--border:rgba(255,255,255,0.08);--text:#fff;--text-2:rgba(255,255,255,0.72);--text-3:rgba(255,255,255,0.5);--accent:#7c5cff;--accent-2:#22d3ee;--good:#10b981;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -20%,rgba(239,68,68,0.10),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(245,158,11,0.10),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;line-height:1.55;min-height:100vh}
+.container{max-width:1180px;margin:0 auto;padding:48px 28px 96px}
+header.hero{padding:36px 32px;border-radius:20px;background:linear-gradient(180deg,rgba(239,68,68,0.10),rgba(239,68,68,0.02));border:1px solid var(--border);margin-bottom:32px}
+.eyebrow{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#fca5a5;font-weight:600}
+h1{font-size:36px;font-weight:700;margin:0;letter-spacing:-0.02em}
+h2{font-size:22px;font-weight:700;margin:0 0 14px;letter-spacing:-0.01em}
+h3{font-size:17px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--text-2);font-size:15px;max-width:760px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:var(--text-3);font-size:13px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;padding:6px;background:var(--bg-2);border:1px solid var(--border);border-radius:12px}
+.tab{background:transparent;color:var(--text-2);border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.18s}
+.tab:hover{background:var(--bg-hover);color:var(--text)}
+.tab.active{background:var(--accent);color:#fff;font-weight:600}
+.tab-content{display:none;animation:fade 0.25s ease}
+.tab-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--bg-3);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
+.card.elevated{background:var(--bg-2)}
+.gap{background:var(--bg-3);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:14px;border-left:4px solid var(--accent)}
+.gap.crit{border-left-color:#ef4444}
+.gap.high{border-left-color:#f59e0b}
+.gap.med{border-left-color:#22d3ee}
+.gap.low{border-left-color:#6ee7b7}
+.gap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.gap-head h3{margin:0;font-size:17px}
+.sev{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase}
+.sev.crit{background:rgba(239,68,68,0.18);color:#fca5a5}
+.sev.high{background:rgba(245,158,11,0.18);color:#fbbf24}
+.sev.med{background:rgba(34,211,238,0.18);color:#67e8f9}
+.sev.low{background:rgba(16,185,129,0.18);color:#6ee7b7}
+.gap p.what{margin:0 0 10px;color:var(--text-2);font-size:14px}
+.gap .fix{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:14px;color:var(--text-2);font-size:14px;margin-top:12px}
+.gap .fix strong{color:var(--text)}
+.skill-pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;background:rgba(255,255,255,0.06);color:var(--text-2);margin-right:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg-3);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:14px;margin:14px 0}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{background:var(--bg-2);font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-2)}
+tbody tr:last-child td{border-bottom:0}
+.summary-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:820px){.summary-stat{grid-template-columns:1fr 1fr}}
+.stat{background:var(--bg-2);border:1px solid var(--border);padding:18px;border-radius:12px}
+.stat .n{font-size:30px;font-weight:700}
+.stat.crit .n{color:#fca5a5}
+.stat.high .n{color:#fbbf24}
+.stat.med .n{color:#67e8f9}
+.stat.low .n{color:#6ee7b7}
+.stat .l{color:var(--text-3);font-size:12px;margin-top:4px;text-transform:uppercase;letter-spacing:0.06em}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-3);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <span class="eyebrow">Gap & Risk Report · Companion to Marketing Master Strategy</span>
+  <h1>What we're missing — and what could kill the plan</h1>
+  <p class="sub">An audit of the Service Ghost marketing plan against (a) what 42 marketing skills suggest should exist, (b) what category-of-one execution typically requires, and (c) what competitors / market shifts could break.</p>
+  <div class="meta"><span>v1.0 · May 27, 2026</span><span>·</span><span>Owner: Jason</span><span>·</span><span>Refresh: monthly</span></div>
+</header>
+
+<div class="summary-stat">
+  <div class="stat crit"><div class="n">4</div><div class="l">Critical gaps</div></div>
+  <div class="stat high"><div class="n">7</div><div class="l">High-priority</div></div>
+  <div class="stat med"><div class="n">5</div><div class="l">Medium</div></div>
+  <div class="stat low"><div class="n">3</div><div class="l">Watch list</div></div>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="critical">Critical Gaps</button>
+  <button class="tab" data-tab="high">High Priority</button>
+  <button class="tab" data-tab="medium">Medium</button>
+  <button class="tab" data-tab="risks">External Risks</button>
+  <button class="tab" data-tab="capability">Capability Audit</button>
+</nav>
+
+<!-- CRITICAL GAPS -->
+<section id="critical" class="tab-content active">
+  <div class="card elevated"><h2>4 Critical Gaps</h2><p class="sub">These will block or undermine the category move if not addressed in the first 30 days.</p></div>
+
+  <div class="gap crit">
+    <div class="gap-head"><h3>1. The brand voice profile doesn't exist yet</h3><span class="sev crit">Critical · Now</span></div>
+    <p class="what">Strategy assumes "brand voice" produces 60%+ of weekly content, but the <span class="skill-pill">brand-voice</span> skill hasn't been run to extract the actual voice profile. Without it, every brand-voice asset is improvised and will drift.</p>
+    <div class="fix"><strong>Fix:</strong> Run the <span class="skill-pill">brand-voice</span> skill interview this week. Save the profile. Every future copy task references it. <strong>Owner:</strong> Jason. <strong>Time:</strong> 90 minutes.</div>
+  </div>
+
+  <div class="gap crit">
+    <div class="gap-head"><h3>2. No customer research engine — only assumed pain points</h3><span class="sev crit">Critical · 30d</span></div>
+    <p class="what">The entire ICP, the comparison-page angles, the manifesto framing, and the sales talk tracks rest on assumed-language about home-services owners. We haven't actually mined G2, Reddit (r/HVAC, r/Plumbing, r/sweatystartup), Facebook groups, or done 10 customer interviews. If our language is wrong, every channel performs at half-strength.</p>
+    <div class="fix"><strong>Fix:</strong> Activate <span class="skill-pill">customer-research</span> in week 2. Mine 200+ verbatim quotes from owners describing pain with current agencies. Run 10 win/loss interviews with current clients. Update positioning + copy from the actual language. <strong>Owner:</strong> Jason + 1 ops person. <strong>Time:</strong> 3 weeks elapsed.</div>
+  </div>
+
+  <div class="gap crit">
+    <div class="gap-head"><h3>3. Outcome-billing mechanics aren't published anywhere</h3><span class="sev crit">Critical · Now</span></div>
+    <p class="what">The entire competitive moat — "pay only when it works" — is undefended until the math is on the pricing page. Buyers don't believe it without seeing the formula. Right now there is no public artifact explaining baseline measurement, unit pricing, or what "lift" means. Every demo wastes 15 minutes re-explaining.</p>
+    <div class="fix"><strong>Fix:</strong> Pricing page rewrite (see mockup) ships in week 1. Add a worked example with real numbers (anonymized). Companion blog post: "How outcome-billing actually works — the math, transparent." <strong>Owner:</strong> Jason + brand voice. <strong>Time:</strong> 5 days.</div>
+  </div>
+
+  <div class="gap crit">
+    <div class="gap-head"><h3>4. No measurement of the category right now</h3><span class="sev crit">Critical · 30d</span></div>
+    <p class="what">"Category of one" only works if we know whether the market is adopting the language. We have no baseline study, no branded search tracking, no analyst conversations, no NPS or "have you heard of Agent-Operated Growth?" survey on file. We can't tell if month 6 of the strategy is working.</p>
+    <div class="fix"><strong>Fix:</strong> Week 4 — set up branded search tracking (Google Search Console + a Pylon/Brand24 alert). Plan and field a 200-person HVAC-owner survey by day 60. Add to quarterly review. <strong>Owner:</strong> Jason. <strong>Skills:</strong> <span class="skill-pill">analytics</span> <span class="skill-pill">customer-research</span> <span class="skill-pill">marketing-master</span></div>
+  </div>
+</section>
+
+<!-- HIGH PRIORITY -->
+<section id="high" class="tab-content">
+  <div class="card elevated"><h2>7 High-Priority Gaps</h2><p class="sub">Will materially slow the plan if not addressed in the first 60 days.</p></div>
+
+  <div class="gap high">
+    <div class="gap-head"><h3>5. No vertical-specific landing pages</h3><span class="sev high">High · 30d</span></div>
+    <p class="what">Site mockup has a single home-services solution page, but the strategy says home services is 80% of focus. We need at least HVAC, plumbing, roofing landing pages with vertical-specific copy, hero proof points, and CTAs. Otherwise paid + SEO traffic lands generic.</p>
+    <div class="fix"><strong>Fix:</strong> Build 4 vertical pages (HVAC, plumbing, electrical, roofing) by day 30. Copy template: same skeleton, vertical-specific stats + case studies + objection handling. <strong>Skills:</strong> <span class="skill-pill">copywriting</span> <span class="skill-pill">cro</span> <span class="skill-pill">customer-research</span></div>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-head"><h3>6. No defensible "State of" report planned in detail</h3><span class="sev high">High · 60d</span></div>
+    <p class="what">Plan says ship "State of Agent-Operated Growth H2 2026" in week 9. No survey design, no respondent recruitment plan, no narrative outline. Scorpion's report works because they survey 2,000 homeowners + 944 operators. Ours needs at minimum 300 SMB owners and clear differentiated findings.</p>
+    <div class="fix"><strong>Fix:</strong> Week 5 — design the survey, partner with one panel provider (Pollfish, Prolific, or buy a SaaS Insights panel), confirm 300+ responses, draft the narrative outline. Report drops week 9. <strong>Skills:</strong> <span class="skill-pill">customer-research</span> <span class="skill-pill">marketing-master</span> <span class="skill-pill">lead-magnets</span></div>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-head"><h3>7. No analyst relations playbook</h3><span class="sev high">High · 60d</span></div>
+    <p class="what">Plan says "get one analyst to coin Agent-Operated Growth in writing." That's a 6-month relationship, not a cold pitch. We have no target list, no inbound material, no briefing prep.</p>
+    <div class="fix"><strong>Fix:</strong> By day 45, identify 3 target analysts (G2 trends, Forrester adjacent for marketing tech, SaaS-focused independents). Send each the manifesto + first State report draft. Book a brief. Repeat quarterly. <strong>Owner:</strong> Jason. <strong>Skills:</strong> <span class="skill-pill">marketing-master</span></div>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-head"><h3>8. Sales motion isn't documented</h3><span class="sev high">High · 30d</span></div>
+    <p class="what">Plan says "demo → SAL → close" with target rates but no actual sales script, discovery framework, objection library, or pricing-objection talk track. With 12 demos/week ramping to 15+, this is the bottleneck.</p>
+    <div class="fix"><strong>Fix:</strong> Week 3 — build the sales playbook: discovery template, demo flow, objection bank (especially "is this risky for you?"), parallel-test pitch script. <strong>Skills:</strong> <span class="skill-pill">sales-enablement</span> <span class="skill-pill">marketing-psychology</span></div>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-head"><h3>9. No retention / NRR mechanics — assumed not designed</h3><span class="sev high">High · 60d</span></div>
+    <p class="what">Plan focuses on acquisition. <span class="skill-pill">churn-prevention</span> and <span class="skill-pill">paywalls</span> sit at 90d+ priority — but in outcome-billed models, churn risk is concentrated at the 90-day mark when the first true performance review happens. We need the cancellation flow, save offer, and dunning ready before then.</p>
+    <div class="fix"><strong>Fix:</strong> Pull <span class="skill-pill">churn-prevention</span> forward to day 60. Design save offers (extra month of outcome billing, scope expansion, etc.). Build dunning for any platform fee. <strong>Owner:</strong> Ops + Jason.</div>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-head"><h3>10. No HighLevel marketplace technical scope</h3><span class="sev high">High · 60d</span></div>
+    <p class="what">Plan ships "HighLevel marketplace app v1" in week 9. No spec yet — what does v1 do? Pull leads? Push attribution? Fire a lifecycle flow? Which API v2 endpoints? Without a scope, week 9 ships nothing.</p>
+    <div class="fix"><strong>Fix:</strong> Week 2 — write the v1 spec. Minimum viable: install on a sub-account, pull last 90 days of leads, push back a 'cost-per-booked-job' field, fire one re-engagement SMS flow. Eng builds weeks 3–8. <strong>Owner:</strong> Eng + Jason.</div>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-head"><h3>11. Founder voice (Jason) has no LinkedIn audience yet to amplify content</h3><span class="sev high">High · Now</span></div>
+    <p class="what">Strategy assumes the manifesto + 4 LinkedIn posts/week build the founder voice. If the starting follower count is under 2k, distribution is too thin for the manifesto to land. The first three months need an audience-build sprint in parallel.</p>
+    <div class="fix"><strong>Fix:</strong> Audit Jason's current LinkedIn (followers, engagement, last 30 posts). If under 5k followers, run a 90-day audience build: 1 connection request to every relevant SMB owner / HighLevel agency operator we identify, plus 3 reply-comments/day on top accounts in the niche. <strong>Skills:</strong> <span class="skill-pill">social</span> <span class="skill-pill">cold-email</span></div>
+  </div>
+</section>
+
+<!-- MEDIUM -->
+<section id="medium" class="tab-content">
+  <div class="card elevated"><h2>5 Medium-Priority Gaps</h2><p class="sub">Won't kill the plan, but will leave 20–30% of upside on the table.</p></div>
+
+  <div class="gap med">
+    <div class="gap-head"><h3>12. No multi-language / Spanish-language content</h3><span class="sev med">Medium · 90d+</span></div>
+    <p class="what">A large share of US HVAC + plumbing operators are Spanish-speaking or bilingual. No Spanish content planned. Likely 10–15% of TAM left on the table in target metros.</p>
+    <div class="fix"><strong>Fix:</strong> After core English content compounds (month 4+), launch Spanish-language vertical pages + a Spanish version of the manifesto. <strong>Skills:</strong> <span class="skill-pill">copywriting</span> <span class="skill-pill">programmatic-seo</span></div>
+  </div>
+
+  <div class="gap med">
+    <div class="gap-head"><h3>13. No video / YouTube channel</h3><span class="sev med">Medium · 60d</span></div>
+    <p class="what">Plan mentions video at 60d but no channel strategy. SMB owners on YouTube (a huge cohort) won't be reached. YouTube is also AI-SEO's underrated channel — long-tail intent.</p>
+    <div class="fix"><strong>Fix:</strong> Week 6 — stand up YouTube channel. Three core formats: (a) Jason talking-head on category essays, (b) 60s customer interviews, (c) screenrecord product walkthroughs. <strong>Skills:</strong> <span class="skill-pill">video</span> <span class="skill-pill">social</span></div>
+  </div>
+
+  <div class="gap med">
+    <div class="gap-head"><h3>14. Free tools are vaguely scoped</h3><span class="sev med">Medium · 60d</span></div>
+    <p class="what">Plan lists "Outcome-Billing Calculator, Cost-per-Booked-Job Benchmark, GHL ROI Estimator" — but no specs. Free tools that earn backlinks need genuine utility, not lead-gen disguises.</p>
+    <div class="fix"><strong>Fix:</strong> Week 4 — pick ONE to launch v1 (recommend: Outcome-Billing Calculator, since it doubles as a sales tool). Make it genuinely useful: inputs include their current spend + outcomes, output shows what their bill <em>would</em> be on outcome model. <strong>Skills:</strong> <span class="skill-pill">free-tools</span></div>
+  </div>
+
+  <div class="gap med">
+    <div class="gap-head"><h3>15. No competitive monitoring / alerting</h3><span class="sev med">Medium · 30d</span></div>
+    <p class="what">Plan refreshes battlecard quarterly. Scorpion releases a State report or pricing change weekly. Without alerts we'll miss windows to counter-position.</p>
+    <div class="fix"><strong>Fix:</strong> Set up Google Alerts + Mention + Visualping on Scorpion, Thryv, Hibu, top-3 GHL agencies, and the search query "agent-operated growth." Weekly review in the Monday standup. <strong>Skills:</strong> <span class="skill-pill">competitor-profiling</span></div>
+  </div>
+
+  <div class="gap med">
+    <div class="gap-head"><h3>16. Sales-enablement skill is half-used</h3><span class="sev med">Medium · 30d</span></div>
+    <p class="what">Plan calls for sales deck + parallel-test one-pager + GHL partner deck. Missing: objection-handling cards, ROI calculator (per-deal), an executive summary one-pager for owner-operators who skim. Closes will be slower without them.</p>
+    <div class="fix"><strong>Fix:</strong> Week 5 — expand sales kit. Add: 4-objection one-pager (price, risk, switching cost, "are we ready"), per-deal ROI mockup spreadsheet, 1-page executive summary. <strong>Skills:</strong> <span class="skill-pill">sales-enablement</span></div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section id="risks" class="tab-content">
+  <div class="card elevated"><h2>External Risks (watch list)</h2><p class="sub">Things outside our control that could break or accelerate the plan.</p></div>
+
+  <div class="gap low">
+    <div class="gap-head"><h3>R1. Scorpion launches outcome billing</h3><span class="sev low">Low · monitor</span></div>
+    <p class="what">Low probability — it's antithetical to their P&L — but if Scorpion adds a "performance tier," our key differentiator weakens. Their 2026 industry report could signal it.</p>
+    <div class="fix"><strong>Watch:</strong> Scorpion product/changelog page, their Q4 earnings (if public) and PR. <strong>Counter:</strong> Lean harder on the agent-operated labor model angle — pricing is one of six pillars of the category, not the only one.</div>
+  </div>
+
+  <div class="gap low">
+    <div class="gap-head"><h3>R2. HighLevel ships their own outcome-billed agent layer</h3><span class="sev low">Medium · 12m</span></div>
+    <p class="what">Plausible within 18 months. Their Agent Studio + marketplace is the foundation. If they ship native outcome billing, our wholesale tier loses leverage with agencies.</p>
+    <div class="fix"><strong>Watch:</strong> HighLevel roadmap, Agent Studio releases, any pricing experiments. <strong>Counter:</strong> Ship the marketplace app fast (week 9) and become the de facto agent layer before they build a competing one. Sign anchor partners on 12-month exclusives.</div>
+  </div>
+
+  <div class="gap low">
+    <div class="gap-head"><h3>R3. A well-funded AI marketing agency gets to "agent-operated" first</h3><span class="sev low">Medium · 12m</span></div>
+    <p class="what">YC and a16z have funded several. Likely within 12 months one of them lands on similar positioning. Speed-to-market on the manifesto and changelog matters more than the product.</p>
+    <div class="fix"><strong>Watch:</strong> YC W26 + S26 batches for AI marketing agencies. <strong>Counter:</strong> Plant the flag publicly within 60 days. Whoever owns the URL wins the SEO.</div>
+  </div>
+</section>
+
+<!-- CAPABILITY AUDIT -->
+<section id="capability" class="tab-content">
+  <div class="card elevated"><h2>Capability Audit — what the plan assumes</h2><p class="sub">A second-order check: the plan requires a team / set of capabilities we may not actually have. Honest snapshot.</p></div>
+
+  <div class="card">
+    <h3>People required vs. assumed</h3>
+    <table>
+      <thead><tr><th>Role</th><th>Plan assumes</th><th>Reality check</th></tr></thead>
+      <tbody>
+        <tr><td>Founder (Jason)</td><td>4 LinkedIn posts/week + manifesto + monthly pillar essay + podcast tour + conference talks + sales calls + analyst relationships</td><td>~25 hrs/week on marketing alone. Sustainable for 3 months; not 12. Will need a chief of staff or content lead by month 6.</td></tr>
+        <tr><td>Brand-voice writer</td><td>Friday changelog + 1 blog/week + comparison pages + ad copy + email + SMS + product page copy</td><td>1.0 FTE or strong contractor (~$8k/mo).</td></tr>
+        <tr><td>Ops / project mgr</td><td>Comparison page production + outbound list-building + Slack community + activity logs + competitor monitoring</td><td>0.5–1.0 FTE.</td></tr>
+        <tr><td>Engineering</td><td>Schema, GA4, AI-SEO refactor, programmatic-SEO pages, Outcome-Billing Calculator, HighLevel marketplace app</td><td>Significant. ~0.5 FTE eng-month each for several. Marketplace app alone is 6–8 weeks of one engineer.</td></tr>
+        <tr><td>Design</td><td>Site redesign implementation, OG images, social cards, lead-magnet PDFs, ad creative variants</td><td>0.3–0.5 FTE or strong contractor.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tools / infrastructure required</h3>
+    <ul style="color:var(--text-2)">
+      <li>CMS that supports programmatic SEO at scale (Webflow / Next.js + headless / WordPress + ACF)</li>
+      <li>Email service that supports drip + transactional (Customer.io, Postmark, or HubSpot)</li>
+      <li>Analytics: GA4 + GSC + a server-side tracking layer (Segment or RudderStack) for first-party attribution</li>
+      <li>CRM + sales stack (HubSpot or Close)</li>
+      <li>Slack + Loom + Notion for ops</li>
+      <li>Brand monitoring (Mention or Brand24)</li>
+      <li>Survey panel partner (Pollfish or Prolific) for the State report</li>
+      <li>Podcast booking service (Podpros or PodcastGuests.com) for the tour</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Honest budget envelope (90 days)</h3>
+    <table>
+      <thead><tr><th>Line item</th><th>Estimate (USD)</th></tr></thead>
+      <tbody>
+        <tr><td>Brand-voice contractor (3 months)</td><td>$24,000</td></tr>
+        <tr><td>Ops contractor (3 months)</td><td>$15,000</td></tr>
+        <tr><td>Design contractor (3 months)</td><td>$12,000</td></tr>
+        <tr><td>Engineering allocation (existing team or contract)</td><td>$30,000–$60,000</td></tr>
+        <tr><td>Survey panel for State report</td><td>$4,000–$8,000</td></tr>
+        <tr><td>SaaS stack additions (CRM, monitoring, analytics)</td><td>$2,500</td></tr>
+        <tr><td>Conference talk submissions + travel for 1</td><td>$5,000</td></tr>
+        <tr><td>Paid amplification (brand defense + retargeting)</td><td>$6,000</td></tr>
+        <tr><td>Podcast booking + production</td><td>$3,000</td></tr>
+        <tr><td><strong>Total 90-day envelope</strong></td><td><strong>$101,500 – $135,500</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="fix" style="margin-top:14px"><strong>Note:</strong> The strategy works at a fraction of this if Jason owns more of the execution. The numbers above assume the plan ships at the cadence shown without burning out the founder.</div>
+  </div>
+</section>
+
+<footer>Service Ghost · Gap & Risk Report v1.0 · Refresh monthly alongside the strategy</footer>
+</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const contents = document.querySelectorAll('.tab-content');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  contents.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>

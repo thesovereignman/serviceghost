@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<title>Service Ghost — Category-of-One Battlecard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg-primary:#0a0d14;
+  --bg-elevated:#0f131c;
+  --bg-surface:#161b28;
+  --bg-hover:#1e2536;
+  --border:rgba(255,255,255,0.08);
+  --text-primary:#ffffff;
+  --text-secondary:rgba(255,255,255,0.72);
+  --text-muted:rgba(255,255,255,0.5);
+  --accent:#7c5cff;
+  --accent-2:#22d3ee;
+  --you-win:#10b981;
+  --they-win:#ef4444;
+  --tie:#f59e0b;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(1200px 600px at 10% -20%, rgba(124,92,255,0.18), transparent 60%),
+             radial-gradient(900px 500px at 110% 10%, rgba(34,211,238,0.10), transparent 60%),
+             var(--bg-primary);
+  color:var(--text-primary);
+  font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  line-height:1.55;
+  min-height:100vh;
+}
+.container{max-width:1180px;margin:0 auto;padding:48px 28px 80px}
+header.hero{
+  display:flex;flex-direction:column;gap:14px;
+  padding:36px 32px;border-radius:20px;
+  background:linear-gradient(180deg, rgba(124,92,255,0.12), rgba(124,92,255,0.02));
+  border:1px solid var(--border);margin-bottom:32px;
+}
+.eyebrow{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+h1{font-size:36px;font-weight:700;margin:0;letter-spacing:-0.02em}
+h2{font-size:22px;font-weight:700;margin:0 0 14px 0;letter-spacing:-0.01em}
+h3{font-size:16px;font-weight:600;margin:0 0 8px 0;color:var(--text-primary)}
+.subtitle{color:var(--text-secondary);font-size:15px;max-width:720px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;color:var(--text-muted);font-size:13px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;padding:6px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px}
+.tab{background:transparent;color:var(--text-secondary);border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.18s}
+.tab:hover{background:var(--bg-hover);color:var(--text-primary)}
+.tab.active{background:var(--accent);color:#fff;font-weight:600}
+.tab-content{display:none;animation:fade 0.25s ease}
+.tab-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.card.elevated{background:var(--bg-elevated)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid-2,.grid-3{grid-template-columns:1fr}}
+table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+table.matrix th,table.matrix td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+table.matrix thead th{background:var(--bg-elevated);font-weight:600;color:var(--text-primary);font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;position:sticky;top:0}
+table.matrix tbody tr:last-child td{border-bottom:0}
+table.matrix tbody tr:hover{background:var(--bg-hover)}
+table.matrix td.dim{color:var(--text-secondary)}
+.you-col{background:rgba(124,92,255,0.06)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:0.02em}
+.badge.win{background:rgba(16,185,129,0.15);color:var(--you-win)}
+.badge.lose{background:rgba(239,68,68,0.13);color:var(--they-win)}
+.badge.tie{background:rgba(245,158,11,0.13);color:var(--tie)}
+.badge.neutral{background:rgba(255,255,255,0.07);color:var(--text-secondary)}
+.stat{padding:18px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border)}
+.stat .num{font-size:26px;font-weight:700;color:#fff}
+.stat .label{color:var(--text-muted);font-size:12px;margin-top:4px;letter-spacing:0.04em;text-transform:uppercase}
+ul.clean{margin:0;padding-left:18px;color:var(--text-secondary)}
+ul.clean li{margin-bottom:8px}
+ul.clean li strong{color:var(--text-primary)}
+.callout{border-left:3px solid var(--accent);padding:14px 16px;background:rgba(124,92,255,0.07);border-radius:8px;color:var(--text-secondary);margin:14px 0}
+.callout strong{color:var(--text-primary)}
+.quote{font-style:italic;color:var(--text-secondary);padding:14px 18px;border-left:2px solid var(--accent-2);background:rgba(34,211,238,0.05);border-radius:8px}
+.talktrack{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--border)}
+.talktrack:last-child{border:0}
+.talktrack .scenario{font-weight:600;color:var(--accent-2);font-size:13px;text-transform:uppercase;letter-spacing:0.05em}
+.talktrack .copy{color:var(--text-secondary)}
+footer.foot{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px;text-align:center}
+.cat-box{background:linear-gradient(135deg, rgba(124,92,255,0.18), rgba(34,211,238,0.10));border:1px solid rgba(124,92,255,0.35);padding:28px;border-radius:18px;margin-bottom:24px}
+.cat-box h2{font-size:26px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cat-box .frame{font-size:18px;font-weight:600;color:#fff;margin:14px 0 4px}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="hero">
+  <span class="eyebrow">Competitive Battlecard · Category-of-One Positioning</span>
+  <h1>Service Ghost vs. The Market</h1>
+  <p class="subtitle">A field-ready intelligence brief on how Service Ghost should be positioned to escape the agency-vs-platform binary and stand as the only credible choice for SMBs that want growth without hiring.</p>
+  <div class="meta"><span>Generated · May 27, 2026</span><span>·</span><span>Sources: Public web research, competitor websites, market reports</span><span>·</span><span>Refresh: monthly</span></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="positioning">Category of One</button>
+  <button class="tab" data-tab="matrix">Comparison Matrix</button>
+  <button class="tab" data-tab="scorpion">Scorpion</button>
+  <button class="tab" data-tab="thryv">Thryv</button>
+  <button class="tab" data-tab="hibu">Hibu</button>
+  <button class="tab" data-tab="trad">Traditional Agencies</button>
+  <button class="tab" data-tab="aitools">AI Marketing Tools</button>
+  <button class="tab" data-tab="leadgen">Lead Aggregators</button>
+  <button class="tab" data-tab="ghl">GoHighLevel</button>
+  <button class="tab" data-tab="cf">Conversion Factory</button>
+  <button class="tab" data-tab="action">Action Plan</button>
+</nav>
+
+<section id="positioning" class="tab-content active">
+  <div class="cat-box">
+    <span class="eyebrow">The Move</span>
+    <h2>Stop selling "AI marketing." Name the category.</h2>
+    <p style="color:var(--text-secondary);max-width:760px">Every competitor in this report is selling a noun the buyer already knows: <em>agency</em>, <em>software</em>, <em>platform</em>, <em>tool</em>. The category-of-one play is to introduce a noun the market doesn't have a label for yet — and own it.</p>
+    <div class="frame">Proposed category: <span style="color:#67e8f9">Agent-Operated Growth</span></div>
+    <p style="color:var(--text-secondary)">Alt names tested below. Pick one and defend it everywhere — homepage, blog, talks, sales deck, investor narrative.</p>
+  </div>
+  <div class="card">
+    <h2>The positioning problem in one sentence</h2>
+    <p style="color:var(--text-secondary)">Service Ghost is currently described in terms the market uses for two crowded categories — "agency" and "AI marketing platform" — and the buyer doesn't know which to compare it against.</p>
+    <div class="callout"><strong>Symptom:</strong> Prospects ask "so you're like Scorpion?" or "so you're like Jasper with humans?" Either question is a loss.</div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>What competitors sell</h3>
+      <ul class="clean">
+        <li><strong>Agencies</strong> sell <em>hours and retainers</em> — billed on effort, paced on quarterly campaigns.</li>
+        <li><strong>Platforms</strong> sell <em>software seats</em> — the SMB still has to operate it.</li>
+        <li><strong>Lead aggregators</strong> sell <em>per-lead pricing</em> — no compounding asset, brand-free.</li>
+        <li><strong>Enterprise home-services suites</strong> (Scorpion, Thryv) sell <em>multi-product retainers</em> — sticky but slow, AI is a bolt-on.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What Service Ghost actually is</h3>
+      <ul class="clean">
+        <li><strong>Agent-operated</strong> — agents do the work, humans steward.</li>
+        <li><strong>Done-for-you</strong> — zero operator burden on the SMB.</li>
+        <li><strong>Outcome-billed</strong> — you pay when it works, not for the work.</li>
+        <li><strong>Compounding system</strong> — ads, content, email, creative, attribution as one stack.</li>
+        <li><strong>Weekly shipping cadence</strong> — "ships every Friday, not pitched every quarter."</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card elevated">
+    <h2>Category-name candidates</h2>
+    <div class="grid-3">
+      <div><h3>Agent-Operated Growth</h3><p style="color:var(--text-secondary);font-size:14px">Clearest. "Agent" signals AI-native; "operated" signals done-for-you; "growth" is buyer-language.</p><span class="badge win">Recommended</span></div>
+      <div><h3>The Compounding Marketing System</h3><p style="color:var(--text-secondary);font-size:14px">Beautiful frame. Owns the "single stack" advantage. Weaker for a one-line elevator.</p><span class="badge tie">Strong #2</span></div>
+      <div><h3>Marketing-on-Autopilot</h3><p style="color:var(--text-secondary);font-size:14px">Already on the homepage. Memorable but commoditizing — many tools claim "autopilot."</p><span class="badge neutral">Keep as tagline</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>The category-of-one POV (talking points)</h2>
+    <ol style="color:var(--text-secondary)">
+      <li><strong>Agencies are unbundling.</strong> AI compresses execution; the retainer model is a dying business. Don't compete with agencies — replace them.</li>
+      <li><strong>Software is incomplete.</strong> SMBs don't want another tool to log into. They want results in their bank account.</li>
+      <li><strong>Outcomes are the only honest pricing.</strong> Anything else is selling input and hoping for output.</li>
+      <li><strong>Ship weekly or lose to whoever does.</strong> Quarterly campaigns die in a world where AI can rebuild creative every day.</li>
+      <li><strong>One compounding system beats six point solutions.</strong> Attribution is the moat — every other vendor breaks the data.</li>
+    </ol>
+    <div class="callout"><strong>Manifesto draft headline:</strong> "We replaced the marketing agency. You just get the outcomes."</div>
+  </div>
+  <div class="card">
+    <h2>Why this is defensible as a category-of-one</h2>
+    <table class="matrix">
+      <thead><tr><th>Attribute</th><th>Service Ghost</th><th>Closest competitor that does this</th></tr></thead>
+      <tbody>
+        <tr><td>AI-native (agents are the labor, not a tool)</td><td><span class="badge win">Yes</span></td><td class="dim">Scorpion (bolt-on); platforms (DIY only)</td></tr>
+        <tr><td>Done-for-you (zero operator burden)</td><td><span class="badge win">Yes</span></td><td class="dim">Traditional agencies (but no AI)</td></tr>
+        <tr><td>Outcome-billed (pay when it works)</td><td><span class="badge win">Yes</span></td><td class="dim">Lead aggregators (per-lead, not full-stack)</td></tr>
+        <tr><td>Single compounding stack (ads+content+email+creative+attribution)</td><td><span class="badge win">Yes</span></td><td class="dim">Scorpion/Thryv (closest, but retainer + slow)</td></tr>
+        <tr><td>Weekly shipping cadence with public changelog</td><td><span class="badge win">Yes</span></td><td class="dim">None we found</td></tr>
+        <tr><td>SOC 2 Type II + 600+ SMB customers</td><td><span class="badge win">Yes</span></td><td class="dim">Scorpion, Thryv (but enterprise feel)</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--text-muted);font-size:13px;margin-top:10px">No competitor checks <em>all</em> six boxes. That intersection is the category.</p>
+  </div>
+</section>
+
+<section id="matrix" class="tab-content">
+  <div class="card">
+    <h2>Head-to-Head Comparison Matrix</h2>
+    <p style="color:var(--text-secondary)">Color = who wins on this dimension from the SMB buyer's point of view.</p>
+    <div style="overflow-x:auto">
+    <table class="matrix">
+      <thead><tr><th>Dimension</th><th class="you-col">Service Ghost</th><th>Scorpion</th><th>Thryv</th><th>Hibu</th><th>Traditional Agency</th><th>AI Tool</th></tr></thead>
+      <tbody>
+        <tr><td>Pricing model</td><td class="you-col"><span class="badge win">Outcome-billed</span></td><td><span class="badge lose">Retainer</span></td><td><span class="badge lose">Seats + services</span></td><td><span class="badge lose">Retainer</span></td><td><span class="badge lose">Retainer / hourly</span></td><td><span class="badge tie">Seats</span></td></tr>
+        <tr><td>Operator burden on SMB</td><td class="you-col"><span class="badge win">None</span></td><td><span class="badge tie">Low–medium</span></td><td><span class="badge lose">Medium–high</span></td><td><span class="badge tie">Low</span></td><td><span class="badge tie">Low</span></td><td><span class="badge lose">High</span></td></tr>
+        <tr><td>AI-native vs. bolt-on</td><td class="you-col"><span class="badge win">Native</span></td><td><span class="badge tie">Bolted on</span></td><td><span class="badge tie">Recent bolt-on</span></td><td><span class="badge lose">Minimal</span></td><td><span class="badge lose">Sprinkled</span></td><td><span class="badge win">Native</span></td></tr>
+        <tr><td>Shipping cadence</td><td class="you-col"><span class="badge win">Weekly</span></td><td><span class="badge tie">Monthly</span></td><td><span class="badge tie">Monthly</span></td><td><span class="badge lose">Quarterly</span></td><td><span class="badge lose">Quarterly</span></td><td><span class="badge win">Real-time but DIY</span></td></tr>
+        <tr><td>Full-stack coverage</td><td class="you-col"><span class="badge win">Yes — one system</span></td><td><span class="badge tie">Yes — siloed</span></td><td><span class="badge tie">Yes — siloed</span></td><td><span class="badge lose">Partial</span></td><td><span class="badge tie">Yes — outsourced</span></td><td><span class="badge lose">Point solution</span></td></tr>
+        <tr><td>Attribution / source of truth</td><td class="you-col"><span class="badge win">Attribution Lens</span></td><td><span class="badge tie">Proprietary, opaque</span></td><td><span class="badge lose">Fragmented</span></td><td><span class="badge lose">Limited</span></td><td><span class="badge lose">Manual</span></td><td><span class="badge lose">N/A</span></td></tr>
+        <tr><td>Vertical fit (home services / SMB)</td><td class="you-col"><span class="badge win">Strong</span></td><td><span class="badge win">Strongest</span></td><td><span class="badge win">Strong</span></td><td><span class="badge win">Strong</span></td><td><span class="badge tie">Mixed</span></td><td><span class="badge lose">Horizontal</span></td></tr>
+        <tr><td>Typical entry price / month</td><td class="you-col">Outcome-tied</td><td>~$3k–$10k+</td><td>~$200–$2k+</td><td>~$300–$1.5k</td><td>$5k–$50k</td><td>$40–$500</td></tr>
+        <tr><td>Public changelog / proof of work</td><td class="you-col"><span class="badge win">Yes (weekly)</span></td><td><span class="badge lose">No</span></td><td><span class="badge lose">No</span></td><td><span class="badge lose">No</span></td><td><span class="badge lose">No</span></td><td><span class="badge tie">Product only</span></td></tr>
+        <tr><td>Compliance (SOC 2 Type II)</td><td class="you-col"><span class="badge win">Yes</span></td><td><span class="badge win">Yes</span></td><td><span class="badge win">Yes</span></td><td><span class="badge tie">Varies</span></td><td><span class="badge lose">Rare</span></td><td><span class="badge tie">Varies</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Where Service Ghost wins (today)</h3>
+      <ul class="clean">
+        <li><strong>Pricing model</strong> — outcome billing is genuinely rare and the buyer immediately understands the alignment.</li>
+        <li><strong>Speed / cadence</strong> — weekly shipping vs. quarterly campaigns is a felt difference in the first 30 days.</li>
+        <li><strong>Unified stack</strong> — attribution + creative + content + ads kills the "six vendors, no signal" pain.</li>
+        <li><strong>Operator burden</strong> — full DFY beats every AI-tool competitor by definition.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Where Service Ghost is exposed</h3>
+      <ul class="clean">
+        <li><strong>Brand recognition</strong> vs. Scorpion in home services — fix with vertical proof and PR.</li>
+        <li><strong>Enterprise procurement</strong> — Scorpion/Thryv have a 10-year head start beyond SOC 2.</li>
+        <li><strong>Outcome-billing opacity</strong> — publish the mechanics or buyers won't believe it.</li>
+        <li><strong>Self-serve onramp</strong> — AI tools convert without sales calls; you require "Get a demo."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="scorpion" class="tab-content">
+  <div class="card elevated">
+    <h2>Scorpion <span class="badge neutral">Most dangerous incumbent</span></h2>
+    <p style="color:var(--text-secondary)">The dominant home-services marketing platform. AI-enabled "RevenueMax" suite with proprietary "Capacity Marketing Engine" matching spend to service availability. Publishes the State of Home Services Marketing Report — they own the category narrative today.</p>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="stat"><div class="num">$3k–$10k+</div><div class="label">Monthly retainer (est.)</div></div>
+      <div class="stat"><div class="num">15+ years</div><div class="label">In market</div></div>
+      <div class="stat"><div class="num">Enterprise</div><div class="label">Buying motion</div></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>Where they win</h3><ul class="clean"><li><strong>Brand recognition</strong> in HVAC/plumbing/electrical.</li><li><strong>Proprietary attribution + capacity engine</strong> — sounds enterprise.</li><li><strong>Industry reports</strong> — they set the conversation.</li><li><strong>Multi-product stickiness</strong> — once installed, hard to rip out.</li></ul></div>
+    <div class="card"><h3>Where Service Ghost wins</h3><ul class="clean"><li><strong>Outcome billing</strong> vs. retainer — "why am I paying when leads dropped?"</li><li><strong>Weekly cadence + public changelog</strong> — Scorpion ships on enterprise time.</li><li><strong>Modern stack feel</strong> — agents, not account managers reading dashboards back to you.</li><li><strong>Faster onboarding</strong> — they take 30–60 days to ramp.</li></ul></div>
+  </div>
+  <div class="card">
+    <h3>Talk tracks</h3>
+    <div class="talktrack"><div class="scenario">Early mention</div><div class="copy">"Scorpion's a real player — they built the category for HVAC ten years ago. The honest gap: they're billing you whether or not the phone rings this month. We only get paid when you do."</div></div>
+    <div class="talktrack"><div class="scenario">Displacement</div><div class="copy">"Most of our home-services customers came from Scorpion. Two patterns: their retainer kept going up, and the campaign reports stopped explaining <em>why</em>. Want to see what your last 90 days would look like in Attribution Lens?"</div></div>
+    <div class="talktrack"><div class="scenario">Late add</div><div class="copy">"Run us in parallel for one quarter on a single channel. We'll only invoice on the lift above their baseline. If we don't beat them, the bill is zero."</div></div>
+  </div>
+  <div class="card">
+    <h3>Landmine questions</h3>
+    <ul class="clean"><li>"What happens to your bill in a slow month?"</li><li>"Who pushes the button on your ad campaigns — an agent or a person reading a playbook?"</li><li>"Can you see one number that tells you cost per booked job across every channel? In real time?"</li><li>"How long is your offboarding clause?"</li></ul>
+  </div>
+</section>
+
+<section id="thryv" class="tab-content">
+  <div class="card elevated"><h2>Thryv <span class="badge neutral">Big software player, recent AI bolt-on</span></h2><p style="color:var(--text-secondary)">Publicly traded SMB software company. 15,000+ home-services customers. Launched "AI-Enabled Marketing Software for Home Services" in 2025 — software-first, with marketing capabilities layered on.</p></div>
+  <div class="grid-2">
+    <div class="card"><h3>Where they win</h3><ul class="clean"><li><strong>Existing footprint</strong> — already inside the SMB stack as CRM/scheduling.</li><li><strong>Public-co credibility</strong>, large support org.</li><li><strong>Bundled CRM + payments + marketing</strong> — one bill.</li></ul></div>
+    <div class="card"><h3>Where Service Ghost wins</h3><ul class="clean"><li><strong>They're software; you're operated</strong> — SMBs still drive Thryv.</li><li><strong>Their AI is a 2025 layer</strong>, not native architecture.</li><li><strong>Outcome billing</strong> vs. SaaS subscription that bills whether or not you log in.</li><li><strong>Sharper marketing depth</strong> — Thryv is wide, you're deep on growth.</li></ul></div>
+  </div>
+  <div class="card"><h3>Talk tracks</h3>
+    <div class="talktrack"><div class="scenario">Coexist</div><div class="copy">"Keep Thryv for ops and scheduling. We'll plug Attribution Lens into it and run the demand side. They're a great system of record — we're the system of growth."</div></div>
+    <div class="talktrack"><div class="scenario">Displace</div><div class="copy">"Thryv's marketing was added a year ago. We've been agent-native since day one. Measure cost per booked job for 30 days side-by-side and the gap shows up fast."</div></div>
+  </div>
+</section>
+
+<section id="hibu" class="tab-content">
+  <div class="card elevated"><h2>Hibu <span class="badge neutral">Traditional managed-marketing, weak AI</span></h2><p style="color:var(--text-secondary)">Custom websites, social, paid media — managed by humans. Strong HVAC presence. Lower-priced than Scorpion, less product depth, minimal AI.</p></div>
+  <div class="grid-2">
+    <div class="card"><h3>Where they win</h3><ul class="clean"><li><strong>Local account management</strong> — they pick up the phone.</li><li><strong>Lower price point</strong> than Scorpion.</li><li><strong>Comfortable</strong> for SMBs who fear AI.</li></ul></div>
+    <div class="card"><h3>Where Service Ghost wins</h3><ul class="clean"><li><strong>Pace</strong> — Hibu ships in weeks; you ship in days.</li><li><strong>Compounding</strong> — Hibu rebuilds campaigns quarterly; your system gets smarter.</li><li><strong>Outcome alignment</strong> — Hibu bills regardless of leads.</li></ul></div>
+  </div>
+  <div class="card"><h3>Talk track</h3><div class="talktrack"><div class="scenario">Default</div><div class="copy">"Hibu is the safe choice if you want a human to call back. We're the right choice if you want the bill to track the booked jobs."</div></div></div>
+</section>
+
+<section id="trad" class="tab-content">
+  <div class="card elevated"><h2>Traditional Digital Agencies <span class="badge neutral">$5k–$50k/mo retainers</span></h2><p style="color:var(--text-secondary)">Tinuiti, WebFX, Disruptive, NoGood, Single Grain, and 10,000 regional shops. Retainer-billed, human-paced, generally not vertical-specialized.</p></div>
+  <div class="grid-2">
+    <div class="card"><h3>Where they win</h3><ul class="clean"><li><strong>Senior strategic minds</strong> for enterprise problems.</li><li><strong>Custom creative</strong> for big-budget brand work.</li><li><strong>Multi-market complexity</strong> agencies still do better than agents alone.</li></ul></div>
+    <div class="card"><h3>Where Service Ghost wins</h3><ul class="clean"><li><strong>Cost compression</strong> — AI collapsed 60–80% of execution cost; prices haven't moved.</li><li><strong>Reporting lag</strong> — agencies report two weeks after month close; you report Friday.</li><li><strong>SMB economics</strong> — agencies aren't built for sub-$5M/yr customers.</li><li><strong>Contrarian POV</strong> — "We replaced our paid-ads agency with 4 prompts" is your move.</li></ul></div>
+  </div>
+  <div class="card"><h3>Talk track</h3><div class="talktrack"><div class="scenario">Default</div><div class="copy">"Their retainer is the bug, not the feature. They invoice the same in your best and worst month. We invoice the same way your customers pay you — when work gets delivered."</div></div></div>
+</section>
+
+<section id="aitools" class="tab-content">
+  <div class="card elevated"><h2>AI Marketing Tools <span class="badge neutral">Self-serve, DIY</span></h2><p style="color:var(--text-secondary)">Jasper, AdCreative.ai, Copy.ai, HubSpot AI. These are <em>tools</em>, not <em>operators</em>. SMB has to log in, prompt, decide, ship, optimize.</p></div>
+  <div class="grid-2">
+    <div class="card"><h3>Where they win</h3><ul class="clean"><li><strong>Low cost</strong>, $40–$500/mo.</li><li><strong>Speed of iteration</strong> for users who can drive them.</li><li><strong>Self-serve onramp</strong> — no sales call.</li></ul></div>
+    <div class="card"><h3>Where Service Ghost wins</h3><ul class="clean"><li><strong>SMBs don't want another login.</strong> They want jobs booked.</li><li><strong>Tools require an operator</strong>; you bring the operator.</li><li><strong>No attribution layer</strong> — tools generate output, not signal.</li><li><strong>Outcome billing</strong> is incompatible with a $99 subscription.</li></ul></div>
+  </div>
+  <div class="card"><h3>Talk track</h3><div class="talktrack"><div class="scenario">Default</div><div class="copy">"Jasper writes the email. AdCreative draws the banner. Nobody pushes the button — that's still on you. We are the push-the-button layer, and we only invoice when it converts."</div></div></div>
+</section>
+
+<section id="leadgen" class="tab-content">
+  <div class="card elevated"><h2>Lead Aggregators <span class="badge neutral">Service Direct, Networx, HomeAdvisor / Angi</span></h2><p style="color:var(--text-secondary)">Pay-per-lead networks. Closest to outcome billing — but the SMB rents demand instead of owning a compounding asset.</p></div>
+  <div class="grid-2">
+    <div class="card"><h3>Where they win</h3><ul class="clean"><li><strong>Pure pay-for-performance</strong> — feels safe.</li><li><strong>Zero setup</strong>.</li><li><strong>Volume on day one</strong>.</li></ul></div>
+    <div class="card"><h3>Where Service Ghost wins</h3><ul class="clean"><li><strong>Shared leads</strong> — three competitors get the same lead, prices race up.</li><li><strong>No brand</strong> — you don't own the customer relationship.</li><li><strong>No compounding asset</strong> — when you stop paying, demand drops to zero.</li><li><strong>SG builds an owned funnel</strong> — site, content, list, retargeting pool that compound.</li></ul></div>
+  </div>
+  <div class="card"><h3>Talk track</h3><div class="talktrack"><div class="scenario">Default</div><div class="copy">"HomeAdvisor sells you the same lead they sold the guy down the street. We build you a brand that gets the call <em>before</em> anyone shops. Both can be true — most customers keep one while we build the other."</div></div></div>
+</section>
+
+<section id="ghl" class="tab-content">
+  <div class="cat-box">
+    <span class="eyebrow">The Nuanced One</span>
+    <h2>GoHighLevel: competitor AND distribution channel</h2>
+    <p style="color:var(--text-secondary);max-width:760px">GHL is the largest white-label marketing OS for SMB-serving agencies. Their 50,000+ agency operators are the people Service Ghost competes against every day — and the people who could become Service Ghost's distribution army. This is the most strategically important relationship in the entire report.</p>
+    <div class="frame">Recommendation: <span style="color:#67e8f9">Frenemy + Marketplace Play</span></div>
+    <p style="color:var(--text-secondary)">Don't pick one. Do both, sequenced.</p>
+  </div>
+
+  <div class="card elevated">
+    <h2>What GHL actually is</h2>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="stat"><div class="num">$97–$497</div><div class="label">Sub-account ARPU (agency reseller)</div></div>
+      <div class="stat"><div class="num">50,000+</div><div class="label">Agencies on the platform</div></div>
+      <div class="stat"><div class="num">Home services</div><div class="label">#1 vertical for GHL agencies</div></div>
+    </div>
+    <p style="color:var(--text-secondary);margin-top:18px">All-in-one CRM, funnels, email, SMS, calendar, pipelines, payments — sold to agencies at $497/mo, white-labeled and resold to SMBs at $97–$497/mo per sub-account. SaaS Mode automates billing and provisioning. Agency Pro plan unlocks API v2, white-label mobile, and the marketplace.</p>
+    <p style="color:var(--text-secondary)">Recent moves: <strong>Agent Studio</strong> (drag-drop AI workflow builder), <strong>Conversation AI</strong> (chat), <strong>Voice AI</strong>, and a marketplace where third parties (Sympana, Retell, Vapi, Leadlock) publish agent templates. They are AI-aware but not AI-native — the agents are bolts onto a 2018 CRM.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Where they win (vs. Service Ghost direct sale)</h3>
+      <ul class="clean">
+        <li><strong>Install base.</strong> Many home-services SMBs already have a sub-account from their current marketing partner — that's the system of record.</li>
+        <li><strong>Bundled CRM + scheduling + payments</strong> means the SMB has switching cost beyond marketing.</li>
+        <li><strong>Massive agency layer</strong> reselling them at lower prices than Service Ghost can match on retainer.</li>
+        <li><strong>Voice AI + Conversation AI</strong> are inside the same tool — you have to integrate, they're native.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Where Service Ghost wins (vs. GHL agencies)</h3>
+      <ul class="clean">
+        <li><strong>Outcome billing.</strong> GHL agencies bill software + setup + retainer. SMBs feel the misalignment.</li>
+        <li><strong>Performance depth.</strong> Most GHL agencies are setup specialists, not paid-media operators. Lead gen quality is the chronic complaint.</li>
+        <li><strong>Compounding system.</strong> GHL agencies hand you a CRM; you hand them booked jobs.</li>
+        <li><strong>Modern agent operations.</strong> Their AI is a feature list; yours is the labor model.</li>
+        <li><strong>One bill vs. six.</strong> GHL stack still requires the agency to run ads in Meta/Google directly — separate logins, separate reports.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The strategic frame: compete <em>and</em> partner</h2>
+    <p style="color:var(--text-secondary)">GHL is a CRM/automation OS. Service Ghost is an outcome-billed agentic growth team. These are different categories and they're <strong>complements</strong> — but the agencies reselling GHL today position them as the same thing. Service Ghost can clarify the boundary and capture both audiences.</p>
+    <div class="grid-2" style="margin-top:14px">
+      <div class="card elevated">
+        <h3>Track A — Compete with the GHL agency layer</h3>
+        <ul class="clean">
+          <li>Target: SMBs paying a GHL reseller $1,500–$4,000/mo for "marketing" that mostly delivers a CRM.</li>
+          <li>Hook: "Keep your GHL tools. Replace the agency running them. Same vertical, half the bill, paid on bookings."</li>
+          <li>Proof needed: 5 home-services case studies showing job cost &lt; GHL-agency cost.</li>
+        </ul>
+      </div>
+      <div class="card elevated">
+        <h3>Track B — Become infrastructure inside GHL</h3>
+        <ul class="clean">
+          <li>Ship a Service Ghost app to the GHL marketplace (Agency Pro + API v2 supports this).</li>
+          <li>Wholesale Service Ghost services to GHL agencies — they keep the client relationship, you run the growth engine.</li>
+          <li>Position: "The agent layer for GHL agencies." Charge agencies a rev share; they get outcome margin without building it themselves.</li>
+          <li>Distribution leverage: 50k+ agencies × any single-digit % adoption = a category-defining install base.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><strong>The category-of-one angle that's unique to this play:</strong> Service Ghost becomes the <em>only</em> outcome-billed agent layer that operates inside someone else's CRM. No competitor in this report can claim that — and GHL has no incentive to build it, because they sell to agencies (input pricing), not SMBs (outcome pricing).</div>
+  </div>
+
+  <div class="card">
+    <h3>Talk tracks</h3>
+    <div class="talktrack"><div class="scenario">SMB on GHL today</div><div class="copy">"Your GHL sub-account is fine — keep it. The question is who's running the ads, the content, and the lifecycle on top of it. If your current shop is invoicing the same whether bookings go up or down, that's the problem we solve. We plug into your existing GHL and only invoice on the lift."</div></div>
+    <div class="talktrack"><div class="scenario">GHL agency partner</div><div class="copy">"You're great at setup, automation, and retention inside HighLevel. You're stretched on paid acquisition. Wholesale us as your growth team — we'll run cold demand and feed your sub-accounts. You keep the relationship and the margin, we run the engine. We've productized this for HighLevel agencies."</div></div>
+    <div class="talktrack"><div class="scenario">Prospect comparing us to a GHL reseller</div><div class="copy">"Three differences: we're agent-operated, not human-operated; we invoice on outcomes, not retainer; and we ship every Friday, not every quarter. The CRM piece HighLevel does — we plug into that. Don't pay us twice for software, pay us once for results."</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Landmine questions for prospects shopping GHL agencies</h3>
+    <ul class="clean">
+      <li>"Of the $X/month you pay them, how much is the software fee vs. the marketing labor?"</li>
+      <li>"Are they running your paid ads inside HighLevel, or in Meta/Google Ads accounts you can't see?"</li>
+      <li>"What's their refund policy if booked jobs drop next month?"</li>
+      <li>"Do they have an attribution layer that crosses paid + organic + email + SMS in one number — or six dashboards?"</li>
+      <li>"Who actually builds the ad creative each week — and how often?"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>What to do in the next 30/60/90 — GHL specifically</h3>
+    <ul class="clean">
+      <li><strong>30 days:</strong> Audit a top-10 GHL agency tier to learn pricing, deliverables, and where SMBs complain on G2/Reddit/Facebook groups. Use that language in your compete-vs-GHL-agency comparison page.</li>
+      <li><strong>60 days:</strong> Ship the v1 GHL marketplace app — minimum viable: pull leads from sub-accounts, push attribution back, run one growth play (e.g., re-engagement SMS sequence) end to end. List in the marketplace.</li>
+      <li><strong>90 days:</strong> Launch the "Service Ghost for HighLevel Agencies" wholesale tier publicly. Recruit 10 anchor partners. Run a webinar in their community. The pitch: agent-operated growth as a service for their book.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Risk to monitor</h3>
+    <ul class="clean">
+      <li><strong>GHL builds outcome billing natively.</strong> Low probability — it's antithetical to their input-pricing SaaS model — but watch the roadmap.</li>
+      <li><strong>A GHL agency gets to AI-native first.</strong> Likely within 12 months. Speed of marketplace launch matters.</li>
+      <li><strong>Brand contamination.</strong> If GHL agencies have a reputation problem in a vertical, being "the GHL agent" can hurt. Lead with Service Ghost, not GHL, in customer-facing messaging.</li>
+    </ul>
+  </div>
+
+  <div class="quote">"The best distribution channel is the one your competitor doesn't realize they're operating for you." — pick a category where the incumbent's customers are misaligned with their pricing model. That's exactly what GHL agencies look like right now.</div>
+</section>
+
+<section id="cf" class="tab-content">
+  <div class="cat-box">
+    <span class="eyebrow">Reverse-Engineered · Adjacent Operator</span>
+    <h2>Conversion Factory: not a direct competitor — but on your reading list weekly</h2>
+    <p style="color:var(--text-secondary);max-width:760px">Conversion Factory is a productized SaaS marketing + design agency run by Corey Haines, Zach Stevens, and Nick Loudon. They serve <em>tech / SaaS</em> companies, not blue-collar SMBs — so direct head-to-head is rare. But they're the most relevant adjacent operator to study, and there's a hidden connection worth flagging upfront.</p>
+    <div class="frame">Relationship: <span style="color:#67e8f9">Adjacent, Reference Model, Possible Referral Partner</span></div>
+  </div>
+
+  <div class="card elevated" style="border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.06)">
+    <h2 style="color:#fbbf24">⚠ The hidden connection you need to know about</h2>
+    <p style="color:var(--text-secondary)"><strong>Corey Haines is the author of the <code>marketing-skills</code> plugin you installed earlier in this session.</strong> The 42 skills now living inside your Cowork (ab-testing, ad-creative, copywriting, cro, etc.) are his published IP. His company Conversion Factory operates a productized marketing service, and they ship that playbook to ~100 SaaS companies. The footer of conversionfactory.co links to <code>marketing-skills.com</code> — same person.</p>
+    <p style="color:var(--text-secondary)"><strong>What this means for Service Ghost:</strong> the playbook foundation of your marketing operations is literally Corey's IP. He has 5+ years of distribution behind it (SwipeFiles newsletter, 27k subscribers). When you go public with "Agent-Operated Growth" as a category, the strategic question is: do you (a) acknowledge the source, (b) build above it, or (c) partner with him on the agent layer? Each has trade-offs. None is wrong — but pick deliberately, not by accident.</p>
+  </div>
+
+  <div class="card elevated">
+    <h2>The reverse-engineered profile</h2>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="stat"><div class="num">100+</div><div class="label">SaaS startups served (claimed)</div></div>
+      <div class="stat"><div class="num">3 founders</div><div class="label">Corey · Zach · Nick (face of the brand)</div></div>
+      <div class="stat"><div class="num">7+ countries</div><div class="label">Distributed delivery team</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Offer architecture (the ladder)</h3>
+      <ul class="clean">
+        <li><strong>Top of ladder:</strong> $1,000 Product Marketing Audit (99-point analysis + strategy call) — high-volume entry point.</li>
+        <li><strong>Subscription:</strong> on-demand marketing + design + dev as a monthly subscription. "No contracts. Pause anytime. First-month happiness guarantee."</li>
+        <li><strong>Fixed-price:</strong> Website rebuild as a scoped one-time.</li>
+        <li><strong>Premium:</strong> VIP Day, Fractional CMO, AI Training, Rebrand, Case Study Collab.</li>
+        <li><strong>Guarantees:</strong> Growth Guarantee + Conversion Rate Guarantee as named offers.</li>
+        <li><strong>Hub:</strong> Service-specific SEO landing pages for "AI SEO Agency", "PLG Agency", "Programmatic SEO Agency", "CRO Agency", "Copywriting Agency", "SaaS Branding Agency", "Enterprise SaaS Marketing Agency."</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Process (3 phases)</h3>
+      <ul class="clean">
+        <li><strong>Foundation:</strong> Audit → Customer Research → Positioning → Branding → Homepage Revamp.</li>
+        <li><strong>Base:</strong> Sales pages → Conversion pages → Comparison pages → Sales collateral → Onboarding → Email → Pricing.</li>
+        <li><strong>Expansion:</strong> CRO & A/B testing → GTM/launches → Ads → SEO content → Internationalization → Web dev.</li>
+        <li>This three-phase ladder is the explicit playbook you're now running inside Cowork via the skills — they productized it for SaaS first.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Their proof stack (why they punch above weight class)</h2>
+    <p style="color:var(--text-secondary)">Their case studies and testimonials read like a SaaS-influencer rolodex. This is the moat — social proof from the people SaaS founders already trust.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Named outcomes (cited on site)</h3>
+        <ul class="clean">
+          <li><strong>SavvyCal:</strong> $2k → $45k MRR (23×)</li>
+          <li><strong>SaberSim:</strong> 50% revenue growth in 9 months</li>
+          <li><strong>Reform:</strong> 306% signups lift</li>
+          <li><strong>Less Annoying CRM:</strong> 20% homepage conversion lift</li>
+          <li><strong>FunnelEnvy:</strong> 131% MQL lift in 6 months</li>
+          <li><strong>Botable:</strong> 85% shorter sales cycle</li>
+          <li><strong>AudienceTap:</strong> +$420k ARR</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Endorsers (testimonials on page)</h3>
+        <ul class="clean">
+          <li><strong>Hiten Shah</strong> — Crazy Egg / FYI / Product Habits</li>
+          <li><strong>Derrick Reimer</strong> — SavvyCal / ex-Drip</li>
+          <li><strong>Louis Nicholls</strong> — SparkLoop</li>
+          <li><strong>Brian Pedersen</strong> — Bonsai</li>
+          <li><strong>Phil Alves</strong> — DevStats</li>
+          <li><strong>Chris Spagnuolo</strong> — JetBoost</li>
+          <li><strong>Scott Krager</strong> — Thumbnails</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Team model — the margin engine to copy</h2>
+    <p style="color:var(--text-secondary)">Three named founders (Corey, Zach, Nick) own client relationship and senior strategy. A distributed team of project managers, marketers, designers, copywriters, and developers across South Africa, Mexico, Bosnia, India, USA, Brazil, Colombia, Macedonia, and Pakistan executes. Brand promise: "two people feel like 100."</p>
+    <div class="callout"><strong>Why this matters for Service Ghost:</strong> Your category-of-one positioning is "agent-operated." Their advantage is "global-distributed-operated." The cost structures are similar (very low per-deliverable cost) but the labor model is different. When CF clients ask "how do you ship so fast?" the answer is "distributed humans on Slack." When Service Ghost clients ask, the answer is "agents shipping daily." Yours scales further — but theirs is a real, working blueprint for everything <em>except</em> the labor layer.</p>
+  </div>
+
+  <div class="card">
+    <h2>Why they're NOT a direct competitor</h2>
+    <table class="matrix">
+      <thead><tr><th>Dimension</th><th>Service Ghost</th><th>Conversion Factory</th></tr></thead>
+      <tbody>
+        <tr><td>ICP</td><td><span class="badge win">SMBs · home services, restaurants, eCommerce, franchises</span></td><td>SaaS / tech companies</td></tr>
+        <tr><td>Buyer</td><td>Owner-operator, often on a job site</td><td>SaaS founder / CMO</td></tr>
+        <tr><td>Pricing model</td><td><span class="badge win">Outcome-billed (pay per booked job / lead / revenue lift)</span></td><td>Subscription + fixed-price + audit</td></tr>
+        <tr><td>Labor model</td><td><span class="badge win">Agent-operated + small human team</span></td><td>Founder pod + global distributed humans</td></tr>
+        <tr><td>Vertical depth</td><td><span class="badge win">Deep — HVAC, plumbing, etc.</span></td><td>Horizontal across SaaS</td></tr>
+        <tr><td>Cadence story</td><td><span class="badge win">"Ships every Friday" public changelog</span></td><td>"On-demand, no contracts, pause anytime"</td></tr>
+        <tr><td>Founder voice</td><td>Building (Jason)</td><td>Established (Corey, SwipeFiles 27k subs)</td></tr>
+        <tr><td>Proof customers</td><td>Pinecrest Plumbing + 600+ unnamed</td><td>SavvyCal, LACRM, SaberSim, Reform — SaaS rolodex</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--text-secondary);margin-top:14px">Different ICPs, different labor models, different pricing models. A SaaS founder picking between you and CF is a misqualified prospect for both. An HVAC operator picking between you and CF is impossible — CF doesn't serve them.</p>
+  </div>
+
+  <div class="card">
+    <h2>What to steal (reverse-engineered)</h2>
+    <ol style="color:var(--text-secondary)">
+      <li><strong>The $1k audit as front door.</strong> CF runs a 99-point Product Marketing Audit at $1,000 as the entry product. Service Ghost should ship an equivalent: a "$1,000 Agent-Operated Growth Audit" — vertical-specific (HVAC, plumbing, etc.) — that doubles as a sales-qualification mechanism and a paid funnel. The audit becomes the first piece of work you sell and the proof of value before the subscription.</li>
+        <li><strong>Service-specific SEO landing pages.</strong> CF has separate pages for each service angle (AI SEO Agency, PLG Agency, Programmatic SEO Agency, etc.) that rank for "[service] agency" searches. Service Ghost equivalent: "HVAC Marketing Agency," "Plumbing Lead Generation Agency," "Home Services Growth Partner" — same template, vertical instead of horizontal.</li>
+      <li><strong>Named guarantees as offers.</strong> CF has a "Growth Guarantee" and a "Conversion Rate Guarantee" as standalone offer pages. Service Ghost equivalent: name your outcome guarantee — "The Friday Guarantee" or "The Bookings Guarantee" — and give it its own URL.</li>
+      <li><strong>Founder-led distribution.</strong> Corey's SwipeFiles newsletter is the demand engine. 27,000 subscribers is the moat. Jason on LinkedIn is the equivalent — but a newsletter (separate from the corporate blog) is worth considering as a parallel channel that lives independent of Service Ghost the brand.</li>
+      <li><strong>Three-phase process language.</strong> Foundation → Base → Expansion is a clear ladder buyers understand. Service Ghost should mirror: e.g., "Foundation (week 1 baseline + attribution wiring) → Acceleration (weeks 2-12 weekly shipping) → Compounding (months 4+ system gets smarter)."</li>
+      <li><strong>VIP Day / Fractional CMO as premium tiers.</strong> CF runs both as discrete offers. Service Ghost could mirror with a "VIP Strategy Day for HVAC Operators" or "Fractional Growth Lead" for clients not ready for full subscription.</li>
+      <li><strong>The manifesto pattern.</strong> CF has a founders' letter ("We don't just create campaigns. We craft revolutions.") on the homepage. You're shipping a manifesto already — note that they pair their manifesto with the founders' photos + signatures. Worth adopting visually.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Where Service Ghost holds the harder moat</h2>
+    <ul class="clean">
+      <li><strong>Outcome billing.</strong> CF charges a subscription that bills whether or not the work converts. You charge when bookings move. The structural alignment is genuinely yours, not theirs.</li>
+      <li><strong>Agent-operated labor model.</strong> CF's distributed humans are still humans — they go to sleep, get sick, take vacations. Your agents don't. Long-run cost trajectory is yours.</li>
+      <li><strong>Vertical depth.</strong> CF can't credibly claim to know an HVAC owner's day. You can.</li>
+      <li><strong>Single compounding stack.</strong> CF's process is sequential (audit, then base, then expansion). Yours is parallel from week 1 — ads + content + email + creative + attribution all running together.</li>
+      <li><strong>Weekly public changelog.</strong> CF doesn't have one. Their proof is testimonials, which are static.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Partnership / referral angles</h2>
+    <ol style="color:var(--text-secondary)">
+      <li><strong>Mutual referrals.</strong> When CF gets an inbound from a home-services company (it happens — Webflow-curious SMBs land on their site), they could refer to Service Ghost. When Service Ghost gets an inbound from a SaaS founder, you refer to CF. Clean handoff, no margin conflict.</li>
+      <li><strong>Acknowledge the marketing-skills repo.</strong> Public thank-you to Corey when you launch the manifesto. This is the right move whether you partner or not — your "Agent-Operated Growth" category cites his playbook foundation, and ignoring it reads as bad faith. A line in the manifesto or a footnote: "Marketing playbook foundations standing on Corey Haines' shoulders."</li>
+      <li><strong>Co-published case study.</strong> If you can find a SaaS company that uses SG for paid + CF for design/CRO, joint case study. Both brands lift.</li>
+      <li><strong>Possible: license / co-develop the agent layer.</strong> CF is human-pod operated. As they think about AI, the agent runtime Service Ghost has built could be a wholesale tier they license for their SaaS clients. Long-shot but worth a conversation.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Talk tracks if a prospect mentions them</h3>
+    <div class="talktrack"><div class="scenario">SaaS founder asking</div><div class="copy">"Corey's team at Conversion Factory is genuinely the best in SaaS marketing — go talk to them. If you're a home-services or local-services operator instead, we're built for you. Different problem, different stack."</div></div>
+    <div class="talktrack"><div class="scenario">HVAC owner comparing</div><div class="copy">"They run subscription marketing for SaaS companies — different ICP entirely. The closest comparison for you is Scorpion or Hibu. The honest move is to compare us against those."</div></div>
+    <div class="talktrack"><div class="scenario">Operator asking why both exist</div><div class="copy">"Adjacent businesses, different markets. We pay attention to what they ship because their three-phase playbook is the gold standard for productized marketing services — we adapted parts of it for the SMB market."</div></div>
+  </div>
+
+  <div class="quote">"The market doesn't reward the second-best version of the leader's category. It rewards the first version of a new one." — Don't position against Conversion Factory. Position into a category they can't credibly enter.</div>
+</section>
+
+<section id="action" class="tab-content">
+  <div class="card elevated"><h2>30/60/90 — Cement the Category</h2><p style="color:var(--text-secondary)">A category-of-one position is won in publishing cadence, not in a deck. The fastest path:</p></div>
+  <div class="card">
+    <h3>Next 30 days — Plant the flag</h3>
+    <ul class="clean">
+      <li><strong>Manifesto post:</strong> "Introducing Agent-Operated Growth" — define the category, name the alternatives, draw the line.</li>
+      <li><strong>Homepage H1 test:</strong> "Agent-Operated Growth for SMBs. Pay only when it works." against the current.</li>
+      <li><strong>Pricing page rewrite:</strong> publish the exact outcome-billing mechanics. Most prospects don't believe it until they see the math.</li>
+      <li><strong>Public changelog:</strong> turn "ships every Friday" from a tagline into a weekly post stream.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Next 60 days — Stack proof</h3>
+    <ul class="clean">
+      <li><strong>3 home-services case studies</strong> with named customers, CPL/ROAS deltas, 90-day timelines.</li>
+      <li><strong>Comparison pages:</strong> "Service Ghost vs Scorpion / Thryv / Hibu / your agency." Source from this matrix.</li>
+      <li><strong>Industry report:</strong> "State of Agent-Operated Growth, H2 2026" — modeled on Scorpion's playbook but for your category.</li>
+      <li><strong>Vertical landing pages</strong> per top-3 vertical (home services first).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Next 90 days — Own the conversation</h3>
+    <ul class="clean">
+      <li><strong>One conference talk</strong> defining the category — service-pro conferences, agency conferences, or SaaS growth events.</li>
+      <li><strong>Founder POV arc:</strong> Sam Okafor publishes 6 essays on LinkedIn and your blog ("Why agencies are unbundling," "The retainer is a bug," "Attribution is the moat," etc.).</li>
+      <li><strong>Podcast tour</strong> on operator/SMB podcasts, not marketing podcasts. Talk to buyers, not peers.</li>
+      <li><strong>Analyst brief:</strong> get one G2 / Capterra / Forrester analyst to coin "Agent-Operated Growth" in writing. That's the moment it becomes real.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Public messaging — safe today</h3><ul class="clean"><li>Outcome-based pricing as the headline differentiator.</li><li>600+ SMB customers, SOC 2 Type II, 3.4× ROAS / 62% more same-week bookings / 11 hrs saved.</li><li>The 6-product compounding stack.</li><li>"Ships every Friday" cadence promise.</li><li>"12 new clients per quarter" scarcity.</li><li>Pinecrest Plumbing case ($18 CPL, 3× booked jobs).</li></ul></div>
+  <div class="card"><h3>Public messaging — hold back</h3><ul class="clean"><li>Specifics of the agent runtime architecture.</li><li>Customer revenue numbers without explicit permission.</li><li>Internal team size / who-does-what (let the "ghost" branding work).</li><li>Prompts, playbooks, internal automations — the moat.</li></ul></div>
+  <div class="quote">"Don't compete to be the best in a category. Design a category where you're the only credible answer." — Play Bigger</div>
+</section>
+
+<footer class="foot">Service Ghost Competitive Battlecard · Generated May 27, 2026 · Refresh monthly or before any major launch / pricing change.</footer>
+</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const contents = document.querySelectorAll('.tab-content');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  contents.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
