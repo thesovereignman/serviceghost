@@ -139,10 +139,57 @@ Read: **~1,300+ high-intent searches/month** across just six phrases in this cor
 
 **The pitch this data writes for you:** for the money keyword in Concord, *every independent operator except Oakmont and Carlton is invisible* — the aggregators that charge $3.5K–$12K per move-in own the page. And the local pack is winnable: Concord Royale holds a spot with only 8 reviews; Silverway holds one with 5 reviews and no website. The bar is that low.
 
-### 6d. Still available on request (more DataForSEO)
-- Lighthouse performance/SEO scores per prospect site (OnPage Lighthouse)
-- Tech-stack detection (flags GoDaddy/Wix DIY builds) per domain
-- Same SERP/volume pulls for Walnut Creek, Pleasant Hill, Danville, San Ramon
+### 6d. Lighthouse audits — top Tier-A prospect sites (desktop; mobile would score worse)
+
+*Note: audits ran on desktop emulation with a fast connection — every number below is a **best case**. Real phone scores drop substantially, which is itself the pitch.*
+
+| Site | Perf | SEO | Access. | Best Prac. | Killer stat |
+|---|---|---|---|---|---|
+| lafgardens.com (Lafayette Gardens) | 98 | 92 | **74** | 73 | GoDaddy DIY build; 3.9 MB page; **74/100 accessibility on a site FOR seniors** |
+| todossantoscares.com (Todos Santos) | 79 | 92 | 98 | 100 | 2.7s LCP + 486ms server response *on fast desktop* — fails Google's speed bar on mobile |
+| concordroyale.com (Concord Royale) | 84 | **100** | 80 | 96 | **807ms server response** — bargain hosting strangling an otherwise well-built site |
+| contracostamc.com (Memory Care of CC) | — | — | — | — | Audit **blocked** by aggressive bot-protection (CAPTCHA) — site may be unreadable to AI assistants/crawlers |
+
+**Cold-email ammo per site:**
+- **Lafayette Gardens:** "Your senior-care website scores **74/100 on accessibility** — for an audience of seniors and their families. That's also live ADA-lawsuit exposure (a rising litigation category for care facilities). And it's a GoDaddy DIY build carrying a 3.9 MB homepage." → Softest teardown target on the list; combine with the multi-property angle (same operator as New Alamo).
+- **Todos Santos:** speed pitch — half-second server delay, 2.7s paint on *desktop*; pair with the 3.6★ reputation problem for a two-punch pitch (site + reviews).
+- **Concord Royale:** they did SEO right (100) but hosting kneecaps it — a cheap, fast "performance rescue" entry engagement, not a redesign. Also holds a Concord local-pack spot with only 8 reviews — reinforce it before someone else takes it.
+- **Memory Care of Contra Costa:** their bot-protection blocks auditing tools outright — legitimate opener: "can ChatGPT and Google even read your site when families ask it for memory-care recommendations?"
+
+### 6e. Market expansion — Walnut Creek & Danville (live pull, July 2026)
+
+**More keyword volume (US, Google Ads):**
+
+| Keyword | Vol/mo | CPC | Competition |
+|---|---|---|---|
+| **memory care walnut creek ca** | **480** | $16.63 | **LOW (19)** |
+| senior living walnut creek | 480 | $7.21 | Medium |
+| assisted living san ramon | 140 | $13.80 | High |
+| assisted living danville ca | 110 | **$21.50** | Medium |
+| assisted living lafayette ca | 40 | $17.82 | High |
+| board and care walnut creek | 20 | $18.15 | High |
+| in home care walnut creek | 20 | $23.79 | Medium |
+| assisted living martinez ca | 20 | $11.97 | Medium |
+
+**Standout arbitrage: "memory care walnut creek ca" — 480 searches/mo, LOW competition (index 19), $16.63 CPC.** High-volume local term that's barely contested in paid. Combined with the earlier pull, the corridor now shows **~2,300+ high-intent searches/month** across 14 phrases.
+
+**SERP ownership:**
+- **"assisted living walnut creek" (880/mo):** local pack = Ivy Park (4.7★/**22 reviews**), Tiffany Court (5.0★/**21**), Byron Park (4.8★/93). Organic is facility-winnable — only 2 of 9 slots are aggregators. The pack is **review-thin**: ~20 reviews holds a spot on an 880/mo keyword.
+- **"assisted living danville ca" ($21.50 CPC):** local pack = Sunrise of Danville (4.8★/104), **Brookdale Diablo Lodge (4.4★/16)**, **Brookdale Danville (4.4★/7)**. Organic is aggregator-dominated — 5 of 9 slots are third parties; small local operators (e.g. Magnolia Garden) have zero owned organic presence.
+
+**Danville/San Ramon listings pull (top 10 by reviews):** Sunrise of Danville (4.8/104), Discovery Commons San Ramon (4.7/59), New Alamo Residence Home (4.8/36), Atria Walnut Creek (**4.3**/32), Atria Valley View (**4.4**/27), Aegis Living Moraga (4.8/25), Ivy Park (4.7/22) — plus two *placement agencies* (Exceptional Senior Placement 4.9/28, CarePatrol of Walnut Creek 5.0/24) actively working this radius. *(Note: this pull filtered to claimed listings only; an unclaimed-only pull is a good future call.)*
+
+**New sales-actionable flags:**
+1. **Brookdale Danville is the hottest new lead** — holds a local-pack spot on a $21.50-CPC keyword with **7 reviews at 4.4★**. One review campaign either displaces them (pitch their neighbors) or cements them (pitch Brookdale's regional director).
+2. **Atria Walnut Creek (4.3★) + Atria Valley View (4.4★)** rank organic #1 for the 880/mo keyword while carrying the worst ratings in the corridor — visibility undermined by reputation, a precise and provable pitch.
+3. **Walnut Creek pack is takeable at ~20 reviews.** Any client with modest review velocity can enter; incumbents Ivy Park/Tiffany Court are simultaneously retention pitches.
+4. **New Alamo Residence Home (4.8★/36) appears in neither SERP's organic top 10** despite a strong GBP — the multi-property operator (with Lafayette Gardens) has zero organic capture. Cleanest "you're winning on Google Maps but invisible in search" pitch.
+5. **Two placement agencies (CarePatrol, Exceptional Senior Placement) rank in the local listings themselves** — local proof that middlemen are intercepting demand operators could own.
+
+### 6f. Still available on request (more DataForSEO)
+- Unclaimed-listings pull (`is_claimed: false`) — surfaces the walk-in-the-door list beyond Rossmoor
+- Tech-stack detection and backlink profiles per prospect domain
+- SERP/volume for remaining cities (Martinez, Antioch, Brentwood)
 
 ---
 
