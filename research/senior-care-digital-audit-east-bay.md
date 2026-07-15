@@ -186,8 +186,29 @@ Read: **~1,300+ high-intent searches/month** across just six phrases in this cor
 4. **New Alamo Residence Home (4.8★/36) appears in neither SERP's organic top 10** despite a strong GBP — the multi-property operator (with Lafayette Gardens) has zero organic capture. Cleanest "you're winning on Google Maps but invisible in search" pitch.
 5. **Two placement agencies (CarePatrol, Exceptional Senior Placement) rank in the local listings themselves** — local proof that middlemen are intercepting demand operators could own.
 
-### 6f. Still available on request (more DataForSEO)
-- Unclaimed-listings pull (`is_claimed: false`) — surfaces the walk-in-the-door list beyond Rossmoor
+### 6f. The unclaimed-listings pull — 26 walk-in-the-door prospects (live pull, July 2026)
+
+A sweep of four zones (Concord/Walnut Creek core, its SNF/retirement segment, Danville/San Ramon/Alamo, and East County) found **26 senior-care facilities with UNCLAIMED Google Business Profiles** — nobody is managing their Google presence at all.
+
+**Ranked hottest first:**
+
+| Rank | Facility | City | Rating | Reviews | Website | Phone | The pitch |
+|---|---|---|---|---|---|---|---|
+| 1 | **ManorCare Health Services–Rossmoor** | Walnut Creek | **3.0** | 42 | generic corporate page | (925) 975-5000 | Unclaimed + high volume + bad rating + no local web presence. Max pain. |
+| 1b | **ManorCare–Tice Valley** | Walnut Creek | **2.5** | 39 | generic corporate page | (925) 906-0200 | Same operator (ProMedica) — one contact lands both. |
+| 2 | **Rossmoor Walnut Creek** | Walnut Creek | 4.6 | 89 | rossmoor.com | (925) 988-7700 | Biggest unclaimed listing in the county — a ~10,000-resident community. |
+| 3 | **Kindred/Generations–Walnut Creek** | Walnut Creek | **3.0** | 17 | bare corporate (lifegen.net) | (925) 937-7450 | Listing still shows old Kindred branding post-takeover. Rebrand + reputation + GBP claim = full-service deal. |
+| 4 | **Westmont of Brentwood** | Brentwood | 4.0 | 47 | westmontliving.com | (925) 516-8006 | Unclaimed AND Google shows it "permanently closed" — verify by phone; if wrong, it's an emergency-level pitch. |
+| 5 | **Karo Mina Care Home** | San Ramon | 5.0 | 9 | **NONE** | (925) 551-8263 | Perfect rating, zero web presence, affluent market. |
+| 6 | **Zannat Boarding Care** | Antioch | 4.6 | 9 | zannatboardingcare.com | (510) 932-6827 | Small operator, minimal presence. |
+| 7 | **Bruiz Carehome** | Brentwood | 5.0 | 7 | bruizcarehomes.com | (925) 634-8802 | Same mold. |
+| 8 | **Plaza Tower (Barcelon)** | Concord | 4.3 | 7 | barcelonseniorliving.com | (925) 685-7887 | Concord-proper unclaimed retirement community. |
+
+**The long tail (all unclaimed, mostly 6-bed RCFEs, most with NO website):** La Casa Verde (Walnut Creek, 2.3★), Pittsburg Skilled Nursing Center, Aaron's Care Home, Delly's Care Home (Concord), Care Quest, Harmony Care Home, Care's R US, Viera Residential (Antioch), Heatherwood Memory Care, Walnut Creek Senior Living, Spyglass Senior Villa, Country Place (Antioch), Casablanca (Alamo), Lynwood Guest Home + Granny's Loving Angels + Danville Paradise (Danville), American Legacy (Pittsburg). Full contact details in the prospect CSV.
+
+**How to use this list:** claiming and optimizing a GBP is a ~$0-cost, same-week, visibly measurable first win — the perfect foot-in-the-door service. The board-and-care long tail won't pay big retainers individually, but they're volume plays for a productized "claim + optimize + review kickstart" package, and several (Karo Mina, Delly's, Aaron's) sit in cities where the local pack is winnable at under 10 reviews.
+
+### 6g. Still available on request (more DataForSEO)
 - Tech-stack detection and backlink profiles per prospect domain
 - SERP/volume for remaining cities (Martinez, Antioch, Brentwood)
 
