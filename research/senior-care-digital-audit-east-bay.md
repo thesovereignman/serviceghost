@@ -87,16 +87,62 @@ These are pulled from the live sites and are ready to drop into a first-call or 
 
 ---
 
-## 6. What DataForSEO would add (if you approve the connector)
+## 6. Hard data from DataForSEO (live pull, July 2026)
 
-This audit used live-site inspection + search. With the DataForSEO connector approved in an interactive session, I can regenerate the scorecard with **hard numbers**, automatically, for the whole list:
-- Exact **Google review counts + star ratings + GBP claimed status** per facility (Business Listings API).
-- **Lighthouse performance/SEO/accessibility scores** per site (OnPage Lighthouse).
-- **Who actually ranks** in the local pack and organic results for "assisted living Concord," "memory care Walnut Creek," etc. (SERP API).
-- **Local monthly search volume** for those queries (Google Ads Keyword Volume) — to size the SEO/PPC opportunity per city.
-- **Website tech stack** per operator (Domain Technologies) — instantly flags GoDaddy/Wix DIY builds vs proper CMS.
+### 6a. Google Business Profile reality check (top facilities within 15km of Concord, by review count)
 
-Say the word once it's approved and I'll produce a fully quantified scorecard.
+| Facility | City | Rating | Reviews | GBP claimed | Website |
+|---|---|---|---|---|---|
+| Walnut Creek Skilled Nursing & Rehab | Walnut Creek | 4.4 | 122 | Yes | lifegen.net |
+| Concord Post Acute | Concord | 4.1 | 112 | Yes | concordpa.com |
+| Rossmoor Post Acute | Walnut Creek | 4.5 | 109 | Yes | rossmoorpa.com |
+| Byron Park (Kisco) | Walnut Creek | 4.8 | 93 | Yes | kiscoseniorliving.com |
+| **Rossmoor Walnut Creek** | Walnut Creek | 4.6 | 89 | **UNCLAIMED** | rossmoor.com |
+| Shadelands Post Acute | Walnut Creek | 4.6 | 86 | Yes | shadelands.com |
+| Stonebrook Post Acute | Concord | 4.5 | 84 | Yes | stonebrookpostacute.com |
+| Pleasant Hill Post Acute | Pleasant Hill | 4.8 | 80 | Yes | pleasanthillpa.com |
+| Diablo Valley Post Acute | Concord | **3.9** | 72 | Yes | diablovalleypa.com |
+| The Kensington at Walnut Creek | Walnut Creek | 4.6 | 49 | Yes | kiscoseniorliving.com |
+| Lafayette Gardens | Lafayette | 5.0 | 41 | Yes | lafgardens.com |
+| Merrill Gardens at Lafayette | Lafayette | 4.8 | 39 | Yes | merrillgardens.com |
+| **Todos Santos AL & Memory Care** (fmr TreVista) | Concord | **3.6** | 37 | Yes | todossantoscares.com |
+| New Alamo Residence Home | Alamo | 4.8 | 36 | Yes | alamocarehome.com |
+| Oakmont of Concord | Concord | 4.6 | 35 | Yes | oakmontseniorliving.com |
+| Memory Care of Contra Costa | Pleasant Hill | 4.6 | 34 | Yes | contracostamc.com |
+| Atria Walnut Creek | Walnut Creek | 4.3 | 32 | Yes | atriaseniorliving.com |
+| Atria Park of Lafayette | Lafayette | 4.3 | 31 | Yes | atriaseniorliving.com |
+
+**Immediate prospect hooks from this data:**
+- **Rossmoor Walnut Creek: 89 reviews and the Google listing is UNCLAIMED.** That's a walk-in-the-door opener.
+- **Todos Santos (Concord, 3.6★) and Diablo Valley Post Acute (3.9★)** have reputation problems in a market where competitors sit at 4.5–4.8 — reputation-management pitch, pre-qualified.
+- **Even the "big" facilities have only 30–120 reviews.** Volume is low across the board — a review-generation program can change a facility's competitive position quickly.
+- **Lafayette Gardens and New Alamo Residence Home share the same 408 phone number** — same operator running multiple RCFEs on one non-local number and a DIY site: a multi-property deal disguised as a small one.
+- New Tier-A adds discovered: **Todos Santos, Memory Care of Contra Costa, New Alamo Residence Home, Silverway Assisted Living**, and the post-acute/SNF cluster (concordpa, rossmoorpa, shadelands, stonebrook, pleasanthillpa).
+
+### 6b. What the demand is worth (Google Ads search volume, monthly)
+
+| Keyword | Vol/mo | CPC | Competition |
+|---|---|---|---|
+| assisted living walnut creek | **880** | $9.41 | Medium |
+| assisted living pleasant hill ca | 170 | $12.11 | High |
+| assisted living concord ca | 140 | $9.89 | High |
+| nursing home concord ca | 70 | $9.41 | High |
+| memory care concord ca | 20 | **$24.16** | Maxed (100) |
+| senior care concord ca | 10 | $16.94 | Medium |
+
+Read: **~1,300+ high-intent searches/month** across just six phrases in this corridor. At a $9–$24 CPC and a resident worth $84K–$105K/year, even one move-in pays for a year of search spend. "Memory care" CPCs ($24) show what the market already believes the lead is worth.
+
+### 6c. Who owns the SERP for "assisted living concord ca" (searched from Concord)
+
+- **Local pack:** Oakmont of Concord (4.6★/36) · Silverway Assisted Living (5.0★/5, **no website listed**) · Concord Royale (4.5★/8)
+- **Organic:** 6 of 9 first-page slots are **aggregators/directories** (assistedliving.org, aplaceformom.com, seniorhomes.com, miradorliving.com, payingforseniorcare.com, usnews.com). Only Carlton and Oakmont (x2) hold facility-owned slots.
+
+**The pitch this data writes for you:** for the money keyword in Concord, *every independent operator except Oakmont and Carlton is invisible* — the aggregators that charge $3.5K–$12K per move-in own the page. And the local pack is winnable: Concord Royale holds a spot with only 8 reviews; Silverway holds one with 5 reviews and no website. The bar is that low.
+
+### 6d. Still available on request (more DataForSEO)
+- Lighthouse performance/SEO scores per prospect site (OnPage Lighthouse)
+- Tech-stack detection (flags GoDaddy/Wix DIY builds) per domain
+- Same SERP/volume pulls for Walnut Creek, Pleasant Hill, Danville, San Ramon
 
 ---
 
