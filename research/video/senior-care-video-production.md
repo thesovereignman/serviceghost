@@ -67,7 +67,11 @@ Voice takes (text2speech_v2, variant elevenlabs, Jason-Rashidnia-v2):
 
 ## Assembly
 
-`explainer_video`, 720×1280, subtitles ON — font `marker` (A), `anton` (B). Final job IDs recorded below after completion.
+`explainer_video`, 720×1280, subtitles ON — font `marker` (A), `anton` (B).
+
+- **Version A final MP4:** job `38ba3111-c4bb-4010-af3f-6d345d46f99a`
+  https://d8j0ntlcm91z4.cloudfront.net/user_3Dy7PYQVVFkVoVTjl7BMjITCYXD/hf_20260723_011726_38ba3111-c4bb-4010-af3f-6d345d46f99a.mp4
+- **Version B final MP4:** recorded below after completion.
 
 ## Environment notes
 
