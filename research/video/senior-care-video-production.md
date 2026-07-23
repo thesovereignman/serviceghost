@@ -84,8 +84,27 @@ final clip job is `f3918ee2-ebc4-4857-a610-4e36fe68b91e` (replaces `345f240d`).
 - **Voice: Seed Audio** (`model: seed_audio`) with cloned voice `Jason-Rashidnia-v2`
   (`86273945-2824-494f-811f-df4cba0f5fe1`, `voice_type: element`) — Jason confirmed this engine
   is closest to his real voice. Do NOT use the text2speech_v2/elevenlabs variant.
-- **Character:** being refined in Higgsfield; the chosen design will be saved as a reusable
-  reference Element (ID to be recorded here once picked).
+- **Character: JASON HIMSELF, not the ghost.** The ghost-mascot renders (v1 videos) are
+  superseded — Jason is the on-camera brand. Ghost stays logo-only.
+- **Format: hybrid.** Photoreal lip-synced Jason for Block 1 (hook) and Block 6 (CTA);
+  clean branded data-visual b-roll for Blocks 2–5.
+- **Likeness: train a Soul** (5–20 photos, `show_characters action=train`). Soul → hero
+  portrait stills via `soul_2` → those stills feed Seedance 2.0.
+- **Talking-head engine: Seedance 2.0** with `image_references` (Jason portrait) +
+  `audio_references` (the seed_audio VO take) — identity + lip-sync. NOTE: `start_image`
+  and `audio_references` are mutually exclusive (E006) — use references only.
+- **Captions: one word at a time, FFmpeg-burned** (server phrase captions got cut off —
+  do not reuse). Style: big bold white, active word in brand gold, black outline,
+  centered ~60% height. Assemble the master WITHOUT server subtitles, then burn ASS
+  captions locally using real take durations (block N audio starts at 10×(N−1) + (10−takeDur)/2).
+
+### Blocked on Jason (as of this writing)
+
+1. **5–20 photos of Jason** uploaded to the Higgsfield media library (app) for Soul training —
+   only ~3 candidate jpgs exist there now and they can't be verified from this sandbox.
+2. **Network allowlist** for `d8j0ntlcm91z4.cloudfront.net` + `d2ol7oe51mr4n9.cloudfront.net`
+   in the Claude Code environment settings — unlocks FFmpeg caption burning AND visual QC
+   of generations from inside the session.
 
 ## Environment notes
 
