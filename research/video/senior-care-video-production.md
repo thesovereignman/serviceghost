@@ -71,7 +71,11 @@ Voice takes (text2speech_v2, variant elevenlabs, Jason-Rashidnia-v2):
 
 - **Version A final MP4:** job `38ba3111-c4bb-4010-af3f-6d345d46f99a`
   https://d8j0ntlcm91z4.cloudfront.net/user_3Dy7PYQVVFkVoVTjl7BMjITCYXD/hf_20260723_011726_38ba3111-c4bb-4010-af3f-6d345d46f99a.mp4
-- **Version B final MP4:** recorded below after completion.
+- **Version B final MP4:** job `2040906f-71e7-45dd-b639-af032a083d17`
+  https://d8j0ntlcm91z4.cloudfront.net/user_3Dy7PYQVVFkVoVTjl7BMjITCYXD/hf_20260723_012854_2040906f-71e7-45dd-b639-af032a083d17.mp4
+
+Block 6 of Version B: first render flagged by moderation (flaky), clean on retry as-is —
+final clip job is `f3918ee2-ebc4-4857-a610-4e36fe68b91e` (replaces `345f240d`).
 
 ## Environment notes
 
