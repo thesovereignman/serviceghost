@@ -77,6 +77,16 @@ Voice takes (text2speech_v2, variant elevenlabs, Jason-Rashidnia-v2):
 Block 6 of Version B: first render flagged by moderation (flaky), clean on retry as-is —
 final clip job is `f3918ee2-ebc4-4857-a610-4e36fe68b91e` (replaces `345f240d`).
 
+## Decisions (July 23, 2026 — post-comparison)
+
+- **Pipeline: Higgsfield only.** Replicate is dropped going forward (egress-blocked here anyway,
+  and the Higgsfield stack won the comparison). Use the `ai-short-form-video-higgsfield` skill.
+- **Voice: Seed Audio** (`model: seed_audio`) with cloned voice `Jason-Rashidnia-v2`
+  (`86273945-2824-494f-811f-df4cba0f5fe1`, `voice_type: element`) — Jason confirmed this engine
+  is closest to his real voice. Do NOT use the text2speech_v2/elevenlabs variant.
+- **Character:** being refined in Higgsfield; the chosen design will be saved as a reusable
+  reference Element (ID to be recorded here once picked).
+
 ## Environment notes
 
 - Egress policy blocks `api.replicate.com`, `replicate.delivery`, and Higgsfield CDN — native
