@@ -19,6 +19,7 @@ export function Footer() {
       <div>
         <h5>Products</h5>
         <ul>
+          <li><Link href="/consult">Consult Desk</Link></li>
           {['Ad Campaigns AI', 'Content Engine', 'Lifecycle Loops', 'Creative Studio', 'Attribution Lens', 'Custom Agents'].map(p => (
             <li key={p}><Link href={`/products/${p.toLowerCase().replace(/ /g, '-')}`}>{p}</Link></li>
           ))}

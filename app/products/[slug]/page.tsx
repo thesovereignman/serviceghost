@@ -4,15 +4,16 @@ import { Footer } from '@/components/Footer';
 import { Box } from '@/components/Box';
 import { Btn } from '@/components/Btn';
 import { Chip } from '@/components/Chip';
-import { PRODUCTS } from '@/components/data';
+import { redirect } from 'next/navigation';
+import { CATALOG_PRODUCTS, PRODUCTS } from '@/components/data';
 
 export async function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return CATALOG_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0];
+  const p = PRODUCTS.find((p) => p.slug === slug) ?? CATALOG_PRODUCTS[0];
   return { title: `${p.name} — Service Ghost` };
 }
 
@@ -36,7 +37,8 @@ const INTEGRATIONS = ['Meta', 'Google Ads', 'GA4', 'HubSpot', 'Shopify', 'Square
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0];
+  const product = PRODUCTS.find((p) => p.slug === slug) ?? CATALOG_PRODUCTS[0];
+  if (product.href) redirect(product.href);
 
   return (
     <div className="wf">

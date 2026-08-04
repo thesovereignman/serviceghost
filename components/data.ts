@@ -1,4 +1,22 @@
-export const PRODUCTS = [
+export type Product = {
+  name: string;
+  slug: string;
+  tag: string;
+  desc: string;
+  tone: string;
+  /** Dedicated landing (not /products/[slug]). Used by Consult Desk. */
+  href?: string;
+};
+
+export const PRODUCTS: Product[] = [
+  {
+    name: 'Consult Desk',
+    slug: 'consult-desk',
+    tag: 'Advisory',
+    desc: 'Free AI assessment + $20 micro sessions. Find the revenue leak before you buy the stack.',
+    tone: 'mint',
+    href: '/consult',
+  },
   { name: 'Ad Campaigns AI', slug: 'ad-campaigns-ai', tag: 'Acquisition', desc: 'Auto-build, bid, and rotate Meta & Google ads against your ROAS target.', tone: 'yellow' },
   { name: 'Content Engine', slug: 'content-engine', tag: 'SEO', desc: 'Programmatic pages and posts that compound in search every week.', tone: 'mint' },
   { name: 'Lifecycle Loops', slug: 'lifecycle-loops', tag: 'Retention', desc: 'Email + SMS flows that detect intent, dormancy and churn signals.', tone: 'coral' },
@@ -6,6 +24,9 @@ export const PRODUCTS = [
   { name: 'Attribution Lens', slug: 'attribution-lens', tag: 'Analytics', desc: 'A single source of truth across ads, web, CRM and POS.', tone: '' },
   { name: 'Custom Agents', slug: 'custom-agents', tag: 'Platform', desc: 'Build agents on our runtime — or ship a workflow we already wrote.', tone: 'yellow' },
 ];
+
+/** Products with in-app detail pages (excludes dedicated landings like Consult Desk). */
+export const CATALOG_PRODUCTS = PRODUCTS.filter((p) => !p.href);
 
 export const SOLUTIONS = [
   { name: 'Local services', slug: 'local-services', desc: 'HVAC, dental, legal — turn your service area into a lead pipeline.', tone: 'yellow' },

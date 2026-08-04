@@ -93,17 +93,17 @@ export default function Home() {
         <div className="wf-inner">
           <div style={{ textAlign: 'center', maxWidth: 720, margin: '0 auto 56px' }}>
             <div className="eyebrow">The full stack</div>
-            <h2 className="h2" style={{ marginTop: 8 }}>Five vendors, one invoice line, zero status meetings.</h2>
+            <h2 className="h2" style={{ marginTop: 8 }}>Start with a free assessment — or buy the stack that runs itself.</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }}>
             {PRODUCTS.map((p, i) => (
-              <Link key={p.name} href={`/products/${p.slug}`} style={{ position: 'relative', display: 'block', textDecoration: 'none' }} className="card">
+              <Link key={p.name} href={p.href ?? `/products/${p.slug}`} style={{ position: 'relative', display: 'block', textDecoration: 'none' }} className="card">
                 <div className="ribbon">0{i + 1}</div>
                 <Box ratio="16/10" label="" style={{ marginBottom: 16 }} />
                 <Chip tone={p.tone as 'yellow' | 'mint' | 'coral' | 'ghost' | ''}>{p.tag}</Chip>
                 <div className="h3" style={{ marginTop: 10, marginBottom: 6 }}>{p.name}</div>
                 <div className="body muted">{p.desc}</div>
-                <div className="mono" style={{ fontSize: 12, display: 'inline-block', marginTop: 14 }}>Explore →</div>
+                <div className="mono" style={{ fontSize: 12, display: 'inline-block', marginTop: 14 }}>{p.href ? 'Open →' : 'Explore →'}</div>
               </Link>
             ))}
           </div>

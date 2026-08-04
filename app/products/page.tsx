@@ -8,7 +8,7 @@ import { PRODUCTS } from '@/components/data';
 
 export const metadata = { title: 'Products — Service Ghost' };
 
-const FILTERS = ['All', 'Acquisition', 'SEO', 'Retention', 'Brand', 'Analytics', 'Platform'];
+const FILTERS = ['All', 'Advisory', 'Acquisition', 'SEO', 'Retention', 'Brand', 'Analytics', 'Platform'];
 
 export default function ProductsPage() {
   return (
@@ -18,8 +18,8 @@ export default function ProductsPage() {
       <section className="sec">
         <div className="wf-inner">
           <div className="eyebrow">Products</div>
-          <h1 className="h1" style={{ marginTop: 10, maxWidth: 780 }}>A marketing team, unbundled into six things you can actually buy.</h1>
-          <p className="lead">Pick one. Pick all six. Composable AI agents, one human PM, one Friday email that summarizes what shipped.</p>
+          <h1 className="h1" style={{ marginTop: 10, maxWidth: 780 }}>A marketing team, unbundled into things you can actually buy.</h1>
+          <p className="lead">Start with Consult Desk to find the leak — or pick the stack. Composable AI agents, one human PM, one Friday email that summarizes what shipped.</p>
           <div style={{ display: 'flex', gap: 8, marginTop: 28, flexWrap: 'wrap' }}>
             {FILTERS.map((t, i) => (
               <Chip key={t} tone={i === 0 ? 'yellow' : ''}>{t}</Chip>
@@ -37,14 +37,16 @@ export default function ProductsPage() {
                 <div>
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10 }}>
                     <Chip tone={p.tone as 'yellow' | 'mint' | 'coral' | 'ghost' | ''}>{p.tag}</Chip>
-                    <span className="mono muted" style={{ fontSize: 11 }}>0{i + 1} of 06</span>
+                    <span className="mono muted" style={{ fontSize: 11 }}>0{i + 1} of 0{PRODUCTS.length}</span>
                   </div>
                   <div className="h3">{p.name}</div>
                   <p className="body muted" style={{ marginTop: 6 }}>{p.desc}</p>
                   <div style={{ marginTop: 14, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    {['ROI report', 'SOC 2', 'API'].map((t) => <Chip key={t}>{t}</Chip>)}
+                    {(p.href ? ['Free assessment', 'From $20', 'Human review'] : ['ROI report', 'SOC 2', 'API']).map((t) => <Chip key={t}>{t}</Chip>)}
                   </div>
-                  <Link href={`/products/${p.slug}`} className="mono" style={{ fontSize: 12, display: 'inline-block', marginTop: 14 }}>Explore {p.name} →</Link>
+                  <Link href={p.href ?? `/products/${p.slug}`} className="mono" style={{ fontSize: 12, display: 'inline-block', marginTop: 14 }}>
+                    {p.href ? `Open ${p.name} →` : `Explore ${p.name} →`}
+                  </Link>
                 </div>
               </div>
             ))}
@@ -56,7 +58,7 @@ export default function ProductsPage() {
         <div className="wf-inner" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 40, alignItems: 'center' }}>
           <div>
             <div className="h2" style={{ color: '#fff' }}>Bundled, it pays for itself in week three.</div>
-            <p className="body" style={{ color: '#bdb59d', marginTop: 8 }}>All six products. One contract. One human PM. One Friday email summarizing the lift.</p>
+            <p className="body" style={{ color: '#bdb59d', marginTop: 8 }}>Full stack. One contract. One human PM. One Friday email summarizing the lift. Or start free on Consult Desk.</p>
           </div>
           <Btn variant="accent" size="lg" href="/pricing" arrow>See bundle pricing</Btn>
         </div>

@@ -10,6 +10,7 @@ import { Box } from './Box';
 const NAV_LINKS = ['Products', 'Solutions', 'Pricing', 'Customers', 'Blog', 'Docs'];
 
 const PRODUCTS_ITEMS = [
+  ['Consult Desk', 'Free AI assessment · from $20', '/consult'],
   ['Ad Campaigns AI', 'Auto-bid Meta + Google', '/products/ad-campaigns-ai'],
   ['Content Engine', 'SEO pages at scale', '/products/content-engine'],
   ['Lifecycle Loops', 'Email + SMS automation', '/products/lifecycle-loops'],
@@ -50,10 +51,11 @@ function MegaMenu({ kind }: { kind: 'products' | 'solutions' }) {
         ))}
       </div>
       <div style={{ background: 'var(--bg-2)', borderRadius: 8, padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div className="eyebrow">Featured</div>
-        <Box ratio="4/3" label="product preview" />
-        <div style={{ fontSize: 13, fontWeight: 600 }}>New: Black Friday playbook</div>
-        <div style={{ fontSize: 12, color: 'var(--muted)' }}>Pre-built campaign that runs itself.</div>
+        <div className="eyebrow">Start here</div>
+        <Box ratio="4/3" label="Consult Desk" />
+        <div style={{ fontSize: 13, fontWeight: 600 }}>Consult Desk</div>
+        <div style={{ fontSize: 12, color: 'var(--muted)' }}>Free AI assessment. Find the leak, then pick the stack.</div>
+        <Link href="/consult" style={{ fontSize: 12, fontFamily: 'var(--font-mono)' }}>Get your free assessment →</Link>
       </div>
     </div>
   );
@@ -161,6 +163,7 @@ export function Nav({ dark, cta = 'Get a demo' }: NavProps) {
         {openMenu && <MegaMenu kind={openMenu} />}
         <div className={`nav-mobile-panel${mobileOpen ? ' open' : ''}`}>
           <Link href="/products" onClick={() => setMobileOpen(false)}>Products</Link>
+          <Link href="/consult" onClick={() => setMobileOpen(false)}>Consult Desk</Link>
           <Link href="/solutions" onClick={() => setMobileOpen(false)}>Solutions</Link>
           <Link href="/pricing" onClick={() => setMobileOpen(false)}>Pricing</Link>
           <Link href="/customers" onClick={() => setMobileOpen(false)}>Customers</Link>
