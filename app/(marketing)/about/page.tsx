@@ -108,7 +108,7 @@ export default function AboutPage() {
                 fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
-                color: 'var(--sg-madder)',
+                color: 'var(--sg-muted)',
                 marginBottom: 16,
               }}
             >

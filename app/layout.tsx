@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Geist, Geist_Mono, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
@@ -40,6 +40,16 @@ export const metadata: Metadata = {
   },
   description:
     "Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical — Tampa & San Francisco.",
+  // Logo Assets.dc.html — wool theme chrome; mark assets under /public/brand/
+  icons: {
+    icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/brand/apple-touch-icon.svg", type: "image/svg+xml" }],
+  },
+};
+
+/** Wool paper chrome — Logo Assets.dc.html */
+export const viewport: Viewport = {
+  themeColor: "#F5F0E3",
 };
 
 export default function RootLayout({
