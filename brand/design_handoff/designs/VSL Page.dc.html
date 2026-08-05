@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+
+  body { margin:0; background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); -webkit-font-smoothing:antialiased; }
+  a { color:oklch(22% 0.045 290); text-decoration:none; }
+  a:hover { color:oklch(46% 0.15 25); }
+  @keyframes sgReveal { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+</style>
+</helmet>
+
+<div data-screen-label="VSL — Theater" style="position:relative; font-family:'Untitled Sans',system-ui,sans-serif; max-width:1120px; margin:0 auto; border-left:1.5px solid oklch(77% 0.007 54); border-right:1.5px solid oklch(77% 0.007 54); min-height:100vh; box-sizing:border-box; background:oklch(95.5% 0.018 90)">
+
+  <div style="background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); position:relative">
+    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; opacity:0.3; background-image:radial-gradient(oklch(95.5% 0.018 90 / 0.14) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+    <header style="position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:clamp(10px,1.4vw,14px) clamp(20px,4.5vw,44px); border-bottom:1.5px solid oklch(95.5% 0.018 90 / .3)">
+      <a href="./Landing Page.dc.html" style="display:inline-flex; align-items:center; gap:clamp(9px,1vw,11px); min-height:44px; color:oklch(95.5% 0.018 90)">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <span style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(19px,2vw,21px); letter-spacing:-0.01em">Service Ghost</span>
+      </a>
+      <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10px,1.05vw,11px); letter-spacing:0.1em; text-transform:uppercase; opacity:.7; white-space:nowrap">A film · 07:12</span>
+    </header>
+
+    <div data-screen-label="Film hero" style="position:relative; padding:clamp(36px,6vw,64px) clamp(20px,4.5vw,44px) clamp(36px,5.6vw,56px); text-align:center">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.15vw,12px); letter-spacing:0.12em; text-transform:uppercase; opacity:.7; margin-bottom:16px">Job capture for money trades</div>
+      <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(33px,5.4vw,58px); line-height:1.04; letter-spacing:-0.02em; margin:0 auto 16px; max-width:16ch; text-wrap:balance">Put $1 in. Take $2 out.</h1>
+      <p style="font-size:clamp(14.5px,1.6vw,17px); line-height:1.6; opacity:.75; max-width:52ch; margin:0 auto clamp(26px,3.4vw,36px); text-wrap:pretty">Seven minutes on the mechanism service businesses use to make every marketing dollar come back with a friend. No hires, no retainer, no ad spend.</p>
+
+      <div style="max-width:760px; margin:0 auto; border:1.5px solid oklch(95.5% 0.018 90 / .55); background:oklch(22% 0.045 290)">
+        <div style="position:relative; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(10px,1.4vw,14px)">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10px,1.05vw,11px); letter-spacing:0.12em; text-transform:uppercase; opacity:.6">Video placeholder · 07:12</div>
+          <button type="button" onClick="{{ play }}" aria-label="Play the film" style="width:clamp(56px,6vw,64px); height:clamp(56px,6vw,64px); border-radius:50%; background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:center; cursor:pointer" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+            <sc-if value="{{ off }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,3.5 17,10 6,16.5" fill="currentColor"></polygon></svg></sc-if>
+            <sc-if value="{{ on }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="4" height="13" fill="currentColor"></rect><rect x="11" y="2.5" width="4" height="13" fill="currentColor"></rect></svg></sc-if>
+          </button>
+        </div>
+        <div style="height:3px; background:oklch(95.5% 0.018 90 / .2)"><div style="height:3px; background:oklch(46% 0.15 25); width:{{ progW }}"></div></div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; column-gap:12px; padding:0 14px; border-top:1.5px solid oklch(95.5% 0.018 90 / .3); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); letter-spacing:0.06em">
+          <span style="opacity:.7; padding:13px 0">{{ clock }} / 07:12</span>
+          <sc-if value="{{ wait }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ skipFn }}" style="font-family:inherit; font-size:inherit; letter-spacing:0.06em; background:none; border:none; color:oklch(95.5% 0.018 90); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:0; min-height:44px; display:inline-flex; align-items:center" style-hover="color:oklch(46% 0.15 25)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Offer at {{ revealAt }} — skip ahead</button></sc-if>
+          <sc-if value="{{ rev }}"><span style="color:oklch(46% 0.15 25); padding:13px 0">Offer unlocked</span></sc-if>
+        </div>
+      </div>
+
+      <sc-if value="{{ rev }}">
+        <div style="max-width:760px; margin:clamp(16px,2vw,20px) auto 0; border:1.5px solid oklch(46% 0.15 25); padding:clamp(20px,2.6vw,26px); animation:sgReveal .45s ease both">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); letter-spacing:0.12em; text-transform:uppercase; opacity:.7; margin-bottom:13px">The offer from the film</div>
+          <a href="./Free Assessment Page.dc.html" onClick="{{ cta }}" style="display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-width:clamp(0px,calc((600px - 100vw) * 999),100%); min-height:52px; padding:0 clamp(20px,2.6vw,30px); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); line-height:1.7; opacity:.65; margin-top:13px">Free. The ghost reads your site and sends back what's leaking — within a day. No call, nothing to cancel.</div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div data-screen-label="Case figures" style="display:grid; overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(clamp(33%,calc((600px - 100vw) * 999),100%),1fr)); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="padding:clamp(15px,2.4vw,26px) clamp(20px,2.2vw,24px); border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px; display:flex; flex-wrap:wrap-reverse; justify-content:space-between; align-items:baseline; column-gap:12px; row-gap:8px">
+      <span style="white-space:nowrap; flex-basis:clamp(0%,calc((100vw - 600px) * 999),100%); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Annual revenue</span>
+      <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(21px,2.8vw,30px); line-height:1; color:oklch(46% 0.15 25)">3×</span>
+    </div>
+    <div style="padding:clamp(15px,2.4vw,26px) clamp(20px,2.2vw,24px); border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px; display:flex; flex-wrap:wrap-reverse; justify-content:space-between; align-items:baseline; column-gap:12px; row-gap:8px">
+      <span style="white-space:nowrap; flex-basis:clamp(0%,calc((100vw - 600px) * 999),100%); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Ad budget added</span>
+      <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(21px,2.8vw,30px); line-height:1">$0</span>
+    </div>
+    <div style="padding:clamp(15px,2.4vw,26px) clamp(20px,2.2vw,24px); border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px; display:flex; flex-wrap:wrap-reverse; justify-content:space-between; align-items:baseline; column-gap:12px; row-gap:8px">
+      <span style="white-space:nowrap; flex-basis:clamp(0%,calc((100vw - 600px) * 999),100%); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">New hires needed</span>
+      <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(21px,2.8vw,30px); line-height:1">0</span>
+    </div>
+  </div>
+  <div style="padding:clamp(12px,1.5vw,14px) clamp(20px,2.2vw,24px); border-bottom:1.5px solid oklch(22% 0.045 290); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); line-height:1.7; color:oklch(44% 0.025 300)">Grow Moringa, Jan–Dec 2025 — the client's own figures, quoted with permission. Our only case study; the film walks through it.</div>
+
+  <div data-screen-label="Quote" style="display:flex; align-items:flex-start; gap:clamp(14px,1.8vw,18px); padding:clamp(26px,3.4vw,36px) clamp(20px,4.5vw,44px); border-bottom:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90)">
+    <div style="width:clamp(44px,5vw,52px); height:clamp(44px,5vw,52px); flex:none; border:1.5px solid oklch(22% 0.045 290); overflow:hidden"><image-slot id="vsl-a-kendrick" shape="rect" placeholder="Kendrick"></image-slot></div>
+    <div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(18px,2vw,22px); line-height:1.35; margin-bottom:6px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); line-height:1.6; color:oklch(44% 0.025 300)">Kendrick Henry · Grow Moringa · growmoringa.com</div>
+    </div>
+  </div>
+
+  <div data-screen-label="Before you ask" style="padding:clamp(30px,4vw,44px) clamp(20px,4.5vw,44px)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.15vw,12px); letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:16px">Before you ask</div>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:clamp(14.5px,1.5vw,15px); font-weight:600">Is “$2 out” a guarantee?</summary><p style="font-size:clamp(14px,1.45vw,14.5px); line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px; max-width:60ch">No. It's the standard we hold the work to, and the Monday ledger shows you in and out every week. Nobody can honestly promise revenue before reading your business — that's why the assessment is free.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:clamp(14.5px,1.5vw,15px); font-weight:600">What does the free assessment include?</summary><p style="font-size:clamp(14px,1.45vw,14.5px); line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px; max-width:60ch">The ghost reads your site and channels and sends back what's leaking, within a day. No call, nothing to cancel.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:clamp(14.5px,1.5vw,15px); font-weight:600">What does it cost after?</summary><p style="font-size:clamp(14px,1.45vw,14.5px); line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px; max-width:60ch">Launch is $4,997 one-off. Ghost Agent is $497 a month, month to month. Ad budgets stay yours — we don't touch them.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:clamp(14.5px,1.5vw,15px); font-weight:600">How much of my time does it take?</summary><p style="font-size:clamp(14px,1.45vw,14.5px); line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px; max-width:60ch">A Launch Call and a clear install plan. Minutes, not a pitch deck.</p></details>
+  </div>
+
+  <div data-screen-label="Closing CTA" style="padding:clamp(40px,4.8vw,52px) clamp(20px,4.5vw,44px); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); text-align:center">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(26px,3vw,34px); line-height:1.15; margin-bottom:clamp(18px,2.4vw,24px); text-wrap:balance">Watch it, then let the ghost read your business.</div>
+    <a href="./Free Assessment Page.dc.html" onClick="{{ cta }}" style="display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-width:clamp(0px,calc((600px - 100vw) * 999),100%); min-height:52px; padding:0 clamp(20px,2.6vw,30px); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(10.5px,1.05vw,11px); opacity:.6; margin-top:15px">Free · within a day · nothing to cancel</div>
+  </div>
+
+  <footer style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; padding:30px clamp(20px,4.5vw,44px); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(44% 0.025 300)">
+    <span style="display:inline-flex; align-items:center; gap:clamp(0px,calc((100vw - 600px) * 999),11px)">
+      <svg width="15" height="15" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" fill="oklch(22% 0.045 290)"></path>
+        <path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="oklch(95.5% 0.018 90)" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <span>Your accounts. Your data. Opt-in only.</span>
+    </span>
+    <span>Service Ghost</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;revealSeconds&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:8,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:2,&quot;max&quot;:432,&quot;unit&quot;:&quot;s&quot;,&quot;section&quot;:&quot;CTA reveal&quot;},&quot;revealMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;timed&quot;,&quot;options&quot;:[&quot;timed&quot;,&quot;always&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;CTA reveal&quot;}}">
+class Component extends DCLogic {
+  DUR = 432;
+  state = { t: 0, on: false, rev: false };
+  componentDidMount() {
+    const st = {};
+    try {
+      if (localStorage.getItem('sg_vsl_revealed') === '1') st.rev = true;
+      const t = parseInt(localStorage.getItem('sg_vsl_t') || '0', 10);
+      if (t > 0) st.t = Math.min(this.DUR, t);
+    } catch (e) {}
+    if ((this.props.revealMode ?? 'timed') === 'always') st.rev = true;
+    if (Object.keys(st).length) this.setState(st);
+    this.push('page_view');
+    this.iv = setInterval(() => this.tick(), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  push(ev, extra) {
+    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev, page: 'vsl', ts: new Date().toISOString() }, extra || {}));
+  }
+  persist(how) {
+    try { localStorage.setItem('sg_vsl_revealed', '1'); } catch (e) {}
+    this.push('vsl_cta_reveal', { method: how });
+  }
+  tick() {
+    if (!this.state.on) return;
+    const t = Math.min(this.DUR, this.state.t + 1);
+    const st = { t };
+    try { localStorage.setItem('sg_vsl_t', String(t)); } catch (e) {}
+    if (!this.state.rev && t >= (this.props.revealSeconds ?? 8)) { st.rev = true; this.persist('timer'); }
+    if (t >= this.DUR) st.on = false;
+    this.setState(st);
+  }
+  toggle = () => {
+    if (!this.state.on) this.push('vsl_play');
+    this.setState({ on: !this.state.on });
+  };
+  skip = () => {
+    if (!this.state.rev) { this.setState({ rev: true }); this.persist('skip'); }
+  };
+  cta = () => this.push('vsl_cta_click');
+  fmt(t) { return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  renderVals() {
+    const s = this.state;
+    return {
+      on: s.on, off: !s.on, rev: s.rev, wait: !s.rev,
+      clock: this.fmt(s.t),
+      progW: Math.min(100, s.t / this.DUR * 100).toFixed(2) + '%',
+      revealAt: this.fmt(this.props.revealSeconds ?? 8),
+      play: this.toggle, skipFn: this.skip, cta: this.cta,
+    };
+  }
+}
+</script>
+</body>
+</html>

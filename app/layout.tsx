@@ -1,26 +1,24 @@
-import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Outfit, Fira_Code } from 'next/font/google';
-import './globals.css';
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-bricolage',
-  display: 'swap',
-  axes: ['opsz', 'wdth'],
-});
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
-const firaCode = Fira_Code({ subsets: ['latin'], variable: '--font-fira', display: 'swap' });
+import type { Metadata } from "next";
+import "./globals.css";
+import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
 
 export const metadata: Metadata = {
-  title: 'Service Ghost — AI Marketing for SMBs',
-  description: 'AI-powered ad campaigns, SEO, lifecycle automation, and creative—done for you. Marketing that ships every Friday.',
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://serviceghost.ai"
+  ),
+  title: "Service Ghost",
+  description: "AI-powered marketing for SMBs. Done for you. Billed on outcomes.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${outfit.variable} ${firaCode.variable}`}>
-      <body>
-        {children}
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full flex flex-col">
+        <AnalyticsProviders>{children}</AnalyticsProviders>
       </body>
     </html>
   );

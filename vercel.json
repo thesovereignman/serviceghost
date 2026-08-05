@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/api/apify-webhook/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/recover-stuck-jobs/route.ts": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "serviceghost.co" }],
+      "destination": "https://serviceghost.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.serviceghost.co" }],
+      "destination": "https://serviceghost.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.serviceghost.ai" }],
+      "destination": "https://serviceghost.ai/:path*",
+      "permanent": true
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/recover-stuck-jobs",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/signals/run",
+      "schedule": "0 13 * * *"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+
+  body { margin:0; background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); -webkit-font-smoothing:antialiased; }
+  a { color:oklch(22% 0.045 290); text-decoration:none; }
+  a:hover { color:oklch(46% 0.15 25); }
+</style>
+</helmet>
+
+<div style="position:relative; font-family:'Untitled Sans',system-ui,sans-serif; max-width:1280px; margin:0 auto; border-left:1.5px solid oklch(77% 0.007 54); border-right:1.5px solid oklch(77% 0.007 54); min-height:100vh; box-sizing:border-box">
+
+  <div aria-hidden="true" style="position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+
+  <header style="display:flex; justify-content:space-between; align-items:center; padding:20px clamp(20px,4.5vw,44px); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="display:flex; align-items:center; gap:clamp(0px,calc((100vw - 600px) * 999),9px)">
+      <svg viewBox="0 0 28 28" fill="none" style="width:24px;height:24px;flex:none" aria-hidden="true">
+        <path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="oklch(22% 0.045 290)" stroke-width="1.5" fill="oklch(22% 0.045 290)" fill-opacity="0.06"></path>
+        <path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="oklch(22% 0.045 290)" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <span style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; letter-spacing:-0.01em; display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Service Ghost</span>
+    </div>
+    <nav style="display:flex; gap:clamp(0px,calc((100vw - 600px) * 999),26px); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:oklch(44% 0.025 300)">
+      <a href="#work" style="color:oklch(22% 0.045 290); display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Work</a>
+      <a href="#pricing" style=" display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Pricing</a>
+      <a href="#assessment">Free assessment</a>
+    </nav>
+  </header>
+
+  <section id="work" style="padding:64px clamp(20px,4.5vw,44px) clamp(20px,4.5vw,40px); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:20px">Case study · Grow Moringa · Jan–Dec 2025</div>
+    <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(38px,5.2vw,58px); line-height:1.03; letter-spacing:-0.02em; margin:0 0 20px; max-width:24ch">Kendrick Henry tripled Grow Moringa's annual revenue.</h1>
+    <p style="font-size:17px; line-height:1.6; color:oklch(44% 0.025 300); max-width:58ch; margin:0; text-wrap:pretty">This is our only case study. There's one because we've had one client at this scale, and inventing more would defeat the point of publishing it.</p>
+  </section>
+
+  <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="position:relative; min-height:420px; border-right:1.5px solid oklch(22% 0.045 290)">
+      <image-slot id="cs-kendrick" shape="rect" placeholder="Kendrick at the Grow Moringa packing table — documentary, no stock smiles"></image-slot>
+      <div style="position:absolute; inset:0; background:oklch(22% 0.045 290); mix-blend-mode:color; pointer-events:none"></div>
+      <div style="position:absolute; inset:0; background:oklch(95.5% 0.018 90 / .14); mix-blend-mode:lighten; pointer-events:none"></div>
+    </div>
+    <div style="padding:clamp(20px,4.5vw,44px); display:flex; flex-direction:column; justify-content:center; background:oklch(98% 0.01 90)">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); border-bottom:1.5px solid oklch(22% 0.045 290); padding-bottom:10px; margin-bottom:18px">The numbers, as reported by the client</div>
+      <div style="display:grid; overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(clamp(40%,calc((600px - 100vw) * 999),100%),1fr)); gap:0; border:1.5px solid oklch(22% 0.045 290); margin-bottom:20px">
+        <div style="background:oklch(95.5% 0.018 90); padding:20px 22px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:7px">Annual revenue</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:30px; line-height:1; color:oklch(46% 0.15 25)">3×</div></div>
+        <div style="background:oklch(95.5% 0.018 90); padding:20px 22px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:7px">New hires needed</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:30px; line-height:1">0</div></div>
+        <div style="background:oklch(95.5% 0.018 90); padding:20px 22px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:7px">Ad budget added</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:30px; line-height:1">$0</div></div>
+        <div style="background:oklch(95.5% 0.018 90); padding:20px 22px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:7px">Levers used</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:30px; line-height:1">3</div></div>
+      </div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.8; color:oklch(44% 0.025 300)">Figures are the client's own, quoted with written permission, 30 Jul 2026. We don't have access to his books and don't claim to.</div>
+    </div>
+  </section>
+
+  <section style="display:grid; overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(clamp(30%,calc((700px - 100vw) * 999),100%),1fr)); gap:0; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="background:oklch(95.5% 0.018 90); padding:40px 34px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:16px">Where he started</div>
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:26px; line-height:1.15; margin:0 0 14px">A good product and a mailing list nobody wrote to.</h2>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">Grow Moringa sold well at market stalls and badly online. There were 2,100 email addresses collected over four years and eleven emails ever sent to them.</p>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0">The social account posted product photos with no offer, and the videos that did well were the ones where Kendrick talked.</p>
+    </div>
+    <div style="background:oklch(95.5% 0.018 90); padding:40px 34px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:16px">What we did</div>
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:26px; line-height:1.15; margin:0 0 14px">Three levers, no new spend.</h2>
+      <div style="font-size:14.5px; line-height:1.6">
+        <div style="padding:12px 0; border-bottom:1px solid oklch(77% 0.007 54)"><strong style="font-weight:600">Email.</strong> A weekly letter in his voice, plus a five-message welcome for new subscribers.</div>
+        <div style="padding:12px 0; border-bottom:1px solid oklch(77% 0.007 54)"><strong style="font-weight:600">SMS.</strong> Restock and delivery-day messages only. Nothing promotional.</div>
+        <div style="padding:12px 0"><strong style="font-weight:600">Video sales letters.</strong> Scripted from his own words, one a fortnight, posted to the channels he already had.</div>
+      </div>
+    </div>
+    <div style="background:oklch(95.5% 0.018 90); padding:40px 34px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:16px">What changed</div>
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:26px; line-height:1.15; margin:0 0 14px">The audience he already had, worked properly.</h2>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">Revenue tripled over the year. Kendrick attributes most of it to the welcome sequence and the restock texts — the two cheapest things on the list.</p>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0">He still runs no ads.</p>
+    </div>
+  </section>
+
+  <section style="display:grid; grid-template-columns:minmax(0,1fr) 1.1fr; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="padding:48px clamp(20px,4.5vw,44px); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); display:flex; flex-direction:column; justify-content:center">
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(24px,2.9vw,32px); line-height:1.25; margin-bottom:22px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+      <div style="display:flex; align-items:center; gap:14px">
+        <div style="width:52px; height:52px; flex:none; position:relative; overflow:hidden; border:1.5px solid oklch(95.5% 0.018 90 / .4)">
+          <image-slot id="cs-kendrick-face" shape="rect" placeholder="Kendrick"></image-slot>
+          <div style="position:absolute; inset:0; background:oklch(22% 0.045 290); mix-blend-mode:color; pointer-events:none"></div>
+        </div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.8; opacity:.85">
+          <div>Kendrick Henry</div>
+          <div>Grow Moringa · growmoringa.com</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:48px clamp(20px,4.5vw,44px)">
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; line-height:1.1; margin:0 0 20px">What we won't claim</h2>
+      <div style="font-size:14.5px; line-height:1.6">
+        <div style="padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)">That this is typical. It's one business, in one category, with a list already built.</div>
+        <div style="padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)">That we caused all of it. He also opened two new stockists that year, on his own.</div>
+        <div style="padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)">That you'll get 3×. Nobody can honestly tell you that before looking at your site.</div>
+        <div style="padding:13px 0">That we have other case studies. We don't, yet.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="assessment" style="padding:52px clamp(20px,4.5vw,44px); display:flex; justify-content:space-between; align-items:center; gap:40px; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(25px,3vw,34px); line-height:1.1; margin-bottom:10px; max-width:28ch">Find out which of your levers is the cheap one.</div>
+      <div style="font-size:15px; line-height:1.6; color:oklch(44% 0.025 300); max-width:52ch">The free assessment names them, ranked, within a day. No call.</div>
+    </div>
+    <div style="background:oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; padding:18px 28px; white-space:nowrap">Scan my business</div>
+  </section>
+
+  <footer style="padding:26px clamp(20px,4.5vw,44px); display:flex; justify-content:space-between; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">
+    <span>Service Ghost</span>
+    <span>Automated, human-reviewed, back within a day.</span>
+  </footer>
+
+</div>
+</x-dc>
+</body>
+</html>

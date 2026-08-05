@@ -1,0 +1,51 @@
+# Competitor profile — PowerSol USA
+# Last researched: 2026-07-30
+
+name: PowerSol USA
+website: https://powersolusa.com/
+tagline: "Florida's local solar experts committed to real relationships"
+founded: 2016
+headquarters: Tampa, FL (also listed Winter Garden / Port St. Lucie offices in directories)
+phone: "(855) 847-6527"
+
+primary_use_case: "Florida residential solar, batteries, EV chargers"
+target_audience: "Statewide FL homeowners seeking relationship-driven local installer"
+market_position: "Tampa-founded mid-size peer; relationship sales; American-made product messaging"
+
+pricing_model: "Sales process; financing; savings claims ($50k–$80k over 20 years on site — do not copy unverified)"
+public_price_list: false
+
+proof_points:
+  google_reviews_approx: "~5.0★ / ~40 (lower volume — verify)"
+  florida_only: true
+
+services:
+  - Solar electricity
+  - Full home battery backup
+  - EV chargers
+  - Energy upgrades
+
+strengths:
+  - Same founding era as Ensolar (2016)
+  - Florida-only focus
+  - Strong workmanship praise in published testimonials
+  - Battery + EV adjacency
+
+weaknesses:
+  - Smaller review footprint
+  - Classic sales-led website; less anti-commission clarity
+  - Less roofing/GC emphasis
+  - Aggressive long-term savings copy (credibility risk if overstated)
+
+best_for:
+  - Florida homeowners wanting a relationship-heavy sales experience
+  - Battery / EV package shoppers
+
+not_ideal_for:
+  - Buyers seeking calculator-first / no-call-until-ready flow
+  - Roof replacement + solar single contractor
+
+ensolar_angle:
+  - Peer on tenure; win on licensed trades stack, direct pricing story, bilingual lines, metered GWh, storm generator-ready
+
+overlap_risk: medium

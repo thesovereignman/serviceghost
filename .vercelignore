@@ -1,0 +1,4 @@
+# Keep Cursor canvases + Omega staging out of the Vercel upload/build scan
+omega-staging
+docs/canvases
+**/*.canvas.tsx

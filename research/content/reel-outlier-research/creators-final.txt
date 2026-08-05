@@ -1,0 +1,5 @@
+# Verified Instagram handles for SG reel outlier scrape (one per line).
+# Fill after: ./run.sh  (profiles-only) → keep IG-native accounts with real reel activity.
+# Example:
+# joshuadent
+# profitandgrit

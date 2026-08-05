@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+  body { margin:0; background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); -webkit-font-smoothing:antialiased; }
+  a { color:oklch(22% 0.045 290); text-decoration:none; }
+  a:hover { color:oklch(46% 0.15 25); }
+</style>
+</helmet>
+
+<div data-screen-label="Ledger" style="position:relative; font-family:'Untitled Sans',system-ui,sans-serif; max-width:1120px; margin:0 auto; border-left:1.5px solid oklch(77% 0.007 54); border-right:1.5px solid oklch(77% 0.007 54); min-height:100vh; background:oklch(95.5% 0.018 90)">
+
+  <div aria-hidden="true" style="position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+
+  <header style="position:relative; z-index:2; padding:22px clamp(20px,4.5vw,44px); border-bottom:1.5px solid oklch(22% 0.045 290); display:flex; justify-content:space-between; align-items:center; gap:16px">
+    <div style="display:flex; align-items:center; gap:10px">
+      <svg viewBox="0 0 28 28" fill="none" role="img" aria-label="Service Ghost" style="width:26px; height:26px; display:block; flex:none">
+        <path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="oklch(22% 0.045 290)" stroke-width="1.5" fill="oklch(22% 0.045 290)" fill-opacity="0.06"></path>
+        <path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="oklch(22% 0.045 290)" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <span style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; letter-spacing:-0.01em; display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Service Ghost</span>
+    </div>
+    <nav style="display:flex; gap:clamp(0px,calc((100vw - 600px) * 999),26px); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase">
+      <a href="#work" style="display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Work</a>
+      <a href="#pricing" style="display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Pricing</a>
+      <a href="#about" style="display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">About</a>
+      <a href="#assessment">Free assessment</a>
+    </nav>
+  </header>
+
+  <div style="position:relative; z-index:2; padding:clamp(44px,6vw,76px) clamp(20px,4.5vw,44px) clamp(28px,3.4vw,40px); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:22px">The ledger &middot; updated Mondays</div>
+    <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(36px,5.6vw,64px); line-height:1.02; letter-spacing:-0.02em; margin:0 0 24px; max-width:19ch; text-wrap:balance">Everything we shipped. Including what we broke.</h1>
+    <p style="font-size:clamp(16px,1.7vw,18px); line-height:1.6; color:oklch(44% 0.025 300); max-width:56ch; margin:0; text-wrap:pretty">Every agency says it is transparent. None of them publish the week they got it wrong. This is the whole record &mdash; what went live, what failed, who caught it, and how long we took to fix it. Nothing here is removed once it is posted.</p>
+  </div>
+
+  <sc-if value="{{ tallyOn }}" hint-placeholder-val="{{ true }}">
+  <div style="position:relative; z-index:2; border-bottom:1.5px solid oklch(22% 0.045 290); display:grid; overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(clamp(25%,calc((900px - 100vw) * 999),clamp(50%,calc((600px - 100vw) * 999),100%)),1fr)); gap:0">
+    <div style="padding:26px clamp(18px,2.4vw,28px); border-left:1.5px solid oklch(77% 0.007 54); margin-left:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:10px">Recording since</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(24px,2.6vw,30px); line-height:1">6 Jul</div>
+    </div>
+    <div style="padding:26px clamp(18px,2.4vw,28px); border-left:1.5px solid oklch(77% 0.007 54); margin-left:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:10px">Things shipped</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(24px,2.6vw,30px); line-height:1">7</div>
+    </div>
+    <div style="padding:26px clamp(18px,2.4vw,28px); border-left:1.5px solid oklch(77% 0.007 54); margin-left:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:10px">Things we broke</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(24px,2.6vw,30px); line-height:1">3</div>
+    </div>
+    <div style="padding:26px clamp(18px,2.4vw,28px); border-left:1.5px solid oklch(77% 0.007 54); margin-left:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:10px">Median time to fix</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(24px,2.6vw,30px); line-height:1">4 days</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="position:relative; z-index:2">
+
+    <div style="padding:clamp(30px,3.6vw,42px) clamp(20px,4.5vw,44px); border-bottom:1px solid oklch(77% 0.007 54); display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px)">
+      <div style="flex:0 0 clamp(126px,calc((860px - 100vw) * 999),100%)">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; line-height:1.5">3 Aug 2026</div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-top:4px">Week 32 &middot; us</div>
+      </div>
+      <div style="flex:1 1 320px; min-width:0">
+        <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(22px,2.4vw,27px); line-height:1.15; letter-spacing:-0.01em; margin-bottom:16px; text-wrap:pretty">Our own site was the thing that needed fixing.</div>
+        <div style="font-size:15px; line-height:1.6; margin-bottom:18px">
+          <div style="display:flex; gap:12px; padding:10px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); width:58px; padding-top:3px">Ship</span><span>Assessment turnaround cut from three days to one. The scan runs unattended; a person still reads every report before it sends.</span></div>
+        </div>
+        <div style="border-left:2px solid oklch(22% 0.045 290); padding:2px 0 2px 16px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">We got this wrong &middot; 11 days</div>
+          <div style="font-size:15px; line-height:1.6; color:oklch(44% 0.025 300); text-wrap:pretty">For eleven days this site promised your assessment came back &ldquo;within a day.&rdquo; It never did &mdash; the real number was always a day. Nobody complained; we found it reading our own footer. Every page now says 24 hours, which is what actually happens.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:clamp(30px,3.6vw,42px) clamp(20px,4.5vw,44px); border-bottom:1px solid oklch(77% 0.007 54); display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px)">
+      <div style="flex:0 0 clamp(126px,calc((860px - 100vw) * 999),100%)">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; line-height:1.5">27 Jul 2026</div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-top:4px">Week 31 &middot; Grow Moringa</div>
+      </div>
+      <div style="flex:1 1 320px; min-width:0">
+        <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(22px,2.4vw,27px); line-height:1.15; letter-spacing:-0.01em; margin-bottom:16px; text-wrap:pretty">2,100 addresses, and the first Monday report.</div>
+        <div style="font-size:15px; line-height:1.6">
+          <div style="display:flex; gap:12px; padding:10px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); width:58px; padding-top:3px">Ship</span><span>2,100 customer addresses cleaned, de-duplicated and imported. 380 were dead and got dropped rather than mailed.</span></div>
+          <div style="display:flex; gap:12px; padding:10px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); width:58px; padding-top:3px">Ship</span><span>First Monday report sent and read in nine minutes.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:clamp(30px,3.6vw,42px) clamp(20px,4.5vw,44px); border-bottom:1px solid oklch(77% 0.007 54); display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px)">
+      <div style="flex:0 0 clamp(126px,calc((860px - 100vw) * 999),100%)">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; line-height:1.5">20 Jul 2026</div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-top:4px">Week 30 &middot; Brightpath Dental</div>
+      </div>
+      <div style="flex:1 1 320px; min-width:0">
+        <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(22px,2.4vw,27px); line-height:1.15; letter-spacing:-0.01em; margin-bottom:16px; text-wrap:pretty">Nine fields down to three.</div>
+        <div style="font-size:15px; line-height:1.6; margin-bottom:18px">
+          <div style="display:flex; gap:12px; padding:10px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); width:58px; padding-top:3px">Ship</span><span>Booking form cut from nine fields to three. Insurance details now come after the appointment is held, not before the name.</span></div>
+          <div style="display:flex; gap:12px; padding:10px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); width:58px; padding-top:3px">Ship</span><span>Six treatment pages written and live. Every one names a price.</span></div>
+        </div>
+        <div style="border-left:2px solid oklch(22% 0.045 290); padding:2px 0 2px 16px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">We got this wrong &middot; 4 days</div>
+          <div style="font-size:15px; line-height:1.6; color:oklch(44% 0.025 300); text-wrap:pretty">The Saturday opening hours were stale for four days after the practice changed them. Anyone checking on a Saturday saw a closed sign that was wrong. Fixed on the 19th. Hours now come from one source instead of three.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:clamp(30px,3.6vw,42px) clamp(20px,4.5vw,44px); border-bottom:1px solid oklch(77% 0.007 54); display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px)">
+      <div style="flex:0 0 clamp(126px,calc((860px - 100vw) * 999),100%)">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; line-height:1.5">13 Jul 2026</div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-top:4px">Week 29 &middot; Ghost Agent</div>
+      </div>
+      <div style="flex:1 1 320px; min-width:0">
+        <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(22px,2.4vw,27px); line-height:1.15; letter-spacing:-0.01em; margin-bottom:16px; text-wrap:pretty">83 answered overnight. One answered wrong.</div>
+        <div style="font-size:15px; line-height:1.6; margin-bottom:18px">
+          <div style="display:flex; gap:12px; padding:10px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); width:58px; padding-top:3px">Ship</span><span>After-hours agent answered 83 enquiries. 21 booked, nine of them new patients.</span></div>
+          <div style="display:flex; gap:12px; padding:10px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); width:58px; padding-top:3px">Ship</span><span>Booking page rewritten twice. The second version is holding.</span></div>
+        </div>
+        <div style="border-left:2px solid oklch(22% 0.045 290); padding:2px 0 2px 16px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">We got this wrong &middot; same day</div>
+          <div style="font-size:15px; line-height:1.6; color:oklch(44% 0.025 300); text-wrap:pretty">The agent quoted a whitening price the practice does not offer. Marlene caught it, not us &mdash; which is the wrong way round. Pricing answers are now switched off until a human writes them, and the agent says &ldquo;I&rsquo;ll have the practice confirm&rdquo; instead of guessing.</div>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{ emptyWeekOn }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:clamp(30px,3.6vw,42px) clamp(20px,4.5vw,44px); border-bottom:1.5px solid oklch(22% 0.045 290); display:flex; flex-wrap:wrap; gap:clamp(14px,2vw,30px); background:oklch(98% 0.01 90)">
+      <div style="flex:0 0 clamp(126px,calc((860px - 100vw) * 999),100%)">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; line-height:1.5">6 Jul 2026</div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-top:4px">Week 28 &middot; nothing</div>
+      </div>
+      <div style="flex:1 1 320px; min-width:0">
+        <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(22px,2.4vw,27px); line-height:1.15; letter-spacing:-0.01em; margin-bottom:14px; text-wrap:pretty">We shipped nothing this week.</div>
+        <div style="font-size:15px; line-height:1.6; color:oklch(44% 0.025 300); text-wrap:pretty">A seat opened and we left it empty. The business that wanted it needed daily turnaround and we are a weekly shop &mdash; taking the money would have been the easy call and the wrong one. An empty week goes in the ledger the same as a full one.</div>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ ctaOn }}" hint-placeholder-val="{{ true }}">
+  <div style="position:relative; z-index:2; padding:clamp(38px,4.6vw,60px) clamp(20px,4.5vw,44px); border-bottom:1.5px solid oklch(22% 0.045 290); display:flex; flex-wrap:wrap; gap:clamp(20px,3vw,44px); align-items:center; justify-content:space-between">
+    <div style="flex:1 1 320px; min-width:0">
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(24px,3vw,34px); line-height:1.12; letter-spacing:-0.015em; margin-bottom:12px; max-width:28ch; text-wrap:pretty">You have now read our worst weeks. Still want the assessment?</div>
+      <div style="font-size:15px; line-height:1.6; color:oklch(44% 0.025 300); max-width:52ch; text-wrap:pretty">Free, back within 24 hours, read by a person before it sends. If we break something on your site it lands on this page too.</div>
+    </div>
+    <a href="./Free Assessment Page.dc.html" style="flex:none; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:52px; padding:16px 30px; background:oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase" style-hover="background:oklch(40% 0.15 25)">Run the free assessment</a>
+  </div>
+  </sc-if>
+
+  <footer style="position:relative; z-index:2; padding:26px clamp(20px,4.5vw,44px); display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">
+    <span>Service Ghost</span>
+    <span>Automated, human-reviewed, back within a day.</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;showTally&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Ledger&quot; },
+  &quot;showEmptyWeek&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Ledger&quot; },
+  &quot;closingCta&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;assessment&quot;, &quot;none&quot;], &quot;default&quot;: &quot;assessment&quot;, &quot;tsType&quot;: &quot;'assessment' | 'none'&quot;, &quot;section&quot;: &quot;Ledger&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      tallyOn: this.props.showTally ?? true,
+      emptyWeekOn: this.props.showEmptyWeek ?? true,
+      ctaOn: (this.props.closingCta ?? 'assessment') !== 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

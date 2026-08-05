@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+
+  body { margin:0; background:oklch(90% 0.012 90); color:oklch(22% 0.045 290); -webkit-font-smoothing:antialiased; }
+  a { color:oklch(22% 0.045 290); text-decoration:none; }
+  a:hover { color:oklch(46% 0.15 25); }
+</style>
+</helmet>
+
+<section style="padding:56px 48px 90px; font-family:'Untitled Sans',system-ui,sans-serif">
+
+  <div style="max-width:820px; margin-bottom:44px">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:14px">12 · Responsive</div>
+    <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:44px; line-height:1.05; letter-spacing:-0.02em; margin:0 0 16px">Four widths, and what changes at each.</h1>
+    <p style="font-size:16px; line-height:1.6; color:oklch(44% 0.025 300); margin:0; text-wrap:pretty; max-width:62ch">Most traffic is a phone in a van or a waiting room. Mobile is the real design, not the fallback — but the type scale is authored for desktop and steps <em>down</em>, because the serif is the brand and shrinking it too far turns it into any other website. These are the rules the mobile screens already follow, written down so the next page follows them too.</p>
+  </div>
+
+  <!-- BREAKPOINTS -->
+  <div style="margin-bottom:52px">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:14px">The four widths</div>
+    <div style="max-width:100%; overflow-x:auto">
+    <div style="width:1120px; border:1.5px solid oklch(22% 0.045 290)">
+      <div style="display:grid; grid-template-columns:150px 1fr 1fr 1fr; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase">
+        <div style="padding:13px 18px">Name</div>
+        <div style="padding:13px 18px; border-left:1px solid oklch(95.5% 0.018 90 / 0.25)">Range</div>
+        <div style="padding:13px 18px; border-left:1px solid oklch(95.5% 0.018 90 / 0.25)">Grid &amp; gutter</div>
+        <div style="padding:13px 18px; border-left:1px solid oklch(95.5% 0.018 90 / 0.25)">Page margin</div>
+      </div>
+      <div style="display:grid; grid-template-columns:150px 1fr 1fr 1fr; font-size:14px; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Hand</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">≤ 599px</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">1 column, no gutter</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">20px</div>
+      </div>
+      <div style="display:grid; grid-template-columns:150px 1fr 1fr 1fr; font-size:14px; border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Lap</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">600 – 899px</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">2 columns, 24px</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">32px</div>
+      </div>
+      <div style="display:grid; grid-template-columns:150px 1fr 1fr 1fr; font-size:14px; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Desk</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">900 – 1279px</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">12 columns, 24px</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">48px</div>
+      </div>
+      <div style="display:grid; grid-template-columns:150px 1fr 1fr 1fr; font-size:14px">
+        <div style="padding:15px 18px; font-weight:600">Wide</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">≥ 1280px</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">12 columns, 24px · content caps at 1280</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">Centred, wool bleeds</div>
+      </div>
+    </div>
+    </div>
+    <div style="margin-top:12px; max-width:1120px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:12.5px; line-height:1.55; color:oklch(44% 0.025 300)">Four names, not five. Anything that needs a fifth breakpoint is a layout that's trying too hard — rebuild it instead.</div>
+  </div>
+
+  <!-- TYPE STEP-DOWN -->
+  <div style="margin-bottom:52px">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:14px">Type step-down · desk → hand</div>
+    <div style="display:flex; flex-wrap:wrap; gap:26px; align-items:flex-start">
+      <div style="max-width:100%; overflow-x:auto">
+      <div style="width:546px; background:oklch(95.5% 0.018 90); border:1.5px solid oklch(22% 0.045 290)">
+        <div style="display:grid; grid-template-columns:1fr 90px 90px 90px; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase">
+          <div style="padding:12px 18px">Role</div>
+          <div style="padding:12px 10px; text-align:right">Wide</div>
+          <div style="padding:12px 10px; text-align:right">Desk</div>
+          <div style="padding:12px 18px 12px 10px; text-align:right">Hand</div>
+        </div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; font-variant-numeric:tabular-nums">
+          <div style="display:grid; grid-template-columns:1fr 90px 90px 90px; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)"><div style="padding:12px 18px; font-family:'Untitled Sans',sans-serif; font-size:14px">Page title · serif</div><div style="padding:12px 10px; text-align:right">76</div><div style="padding:12px 10px; text-align:right">52</div><div style="padding:12px 18px 12px 10px; text-align:right; color:oklch(46% 0.15 25)">38</div></div>
+          <div style="display:grid; grid-template-columns:1fr 90px 90px 90px; border-bottom:1px solid oklch(77% 0.007 54)"><div style="padding:12px 18px; font-family:'Untitled Sans',sans-serif; font-size:14px">Section head · serif</div><div style="padding:12px 10px; text-align:right">44</div><div style="padding:12px 10px; text-align:right">34</div><div style="padding:12px 18px 12px 10px; text-align:right; color:oklch(46% 0.15 25)">27</div></div>
+          <div style="display:grid; grid-template-columns:1fr 90px 90px 90px; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)"><div style="padding:12px 18px; font-family:'Untitled Sans',sans-serif; font-size:14px">Card head · serif</div><div style="padding:12px 10px; text-align:right">28</div><div style="padding:12px 10px; text-align:right">26</div><div style="padding:12px 18px 12px 10px; text-align:right">22</div></div>
+          <div style="display:grid; grid-template-columns:1fr 90px 90px 90px; border-bottom:1px solid oklch(77% 0.007 54)"><div style="padding:12px 18px; font-family:'Untitled Sans',sans-serif; font-size:14px">Body · sans</div><div style="padding:12px 10px; text-align:right">17</div><div style="padding:12px 10px; text-align:right">16</div><div style="padding:12px 18px 12px 10px; text-align:right">16</div></div>
+          <div style="display:grid; grid-template-columns:1fr 90px 90px 90px; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)"><div style="padding:12px 18px; font-family:'Untitled Sans',sans-serif; font-size:14px">Small · sans</div><div style="padding:12px 10px; text-align:right">14.5</div><div style="padding:12px 10px; text-align:right">14</div><div style="padding:12px 18px 12px 10px; text-align:right">14</div></div>
+          <div style="display:grid; grid-template-columns:1fr 90px 90px 90px"><div style="padding:12px 18px; font-family:'Untitled Sans',sans-serif; font-size:14px">Label · mono caps</div><div style="padding:12px 10px; text-align:right">11</div><div style="padding:12px 10px; text-align:right">11</div><div style="padding:12px 18px 12px 10px; text-align:right; color:oklch(46% 0.15 25)">12</div></div>
+        </div>
+      </div>
+      </div>
+
+      <div style="max-width:100%; overflow-x:auto">
+      <div style="width:546px; display:flex; flex-direction:column; gap:18px">
+        <div style="background:oklch(98% 0.01 90); border:1.5px solid oklch(77% 0.007 54); padding:24px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Body text never shrinks</div>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300)">16px is the floor on every width. A smaller phone gets shorter lines, not smaller words. The scan report is read on a phone by someone over fifty as often as not.</p>
+        </div>
+        <div style="background:oklch(98% 0.01 90); border:1.5px solid oklch(77% 0.007 54); padding:24px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Mono labels go up, not down</div>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300)">11px mono at desk becomes 12px on a phone. Uppercase mono at 11px on a low-DPI Android is unreadable, and these labels carry the data language.</p>
+        </div>
+        <div style="background:oklch(98% 0.01 90); border:1.5px solid oklch(77% 0.007 54); padding:24px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Measure, all widths</div>
+          <p style="margin:0; font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300)">Body caps at 62ch, serif headings at 24ch, mono at 46ch. On hand the container does it; on wide the <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">max-width</span> does. A full-bleed line of body text is the most common way this brand looks cheap.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+<!-- HOW THE SWITCH IS BUILT -->
+      <div style="margin-bottom:44px">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:16px">How the switch is built</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(clamp(46%,calc((600px - 100vw) * 999),100%),1fr)); gap:26px">
+          <div style="border:1.5px solid oklch(22% 0.045 290); padding:22px">
+            <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Pin the count, don't infer it</div>
+            <p style="margin:0 0 12px; font-size:14px; line-height:1.6">A pixel floor on <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12.5px">auto-fit</span> lets the browser decide the column count, and it decides differently at every container width — which is how a four-item grid ends up three-up with a dangling rule.</p>
+            <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; line-height:1.7; background:oklch(98% 0.01 90); border:1px solid oklch(77% 0.007 54); padding:12px 14px; overflow-x:auto; white-space:nowrap">minmax(clamp(<span style="color:oklch(46% 0.15 25)">24%</span>,calc((<span style="color:oklch(46% 0.15 25)">900px</span> - 100vw) * 999),<span style="color:oklch(46% 0.15 25)">40%</span>),1fr)</div>
+            <p style="margin:12px 0 0; font-size:14px; line-height:1.6; color:oklch(44% 0.025 300)">Percentages pin the count regardless of container: 24% is four up, 30% three, 40% two, 100% one. The switch flips at the named breakpoint. Always pick a percentage that divides the child count, or a cell will be left empty.</p>
+          </div>
+          <div style="border:1.5px solid oklch(77% 0.007 54); background:oklch(98% 0.01 90); padding:22px">
+            <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:12px">Where it goes</div>
+            <p style="margin:0 0 12px; font-size:14px; line-height:1.6">The same expression collapses anything that has to disappear on a phone — the wordmark beside the mark, secondary nav links, the gap that would otherwise hold their space:</p>
+            <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; line-height:1.7; background:oklch(95.5% 0.018 90); border:1px solid oklch(77% 0.007 54); padding:12px 14px; overflow-x:auto; white-space:nowrap">max-width:calc((100vw - 600px) * 999)</div>
+            <p style="margin:12px 0 0; font-size:14px; line-height:1.6; color:oklch(44% 0.025 300)">Zero below the breakpoint, effectively unbounded above it. Paired with <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12.5px">overflow:hidden</span> on the element and a <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12.5px">clamp()</span> on the parent gap, so nothing leaves a hole behind.</p>
+          </div>
+        </div>
+        <div style="margin-top:16px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:13px; line-height:1.6; color:oklch(44% 0.025 300)">Measure before believing it. A grid is signed off when 390 · 601 · 899 · 901 · 1280 all show zero overflow, zero clipping and zero empty cells — not when it looks right in one window.</div>
+      </div>
+
+      
+  <!-- REFLOW RULES -->
+  <div style="margin-bottom:44px">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:14px">What each component does when the width goes</div>
+    <div style="max-width:100%; overflow-x:auto">
+    <div style="width:1120px; border:1.5px solid oklch(22% 0.045 290)">
+      <div style="display:grid; grid-template-columns:200px 1fr 1fr; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase">
+        <div style="padding:13px 18px">Component</div>
+        <div style="padding:13px 18px; border-left:1px solid oklch(95.5% 0.018 90 / 0.25)">At Desk and up</div>
+        <div style="padding:13px 18px; border-left:1px solid oklch(95.5% 0.018 90 / 0.25)">At Hand</div>
+      </div>
+      <div style="display:grid; grid-template-columns:200px 1fr 1fr; font-size:14px; line-height:1.55; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Data table</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300)">Full table, ruled rows, tabular numerals right-aligned.</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">Becomes stacked label/value pairs — never a horizontal scroll, never a pinch-zoom. The one exception is a specimen of a fixed medium (a desktop product mockup, an email body, a printed page): it keeps its natural width inside a scroll container, because reflowing it would misrepresent the thing being shown.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:200px 1fr 1fr; font-size:14px; line-height:1.55; border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Two-pane layout</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300)">Content left, ledger right, 1.5px rule between.</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">Stacks. The rule becomes a horizontal one. Ledger goes <em>below</em> on marketing pages, <em>above</em> in the desk.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:200px 1fr 1fr; font-size:14px; line-height:1.55; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Buttons</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300)">Inline row, gap 12px, hugging their text.</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">Full width, stacked, 52px tall, primary on top. Never side by side under 400px.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:200px 1fr 1fr; font-size:14px; line-height:1.55; border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Nav</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300)">Mark + wordmark left, four mono links, right-hand status.</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">Mark only + one link. No hamburger — if it needs a drawer the page has too much nav.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:200px 1fr 1fr; font-size:14px; line-height:1.55; background:oklch(98% 0.01 90); border-bottom:1px solid oklch(77% 0.007 54)">
+        <div style="padding:15px 18px; font-weight:600">Grain overlay</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300)">3px dot lattice at 0.3–0.35 opacity.</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">Same 3px, unscaled. It's paper texture, not a pattern — scaling it makes it a pattern.</div>
+      </div>
+      <div style="display:grid; grid-template-columns:200px 1fr 1fr; font-size:14px; line-height:1.55">
+        <div style="padding:15px 18px; font-weight:600">Serif headline</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300)">Tracking −0.02em, balanced wrap, 24ch measure.</div>
+        <div style="padding:15px 18px; border-left:1px solid oklch(77% 0.007 54)">Tracking to −0.01em. Tight tracking at small sizes closes the counters.</div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div style="max-width:1120px; border-top:1.5px solid oklch(22% 0.045 290); padding-top:18px; font-size:13.5px; line-height:1.6; color:oklch(44% 0.025 300); text-wrap:pretty"><strong style="color:oklch(22% 0.045 290); font-weight:600">One thing I'd flag:</strong> the desk at Hand width is genuinely tight — an approve card with two headline options side by side has to become a vertical pair, which makes the comparison harder. If clients approve mostly on phones, the desk deserves its own mobile pass rather than a reflow.</div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:900}}"></script>
+</body>
+</html>

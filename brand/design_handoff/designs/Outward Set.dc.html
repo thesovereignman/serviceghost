@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+
+  body { margin:0; background:oklch(90% 0.012 90); color:oklch(22% 0.045 290); -webkit-font-smoothing:antialiased; }
+  a { color:oklch(22% 0.045 290); text-decoration:none; border-bottom:1px solid oklch(77% 0.007 54); }
+  a:hover { color:oklch(46% 0.15 25); border-bottom-color:oklch(46% 0.15 25); }
+</style>
+</helmet>
+
+<section style="padding:56px 48px 90px; font-family:'Untitled Sans',system-ui,sans-serif">
+
+  <div style="max-width:820px; margin-bottom:44px">
+    <div style="display:inline-block; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:5px 9px; margin-bottom:14px">Design panel · this title and the notes are not page copy</div>
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:14px">Outward set</div>
+    <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:44px; line-height:1.05; letter-spacing:-0.02em; margin:0 0 16px">Three surfaces people meet first.</h1>
+    <p style="font-size:16px; line-height:1.6; color:oklch(44% 0.025 300); margin:0; text-wrap:pretty; max-width:62ch">Built on the recommended direction: set matter everywhere, photography held back for proof. The OG card, the 404, and the weekly review — the three things that go out without a salesperson attached.</p>
+  </div>
+
+  <!-- ===== OG card ===== -->
+  <div style="margin-bottom:56px">
+    <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; font-weight:700; letter-spacing:0.08em; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:4px 8px">2a</div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:24px">OG card</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">1200 × 630 · scales to fit · sized for 28% phone-feed scale</div>
+    </div>
+    <div style="width:min(1200px,100%); container-type:inline-size">
+    <div style="position:relative; width:100%; aspect-ratio:1200/630; background-color:oklch(95.5% 0.018 90); border:0.25cqw solid oklch(22% 0.045 290); padding:5.333cqw 5.667cqw; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box">
+      <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; z-index:1; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start">
+        <img src="logo/ghost-display.svg" alt="Service Ghost" style="height:6.833cqw; width:auto; display:block">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:2cqw; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; background:oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); padding:1cqw 1.667cqw">Free</div>
+      </div>
+      <div>
+        <div style="font-family:'Instrument Serif',Georgia,serif; font-size:8.167cqw; line-height:0.99; letter-spacing:-0.025em; margin-bottom:2cqw; max-width:20ch">Where are your jobs leaking?</div>
+        <div style="font-size:3.333cqw; font-weight:500; line-height:1.28; max-width:32ch; text-wrap:pretty">A free assessment of your online presence, back within a day.</div>
+      </div>
+      <div style="border-top:0.25cqw solid oklch(22% 0.045 290); padding-top:2.167cqw; display:flex; align-items:baseline; justify-content:space-between; gap:2.667cqw">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:2.667cqw; font-weight:500; letter-spacing:0.02em; color:oklch(44% 0.025 300)">Job Leak Assessment</div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:2.667cqw; font-weight:500; letter-spacing:0.02em; white-space:nowrap">serviceghost.ai</div>
+      </div>
+    </div>
+    </div>
+    <div style="margin-top:12px; max-width:820px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:12.5px; line-height:1.55; color:oklch(44% 0.025 300); text-wrap:pretty">Sized for a phone feed, where this renders around 340px wide — roughly 28% scale. Nothing sits below 24px, so nothing lands below about 7px in the thumbnail. The card now leads with the offer rather than the brand promise: a cold reader has no reason to decode <em>marketing that runs itself</em>, but a question about their own leaking jobs is legible in one pass. Jobs are the unit an HVAC contractor or plumber counts money in, so the headline asks about jobs and the subhead names the offer; the footer carries the product name, Job Leak Assessment, beside the domain. The Scan/Fix/Ship/Track ramp is out by decision — those percentages describe the weekly loop to someone who already understands the product, which is not who meets this card. Free sits in a madder chip because it is the whole reason to click. The mark is the display cut at 82px, which holds its interior detail down to roughly 23px in a thumbnail. Every size on the card is expressed against its own width, so it fits whatever room the page has without a sideways scroll and the proportions stay identical &mdash; the numbers quoted here are the values at the true 1200&times;630 export. Rules go to 3px throughout; 1.5px disappears at thumbnail scale. One variant only; no per-post cards.</div>
+  </div>
+
+  <!-- ===== 404 ===== -->
+  <div style="margin-bottom:56px">
+    <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; font-weight:700; letter-spacing:0.08em; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:4px 8px">2b</div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:24px">404</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">1200 × 720 desktop frame</div>
+    </div>
+    <div style="max-width:100%; overflow-x:auto">
+    <div style="position:relative; width:1200px; height:720px; background-color:oklch(95.5% 0.018 90); border:1.5px solid oklch(22% 0.045 290); box-sizing:border-box; display:flex; flex-direction:column">
+      <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; z-index:1; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:22px 44px; border-bottom:1.5px solid oklch(22% 0.045 290)">
+        <div style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; letter-spacing:-0.01em">Service Ghost</div>
+        <div style="display:flex; gap:26px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:oklch(44% 0.025 300)"><span>Work</span><span>Pricing</span><span style="color:oklch(22% 0.045 290)">Free assessment</span></div>
+      </div>
+      <div style="flex:1; display:grid; grid-template-columns:1.15fr 1fr">
+        <div style="padding:76px 44px; display:flex; flex-direction:column; justify-content:center; border-right:1.5px solid oklch(77% 0.007 54)">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:20px">Error 404</div>
+          <div style="font-family:'Instrument Serif',Georgia,serif; font-size:62px; line-height:1.04; letter-spacing:-0.02em; margin-bottom:20px; max-width:16ch">This page isn't here.</div>
+          <div style="font-size:17px; line-height:1.6; color:oklch(44% 0.025 300); max-width:46ch; margin-bottom:34px; text-wrap:pretty">Broken links are exactly the sort of thing the scan catches. Run it on your own site and see what else is quietly missing.</div>
+          <div style="display:flex; gap:14px">
+            <div style="background:oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; padding:15px 24px">Run the free assessment</div>
+            <div style="border:1.5px solid oklch(22% 0.045 290); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; padding:15px 24px">Back to home</div>
+          </div>
+        </div>
+        <div style="padding:56px 44px; display:flex; flex-direction:column; justify-content:center; background:oklch(98% 0.01 90)">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); border-bottom:1.5px solid oklch(22% 0.045 290); padding-bottom:10px; margin-bottom:6px">What people usually want</div>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13.5px; line-height:1.6">
+            <div style="display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>Launch</span><span>$4,997</span></div>
+            <div style="display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>Website</span><span>$1,997</span></div>
+            <div style="display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>Ghost Agent</span><span>$997 + $497/mo</span></div>
+            <div style="display:flex; justify-content:space-between; padding:14px 0"><span>Job Leak Assessment</span><span style="color:oklch(46% 0.15 25)">$0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div style="margin-top:12px; max-width:820px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:12.5px; line-height:1.55; color:oklch(44% 0.025 300)">No apology, no joke, no ghost cartoon. The dead end becomes the one demonstration the product can make for free.</div>
+  </div>
+
+  <!-- ===== Email ===== -->
+  <div>
+    <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; font-weight:700; letter-spacing:0.08em; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:4px 8px">2c</div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:24px">Weekly review email</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300);">600px body</div>
+    </div>
+    <div style="max-width:100%; overflow-x:auto">
+    <div style="width:640px; background:oklch(90% 0.012 90); padding:20px; box-sizing:border-box">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300); margin-bottom:10px; line-height:1.7">
+        <div><strong style="font-weight:500; color:oklch(22% 0.045 290)">Subject</strong>&nbsp; Week 31 — 6 pages shipped, 11 calls booked</div>
+        <div><strong style="font-weight:500; color:oklch(22% 0.045 290)">Preview</strong>&nbsp; Read and signed off by Jason before it sent.</div>
+      </div>
+      <div style="max-width:100%; overflow-x:auto">
+      <div style="width:600px; background:oklch(95.5% 0.018 90); border:1.5px solid oklch(22% 0.045 290); box-sizing:border-box">
+        <div style="padding:22px 30px; border-bottom:1.5px solid oklch(22% 0.045 290); display:flex; justify-content:space-between; align-items:baseline">
+          <div style="font-family:'Instrument Serif',Georgia,serif; font-size:19px; letter-spacing:-0.01em">Service Ghost</div>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(44% 0.025 300)">Week 31 · 27 Jul – 2 Aug</div>
+        </div>
+        <div style="padding:30px 30px 8px">
+          <div style="font-family:'Instrument Serif',Georgia,serif; font-size:30px; line-height:1.1; letter-spacing:-0.015em; margin-bottom:12px">Six pages shipped. Traffic up 18%.</div>
+          <div style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin-bottom:26px; text-wrap:pretty">The service-area pages went live Tuesday and are already the second-largest entry point. Nothing needs your attention this week.</div>
+        </div>
+        <div style="padding:0 30px 26px">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5px; background:oklch(22% 0.045 290); border:1.5px solid oklch(22% 0.045 290)">
+            <div style="background:oklch(98% 0.01 90); padding:16px 18px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Sessions</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:26px; font-weight:500; line-height:1">4,208</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(46% 0.15 25); margin-top:5px">+18% vs wk 30</div></div>
+            <div style="background:oklch(98% 0.01 90); padding:16px 18px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Booked calls</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:26px; font-weight:500; line-height:1">11</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(46% 0.15 25); margin-top:5px">+3 vs wk 30</div></div>
+            <div style="background:oklch(98% 0.01 90); padding:16px 18px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Pages shipped</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:26px; font-weight:500; line-height:1">6</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300); margin-top:5px">18 live total</div></div>
+            <div style="background:oklch(98% 0.01 90); padding:16px 18px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Issues open</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:26px; font-weight:500; line-height:1">0</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300); margin-top:5px">2 closed</div></div>
+          </div>
+        </div>
+        <div style="padding:0 30px 28px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); border-bottom:1.5px solid oklch(22% 0.045 290); padding-bottom:9px; margin-bottom:4px">What shipped</div>
+          <div style="font-size:14px; line-height:1.55">
+            <div style="padding:11px 0; border-bottom:1px solid oklch(77% 0.007 54)">Four service-area pages — Tampa, Spanish Town, Portmore, Ocho Rios</div>
+            <div style="padding:11px 0; border-bottom:1px solid oklch(77% 0.007 54)">Pricing page rewritten to name every number</div>
+            <div style="padding:11px 0">Broken-link sweep — 9 fixed</div>
+          </div>
+        </div>
+        <div style="padding:0 30px 30px">
+          <div style="background:oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); text-align:center; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; padding:15px">Open the full report</div>
+        </div>
+        <div style="border-top:1.5px solid oklch(77% 0.007 54); padding:18px 30px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.7; color:oklch(44% 0.025 300)">
+          <div>Written by the agent. Read and signed off by Jason before it sent.</div>
+          <div>Service Ghost &nbsp;·&nbsp; <span style="border-bottom:1px solid oklch(77% 0.007 54)">Unsubscribe</span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+    </div>
+    <div style="margin-top:12px; max-width:820px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:12.5px; line-height:1.55; color:oklch(44% 0.025 300)">No grain here, by decision: CSS background patterns don't render in Outlook or Gmail, so it would show for some recipients and not others. Email is the one surface that runs flat. Subject line carries the two numbers so the email works unopened. The human-review line sits in the footer every week — it's the differentiator, not a boast. It names the reviewer, matching the Desk's rule that the operator's signature prints on whatever they send; an unnamed &ldquo;a human&rdquo; is the weaker claim and doesn't hold anyone to it.</div>
+  </div>
+
+</section>
+</x-dc>
+</body>
+</html>

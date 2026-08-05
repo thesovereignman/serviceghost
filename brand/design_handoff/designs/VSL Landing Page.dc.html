@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+
+  body{margin:0;background:oklch(90% 0.012 90);font-family:'Untitled Sans',system-ui,sans-serif;color:oklch(22% 0.045 290);-webkit-font-smoothing:antialiased}
+  a{color:oklch(22% 0.045 290);text-decoration:none}
+  a:hover{color:oklch(46% 0.15 25)}
+  @keyframes sgReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .dv-turn{padding:40px 44px 32px;scroll-margin-top:16px}
+  .dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+  .dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:oklch(22% 0.045 290);color:oklch(95.5% 0.018 90);border-radius:4px;text-decoration:none}
+  .dv-tname{font:600 13px/1.2 'Untitled Sans',system-ui,sans-serif}
+  .dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+  .dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+  .dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:oklch(22% 0.045 290 / .1);color:oklch(22% 0.045 290);border-radius:5px;text-decoration:none}
+  .dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11.5px/1.3 'Untitled Sans',system-ui,sans-serif;color:oklch(44% 0.025 300)}
+  .dv-card{max-width:100%;background:oklch(95.5% 0.018 90);border:1.5px solid oklch(22% 0.045 290);overflow:hidden}
+  .dv-opt:target .dv-oid{background:oklch(46% 0.15 25);color:oklch(95.5% 0.018 90)}
+  .dv-next{margin:22px 0 0;font:12px/1.5 'Untitled Sans',system-ui,sans-serif;color:oklch(44% 0.025 300)}
+  .dv-cap{font:500 10px ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:oklch(44% 0.025 300)}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname"><span style="display:inline-block; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:5px 9px; margin-right:10px">Design panel · 1a Theater is the build · 1b and 1c are reference only, do not ship</span>VSL landing — three directions. Placeholder film 07:12; CTA reveals at {{ revealAt }} (demo — production timestamp is a tweak). Click play to see it work. Each direction shows Desk and a Hand · 390 build.</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a" data-screen-label="1a Theater — chosen">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Theater — ink hero, film centered, offer reveals under it<span style="display:inline-block; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:4px 8px; margin-left:10px; vertical-align:2px; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">Chosen · build this</span></div>
+<div style="display:flex; gap:18px; align-items:flex-start">
+<div style="display:flex; flex-direction:column; gap:7px">
+<div class="dv-cap">Desk · 1040</div>
+<div class="dv-card" style="width:1040px">
+  <div style="background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); position:relative">
+    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; opacity:0.3; background-image:radial-gradient(oklch(95.5% 0.018 90 / 0.14) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+    <header style="position:relative; display:flex; justify-content:space-between; align-items:center; padding:18px 44px; border-bottom:1.5px solid oklch(95.5% 0.018 90 / .3)">
+      <span style="display:inline-flex; align-items:center; gap:11px">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <span style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; letter-spacing:-0.01em">Service Ghost</span>
+      </span>
+      <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:.7">A film · 07:12</span>
+    </header>
+    <div style="position:relative; padding:64px 44px 56px; text-align:center">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; opacity:.7; margin-bottom:18px">Job capture for money trades</div>
+      <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:58px; line-height:1.03; letter-spacing:-0.02em; margin:0 auto 16px; max-width:16ch; text-wrap:balance">Put $1 in. Take $2 out.</h1>
+      <p style="font-size:17px; line-height:1.6; opacity:.75; max-width:52ch; margin:0 auto 36px; text-wrap:pretty">Seven minutes on the mechanism service businesses use to make every marketing dollar come back with a friend. No hires, no retainer, no ad spend.</p>
+      <div style="max-width:760px; margin:0 auto; border:1.5px solid oklch(95.5% 0.018 90 / .55); background:oklch(22% 0.045 290)">
+        <div style="position:relative; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px">
+          <svg viewBox="0 0 28 28" fill="none" style="width:44px; height:44px; opacity:.4" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; opacity:.6">Video placeholder · 07:12</div>
+          <button type="button" onClick="{{ aPlay }}" aria-label="Play the film" style="width:64px; height:64px; border-radius:50%; background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:center; cursor:pointer" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+            <sc-if value="{{ aOff }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,3.5 17,10 6,16.5" fill="currentColor"></polygon></svg></sc-if>
+            <sc-if value="{{ aOn }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="4" height="13" fill="currentColor"></rect><rect x="11" y="2.5" width="4" height="13" fill="currentColor"></rect></svg></sc-if>
+          </button>
+        </div>
+        <div style="height:3px; background:oklch(95.5% 0.018 90 / .2)"><div style="height:3px; background:oklch(46% 0.15 25); width:{{ aProgW }}"></div></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 14px; border-top:1.5px solid oklch(95.5% 0.018 90 / .3); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.06em">
+          <span style="opacity:.7">{{ aClock }} / 07:12</span>
+          <sc-if value="{{ aWait }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ aSkip }}" style="font-family:inherit; font-size:11px; letter-spacing:0.06em; background:none; border:none; color:oklch(95.5% 0.018 90); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 0" style-hover="color:oklch(46% 0.15 25)">The offer lands at {{ revealAt }} — skip to it</button></sc-if>
+          <sc-if value="{{ aRev }}"><span style="color:oklch(46% 0.15 25)">Offer unlocked</span></sc-if>
+        </div>
+      </div>
+      <sc-if value="{{ aRev }}">
+        <div style="max-width:760px; margin:20px auto 0; border:1.5px solid oklch(46% 0.15 25); padding:26px; animation:sgReveal .45s ease both">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; opacity:.7; margin-bottom:14px">The offer from the film</div>
+          <a href="./Free Assessment Page.dc.html" onClick="{{ aCta }}" style="display:inline-flex; align-items:center; min-height:52px; padding:0 30px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.7; opacity:.65; margin-top:14px">Free. The ghost reads your site and sends back what's leaking — within a day. No call, nothing to cancel.</div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <div style="display:flex; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="flex:1; padding:26px 24px; border-right:1.5px solid oklch(22% 0.045 290)"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:30px; line-height:1; color:oklch(46% 0.15 25); margin-bottom:8px">3×</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Annual revenue</div></div>
+    <div style="flex:1; padding:26px 24px; border-right:1.5px solid oklch(22% 0.045 290)"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:30px; line-height:1; margin-bottom:8px">$0</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Ad budget added</div></div>
+    <div style="flex:1; padding:26px 24px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:30px; line-height:1; margin-bottom:8px">0</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">New hires needed</div></div>
+  </div>
+  <div style="padding:14px 24px; border-bottom:1.5px solid oklch(22% 0.045 290); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.7; color:oklch(44% 0.025 300)">Grow Moringa, Jan–Dec 2025 — the client's own figures, quoted with permission. Our only case study; the film walks through it.</div>
+  <div style="display:flex; align-items:center; gap:18px; padding:36px 44px; border-bottom:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90)">
+    <div style="width:52px; height:52px; flex:none; border:1.5px solid oklch(22% 0.045 290); overflow:hidden"><image-slot id="vsl-a-kendrick" shape="rect" placeholder="Kendrick"></image-slot></div>
+    <div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:22px; line-height:1.3; margin-bottom:6px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">Kendrick Henry · Grow Moringa · growmoringa.com</div>
+    </div>
+  </div>
+  <div style="padding:44px">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:18px">Before you ask</div>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">Is “$2 out” a guarantee?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px; max-width:60ch">No. It's the standard we hold the work to, and the Monday ledger shows you in and out every week. Nobody can honestly promise revenue before reading your business — that's why the assessment is free.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">What does the free assessment include?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px; max-width:60ch">The ghost reads your site and channels and sends back what's leaking, within a day. No call, nothing to cancel.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">What does it cost after?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px; max-width:60ch">Launch is $4,997 one-off. Ghost Agent is $497 a month, month to month. Ad budgets stay yours — we don't touch them.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">How much of my time does it take?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px; max-width:60ch">A Launch Call and a clear install plan. Minutes, not a pitch deck.</p></details>
+  </div>
+  <div style="padding:52px 44px; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); text-align:center">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:34px; line-height:1.1; margin-bottom:24px; text-wrap:balance">Watch it, then let the ghost read your business.</div>
+    <a href="./Free Assessment Page.dc.html" onClick="{{ aCta }}" style="display:inline-flex; align-items:center; min-height:52px; padding:0 30px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; opacity:.6; margin-top:16px">Free · within a day · nothing to cancel</div>
+  </div>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:7px">
+<div class="dv-cap">Hand · 390</div>
+<div class="dv-card" data-qc="1a" style="width:390px; flex:none">
+  <div style="background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); position:relative">
+    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; opacity:0.3; background-image:radial-gradient(oklch(95.5% 0.018 90 / 0.14) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+    <header style="position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; border-bottom:1.5px solid oklch(95.5% 0.018 90 / .3)">
+      <span style="display:inline-flex; align-items:center; gap:9px">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <span style="font-family:'Instrument Serif',Georgia,serif; font-size:19px; letter-spacing:-0.01em">Service Ghost</span>
+      </span>
+      <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; opacity:.7">A film · 07:12</span>
+    </header>
+    <div style="position:relative; padding:36px 20px; text-align:center">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; opacity:.7; margin-bottom:14px">Job capture for money trades</div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:33px; line-height:1.06; letter-spacing:-0.02em; margin:0 auto 12px; max-width:14ch; text-wrap:balance">Put $1 in. Take $2 out.</div>
+      <p style="font-size:14.5px; line-height:1.6; opacity:.75; margin:0 auto 26px; text-wrap:pretty">Seven minutes on the mechanism service businesses use to make every marketing dollar come back with a friend. No hires, no retainer, no ad spend.</p>
+      <div style="border:1.5px solid oklch(95.5% 0.018 90 / .55); background:oklch(22% 0.045 290)">
+        <div style="position:relative; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:.6">Video placeholder · 07:12</div>
+          <button type="button" onClick="{{ aPlay }}" aria-label="Play the film" style="width:56px; height:56px; border-radius:50%; background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:center; cursor:pointer" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+            <sc-if value="{{ aOff }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,3.5 17,10 6,16.5" fill="currentColor"></polygon></svg></sc-if>
+            <sc-if value="{{ aOn }}"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="4" height="13" fill="currentColor"></rect><rect x="11" y="2.5" width="4" height="13" fill="currentColor"></rect></svg></sc-if>
+          </button>
+        </div>
+        <div style="height:3px; background:oklch(95.5% 0.018 90 / .2)"><div style="height:3px; background:oklch(46% 0.15 25); width:{{ aProgW }}"></div></div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; column-gap:12px; padding:0 14px; border-top:1.5px solid oklch(95.5% 0.018 90 / .3); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.06em">
+          <span style="opacity:.7; padding:13px 0">{{ aClock }} / 07:12</span>
+          <sc-if value="{{ aWait }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ aSkip }}" style="font-family:inherit; font-size:10.5px; letter-spacing:0.06em; background:none; border:none; color:oklch(95.5% 0.018 90); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:0; min-height:44px; display:inline-flex; align-items:center" style-hover="color:oklch(46% 0.15 25)">Offer at {{ revealAt }} — skip</button></sc-if>
+          <sc-if value="{{ aRev }}"><span style="color:oklch(46% 0.15 25); padding:13px 0">Offer unlocked</span></sc-if>
+        </div>
+      </div>
+      <sc-if value="{{ aRev }}">
+        <div style="margin-top:16px; border:1.5px solid oklch(46% 0.15 25); padding:20px; animation:sgReveal .45s ease both">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; opacity:.7; margin-bottom:12px">The offer from the film</div>
+          <a href="./Free Assessment Page.dc.html" onClick="{{ aCta }}" style="display:flex; align-items:center; justify-content:center; min-height:52px; padding:0 20px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.7; opacity:.65; margin-top:12px">Free. The ghost reads your site and sends back what's leaking — within a day. No call, nothing to cancel.</div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <div style="border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:15px 20px; border-bottom:1px solid oklch(77% 0.007 54)"><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Annual revenue</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:21px; line-height:1; color:oklch(46% 0.15 25)">3×</span></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:15px 20px; border-bottom:1px solid oklch(77% 0.007 54)"><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Ad budget added</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:21px; line-height:1">$0</span></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:15px 20px"><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">New hires needed</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:21px; line-height:1">0</span></div>
+  </div>
+  <div style="padding:12px 20px; border-bottom:1.5px solid oklch(22% 0.045 290); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.7; color:oklch(44% 0.025 300)">Grow Moringa, Jan–Dec 2025 — the client's own figures, quoted with permission. Our only case study; the film walks through it.</div>
+  <div style="display:flex; align-items:flex-start; gap:14px; padding:26px 20px; border-bottom:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90)">
+    <div style="width:44px; height:44px; flex:none; border:1.5px solid oklch(22% 0.045 290); overflow:hidden"><image-slot id="vsl-a-kendrick-m" shape="rect" placeholder="Kendrick"></image-slot></div>
+    <div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:18px; line-height:1.35; margin-bottom:6px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.6; color:oklch(44% 0.025 300)">Kendrick Henry · Grow Moringa · growmoringa.com</div>
+    </div>
+  </div>
+  <div style="padding:30px 20px">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:14px">Before you ask</div>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">Is “$2 out” a guarantee?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">No. It's the standard we hold the work to, and the Monday ledger shows you in and out every week. Nobody can honestly promise revenue before reading your business — that's why the assessment is free.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">What does the free assessment include?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">The ghost reads your site and channels and sends back what's leaking, within a day. No call, nothing to cancel.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">What does it cost after?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">Launch is $4,997 one-off. Ghost Agent is $497 a month, month to month. Ad budgets stay yours — we don't touch them.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">How much of my time does it take?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">A Launch Call and a clear install plan. Minutes, not a pitch deck.</p></details>
+  </div>
+  <div style="padding:40px 20px; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); text-align:center">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:26px; line-height:1.15; margin-bottom:20px; text-wrap:balance">Watch it, then let the ghost read your business.</div>
+    <a href="./Free Assessment Page.dc.html" onClick="{{ aCta }}" style="display:flex; align-items:center; justify-content:center; min-height:52px; padding:0 20px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; opacity:.6; margin-top:14px">Free · within a day · nothing to cancel</div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1b" data-screen-label="1b Letter — not chosen">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Letter — editorial paper, film as Fig. 01, offer slips in below the plate<span style="display:inline-block; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:4px 8px; margin-left:10px; vertical-align:2px; border:1.5px solid oklch(44% 0.025 300); color:oklch(44% 0.025 300)">Not chosen · do not build</span></div>
+<div style="display:flex; gap:18px; align-items:flex-start">
+<div style="display:flex; flex-direction:column; gap:7px">
+<div class="dv-cap">Desk · 820</div>
+<div class="dv-card" style="width:820px">
+  <header style="display:flex; justify-content:space-between; align-items:center; padding:18px 40px; border-bottom:1.5px solid oklch(22% 0.045 290); background:oklch(95.5% 0.018 90)">
+    <span style="display:inline-flex; align-items:center; gap:11px">
+      <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      <span style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; letter-spacing:-0.01em">Service Ghost</span>
+    </span>
+    <a href="./Free Assessment Page.dc.html" onClick="{{ bCta }}" style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); display:inline-flex; align-items:center; min-height:46px; padding:0 20px" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Free assessment</a>
+  </header>
+  <div style="padding:64px 64px 56px; position:relative">
+    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+    <div style="position:relative">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:18px">A letter, on film · 07:12</div>
+      <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:46px; line-height:1.06; letter-spacing:-0.02em; margin:0 0 18px; max-width:20ch; text-wrap:balance">Every dollar you put in should come home with another.</h1>
+      <p style="font-size:17px; line-height:1.6; color:oklch(44% 0.025 300); max-width:54ch; margin:0 0 36px; text-wrap:pretty">That's the entire pitch. The next seven minutes show the mechanism — the same one in our only case study, run on a business like yours.</p>
+      <figure style="margin:0">
+        <div style="border:1.5px solid oklch(22% 0.045 290); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+          <div style="position:relative; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px">
+            <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; opacity:.6">Video placeholder · 07:12</div>
+            <button type="button" onClick="{{ bPlay }}" aria-label="Play the film" style="width:64px; height:64px; border-radius:50%; background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:center; cursor:pointer" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+              <sc-if value="{{ bOff }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,3.5 17,10 6,16.5" fill="currentColor"></polygon></svg></sc-if>
+              <sc-if value="{{ bOn }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="4" height="13" fill="currentColor"></rect><rect x="11" y="2.5" width="4" height="13" fill="currentColor"></rect></svg></sc-if>
+            </button>
+          </div>
+          <div style="height:3px; background:oklch(95.5% 0.018 90 / .2)"><div style="height:3px; background:oklch(46% 0.15 25); width:{{ bProgW }}"></div></div>
+        </div>
+        <figcaption style="display:flex; justify-content:space-between; gap:12px; align-items:center; padding:10px 2px 0; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300)">
+          <span>Fig. 01 — the mechanism · {{ bClock }} / 07:12</span>
+          <sc-if value="{{ bWait }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ bSkip }}" style="font-family:inherit; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; background:none; border:none; color:oklch(22% 0.045 290); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 0" style-hover="color:oklch(46% 0.15 25)">Offer at {{ revealAt }} — skip</button></sc-if>
+          <sc-if value="{{ bRev }}"><span style="color:oklch(46% 0.15 25)">Offer below ↓</span></sc-if>
+        </figcaption>
+      </figure>
+      <sc-if value="{{ bRev }}">
+        <div style="margin-top:24px; background:oklch(98% 0.01 90); border:1.5px solid oklch(22% 0.045 290); padding:26px; animation:sgReveal .45s ease both">
+          <div style="font-family:'Instrument Serif',Georgia,serif; font-size:26px; line-height:1.15; margin-bottom:8px">The assessment the letter offers.</div>
+          <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 18px; max-width:52ch">The ghost reads your site and sends back what's leaking — within a day. Free, no call, nothing to cancel.</p>
+          <a href="./Free Assessment Page.dc.html" onClick="{{ bCta }}" style="display:inline-flex; align-items:center; min-height:52px; padding:0 28px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+        </div>
+      </sc-if>
+      <p style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.8; color:oklch(44% 0.025 300); margin:28px 0 0">Video letters like this one are lever № 3 of the product. We sell with the tool we ship.</p>
+    </div>
+  </div>
+  <div style="padding:44px 64px; border-top:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:14px">What one year returned — Grow Moringa, 2025</div>
+    <div style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-top:1px solid oklch(77% 0.007 54); font-size:15px"><span>Annual revenue</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; color:oklch(46% 0.15 25)">3×</span></div>
+    <div style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-top:1px solid oklch(77% 0.007 54); font-size:15px"><span>Ad budget added</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace">$0</span></div>
+    <div style="display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54); font-size:15px"><span>New hires needed</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace">0</span></div>
+    <p style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.8; color:oklch(44% 0.025 300); margin:14px 0 0">The client's own figures, quoted with permission. One business, one category — the film says what we won't claim from it.</p>
+  </div>
+  <div style="padding:40px 64px; border-top:1.5px solid oklch(22% 0.045 290); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:24px; line-height:1.3; margin-bottom:14px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+    <div style="display:flex; align-items:center; gap:12px">
+      <div style="width:44px; height:44px; flex:none; border:1.5px solid oklch(95.5% 0.018 90 / .4); overflow:hidden"><image-slot id="vsl-b-kendrick" shape="rect" placeholder="Kendrick"></image-slot></div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.7; opacity:.85">Kendrick Henry · Grow Moringa</div>
+    </div>
+  </div>
+  <div style="padding:40px 64px; border-top:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:14px">Before you ask</div>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">Is “$2 out” a guarantee?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px">No — it's the standard the Monday ledger holds the work to. Nobody can honestly promise revenue before reading your business.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">What does the assessment include?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px">The ghost reads your site and channels and sends back what's leaking, within a day.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">What does it cost after?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px">Launch $4,997 one-off; Ghost Agent $497/mo, month to month. Ad budgets stay yours.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:15px 0; font-size:15px; font-weight:600">How much of my time?</summary><p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 15px">A Launch Call and a clear install plan. Minutes, not a pitch deck.</p></details>
+    <div style="margin-top:28px">
+      <a href="./Free Assessment Page.dc.html" onClick="{{ bCta }}" style="display:inline-flex; align-items:center; min-height:52px; padding:0 28px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300); margin-top:12px">Free · within a day · nothing to cancel</div>
+    </div>
+  </div>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:7px">
+<div class="dv-cap">Hand · 390</div>
+<div class="dv-card" data-qc="1b" style="width:390px; flex:none">
+  <header style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border-bottom:1.5px solid oklch(22% 0.045 290); background:oklch(95.5% 0.018 90)">
+    <span style="display:inline-flex; align-items:center; gap:9px">
+      <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      <span style="font-family:'Instrument Serif',Georgia,serif; font-size:18px; letter-spacing:-0.01em">Service Ghost</span>
+    </span>
+    <a href="./Free Assessment Page.dc.html" onClick="{{ bCta }}" style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); display:inline-flex; align-items:center; min-height:44px; padding:0 14px" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Free assessment</a>
+  </header>
+  <div style="padding:32px 20px 36px; position:relative">
+    <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+    <div style="position:relative">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:14px">A letter, on film · 07:12</div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:28px; line-height:1.1; letter-spacing:-0.02em; margin:0 0 14px; text-wrap:balance">Every dollar you put in should come home with another.</div>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 24px; text-wrap:pretty">That's the entire pitch. The next seven minutes show the mechanism — the same one in our only case study, run on a business like yours.</p>
+      <figure style="margin:0">
+        <div style="border:1.5px solid oklch(22% 0.045 290); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+          <div style="position:relative; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px">
+            <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:.6">Video placeholder · 07:12</div>
+            <button type="button" onClick="{{ bPlay }}" aria-label="Play the film" style="width:56px; height:56px; border-radius:50%; background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:center; cursor:pointer" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+              <sc-if value="{{ bOff }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,3.5 17,10 6,16.5" fill="currentColor"></polygon></svg></sc-if>
+              <sc-if value="{{ bOn }}"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="4" height="13" fill="currentColor"></rect><rect x="11" y="2.5" width="4" height="13" fill="currentColor"></rect></svg></sc-if>
+            </button>
+          </div>
+          <div style="height:3px; background:oklch(95.5% 0.018 90 / .2)"><div style="height:3px; background:oklch(46% 0.15 25); width:{{ bProgW }}"></div></div>
+        </div>
+        <figcaption style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; column-gap:12px; padding:4px 2px 0; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300)">
+          <span style="padding:10px 0">Fig. 01 · {{ bClock }} / 07:12</span>
+          <sc-if value="{{ bWait }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ bSkip }}" style="font-family:inherit; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; background:none; border:none; color:oklch(22% 0.045 290); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:0; min-height:44px; display:inline-flex; align-items:center" style-hover="color:oklch(46% 0.15 25)">Offer at {{ revealAt }} — skip</button></sc-if>
+          <sc-if value="{{ bRev }}"><span style="color:oklch(46% 0.15 25); padding:10px 0">Offer below ↓</span></sc-if>
+        </figcaption>
+      </figure>
+      <sc-if value="{{ bRev }}">
+        <div style="margin-top:18px; background:oklch(98% 0.01 90); border:1.5px solid oklch(22% 0.045 290); padding:20px; animation:sgReveal .45s ease both">
+          <div style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; line-height:1.2; margin-bottom:8px">The assessment the letter offers.</div>
+          <p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 16px">The ghost reads your site and sends back what's leaking — within a day. Free, no call, nothing to cancel.</p>
+          <a href="./Free Assessment Page.dc.html" onClick="{{ bCta }}" style="display:flex; align-items:center; justify-content:center; min-height:52px; padding:0 20px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+        </div>
+      </sc-if>
+      <p style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.8; color:oklch(44% 0.025 300); margin:24px 0 0">Video letters like this one are lever № 3 of the product. We sell with the tool we ship.</p>
+    </div>
+  </div>
+  <div style="padding:30px 20px; border-top:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:12px">What one year returned — Grow Moringa, 2025</div>
+    <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid oklch(77% 0.007 54); font-size:14px"><span>Annual revenue</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; color:oklch(46% 0.15 25)">3×</span></div>
+    <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid oklch(77% 0.007 54); font-size:14px"><span>Ad budget added</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace">$0</span></div>
+    <div style="display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54); font-size:14px"><span>New hires needed</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace">0</span></div>
+    <p style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.8; color:oklch(44% 0.025 300); margin:12px 0 0">The client's own figures, quoted with permission. One business, one category — the film says what we won't claim from it.</p>
+  </div>
+  <div style="padding:30px 20px; border-top:1.5px solid oklch(22% 0.045 290); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:19px; line-height:1.35; margin-bottom:14px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+    <div style="display:flex; align-items:center; gap:12px">
+      <div style="width:40px; height:40px; flex:none; border:1.5px solid oklch(95.5% 0.018 90 / .4); overflow:hidden"><image-slot id="vsl-b-kendrick-m" shape="rect" placeholder="Kendrick"></image-slot></div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.7; opacity:.85">Kendrick Henry · Grow Moringa</div>
+    </div>
+  </div>
+  <div style="padding:30px 20px; border-top:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Before you ask</div>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">Is “$2 out” a guarantee?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">No — it's the standard the Monday ledger holds the work to. Nobody can honestly promise revenue before reading your business.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">What does the assessment include?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">The ghost reads your site and channels and sends back what's leaking, within a day.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">What does it cost after?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">Launch $4,997 one-off; Ghost Agent $497/mo, month to month. Ad budgets stay yours.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14.5px; font-weight:600">How much of my time?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">A Launch Call and a clear install plan. Minutes, not a pitch deck.</p></details>
+    <div style="margin-top:24px">
+      <a href="./Free Assessment Page.dc.html" onClick="{{ bCta }}" style="display:flex; align-items:center; justify-content:center; min-height:52px; padding:0 20px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; color:oklch(44% 0.025 300); margin-top:12px">Free · within a day · nothing to cancel</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1c" data-screen-label="1c Ledger split — not chosen">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Ledger split — copy and running ledger left, film right, chaptered<span style="display:inline-block; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; padding:4px 8px; margin-left:10px; vertical-align:2px; border:1.5px solid oklch(44% 0.025 300); color:oklch(44% 0.025 300)">Not chosen · do not build</span></div>
+<div style="display:flex; gap:18px; align-items:flex-start">
+<div style="display:flex; flex-direction:column; gap:7px">
+<div class="dv-cap">Desk · 1120</div>
+<div class="dv-card" style="width:1120px">
+  <header style="display:flex; justify-content:space-between; align-items:center; padding:18px 44px; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <span style="display:inline-flex; align-items:center; gap:11px">
+      <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      <span style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; letter-spacing:-0.01em">Service Ghost</span>
+    </span>
+    <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">The ledger · 07:12</span>
+  </header>
+  <div style="display:grid; grid-template-columns:minmax(0,1fr) 1.2fr; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="padding:48px 40px; border-right:1.5px solid oklch(22% 0.045 290); display:flex; flex-direction:column; gap:24px">
+      <div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:16px">Job Capture, on the books</div>
+        <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:44px; line-height:1.04; letter-spacing:-0.02em; margin:0 0 14px; text-wrap:balance">One dollar in. Two dollars out.</h1>
+        <p style="font-size:16px; line-height:1.6; color:oklch(44% 0.025 300); margin:0; text-wrap:pretty">The seven-minute ledger of how service businesses get there without hires, retainers, or ad spend.</p>
+      </div>
+      <div style="border:1.5px solid oklch(22% 0.045 290)">
+        <div style="display:flex; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px"><span style="color:oklch(44% 0.025 300)">IN — marketing, monthly</span><span>$1.00</span></div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding:14px 18px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px"><span style="color:oklch(44% 0.025 300)">OUT — booked work</span><span style="color:oklch(46% 0.15 25)">$2.00</span></div>
+        <div style="padding:10px 18px; border-top:1.5px solid oklch(22% 0.045 290); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.7; color:oklch(44% 0.025 300)">The standard the Monday ledger holds the work to — not a promise.</div>
+      </div>
+      <sc-if value="{{ cWait }}" hint-placeholder-val="{{ true }}">
+        <div style="border:1.5px dashed oklch(44% 0.025 300); padding:20px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; line-height:1.8; color:oklch(44% 0.025 300)">The offer unlocks at {{ revealAt }} in the film — <button type="button" onClick="{{ cSkip }}" style="font-family:inherit; font-size:12px; background:none; border:none; color:oklch(22% 0.045 290); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:0" style-hover="color:oklch(46% 0.15 25)">or skip ahead</button>.</div>
+      </sc-if>
+      <sc-if value="{{ cRev }}">
+        <div style="border:1.5px solid oklch(46% 0.15 25); padding:24px; animation:sgReveal .45s ease both">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">The offer, unlocked</div>
+          <a href="./Free Assessment Page.dc.html" onClick="{{ cCta }}" style="display:inline-flex; align-items:center; min-height:52px; padding:0 26px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.7; color:oklch(44% 0.025 300); margin-top:12px">Free. The ghost reads your site and sends back what's leaking — within a day.</div>
+        </div>
+      </sc-if>
+    </div>
+    <div style="padding:48px 40px; background:oklch(98% 0.01 90)">
+      <div style="border:1.5px solid oklch(22% 0.045 290); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+        <div style="position:relative; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; opacity:.6">Video placeholder · 07:12</div>
+          <button type="button" onClick="{{ cPlay }}" aria-label="Play the film" style="width:64px; height:64px; border-radius:50%; background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:center; cursor:pointer" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+            <sc-if value="{{ cOff }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,3.5 17,10 6,16.5" fill="currentColor"></polygon></svg></sc-if>
+            <sc-if value="{{ cOn }}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="4" height="13" fill="currentColor"></rect><rect x="11" y="2.5" width="4" height="13" fill="currentColor"></rect></svg></sc-if>
+          </button>
+        </div>
+        <div style="height:3px; background:oklch(95.5% 0.018 90 / .2)"><div style="height:3px; background:oklch(46% 0.15 25); width:{{ cProgW }}"></div></div>
+        <div style="padding:10px 14px; border-top:1.5px solid oklch(95.5% 0.018 90 / .3); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.06em; opacity:.8">{{ cClock }} / 07:12</div>
+      </div>
+      <div style="margin-top:20px">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">Chapters</div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); font-size:14px"><span>The second job</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; color:oklch(44% 0.025 300)">00:00</span></div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); font-size:14px"><span>Three levers, no new spend</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; color:oklch(44% 0.025 300)">01:04</span></div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); font-size:14px"><span style="color:oklch(46% 0.15 25)">The offer</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; color:oklch(46% 0.15 25)">02:30</span></div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54); font-size:14px"><span>The Monday ledger</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; color:oklch(44% 0.025 300)">05:48</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="flex:1.4; padding:36px 40px; border-right:1.5px solid oklch(22% 0.045 290)">
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:23px; line-height:1.3; margin-bottom:12px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">Kendrick Henry · Grow Moringa · 3× annual revenue, $0 ads added, 0 hires — his figures, with permission</div>
+    </div>
+    <div style="flex:1; padding:36px 40px; background:oklch(98% 0.01 90)">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Before you ask</div>
+      <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:12px 0; font-size:14px; font-weight:600">Is “$2 out” a guarantee?</summary><p style="font-size:13.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 12px">No — it's the standard the Monday ledger holds the work to.</p></details>
+      <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:12px 0; font-size:14px; font-weight:600">What's in the assessment?</summary><p style="font-size:13.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 12px">What's leaking on your site and channels, within a day. Free.</p></details>
+      <details style="border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:12px 0; font-size:14px; font-weight:600">Cost after?</summary><p style="font-size:13.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 12px">Launch $4,997 one-off; Ghost Agent $497/mo, month to month.</p></details>
+    </div>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; padding:30px 44px; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:26px; line-height:1.15; text-wrap:balance">Let the ghost read your business.</div>
+    <a href="./Free Assessment Page.dc.html" onClick="{{ cCta }}" style="flex:none; display:inline-flex; align-items:center; min-height:52px; padding:0 28px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+  </div>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:7px">
+<div class="dv-cap">Hand · 390</div>
+<div class="dv-card" data-qc="1c" style="width:390px; flex:none">
+  <header style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <span style="display:inline-flex; align-items:center; gap:9px">
+      <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      <span style="font-family:'Instrument Serif',Georgia,serif; font-size:19px; letter-spacing:-0.01em">Service Ghost</span>
+    </span>
+    <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">The ledger · 07:12</span>
+  </header>
+  <div style="padding:30px 20px 28px">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Job Capture, on the books</div>
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; line-height:1.06; letter-spacing:-0.02em; margin:0 0 12px; text-wrap:balance">One dollar in. Two dollars out.</div>
+    <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0; text-wrap:pretty">The seven-minute ledger of how service businesses get there without hires, retainers, or ad spend.</p>
+    <div style="margin-top:20px; border:1.5px solid oklch(22% 0.045 290)">
+      <div style="display:flex; justify-content:space-between; gap:12px; padding:12px 14px; border-bottom:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px"><span style="color:oklch(44% 0.025 300)">IN — marketing, monthly</span><span>$1.00</span></div>
+      <div style="display:flex; justify-content:space-between; gap:12px; padding:12px 14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px"><span style="color:oklch(44% 0.025 300)">OUT — booked work</span><span style="color:oklch(46% 0.15 25)">$2.00</span></div>
+      <div style="padding:10px 14px; border-top:1.5px solid oklch(22% 0.045 290); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.7; color:oklch(44% 0.025 300)">The standard the Monday ledger holds the work to — not a promise.</div>
+    </div>
+    <sc-if value="{{ cWait }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:16px; border:1.5px dashed oklch(44% 0.025 300); padding:14px 16px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.7; color:oklch(44% 0.025 300)">
+        <div>The offer unlocks at {{ revealAt }} in the film.</div>
+        <button type="button" onClick="{{ cSkip }}" style="font-family:inherit; font-size:11px; background:none; border:none; color:oklch(22% 0.045 290); text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:0; min-height:44px; display:inline-flex; align-items:center" style-hover="color:oklch(46% 0.15 25)">Skip ahead →</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ cRev }}">
+      <div style="margin-top:16px; border:1.5px solid oklch(46% 0.15 25); padding:20px; animation:sgReveal .45s ease both">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">The offer, unlocked</div>
+        <a href="./Free Assessment Page.dc.html" onClick="{{ cCta }}" style="display:flex; align-items:center; justify-content:center; min-height:52px; padding:0 20px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(22% 0.045 290); border-color:oklch(22% 0.045 290)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.7; color:oklch(44% 0.025 300); margin-top:12px">Free. The ghost reads your site and sends back what's leaking — within a day.</div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="padding:24px 20px 28px; border-top:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90)">
+    <div style="border:1.5px solid oklch(22% 0.045 290); background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+      <div style="position:relative; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px">
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; opacity:.6">Video placeholder · 07:12</div>
+        <button type="button" onClick="{{ cPlay }}" aria-label="Play the film" style="width:56px; height:56px; border-radius:50%; background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:center; cursor:pointer" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+          <sc-if value="{{ cOff }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><polygon points="6,3.5 17,10 6,16.5" fill="currentColor"></polygon></svg></sc-if>
+          <sc-if value="{{ cOn }}"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="4" height="13" fill="currentColor"></rect><rect x="11" y="2.5" width="4" height="13" fill="currentColor"></rect></svg></sc-if>
+        </button>
+      </div>
+      <div style="height:3px; background:oklch(95.5% 0.018 90 / .2)"><div style="height:3px; background:oklch(46% 0.15 25); width:{{ cProgW }}"></div></div>
+      <div style="padding:10px 14px; border-top:1.5px solid oklch(95.5% 0.018 90 / .3); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.06em; opacity:.8">{{ cClock }} / 07:12</div>
+    </div>
+    <div style="margin-top:18px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">Chapters</div>
+      <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); font-size:13.5px"><span>The second job</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(44% 0.025 300)">00:00</span></div>
+      <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); font-size:13.5px"><span>Three levers, no new spend</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(44% 0.025 300)">01:04</span></div>
+      <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); font-size:13.5px"><span style="color:oklch(46% 0.15 25)">The offer</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(46% 0.15 25)">02:30</span></div>
+      <div style="display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54); font-size:13.5px"><span>The Monday ledger</span><span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(44% 0.025 300)">05:48</span></div>
+    </div>
+  </div>
+  <div style="padding:26px 20px; border-top:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:18.5px; line-height:1.35; margin-bottom:10px; text-wrap:pretty">“It did in a quarter what I'd been putting off for two years.”</div>
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.7; color:oklch(44% 0.025 300)">Kendrick Henry · Grow Moringa · 3× annual revenue, $0 ads added, 0 hires — his figures, with permission</div>
+  </div>
+  <div style="padding:26px 20px; border-top:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:10px">Before you ask</div>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14px; font-weight:600">Is “$2 out” a guarantee?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">No — it's the standard the Monday ledger holds the work to.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14px; font-weight:600">What's in the assessment?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">What's leaking on your site and channels, within a day. Free.</p></details>
+    <details style="border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><summary style="list-style:none; cursor:pointer; padding:14px 0; font-size:14px; font-weight:600">Cost after?</summary><p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 14px">Launch $4,997 one-off; Ghost Agent $497/mo, month to month.</p></details>
+  </div>
+  <div style="padding:30px 20px; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90)">
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:23px; line-height:1.15; margin-bottom:18px; text-wrap:balance">Let the ghost read your business.</div>
+    <a href="./Free Assessment Page.dc.html" onClick="{{ cCta }}" style="display:flex; align-items:center; justify-content:center; min-height:52px; padding:0 20px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(95.5% 0.018 90); background:oklch(46% 0.15 25); border:1.5px solid oklch(46% 0.15 25)" style-hover="background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); border-color:oklch(95.5% 0.018 90)" style-focus="outline:none; box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">Get my free assessment</a>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "build <a class="dv-oid" href="#1a">1a</a> as the full responsive page" · "the <a class="dv-oid" href="#1c">1c</a> ledger inside <a class="dv-oid" href="#1b">1b</a>'s letter layout" · "new directions"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;revealSeconds&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:8,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:2,&quot;max&quot;:432,&quot;unit&quot;:&quot;s&quot;,&quot;section&quot;:&quot;CTA reveal&quot;},&quot;revealMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;timed&quot;,&quot;options&quot;:[&quot;timed&quot;,&quot;always&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;CTA reveal&quot;}}">
+class Component extends DCLogic {
+  state = { p: { a:{t:0,on:false,rev:false}, b:{t:0,on:false,rev:false}, c:{t:0,on:false,rev:false} } };
+  componentDidMount() {
+    const p = {...this.state.p}; let ch = false;
+    for (const v of ['a','b','c']) {
+      let saved = false;
+      try { saved = localStorage.getItem('sg_vsl_revealed_1'+v) === '1'; } catch(e) {}
+      if (saved || (this.props.revealMode ?? 'timed') === 'always') { p[v] = {...p[v], rev:true}; ch = true; }
+    }
+    if (ch) this.setState({p});
+    this.iv = setInterval(() => this.tick(), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  push(ev, v, extra) { (window.dataLayer = window.dataLayer || []).push(Object.assign({event:ev, variant:'1'+v, page:'vsl'}, extra||{})); }
+  persist(v, how) {
+    try { localStorage.setItem('sg_vsl_revealed_1'+v, '1'); } catch(e) {}
+    this.push('vsl_cta_reveal', v, {method:how});
+  }
+  tick() {
+    const rs = this.props.revealSeconds ?? 8;
+    const p = {...this.state.p}; let ch = false;
+    for (const v of ['a','b','c']) {
+      const s = p[v];
+      if (s.on && s.t < 432) {
+        p[v] = {...s, t:s.t+1}; ch = true;
+        if (!p[v].rev && p[v].t >= rs) { p[v] = {...p[v], rev:true}; this.persist(v,'timer'); }
+        if (p[v].t >= 432) p[v] = {...p[v], on:false};
+      }
+    }
+    if (ch) this.setState({p});
+  }
+  toggle(v) {
+    const s = this.state.p[v];
+    if (!s.on) this.push('vsl_play', v);
+    this.setState({p:{...this.state.p, [v]:{...s, on:!s.on}}});
+  }
+  skip(v) {
+    const s = this.state.p[v];
+    if (!s.rev) { this.setState({p:{...this.state.p, [v]:{...s, rev:true}}}); this.persist(v,'skip'); }
+  }
+  fmt(t) { return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0'); }
+  renderVals() {
+    const o = {};
+    for (const v of ['a','b','c']) {
+      const s = this.state.p[v];
+      o[v+'On'] = s.on; o[v+'Off'] = !s.on;
+      o[v+'Rev'] = s.rev; o[v+'Wait'] = !s.rev;
+      o[v+'Clock'] = this.fmt(s.t);
+      o[v+'ProgW'] = Math.min(100, s.t/432*100).toFixed(2) + '%';
+      o[v+'Play'] = () => this.toggle(v);
+      o[v+'Skip'] = () => this.skip(v);
+      o[v+'Cta'] = () => this.push('vsl_cta_click', v);
+    }
+    o.revealAt = this.fmt(this.props.revealSeconds ?? 8);
+    return o;
+  }
+}
+</script>
+</body>
+</html>
