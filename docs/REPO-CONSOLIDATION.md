@@ -23,3 +23,5 @@ Production was on **prospecting-hub**. Point the `serviceghost.ai` Vercel projec
 ## Archives
 
 After cutover: GitHub-archive `prospecting-hub`, `service-ghost`, and the empty `prospecting` stub.
+
+See also: [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md).
