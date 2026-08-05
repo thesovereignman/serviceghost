@@ -31,7 +31,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env
+.env.local
+.env.*.local
 
 # vercel
 .vercel
@@ -52,3 +54,4 @@ docs/omega-sync/
 research/content/reel-outlier-research/runs/
 .DS_Store
 *.pem
+!.env.example
