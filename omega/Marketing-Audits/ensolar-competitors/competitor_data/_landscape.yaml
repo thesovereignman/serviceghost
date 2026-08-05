@@ -1,0 +1,41 @@
+# Category / adjacent competitors (lighter profiles)
+# Last researched: 2026-07-30
+
+national_and_door_knock:
+  - name: Sunrun
+    type: national
+    why_compare: "Brand search + 'Sunrun alternative Tampa' intent; financing brand recognition"
+    ensolar_angle: "Local licensed crew vs national sales/install network; show price transparency"
+  - name: Momentum Solar
+    type: regional/national sales-heavy
+    why_compare: "High awareness; mixed review reputation; door-to-door adjacency"
+    ensolar_angle: "Anti-pressure / direct price narrative"
+  - name: Palmetto Energy
+    type: marketplace / national footprint
+    why_compare: "Tops EnergySage Tampa lists; Elite+ presence"
+    ensolar_angle: "Local accountability + roofing/GC; don't claim EnergySage rank you don't have"
+  - name: Tesla Energy (Central Florida)
+    type: brand / equipment-led
+    why_compare: "Battery and brand shoppers"
+    ensolar_angle: "Contractor who can integrate equipment + roof/electrical; generator-ready alternative to battery"
+
+solar_plus_roofing_peers:
+  - name: Fused Solar and Roofing (Fuze Inc)
+    why_compare: "Same solar+roof category; EnergySage presence"
+    ensolar_angle: "Licenses + direct pricing + bilingual + metered fleet"
+  - name: Solaria Solar and Roofing (local — not Solaria Energía EU)
+    why_compare: "Appears in AI Tampa solar recommendation lists"
+    note: "Confirm exact legal name/URL before publishing a vs page"
+
+other_locals:
+  - name: Energy Harbor / Energy Harbor X
+    website: https://energyharborx.com/
+    notes: "Smart home energy / battery narrative; lower review count (~50–60)"
+  - name: SolarWise Energy Solutions
+    website: https://solarwiseenergy.com/
+    notes: "Statewide electrical/solar; NABCEP messaging"
+  - name: Freedom Power
+    notes: "Appears in Tampa directories; mid review volume"
+  - name: Flo Energy
+    website: https://floenergy.solar/
+    notes: "Tampa/Clearwater; ~400+ Google reviews claimed in directories"

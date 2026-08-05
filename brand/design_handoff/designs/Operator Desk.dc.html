@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+  body{margin:0;background:oklch(90% 0.012 90);font-family:'Untitled Sans',system-ui,sans-serif;color:oklch(22% 0.045 290);-webkit-font-smoothing:antialiased}
+  a{color:oklch(22% 0.045 290);text-decoration:none}
+  a:hover{color:oklch(46% 0.15 25)}
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:oklch(95.5% 0.018 90); display:flex; flex-direction:column">
+
+  <div data-screen-label="Chrome" style="padding:0 clamp(14px,2.2vw,20px); min-height:52px; box-sizing:border-box; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); display:flex; align-items:center; justify-content:space-between; column-gap:16px; row-gap:6px; flex-wrap:wrap; flex:none">
+    <div style="display:flex; align-items:center; gap:9px">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" style="width:19px; height:19px; flex:none"><path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="oklch(95.5% 0.018 90)" stroke-width="1.5"></path><path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="oklch(95.5% 0.018 90)" stroke-width="1.7" stroke-linecap="round"></path></svg>
+      <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase">Ops &middot; the desk</span>
+    </div>
+    <div style="display:flex; align-items:center; column-gap:14px; row-gap:6px; flex-wrap:wrap; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px">
+      <span style="opacity:.7; white-space:nowrap">{{ waitingLabel }}</span>
+      <span style="{{ ageStyle }}">{{ ageLabel }}</span>
+      <sc-if value="{{ redacted }}" hint-placeholder-val="{{ false }}"><span style="border:1px solid oklch(95.5% 0.018 90 / .45); padding:3px 7px; letter-spacing:0.08em; text-transform:uppercase; font-size:9.5px; white-space:nowrap">Redacted</span></sc-if>
+      <span style="opacity:.7; white-space:nowrap">{{ operator }}</span>
+    </div>
+  </div>
+
+  <div data-screen-label="Queue strip" style="flex:none; border-bottom:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90)">
+    <div onClick="{{ toggleRail }}" style="min-height:44px; box-sizing:border-box; padding:0 clamp(14px,2.2vw,20px); display:flex; align-items:center; justify-content:space-between; column-gap:14px; row-gap:4px; flex-wrap:wrap; cursor:pointer; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">
+      <span style="letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap">{{ railHeading }}</span>
+      <span style="white-space:nowrap">{{ railHint }}</span>
+    </div>
+
+    <sc-if value="{{ railOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; gap:10px; overflow-x:auto; padding:0 clamp(14px,2.2vw,20px) 14px">
+        <sc-for list="{{ queue }}" as="row" hint-placeholder-count="4">
+          <div style="{{ row.cardStyle }}">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px">
+              <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12.5px; font-weight:500">{{ row.name }}</span>
+              <span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(44% 0.025 300)">{{ row.age }}</span>
+            </div>
+            <div style="font-size:12.5px; color:oklch(44% 0.025 300); margin-top:4px">{{ row.detail }}</div>
+            <div style="{{ row.actionStyle }}">{{ row.action }}</div>
+          </div>
+        </sc-for>
+        <div style="flex:0 0 168px; box-sizing:border-box; border:1.5px solid oklch(77% 0.007 54); padding:12px 13px; display:flex; flex-direction:column; justify-content:space-between">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; line-height:1.6; color:oklch(44% 0.025 300)">4 more waiting<br>2 still scanning</div>
+          <div style="display:flex; align-items:center; justify-content:center; min-height:44px; box-sizing:border-box; margin-top:10px; border:1.5px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase">Show all</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div data-screen-label="Assessment header" style="flex:none; padding:clamp(14px,2vw,18px) clamp(14px,2.2vw,20px) 12px; border-bottom:1px solid oklch(77% 0.007 54); display:flex; justify-content:space-between; align-items:flex-start; column-gap:18px; row-gap:12px; flex-wrap:wrap">
+    <div style="flex:1 1 300px; min-width:0">
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(21px,2.4vw,26px); line-height:1.12; letter-spacing:-0.01em">{{ subjectName }}</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; line-height:1.6; color:oklch(44% 0.025 300); margin-top:5px">{{ subjectMeta }}</div>
+    </div>
+    <div style="flex:0 0 auto; display:flex; gap:1.5px; background:oklch(22% 0.045 290); border:1.5px solid oklch(22% 0.045 290)">
+      <div style="background:oklch(98% 0.01 90); padding:8px 13px; text-align:center"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5px; letter-spacing:0.09em; text-transform:uppercase; color:oklch(44% 0.025 300)">Kept</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; line-height:1.2">3</div></div>
+      <div style="background:oklch(98% 0.01 90); padding:8px 13px; text-align:center"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5px; letter-spacing:0.09em; text-transform:uppercase; color:oklch(44% 0.025 300)">Dropped</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; line-height:1.2">0</div></div>
+      <div style="background:oklch(98% 0.01 90); padding:8px 13px; text-align:center"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5px; letter-spacing:0.09em; text-transform:uppercase; color:oklch(44% 0.025 300)">Left</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; line-height:1.2">5</div></div>
+    </div>
+  </div>
+
+  <div style="flex:none; padding:12px clamp(14px,2.2vw,20px) 0">
+    <div style="display:flex; gap:2px">
+      <sc-for list="{{ ticks }}" as="tick" hint-placeholder-count="9">
+        <div style="{{ tick.style }}"></div>
+      </sc-for>
+    </div>
+    <div style="padding-top:7px; display:flex; justify-content:space-between; column-gap:14px; row-gap:4px; flex-wrap:wrap; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.09em; text-transform:uppercase; color:oklch(44% 0.025 300)">
+      <span>Candidate 4 of 9 &middot; on the bench</span>
+      <span>Hours disagree with the Google listing</span>
+    </div>
+  </div>
+
+  <div data-screen-label="Bench" style="flex:1 1 auto; min-height:0; padding:12px clamp(14px,2.2vw,20px) 0">
+    <div style="border:1.5px solid oklch(22% 0.045 290); background:oklch(95.5% 0.018 90)">
+
+      <div style="padding:11px 15px; border-bottom:1px solid oklch(77% 0.007 54); background:oklch(98% 0.01 90); display:flex; align-items:baseline; justify-content:space-between; column-gap:14px; row-gap:6px; flex-wrap:wrap; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">
+        <span style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap">{{ signalHeading }}</span>
+        <span style="white-space:nowrap">Site: <span style="color:oklch(22% 0.045 290)">Saturday closed</span></span>
+        <span style="white-space:nowrap">Google: <span style="color:oklch(22% 0.045 290)">Saturday 9&ndash;1</span></span>
+        <span style="white-space:nowrap">{{ provenanceLabel }} <span style="color:oklch(22% 0.045 290)">{{ provenanceValue }}</span></span>
+        <span style="white-space:nowrap">Seen: <span style="color:oklch(22% 0.045 290)">footer, contact, GBP</span></span>
+        <span style="white-space:nowrap">Open page <span style="color:oklch(22% 0.045 290)">O</span> &middot; listing <span style="color:oklch(22% 0.045 290)">L</span></span>
+      </div>
+
+      <sc-if value="{{ automated }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:15px; border-bottom:1px solid oklch(77% 0.007 54); background:oklch(90% 0.012 90)">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:9px">
+            <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Machine draft</span>
+            <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; color:oklch(44% 0.025 300)">32 words &middot; reads like software</span>
+          </div>
+          <div style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); text-wrap:pretty">Your Saturday hours are inconsistent across platforms. The website indicates closed while the Google Business Profile indicates 9am&ndash;1pm. We recommend synchronising these.</div>
+        </div>
+      </sc-if>
+
+      <div style="padding:clamp(14px,1.8vw,18px)">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; column-gap:12px; row-gap:6px; flex-wrap:wrap; margin-bottom:10px">
+          <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">What she'll read</span>
+          <span style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; color:oklch(44% 0.025 300)">{{ wordCount }}</span>
+        </div>
+        <div style="background:oklch(98% 0.01 90); border:1.5px solid oklch(22% 0.045 290); padding:clamp(14px,1.6vw,17px); font-size:clamp(15px,1.35vw,16px); line-height:1.6; min-height:132px; box-sizing:border-box; text-wrap:pretty">Google says you open Saturday at 9. Your site says you're closed. One of them is turning people away.<span style="opacity:.45">|</span></div>
+        <div style="margin-top:9px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.5; color:oklch(44% 0.025 300)">{{ editorNote }}</div>
+
+        <div style="margin-top:14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">{{ severityHeading }}</div>
+        <div style="display:flex; gap:8px; max-width:340px">
+          <span style="flex:1; display:flex; align-items:center; justify-content:center; min-height:44px; box-sizing:border-box; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:10px 8px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase">Severe</span>
+          <span style="flex:1; display:flex; align-items:center; justify-content:center; min-height:44px; box-sizing:border-box; border:1.5px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300); padding:10px 8px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase">Minor</span>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid oklch(77% 0.007 54); background:oklch(98% 0.01 90); padding:12px 15px; display:flex; align-items:center; column-gap:10px; row-gap:9px; flex-wrap:wrap">
+        <span style="{{ benchCtaStyle }}">Keep mine &middot; next of 5</span>
+        <sc-if value="{{ automated }}" hint-placeholder-val="{{ false }}"><span style="flex:0 1 auto; display:flex; align-items:center; justify-content:center; min-height:48px; box-sizing:border-box; border:1.5px solid oklch(22% 0.045 290); padding:10px 14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap">Keep draft</span></sc-if>
+        <span style="flex:0 1 auto; display:flex; align-items:center; justify-content:center; min-height:48px; box-sizing:border-box; border:1.5px solid oklch(77% 0.007 54); color:oklch(44% 0.025 300); padding:10px 14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap">Drop it</span>
+        <span style="flex:1 1 auto; min-width:0; text-align:right; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; line-height:1.45; color:oklch(44% 0.025 300)">Logged against the signal that produced it</span>
+      </div>
+    </div>
+  </div>
+
+  <div data-screen-label="Kept and ranked" style="flex:none; padding:clamp(14px,2vw,18px) clamp(14px,2.2vw,20px) 0">
+    <div style="display:flex; align-items:center; justify-content:space-between; column-gap:14px; row-gap:8px; flex-wrap:wrap; margin-bottom:2px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300)">Kept so far &middot; drag to rank &middot; top three go in the email</div>
+      <div style="display:flex; align-items:center; min-height:44px; box-sizing:border-box; padding:0 12px; border:1.5px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10.5px; color:oklch(44% 0.025 300)">+ Add finding</div>
+    </div>
+    <sc-for list="{{ kept }}" as="item" hint-placeholder-count="3">
+      <div style="display:flex; gap:11px; align-items:flex-start; padding:11px 0; border-top:1px solid oklch(77% 0.007 54)">
+        <span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:oklch(44% 0.025 300); padding-top:2px">&#8942;{{ item.rank }}</span>
+        <span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5px; letter-spacing:0.09em; text-transform:uppercase; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:3px 7px; margin-top:1px">{{ item.severity }}</span>
+        <span style="flex:1 1 auto; min-width:0; font-size:14px; line-height:1.5">{{ item.text }}</span>
+      </div>
+    </sc-for>
+    <div style="border-top:1px solid oklch(77% 0.007 54); padding:11px 0 0; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; line-height:1.55; color:oklch(44% 0.025 300)">Five undecided candidates below the line &mdash; they cannot be ranked until they are kept.</div>
+  </div>
+
+  <div data-screen-label="Before you send" style="flex:none; margin-top:clamp(14px,2vw,18px); border-top:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90); padding:clamp(14px,2vw,18px) clamp(14px,2.2vw,20px)">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(clamp(48%, calc((880px - 100vw) * 999), 100%), 1fr)); column-gap:20px; row-gap:16px">
+      <div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:9px">Checked for you</div>
+        <div style="display:flex; gap:11px; padding:8px 0; border-top:1px solid oklch(77% 0.007 54); font-size:13.5px; line-height:1.45; color:oklch(44% 0.025 300)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; width:15px; color:oklch(22% 0.045 290)">&#10003;</span><span>Counts reconcile with what's kept</span></div>
+        <div style="display:flex; gap:11px; padding:8px 0; border-top:1px solid oklch(77% 0.007 54); font-size:13.5px; line-height:1.45; color:oklch(44% 0.025 300)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; width:15px; color:oklch(22% 0.045 290)">&#10003;</span><span>No invented metric, no invented benchmark</span></div>
+        <div style="display:flex; gap:11px; padding:8px 0; border-top:1px solid oklch(77% 0.007 54); font-size:13.5px; line-height:1.45; color:oklch(44% 0.025 300)"><span style="flex:none; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; width:15px; color:{{ decidedTickColor }}">{{ decidedTick }}</span><span>{{ decidedLabel }}</span></div>
+        <div style="display:flex; gap:13px; align-items:center; min-height:52px; box-sizing:border-box; margin-top:12px; border:1.5px solid oklch(22% 0.045 290); background:oklch(95.5% 0.018 90); padding:12px 14px">
+          <span style="flex:none; width:22px; height:22px; box-sizing:border-box; border:1.5px solid oklch(22% 0.045 290); background:oklch(98% 0.01 90)"></span>
+          <span style="flex:1 1 auto; min-width:0; font-size:14px; line-height:1.45; text-wrap:pretty">I read the opening line out loud. It sounds like a person.</span>
+        </div>
+      </div>
+      <div>
+        <div style="border:1.5px solid oklch(22% 0.045 290); background:oklch(95.5% 0.018 90); padding:14px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">The email, as she'll get it</div>
+          <div style="font-family:'Instrument Serif',Georgia,serif; font-size:19px; line-height:1.2; margin-bottom:7px">Nine things, ranked. Three of them matter.</div>
+          <div style="font-size:13.5px; line-height:1.5; color:oklch(44% 0.025 300); text-wrap:pretty">Marlene &mdash; the scan finished at 11:04 and I read it myself before sending&hellip;</div>
+          <div style="margin-top:11px; border-top:1px solid oklch(77% 0.007 54); display:flex; align-items:center; min-height:44px; box-sizing:border-box; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase">Open the proof sheet &rarr;</div>
+        </div>
+        <div style="border-left:2px solid oklch(22% 0.045 290); padding-left:13px; margin-top:14px; font-size:13px; line-height:1.55; color:oklch(44% 0.025 300); text-wrap:pretty">Your name prints in the footer of what she receives. That signature is the product &mdash; don't sign anything you skimmed.</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; column-gap:12px; row-gap:9px; flex-wrap:wrap; margin-top:16px; border-top:1px solid oklch(77% 0.007 54); padding-top:16px">
+      <span style="{{ sendStyle }}">{{ sendLabel }}</span>
+      <span style="flex:0 1 auto; display:flex; align-items:center; min-height:44px; box-sizing:border-box; padding:0 10px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300)">Back to queue without sending</span>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;mode&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;concierge&quot;, &quot;automated&quot;], &quot;default&quot;: &quot;concierge&quot;, &quot;tsType&quot;: &quot;'concierge' | 'automated'&quot;, &quot;section&quot;: &quot;Delivery mechanism&quot; },
+  &quot;queueState&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;ok&quot;, &quot;at-risk&quot;], &quot;default&quot;: &quot;ok&quot;, &quot;tsType&quot;: &quot;'ok' | 'at-risk'&quot;, &quot;section&quot;: &quot;Operator state&quot; },
+  &quot;sendUnlocked&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Operator state&quot; },
+  &quot;redactQueue&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Operator state&quot; }
+}">
+class Component extends DCLogic {
+  state = { railOpen: false };
+
+  renderVals() {
+    const p = this.props;
+    const auto = (p.mode ?? 'concierge') === 'automated';
+    const risk = (p.queueState ?? 'ok') === 'at-risk';
+    const sendOn = p.sendUnlocked ?? false;
+    const hide = p.redactQueue ?? false;
+    const railOpen = this.state.railOpen;
+
+    const mono = "'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace";
+    const ink = 'oklch(22% 0.045 290)';
+    const madder = 'oklch(46% 0.15 25)';
+    const paper = 'oklch(95.5% 0.018 90)';
+    const rule = 'oklch(77% 0.007 54)';
+    const muted = 'oklch(44% 0.025 300)';
+
+    const rows = [
+      { real: 'bayridgehvac.com', safe: 'Dental &middot; M.G.', age: '14h', detail: '4 of 9 decided', current: true },
+      { real: 'stannsroofing.jm', safe: 'Roofing &middot; D.B.', age: '9h', detail: '12 candidates', current: false },
+      { real: 'islandvetclinic.com', safe: 'Vet &middot; A.C.', age: '6h', detail: '7 candidates', current: false }
+    ];
+
+    return {
+      operator: 'Jason',
+      waitingLabel: '7 waiting',
+      ageLabel: risk ? 'Oldest 17h 05m · 24h at risk' : 'Oldest 14h 20m',
+      ageStyle: risk
+        ? `background:${madder}; padding:4px 8px; white-space:nowrap`
+        : 'opacity:.7; white-space:nowrap',
+      redacted: hide,
+      automated: auto,
+
+      railOpen,
+      // The chrome already carries count and oldest age. Collapsed, the strip's job is
+      // the one thing it doesn't: what you'd pick up next.
+      railHeading: railOpen
+        ? 'Awaiting review · oldest first'
+        : `Queue · next up ${hide ? 'Roofing · D.B.' : 'stannsroofing.jm'} · 9h`,
+      railHint: railOpen ? 'Collapse' : 'Expand',
+      toggleRail: () => this.setState(s => ({ railOpen: !s.railOpen })),
+
+      queue: rows.map(r => ({
+        name: hide ? r.safe : r.real,
+        age: r.age,
+        detail: r.detail,
+        cardStyle: `flex:0 0 216px; box-sizing:border-box; padding:12px 13px; border:1.5px solid ${r.current ? ink : rule}; background:${r.current ? paper : 'transparent'}`,
+        action: r.current ? 'On the bench' : 'Open',
+        // "On the bench" is a state label, not an action — ink fill, never madder.
+        actionStyle: `display:flex; align-items:center; justify-content:center; min-height:44px; box-sizing:border-box; margin-top:10px; font-family:${mono}; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; ` +
+          (r.current
+            ? `background:${ink}; color:${paper}`
+            : `border:1.5px solid ${ink}`)
+      })),
+
+      subjectName: hide ? 'Dental practice · M.G.' : 'bayridgehvac.com',
+      subjectMeta: hide
+        ? 'Requested 21:04 yesterday · scan finished 11:04'
+        : 'Mike Rivera · requested 21:04 yesterday · scan finished 11:04',
+
+      // Madder is never on a status indicator — decided candidates and the one on
+      // the bench are both ink; only the undecided remainder is rule grey.
+      ticks: [0,1,2,3,4,5,6,7,8].map(i => ({
+        style: `flex:1; height:5px; background:${i <= 3 ? ink : rule}`
+      })),
+
+      signalHeading: auto ? 'The signal' : 'What the scan found',
+      provenanceLabel: auto ? 'Confidence' : 'Found by',
+      provenanceValue: auto ? 'high' : 'Jason',
+      wordCount: auto ? '21 words · 32 to start' : '21 words · written by you',
+      editorNote: auto
+        ? 'Opened pre-filled with the draft — you never start on a blank box.'
+        : 'No draft. Scans are produced by hand while the scanner is being built — write it from the signal.',
+      severityHeading: auto ? 'Severity · pre-set from confidence' : 'Severity · your call',
+
+      // Exactly one madder CTA per screen: the bench owns it while candidates are
+      // open, the send owns it once they are all decided.
+      benchCtaStyle: `flex:1 1 190px; display:flex; align-items:center; justify-content:center; min-height:48px; box-sizing:border-box; padding:10px 14px; font-family:${mono}; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap; color:${paper}; background:${sendOn ? ink : madder}`,
+
+      kept: [
+        { rank: 1, severity: 'Severe', text: 'Nine-field booking form asks for insurance details before it asks for a name' },
+        { rank: 2, severity: 'Severe', text: 'No page for any treatment you sell' },
+        { rank: 3, severity: 'Severe', text: 'No follow-up after an enquiry, ever' }
+      ],
+
+      decidedTick: sendOn ? '\u2713' : '\u25A1',
+      decidedTickColor: sendOn ? ink : muted,
+      decidedLabel: sendOn ? 'All nine candidates decided' : '4 of 9 candidates decided — 5 still open',
+
+      sendLabel: sendOn ? 'Send to Marlene' : 'Decide the last 5 →',
+      sendStyle: `flex:1 1 220px; display:flex; align-items:center; justify-content:center; min-height:56px; box-sizing:border-box; padding:0 14px; font-family:${mono}; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:${paper}; background:${sendOn ? madder : ink}`
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+
+  body { margin:0; background:oklch(90% 0.012 90); color:oklch(22% 0.045 290); -webkit-font-smoothing:antialiased; }
+  a { color:oklch(22% 0.045 290); text-decoration:none; }
+  a:hover { color:oklch(46% 0.15 25); }
+</style>
+</helmet>
+
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" hint-size="100%,100%">
+
+<div slot="header" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-bottom:8px; border-bottom:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; letter-spacing:0.06em; text-transform:uppercase; color:oklch(44% 0.025 300)">
+  <span>Service Ghost · Video sales letter</span>
+  <span>Shooting script v1 · 07:12</span>
+</div>
+
+<div slot="footer" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-top:8px; border-top:1px solid oklch(77% 0.007 54); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; color:oklch(44% 0.025 300)">
+  <span>Figures are the client's own, quoted with permission.</span>
+  <span>Internal draft</span>
+</div>
+
+<div style="font-family:'Untitled Sans',system-ui,sans-serif; color:oklch(22% 0.045 290); font-size:12pt; line-height:1.6">
+
+  <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:14px">The film · 07:12 · one take, one offer</div>
+  <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:32pt; line-height:1.05; letter-spacing:-0.02em; margin:0 0 14px; max-width:18ch; text-wrap:balance">Put $1 in. Take $2 out.</h1>
+  <p style="font-size:12pt; line-height:1.55; color:oklch(44% 0.025 300); margin:0 0 22px; max-width:60ch; text-wrap:pretty">The film that sits on the VSL page. It sells one thing — the free assessment — and it earns that ask by showing the mechanism first and naming what we won't claim second.</p>
+
+  <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:hidden; border:1.5px solid oklch(22% 0.045 290); margin-bottom:12px">
+    <div style="min-width:0; padding:12px 14px; border-left:1px solid oklch(77% 0.007 54); border-top:1px solid oklch(77% 0.007 54); margin-left:-1px; margin-top:-1px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:5px">Runtime</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13pt">07:12</div></div>
+    <div style="min-width:0; padding:12px 14px; border-left:1px solid oklch(77% 0.007 54); border-top:1px solid oklch(77% 0.007 54); margin-left:-1px; margin-top:-1px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:5px">Offer lands</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13pt; color:oklch(46% 0.15 25)">02:30</div></div>
+    <div style="min-width:0; padding:12px 14px; border-left:1px solid oklch(77% 0.007 54); border-top:1px solid oklch(77% 0.007 54); margin-left:-1px; margin-top:-1px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:5px">Word count</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13pt">≈1,050</div></div>
+    <div style="min-width:0; padding:12px 14px; border-left:1px solid oklch(77% 0.007 54); border-top:1px solid oklch(77% 0.007 54); margin-left:-1px; margin-top:-1px"><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:5px">Frame</div><div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13pt">16:9 · 1080p</div></div>
+  </div>
+  <p style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300); margin:0 0 30px">Read at ≈145 words per minute — plain-spoken, unhurried. Every timecode below is a target, not a cut point. <sc-if value="{{ pFounder }}" hint-placeholder-val="{{ true }}">Presenter: founder on camera.</sc-if><sc-if value="{{ pAvatar }}">Presenter: AI avatar (HeyGen), custom twin.</sc-if><sc-if value="{{ pVo }}">Presenter: voiceover over B-roll and overlays, no face.</sc-if></p>
+
+  <div style="background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:8px 14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0">00:00 — Chapter 1 · The second job</div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">00:00</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">It's Sunday night. The work is done, the van's packed for Monday, and you're sitting with your phone trying to think of something to post.</p>
+      <p style="margin:0 0 6px">That's the job nobody warned you about. You built this business on the work itself — and for a while, word of mouth carried the rest. Then it stopped carrying it.</p>
+      <p style="margin:0">Marketing is the second job you never hired for. And it waits for you every night, after the first one ends.</p>
+      <sc-if value="{{ dir }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Cold open on the face — no logo, no music sting. Room tone only. Hold the frame still; the stillness is the brand. Mark appears at 00:18, small, bottom left, and stays.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">00:35</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">So here's what this is. Seven minutes, one mechanism, and a free thing at the end you can take or leave.</p>
+      <p style="margin:0 0 6px">The mechanism is this: every dollar you put into marketing should come home with another one. One in, two out. That's not a promise — I'll come back to why. It's the standard we hold the work to.</p>
+      <p style="margin:0">And for most service businesses, getting there doesn't need more money. It needs the audience you already have, worked properly.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">On “one in, two out”: cut to the ledger card — two mono rows, IN $1.00 / OUT $2.00, madder on the OUT figure only. Built as an overlay, not generated. Hold 4s, cut back to face.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:8px 14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; letter-spacing:0.12em; text-transform:uppercase; margin-top:22px">01:04 — Chapter 2 · Three levers, no new spend</div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">01:04</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">Last year we worked with one business. Grow Moringa. Good product, sold well at market stalls, badly online.</p>
+      <p style="margin:0 0 6px">Here's what we found. Two thousand one hundred email addresses, collected over four years. Eleven emails ever sent to them. A social account posting product photos with no offer.</p>
+      <p style="margin:0 0 6px">Nothing was broken. Things were just sitting there.</p>
+      <p style="margin:0">So we pulled three levers, and added no new spend. Email — a weekly letter in his voice, and a five-message welcome for anyone new. SMS — restock and delivery-day messages only, nothing promotional. And video letters, like this one, scripted from his own words. One a fortnight, to the channels he already had.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">B-roll: Kendrick at the packing table, documentary, no stock smiles. Ink scrim over footage. On “2,100 / eleven” a two-row overlay — the disparity is the whole point, let it sit. On the three levers, three rules build in sequence, one line each, no icons.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">02:00</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">Over the year, Kendrick says his annual revenue tripled. No new hires. No ad budget added. He still runs no ads today.</p>
+      <p style="margin:0">He'll tell you most of it came from the welcome sequence and the restock texts — the two cheapest things on the list.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Figures card: 3× / $0 / 0, mono, madder on 3× only. Mono caption underneath, on screen the whole time the numbers are: “Grow Moringa, Jan–Dec 2025. The client's own figures, quoted with permission.” Non-negotiable — the caption ships with the number.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="background:oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); padding:8px 14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; letter-spacing:0.12em; text-transform:uppercase; margin-top:22px">02:30 — Chapter 3 · The offer — page CTA unlocks here</div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">02:30</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">Which brings me to the only thing I want from you today. Send me your website address. That's it.</p>
+      <p style="margin:0 0 6px">The desk reads your site and your channels and sends back what's leaking — the gaps, the stale content, the places people try to reach you and can't, the review signals nobody's answering. Then it names the three highest-leverage fixes, ranked.</p>
+      <p style="margin:0">A person reads it before it goes out. It comes back within a day. It's free. There's no call, and there's nothing to cancel.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Straight to camera, no overlay for the first sentence. Then a single madder-bordered card: the assessment, three bullets, nothing else. This is the beat the page listens for — set the VSL page's reveal to 150s so the CTA appears under the film exactly here.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">03:10</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">People ask why we'd do that for nothing. Two reasons, both selfish.</p>
+      <p style="margin:0 0 6px">First, it's the fastest way to show you we can read a business properly — which is most of what you'd be buying.</p>
+      <p style="margin:0">Second, sometimes the honest answer is: you don't need us yet, go and do these two things yourself. I'd rather find that out in a day than three weeks into a build.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Face only. No overlay for the full 35s — the candour is the visual. Resist the urge to put a number on “sometimes”; we don't publish metrics we haven't measured.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">03:45</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">And if you do want us after that, I'll say the prices out loud now so you're not sitting here waiting for them.</p>
+      <p style="margin:0 0 6px">Job Capture Launch is four thousand nine hundred and ninety-seven dollars. One payment, about three weeks. We align the voice, build the capture points, write the email and SMS follow-up, and hand you the keys.</p>
+      <p style="margin:0 0 6px">Ghost Agent keeps it running after that. Nine ninety-seven to set up, then four ninety-seven a month. It ships work every week and reports on Monday. Cancel any month.</p>
+      <p style="margin:0">Your ad budget, if you have one, stays yours. We don't touch it.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Price plate, mono, tabular figures, ink on paper. Two rows only. Prices are named plainly and never dressed up — no strikethroughs, no “normally”, no countdown. Verify against the pricing page before the shoot.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">04:32</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">Now — what I won't tell you.</p>
+      <p style="margin:0 0 6px">I won't tell you you'll get 3×. That's one business, in one category, with a list already built. Nobody can honestly promise you revenue before looking at your site.</p>
+      <p style="margin:0 0 6px">I won't tell you we caused all of it. Kendrick opened two new stockists that year, on his own.</p>
+      <p style="margin:0">And I won't tell you we have a shelf of case studies. We have one. When we have more, we'll publish those too.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Three rules on paper, each line struck through as it's said — the only motion flourish in the film. Earn it here; this beat is the one that buys the click.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">05:10</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">The other thing people ask: what do I lose control of?</p>
+      <p style="margin:0 0 6px">Nothing you don't choose. The desk drafts; you approve before anything ships. It writes in your voice — learned from how your own customers describe you, not from a template.</p>
+      <p style="margin:0">And it's opt-in only. The ghost never emails anyone who didn't ask.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Screen capture of a real draft awaiting approval, ink-scrimmed. Show the Approve control, don't narrate it.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); padding:8px 14px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; letter-spacing:0.12em; text-transform:uppercase; margin-top:22px">05:48 — Chapter 4 · The Monday ledger</div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">05:48</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">Here's what living with it actually looks like.</p>
+      <p style="margin:0 0 6px">Monday morning, one email. What went out last week. What came back — replies, bookings, new subscribers. What's queued for this week, waiting on your yes.</p>
+      <p style="margin:0 0 6px">That's the whole ritual. Minutes, not meetings. No decks, no account manager, no standing call.</p>
+      <p style="margin:0">It's called a ledger because it shows both columns. What went in, and what came out. If a month is thin, you'll see it there before I have to tell you.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Real Monday review email on screen, scrolled slowly, one pass. Label it “Sample content — the canonical desk set” in mono, top right, for the whole beat.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">06:25</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px">So. One dollar in, two dollars out — that's the standard, and Monday is how you check it.</p>
+      <p style="margin:0 0 6px">If you want to know which of your levers is the cheap one, send your URL. The assessment is free, it's back within a day, and nobody will call you.</p>
+      <p style="margin:0">And if you never buy anything from us, you'll still have a list of what's leaking. That's a fair trade for seven minutes.</p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:10px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">Back to the face, wider than the open. Last line delivered without an overlay competing with it.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:16px; padding:16px 0; border-bottom:1px solid oklch(77% 0.007 54)">
+    <div style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; color:oklch(44% 0.025 300)">07:00</div>
+    <div style="flex:1 1 auto; min-width:0">
+      <p style="margin:0 0 6px; color:oklch(44% 0.025 300)"><em>Silent. 12 seconds.</em></p>
+      <sc-if value="{{ dir }}">
+        <div style="margin-top:4px; padding-left:12px; border-left:1.5px solid oklch(46% 0.15 25); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10pt; line-height:1.7; color:oklch(44% 0.025 300)">End card on ink: mark, wordmark, one madder CTA — “Get my free assessment” — and the URL. Nothing else. No music resolve, no social row. Card burns in and holds to 07:12.</div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{ notes }}" hint-placeholder-val="{{ true }}">
+  <div style="margin-top:34px; padding-top:22px; border-top:1.5px solid oklch(22% 0.045 290)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Production notes</div>
+
+    <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:19pt; line-height:1.15; margin:0 0 10px">How to shoot it</h2>
+    <sc-if value="{{ pFounder }}" hint-placeholder-val="{{ true }}">
+      <p style="margin:0 0 14px; max-width:64ch; text-wrap:pretty">Founder on camera, single lens, one room, natural light. The case study contains the argument for this: the videos that worked for Kendrick were the ones where he talked. A face selling a service business beats a polished avatar, and an assessment offer only lands from someone willing to be seen making it. Overlays and cards are built programmatically (Hyperframes or Remotion) from the brand tokens rather than designed per shot — the same file renders the social cutdowns later.</p>
+    </sc-if>
+    <sc-if value="{{ pAvatar }}">
+      <p style="margin:0 0 14px; max-width:64ch; text-wrap:pretty">AI avatar (HeyGen custom twin) delivering the script, with programmatic overlays built in Hyperframes or Remotion. Viable for the multilingual and personalised variants, but weaker on the 03:10 and 04:32 beats, which trade entirely on candour. If this route is taken, shoot 00:00–00:35 with the real founder and hand the rest to the avatar.</p>
+    </sc-if>
+    <sc-if value="{{ pVo }}">
+      <p style="margin:0 0 14px; max-width:64ch; text-wrap:pretty">Voiceover over B-roll and programmatic overlays, no presenter on screen. Cheapest to revise and easiest to localise, but the “what I won't tell you” beat loses most of its force without a face. If this route is taken, lengthen the Kendrick B-roll and shorten 04:32.</p>
+    </sc-if>
+
+    <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:19pt; line-height:1.15; margin:0 0 10px">Claim discipline</h2>
+    <div style="border:1.5px solid oklch(77% 0.007 54); margin-bottom:18px">
+      <div style="display:flex; gap:14px; padding:11px 14px; border-bottom:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 84px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300)">Attribute</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Every appearance of 3× / $0 / 0 carries the source caption on screen, not just in the voiceover.</span></div>
+      <div style="display:flex; gap:14px; padding:11px 14px; border-bottom:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 84px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300)">Never</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">No invented statistic, no placeholder trend line, no “clients see…”. One client is one client.</span></div>
+      <div style="display:flex; gap:14px; padding:11px 14px; border-bottom:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 84px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300)">Label</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Any illustrative screen — desk, ledger, campaign list — carries “Sample content” in mono above it.</span></div>
+      <div style="display:flex; gap:14px; padding:11px 14px"><span style="flex:0 0 84px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9pt; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300)">Language</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Banned in VO and on screen: supercharge, unlock, revolutionary, game-changing, effortless, 10x.</span></div>
+    </div>
+
+    <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:19pt; line-height:1.15; margin:0 0 10px">Shot list to capture</h2>
+    <div style="margin-bottom:18px">
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(44% 0.025 300)">A-roll</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Full read, two takes, wide and tight. The wide is the open and the close.</span></div>
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(44% 0.025 300)">B-roll</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Kendrick at the packing table — needed for 01:04 and 02:00. Requires his permission on camera as well as on the figures.</span></div>
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(44% 0.025 300)">Screen</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">A real draft awaiting approval (05:10) and a real Monday review email (05:48), both from the canonical desk set.</span></div>
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(44% 0.025 300)">Cards</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Ledger, figures, price plate, “what I won't tell you”, end card — five overlays, one render file.</span></div>
+    </div>
+
+    <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:19pt; line-height:1.15; margin:0 0 10px">Before this is shot</h2>
+    <div>
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(46% 0.15 25)">Fix</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Turnaround is inconsistent across the site — the case study footer says “back within a day”, everywhere else says “within a day”. The script says within a day. Pick one and correct the other.</span></div>
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(46% 0.15 25)">Fix</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">The VSL page FAQ omits Ghost Agent's $997 setup. The script names it. Align the FAQ.</span></div>
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(46% 0.15 25)">Set</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">On delivery of the cut, set the VSL page's reveal to 150 seconds so the CTA appears exactly as the offer is spoken.</span></div>
+      <div style="display:flex; gap:14px; padding:9px 0; border-top:1px solid oklch(77% 0.007 54); border-bottom:1px solid oklch(77% 0.007 54)"><span style="flex:0 0 62px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5pt; color:oklch(46% 0.15 25)">Ask</span><span style="flex:1 1 auto; font-size:11pt; line-height:1.55">Written permission from Kendrick for on-camera footage, on top of the existing permission for the figures.</span></div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;presenter&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;founder on camera&quot;,&quot;options&quot;:[&quot;founder on camera&quot;,&quot;AI avatar&quot;,&quot;voiceover + B-roll&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Production&quot;},&quot;showDirection&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Production&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Production&quot;}}">
+class Component extends DCLogic {
+  // doc-page upgrades after this DC has already rendered its slotted
+  // header/footer, so its one-shot measurement runs against an empty host
+  // and the running-header spacer collapses to 0. Re-measure once the
+  // element is defined, and again after any re-render changes the slots.
+  remeasure() {
+    clearInterval(this._mi);
+    let tries = 0;
+    const attempt = () => {
+      const els = document.querySelectorAll('doc-page');
+      let settled = els.length > 0;
+      els.forEach(el => {
+        if (typeof el._measure !== 'function') { settled = false; return; }
+        el._measure();
+        const sheet = el.shadowRoot && el.shadowRoot.querySelector('.sheet');
+        const hdr = el.querySelector(':scope > [slot="header"]');
+        if (hdr && sheet &&
+            parseFloat(getComputedStyle(sheet).getPropertyValue('--doc-hdr-h')) <= 0) settled = false;
+      });
+      if (settled || ++tries > 120) clearInterval(this._mi);
+    };
+    this._mi = setInterval(attempt, 100);
+    attempt();
+  }
+  componentDidMount() { this.remeasure(); }
+  componentDidUpdate() { this.remeasure(); }
+  componentWillUnmount() { clearInterval(this._mi); }
+  renderVals() {
+    const p = this.props.presenter ?? 'founder on camera';
+    return {
+      dir: this.props.showDirection ?? true,
+      notes: this.props.showNotes ?? true,
+      pFounder: p === 'founder on camera',
+      pAvatar: p === 'AI avatar',
+      pVo: p === 'voiceover + B-roll',
+    };
+  }
+}
+</script>
+</body>
+</html>

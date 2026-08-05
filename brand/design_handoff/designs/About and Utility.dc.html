@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
+
+  body { margin:0; background:oklch(95.5% 0.018 90); color:oklch(22% 0.045 290); -webkit-font-smoothing:antialiased; }
+  a { color:oklch(22% 0.045 290); text-decoration:none; }
+  a:hover { color:oklch(46% 0.15 25); }
+</style>
+</helmet>
+
+<div style="position:relative; font-family:'Untitled Sans',system-ui,sans-serif; max-width:1280px; margin:0 auto; border-left:1.5px solid oklch(77% 0.007 54); border-right:1.5px solid oklch(77% 0.007 54); box-sizing:border-box">
+
+  <div aria-hidden="true" style="position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
+
+  <header style="display:flex; justify-content:space-between; align-items:center; padding:20px clamp(20px,4.5vw,44px); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="display:flex; align-items:center; gap:clamp(0px,calc((100vw - 600px) * 999),9px)">
+      <svg viewBox="0 0 28 28" fill="none" style="width:24px;height:24px;flex:none" aria-hidden="true">
+        <path d="M14 4c-4.8 0-8.6 3.6-8.6 8.4v8.6c0 .9 1 1.4 1.7.9l2-1.3 2.1 1.3c.4.2.9.2 1.3 0l1.5-1 1.5 1c.4.2.9.2 1.3 0l2.1-1.3 2 1.3c.7.5 1.7 0 1.7-.9v-8.6C22.6 7.6 18.8 4 14 4z" stroke="oklch(22% 0.045 290)" stroke-width="1.5" fill="oklch(22% 0.045 290)" fill-opacity="0.06"></path>
+        <path d="M10.5 13.5h1.5M16 13.5h1.5" stroke="oklch(22% 0.045 290)" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <span style="font-family:'Instrument Serif',Georgia,serif; font-size:21px; letter-spacing:-0.01em; display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Service Ghost</span>
+    </div>
+    <nav style="display:flex; gap:clamp(0px,calc((100vw - 600px) * 999),26px); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:oklch(44% 0.025 300)">
+      <a href="#work" style=" display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Work</a>
+      <a href="#pricing" style=" display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">Pricing</a>
+      <a href="#about" style="color:oklch(22% 0.045 290); display:inline-block; overflow:hidden; white-space:nowrap; max-width:calc((100vw - 600px) * 999)">About</a>
+      <a href="#assessment">Free assessment</a>
+    </nav>
+  </header>
+
+  <section id="about" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="padding:72px clamp(20px,4.5vw,44px) clamp(20px,4.5vw,60px); border-right:1.5px solid oklch(22% 0.045 290)">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:20px">About · who reads your work</div>
+      <h1 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(38px,5.2vw,58px); line-height:1.03; letter-spacing:-0.02em; margin:0 0 22px; max-width:18ch">One person, and a lot of software.</h1>
+      <p style="font-size:17px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 16px; max-width:56ch; text-wrap:pretty">Service Ghost is Jason Rashidnia. The software scans, drafts and sends. I read everything before it reaches you or your customers — which is why the promise is <em style="font-style:italic">human-reviewed</em> and not <em style="font-style:italic">fully autonomous</em>.</p>
+      <p style="font-size:17px; line-height:1.6; color:oklch(44% 0.025 300); margin:0; max-width:56ch; text-wrap:pretty">That's the whole company.</p>
+    </div>
+    <div style="position:relative; min-height:440px">
+      <image-slot id="about-jason" shape="rect" placeholder="Jason at the desk — documentary, working, not posed"></image-slot>
+      <div style="position:absolute; inset:0; background:oklch(22% 0.045 290); mix-blend-mode:color; pointer-events:none"></div>
+      <div style="position:absolute; inset:0; background:oklch(95.5% 0.018 90 / .14); mix-blend-mode:lighten; pointer-events:none"></div>
+    </div>
+  </section>
+
+  <section style="display:grid; overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(clamp(30%,calc((700px - 100vw) * 999),100%),1fr)); gap:0; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="background:oklch(95.5% 0.018 90); padding:40px 34px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(46% 0.15 25); line-height:13px; min-height:13px; margin-bottom:16px">Why it exists</div>
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:26px; line-height:1.15; margin:0 0 14px">Service businesses get sold two bad options.</h2>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0">A $3,000-a-month retainer, or a pile of tools nobody has time to run. This is the middle: the work gets done, you look at it once a week.</p>
+    </div>
+    <div style="background:oklch(95.5% 0.018 90); padding:40px 34px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(46% 0.15 25); line-height:13px; min-height:13px; margin-bottom:16px">Why six clients maximum</div>
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:26px; line-height:1.15; margin:0 0 14px">One person can only genuinely read six.</h2>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0">When the sixth seat is taken the assessment form says so and offers a waiting list. It doesn't quietly keep selling.</p>
+    </div>
+    <div style="background:oklch(95.5% 0.018 90); padding:40px 34px; border-left:1.5px solid oklch(22% 0.045 290); border-top:1.5px solid oklch(22% 0.045 290); margin-left:-1.5px; margin-top:-1.5px">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(46% 0.15 25); line-height:13px; min-height:13px; margin-bottom:16px">What I won't do</div>
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:26px; line-height:1.15; margin:0 0 14px">Touch your ad budget or promise a number.</h2>
+      <p style="font-size:14.5px; line-height:1.6; color:oklch(44% 0.025 300); margin:0">If ads are what you need, I'll say so and point you at someone who does them well. Nobody can honestly promise you revenue.</p>
+    </div>
+  </section>
+
+  <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div style="padding:clamp(20px,4.5vw,44px); background:oklch(98% 0.01 90); border-right:1.5px solid oklch(77% 0.007 54)">
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); border-bottom:1.5px solid oklch(22% 0.045 290); padding-bottom:10px; margin-bottom:2px">The facts</div>
+      <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px">
+        <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>Based</span><span>Tampa & San Francisco</span></div>
+        <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>Started</span><span>2025</span></div>
+        <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>Clients at a time</span><span>6 maximum</span></div>
+        <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>Named case studies</span><span>1</span></div>
+        <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:13px 0"><span>Reviewer</span><span style="color:oklch(46% 0.15 25)">Jason Rashidnia</span></div>
+      </div>
+    </div>
+    <div style="padding:clamp(20px,4.5vw,44px)">
+      <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; line-height:1.1; margin:0 0 20px">How a week actually goes</h2>
+      <div style="font-size:14.5px; line-height:1.6">
+        <div style="padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)"><strong style="font-weight:600">Mon</strong> &nbsp;Review lands in your inbox at the hour you chose. Nothing needed from you.</div>
+        <div style="padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)"><strong style="font-weight:600">Tue–Thu</strong> &nbsp;Software drafts, I read and correct, work ships.</div>
+        <div style="padding:13px 0; border-bottom:1px solid oklch(77% 0.007 54)"><strong style="font-weight:600">Fri</strong> &nbsp;Anything you replied about gets handled before the week closes.</div>
+        <div style="padding:13px 0"><strong style="font-weight:600">Any day</strong> &nbsp;Reply to any email and a person answers. There is no ticket system.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="assessment" style="padding:52px clamp(20px,4.5vw,44px); display:flex; justify-content:space-between; align-items:center; gap:40px; border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <div>
+      <div style="font-family:'Instrument Serif',Georgia,serif; font-size:clamp(25px,3vw,34px); line-height:1.1; margin-bottom:10px; max-width:26ch">Easiest way to judge any of this: take the free assessment.</div>
+      <div style="font-size:15px; line-height:1.6; color:oklch(44% 0.025 300); max-width:52ch">You'll see the writing, the ranking, and the human note at the bottom. Back within a day, no call.</div>
+    </div>
+    <div style="background:oklch(46% 0.15 25); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; padding:18px 28px; white-space:nowrap">Scan my business</div>
+  </section>
+
+  <footer style="padding:26px clamp(20px,4.5vw,44px); display:flex; justify-content:space-between; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(44% 0.025 300); border-bottom:1.5px solid oklch(22% 0.045 290)">
+    <span>Service Ghost</span>
+    <div style="display:flex; gap:20px"><a href="#privacy" style="color:oklch(44% 0.025 300)">Privacy</a><a href="#terms" style="color:oklch(44% 0.025 300)">Terms</a></div>
+    <span>Automated, human-reviewed, back within a day.</span>
+  </footer>
+
+  <section style="background:oklch(90% 0.012 90); padding:clamp(20px,4.5vw,44px)">
+    <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:8px">Appendix · not a page</div>
+    <div style="font-family:'Instrument Serif',Georgia,serif; font-size:26px; line-height:1.15; margin-bottom:6px">Three utility specs the site needs.</div>
+    <p style="font-size:14px; line-height:1.6; color:oklch(44% 0.025 300); margin:0 0 26px; max-width:60ch">Nobody visits these. They leak credibility if they're wrong, so they're specified rather than designed.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(clamp(33.333%,calc((1100px - 100vw) * 999),100%),1fr)); gap:20px; align-items:start">
+
+      <div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:10px">Cookie notice · only if third-party analytics</div>
+        <div style="background:oklch(95.5% 0.018 90); border:1.5px solid oklch(22% 0.045 290); padding:22px 24px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(46% 0.15 25); margin-bottom:12px">Cookies</div>
+          <p style="font-size:14px; line-height:1.6; margin:0 0 16px">We count page views to know which pages work. No advertising cookies, no cross-site tracking, nothing sold. Decline and the site behaves identically.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px">
+            <div style="flex:1; background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; padding:12px; text-align:center">Fine by me</div>
+            <div style="flex:1; border:1.5px solid oklch(22% 0.045 290); font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; padding:12px; text-align:center">Decline</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:12.5px; line-height:1.55; color:oklch(44% 0.025 300)">Bottom-left, 420px, never full-screen and never over the assessment form. If analytics stay first-party and cookieless, delete this component — that's the preferred outcome.</div>
+      </div>
+
+      <div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:10px">robots.txt &amp; sitemap.xml</div>
+        <div style="background:oklch(22% 0.045 290); color:oklch(95.5% 0.018 90); border:1.5px solid oklch(22% 0.045 290); padding:22px 24px; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12px; line-height:1.9">
+          <div style="opacity:.55; margin-bottom:8px">/robots.txt</div>
+          <div>User-agent: *</div>
+          <div>Allow: /</div>
+          <div>Disallow: /desk/</div>
+          <div>Disallow: /assessment/report/</div>
+          <div>Disallow: /checkout</div>
+          <div>Disallow: /downsell</div>
+          <div style="margin-top:8px">Sitemap: https://serviceghost.ai/sitemap.xml</div>
+          <div style="opacity:.55; margin:16px 0 8px">/sitemap.xml · 10 urls</div>
+          <div style="opacity:.8">/ · /pricing · /work/grow-moringa · /assessment<br>/vsl · /waitlist · /about · /privacy<br>/terms · /404</div>
+        </div>
+        <div style="margin-top:12px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:12.5px; line-height:1.55; color:oklch(44% 0.025 300)">Client report pages stay out of the index — they hold client business data. The desk is behind auth and disallowed too. Checkout and the downsell are disallowed rather than listed: an indexed downsell page undercuts the price on /pricing.</div>
+      </div>
+
+      <div>
+        <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:10px">Analytics · nine events</div>
+        <div style="background:oklch(95.5% 0.018 90); border:1.5px solid oklch(22% 0.045 290); padding:22px 24px">
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.9; margin-bottom:18px">
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>assessment_started</span><span style="color:oklch(44% 0.025 300); text-align:right">field 1 focus</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>assessment_submitted</span><span style="color:oklch(44% 0.025 300); text-align:right">conversion · assessment</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>assessment_delivered</span><span style="color:oklch(44% 0.025 300); text-align:right">server-side</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>report_opened</span><span style="color:oklch(44% 0.025 300); text-align:right">email link</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>checkout_paid</span><span style="color:oklch(46% 0.15 25)">revenue</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>page_view</span><span style="color:oklch(44% 0.025 300); text-align:right">all routes</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>vsl_play</span><span style="color:oklch(44% 0.025 300); text-align:right">first play only</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0; border-bottom:1px solid oklch(77% 0.007 54)"><span>vsl_cta_reveal</span><span style="color:oklch(44% 0.025 300); text-align:right">timed or skip</span></div>
+            <div style="display:flex; justify-content:space-between; gap:14px; white-space:nowrap; padding:7px 0"><span>vsl_cta_click</span><span style="color:oklch(46% 0.15 25)">conversion · vsl</span></div>
+          </div>
+          <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:clamp(11px,calc(12.53px - 0.137vw),12px); letter-spacing:0.1em; text-transform:uppercase; color:oklch(44% 0.025 300); border-top:1.5px solid oklch(22% 0.045 290); padding-top:14px; margin-bottom:10px">Deliberately not tracked</div>
+          <div style="font-size:13.5px; line-height:1.6; color:oklch(44% 0.025 300)">Scroll depth · time on page · heatmaps · session replay · anything needing a third-party ad cookie.</div>
+        </div>
+        <div style="margin-top:12px; border-left:2px solid oklch(46% 0.15 25); padding-left:12px; font-size:12.5px; line-height:1.55; color:oklch(44% 0.025 300)"><strong style="color:oklch(22% 0.045 290); font-weight:600">The one number:</strong> paid engagements, counted per entry path — assessments submitted on the assessment funnel, CTA clicks on the VSL. Two funnels, one denominator each; never summed. Everything else is diagnostics for when either moves.</div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

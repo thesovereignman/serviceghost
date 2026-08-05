@@ -1,0 +1,61 @@
+{
+  "study": "service-ghost-job-leak-scorecard",
+  "niche": "home service / trades owners (HVAC plumbing roofing electrical) — job leaks between interest and booking",
+  "offer": "Free Job Leak Scorecard → Launch Call → Job Capture Launch $4997",
+  "cta_keyword": "SCORECARD",
+  "cta_url": "https://serviceghost.ai/scorecard",
+  "notes": "All handles UNVERIFIED until scrape_reels.py --profiles-only. Drop private/empty/YouTube-ghost accounts. Prefer IG-native >~20k with active reels.",
+  "candidates": [
+    {
+      "handle": "joshuadent",
+      "tier": 1,
+      "why": "HVAC clientele reels; live comment-word CTA (NOW) — direct mechanic to model for SCORECARD"
+    },
+    {
+      "handle": "profitandgrit",
+      "tier": 1,
+      "why": "Home service branding / trades podcast content (Kick Charge adjacent)"
+    },
+    {
+      "handle": "danantonelli_kickcharge",
+      "tier": 1,
+      "why": "Kick Charge — memorable branding for HVAC/plumbing/electrical"
+    },
+    {
+      "handle": "kickchargecreative",
+      "tier": 1,
+      "why": "Agency brand for trades; visual/hook templates"
+    },
+    {
+      "handle": "ellenrohr",
+      "tier": 1,
+      "why": "Home service ops/marketing voice; ServiceTitan ecosystem"
+    },
+    {
+      "handle": "servicetitan",
+      "tier": 2,
+      "why": "Platform account — adjacent home-service marketing themes (may have low median; verify)"
+    },
+    {
+      "handle": "jeffshoreconsulting",
+      "tier": 2,
+      "why": "Sales training for home services / builders — objection and CTA patterns"
+    },
+    {
+      "handle": "businessbrokerking",
+      "tier": 2,
+      "why": "Trades business acquisition content; broad trades audience hooks"
+    },
+    {
+      "handle": "hormozi",
+      "tier": 3,
+      "why": "Broad hook / offer templates — model structure only, not ICP"
+    },
+    {
+      "handle": "alexhormozi",
+      "tier": 3,
+      "why": "Alt handle check for Hormozi — profiles-only will drop the dead one"
+    }
+  ],
+  "founder_add_handles": []
+}

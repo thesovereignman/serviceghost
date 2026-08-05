@@ -1,0 +1,77 @@
+# Competitor profile — Transform Solar
+# Last researched: 2026-07-30
+# Closest positioning twin to Ensolar (in-house, no sales middlemen)
+
+name: Transform Solar
+website: https://www.transformsolarfl.com/
+energysage: https://www.energysage.com/supplier/26027/transform-solar/
+tagline: "Competitive prices. Top-tier equipment. No subcontractors."
+founded: 2017
+headquarters: "201 E Selma Ave, Tampa, FL 33603"
+phone: "(813) 565-1443"
+languages: [English, Spanish]
+
+primary_use_case: "Full-service residential (and commercial) solar + electrical with in-house crews"
+target_audience: "Tampa Bay homeowners shopping EnergySage / comparing quotes who want integrity + price + quality"
+market_position: "Family-owned Tampa installer; Elite EnergySage; strongest 'no middlemen' peer to Ensolar"
+
+pricing_model: "Custom quote; EnergySage marketplace competition; claims custom price-match guarantee"
+public_price_list: false
+pricing_notes: >
+  Positions as competitively priced by eliminating subcontractors and sales middlemen.
+  Reviews often say not always the lowest but strong value. Do not invent $/W.
+
+proof_points:
+  google_reviews_approx: "~5.0★ / 100–170+ (claims 'ONLY 5-star with 100+ reviews' — verify live)"
+  energysage: "Elite installer; ~5.0 / ~36 EnergySage reviews (mid-2026 snapshot)"
+  warranty_claims: "30-year warranty on certain installs / Solar Insure mentions in reviews"
+  differentiator_claims:
+    - ZERO subcontracting
+    - Eliminated solar sales middle men
+    - Master electrician involved in QC
+    - SunRaising donation program
+
+services:
+  - Residential solar
+  - Commercial solar
+  - Battery backup (Tesla Powerwall etc. mentioned in reviews)
+  - Electrical contracting
+  - Solar remove/reinstall for roof work (reviews)
+
+strengths:
+  - Nearly identical trust narrative to Ensolar (in-house, no middlemen) — already validated in market
+  - Strong Google star rating at meaningful review volume
+  - EnergySage Elite presence (Ensolar weaker here)
+  - Battery / Powerwall execution praised in reviews
+  - Fast timeline stories (often ~1–2 months to PTO in reviews)
+  - Spanish language support
+
+weaknesses:
+  - Smaller claimed install history vs Ensolar's 1,700+ / decade narrative (verify)
+  - Less public emphasis on licensed roofing + GC under one roof than Ensolar
+  - Generator-ready / storm promo wedge less visible than Ensolar's current home page
+  - Still has sales contacts in reviews (relationship sales ≠ door knock, but not "no rep")
+
+best_for:
+  - Shoppers who want EnergySage-vetted local installer
+  - Battery-inclusive systems
+  - Buyers prioritizing 5.0 Google signal and fast PTO
+
+not_ideal_for:
+  - Homeowners who need full roof replacement + solar as one licensed GC/roof project (evaluate case-by-case)
+  - Buyers who refuse any sales consultation process
+
+common_complaints:
+  - Few public patterns of systemic failure in sampled reviews; complaints more common for larger volume competitors
+  - Monitor: warranty claims, scheduling — refresh quarterly
+
+ensolar_angle:
+  - Affirm shared values (in-house, no dealer markup), then differentiate on licensed roofing + GC, metered 73.8 GWh fleet, bilingual dedicated ES phone, calculator-first / no-pressure CTA, generator-ready storm offer
+  - Never trash Transform — frame as "two honest locals; pick based on roof needs + how you want to buy"
+
+overlap_risk: critical  # same keywords / same story — must differentiate clearly
+
+migration_notes:
+  difficulty: low  # homeowner switching before contract
+  what_transfers: "N/A — new install; compare quotes side by side"
+  support: "Offer dual quote comparison using savings.html assumptions"

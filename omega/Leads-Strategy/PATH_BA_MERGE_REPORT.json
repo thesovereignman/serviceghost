@@ -1,0 +1,122 @@
+{
+  "merged_at": "2026-07-13T21:05:34Z",
+  "path": "B+A",
+  "stats": {
+    "local_service_icp_added": 1408,
+    "niche_roofing": 844,
+    "niche_restaurants_hospitality": 625,
+    "local_service_icp_dup_domain": 11,
+    "local_service_icp_dup_phone": 849,
+    "local_service_icp_dup_email": 1,
+    "roofing_multi_city_batch_dup": 781,
+    "roofing_multi_city_dup_phone": 1,
+    "roofing_multi_city_dup_email": 4,
+    "roofing_multi_city_added": 61
+  },
+  "new_rows_added": 1469,
+  "master_total": 6949,
+  "dial_ready": 5253,
+  "website_upgrade_calls": 1424,
+  "bundle_calls": 882,
+  "new_by_niche": {
+    "roofing": 844,
+    "restaurants_hospitality": 625
+  },
+  "new_dial_ready": 340,
+  "tracks": [
+    {
+      "track": "01_cold_serviceghost",
+      "desc": "Cold SG + dual offer \u2014 USE Omega dialer only",
+      "files": []
+    },
+    {
+      "track": "02_warm_cofounder",
+      "desc": "Grow Moringa / legacy_warm + Dermaticfx \u2014 personal sequences ONLY",
+      "files": [
+        {
+          "file": "legacy_warm_contacts.csv",
+          "rows": 6989,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads - Clean/legacy_warm_contacts.csv"
+        },
+        {
+          "file": "dermaticfx_contacts.csv",
+          "rows": 1427,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads - Clean/dermaticfx_contacts.csv"
+        },
+        {
+          "file": "legacy_warm_email_ready.csv",
+          "rows": 5515,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads/03-Segments/legacy-warm/legacy_warm_email_ready.csv"
+        },
+        {
+          "file": "dermaticfx_email_ready.csv",
+          "rows": 1416,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads/03-Segments/dermaticfx/dermaticfx_email_ready.csv"
+        }
+      ]
+    },
+    {
+      "track": "03_personal_network",
+      "desc": "Personal + network scrape \u2014 1:1 only, never cold blast",
+      "files": [
+        {
+          "file": "personal_contacts.csv",
+          "rows": 4841,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads - Clean/personal_contacts.csv"
+        },
+        {
+          "file": "network_scrape_contacts.csv",
+          "rows": 7976,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads - Clean/network_scrape_contacts.csv"
+        },
+        {
+          "file": "personal_NEW_not_in_master.csv",
+          "rows": 56,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads/03-Segments/personal-vip/personal_NEW_not_in_master.csv"
+        },
+        {
+          "file": "personal_from_numbers_2026-07.csv",
+          "rows": 292,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads/03-Segments/personal-vip/personal_from_numbers_2026-07.csv"
+        }
+      ]
+    },
+    {
+      "track": "04_msp_deliveryman",
+      "desc": "MSP/cyber Deliveryman motion \u2014 SEPARATE product offer",
+      "files": [
+        {
+          "file": "deliveryman_ready.csv",
+          "rows": 2093,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads - Clean/deliveryman_ready.csv"
+        },
+        {
+          "file": "cold_b2b_contacts.csv",
+          "rows": 1801,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads - Clean/cold_b2b_contacts.csv"
+        },
+        {
+          "file": "top_msps_mssps_2024_research.csv",
+          "rows": 15,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads/03-Segments/msp-mssp/top_msps_mssps_2024_research.csv"
+        },
+        {
+          "file": "companies_new_leads.csv",
+          "rows": 3987,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads/03-Segments/cold-b2b/companies_new_leads.csv"
+        }
+      ]
+    },
+    {
+      "track": "05_capital_investors",
+      "desc": "VIP / family office / investors \u2014 fundraising only",
+      "files": [
+        {
+          "file": "vip_investors.csv",
+          "rows": 2955,
+          "from": "/Users/jasonr./Documents/claude/projects/Service Ghost/Leads - Clean/vip_investors.csv"
+        }
+      ]
+    }
+  ]
+}

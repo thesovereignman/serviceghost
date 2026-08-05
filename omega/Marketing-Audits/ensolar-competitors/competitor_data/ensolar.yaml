@@ -1,0 +1,84 @@
+# Ensolar — our product source of truth
+# Last researched: 2026-07-30
+# Sources: ensolarusa.com, BBB, public review directories (verify before publish)
+
+name: Ensolar USA, LLC
+website: https://ensolarusa.com/
+tagline: "Solar, roofing & electrical — priced direct"
+founded: 2016
+headquarters: Tampa, FL (14502 N Dale Mabry Hwy Suite 200, Tampa, FL 33618)
+phone_en: "(813) 816-8358"
+phone_es: "(813) 970-8157"
+languages: [English, Spanish]
+
+primary_use_case: "Residential solar + roofing + electrical for Tampa Bay homeowners who want direct pricing without commissioned door-knock sales"
+target_audience: "TECO / Tampa Bay homeowners with ~$200+/mo electric bills; bilingual (EN/ES) households; roofs that may need work before panels"
+market_position: "Local licensed contractor selling direct — electrical, roofing, and GC in-house"
+
+pricing_model: "Custom quote / financing / zero-down options (site emphasizes transparent direct price, not published $/W)"
+public_price_list: false
+pricing_notes: >
+  Do not invent $/W or savings claims. Site wedge: no dealer/door-knocker commission
+  baked into price per watt. Hurricane-season promo (through 2026-09-30): generator-ready
+  setup included on qualifying zero-down installs (transfer/inlet, not battery/standby).
+
+proof_points:
+  installs_claimed: "1,700+ since 2016"
+  fleet_output_claimed: "73.8 GWh lifetime (metered; verify live meter on site)"
+  warranty: "25 year warranty (confirm what is covered: workmanship vs product)"
+  bbb: "A+ accredited"
+  google_reviews_approx: "~4.5★ / ~138–140 (third-party directories, mid-2026 — verify in GBP before citing)"
+
+licenses_claimed:
+  - Electrical
+  - Roofing
+  - General contracting
+
+services:
+  - Solar panel installation & monitoring
+  - Roof installation & replacements
+  - Electrical & energy (incl. generator-ready wiring)
+  - General contracting / home improvements
+  # Historical site also mentioned HVAC; current homepage does not lead with HVAC
+
+strengths:
+  - Clear anti-commission / direct-pricing narrative (matches buyer distrust of D2D solar)
+  - Triple-license story (electrical + roofing + GC) — rare and relevant when roof must be replaced
+  - Bilingual sales/service (dedicated ES line)
+  - Metered fleet production as proof (not just brochure claims)
+  - Instant savings calculator (savings.html / ahorros.html) with low-friction CTA
+  - Referral program with escalating cash rewards
+
+weaknesses:
+  - Weaker Google review volume vs category leaders (hundreds fewer reviews)
+  - Thin SEO site architecture post-WP migration (few indexable service/geo pages)
+  - Lower AI/local directory visibility than Transform, Tampa Bay Solar, FES
+  - Street address in schema only (not prominent on page) — hurts local trust signals
+  - Public EnergySage / SolarReviews presence weaker than some peers
+
+best_for:
+  - Homeowners burned by door-to-door quotes who want a contractor, not a sales org
+  - Jobs needing solar + roof under one accountable crew
+  - Spanish-speaking Tampa Bay households
+  - Buyers who want numbers first (calculator) then a call on their terms
+
+not_ideal_for:
+  - Shoppers who only want the absolute lowest national dealer quote
+  - Complex multi-state commercial portfolios (position as Tampa Bay residential strength)
+  - Buyers who require a large national brand for financing comfort alone
+
+differentiators_vs_market:
+  - Direct pricing (no commissioned outside rep layer)
+  - Licensed roofing + electrical + GC in one company
+  - Generator-ready as lower-cost storm resilience vs battery-first pitches
+  - Referral-driven GTM vs paid door-knock acquisition
+
+common_switch_reasons_to_ensolar:
+  # Confirm with owners before publishing as customer voice
+  - Wanted quote without door-knocker pressure
+  - Needed roof work + solar from one team
+  - Preferred Spanish-language process
+  - Distrusted commission-inflated price-per-watt
+
+cta_primary: "Get my direct quote / savings calculator"
+cta_secondary: "Call EN or ES line"
