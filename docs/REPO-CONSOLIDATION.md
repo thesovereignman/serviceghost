@@ -18,10 +18,26 @@
 
 ## Vercel cutover
 
-Production was on **prospecting-hub**. Point the `serviceghost.ai` Vercel project at **this** repo (`serviceghost`), same env vars, redeploy, smoke-test, then archive hub.
+Production was on **prospecting-hub**. Point the `serviceghost.ai` Vercel project at **this** repo (`serviceghost`), same env vars, redeploy, smoke-test, then archive hub. See [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md).
 
 ## Archives
 
-After cutover: GitHub-archive `prospecting-hub`, `service-ghost`, and the empty `prospecting` stub.
+README redirects are live on `prospecting-hub`, `service-ghost`, and `prospecting`.
 
-See also: [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md).
+**GitHub Archive (founder):** cloud tokens cannot PATCH `archived=true` (403). In each repo on GitHub: **Settings → Danger zone → Archive this repository**.
+
+## Workspace map
+
+See [REPOS.md](REPOS.md).
+
+## Post-merge docs locks
+
+| Doc | Role |
+|-----|------|
+| `SERVICE-GHOST-HANDOFF.md` | Business CANON (mirrored in `omega/00_Vision/`) |
+| `plans/service-ghost-build-plan.md` | P0→P5 (mirrored as `omega/05_Plans/PRODUCT-BUILD-PLAN.md`) |
+| `REVENUE-NOW` / `GAPS` / `offer.md` | SUPERSEDED banners → handoff |
+| `LIGHTNING-PATH.md` | P0 cash checklist |
+| `ATTIO.md` | Sales CRM vs client GHL |
+| `GHOST-GROWTH.md` | Line 2 fence + create-when-ready |
+| `PROMOTE-FROM-DEV.md` | serviceghost-dev lab fence |

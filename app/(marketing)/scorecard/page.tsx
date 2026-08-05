@@ -1,6 +1,9 @@
 import { redirect } from 'next/navigation'
 
-/** Legacy Wave 0 path — Aug handoff route is /assessment. */
+/**
+ * Content GTM alias — SCORECARD / reels CTA → Job Leak Assessment.
+ * Keep this path stable for YouTube/reel links (`docs/CONTENT-SCORECARD-GTM.md`).
+ */
 export default function ScorecardRedirect() {
   redirect('/assessment')
 }

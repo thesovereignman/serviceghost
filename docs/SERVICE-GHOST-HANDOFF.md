@@ -27,8 +27,8 @@ You sell = **install + recipes + accountability**, not software seats.
 | Category | DFY **lead recovery** for money trades — not SEO SaaS, not growth agency, not Slack AI employee, not beauty PLG |
 | Positioning | Technical translator / outcome seller — clients buy **booked jobs + time back**, not “AI” |
 | Client OS | **GoHighLevel** (site, CRM, SMS, Voice AI, Conversation AI, missed-call text-back, calendars, reviews) — **in the client’s account** |
-| CRM of record (sales + fulfillment) | GoHighLevel |
-| Acquisition engine | Prospecting Hub (scrape → score → copy) + cold dial queues + **warm network + monthly meetup** |
+| SG sales CRM | **Attio** (pipeline / Launch Calls / Assessments). GHL remains client OS only — see `docs/ATTIO.md` |
+| Acquisition engine | Prospecting Hub tooling (scrape → score → copy) + cold dial queues + **warm network + monthly meetup** |
 | Primary GTM | Dual offer: site wedge + AI booking agent → cash + MRR toward **$50k/mo** |
 | Sales motion (cold) | Cold dial → **Job Leak Scorecard** bridge if needed → **Launch Call** → deposit → snapshot |
 | Sales motion (warm / custom) | **Service Ghost Assessment ($999)** → recommend A/B/C/Concierge → deposit → install |

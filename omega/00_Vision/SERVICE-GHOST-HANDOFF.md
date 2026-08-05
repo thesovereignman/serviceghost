@@ -1,17 +1,19 @@
 # Service Ghost — Complete Business Handoff (Memory Load)
 
 **For:** Grok / any agent updating long-term memory  
-**Date:** 2026-07-25  
-**Status:** CANON as of post–100M Brain + competitive research (Jul 22–24, 2026)  
-**Supersedes:** Treating Prospecting Hub as a second brand; Solo/Growth MRR as primary offer; “Launch Stack” name; unverified “600+ SMBs” / SOC 2 claims; `docs/offer.md` ($199 redesign) as the primary business.
+**Date:** 2026-08-01  
+**Status:** CANON as of founder-approved model updates (Corey synthesis) + prior 100M Brain / competitive research  
+**Supersedes:** Client-facing “audit” language (use Scorecard / Assessment); treating Prospecting Hub as a second brand; Solo/Growth MRR as primary offer; “Launch Stack”; unverified “600+ SMBs” / SOC 2; `docs/offer.md` ($199) as primary GTM.
+
+**Decision log:** `docs/plans/sg-model-updates-2026-08-01.md`
 
 ---
 
 ## 1. One-sentence business
 
-**Service Ghost installs a live lead-capture website in ~72 business hours and puts an AI on the phones so local money-trade owners book jobs without hiring marketing or a front desk.**
+**Service Ghost is the technical translator for money-trade owners:** we install a live lead-capture website in ~72 business hours and put an AI Ghost on the phones so jobs get booked without hiring marketing or a front desk.
 
-Client runtime = **GoHighLevel**.  
+Client runtime = **GoHighLevel** (their account — transferable; we don’t hostage their automations).  
 You sell = **install + recipes + accountability**, not software seats.  
 “Prospecting Hub” = internal repo / acquisition tool name only — **not** the product brand.
 
@@ -23,24 +25,36 @@ You sell = **install + recipes + accountability**, not software seats.
 |----------|------|
 | Product name | **Service Ghost** only |
 | Category | DFY **lead recovery** for money trades — not SEO SaaS, not growth agency, not Slack AI employee, not beauty PLG |
-| Client OS | **GoHighLevel** (site, CRM, SMS, Voice AI, Conversation AI, missed-call text-back, calendars, reviews) |
-| CRM of record (sales + fulfillment) | GoHighLevel |
-| Acquisition engine | Prospecting Hub (scrape → score → copy) + cold dial queues |
+| Positioning | Technical translator / outcome seller — clients buy **booked jobs + time back**, not “AI” |
+| Client OS | **GoHighLevel** (site, CRM, SMS, Voice AI, Conversation AI, missed-call text-back, calendars, reviews) — **in the client’s account** |
+| SG sales CRM | **Attio** (pipeline / Launch Calls / Assessments). GHL remains client OS only — see `docs/ATTIO.md` |
+| Acquisition engine | Prospecting Hub tooling (scrape → score → copy) + cold dial queues + **warm network + monthly meetup** |
 | Primary GTM | Dual offer: site wedge + AI booking agent → cash + MRR toward **$50k/mo** |
-| Sales motion | Cold dial → **Launch Call** (15–20 min) → deposit → snapshot install |
+| Sales motion (cold) | Cold dial → **Job Leak Scorecard** bridge if needed → **Launch Call** → deposit → snapshot |
+| Sales motion (warm / custom) | **Service Ghost Assessment ($999)** → recommend A/B/C/Concierge → deposit → install |
 | Capacity | Max **4 installs / week** (real scarcity only) |
-| Guarantee | Site live within **72 business hours** of intake + access, or **work free until live** (deposit applied to continued work — not cash refund) |
-| Ghost Creatives | Parked product branch — off plan for 90 days |
-| Site Solo/Growth ($1,490 / $3,490) | Secondary inbound only — do not lead dialer with this |
+| Site guarantee | Site live within **72 business hours** of intake + access, or **work free until live** |
+| Assessment guarantee | Clear written job-leak map + recommended path, or **full refund** |
+| Fulfillment frame | **Assess → Optimize → Automate** (fix process before automating) |
+| Foundation call | **Partner-owned** week-1 context setup (brand voice, hours, job types, calendar rules) |
+| Product Line 2 (Ghost Growth) | **Under consideration** — Turbine-shaped AI growth/content pod; **detached** from Job Leak / Job Capture GTM. See `docs/plans/ghost-growth-line-2.md`. Do not lead dialer. Does not block P0. |
+| Ghost Creatives | Superseded as name-lane by Ghost Growth consideration; old worktree stays non-CANON until founder locks Line 2 |
+| Site Solo/Growth | Secondary inbound only |
 | `/redesign` $199 | Attraction / downsell only — not dialer primary |
 | Fake proof | Never claim “600+ SMBs” or SOC 2 until true |
 
 ---
 
-## 3. Grand Slam offer (100M Brain locked)
+## 3. Offer ladder
 
-### Attraction
-**Job Leak Audit** — free 1-page audit (mobile findings + grade + 3–5 fixes). Soft ask → book Launch Call.
+### Attraction (dual-track)
+
+| Track | Name | Price | Use when |
+|-------|------|-------|----------|
+| Cold dial | **Job Leak Scorecard** | Free | Soft bridge on dial; 1-page mobile/site grade + 3–5 fixes → Launch Call. **Never call it an audit to the client.** |
+| Warm / referral / custom | **Service Ghost Assessment** | **$999** | Mandatory gate before custom/complex work. 45-min discovery → short slide report → 30-min review. Nothing built. Scopes A/B/C/Concierge. |
+
+**Assessment note:** Price discovery lesson — cheap diagnostics get ignored; ~$999 creates buy-in. Discount only for guinea-pig warm tests (see warm plan).
 
 ### Core (default close when site is weak)
 | SKU | Name | Price | Promise |
@@ -52,71 +66,83 @@ You sell = **install + recipes + accountability**, not software seats.
 |-----|------|-------|---------|
 | **A** | Website Launch | **$1,997** | Live GHL lead-capture site in 72 business hours |
 
-### Upsell / continuity
+### Continuity
 | SKU | Name | Price | Promise |
 |-----|------|-------|---------|
 | **B** | Ghost Agent | **$997** setup + **$497**/mo | Missed calls / after-hours / estimate follow-up → book into calendar |
+| **B+** | **Ghost Concierge** | Start **~$1,200**/mo (raise after every immediate yes) | Agent live + ~2×45 min/mo done-with-you optimization + async channel (perceived value). Higher accountability tier. |
 
-**Retired name:** “Launch Stack” → use **Job Capture Launch**.
+**Pricing rule (Concierge / when B yes-rate is too high):** If you get more yeses than nos, you’re underpriced — raise after every close until you hear no.
 
-**Payment:** 50% deposit to start; balance on site go-live (A/C). B setup due before agent goes live.
+**Retired name:** “Launch Stack” → use **Job Capture Launch**.  
+**Retired client language:** “Job Leak Audit” → **Job Leak Scorecard** (free) or **Service Ghost Assessment** (paid).
 
-**Setter rule:** Bad/no site (audit F/D) → lead C (bridge from A). Site OK + busy phones → B. Both pains → C.
+**Payment:** 50% deposit to start; balance on site go-live (A/C). B setup due before agent goes live. Assessment paid before discovery (or guinea-pig discount terms).
 
-**Bonuses on C (honest, not fake $50k stacks):** Job Leak Audit, GBP/CTA QA pass, missed-call script pack, estimate follow-up sequence, Day-7 optimization call.
+**Setter rule:** Bad/no site (scorecard F/D) → lead C (bridge from A). Site OK + busy phones → B. Both pains → C. Warm/custom → Assessment first.
+
+**Bonuses on C (honest):** Scorecard, GBP/CTA QA pass, missed-call script pack, estimate follow-up sequence, Day-7 optimization call, partner foundation call.
 
 ---
 
 ## 4. ICP
 
 **P0 (call first):** Roofing, HVAC, plumbing, electrical, home services — owner-operators, ~1–25 crews/trucks.  
+**Sweet spot (borrowed):** Big enough to afford install (~revenue with real bottlenecks), small enough that the owner is still in the weeds.  
 **P1:** Wellness / clinics (booking-heavy) — do **not** attack GlossGenius’s fortress as core.  
-**Out of dialer:** Capital/investors, MSP, funded SaaS, personal network (separate campaigns).
+**Warm (separate from cold dialer):** Personal network → Assessment guinea pigs + meetup RSVPs.  
+**Out of dialer:** Capital/investors, MSP, funded SaaS.
 
 **Anti-persona:** Custom-app buyers, white-label agencies wanting unlimited custom, pure SaaS tire-kickers, “just want a chatbot toy.”
 
-**Starving crowd:** Urgent pain (missed calls / dead site), money to pay (job tickets), easy to target (~4,116 ICP phones ready), market growing.
+**Three levers (every engagement must hit one):** effectiveness (more revenue / booked jobs), efficiency (time back), quality (better process / customer experience). If it doesn’t land on one, don’t sell it.
 
 ---
 
 ## 5. Funnel spine (copy + ops)
 
 ```
-Cold dial (TOP_300)
-  → Job Leak Audit ask
-  → Launch Call booked
-  → Showed
-  → Won A / B / C  (C = default)
-  → Deposit + intake
-  → Site live ≤72h (GHL snapshot)
-  → Ghost Agent live (week 2 for C)
-  → Day-7 / Day-30 retain
-  → One peer referral ask
+COLD:
+  Cold dial (TOP_300)
+    → Job Leak Scorecard ask (bridge)
+    → Launch Call booked
+    → Showed → Won A / B / C  (C = default)
+    → Deposit + intake
+    → Site live ≤72h (GHL snapshot in THEIR account)
+    → Partner foundation call (week 1)
+    → Optimize process → Automate (Ghost Agent)
+    → Day-7 / Day-30 retain (+ accountability line)
+    → One peer referral ask
+
+WARM / CUSTOM:
+  Network text or meetup
+    → Service Ghost Assessment ($999)
+    → Recommend A / B / C / Concierge
+    → Deposit → same fulfillment path
 ```
 
-**North-star leading metric:** Launch Calls booked / week  
-**North-star lagging:** Cash collected (30d) + Ghost Agent MRR  
-**Quality:** Install → Day-30 agent retained (invoice #2)
+**North-star leading metric:** Launch Calls booked / week (+ Assessments booked on warm)  
+**North-star lagging:** Cash collected (30d) + Ghost Agent / Concierge MRR  
+**Quality:** Install → Day-30 retained (invoice #2)
 
 ---
 
 ## 6. Money model (100M shape)
 
 ```
-Traffic (Core Four — cold dial first)
-  → Attraction: Job Leak Audit (free)
+Traffic (Core Four — cold dial first; warm + meetup parallel)
+  → Attraction: Scorecard (free) / Assessment ($999)
   → Core: Job Capture Launch $4,997
-  → Downsell: Website Launch $1,997 (or payment plan on C — rescue only)
-  → Upsell: Ghost Agent setup / extras
-  → Continuity: Ghost Agent $497/mo
+  → Downsell: Website Launch $1,997
+  → Continuity: Ghost Agent $497/mo → Concierge ~$1,200+/mo
 ```
 
-**Path to ~$50k/mo (assumption model — remasure after first 20 showed calls):**  
-~6×C + ~4×A + ~2×B setups + ~20×$497 MRR ≈ $50k.  
-Needs ~12 paid installs/mo (~3/week) inside 4/week capacity.  
-Early funnel assumption: ~200–250 dials/week → 8–12 Launch Calls → ~25% show→close.
+**Path to ~$50k/mo (assumption — remasure after first 20 showed calls):**  
+~6×C + ~4×A + ~2×B setups + MRR mix (B + Concierge) ≈ $50k.  
+Needs ~12 paid installs/mo (~3/week) inside 4/week capacity.
 
-**Core Four order:** Cold outreach first → warm → content (3 hooks/week after VOC) → paid last (skip until CAC known).
+**Core Four order:** Cold outreach first → warm → content → paid last (skip until CAC known).  
+**Meetup:** Monthly local “AI for home-service owners” — see `docs/plans/warm-pipeline-and-meetup.md`.
 
 ---
 
@@ -128,20 +154,20 @@ Prospecting Hub (internal)
         ↓
 GHL Sales location (your pipeline + Launch Call calendar)
         ↓
-Operator clones GHL snapshot → client sub-account
+Operator clones GHL snapshot → CLIENT sub-account (they own it)
         ↓
-Voice AI + Conversation AI + missed-call text-back + calendar
+Partner foundation → Optimize → Voice / Conversation AI + missed-call + calendar
 ```
 
 | Layer | System |
 |-------|--------|
-| Client website, CRM, SMS, phone AI, booking, reviews | **GHL** |
+| Client website, CRM, SMS, phone AI, booking, reviews | **GHL (client-owned)** |
 | Finding / scoring leads | Hub + CSV queues |
 | Your sales logging | GHL sales location (manual OK week 1) |
-| Gaps after first cash | Hub→GHL sync, audit PDF generator, dial logger |
-| SG Inc. ops analytics (post-installs) | Hub Postgres → **MotherDuck** marts; optional Graphed-class dashboards. ClickHouse only if volume forces it. Not a client SKU. |
+| Gaps after first cash | Hub→GHL sync, Scorecard PDF, dial logger |
+| SG Inc. ops analytics (post-installs) | Hub Postgres → **MotherDuck** marts |
 
-**Do not block revenue on:** proprietary voice layer, spectral brand rebuild, site redesign of serviceghost.ai, Smartlead automation, Ghost Creatives merge, MotherDuck/Graphed.
+**Do not block revenue on:** proprietary voice layer, spectral brand rebuild, site redesign of serviceghost.ai, Smartlead automation, **Ghost Growth / Creatives build-out**, MotherDuck/Graphed.
 
 ---
 
@@ -149,27 +175,29 @@ Voice AI + Conversation AI + missed-call text-back + calendar
 
 | Company | What they are | vs Service Ghost |
 |---------|---------------|------------------|
-| **Viktor.com** | AI employee in Slack/Teams ($50+/mo credits) | Adjacent “hire” metaphor; wrong ICP/channel |
-| **Genius.ai** | Social selling / reels / DM copilot ($49–99/mo) | Different category — do not sound like this on trade dials |
-| **GlossGenius Reception** | 24/7 front desk for beauty/wellness | Closest *job* (never miss the book); they don’t install sites for trades |
-| **ClickFlow** | AI SEO/content SaaS (~$159/mo) | Not a peer — fence “not SEO” |
-| **Single Grain** | AI-native growth agency (custom retainers) | Not a peer — fence “not agency retainer” |
+| **Viktor.com** | AI employee in Slack/Teams | Wrong ICP/channel |
+| **Genius.ai** | Social selling / reels / DM | Different category |
+| **GlossGenius Reception** | 24/7 front desk for beauty | Closest *job*; they don’t install sites for trades |
+| **ClickFlow** | AI SEO SaaS | Fence “not SEO” |
+| **Single Grain** | Growth agency | Fence “not agency retainer” |
 
-**Elevation while staying in lane:**
-1. Lead with **speed-to-live-site on GHL** (72h)  
-2. Proof = **missed calls / jobs booked / after-hours** — not ROAS or blog traffic  
-3. Fence every asset: not SEO SaaS, not growth agency — **site + phone agent for money trades**
+**Elevation:**
+1. Speed-to-live-site on GHL (72h)  
+2. Proof = missed calls / jobs booked / after-hours  
+3. Fence: **site + phone agent for money trades**, in *their* account  
 
 ---
 
 ## 9. Voice & language
 
 **Tone:** Direct, calm, owner-to-owner. Concrete numbers and timelines.  
-**YES words:** missed calls, booked jobs, live in 72 hours, after-hours, follow-up, click-to-call, Launch Call, Job Capture Launch, Job Leak Audit.  
-**NO words:** Launch Stack, game-changing, 10x, revolutionary, secret, SOC 2 (until true), “600+ SMBs” (until true), fake bonus inflation, “marketing on autopilot” as dialer lead.
+**YES words:** missed calls, booked jobs, live in 72 hours, after-hours, follow-up, click-to-call, Launch Call, Job Capture Launch, Job Leak Scorecard, Service Ghost Assessment, Ghost Concierge.  
+**NO words:** audit (client-facing), Launch Stack, game-changing, 10x, revolutionary, secret, SOC 2 (until true), “600+ SMBs” (until true), fake bonus inflation.
 
-**Emotional frame (steal from Reception, map to trades):**  
-Stay on the roof / in the truck — we catch the lead. Relief. Growth without payroll.
+**Retain / accountability (say out loud):**  
+> “You could tweak this yourself — you pay so it actually gets done.”
+
+**Emotional frame:** Stay on the roof / in the truck — we catch the lead.
 
 ---
 
@@ -180,7 +208,8 @@ Stay on the roof / in the truck — we catch the lead. Relief. Growth without pa
 | “We have a guy / agency” | Not a 90-day rebrand — 72h lead-capture. Keep them for brand if you want. |
 | “AI chatbots suck” | Agree on toys. This answers the phone, texts missed calls, books your calendar in GHL. |
 | “Too expensive” | One recovered job often covers Job Capture; site-only $1,997 is the low-regret path. |
-| “We’ve tried GHL” | Software without install is a login. We clone a done snapshot, brand it, wire the agent. |
+| “We’ve tried GHL” | Software without install is a login. We clone a done snapshot into **your** account, brand it, wire the agent. |
+| “Do you own our setup?” | No — it lives in your GHL. Transferable. We don’t hostage your automations. |
 | “Is this like those AI employee tools?” | Those live in Slack for office teams. We live on your business line for customers hiring you. |
 
 ---
@@ -190,13 +219,23 @@ Stay on the roof / in the truck — we catch the lead. Relief. Growth without pa
 | Role | Path / note |
 |------|-------------|
 | HOT code (deploy) | `prospecting-hub` repo → Vercel → **serviceghost.ai** |
-| Product marketing context | `.agents/product-marketing.md` (v3) |
+| Product marketing context | `.agents/product-marketing.md` (v4) |
 | This handoff | `docs/SERVICE-GHOST-HANDOFF.md` |
-| Product build plan (phased) | `docs/plans/service-ghost-build-plan.md` — P0 cash → … → **P4 MotherDuck** |
-| SDR hire pack (3 mo / $3,600) | `docs/sdr/` — founder prep, onboarding, playbook |
-| Legacy $199 redesign doc | `docs/offer.md` — **secondary only**; do not treat as primary GTM |
-| Dial queue (when Omega mounted) | `8. Service Ghost/Leads/00_Strategy/parallel_tracks/campaigns/01_serviceghost/SG_TODAY_TOP_300.csv` |
-| Canon strategy (when Omega mounted) | `/Volumes/Omega SSD/8. Service Ghost/` — VISION, GRAND-SLAM-OFFER, REVENUE-NOW, FUNNEL-COPY-AND-LOOPS, 100M worksheets |
+| Model update log | `docs/plans/sg-model-updates-2026-08-01.md` |
+| Warm + meetup | `docs/plans/warm-pipeline-and-meetup.md` |
+| **Line 2 — Ghost Growth** (consider) | `docs/plans/ghost-growth-line-2.md` |
+| Strategic memory registry | `docs/omega-venture/STRATEGIC-MEMORY.md` |
+| Company Brain save / apply | `docs/omega-venture/COMPANY-BRAIN-SAVE.md` · `omega-staging/APPLY-MEMORY-TO-OMEGA.sh` |
+| Company Brain distill | `omega-staging/8. Service Ghost/04_Company-Brain/SG-STRATEGIC-SAVE-2026-08-02.md` |
+| Turbine research | `docs/research/heyturbine-competitive-2026-08.md` |
+| **Marketing site plan (P2)** | `docs/plans/sg-marketing-site-plan.md` |
+| Owner.com site/messaging research | `docs/research/owner-com-site-messaging-2026-08.md` |
+| Product build plan | `docs/plans/service-ghost-build-plan.md` |
+| SDR hire pack | `docs/sdr/` |
+| Legacy $199 redesign | `docs/offer.md` — secondary only |
+| Canon strategy (Omega) | `/Volumes/Omega SSD/8. Service Ghost/` |
+| **Brand guidelines (CANON)** | `/Volumes/Omega SSD/8. Service Ghost/02_Brand/Service Ghost Branding/` |
+| Workspace 2A migrate | `omega-staging/MIGRATE-2A-ON-MAC.sh` |
 
 ---
 
@@ -206,70 +245,77 @@ Stay on the roof / in the truck — we catch the lead. Relief. Growth without pa
 - Live Next.js Hub + marketing site + forms → Postgres + Resend  
 - Apify → qualify → AI copy pipeline  
 - Dual-offer dial queues (~4,116 ICP phones; TOP_300 ready)  
-- 100M Grand Slam + funnel copy + marketing loops docs  
-- PostHog instrumentation (branch work); claim-strip on key pages (SOC 2 / 600+)  
+- 100M Grand Slam + founder-approved Assessment / Concierge / warm / meetup updates  
 - GHL chosen as client OS  
 
 ### Not started (revenue blockers are human, not code)
 - Dial TOP_300 → Launch Calls  
 - GHL sales pipeline + calendar + payment + master snapshot  
+- Assessment deliverable (discovery script + slide template + review)  
+- Warm 10-text guinea-pig push  
+- First monthly meetup date  
 - First deposit / first site live  
-- Hub → GHL contact sync (after first cash)  
 
 ### Next adventure (priority order)
-1. GHL sales setup + master snapshot  
-2. Dial for Launch Calls (goal: 10 booked / week, ≥1 deposit)  
-3. Install first Job Capture Launch  
-4. **Then** polish serviceghost.ai with new logo/design to match Job Capture (not before)  
-5. Coding-agent gaps (Hub→GHL sync, audit PDF) only after first cash  
-6. **P4 MotherDuck** ops analytics only after ≥5 installs or ≥3 Ghost Agent MRR (see build plan) — never a client offer  
+1. GHL sales setup + master snapshot + deposit link  
+2. Assessment pack (template) + Scorecard 1-pager  
+3. Dial for Launch Calls **and** text 10 warm Assessment offers  
+4. Schedule first meetup  
+5. First Job Capture install ≤72h → partner foundation → Optimize → Automate  
+6. **P2 marketing site** per `docs/plans/sg-marketing-site-plan.md` (after cash) · Hub sync / MotherDuck later  
 
-**Single next action:** Work `01_Leads/sdr-pack/FOUNDER-GHL-CHECKLIST.md` (GHL pipeline + calendar + TOP_300 + dialer), practice one `JOB-LEAK-AUDIT-TEMPLATE.md`, Day −1 dry run, then SDR dials while you close Launch Calls.  
+**Single next action:** Finish founder prep (GHL + calendar + TOP_300) **and** send the 10 warm Assessment texts; book first meetup date.
 
 ---
 
-## 13. Marketing loops (run these — not 40 loops)
+## 13. Marketing loops (run these)
 
-1. **Weekly dial KPI / revenue retro** — dials, connects, Launch Calls, closes, cash  
-2. **VOC capture** — verbatim pain phrases from dials → copy  
-3. **Gated Audit → Launch Call nurture** — human approve before bulk SMS/email  
-4. **Day-7 / Day-30 client check-in** — after first live client  
-5. **Short-video hooks** — draft only; human publish; after VOC  
-6. **Churn watch** — only after ≥3 Ghost Agent MRR accounts  
+1. **Weekly dial KPI / revenue retro**  
+2. **VOC capture**  
+3. **Scorecard → Launch Call nurture** (human approve)  
+4. **Warm Assessment + meetup follow-up**  
+5. **Day-7 / Day-30** (+ accountability line)  
+6. **Short-video hooks** after VOC  
+7. **Churn watch** after ≥3 MRR accounts  
 
-Nothing auto-publishes or auto-spends without a human checkpoint.
+Nothing auto-publishes without a human checkpoint.
 
 ---
 
 ## 14. Open assumptions (label as unknown until measured)
 
-- Show→close rate (modeled ~25% — remasure after 20 showed calls)  
+- Show→close rate (modeled ~25%)  
+- Assessment → install conversion  
+- Concierge willingness-to-pay vs $497 Ghost Agent  
 - Operator COGS per snapshot + agent  
-- True weekly capacity beyond 4 (don’t claim higher until true)  
-- Exact GHL Private Integration Token / location IDs  
-- Inbound site: keep Solo/Growth copy or mirror dialer for 90 days  
+- True weekly capacity beyond 4  
 
 ---
 
 ## 15. Memory instructions for Grok
 
-When helping with Service Ghost:
+**Persistent strategic memory is multi-focus.** See `docs/omega-venture/STRATEGIC-MEMORY.md`. Hold L1 Job Capture, L2 Ghost Growth, Brand, SDR, warm/meetup, and deferred Hub/analytics **in parallel**. Priority = what to execute now; it is not permission to forget other focuses.
 
-1. Speak **Service Ghost**, never “Service Ghost / Prospecting Hub” as two products.  
-2. Sell **Job Capture Launch ($4,997)** as the Grand Slam; A/B as ladder.  
-3. Assume **GHL** is the client operating system.  
-4. Optimize for **Launch Calls and deposits**, not homepage redesign or SEO theater.  
-5. Never invent proof, SOC 2, or “600+ customers.”  
-6. Keep capital/MSP/Ghost Creatives out of the SG dialer.  
-7. Prefer cold dial + DFY install over PLG SaaS pricing races.  
-8. If strategy conflicts with old `$199 redesign` or Solo/Growth-primary docs, **this handoff wins**.
-
----
-
-## 16. Wall one-liner
-
-> We get money trades a live site in 72 hours and a Ghost on the phones — so jobs get booked while the owner stays on the tools.
+1. Speak **Service Ghost**, never two-product branding.  
+2. Sell **Job Capture Launch ($4,997)** as the Grand Slam; A/B/Concierge as ladder.  
+3. Use **Scorecard** (free) / **Assessment** (paid) — never client-facing “audit.”  
+4. Assume **GHL in the client’s account**.  
+5. Optimize active P0 for **Launch Calls, Assessments, and deposits** — while keeping L2/Brand in the registry.  
+6. Never invent proof.  
+7. Partner owns foundation call; fulfillment = Assess → Optimize → Automate.  
+8. **Ghost Growth** is Line 2 in memory (consider) — fence from dialer; do not delete the focus.  
+9. If strategy conflicts with old `$199` / Solo-Growth-primary / “audit” docs, **this handoff wins**.
 
 ---
 
-*Handoff compiled 2026-07-25 from product-marketing v3, 100M Grand Slam lock, competitive research (Viktor, Genius.ai, GlossGenius Reception, ClickFlow, Single Grain), revenue-now ops, and funnel copy/loops work.*
+## 16. Wall one-liners
+
+**Primary (outcome):**  
+> Money trades get phones covered and a live job-capture site in 72 hours — so missed calls become booked jobs while the owner stays on the tools.
+
+**Secondary (install detail):**  
+> We install the site on your GoHighLevel and put a Ghost on the phones — you own the account; we make it work.
+
+---
+
+*Updated 2026-08-01 with founder-approved Assessment dual-track, Ghost Concierge, client-owned GHL, Assess→Optimize→Automate, warm pipeline, meetup, accountability line. Prior synthesis: product-marketing, 100M Grand Slam, competitive research.*

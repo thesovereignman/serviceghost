@@ -20,7 +20,7 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 - **Free wedge:** Job Leak **Scorecard** (never say “audit” on cold)
 - **Warm deep dive:** Assessment **$999**
 - **Client OS:** GoHighLevel (**client-owned**)
-- **SG sales CRM:** **Attio** (not GHL for our pipeline)
+- **SG sales CRM:** **Attio** (not GHL for our pipeline) — see `docs/ATTIO.md`
 - **ICP:** Roofing / HVAC / plumbing / electrical — Tampa & SF
 - **Fonts (production):** Instrument Serif + Satoshi/Geist — **not** Klim/Untitled trial fonts
 - **Proof:** No “600+ SMBs,” fake logos, or fictional trade case studies
@@ -30,14 +30,17 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 | Fence | Rule |
 |-------|------|
 | Senior care | `research/verticals/senior-care/` — future **site section**; not Job Capture ICP |
-| Ghost Growth | **Separate repo** — creators Line 2; no Job Capture CTAs |
+| Ghost Growth | **Separate repo when started** — see `docs/GHOST-GROWTH.md`; no Job Capture CTAs |
 | `serviceghost-dev` | Private peer LP lab; promote only after profitable returns → see `docs/PROMOTE-FROM-DEV.md` |
 | Design `.dc.html` | Reference only — rebuild natively; do not port `support.js` |
 
-## Wave 0 (after this consolidation)
+## Where to edit
 
-Rebuild marketing from `brand/design_handoff/` + Job Capture truth. Kill fake SaaS claims still in `app/(marketing)/`.
+Start at [`docs/REPOS.md`](docs/REPOS.md). Lightning ops: [`docs/LIGHTNING-PATH.md`](docs/LIGHTNING-PATH.md).
 
+## Wave 0
+
+Marketing rebuilt from `brand/design_handoff/` (Job Capture). Fake SaaS claims removed from live marketing routes.
 ## Next.js
 
 Read `node_modules/next/dist/docs/` before writing Next code — this version differs from older training data.

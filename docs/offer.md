@@ -1,6 +1,9 @@
 # The Offer — $199 AI Website Redesign in 24 Hours
 
-> Source of truth for landing page copy, outreach sequences, and pricing pages.
+> **SUPERSEDED — not primary GTM.** Canon offers are in [`SERVICE-GHOST-HANDOFF.md`](SERVICE-GHOST-HANDOFF.md): Job Capture Launch **$4,997**, Website Launch **$1,997**, Ghost Agent **$997+$497/mo**, free **Job Leak Scorecard/Assessment**.  
+> Keep this file only as historical Ideabrowser / attraction-wedge research. Do not pitch `$199` on cold dials or as the homepage offer.
+
+> Former source of truth for landing page copy, outreach sequences, and pricing pages.
 > Derived from Ideabrowser research (project: automated-website-redesign-agency) + offer-engineering pass, 2026-06-10.
 
 ## Market diagnostic (read before writing any copy)

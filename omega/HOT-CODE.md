@@ -2,16 +2,15 @@
 
 | Item | Value |
 |------|--------|
-| **Working tree** | `/Users/coolestcompanyever/Documents/Prospecting Hub` |
-| **GitHub** | `thesovereignman/prospecting-hub` |
-| **Vercel project** | `serviceghost-prospecting-hub` |
+| **Working tree** | This repo (`serviceghost`) |
+| **GitHub** | `thesovereignman/serviceghost` |
 | **Live domain** | https://serviceghost.ai |
 | **CANON branch for prod** | `main` (merge via PR) |
-| **In-flight analytics branch** | `cursor/posthog-analytics-and-domain-redirects` (PostHog + domain redirects — not pushed as of plan date) |
-| **Parked product branch** | `~/prospecting-hub` → `feat/ghost-creatives` — do not treat as CANON |
+| **Former HOT** | `prospecting-hub` — archived redirect; do not deploy from it |
 
 ## Rules
 
-- Do **not** move this git tree onto Omega in this pass (model 2A).
-- Agents: edit HOT for code; edit this Omega folder for strategy/plans.
-- Product marketing context: `~/Documents/Prospecting Hub/.agents/product-marketing.md`
+- Edit **code + strategy + brand** in this repo.
+- Omega SSD (`/Volumes/Omega SSD/8. Service Ghost/`) mirrors `omega/` when mounted on Mac — see `docs/sdr/OMEGA-SYNC.md`.
+- Product marketing: `omega/00_Vision/` + `brand/design_handoff/`.
+- Lab LPs: `serviceghost-dev` only — [docs/PROMOTE-FROM-DEV.md](../docs/PROMOTE-FROM-DEV.md).
