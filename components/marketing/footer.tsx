@@ -1,162 +1,82 @@
 import Link from 'next/link'
 import { Logo } from './logo'
 
+const BOOK_HREF = process.env.NEXT_PUBLIC_LAUNCH_CALL_URL || '/book'
+
 export function Footer() {
   return (
     <footer
       style={{
-        background: '#161616',
-        color: '#c5c1b5',
-        padding: '64px 24px 32px',
-        fontFamily: 'var(--sg-font-sans)',
+        borderTop: '1.5px solid var(--sg-ink)',
+        background: 'var(--sg-dark)',
+        color: '#f5f0e3',
+        marginTop: 0,
       }}
     >
-      <div
-        className="sg-grid-5"
-        style={{
-          gap: 40,
-          maxWidth: 1180,
-          margin: '0 auto',
-          fontSize: 13,
-        }}
-      >
-        {/* Brand column */}
-        <div>
-          <Logo inverted />
-          <p style={{ fontSize: 13, marginTop: 14, color: '#bdb59d', maxWidth: 280, lineHeight: 1.6 }}>
-            We are the growth team SMBs hire when they don&apos;t want to hire a growth team. Built on agents, billed on outcomes.
-          </p>
-          <div style={{ marginTop: 18, display: 'flex', gap: 8 }}>
-            {['tw', 'li', 'gh'].map((s) => (
-              <div
-                key={s}
-                style={{
-                  width: 32,
-                  height: 32,
-                  background: '#2a2a2a',
-                  borderRadius: 4,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 10,
-                  color: '#6a6a6a',
-                  fontFamily: 'var(--sg-font-mono)',
-                }}
-              >
-                {s}
-              </div>
-            ))}
+      <div className="sg-inner" style={{ paddingTop: 48, paddingBottom: 48 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(25%, calc((900px - 100vw) * 999), 100%), 1fr))',
+            gap: 32,
+          }}
+        >
+          <div>
+            <Logo inverted />
+            <p style={{ marginTop: 16, maxWidth: 320, color: '#c9c4d4', fontSize: 14, lineHeight: 1.55 }}>
+              Job capture for money trades. Tampa &amp; San Francisco. Missed calls become booked jobs —
+              live in 72 business hours.
+            </p>
+          </div>
+          <div>
+            <div className="sg-eyebrow" style={{ color: '#c9c4d4', fontSize: 11, marginBottom: 12 }}>
+              Paths
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 14 }}>
+              <Link href="/scorecard" style={{ color: '#f5f0e3', textDecoration: 'none' }}>
+                Job Leak Scorecard
+              </Link>
+              <Link href="/pricing" style={{ color: '#f5f0e3', textDecoration: 'none' }}>
+                Pricing
+              </Link>
+              <Link href={BOOK_HREF} style={{ color: '#f5f0e3', textDecoration: 'none' }}>
+                Book Launch Call
+              </Link>
+            </div>
+          </div>
+          <div>
+            <div className="sg-eyebrow" style={{ color: '#c9c4d4', fontSize: 11, marginBottom: 12 }}>
+              Ops
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 14, color: '#c9c4d4' }}>
+              <span>Capacity: 4 installs / week</span>
+              <span>Client OS: GoHighLevel (yours)</span>
+              <a href="mailto:hello@serviceghost.ai" style={{ color: '#f5f0e3', textDecoration: 'none' }}>
+                hello@serviceghost.ai
+              </a>
+            </div>
           </div>
         </div>
-
-        {/* Products */}
-        <FooterCol
-          title="Products"
-          links={[
-            { label: 'Ad Campaigns AI', href: '/products/ad-campaigns-ai' },
-            { label: 'Content Engine', href: '/products/content-engine' },
-            { label: 'Lifecycle Loops', href: '/products/lifecycle-loops' },
-            { label: 'Creative Studio', href: '/products/creative-studio' },
-            { label: 'Attribution Lens', href: '/products/attribution-lens' },
-            { label: 'Custom Agents', href: '/products/custom-agents' },
-          ]}
-        />
-
-        {/* Solutions */}
-        <FooterCol
-          title="Solutions"
-          links={[
-            { label: 'Local services', href: '/solutions/local-services' },
-            { label: 'Restaurants', href: '/solutions/restaurants-retail' },
-            { label: 'eCommerce', href: '/solutions/ecommerce' },
-            { label: 'Home services', href: '/solutions/home-services' },
-            { label: 'Franchises', href: '/solutions/franchises' },
-            { label: 'Agencies', href: '/solutions/agencies' },
-          ]}
-        />
-
-        {/* Resources */}
-        <FooterCol
-          title="Resources"
-          links={[
-            { label: 'Blog', href: '/blog' },
-            { label: 'Case studies', href: '/customers' },
-            { label: 'Changelog', href: '/blog/whats-new-v4' },
-            { label: 'Manifesto', href: '/manifesto' },
-          ]}
-        />
-
-        {/* Company */}
-        <FooterCol
-          title="Company"
-          links={[
-            { label: 'About', href: '/about' },
-            { label: 'Customers', href: '/customers' },
-            { label: 'Pricing', href: '/pricing' },
-            { label: 'Website Redesign — $199', href: '/redesign' },
-            { label: 'Contact', href: '/contact' },
-          ]}
-        />
-      </div>
-
-      {/* Bottom bar */}
-      <div
-        className="sg-footer-bottom"
-        style={{
-          maxWidth: 1180,
-          margin: '40px auto 0',
-          borderTop: '1px solid #2a2a2a',
-          paddingTop: 22,
-          color: '#8a8579',
-          fontSize: 12,
-          fontFamily: 'var(--sg-font-sans)',
-        }}
-      >
-        <div>© 2026 Service Ghost, Inc.</div>
-        <div style={{ display: 'flex', gap: 16 }}>
-          <span>Terms</span>
-          <span>Privacy</span>
-          <span>Security</span>
+        <div
+          className="sg-footer-bottom"
+          style={{
+            marginTop: 40,
+            paddingTop: 20,
+            borderTop: '1px solid #3a3550',
+            display: 'flex',
+            justifyContent: 'space-between',
+            gap: 12,
+            fontSize: 12,
+            color: '#9a94a8',
+            fontFamily: 'var(--sg-font-mono)',
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+          }}
+        >
+          <span>© {new Date().getFullYear()} Service Ghost</span>
+          <span>Not a SaaS seat. Not an agency retainer.</span>
         </div>
       </div>
     </footer>
-  )
-}
-
-type FooterLink = string | { label: string; href: string }
-
-function FooterCol({ title, links }: { title: string; links: FooterLink[] }) {
-  return (
-    <div>
-      <h5
-        style={{
-          color: '#fff',
-          fontSize: 12,
-          textTransform: 'uppercase',
-          letterSpacing: '.1em',
-          margin: '0 0 14px',
-          fontFamily: 'var(--sg-font-mono)',
-          fontWeight: 500,
-        }}
-      >
-        {title}
-      </h5>
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
-        {links.map((l) => {
-          const label = typeof l === 'string' ? l : l.label
-          const href = typeof l === 'string' ? '#' : l.href
-          return (
-            <li key={label}>
-              <Link
-                href={href}
-                style={{ color: '#c5c1b5', textDecoration: 'none', fontSize: 13 }}
-              >
-                {label}
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-    </div>
   )
 }
