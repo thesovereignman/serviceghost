@@ -2,7 +2,9 @@
 
 **Status:** Done (2026-08-05). Production **serviceghost.ai** deploys from **`thesovereignman/serviceghost`** `main`.
 
-Former host: `prospecting-hub` (README redirect only — GitHub-Archive when ready).
+Vercel project name is still **`prospectinghub`** (historical) — that project’s Production alias is `serviceghost.ai`. Do not point the domain at the separate unused `serviceghost` Vercel project unless intentionally migrating the project shell.
+
+Former host repo: `prospecting-hub` (README redirect only — GitHub-Archive when ready).
 
 ## Verified smoke
 

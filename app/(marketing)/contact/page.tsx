@@ -8,7 +8,7 @@ export const metadata = {
   description: 'Reach Service Ghost — Launch Call or Job Leak Assessment for money trades.',
 }
 
-const BOOK = process.env.NEXT_PUBLIC_LAUNCH_CALL_URL || '/book'
+const BOOK = '/book'
 
 export default function ContactPage() {
   return (
