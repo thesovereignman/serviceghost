@@ -40,7 +40,7 @@ RESEARCH-FROM-bc-98b97916.md   synthesis from marketing-audit cloud agent
 research/          Owner.com, HeyTurbine, site plan, product-marketing, SDR
 archive/           parked marketing-desk experiment copy
 assets/
-  fonts/           Untitled Sans variable, roman + italic (TRIAL — see below)
+  fonts/           Klim Untitled trial removed — see assets/fonts/README.md
   logo/            ghost mark in 3 optical cuts + reversed, 2 lockups, icons
 designs/           30 prototypes (.dc.html), openable in any browser
   support.js       the design-tool runtime — DO NOT port into the codebase
@@ -100,19 +100,13 @@ scarcity is what makes it mean "this is the thing to click."
 - **Display** — `Instrument Serif` (Google Fonts), weights 400 only, roman +
   italic. Headlines, pull quotes. Always `letter-spacing: -0.01em` to `-0.02em`
   and `line-height: 1.02`–`1.15`.
-- **Body** — `Untitled Sans` (Klim Type Foundry) variable, `100 900`, roman +
-  italic. Supplied in `assets/fonts/`. **⚠ These are TRIAL files** — the
-  filenames were `test-untitled-sans-vf-*`. A trial license does not permit
-  production or public web use. **Purchase the Klim web license before
-  deploying.** Fallback stack: `'Untitled Sans', system-ui, sans-serif`.
+- **Body** — Production: **Geist** (or Instrument Sans in design previews via
+  Google Fonts). **Klim Untitled Sans trial binaries were removed** from this
+  pack — do not re-add without a purchased web license. Fallback:
+  `system-ui, sans-serif`.
 - **Mono** — `Commit Mono` preferred, `IBM Plex Mono` as the loaded fallback.
   Full stack: `'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace`.
   Used for all metadata, labels, ledgers, prices, IDs, button text.
-
-```css
-@font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
-@font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
-```
 
 Mono uppercase always carries `letter-spacing: 0.08em`–`0.12em`. Body copy sits
 at 14–17px, `line-height: 1.6`, measure `≤ 62ch`, `text-wrap: pretty`.
@@ -469,8 +463,8 @@ F–H waitlist — H *is* the seat-offer email) plus `weekly-review-email.html`.
 variant for dark panels; two lockups; favicon, apple-touch-icon, maskable-512;
 plus `ghost-mark-26-2x.png` / `-3x.png` rasters for email.
 
-`assets/fonts/` — Untitled Sans variable, roman + italic. **Trial license —
-purchase before production.**
+`assets/fonts/` — Klim Untitled trial `.woff2` removed. See `assets/fonts/README.md`.
+Production site uses Geist + Instrument Serif + IBM Plex Mono.
 
 Instrument Serif and IBM Plex Mono load from Google Fonts. Commit Mono is a
 paid face listed first in the mono stack; it degrades to IBM Plex Mono cleanly
@@ -494,10 +488,11 @@ the client.
 3. **Art-direction lane not locked.** `Art Direction.dc.html` shows three lanes
    and asks for one to be chosen. Photography can't be briefed until it is.
 4. **One case study.** Grow Moringa carries all the proof load.
-5. **Untitled Sans is trial-licensed.** Buy it or the site is not legal to
-   deploy.
-6. **No backend.** No form endpoint, no scan worker, no Send action, no email
-   sending, no analytics sink. See `BACKEND.md` §0 and §10.
+5. **Klim Untitled Sans excluded.** Trial binaries removed; production uses
+   Geist / Instrument Sans stand-ins until a licensed face is chosen.
+6. **Backend partial.** Marketing leads (assessment, contact, waitlist) write
+   to Postgres; scan worker / operator Send / full seat machine still open —
+   see `BACKEND.md` §0 and §10.
 7. **Nothing user-tested.** The seat model, the "$2 out" claim, and the
    free-assessment-then-silence promise have never been read by a real service
    business owner.

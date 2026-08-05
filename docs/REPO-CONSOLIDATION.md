@@ -18,7 +18,7 @@
 
 ## Vercel cutover
 
-Production was on **prospecting-hub**. Point the `serviceghost.ai` Vercel project at **this** repo (`serviceghost`), same env vars, redeploy, smoke-test, then archive hub. See [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md).
+**Complete.** Production **serviceghost.ai** deploys from **this** repo (`serviceghost`) `main`. See [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md). GitHub-Archive former hosts when ready.
 
 ## Archives
 
@@ -38,6 +38,7 @@ See [REPOS.md](REPOS.md).
 | `plans/service-ghost-build-plan.md` | P0→P5 (mirrored as `omega/05_Plans/PRODUCT-BUILD-PLAN.md`) |
 | `REVENUE-NOW` / `GAPS` / `offer.md` | SUPERSEDED banners → handoff |
 | `LIGHTNING-PATH.md` | P0 cash checklist |
+| `WAVE0-DEFERRED.md` | Scaffold status for VSL / checkout / waitlist / ledger / ops |
 | `ATTIO.md` | Sales CRM vs client GHL |
 | `GHOST-GROWTH.md` | Line 2 fence + create-when-ready |
 | `PROMOTE-FROM-DEV.md` | serviceghost-dev lab fence |
