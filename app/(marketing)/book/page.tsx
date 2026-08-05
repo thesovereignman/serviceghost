@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
+import { LAUNCH_CALL_URL, launchCallEmbedUrl } from '@/lib/marketing/urls'
 
 export const metadata = {
   title: 'Book a Launch Call',
   description: '15–20 minute Launch Call for Job Capture. Tampa & San Francisco money trades.',
 }
 
-const BOOK = process.env.NEXT_PUBLIC_LAUNCH_CALL_URL
+const EMBED = launchCallEmbedUrl(LAUNCH_CALL_URL)
 
 export default function BookPage() {
   return (
@@ -32,33 +33,24 @@ export default function BookPage() {
             15–20 minutes. Pick Job Capture Launch, Website Launch, or Ghost Agent. Capacity: 4 installs / week.
           </p>
 
-          {BOOK ? (
-            <div className="sg-panel" style={{ minHeight: 640 }}>
-              <iframe
-                src={BOOK}
-                title="Launch Call calendar"
-                style={{ width: '100%', height: 640, border: 0 }}
-              />
-            </div>
-          ) : (
-            <div className="sg-panel" style={{ padding: 28 }}>
-              <p style={{ margin: '0 0 16px', color: 'var(--sg-muted)' }}>
-                Calendar embed not configured yet. Email to book, or start with an Assessment.
-              </p>
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <a
-                  href="mailto:hello@serviceghost.ai?subject=Launch%20Call"
-                  className="sg-btn sg-btn-primary"
-                  style={{ padding: '14px 22px' }}
-                >
-                  Email to book
-                </a>
-                <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
-                  Get Assessment
-                </Link>
-              </div>
-            </div>
-          )}
+          <div className="sg-panel" style={{ minHeight: 640, overflow: 'hidden' }}>
+            <iframe
+              src={EMBED}
+              title="Launch Call calendar"
+              style={{ width: '100%', height: 640, border: 0 }}
+              loading="lazy"
+            />
+          </div>
+          <p style={{ marginTop: 16, fontSize: 13, color: 'var(--sg-muted)' }}>
+            Calendar not loading?{' '}
+            <a href={LAUNCH_CALL_URL} style={{ color: 'var(--sg-madder)' }}>
+              Open Cal.com
+            </a>
+            {' · '}
+            <Link href="/assessment" style={{ color: 'var(--sg-madder)' }}>
+              Get Assessment
+            </Link>
+          </p>
         </div>
       </section>
       <FooterLanding />

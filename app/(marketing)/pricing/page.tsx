@@ -8,7 +8,7 @@ export const metadata = {
     'Job Capture Launch $4,997 · Website Launch $1,997 · Ghost Agent $997 + $497/mo · Job Leak Assessment free.',
 }
 
-const BOOK = process.env.NEXT_PUBLIC_LAUNCH_CALL_URL || '/book'
+const BOOK = '/book'
 
 export default function PricingPage() {
   return (
