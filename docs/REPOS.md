@@ -6,7 +6,7 @@
 |------|------|--------|
 | **serviceghost** | Production app + strategy (`omega/`) + brand (`brand/design_handoff/`) + research | **Edit code & strategy here** |
 | **serviceghost-dev** | Private peer LPs / offer experiments (`*.serviceghost.dev`) | Lab only — promote after profitable returns ([PROMOTE-FROM-DEV.md](PROMOTE-FROM-DEV.md)) |
-| **ghost-growth** | Line 2 creators (not started) | Separate repo when Line 2 starts — [GHOST-GROWTH.md](GHOST-GROWTH.md) |
+| **ghostgrowth** | Line 2 creators / content engine | [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) — [GHOST-GROWTH.md](GHOST-GROWTH.md) |
 | prospecting-hub | Former HOT app | **Archived redirect** — do not develop |
 | service-ghost | Former strategy vault | **Archived redirect** — do not develop |
 | prospecting | Empty stub | **Archived redirect** — do not develop |

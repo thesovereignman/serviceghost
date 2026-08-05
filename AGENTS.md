@@ -30,7 +30,7 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 | Fence | Rule |
 |-------|------|
 | Senior care | `research/verticals/senior-care/` — future **site section**; not Job Capture ICP |
-| Ghost Growth | **Separate repo when started** — see `docs/GHOST-GROWTH.md`; no Job Capture CTAs |
+| Ghost Growth | **[`ghostgrowth`](https://github.com/thesovereignman/ghostgrowth)** — creators Line 2; no Job Capture CTAs — see `docs/GHOST-GROWTH.md` |
 | `serviceghost-dev` | Private peer LP lab; promote only after profitable returns → see `docs/PROMOTE-FROM-DEV.md` |
 | Design `.dc.html` | Reference only — rebuild natively; do not port `support.js` |
 
