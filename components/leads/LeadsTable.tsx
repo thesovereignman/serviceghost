@@ -85,7 +85,7 @@ export function LeadsTable({ initialLeads }: { initialLeads: Lead[] }) {
               <td className="px-4 py-3 whitespace-nowrap">
                 <StatusBadge
                   status={
-                    lead.source === 'scorecard'
+                    lead.source === 'assessment' || lead.source === 'scorecard'
                       ? 'silver'
                       : lead.source === 'redesign'
                         ? 'gold'
@@ -93,8 +93,8 @@ export function LeadsTable({ initialLeads }: { initialLeads: Lead[] }) {
                   }
                 />
                 <div className="text-xs text-muted-foreground mt-1">
-                  {lead.source === 'scorecard'
-                    ? 'Job Leak Scorecard'
+                  {lead.source === 'assessment' || lead.source === 'scorecard'
+                    ? 'Job Leak Assessment'
                     : lead.source === 'redesign'
                       ? '$199 redesign'
                       : lead.source === 'contact'

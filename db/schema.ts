@@ -84,7 +84,7 @@ export const leads = pgTable('leads', {
   businessName: text('business_name'),
   businessType: text('business_type'),
   notes: text('notes'),
-  // 'scorecard' | 'contact' | 'redesign' (parked experiment)
+  // 'assessment' | 'scorecard' (alias) | 'contact' | 'redesign' (parked)
   source: text('source').notNull().default('redesign'),
   // new → contacted → won | lost
   status: text('status').notNull().default('new'),

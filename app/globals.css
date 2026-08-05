@@ -164,36 +164,44 @@
   --cc-ghost-tint: #1a1d3a;
 }
 
-/* ── Service Ghost marketing — Job Capture / paper-ink-madder ── */
+/* ── Service Ghost marketing — Aug Job Capture handoff (Paper Ghost · Qali) ── */
 .marketing {
+  /* Untitled Sans → Geist until Klim license; mono = Commit Mono → IBM Plex Mono */
   --sg-font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --sg-font-mono: var(--font-ibm-plex-mono), var(--font-geist-mono), ui-monospace, Menlo, monospace;
-  --sg-font-serif: var(--font-instrument-serif), "Times New Roman", serif;
-  --sg-bg: #f5f0e3;
-  --sg-bg-2: #e8e3d6;
-  --sg-card: #fbf8f1;
-  --sg-dark: #1a162e;
-  --sg-ink: #1a162e;
-  --sg-ink-2: #54505f;
-  --sg-muted: #54505f;
-  --sg-muted-2: #7a7685;
-  --sg-line: #b8b3b0;
-  --sg-line-2: #b8b3b0;
-  --sg-box: #e8e3d6;
-  --sg-accent: #a33124; /* madder — action only */
-  --sg-madder: #a33124;
-  --sg-mint: #2bd482;
-  --sg-coral: #a33124;
-  --sg-ghost: #1a162e;
-  --sg-ok: #1a7f4c;
+  --sg-font-mono: "Commit Mono", var(--font-ibm-plex-mono), ui-monospace, Menlo, monospace;
+  --sg-font-serif: var(--font-instrument-serif), Georgia, serif;
+  --sg-paper: oklch(95.5% 0.018 90);
+  --sg-raised: oklch(98% 0.01 90);
+  --sg-ink: oklch(22% 0.045 290);
+  --sg-muted: oklch(44% 0.025 300);
+  --sg-rule: oklch(77% 0.007 54);
+  --sg-madder: oklch(46% 0.15 25);
+  --sg-danger: oklch(52% 0.14 22);
+  --sg-ok: oklch(52% 0.06 150);
+  --sg-warn: oklch(56% 0.08 75);
+  /* aliases used by older components */
+  --sg-bg: var(--sg-paper);
+  --sg-card: var(--sg-raised);
+  --sg-ink-2: var(--sg-muted);
+  --sg-line: var(--sg-rule);
+  --sg-dark: var(--sg-ink);
+  --sg-accent: var(--sg-madder);
   --sg-radius: 0;
   font-family: var(--sg-font-sans);
-  background-color: var(--sg-bg);
+  background-color: var(--sg-paper);
   color: var(--sg-ink);
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   position: relative;
+}
+
+.marketing a {
+  color: var(--sg-ink);
+  text-decoration: none;
+}
+.marketing a:hover {
+  color: var(--sg-madder);
 }
 
 .marketing::before {
@@ -212,8 +220,29 @@
   z-index: 2;
 }
 
+/* Page rail — Aug screens use 1120 (landing) or 1280 (pricing/assessment) */
+.marketing .sg-rail {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  border-left: 1.5px solid var(--sg-rule);
+  border-right: 1.5px solid var(--sg-rule);
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--sg-paper);
+}
+.marketing .sg-rail-wide {
+  max-width: 1280px;
+}
+
+.marketing .sg-pad {
+  padding-left: clamp(20px, 4.5vw, 44px);
+  padding-right: clamp(20px, 4.5vw, 44px);
+}
+
 .marketing h1,
 .marketing h2,
+.marketing h3.sg-display,
 .marketing .sg-display {
   font-family: var(--sg-font-serif);
   font-weight: 400;
@@ -223,140 +252,234 @@
 }
 
 .marketing .sg-mono,
-.marketing .sg-eyebrow,
+.marketing .sg-eyebrow {
+  font-family: var(--sg-font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.marketing .sg-label {
+  display: block;
+  font-family: var(--sg-font-mono);
+  font-size: clamp(11px, calc(12.53px - 0.137vw), 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sg-muted);
+  margin-bottom: 7px;
+}
+
 .marketing .sg-btn {
   font-family: var(--sg-font-mono);
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  border-radius: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.marketing .sg-btn-primary {
+  color: var(--sg-paper);
+  background: var(--sg-madder);
+  border: 1.5px solid var(--sg-madder);
+}
+.marketing .sg-btn-primary:hover {
+  background: var(--sg-ink);
+  border-color: var(--sg-ink);
+  color: var(--sg-paper);
+}
+.marketing .sg-btn-ghost {
+  color: var(--sg-ink);
+  background: transparent;
+  border: 1.5px solid var(--sg-ink);
+}
+.marketing .sg-btn-ghost:hover {
+  border-color: var(--sg-madder);
+  color: var(--sg-madder);
+}
+.marketing .sg-btn-nav {
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 12px;
 }
 
 .marketing a:focus-visible,
 .marketing button:focus-visible,
 .marketing input:focus-visible,
 .marketing textarea:focus-visible {
-  outline: 2px solid var(--sg-bg);
+  outline: 2px solid var(--sg-paper);
   outline-offset: -4px;
   box-shadow: 0 0 0 2px var(--sg-madder);
 }
 
-.marketing .sg-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 56px;
+.marketing .sg-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--sg-font-mono);
+  font-size: 15px;
+  color: var(--sg-ink);
+  background: var(--sg-paper);
+  border: 1.5px solid var(--sg-ink);
+  padding: 14px 15px;
+  outline: none;
+  border-radius: 0;
+}
+.marketing .sg-input:focus {
+  border-color: var(--sg-madder);
+  box-shadow: 0 0 0 2px var(--sg-paper), 0 0 0 4px var(--sg-madder);
+}
+.marketing .sg-input-name {
+  font-family: var(--sg-font-sans);
 }
 
-/* ── Service Ghost responsive grid utilities ── */
-.marketing .sg-grid-2,
-.marketing .sg-grid-3,
-.marketing .sg-grid-4,
-.marketing .sg-grid-5,
-.marketing .sg-grid-6,
-.marketing .sg-cols-text-image,
-.marketing .sg-cols-image-text {
-  display: grid;
-}
-.marketing .sg-grid-2 { grid-template-columns: repeat(2, 1fr); }
-.marketing .sg-grid-3 { grid-template-columns: repeat(3, 1fr); }
-.marketing .sg-grid-4 { grid-template-columns: repeat(4, 1fr); }
-.marketing .sg-grid-5 { grid-template-columns: 1.4fr repeat(4, 1fr); } /* footer */
-.marketing .sg-grid-6 { grid-template-columns: repeat(6, 1fr); }       /* manifesto */
-.marketing .sg-cols-text-image,
-.marketing .sg-cols-image-text {
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-}
-
-.marketing .sg-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.86fr);
-  align-items: center;
-  gap: 64px;
-}
-
-.marketing .sg-logo-wall {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 12px;
-  align-items: center;
-}
-
-/* Compare table needs horizontal scroll on mobile, not column collapse */
-.marketing .sg-table-scroll { overflow-x: auto; }
-
-/* Visibility helpers for nav hamburger */
-.marketing .sg-mobile-only { display: none; }
-.marketing .sg-desktop-only { display: flex; }
-
-/* Manifesto sticky-label row (200px label | content) */
-.marketing .sg-manifesto-row {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 64px;
-}
-.marketing .sg-manifesto-label { position: sticky; top: 24px; align-self: start; }
-
-/* Footer bottom bar (copyright | links) */
-.marketing .sg-footer-bottom {
+.marketing .sg-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  padding: 18px clamp(20px, 4.5vw, 44px);
+  border-bottom: 1.5px solid var(--sg-ink);
+  background: var(--sg-paper);
+}
+.marketing .sg-header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
-/* Mobile menu overlay */
-.marketing .sg-mobile-menu {
-  position: fixed;
-  inset: 0;
-  background: var(--sg-bg);
-  z-index: 100;
+.marketing .sg-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0px, calc((100vw - 600px) * 999), 11px);
+  color: var(--sg-ink);
+  text-decoration: none;
+}
+.marketing .sg-wordmark {
+  font-family: var(--sg-font-serif);
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: calc((100vw - 600px) * 999);
+}
+
+.marketing .sg-nav-links {
+  display: flex;
+  gap: clamp(0px, calc((100vw - 600px) * 999), 26px);
+  font-family: var(--sg-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sg-muted);
+}
+.marketing .sg-nav-links a {
+  color: inherit;
+}
+.marketing .sg-nav-links a:hover {
+  color: var(--sg-madder);
+}
+.marketing .sg-hide-hand {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: calc((100vw - 600px) * 999);
+}
+
+.marketing .sg-footer-landing {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 30px clamp(20px, 4.5vw, 44px);
+  font-family: var(--sg-font-mono);
+  font-size: 11.5px;
+  color: var(--sg-muted);
+}
+.marketing .sg-footer-landing-left {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0px, calc((100vw - 600px) * 999), 11px);
+}
+.marketing .sg-footer-site {
+  padding: 26px clamp(20px, 4.5vw, 44px);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--sg-font-mono);
+  font-size: 11px;
+  color: var(--sg-muted);
+}
+
+.marketing .sg-panel {
+  background: var(--sg-raised);
+  border: 1.5px solid var(--sg-ink);
+}
+.marketing .sg-rule-row {
+  border-top: 1px solid var(--sg-rule);
+}
+
+/* Seam grid (negative margin trick from handoff) */
+.marketing .sg-seam-grid {
+  display: grid;
+  overflow: hidden;
+  gap: 0;
+  border: 1.5px solid var(--sg-ink);
+}
+.marketing .sg-seam-cell {
+  background: var(--sg-raised);
+  padding: 20px 22px;
+  border-left: 1.5px solid var(--sg-ink);
+  border-top: 1.5px solid var(--sg-ink);
+  margin-left: -1.5px;
+  margin-top: -1.5px;
+}
+
+.marketing .sg-outcomes {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(clamp(24%, calc((900px - 100vw) * 999), clamp(40%, calc((600px - 100vw) * 999), 100%)), 1fr)
+  );
+}
+
+.marketing .sg-pricing-grid {
+  display: grid;
+  overflow: hidden;
+  gap: 0;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(clamp(24%, calc((900px - 100vw) * 999), clamp(40%, calc((600px - 100vw) * 999), 100%)), 1fr)
+  );
+  border-bottom: 1.5px solid var(--sg-ink);
+}
+.marketing .sg-pricing-card {
+  padding: 34px 26px;
   display: flex;
   flex-direction: column;
-  padding: 24px;
-  overflow-y: auto;
+  border-left: 1.5px solid var(--sg-ink);
+  border-top: 1.5px solid var(--sg-ink);
+  margin-left: -1.5px;
+  margin-top: -1.5px;
+  background: var(--sg-paper);
+}
+.marketing .sg-pricing-card-ink {
+  background: var(--sg-ink);
+  color: var(--sg-paper);
 }
 
-/* Hamburger button */
-.marketing .sg-hamburger {
-  background: transparent;
-  border: 1px solid var(--sg-ink);
-  border-radius: 4px;
-  padding: 6px 10px;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  color: var(--sg-ink);
-  font-family: var(--sg-font-mono);
+.marketing .sg-split-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 
-/* ≤1024px (tablet): hamburger appears, dense grids drop to 2 cols */
-@media (max-width: 1024px) {
-  .marketing .sg-inner { padding: 0 32px; }
-  .marketing .sg-mobile-only { display: inline-flex; }
-  .marketing .sg-desktop-only { display: none; }
-  .marketing .sg-grid-3,
-  .marketing .sg-grid-4,
-  .marketing .sg-grid-5,
-  .marketing .sg-grid-6 { grid-template-columns: repeat(2, 1fr); }
-  .marketing .sg-hero-grid { grid-template-columns: 1fr; gap: 40px; }
-  .marketing .sg-logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-/* ≤640px (mobile): single column everywhere, padding tightens, hero/section shrink */
-@media (max-width: 640px) {
-  .marketing .sg-inner { padding: 0 20px; }
-  .marketing .sg-grid-2,
-  .marketing .sg-grid-3,
-  .marketing .sg-grid-4,
-  .marketing .sg-grid-5,
-  .marketing .sg-grid-6,
-  .marketing .sg-cols-text-image,
-  .marketing .sg-cols-image-text,
-  .marketing .sg-manifesto-row {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .marketing .sg-manifesto-label { position: static; }
-  .marketing .sg-section-pad { padding-top: 56px !important; padding-bottom: 56px !important; }
-  .marketing .sg-footer-bottom { flex-direction: column; align-items: flex-start; }
-  .marketing .sg-logo-wall { grid-template-columns: 1fr 1fr; }
+/* Legacy inner helper */
+.marketing .sg-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4.5vw, 44px);
 }

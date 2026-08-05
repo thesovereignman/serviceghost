@@ -1,121 +1,382 @@
 import Link from 'next/link'
-import { Nav } from '@/components/marketing/nav'
-import { Footer } from '@/components/marketing/footer'
+import { NavSite } from '@/components/marketing/nav'
+import { FooterSite } from '@/components/marketing/footer'
 
 export const metadata = {
   title: 'Pricing',
-  description: 'Job Capture Launch $4,997. Website Launch $1,997. Ghost Agent continuity. Free Scorecard.',
+  description:
+    'Job Capture Launch $4,997 · Website Launch $1,997 · Ghost Agent $997 + $497/mo · Job Leak Assessment free.',
 }
 
 const BOOK = process.env.NEXT_PUBLIC_LAUNCH_CALL_URL || '/book'
 
-const SKUS = [
-  {
-    role: 'Attraction',
-    name: 'Job Leak Scorecard',
-    price: 'Free',
-    promise: 'One-page grade + fixes within a day → soft path to Launch Call.',
-    cta: { href: '/scorecard', label: 'Get Scorecard' },
-    primary: false,
-  },
-  {
-    role: 'Warm deep dive',
-    name: 'Service Ghost Assessment',
-    price: '$999',
-    promise: 'Discovery + report + review → scopes A/B/C. Refund if no clear map.',
-    cta: { href: BOOK, label: 'Book Launch Call' },
-    primary: false,
-  },
-  {
-    role: 'Flagship',
-    name: 'Job Capture Launch',
-    price: '$4,997',
-    promise: 'Live lead-capture site ≤72 business hours + Ghost path + month 1. 50% deposit.',
-    cta: { href: BOOK, label: 'Book Launch Call' },
-    primary: true,
-  },
-  {
-    role: 'Downsell',
-    name: 'Website Launch',
-    price: '$1,997',
-    promise: 'Live GHL lead-capture site in 72 business hours — site only.',
-    cta: { href: BOOK, label: 'Book Launch Call' },
-    primary: false,
-  },
-  {
-    role: 'Continuity',
-    name: 'Ghost Agent',
-    price: '$997 + $497/mo',
-    promise: 'Missed calls / after-hours / estimate follow-up → calendar.',
-    cta: { href: BOOK, label: 'Book Launch Call' },
-    primary: false,
-  },
-]
-
 export default function PricingPage() {
   return (
-    <>
-      <Nav />
-      <section style={{ padding: '64px 0 80px' }}>
-        <div className="sg-inner">
-          <p className="sg-eyebrow" style={{ color: 'var(--sg-madder)', fontSize: 11, marginBottom: 14 }}>
-            Offer ladder
+    <div className="sg-rail sg-rail-wide">
+      <NavSite active="pricing" />
+
+      <section
+        className="sg-pad"
+        style={{ paddingTop: 68, paddingBottom: 'clamp(20px, 4.5vw, 44px)', borderBottom: '1.5px solid var(--sg-ink)' }}
+      >
+        <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
+          Pricing · four things, four prices
+        </div>
+        <h1
+          style={{
+            fontSize: 'clamp(38px, 5.2vw, 58px)',
+            lineHeight: 1.03,
+            letterSpacing: '-0.02em',
+            margin: '0 0 20px',
+            maxWidth: '20ch',
+          }}
+        >
+          Every number is on this page.
+        </h1>
+        <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '58ch', margin: 0 }}>
+          No &quot;contact us for pricing&quot;, no discovery call to find out what something costs. If you want
+          the cheapest version of this: the assessment is free and you can act on it yourself.
+        </p>
+      </section>
+
+      <section id="pricing" className="sg-pricing-grid">
+        <div className="sg-pricing-card">
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--sg-muted)',
+              lineHeight: '13px',
+              minHeight: 26,
+              marginBottom: 14,
+            }}
+          >
+            Job Leak Assessment
+          </div>
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 38,
+              lineHeight: 1,
+              color: 'var(--sg-madder)',
+              marginBottom: 6,
+            }}
+          >
+            $0
+          </div>
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 11,
+              color: 'var(--sg-muted)',
+              marginBottom: 22,
+            }}
+          >
+            once, per site
+          </div>
+          <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
+            A scan of your site, read by a person, back within a day. Named findings, ranked, with what
+            we&apos;d fix first.
           </p>
-          <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)', margin: '0 0 12px' }}>Pricing</h1>
-          <p style={{ maxWidth: 520, color: 'var(--sg-ink-2)', marginBottom: 40 }}>
-            Capacity capped at 4 installs / week. Client OS is your GoHighLevel — install + recipes +
-            accountability, not hostage seats.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', border: '1.5px solid var(--sg-ink)' }}>
-            {SKUS.map((sku, i) => (
-              <div
-                key={sku.name}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns:
-                    'repeat(auto-fit, minmax(clamp(25%, calc((900px - 100vw) * 999), 100%), 1fr))',
-                  gap: 16,
-                  padding: 24,
-                  borderTop: i === 0 ? undefined : '1px solid var(--sg-line)',
-                  background: sku.primary ? 'var(--sg-card)' : 'var(--sg-bg)',
-                }}
-              >
-                <div>
-                  <div className="sg-mono" style={{ fontSize: 11, color: 'var(--sg-ink-2)', marginBottom: 8 }}>
-                    {sku.role}
-                  </div>
-                  <div style={{ fontFamily: 'var(--sg-font-serif)', fontSize: 26 }}>{sku.name}</div>
-                </div>
-                <div className="sg-mono" style={{ fontSize: 16, alignSelf: 'center' }}>
-                  {sku.price}
-                </div>
-                <p style={{ margin: 0, color: 'var(--sg-ink-2)', fontSize: 14, alignSelf: 'center' }}>
-                  {sku.promise}
-                </p>
-                <div style={{ alignSelf: 'center' }}>
-                  <Link
-                    href={sku.cta.href}
-                    className="sg-btn"
-                    style={{
-                      display: 'inline-block',
-                      background: sku.primary ? 'var(--sg-madder)' : 'transparent',
-                      color: sku.primary ? '#f5f0e3' : 'var(--sg-ink)',
-                      border: '1.5px solid var(--sg-ink)',
-                      padding: '12px 16px',
-                      fontSize: 11,
-                      textDecoration: 'none',
-                      borderRadius: 0,
-                    }}
-                  >
-                    {sku.cta.label}
-                  </Link>
-                </div>
+          <div style={{ fontSize: 13.5, lineHeight: 1.9, color: 'var(--sg-muted)', marginBottom: 24, flex: 1 }}>
+            {['Full site scan', 'Human review', 'Ranked fix list', 'Yours to keep'].map((t) => (
+              <div key={t} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
+                {t}
               </div>
             ))}
           </div>
+          <Link
+            href="/assessment"
+            style={{
+              border: '1.5px solid var(--sg-ink)',
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 12,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              padding: 14,
+              textAlign: 'center',
+              color: 'var(--sg-ink)',
+            }}
+          >
+            Start here
+          </Link>
+        </div>
+
+        <div className="sg-pricing-card sg-pricing-card-ink">
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              opacity: 0.7,
+              lineHeight: '13px',
+              minHeight: 26,
+              marginBottom: 14,
+            }}
+          >
+            Job Capture Launch · most take this
+          </div>
+          <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 38, lineHeight: 1, marginBottom: 6 }}>
+            $4,997
+          </div>
+          <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 11, opacity: 0.7, marginBottom: 22 }}>
+            one payment · ≤72 business hours
+          </div>
+          <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
+            Live lead-capture site in your GHL + Ghost on the phones + month 1. The default close when the site
+            is the leak.
+          </p>
+          <div style={{ fontSize: 13.5, lineHeight: 1.9, opacity: 0.85, marginBottom: 24, flex: 1 }}>
+            {[
+              'Live GHL capture site ≤72h',
+              'Forms → CRM · calendar-ready',
+              'Missed-call / after-hours path',
+              'Estimate follow-up that books',
+              'Month 1 Ghost Agent included',
+            ].map((t) => (
+              <div
+                key={t}
+                style={{ borderTop: '1px solid oklch(95.5% 0.018 90 / .25)', paddingTop: 8 }}
+              >
+                {t}
+              </div>
+            ))}
+          </div>
+          <Link
+            href={BOOK}
+            className="sg-btn sg-btn-primary"
+            style={{ padding: 14, textAlign: 'center', fontSize: 12, letterSpacing: '0.06em' }}
+          >
+            Book Job Capture
+          </Link>
+        </div>
+
+        <div className="sg-pricing-card">
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--sg-muted)',
+              lineHeight: '13px',
+              minHeight: 26,
+              marginBottom: 14,
+            }}
+          >
+            Website Launch
+          </div>
+          <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 38, lineHeight: 1, marginBottom: 6 }}>
+            $1,997
+          </div>
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 11,
+              color: 'var(--sg-muted)',
+              marginBottom: 22,
+            }}
+          >
+            one payment · ≤72 business hours
+          </div>
+          <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
+            The site only. For owners whose phones are covered but the website is the leak.
+          </p>
+          <div style={{ fontSize: 13.5, lineHeight: 1.9, color: 'var(--sg-muted)', marginBottom: 24, flex: 1 }}>
+            {[
+              'Live GHL capture site ≤72h',
+              'Mobile-first · forms to CRM',
+              'Calendar-ready booking path',
+              'No Ghost Agent included',
+            ].map((t) => (
+              <div key={t} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
+                {t}
+              </div>
+            ))}
+          </div>
+          <Link
+            href={BOOK}
+            style={{
+              border: '1.5px solid var(--sg-ink)',
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 12,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              padding: 14,
+              textAlign: 'center',
+              color: 'var(--sg-ink)',
+            }}
+          >
+            Book Website Launch
+          </Link>
+        </div>
+
+        <div className="sg-pricing-card">
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--sg-muted)',
+              lineHeight: '13px',
+              minHeight: 26,
+              marginBottom: 14,
+            }}
+          >
+            Ghost Agent
+          </div>
+          <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 38, lineHeight: 1, marginBottom: 6 }}>
+            $997
+          </div>
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 11,
+              color: 'var(--sg-muted)',
+              marginBottom: 22,
+            }}
+          >
+            setup, then <span style={{ color: 'var(--sg-ink)' }}>$497/mo</span>
+          </div>
+          <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
+            Covers missed calls, after-hours, and estimate follow-up so jobs book into the calendar. Cancel any
+            month.
+          </p>
+          <div style={{ fontSize: 13.5, lineHeight: 1.9, color: 'var(--sg-muted)', marginBottom: 24, flex: 1 }}>
+            {[
+              'Missed-call / after-hours cover',
+              'Estimate follow-up sequences',
+              'Best-fit voice agent per niche',
+              'Month to month',
+            ].map((t) => (
+              <div key={t} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
+                {t}
+              </div>
+            ))}
+          </div>
+          <Link
+            href={BOOK}
+            style={{
+              border: '1.5px solid var(--sg-ink)',
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 12,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              padding: 14,
+              textAlign: 'center',
+              color: 'var(--sg-ink)',
+            }}
+          >
+            Add Ghost Agent
+          </Link>
         </div>
       </section>
-      <Footer />
-    </>
+
+      <section className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderRight: '1.5px solid var(--sg-rule)' }}>
+          <h2 style={{ fontSize: 30, lineHeight: 1.1, margin: '0 0 22px' }}>What isn&apos;t included, ever</h2>
+          <div style={{ fontSize: 14.5, lineHeight: 1.6 }}>
+            <div style={{ padding: '13px 0', borderBottom: '1px solid var(--sg-rule)' }}>
+              <strong style={{ fontWeight: 600 }}>Ad spend.</strong> We don&apos;t touch budgets. If you want
+              ads, we&apos;ll say so and point you at someone.
+            </div>
+            <div style={{ padding: '13px 0', borderBottom: '1px solid var(--sg-rule)' }}>
+              <strong style={{ fontWeight: 600 }}>A guaranteed revenue number.</strong> Nobody can honestly
+              promise jobs booked. We promise site live in 72 business hours — or we work free until it is.
+            </div>
+            <div style={{ padding: '13px 0', borderBottom: '1px solid var(--sg-rule)' }}>
+              <strong style={{ fontWeight: 600 }}>Lock-in.</strong> Ghost Agent is month to month. Job Capture
+              Launch is a one-off install.
+            </div>
+            <div style={{ padding: '13px 0' }}>
+              <strong style={{ fontWeight: 600 }}>Your data, resold.</strong> Never. It&apos;s yours and it
+              stays in your accounts.
+            </div>
+          </div>
+        </div>
+        <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
+          <h2 style={{ fontSize: 30, lineHeight: 1.1, margin: '0 0 22px' }}>The honest comparison</h2>
+          <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 13, lineHeight: 1.9 }}>
+            {(
+              [
+                ['Agency retainer, Tampa', '$2–5k/mo'],
+                ['One junior marketer', '$1.8k/mo + time'],
+                ['Doing it yourself', '~6 hrs/week'],
+              ] as const
+            ).map(([a, b]) => (
+              <div
+                key={a}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  padding: '12px 0',
+                  borderBottom: '1px solid var(--sg-rule)',
+                }}
+              >
+                <span>{a}</span>
+                <span>{b}</span>
+              </div>
+            ))}
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                padding: '12px 0',
+                color: 'var(--sg-madder)',
+              }}
+            >
+              <span>Launch + Ghost Agent</span>
+              <span>$4,997 + $997, then $497/mo</span>
+            </div>
+          </div>
+          <p style={{ fontSize: 13.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '20px 0 0' }}>
+            We install capture + phone coverage — not a content retainer. If you need a creative agency, say so
+            and we&apos;ll tell you honestly.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="assessment"
+        className="sg-pad"
+        style={{
+          paddingTop: 52,
+          paddingBottom: 52,
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 40,
+          flexWrap: 'wrap',
+          borderBottom: '1.5px solid var(--sg-ink)',
+        }}
+      >
+        <div>
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-serif)',
+              fontSize: 'clamp(25px, 3vw, 34px)',
+              lineHeight: 1.1,
+              marginBottom: 10,
+              maxWidth: '26ch',
+            }}
+          >
+            Not sure which one? The assessment answers it.
+          </div>
+          <div style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '52ch' }}>
+            It tells you whether the leak is the site, the phones, or both. Free, back within a day — then book
+            a Launch Call if you want it fixed.
+          </div>
+        </div>
+        <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '18px 28px', whiteSpace: 'nowrap' }}>
+          Get Assessment
+        </Link>
+      </section>
+
+      <FooterSite />
+    </div>
   )
 }
