@@ -1,5 +1,8 @@
 # Service Ghost — CEO gap register
 
+> **SUPERSEDED as pricing / offer source of truth.** Prefer [`SERVICE-GHOST-HANDOFF.md`](SERVICE-GHOST-HANDOFF.md) + [`../05_Plans/PRODUCT-BUILD-PLAN.md`](../05_Plans/PRODUCT-BUILD-PLAN.md).  
+> Canonical free wedge = **Scorecard / Assessment** (never lead with “audit”); ignore `$199` as primary GTM.
+
 **Source:** Skill review + funnel audit (2026-07). Update when locks land.
 
 ## P0 — must close before scaling send/ads

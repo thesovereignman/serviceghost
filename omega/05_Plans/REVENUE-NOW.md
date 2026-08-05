@@ -1,5 +1,9 @@
 # REVENUE NOW — Service Ghost
 
+> **SUPERSEDED for naming / SKU language.** Prefer [`00_Vision/SERVICE-GHOST-HANDOFF.md`](../00_Vision/SERVICE-GHOST-HANDOFF.md) (2026-08-01).  
+> Free wedge = **Job Leak Scorecard / Assessment** — not “Job Leak Audit.” Grand Slam = **Job Capture Launch $4,997** — not “Launch Stack.”  
+> Keep using this file for weekly dial sequence checkboxes until rewritten.
+
 **Status:** Armed for cash · GHL = client OS · Hub gaps = later  
 **Updated:** 2026-07-24 · **100M Grand Slam lock**  
 **North star this week:** Launch Calls booked → deposits collected  

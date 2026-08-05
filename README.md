@@ -34,8 +34,8 @@ Node **24.x**. See `.env.example` for Stripe, PostHog, DB, etc.
 | **ghost-growth** | Line 2 (creators) — separate repo when started |
 | prospecting-hub / service-ghost / prospecting | **Archived** — do not develop here |
 
-Promote winning experiments from `serviceghost-dev` only after profitable returns — see [`docs/PROMOTE-FROM-DEV.md`](docs/PROMOTE-FROM-DEV.md).
+Full map: [`docs/REPOS.md`](docs/REPOS.md). Promote winning experiments from `serviceghost-dev` only after profitable returns — see [`docs/PROMOTE-FROM-DEV.md`](docs/PROMOTE-FROM-DEV.md).
 
 ## Brand & strategy for agents
 
-Start at [`AGENTS.md`](AGENTS.md), then `omega/00_Vision/SERVICE-GHOST-HANDOFF.md` and `brand/design_handoff/CANON-LOCKS.md`.
+Start at [`AGENTS.md`](AGENTS.md), then `docs/REPOS.md`, `omega/00_Vision/SERVICE-GHOST-HANDOFF.md` and `brand/design_handoff/CANON-LOCKS.md`.
