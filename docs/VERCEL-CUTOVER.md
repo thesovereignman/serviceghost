@@ -1,23 +1,29 @@
-# Vercel cutover — prospecting-hub → serviceghost
+# Vercel cutover — COMPLETE
 
-Production **serviceghost.ai** currently deploys from **prospecting-hub**. After merging consolidation PR [#7](https://github.com/thesovereignman/serviceghost/pull/7):
+**Status:** Done (2026-08-05). Production **serviceghost.ai** deploys from **`thesovereignman/serviceghost`** `main`.
 
-## Steps (Vercel dashboard)
+Former host: `prospecting-hub` (README redirect only — GitHub-Archive when ready).
 
-1. Open the Vercel project that serves `serviceghost.ai`.
-2. **Settings → Git** — change connected repository to `thesovereignman/serviceghost` (or add this repo and switch production branch to `main`).
-3. Confirm **Root Directory** is repo root (not a monorepo subfolder).
-4. Confirm **Node** = 24.x (see `package.json` engines).
-5. **Env vars** — inventory from current project; mirror onto the new connection. Reference: [`.env.example`](../.env.example) (DB, auth, PostHog, Apify, Resend/Postmark, Stripe, webhooks, cron secrets).
-6. Redeploy production from `serviceghost` `main`.
-7. Smoke-test:
-   - `https://serviceghost.ai/`
-   - `https://serviceghost.ai/api/health`
-   - `/login`, `/dashboard` (if using)
-   - `/dealone`, `/redesign` forms
-8. Confirm crons still fire (`/api/recover-stuck-jobs`, `/api/signals/run` per `vercel.json`).
-9. Only then: merge archive README PRs and **GitHub Archive** `prospecting-hub`, `service-ghost`, `prospecting`.
+## Verified smoke
+
+| Check | Result |
+|-------|--------|
+| `https://serviceghost.ai/` | 200 |
+| `https://serviceghost.ai/api/health` | 200 |
+| `https://serviceghost.ai/opengraph-image` | 200 |
+
+## Historical steps (already executed)
+
+1. Connected Vercel project for `serviceghost.ai` → `thesovereignman/serviceghost`
+2. Root directory = repo root; Node **24.x**
+3. Env vars mirrored from former hub project (see [`.env.example`](../.env.example))
+4. Redeployed production from `serviceghost` `main`
+5. Confirmed PostHog / Resend / auth / crons on the new connection
 
 ## Domains
 
-`vercel.json` already redirects `serviceghost.co` / `www.*` → `serviceghost.ai`. Keep those domains on the same Vercel project.
+`vercel.json` redirects `serviceghost.co` / `www.*` → `serviceghost.ai`. Keep those domains on the same Vercel project.
+
+## Still open (founder)
+
+GitHub-Archive `prospecting-hub`, `service-ghost`, and `prospecting` (README redirects already live; API archive needs owner).

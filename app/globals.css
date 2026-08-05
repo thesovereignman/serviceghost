@@ -166,7 +166,7 @@
 
 /* ── Service Ghost marketing — Aug Job Capture handoff (Paper Ghost · Qali) ── */
 .marketing {
-  /* Untitled Sans → Geist until Klim license; mono = Commit Mono → IBM Plex Mono */
+  /* Sans = Geist (Klim Untitled trial excluded); mono = Commit Mono → IBM Plex Mono */
   --sg-font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --sg-font-mono: "Commit Mono", var(--font-ibm-plex-mono), ui-monospace, Menlo, monospace;
   --sg-font-serif: var(--font-instrument-serif), Georgia, serif;

@@ -61,4 +61,4 @@ IA/messaging reference: Owner.com structure in `research/owner-com-site-messagin
 
 ## Visual system
 
-Keep paper / ink / madder / zero-radius system from this handoff. Rebuild natively in Next.js — do not ship `.dc.html` / `support.js`. Untitled Sans = trial; license before public deploy.
+Keep paper / ink / madder / zero-radius system from this handoff. Rebuild natively in Next.js — do not ship `.dc.html` / `support.js`. **Untitled Sans / Klim trial fonts are excluded** (removed from this pack); production uses Instrument Serif + Geist / Instrument Sans + IBM Plex Mono.

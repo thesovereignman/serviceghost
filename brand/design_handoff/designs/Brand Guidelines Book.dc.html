@@ -13,8 +13,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-roman.woff2') format('woff2-variations'); font-weight:100 900; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Untitled Sans'; src:url('fonts/untitled-sans-vf-italic.woff2') format('woff2-variations'); font-weight:100 900; font-style:italic; font-display:swap; }
 
   body { margin: 0; background: #F5F0E3; background: oklch(95.5% 0.018 90); color: oklch(22% 0.045 290); -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: smooth; }
@@ -25,7 +23,7 @@
 </style>
 </helmet>
 
-<div style="font-family:'Untitled Sans','DM Sans',ui-sans-serif,system-ui,sans-serif; font-size:14px; line-height:1.6; color:oklch(22% 0.045 290); background:oklch(95.5% 0.018 90); min-height:100vh; position:relative">
+<div style="font-family:'Instrument Sans','DM Sans',ui-sans-serif,system-ui,sans-serif; font-size:14px; line-height:1.6; color:oklch(22% 0.045 290); background:oklch(95.5% 0.018 90); min-height:100vh; position:relative">
 
   <sc-if value="{{ grain }}" hint-placeholder-val="{{ false }}">
     <div aria-hidden="true" style="position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.35; background-image:radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px); background-size:3px 3px"></div>
@@ -520,20 +518,20 @@
           <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(200px,calc((600px - 100vw) * 999))),1fr)); gap:16px">
             <div>
               <label style="display:block; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Default</label>
-              <input type="text" placeholder="marinosplumbing.com" style="width:100%; box-sizing:border-box; font-family:'Untitled Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(77% 0.007 54); border-radius:2px; background:oklch(98% 0.01 90); color:oklch(22% 0.045 290)">
+              <input type="text" placeholder="marinosplumbing.com" style="width:100%; box-sizing:border-box; font-family:'Instrument Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(77% 0.007 54); border-radius:2px; background:oklch(98% 0.01 90); color:oklch(22% 0.045 290)">
             </div>
             <div>
               <label style="display:block; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Focus</label>
-              <input type="text" value="marinosplumbing.com" style="width:100%; box-sizing:border-box; font-family:'Untitled Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(22% 0.045 290); border-radius:2px; background:oklch(98% 0.01 90); color:oklch(22% 0.045 290); box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
+              <input type="text" value="marinosplumbing.com" style="width:100%; box-sizing:border-box; font-family:'Instrument Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(22% 0.045 290); border-radius:2px; background:oklch(98% 0.01 90); color:oklch(22% 0.045 290); box-shadow:0 0 0 2px oklch(95.5% 0.018 90), 0 0 0 4px oklch(46% 0.15 25)">
             </div>
             <div>
               <label style="display:block; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Error</label>
-              <input type="text" value="marinos" style="width:100%; box-sizing:border-box; font-family:'Untitled Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(52% 0.14 22); border-radius:2px; background:oklch(98% 0.01 90); color:oklch(22% 0.045 290)">
+              <input type="text" value="marinos" style="width:100%; box-sizing:border-box; font-family:'Instrument Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(52% 0.14 22); border-radius:2px; background:oklch(98% 0.01 90); color:oklch(22% 0.045 290)">
               <div style="font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; color:oklch(52% 0.14 22); margin-top:6px">Needs a full domain.</div>
             </div>
             <div>
               <label style="display:block; font-family:'Commit Mono','IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:oklch(44% 0.025 300); margin-bottom:6px">Disabled</label>
-              <input type="text" value="Locked after scan" disabled="disabled" style="width:100%; box-sizing:border-box; font-family:'Untitled Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(77% 0.007 54); border-radius:2px; background:transparent; color:oklch(22% 0.045 290); opacity:0.45">
+              <input type="text" value="Locked after scan" disabled="disabled" style="width:100%; box-sizing:border-box; font-family:'Instrument Sans',sans-serif; font-size:14px; padding:12px 14px; border:1.5px solid oklch(77% 0.007 54); border-radius:2px; background:transparent; color:oklch(22% 0.045 290); opacity:0.45">
             </div>
           </div>
         </div>
