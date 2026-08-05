@@ -24,7 +24,7 @@ The strategic memory layer is built to hold **multiple focuses at once**. Agents
 | Focus ID | Name | Status | Priority | Canon / plan path |
 |----------|------|--------|----------|-------------------|
 | `L1-capture` | Job Leak → Job Capture / Agent / Concierge | **ACTIVE P0** | P0 | `docs/SERVICE-GHOST-HANDOFF.md`, build plan |
-| `L2-growth` | Ghost Growth (Turbine-shaped content pod) | **CONSIDER** | P2+ (after first cash) | `docs/plans/ghost-growth-line-2.md` |
+| `L2-growth` | Ghost Growth (Turbine-shaped content pod) | **REPO LIVE** | P2+ (after first cash) | [`ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) · `docs/plans/ghost-growth-line-2.md` |
 | `brand` | Service Ghost Branding guidelines | **CANON path** | Parallel | Omega `02_Brand/Service Ghost Branding/` · `docs/omega-venture/BRAND.md` |
 | `sdr` | Setter hire + TOP_300 | **ACTIVE P0** | P0 | `docs/sdr/` |
 | `warm-meetup` | Warm-10 Assessments + monthly meetup | **ACTIVE P0 parallel** | P0 | `docs/plans/warm-pipeline-and-meetup.md` |
