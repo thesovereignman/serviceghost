@@ -11,7 +11,7 @@ export const metadata = {
     'Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical.',
 }
 
-const BOOK = process.env.NEXT_PUBLIC_LAUNCH_CALL_URL || '/book'
+const BOOK = '/book'
 
 export default function HomePage() {
   return (

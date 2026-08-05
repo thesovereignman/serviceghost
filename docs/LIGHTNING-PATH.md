@@ -2,13 +2,13 @@
 
 **Goal:** Site live + payment + calendar + snapshot + Scorecard wedge + warm-10 + SCORECARD content path — without blocking on Hub features.
 
-Canon: [`SERVICE-GHOST-HANDOFF.md`](SERVICE-GHOST-HANDOFF.md) · build plan P0 · [`sdr/`](sdr/)
+Canon: [`SERVICE-GHOST-HANDOFF.md`](SERVICE-GHOST-HANDOFF.md) · build plan P0 · [`sdr/`](sdr/) · Stripe catalog: [`STRIPE.md`](STRIPE.md)
 
 | # | Item | Done when | Notes |
 |---|------|-----------|--------|
 | 1 | **Marketing site** | serviceghost.ai Job Capture pages live from this repo | Wave 0 shipped; OG card live |
-| 2 | **Stripe** | Deposit + Assessment payment links usable | Wire Payment Links / Checkout; env in Vercel |
-| 3 | **Launch Call calendar** | Setter books in &lt;30s | Prefer Attio/Cal.com/GHL calendar — one link in `NEXT_PUBLIC_LAUNCH_CALL_URL` |
+| 2 | **Stripe** | Deposit + Assessment payment links usable | ✅ Live links — see [`STRIPE.md`](STRIPE.md); `/checkout` wired |
+| 3 | **Launch Call calendar** | Setter books in &lt;30s | ✅ https://cal.com/coolestcompanyever/service-ghost → `/book` embed |
 | 4 | **Master GHL snapshot** | Clone into client account in one pass | [`../omega/05_Plans/GHL-INSTALL-CHECKLIST.md`](../omega/05_Plans/GHL-INSTALL-CHECKLIST.md) |
 | 5 | **Scorecard / Assessment** | Free 1-pager deliverable + `/assessment` form | Public route: `/assessment` (alias `/scorecard` → same) |
 | 6 | **Warm-10** | 10 Assessment texts sent | [`plans/warm-pipeline-and-meetup.md`](plans/warm-pipeline-and-meetup.md) |

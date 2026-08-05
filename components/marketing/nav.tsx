@@ -1,8 +1,6 @@
 import Link from 'next/link'
 import { GhostMark } from './ghost-mark'
 
-const BOOK = process.env.NEXT_PUBLIC_LAUNCH_CALL_URL || '/book'
-
 /** Landing header — mark + wordmark + madder Book CTA only (Aug Landing Page). */
 export function NavLanding() {
   return (
@@ -11,7 +9,7 @@ export function NavLanding() {
         <GhostMark size={22} />
         <span className="sg-wordmark">Service Ghost</span>
       </Link>
-      <Link href={BOOK} className="sg-btn sg-btn-primary sg-btn-nav">
+      <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">
         Book Launch Call
       </Link>
     </header>
