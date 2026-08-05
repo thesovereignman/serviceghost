@@ -1,60 +1,43 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
 interface LogoProps {
   inverted?: boolean
   size?: 'sm' | 'md'
 }
 
-export function Logo({ inverted, size = 'md' }: LogoProps) {
-  const glyphSize = size === 'sm' ? 18 : 22
-  const fontSize = size === 'sm' ? 13 : 14
-
+export function Logo({ inverted = false, size = 'md' }: LogoProps) {
+  const h = size === 'sm' ? 28 : 34
   return (
-    <div
+    <Link
+      href="/"
+      className="sg-logo"
       style={{
-        display: 'flex',
+        display: 'inline-flex',
         alignItems: 'center',
-        gap: 8,
-        fontWeight: 600,
-        fontSize,
-        color: inverted ? '#fff' : 'var(--sg-ink)',
-        fontFamily: 'var(--sg-font-sans)',
+        gap: 10,
         textDecoration: 'none',
+        color: inverted ? '#f5f0e3' : 'var(--sg-ink)',
       }}
     >
-      {/* Ghost glyph — blob shape with two eye dots */}
-      <div
+      <Image
+        src={inverted ? '/brand/ghost-solid-reversed.svg' : '/brand/ghost-solid.svg'}
+        alt=""
+        width={h}
+        height={h}
+        priority
+        unoptimized
+      />
+      <span
         style={{
-          width: glyphSize,
-          height: glyphSize,
-          borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
-          background: inverted ? '#fff' : 'var(--sg-ink)',
-          position: 'relative',
-          flexShrink: 0,
+          fontFamily: 'var(--sg-font-serif)',
+          fontSize: size === 'sm' ? 18 : 22,
+          letterSpacing: '-0.01em',
+          lineHeight: 1,
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            top: '32%',
-            left: '22%',
-            width: '18%',
-            height: '18%',
-            background: inverted ? 'var(--sg-ink)' : '#f5f1e8',
-            borderRadius: '50%',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            top: '32%',
-            right: '22%',
-            width: '18%',
-            height: '18%',
-            background: inverted ? 'var(--sg-ink)' : '#f5f1e8',
-            borderRadius: '50%',
-          }}
-        />
-      </div>
-      <span>Service Ghost</span>
-    </div>
+        Service Ghost
+      </span>
+    </Link>
   )
 }

@@ -1,13 +1,45 @@
 import type { Metadata } from "next";
+import { Instrument_Serif, Geist, Geist_Mono, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ?? "https://serviceghost.ai"
   ),
-  title: "Service Ghost",
-  description: "AI-powered marketing for SMBs. Done for you. Billed on outcomes.",
+  title: {
+    template: "%s — Service Ghost",
+    default: "Service Ghost — Job Capture for money trades",
+  },
+  description:
+    "Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical — Tampa & San Francisco.",
 };
 
 export default function RootLayout({
@@ -16,7 +48,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`h-full antialiased ${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable} ${ibmPlexMono.variable}`}
+    >
       <body className="min-h-full flex flex-col">
         <AnalyticsProviders>{children}</AnalyticsProviders>
       </body>

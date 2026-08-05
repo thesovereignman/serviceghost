@@ -15,7 +15,16 @@ export async function notifyNewLead(lead: Lead): Promise<void> {
   }
 
   const rows: Array<[string, string | null]> = [
-    ['Source', lead.source === 'redesign' ? 'Redesign landing page ($199 offer)' : 'Contact / demo form'],
+    [
+      'Source',
+      lead.source === 'scorecard'
+        ? 'Job Leak Scorecard'
+        : lead.source === 'redesign'
+          ? 'Redesign landing page ($199 offer)'
+          : lead.source === 'contact'
+            ? 'Contact / Launch Call form'
+            : lead.source,
+    ],
     ['Name', lead.name],
     ['Email', lead.email],
     ['Phone', lead.phone],

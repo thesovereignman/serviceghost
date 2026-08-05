@@ -72,8 +72,8 @@ export const aiOutputs = pgTable('ai_outputs', {
   userEdits: jsonb('user_edits'),
 })
 
-// Inbound marketing leads from the public site (redesign landing,
-// contact/demo form). Worked from /dashboard/leads — this is the CRM.
+// Inbound marketing leads from the public site (scorecard, contact,
+// redesign experiment). Worked from /dashboard/leads — this is the CRM.
 export const leads = pgTable('leads', {
   id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
@@ -84,7 +84,7 @@ export const leads = pgTable('leads', {
   businessName: text('business_name'),
   businessType: text('business_type'),
   notes: text('notes'),
-  // 'redesign' (landing page) | 'contact' (demo form)
+  // 'scorecard' | 'contact' | 'redesign' (parked experiment)
   source: text('source').notNull().default('redesign'),
   // new → contacted → won | lost
   status: text('status').notNull().default('new'),

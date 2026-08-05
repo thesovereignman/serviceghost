@@ -164,33 +164,79 @@
   --cc-ghost-tint: #1a1d3a;
 }
 
-/* ── Service Ghost marketing site tokens ── */
+/* ── Service Ghost marketing — Job Capture / paper-ink-madder ── */
 .marketing {
-  --sg-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --sg-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --sg-font-serif: Georgia, "Times New Roman", serif;
-  --sg-bg: #f5f1e8;
-  --sg-bg-2: #efe9d8;
-  --sg-card: #fbf8ee;
-  --sg-dark: #161616;
-  --sg-ink: #1a1a1a;
-  --sg-ink-2: #2a2a2a;
-  --sg-muted: #6b6b67;
-  --sg-muted-2: #9c978a;
-  --sg-line: #d8d2c1;
-  --sg-line-2: #c6bfa9;
-  --sg-box: #e6dfc9;
-  --sg-accent: #ffd631;
+  --sg-font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --sg-font-mono: var(--font-ibm-plex-mono), var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  --sg-font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --sg-bg: #f5f0e3;
+  --sg-bg-2: #e8e3d6;
+  --sg-card: #fbf8f1;
+  --sg-dark: #1a162e;
+  --sg-ink: #1a162e;
+  --sg-ink-2: #54505f;
+  --sg-muted: #54505f;
+  --sg-muted-2: #7a7685;
+  --sg-line: #b8b3b0;
+  --sg-line-2: #b8b3b0;
+  --sg-box: #e8e3d6;
+  --sg-accent: #a33124; /* madder — action only */
+  --sg-madder: #a33124;
   --sg-mint: #2bd482;
-  --sg-coral: #ff6b4a;
-  --sg-ghost: #6b7bff;
+  --sg-coral: #a33124;
+  --sg-ghost: #1a162e;
   --sg-ok: #1a7f4c;
-  font-family: var(--sg-font-sans, var(--font-geist-sans));
+  --sg-radius: 0;
+  font-family: var(--sg-font-sans);
   background-color: var(--sg-bg);
   color: var(--sg-ink);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+.marketing::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  background-image: radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+.marketing > * {
+  position: relative;
+  z-index: 2;
+}
+
+.marketing h1,
+.marketing h2,
+.marketing .sg-display {
+  font-family: var(--sg-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  text-wrap: pretty;
+}
+
+.marketing .sg-mono,
+.marketing .sg-eyebrow,
+.marketing .sg-btn {
+  font-family: var(--sg-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.marketing a:focus-visible,
+.marketing button:focus-visible,
+.marketing input:focus-visible,
+.marketing textarea:focus-visible {
+  outline: 2px solid var(--sg-bg);
+  outline-offset: -4px;
+  box-shadow: 0 0 0 2px var(--sg-madder);
 }
 
 .marketing .sg-inner {
