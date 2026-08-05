@@ -1,8 +1,9 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
 
@@ -13,6 +14,19 @@ export function AssessmentForm({
   surface?: 'page' | 'landing'
 }) {
   const [state, action, pending] = useActionState(submitAssessment, initial)
+  const started = useRef(false)
+
+  useEffect(() => {
+    if (state?.status !== 'success' || state.email === 'ok') return
+    identifyEmail(state.email, { website: state.website })
+    captureEvent('assessment_submitted', { surface, website: state.website })
+  }, [state, surface])
+
+  function onStarted() {
+    if (started.current) return
+    started.current = true
+    captureEvent('assessment_started', { surface })
+  }
 
   if (state?.status === 'success') {
     if (surface === 'landing') {
@@ -111,6 +125,7 @@ export function AssessmentForm({
           autoComplete="url"
           mono
           error={fe?.website?.[0]}
+          onFocus={onStarted}
         />
         <Field
           label="Your name"
@@ -118,6 +133,7 @@ export function AssessmentForm({
           placeholder="Mike Rivera"
           autoComplete="name"
           error={fe?.name?.[0]}
+          onFocus={onStarted}
         />
         <Field
           label="Where to send it"
@@ -128,6 +144,7 @@ export function AssessmentForm({
           mono
           error={fe?.email?.[0]}
           last
+          onFocus={onStarted}
         />
         {state?.status === 'error' && !fe ? (
           <p role="alert" style={{ fontSize: 13.5, color: 'var(--sg-danger)', margin: '0 0 12px' }}>
@@ -170,6 +187,7 @@ function Field({
   mono,
   error,
   last,
+  onFocus,
 }: {
   label: string
   name: string
@@ -180,6 +198,7 @@ function Field({
   mono?: boolean
   error?: string
   last?: boolean
+  onFocus?: () => void
 }) {
   return (
     <label style={{ display: 'block', marginBottom: last ? 24 : 18 }}>
@@ -204,6 +223,7 @@ function Field({
         inputMode={inputMode}
         className={mono ? 'sg-input' : 'sg-input sg-input-name'}
         required
+        onFocus={onFocus}
       />
       {error ? (
         <div

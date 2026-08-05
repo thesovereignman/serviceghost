@@ -38,6 +38,7 @@ See [REPOS.md](REPOS.md).
 | `plans/service-ghost-build-plan.md` | P0→P5 (mirrored as `omega/05_Plans/PRODUCT-BUILD-PLAN.md`) |
 | `REVENUE-NOW` / `GAPS` / `offer.md` | SUPERSEDED banners → handoff |
 | `LIGHTNING-PATH.md` | P0 cash checklist |
+| `POSTHOG.md` | Funnel events + SDK notes |
 | `WAVE0-DEFERRED.md` | Scaffold status for VSL / checkout / waitlist / ledger / ops |
 | `ATTIO.md` | Sales CRM vs client GHL |
 | `GHOST-GROWTH.md` | Line 2 fence + create-when-ready |

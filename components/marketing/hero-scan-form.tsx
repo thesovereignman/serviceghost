@@ -1,8 +1,9 @@
 'use client'
 
-import { useActionState, useState, type FormEvent } from 'react'
+import { useActionState, useEffect, useRef, useState, type FormEvent } from 'react'
 import { submitHeroAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
 
@@ -12,6 +13,19 @@ export function HeroScanForm() {
   const [domain, setDomain] = useState('')
   const [clientErr, setClientErr] = useState('')
   const [state, action, pending] = useActionState(submitHeroAssessment, initial)
+  const started = useRef(false)
+
+  useEffect(() => {
+    if (state?.status !== 'success' || state.email === 'ok') return
+    identifyEmail(state.email, { website: state.website })
+    captureEvent('assessment_submitted', { surface: 'hero', website: state.website })
+  }, [state])
+
+  function onStarted() {
+    if (started.current) return
+    started.current = true
+    captureEvent('assessment_started', { surface: 'hero' })
+  }
 
   if (state?.status === 'success') {
     return (
@@ -79,6 +93,7 @@ export function HeroScanForm() {
               placeholder="marinosplumbing.com"
               className="sg-input"
               required
+              onFocus={onStarted}
             />
           </label>
         ) : (
@@ -94,6 +109,7 @@ export function HeroScanForm() {
                 className="sg-input"
                 required
                 autoFocus
+                onFocus={onStarted}
               />
             </label>
           </>

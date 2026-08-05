@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { CheckoutStripeButton } from '@/components/marketing/checkout-stripe-button'
 
 export const metadata: Metadata = {
   title: 'Checkout',
@@ -9,9 +10,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const STRIPE = process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL
+const STRIPE =
+  process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL ||
+  'https://buy.stripe.com/28E00k6sebmo19Q8Z633W00'
 
-/** Checkout.dc.html — deposit page. Wire Stripe Payment Link when ready. noindex. */
+/** Checkout.dc.html — deposit page. Stripe Payment Link. noindex. */
 export default function CheckoutPage() {
   return (
     <div className="sg-rail">
@@ -62,37 +65,18 @@ export default function CheckoutPage() {
               Job Capture Launch is $4,997. 50% deposit starts the clock. Balance invoiced on go-live — not
               charged automatically.
             </p>
-            {STRIPE ? (
-              <a
-                className="sg-btn sg-btn-primary"
-                href={STRIPE}
-                style={{ width: '100%', padding: 16, textAlign: 'center' }}
-              >
-                Continue to Stripe · $2,498.50
-              </a>
-            ) : (
-              <div>
-                <div
-                  className="sg-btn sg-btn-primary"
-                  style={{ width: '100%', padding: 16, textAlign: 'center', opacity: 0.45, pointerEvents: 'none' }}
-                  aria-disabled
-                >
-                  Stripe link not configured
-                </div>
-                <p
-                  style={{
-                    fontFamily: 'var(--sg-font-mono)',
-                    fontSize: 11,
-                    lineHeight: 1.7,
-                    color: 'var(--sg-muted)',
-                    marginTop: 14,
-                  }}
-                >
-                  Set <code>NEXT_PUBLIC_STRIPE_CHECKOUT_URL</code> to the Payment Link. Until then use{' '}
-                  <Link href="/book">Book Launch Call</Link>.
-                </p>
-              </div>
-            )}
+            <CheckoutStripeButton href={STRIPE} />
+            <p
+              style={{
+                fontFamily: 'var(--sg-font-mono)',
+                fontSize: 11,
+                lineHeight: 1.7,
+                color: 'var(--sg-muted)',
+                marginTop: 14,
+              }}
+            >
+              Prefer to talk first? <Link href="/book">Book a Launch Call</Link>.
+            </p>
           </div>
           <div style={{ padding: 34 }}>
             <div

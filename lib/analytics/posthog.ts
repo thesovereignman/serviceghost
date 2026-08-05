@@ -6,14 +6,21 @@ export const POSTHOG_HOST =
 
 let initialized = false
 
+/**
+ * Client PostHog init.
+ * Brand handoff (About and Utility): no session replay / heatmaps / ad cookies.
+ * Pageviews are manual via PostHogPageView for App Router.
+ */
 export function initPostHog() {
   if (initialized || typeof window === 'undefined' || !POSTHOG_KEY) return
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
     person_profiles: 'identified_only',
-    capture_pageview: false, // handled by PostHogPageView for App Router
+    capture_pageview: false,
     capture_pageleave: true,
     persistence: 'localStorage+cookie',
+    disable_session_recording: true,
+    enable_heatmaps: false,
   })
   initialized = true
 }
@@ -25,6 +32,13 @@ export function captureEvent(
   if (typeof window === 'undefined' || !POSTHOG_KEY) return
   initPostHog()
   posthog.capture(event, properties)
+}
+
+/** Identify after assessment / waitlist email capture — no PII beyond email. */
+export function identifyEmail(email: string, traits?: Record<string, string>) {
+  if (typeof window === 'undefined' || !POSTHOG_KEY || !email) return
+  initPostHog()
+  posthog.identify(email.toLowerCase(), { email: email.toLowerCase(), ...traits })
 }
 
 export { posthog }

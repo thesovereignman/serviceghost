@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import Link from 'next/link'
+import { captureEvent } from '@/lib/analytics/posthog'
 
 const DUR = 432 // 07:12
 const REVEAL_AT = 8
@@ -15,6 +16,7 @@ export function VslPlayer() {
   const [playing, setPlaying] = useState(false)
   const [t, setT] = useState(0)
   const [revealed, setRevealed] = useState(false)
+  const played = useRef(false)
 
   useEffect(() => {
     try {
@@ -32,14 +34,7 @@ export function VslPlayer() {
     } catch {
       /* ignore */
     }
-    if (typeof window !== 'undefined') {
-      ;(window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer =
-        (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer || []
-      ;(window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer.push({
-        event: 'vsl_cta_reveal',
-        method: how,
-      })
-    }
+    captureEvent('vsl_cta_reveal', { method: how, page: 'vsl' })
   }, [])
 
   useEffect(() => {
@@ -62,6 +57,17 @@ export function VslPlayer() {
     }, 1000)
     return () => clearInterval(id)
   }, [playing, revealed, persistReveal])
+
+  const togglePlay = () => {
+    setPlaying((p) => {
+      const next = !p
+      if (next && !played.current) {
+        played.current = true
+        captureEvent('vsl_play', { page: 'vsl' })
+      }
+      return next
+    })
+  }
 
   const skip = () => {
     if (!revealed) {
@@ -101,7 +107,7 @@ export function VslPlayer() {
         </div>
         <button
           type="button"
-          onClick={() => setPlaying((p) => !p)}
+          onClick={togglePlay}
           className="sg-btn"
           style={{
             background: 'var(--sg-paper)',
@@ -174,15 +180,7 @@ export function VslPlayer() {
             href="/assessment"
             className="sg-btn sg-btn-primary"
             style={{ padding: '16px 28px' }}
-            onClick={() => {
-              if (typeof window !== 'undefined') {
-                ;(window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer =
-                  (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer || []
-                ;(window as unknown as { dataLayer: Record<string, unknown>[] }).dataLayer.push({
-                  event: 'vsl_cta_click',
-                })
-              }
-            }}
+            onClick={() => captureEvent('vsl_cta_click', { page: 'vsl' })}
           >
             Get my free assessment
           </Link>
