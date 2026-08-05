@@ -172,6 +172,7 @@
   --sg-font-serif: var(--font-instrument-serif), Georgia, serif;
   --sg-paper: oklch(95.5% 0.018 90);
   --sg-raised: oklch(98% 0.01 90);
+  --sg-sunk: oklch(90% 0.012 90);
   --sg-ink: oklch(22% 0.045 290);
   --sg-muted: oklch(44% 0.025 300);
   --sg-rule: oklch(77% 0.007 54);
@@ -188,12 +189,21 @@
   --sg-accent: var(--sg-madder);
   --sg-radius: 0;
   font-family: var(--sg-font-sans);
+  /* Wool stock: paper fill + fixed 3px grain lattice (README / Responsive Rules).
+     background-attachment:fixed mirrors the handoff's position:fixed overlay so
+     the texture does not scroll away. Keep .sg-rail transparent — an opaque
+     rail paint was hiding the wool entirely. */
   background-color: var(--sg-paper);
+  background-image: radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  background-attachment: fixed;
   color: var(--sg-ink);
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   position: relative;
+  isolation: isolate;
+  min-height: 100vh;
 }
 
 .marketing a {
@@ -204,8 +214,12 @@
   color: var(--sg-madder);
 }
 
-.marketing::before {
-  content: "";
+/*
+ * Extra fixed grain film (handoff .dc.html sibling). Opacity stacks with the
+ * page background lattice to the ~0.35 read the guidelines specify. Pointer
+ * events none; sits under content (z-index 1 vs content 2).
+ */
+.marketing .sg-wool {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -215,12 +229,26 @@
   background-size: 3px 3px;
 }
 
-.marketing > * {
+.marketing > *:not(.sg-wool) {
   position: relative;
   z-index: 2;
 }
 
-/* Page rail — Aug screens use 1120 (landing) or 1280 (pricing/assessment) */
+.marketing ::selection {
+  background: var(--sg-madder);
+  color: var(--sg-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing *,
+  .marketing *::before,
+  .marketing *::after {
+    transition: none !important;
+  }
+}
+
+/* Page rail — Aug screens use 1120 (landing) or 1280 (pricing/assessment).
+   Transparent on purpose so .sg-wool reads through (wool bleeds). */
 .marketing .sg-rail {
   position: relative;
   max-width: 1120px;
@@ -229,7 +257,7 @@
   border-right: 1.5px solid var(--sg-rule);
   min-height: 100vh;
   box-sizing: border-box;
-  background: var(--sg-paper);
+  background: transparent;
 }
 .marketing .sg-rail-wide {
   max-width: 1280px;
@@ -342,12 +370,16 @@
   align-items: center;
   padding: 18px clamp(20px, 4.5vw, 44px);
   border-bottom: 1.5px solid var(--sg-ink);
-  background: var(--sg-paper);
+  /* Same wool lattice as the page — solid paper alone would punch a flat hole */
+  background-color: var(--sg-paper);
+  background-image: radial-gradient(oklch(22% 0.045 290 / 0.16) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  background-attachment: fixed;
 }
 .marketing .sg-header-sticky {
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 3;
 }
 
 .marketing .sg-lockup {
@@ -372,7 +404,7 @@
   gap: clamp(0px, calc((100vw - 600px) * 999), 26px);
   font-family: var(--sg-font-mono);
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--sg-muted);
 }
@@ -468,8 +500,25 @@
   background: var(--sg-paper);
 }
 .marketing .sg-pricing-card-ink {
+  position: relative;
   background: var(--sg-ink);
   color: var(--sg-paper);
+  overflow: hidden;
+}
+/* Reverse wool — paper dots on ink (Brand Guidelines Book) */
+.marketing .sg-pricing-card-ink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(oklch(95.5% 0.018 90 / 0.14) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+.marketing .sg-pricing-card-ink > * {
+  position: relative;
+  z-index: 1;
 }
 
 .marketing .sg-split-2 {

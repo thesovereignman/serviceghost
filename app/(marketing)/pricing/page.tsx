@@ -60,7 +60,7 @@ export default function PricingPage() {
               fontFamily: 'var(--sg-font-mono)',
               fontSize: 38,
               lineHeight: 1,
-              color: 'var(--sg-madder)',
+              color: 'var(--sg-ink)',
               marginBottom: 6,
             }}
           >
@@ -93,7 +93,7 @@ export default function PricingPage() {
               border: '1.5px solid var(--sg-ink)',
               fontFamily: 'var(--sg-font-mono)',
               fontSize: 12,
-              letterSpacing: '0.06em',
+              letterSpacing: '0.08em',
               textTransform: 'uppercase',
               padding: 14,
               textAlign: 'center',
@@ -148,7 +148,7 @@ export default function PricingPage() {
           <Link
             href={BOOK}
             className="sg-btn sg-btn-primary"
-            style={{ padding: 14, textAlign: 'center', fontSize: 12, letterSpacing: '0.06em' }}
+            style={{ padding: 14, textAlign: 'center', fontSize: 12, letterSpacing: '0.08em' }}
           >
             Book Job Capture
           </Link>
@@ -203,7 +203,7 @@ export default function PricingPage() {
               border: '1.5px solid var(--sg-ink)',
               fontFamily: 'var(--sg-font-mono)',
               fontSize: 12,
-              letterSpacing: '0.06em',
+              letterSpacing: '0.08em',
               textTransform: 'uppercase',
               padding: 14,
               textAlign: 'center',
@@ -264,7 +264,7 @@ export default function PricingPage() {
               border: '1.5px solid var(--sg-ink)',
               fontFamily: 'var(--sg-font-mono)',
               fontSize: 12,
-              letterSpacing: '0.06em',
+              letterSpacing: '0.08em',
               textTransform: 'uppercase',
               padding: 14,
               textAlign: 'center',
@@ -326,7 +326,8 @@ export default function PricingPage() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 padding: '12px 0',
-                color: 'var(--sg-madder)',
+                fontWeight: 600,
+                color: 'var(--sg-ink)',
               }}
             >
               <span>Launch + Ghost Agent</span>
@@ -371,7 +372,7 @@ export default function PricingPage() {
             a Launch Call if you want it fixed.
           </div>
         </div>
-        <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '18px 28px', whiteSpace: 'nowrap' }}>
+        <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '18px 28px', whiteSpace: 'nowrap' }}>
           Get Assessment
         </Link>
       </section>
