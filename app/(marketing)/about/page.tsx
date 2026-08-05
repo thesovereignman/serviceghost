@@ -1,5 +1,140 @@
-import { redirect } from 'next/navigation'
+import Link from 'next/link'
+import { NavSite } from '@/components/marketing/nav'
+import { FooterSite } from '@/components/marketing/footer'
 
-export default function AboutRedirect() {
-  redirect('/')
+export const metadata = {
+  title: 'About',
+  description: 'Service Ghost is Jason Rashidnia. One person, and a lot of software.',
+}
+
+export default function AboutPage() {
+  return (
+    <div className="sg-rail sg-rail-wide">
+      <NavSite active="about" />
+
+      <section id="about" className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <div
+          className="sg-pad"
+          style={{
+            paddingTop: 72,
+            paddingBottom: 'clamp(20px, 4.5vw, 60px)',
+            borderRight: '1.5px solid var(--sg-ink)',
+          }}
+        >
+          <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
+            About · who reads your work
+          </div>
+          <h1
+            style={{
+              fontSize: 'clamp(38px, 5.2vw, 58px)',
+              lineHeight: 1.03,
+              letterSpacing: '-0.02em',
+              margin: '0 0 22px',
+              maxWidth: '18ch',
+            }}
+          >
+            One person, and a lot of software.
+          </h1>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
+            Service Ghost is Jason Rashidnia. The software scans, drafts and sends. I read everything before it
+            reaches you or your customers — which is why the promise is <em>human-reviewed</em> and not{' '}
+            <em>fully autonomous</em>.
+          </p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0, maxWidth: '56ch' }}>
+            That&apos;s the whole company.
+          </p>
+        </div>
+        <div
+          style={{
+            position: 'relative',
+            minHeight: 440,
+            background: 'var(--sg-ink)',
+            display: 'flex',
+            alignItems: 'flex-end',
+            padding: 24,
+          }}
+          aria-label="Photo slot — Jason at the desk"
+        >
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 11,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              color: 'oklch(95.5% 0.018 90 / 0.55)',
+            }}
+          >
+            Documentary desk slot · photography pending
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="sg-seam-grid"
+        style={{
+          border: 'none',
+          borderBottom: '1.5px solid var(--sg-ink)',
+          gridTemplateColumns:
+            'repeat(auto-fit, minmax(clamp(30%, calc((700px - 100vw) * 999), 100%), 1fr))',
+        }}
+      >
+        {(
+          [
+            [
+              'Why it exists',
+              'Service businesses get sold two bad options.',
+              'A $3,000-a-month retainer, or a pile of tools nobody has time to run. This is the middle: phones covered and a live capture site — so jobs book while you stay on the tools.',
+            ],
+            [
+              'Why four installs / week',
+              'Real capacity only.',
+              'When the week is full the waitlist says so. It doesn’t quietly keep selling what can’t ship in 72 business hours.',
+            ],
+            [
+              "What I won't do",
+              'Touch your ad budget or promise a number.',
+              "If ads are what you need, I'll say so and point you at someone who does them well. Nobody can honestly promise you revenue.",
+            ],
+          ] as const
+        ).map(([eyebrow, h, body]) => (
+          <div
+            key={eyebrow}
+            className="sg-seam-cell"
+            style={{ background: 'var(--sg-paper)', padding: '40px 34px' }}
+          >
+            <div
+              style={{
+                fontFamily: 'var(--sg-font-mono)',
+                fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                color: 'var(--sg-madder)',
+                marginBottom: 16,
+              }}
+            >
+              {eyebrow}
+            </div>
+            <h2 style={{ fontSize: 26, lineHeight: 1.15, margin: '0 0 14px' }}>{h}</h2>
+            <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>{body}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)' }}>
+          Ready?{' '}
+          <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
+            Get a Job Leak Assessment
+          </Link>{' '}
+          or{' '}
+          <Link href="/book" style={{ color: 'var(--sg-ink)' }}>
+            book a Launch Call
+          </Link>
+          .
+        </p>
+      </section>
+
+      <FooterSite />
+    </div>
+  )
 }

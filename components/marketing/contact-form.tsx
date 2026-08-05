@@ -1,41 +1,24 @@
 'use client'
 
-import { useActionState, type CSSProperties } from 'react'
+import { useActionState } from 'react'
 import { submitContactLead, type ContactLeadState } from '@/app/(marketing)/contact/actions'
 
 const initial: ContactLeadState = null
-
-const fieldStyle: CSSProperties = {
-  width: '100%',
-  border: '1.5px solid var(--sg-ink)',
-  background: 'var(--sg-bg)',
-  padding: '12px 14px',
-  fontSize: 15,
-  fontFamily: 'var(--sg-font-sans)',
-  borderRadius: 0,
-  color: 'var(--sg-ink)',
-}
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContactLead, initial)
 
   if (state?.status === 'success') {
     return (
-      <div
-        style={{
-          border: '1.5px solid var(--sg-ink)',
-          padding: 28,
-          background: 'var(--sg-card)',
-        }}
-      >
-        <p className="sg-eyebrow" style={{ color: 'var(--sg-madder)', fontSize: 11, marginBottom: 10 }}>
+      <div>
+        <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 10 }}>
           Sent
-        </p>
+        </div>
         <h2 style={{ fontFamily: 'var(--sg-font-serif)', fontSize: 28, margin: '0 0 10px' }}>
           Message received.
         </h2>
-        <p style={{ margin: 0, color: 'var(--sg-ink-2)' }}>
-          We’ll reply from hello@serviceghost.ai. Prefer calendar? Book a Launch Call from the nav.
+        <p style={{ margin: 0, color: 'var(--sg-muted)' }}>
+          We&apos;ll reply from hello@serviceghost.ai. Prefer calendar? Book a Launch Call from the nav.
         </p>
       </div>
     )
@@ -44,10 +27,7 @@ export function ContactForm() {
   const fe = state?.status === 'error' ? state.fieldErrors : undefined
 
   return (
-    <form
-      action={formAction}
-      style={{ border: '1.5px solid var(--sg-ink)', padding: 28, background: 'var(--sg-card)' }}
-    >
+    <form action={formAction}>
       <input
         type="text"
         name="company_website"
@@ -56,11 +36,25 @@ export function ContactForm() {
         aria-hidden
         style={{ display: 'none' }}
       />
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+      <div
+        style={{
+          fontFamily: 'var(--sg-font-mono)',
+          fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+          letterSpacing: '0.1em',
+          textTransform: 'uppercase',
+          color: 'var(--sg-muted)',
+          borderBottom: '1.5px solid var(--sg-ink)',
+          paddingBottom: 10,
+          marginBottom: 24,
+        }}
+      >
+        Write to us
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         <Field label="First name" name="firstName" required error={fe?.firstName?.[0]} />
         <Field label="Last name" name="lastName" required error={fe?.lastName?.[0]} />
       </div>
-      <Field label="Work email" name="email" type="email" required error={fe?.email?.[0]} />
+      <Field label="Work email" name="email" type="email" required mono error={fe?.email?.[0]} />
       <Field label="Company" name="company" required error={fe?.company?.[0]} />
       <Field label="Phone" name="phone" type="tel" error={fe?.phone?.[0]} />
       <Field
@@ -70,18 +64,15 @@ export function ContactForm() {
         error={fe?.businessType?.[0]}
       />
       <label style={{ display: 'block', marginBottom: 16 }}>
-        <span
-          className="sg-mono"
-          style={{ display: 'block', fontSize: 11, marginBottom: 6, color: 'var(--sg-ink-2)' }}
-        >
+        <span className="sg-label" style={{ letterSpacing: '0.08em' }}>
           Message
         </span>
-        <textarea name="message" rows={4} style={{ ...fieldStyle, resize: 'vertical' }} />
-        {fe?.message?.[0] ? (
-          <span style={{ display: 'block', marginTop: 6, fontSize: 12, color: 'var(--sg-madder)' }}>
-            {fe.message[0]}
-          </span>
-        ) : null}
+        <textarea
+          name="message"
+          rows={4}
+          className="sg-input sg-input-name"
+          style={{ resize: 'vertical' }}
+        />
       </label>
       {state?.status === 'error' ? (
         <p style={{ color: 'var(--sg-madder)', fontSize: 13, margin: '0 0 12px' }}>{state.error}</p>
@@ -89,17 +80,8 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="sg-btn"
-        style={{
-          width: '100%',
-          background: 'var(--sg-madder)',
-          color: '#f5f0e3',
-          border: '1.5px solid var(--sg-ink)',
-          padding: '14px 18px',
-          fontSize: 12,
-          cursor: pending ? 'wait' : 'pointer',
-          borderRadius: 0,
-        }}
+        className="sg-btn sg-btn-primary"
+        style={{ width: '100%', padding: 17 }}
       >
         {pending ? 'Sending…' : 'Send message'}
       </button>
@@ -114,6 +96,7 @@ function Field({
   required,
   placeholder,
   error,
+  mono,
 }: {
   label: string
   name: string
@@ -121,13 +104,11 @@ function Field({
   required?: boolean
   placeholder?: string
   error?: string
+  mono?: boolean
 }) {
   return (
     <label style={{ display: 'block', marginBottom: 16 }}>
-      <span
-        className="sg-mono"
-        style={{ display: 'block', fontSize: 11, marginBottom: 6, color: 'var(--sg-ink-2)' }}
-      >
+      <span className="sg-label" style={{ letterSpacing: '0.08em' }}>
         {label}
       </span>
       <input
@@ -135,7 +116,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
-        style={fieldStyle}
+        className={mono ? 'sg-input' : 'sg-input sg-input-name'}
       />
       {error ? (
         <span style={{ display: 'block', marginTop: 6, fontSize: 12, color: 'var(--sg-madder)' }}>
