@@ -45,6 +45,15 @@ export const metadata: Metadata = {
     icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/brand/apple-touch-icon.svg", type: "image/svg+xml" }],
   },
+  // Outward Set.dc.html §2a — image via app/opengraph-image.tsx (+ twitter-image)
+  openGraph: {
+    type: "website",
+    siteName: "Service Ghost",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 /** Wool paper chrome — Logo Assets.dc.html */
