@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
+import { captureServerEvent } from '@/lib/analytics/posthog-server'
 
 const assessmentSchema = z.object({
   website: z
@@ -74,6 +75,15 @@ export async function submitAssessment(
     }
   }
 
+  try {
+    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
+      website,
+      surface: 'assessment',
+    })
+  } catch (err) {
+    console.error('[assessment] posthog failed', err)
+  }
+
   return { status: 'success', email, website }
 }
 
@@ -128,6 +138,15 @@ export async function submitHeroAssessment(
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',
     }
+  }
+
+  try {
+    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
+      website,
+      surface: 'hero',
+    })
+  } catch (err) {
+    console.error('[assessment-hero] posthog failed', err)
   }
 
   return { status: 'success', email, website }

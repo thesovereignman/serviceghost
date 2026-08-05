@@ -19,4 +19,4 @@
 
 - [ ] 3–5 short hooks filmed from VOC phrases (`omega/00_Vision/VOC.md` when populated)
 - [ ] Each piece ends with Scorecard CTA
-- [ ] PostHog: track `/scorecard` and `/assessment` landings + form submits
+- [x] PostHog: track `/scorecard` and `/assessment` landings + form submits (`assessment_started` / `assessment_submitted`)

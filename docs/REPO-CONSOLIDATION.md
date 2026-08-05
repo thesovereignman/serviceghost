@@ -39,6 +39,7 @@ See [REPOS.md](REPOS.md).
 | `REVENUE-NOW` / `GAPS` / `offer.md` | SUPERSEDED banners → handoff |
 | `LIGHTNING-PATH.md` | P0 cash checklist |
 | `STRIPE.md` | Live Payment Links + product IDs |
+| `POSTHOG.md` | Funnel events + SDK notes |
 | `WAVE0-DEFERRED.md` | Scaffold status for VSL / checkout / waitlist / ledger / ops |
 | `ATTIO.md` | Sales CRM vs client GHL |
 | `GHOST-GROWTH.md` | Line 2 fence + create-when-ready |

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { CheckoutStripeButton } from '@/components/marketing/checkout-stripe-button'
 import { STRIPE_CHECKOUT_URL } from '@/lib/marketing/urls'
 
 export const metadata: Metadata = {
@@ -61,13 +62,7 @@ export default function CheckoutPage() {
               Job Capture Launch is $4,997. 50% deposit starts the clock. Balance invoiced on go-live — not
               charged automatically.
             </p>
-            <a
-              className="sg-btn sg-btn-primary"
-              href={STRIPE_CHECKOUT_URL}
-              style={{ width: '100%', padding: 16, textAlign: 'center' }}
-            >
-              Continue to Stripe · $2,498.50
-            </a>
+            <CheckoutStripeButton href={STRIPE_CHECKOUT_URL} />
             <p
               style={{
                 fontFamily: 'var(--sg-font-mono)',
