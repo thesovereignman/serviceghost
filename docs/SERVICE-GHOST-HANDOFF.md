@@ -37,7 +37,7 @@ You sell = **install + recipes + accountability**, not software seats.
 | Assessment guarantee | Clear written job-leak map + recommended path, or **full refund** |
 | Fulfillment frame | **Assess → Optimize → Automate** (fix process before automating) |
 | Foundation call | **Partner-owned** week-1 context setup (brand voice, hours, job types, calendar rules) |
-| Product Line 2 (Ghost Growth) | **Under consideration** — Turbine-shaped AI growth/content pod; **detached** from Job Leak / Job Capture GTM. See `docs/plans/ghost-growth-line-2.md`. Do not lead dialer. Does not block P0. |
+| Product Line 2 (Ghost Growth) | **Repo live:** [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) — Turbine-shaped AI growth/content pod; **detached** from Job Leak / Job Capture GTM. See `docs/plans/ghost-growth-line-2.md` + `docs/GHOST-GROWTH.md`. Do not lead dialer. Does not block P0. |
 | Ghost Creatives | Superseded as name-lane by Ghost Growth consideration; old worktree stays non-CANON until founder locks Line 2 |
 | Site Solo/Growth | Secondary inbound only |
 | `/redesign` $199 | Attraction / downsell only — not dialer primary |

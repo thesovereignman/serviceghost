@@ -11,6 +11,6 @@ When working on Service Ghost:
 7. Free wedge language: **Job Leak Scorecard / Assessment** — never “audit” to clients.  
 8. Read order: `00_Vision/SERVICE-GHOST-HANDOFF.md` → `05_Plans/PRODUCT-BUILD-PLAN.md` → `01_Leads/sdr-pack/`.  
 9. Hot code: **this repo** (`serviceghost`) → Vercel → serviceghost.ai (see `HOT-CODE.md`).  
-10. Ghost Growth (creators) = **separate repo when started** — fence from Job Capture GTM.
+10. Ghost Growth (creators) = [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) — fence from Job Capture GTM.
 
 **Latest session archive:** `06_Agent-Sessions/2026-07-28-sdr-build-motherduck/`

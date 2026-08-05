@@ -31,7 +31,7 @@ Node **24.x**. See `.env.example` for Stripe, PostHog, DB, etc.
 |------|------|
 | **serviceghost** (this) | Production canon → serviceghost.ai |
 | **serviceghost-dev** | Private peer LP / offer experiments (`*.serviceghost.dev`) |
-| **ghost-growth** | Line 2 (creators) — separate repo when started |
+| **ghostgrowth** | Line 2 (creators / content engine) — [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) |
 | prospecting-hub / service-ghost / prospecting | **Archived** — do not develop here |
 
 Full map: [`docs/REPOS.md`](docs/REPOS.md). Promote winning experiments from `serviceghost-dev` only after profitable returns — see [`docs/PROMOTE-FROM-DEV.md`](docs/PROMOTE-FROM-DEV.md).
