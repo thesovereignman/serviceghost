@@ -33,5 +33,6 @@
 | Social / OG assets | `brand/exports/`, `public/brand/` |
 | Offers, SDR, plans | `omega/` |
 | Ops checklists | `docs/LIGHTNING-PATH.md`, `docs/sdr/` |
+| Jason sovereignty book workshop (personal brand; fenced from Job Capture cold GTM) | [`docs/sovereignty-book/`](sovereignty-book/) |
 
 See also: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
