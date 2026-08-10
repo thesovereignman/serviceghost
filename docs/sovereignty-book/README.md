@@ -2,6 +2,7 @@
 
 **Status:** Draft workshop pack (2026-08-10)  
 **Brand:** Jason Rashidnia — Sovereignty (personal brand)  
+**Canon repo (intended):** [`thesovereignman/personalbrand`](https://github.com/thesovereignman/personalbrand) — see [PERSONALBRAND-HOME.md](PERSONALBRAND-HOME.md)  
 **Fence:** Not Service Ghost Job Capture cold GTM. Do not put Scorecard / Launch Call CTAs on this doctrine surface.
 
 ## Visualize
