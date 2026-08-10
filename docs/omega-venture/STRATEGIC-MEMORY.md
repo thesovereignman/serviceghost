@@ -33,7 +33,6 @@ The strategic memory layer is built to hold **multiple focuses at once**. Agents
 | `ops-analytics` | MotherDuck | Deferred | P4 | build plan P4 |
 | `site-p2` | serviceghost.ai marketing site | **PLANNED** (after P0 cash) | P2 | `docs/plans/sg-marketing-site-plan.md` |
 | `competitive` | Turbine, Heyfield, Owner.com (site IA/messaging), fences | Living research | Reference | `docs/research/` |
-| `sovereignty-book` | Jason personal-brand doctrine book → Dependency Audit → Advisory + Agents | **Workshop draft** | Parallel (fenced from L1 dialer) | `docs/sovereignty-book/` |
 
 ---
 

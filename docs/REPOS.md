@@ -33,6 +33,5 @@
 | Social / OG assets | `brand/exports/`, `public/brand/` |
 | Offers, SDR, plans | `omega/` |
 | Ops checklists | `docs/LIGHTNING-PATH.md`, `docs/sdr/` |
-| Jason sovereignty book workshop | **Canon:** [`thesovereignman/personalbrand`](https://github.com/thesovereignman/personalbrand) · local draft/pointer [`docs/sovereignty-book/`](sovereignty-book/) |
 
 See also: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
