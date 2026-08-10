@@ -23,7 +23,11 @@ export async function notifyNewLead(lead: Lead): Promise<void> {
           ? 'Redesign landing page ($199 offer)'
           : lead.source === 'contact'
             ? 'Contact / Launch Call form'
-            : lead.source,
+            : lead.source === 'roof-estimate'
+              ? 'Roof estimate calculator (homeowner demo)'
+              : lead.source === 'roof-estimate-contractor'
+                ? 'Roof Quote Layer (contractor interest)'
+                : lead.source,
     ],
     ['Name', lead.name],
     ['Email', lead.email],
