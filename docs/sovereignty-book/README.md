@@ -4,6 +4,15 @@
 **Brand:** Jason Rashidnia — Sovereignty (personal brand)  
 **Fence:** Not Service Ghost Job Capture cold GTM. Do not put Scorecard / Launch Call CTAs on this doctrine surface.
 
+## Visualize
+
+| Asset | Path |
+|-------|------|
+| **Cover concept** | [`cover.png`](cover.png) |
+| **Canvas (easy viewing)** | [`../canvases/sovereignty-book.canvas.tsx`](../canvases/sovereignty-book.canvas.tsx) |
+
+Open the `.canvas.tsx` in Cursor to browse Cover · Thesis · Chapters · Laws · Ladder · Fences · Skills as tabs.
+
 ## Locked spine
 
 **Book (full doctrine) → Dependency Audit → Advisory + Agents**
