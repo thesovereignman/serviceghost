@@ -43,6 +43,10 @@ async function logoDataUri() {
 export async function renderOutwardOgCard() {
   const [fonts, logoSrc] = await Promise.all([loadFonts(), logoDataUri()]);
 
+  // Thick ink frame (not a 1–3px edge border). Facebook / LinkedIn often crop
+  // the outer pixels of OG images — an inset panel keeps the frame reading solid.
+  const FRAME = 14;
+
   return new ImageResponse(
     (
       <div
@@ -50,126 +54,136 @@ export async function renderOutwardOgCard() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          backgroundColor: PAPER,
-          border: `3px solid ${INK}`,
-          padding: "64px 68px",
-          position: "relative",
+          backgroundColor: INK,
+          padding: FRAME,
           boxSizing: "border-box",
         }}
       >
-        {/* Wool grain — ink / 0.16 dots @ 3px, film 0.35 */}
         <div
           style={{
-            position: "absolute",
-            inset: 0,
-            opacity: 0.35,
-            backgroundImage:
-              "radial-gradient(rgba(26, 22, 46, 0.16) 0.5px, transparent 0.5px)",
-            backgroundSize: "3px 3px",
+            width: "100%",
+            height: "100%",
             display: "flex",
-          }}
-        />
-
-        <div
-          style={{
-            display: "flex",
+            flexDirection: "column",
             justifyContent: "space-between",
-            alignItems: "flex-start",
+            backgroundColor: PAPER,
+            padding: "52px 56px",
             position: "relative",
+            boxSizing: "border-box",
           }}
         >
-          <img
-            src={logoSrc}
-            alt=""
-            width={82}
-            height={82}
-            style={{ width: 82, height: 82 }}
+          {/* Wool grain — ink / 0.16 dots @ 3px, film 0.35 */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              opacity: 0.35,
+              backgroundImage:
+                "radial-gradient(rgba(26, 22, 46, 0.16) 0.5px, transparent 0.5px)",
+              backgroundSize: "3px 3px",
+              display: "flex",
+            }}
           />
+
           <div
             style={{
               display: "flex",
-              fontFamily: "IBM Plex Mono",
-              fontSize: 24,
-              fontWeight: 500,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              backgroundColor: MADDER,
-              color: PAPER,
-              padding: "12px 20px",
+              justifyContent: "space-between",
+              alignItems: "flex-start",
+              position: "relative",
             }}
           >
-            Free
+            <img
+              src={logoSrc}
+              alt=""
+              width={82}
+              height={82}
+              style={{ width: 82, height: 82 }}
+            />
+            <div
+              style={{
+                display: "flex",
+                fontFamily: "IBM Plex Mono",
+                fontSize: 24,
+                fontWeight: 500,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                backgroundColor: MADDER,
+                color: PAPER,
+                padding: "12px 20px",
+              }}
+            >
+              Free
+            </div>
           </div>
-        </div>
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            position: "relative",
-          }}
-        >
           <div
             style={{
-              fontFamily: "Instrument Serif",
-              fontSize: 98,
-              lineHeight: 0.99,
-              letterSpacing: "-0.025em",
-              color: INK,
-              marginBottom: 24,
-              maxWidth: 980,
+              display: "flex",
+              flexDirection: "column",
+              position: "relative",
             }}
           >
-            Where are your jobs leaking?
+            <div
+              style={{
+                fontFamily: "Instrument Serif",
+                fontSize: 92,
+                lineHeight: 0.99,
+                letterSpacing: "-0.025em",
+                color: INK,
+                marginBottom: 22,
+                maxWidth: 960,
+              }}
+            >
+              Where are your jobs leaking?
+            </div>
+            <div
+              style={{
+                fontFamily: "Instrument Sans",
+                fontSize: 38,
+                fontWeight: 500,
+                lineHeight: 1.28,
+                color: INK,
+                maxWidth: 840,
+              }}
+            >
+              A free assessment of your online presence, back within a day.
+            </div>
           </div>
-          <div
-            style={{
-              fontFamily: "Instrument Sans",
-              fontSize: 40,
-              fontWeight: 500,
-              lineHeight: 1.28,
-              color: INK,
-              maxWidth: 860,
-            }}
-          >
-            A free assessment of your online presence, back within a day.
-          </div>
-        </div>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "baseline",
-            justifyContent: "space-between",
-            borderTop: `3px solid ${INK}`,
-            paddingTop: 26,
-            position: "relative",
-            gap: 32,
-          }}
-        >
           <div
             style={{
-              fontFamily: "IBM Plex Mono",
-              fontSize: 32,
-              fontWeight: 500,
-              letterSpacing: "0.02em",
-              color: MUTED,
+              display: "flex",
+              alignItems: "baseline",
+              justifyContent: "space-between",
+              borderTop: `4px solid ${INK}`,
+              paddingTop: 24,
+              position: "relative",
+              gap: 32,
             }}
           >
-            Job Leak Assessment
-          </div>
-          <div
-            style={{
-              fontFamily: "IBM Plex Mono",
-              fontSize: 32,
-              fontWeight: 500,
-              letterSpacing: "0.02em",
-              color: INK,
-            }}
-          >
-            serviceghost.ai
+            <div
+              style={{
+                fontFamily: "IBM Plex Mono",
+                fontSize: 30,
+                fontWeight: 500,
+                letterSpacing: "0.02em",
+                color: MUTED,
+              }}
+            >
+              Job Leak Assessment
+            </div>
+            <div
+              style={{
+                fontFamily: "IBM Plex Mono",
+                fontSize: 30,
+                fontWeight: 500,
+                letterSpacing: "0.02em",
+                color: INK,
+              }}
+            >
+              serviceghost.ai
+            </div>
           </div>
         </div>
       </div>
