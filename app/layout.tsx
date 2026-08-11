@@ -4,7 +4,8 @@ import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graphSchema, organizationSchema, websiteSchema } from "@/lib/seo/jsonld";
-import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
+import { defaultOgImages } from "@/lib/seo/metadata";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo/site";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -36,18 +37,26 @@ export const metadata: Metadata = {
   },
   description:
     "Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical — Tampa & San Francisco.",
+  // Brand ghost mark — SVG + generated app/icon.png (file convention). No blank default .ico.
   icons: {
-    icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/brand/apple-touch-icon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/brand/favicon.svg",
   },
+  // Outward Set.dc.html §2a — explicit images so page-level openGraph never drops the card
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
     url: SITE_URL,
+    images: [...defaultOgImages],
   },
   twitter: {
     card: "summary_large_image",
+    images: [absoluteUrl("/twitter-image")],
   },
   alternates: {
     canonical: SITE_URL,
