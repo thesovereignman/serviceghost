@@ -171,10 +171,12 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 
 ---
 
-## 8. Competitive map (research Jul 2026)
+## 8. Competitive map (research Jul–Aug 2026)
 
 | Company | What they are | vs Service Ghost |
 |---------|---------------|------------------|
+| **Broccoli AI** | AI lead-mgmt / voice agents for trades (ServiceTitan partner; mid-market+) | **P0 phone/booking peer** — not a DFY site peer. See `docs/research/broccoli-competitive-2026-08.md` |
+| **Heyfield / Rosie / etc.** | AI answering minute bundles | Adjacent Ghost Agent software-without-site |
 | **Viktor.com** | AI employee in Slack/Teams | Wrong ICP/channel |
 | **Genius.ai** | Social selling / reels / DM | Different category |
 | **GlossGenius Reception** | 24/7 front desk for beauty | Closest *job*; they don’t install sites for trades |
@@ -184,7 +186,9 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 **Elevation:**
 1. Speed-to-live-site on GHL (72h)  
 2. Proof = missed calls / jobs booked / after-hours  
-3. Fence: **site + phone agent for money trades**, in *their* account  
+3. Fence: **site + phone agent for money trades**, in *their* account — not a ServiceTitan AI call seat  
+
+**Living plan:** `docs/plans/competitive-research-plan.md`
 
 ---
 
@@ -211,6 +215,7 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 | “We’ve tried GHL” | Software without install is a login. We clone a done snapshot into **your** account, brand it, wire the agent. |
 | “Do you own our setup?” | No — it lives in your GHL. Transferable. We don’t hostage your automations. |
 | “Is this like those AI employee tools?” | Those live in Slack for office teams. We live on your business line for customers hiring you. |
+| “Isn’t this like Broccoli / AI receptionist?” | Broccoli is an AI call platform for bigger ServiceTitan shops. We install a **live job-capture site** on **your** GHL **and** put a Ghost on the phones — site + phones for owner-operators. |
 
 ---
 
@@ -228,6 +233,7 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 | Company Brain save / apply | `docs/omega-venture/COMPANY-BRAIN-SAVE.md` · `omega-staging/APPLY-MEMORY-TO-OMEGA.sh` |
 | Company Brain distill | `omega-staging/8. Service Ghost/04_Company-Brain/SG-STRATEGIC-SAVE-2026-08-02.md` |
 | Turbine research | `docs/research/heyturbine-competitive-2026-08.md` |
+| Broccoli research (L1 phone peer) | `docs/research/broccoli-competitive-2026-08.md` · `research/broccoli/` · plan `docs/plans/competitive-research-plan.md` |
 | **Marketing site plan (P2)** | `docs/plans/sg-marketing-site-plan.md` |
 | Owner.com site/messaging research | `docs/research/owner-com-site-messaging-2026-08.md` |
 | Product build plan | `docs/plans/service-ghost-build-plan.md` |

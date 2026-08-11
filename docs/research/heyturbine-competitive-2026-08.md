@@ -91,6 +91,7 @@ Worth tracking for Ghost Agent / phone lane (not for Turbine):
 
 | Company | Offer | vs SG |
 |---------|-------|-------|
+| **Broccoli AI** | AI lead-mgmt / CSR for mid-market trades; ServiceTitan partner; demo-gated | **P0 phone/booking peer** — see `docs/research/broccoli-competitive-2026-08.md` |
 | **Heyfield** | Trade AI receptionist; book + SMS; $49/150min, $99/400, $199/800 | Phone MRR competitor; no 72h site Grand Slam |
 | **Rosie / Dialzara / Frontdesk / Sameday** | AI answering (various) | Same lane as Heyfield — minute bundles |
 | **GHL Voice AI native** | Platform AI Employee $50–$97 + telephony | Software without install — SG sells recipe + accountability |
