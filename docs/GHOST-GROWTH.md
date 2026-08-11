@@ -8,7 +8,8 @@
 
 - Commercial fence: [`plans/ghost-growth-line-2.md`](plans/ghost-growth-line-2.md)
 - Engineer brief: [`plans/ghost-growth-technical-build-plan.md`](plans/ghost-growth-technical-build-plan.md) · `omega/05_Plans/GHOST-GROWTH-TECHNICAL-BUILD-PLAN.md`
-- Competitive shape: [`research/heyturbine-competitive-2026-08.md`](research/heyturbine-competitive-2026-08.md)
+- Competitive shape: [`research/heyturbine-competitive-2026-08.md`](research/heyturbine-competitive-2026-08.md) · [`research/okara-competitive-2026-08.md`](research/okara-competitive-2026-08.md) · package [`../research/okara/`](../research/okara/)
+- Competitive plan: [`plans/competitive-research-plan.md`](plans/competitive-research-plan.md)
 
 ## Build
 

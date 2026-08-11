@@ -25,9 +25,12 @@ Build the best **human-reviewed agentic marketing engine** on the planet: connec
 | **[Graphed](https://www.graphed.com/)** | Pipeline → warehouse → agent runtime; Meta/Google/etc connectors; agent templates (ads, competitor ads, keyword, outbound); MCP so engineers/agents can `query` the warehouse | Pure infra SKU with no brand memory / creative soul |
 | **[Holo](https://tryholo.ai/)** | URL → Brand DNA → swipeable creatives (ads, social, email); fast edit/export | Asset firehose with no research, no LP alignment, no spend loop, no memory of what worked |
 | **HeyTurbine** | Research → plan → produce → approve → learn loop | DTC-only reels studio detached from ads+LP+attribution |
+| **[Okara](https://okara.ai/)** | Shared strategy docs as source of truth; draft→approve→publish into client stack; agency multi-client workspace pattern; GEO as named visibility motion | $99 “AI CMO” commodity; horizontal use-case farm; unreviewed community spam; unverified user-count proof style |
 | **Service Ghost L1** | HITL, Assess→Optimize→Automate, client-owned OS mindset | Job Capture dialer / phone Ghost (keep fenced) |
 
-**SG wedge = Graphed’s ground + Holo’s brand creative + Turbine’s loop + our memory core + creative↔landing-page lockstep.**
+**SG wedge = Graphed’s ground + Holo’s brand creative + Turbine’s loop + Okara’s strategy-doc OS + our memory core + creative↔landing-page lockstep.**
+
+Research: `docs/research/okara-competitive-2026-08.md` · weights in `docs/plans/competitive-research-plan.md`.
 
 ---
 

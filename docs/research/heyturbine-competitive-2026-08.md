@@ -104,7 +104,8 @@ Worth tracking for Ghost Agent / phone lane (not for Turbine):
 2. **Do add Heyfield-class tools** to Ghost Agent objection card: “Answering apps cover the phone; we also fix the dead site and wire booking into *your* GHL.”  
 3. **Line 2 option:** Productize a trade-specific Ghost Growth pod (post-install / warm only) — fence hard from Job Capture.  
 4. **Do not** lead TOP_300 with reels or merge Growth into the $4,997 stack as a fake bonus.  
-5. **Watch:** Turbine early-access pricing + whether they verticalize into local services.
+5. **Watch:** Turbine early-access pricing + whether they verticalize into local services.  
+6. **Also track Okara** (AI CMO SaaS) as an L2 shape reference — see `docs/research/okara-competitive-2026-08.md` and `docs/plans/competitive-research-plan.md`.
 
 ---
 
