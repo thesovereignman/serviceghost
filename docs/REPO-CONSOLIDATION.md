@@ -39,6 +39,8 @@ See [REPOS.md](REPOS.md).
 | `plans/service-ghost-build-plan.md` | P0→P5 (mirrored as `omega/05_Plans/PRODUCT-BUILD-PLAN.md`) |
 | `REVENUE-NOW` / `GAPS` / `offer.md` | SUPERSEDED banners → handoff |
 | `LIGHTNING-PATH.md` | P0 cash checklist |
+| `GHL-SNAPSHOT-RUNBOOK.md` | Founder click-path for master client snapshot |
+| `WARM-10.md` | Warm outreach list + SMS pack |
 | `STRIPE.md` | Live Payment Links + product IDs |
 | `POSTHOG.md` | Funnel events + SDK notes |
 | `WAVE0-DEFERRED.md` | Scaffold status for VSL / checkout / waitlist / ledger / ops |
