@@ -2,11 +2,13 @@ import Link from 'next/link'
 import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { LAUNCH_CALL_URL, launchCallEmbedUrl } from '@/lib/marketing/urls'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Book a Launch Call',
   description: '15–20 minute Launch Call for Job Capture. Tampa & San Francisco money trades.',
-}
+  path: '/book',
+})
 
 const EMBED = launchCallEmbedUrl(LAUNCH_CALL_URL)
 

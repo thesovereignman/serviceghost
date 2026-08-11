@@ -2,11 +2,13 @@ import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { ContactForm } from '@/components/marketing/contact-form'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Contact',
   description: 'Reach Service Ghost — Launch Call or Job Leak Assessment for money trades.',
-}
+  path: '/contact',
+})
 
 const BOOK = '/book'
 

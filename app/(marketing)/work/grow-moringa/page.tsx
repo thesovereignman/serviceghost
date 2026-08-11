@@ -1,16 +1,30 @@
 import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
+import { pageMetadata } from '@/lib/seo/metadata'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbSchema, graphSchema, organizationSchema } from '@/lib/seo/jsonld'
 
-export const metadata = {
-  title: "Grow Moringa — Kendrick Henry",
+export const metadata = pageMetadata({
+  title: 'Grow Moringa — Kendrick Henry',
   description:
     "Kendrick Henry tripled Grow Moringa's annual revenue with email, SMS, and better VSLs — no new hires.",
-}
+  path: '/work/grow-moringa',
+})
+
+const workJsonLd = graphSchema(
+  organizationSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Work', path: '/work/grow-moringa' },
+    { name: 'Grow Moringa', path: '/work/grow-moringa' },
+  ])
+)
 
 export default function GrowMoringaPage() {
   return (
     <div className="sg-rail sg-rail-wide">
+      <JsonLd data={workJsonLd} />
       <NavSite active="work" />
 
       <section className="sg-pad" style={{ paddingTop: 68, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>

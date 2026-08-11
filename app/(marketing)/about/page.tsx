@@ -1,15 +1,35 @@
 import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageMetadata } from '@/lib/seo/metadata'
+import {
+  breadcrumbSchema,
+  graphSchema,
+  organizationSchema,
+  personSchema,
+} from '@/lib/seo/jsonld'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About',
-  description: 'Service Ghost is Jason Rashidnia. One person, and a lot of software.',
-}
+  description:
+    'Service Ghost is Jason Rashidnia — one person and a lot of software. Human-reviewed job capture for money trades in Tampa and San Francisco.',
+  path: '/about',
+})
+
+const aboutJsonLd = graphSchema(
+  organizationSchema(),
+  personSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ])
+)
 
 export default function AboutPage() {
   return (
     <div className="sg-rail sg-rail-wide">
+      <JsonLd data={aboutJsonLd} />
       <NavSite active="about" />
 
       <section id="about" className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
@@ -40,8 +60,16 @@ export default function AboutPage() {
             reaches you or your customers — which is why the promise is <em>human-reviewed</em> and not{' '}
             <em>fully autonomous</em>.
           </p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
+            Based in Tampa and San Francisco. ICP: roofing, HVAC, plumbing, and electrical owners who lose jobs
+            to missed calls and weak mobile capture.
+          </p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0, maxWidth: '56ch' }}>
-            That&apos;s the whole company.
+            That&apos;s the whole company. Contact:{' '}
+            <a href="mailto:hello@serviceghost.ai" style={{ color: 'var(--sg-ink)' }}>
+              hello@serviceghost.ai
+            </a>
+            .
           </p>
         </div>
         <div

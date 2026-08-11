@@ -25,6 +25,10 @@ export function initPostHog() {
   initialized = true
 }
 
+export function isPostHogReady() {
+  return initialized
+}
+
 export function captureEvent(
   event: string,
   properties?: Record<string, string | number | boolean | null | undefined>

@@ -3,12 +3,14 @@ import Link from 'next/link'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { FooterLanding } from '@/components/marketing/footer'
 import { VslPlayer } from '@/components/marketing/vsl-player'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'A film · Job Capture',
   description:
     'Put $1 in. Take $2 out. Watch the Job Capture film, then run a free Job Leak Assessment.',
-}
+  path: '/vsl',
+})
 
 /** VSL Page.dc.html — Theater (1a). Film not shot; placeholder player + timed CTA. */
 export default function VslPage() {

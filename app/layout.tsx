@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono, IBM_Plex_Mono } from "next/font/google";
+import { Instrument_Serif, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { graphSchema, organizationSchema, websiteSchema } from "@/lib/seo/jsonld";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -17,42 +20,37 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
+/** Marketing eyebrows/UI mono — single weight to cut font preloads. */
 const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
+  weight: ["400"],
   subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "https://serviceghost.ai"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s — Service Ghost",
-    default: "Service Ghost — Job Capture for money trades",
+    template: `%s — ${SITE_NAME}`,
+    default: `${SITE_NAME} — Job Capture for money trades`,
   },
   description:
     "Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical — Tampa & San Francisco.",
-  // Logo Assets.dc.html — wool theme chrome; mark assets under /public/brand/
   icons: {
     icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/brand/apple-touch-icon.svg", type: "image/svg+xml" }],
   },
-  // Outward Set.dc.html §2a — image via app/opengraph-image.tsx (+ twitter-image)
   openGraph: {
     type: "website",
-    siteName: "Service Ghost",
+    siteName: SITE_NAME,
     locale: "en_US",
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
+  },
+  alternates: {
+    canonical: SITE_URL,
   },
 };
 
@@ -60,6 +58,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#F5F0E3",
 };
+
+const rootJsonLd = graphSchema(organizationSchema(), websiteSchema());
 
 export default function RootLayout({
   children,
@@ -69,9 +69,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable} ${ibmPlexMono.variable}`}
+      className={`h-full antialiased ${instrumentSerif.variable} ${geistSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd data={rootJsonLd} />
         <AnalyticsProviders>{children}</AnalyticsProviders>
       </body>
     </html>

@@ -41,6 +41,11 @@ Start at [`docs/REPOS.md`](docs/REPOS.md). Lightning ops: [`docs/LIGHTNING-PATH.
 ## Wave 0
 
 Marketing rebuilt from `brand/design_handoff/` (Job Capture). Fake SaaS claims removed from live marketing routes.
+
+## SEO / AEO
+
+Before launching any new public site or marketing surface, run [`docs/SEO-AEO-LAUNCH-GATE.md`](docs/SEO-AEO-LAUNCH-GATE.md).
+
 ## Next.js
 
 Read `node_modules/next/dist/docs/` before writing Next code — this version differs from older training data.

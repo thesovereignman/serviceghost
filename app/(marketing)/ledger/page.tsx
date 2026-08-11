@@ -1,17 +1,14 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'The Ledger',
   description:
     'Cleared proof from Service Ghost installs — what changed, what didn’t, and what the numbers actually say.',
-  openGraph: {
-    title: 'The Ledger — Service Ghost',
-    description: 'Cleared proof. Honest numbers. No invented case studies.',
-  },
-}
+  path: '/ledger',
+})
 
 type LedgerEntry = {
   id: string
