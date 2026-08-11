@@ -7,6 +7,8 @@
 
 ## A. 30-day warm Assessment push
 
+**Send pack (list + SMS + scoreboard):** [`docs/WARM-10.md`](../WARM-10.md)
+
 **Goal:** 1–3 paid Assessments (or direct Launch Calls) from people who already know you.
 
 | Step | Action |

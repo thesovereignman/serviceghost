@@ -15,6 +15,8 @@
 
 Name: `SG Money Trade — Lead Capture v1`
 
+**Step-by-step founder runbook:** [`docs/GHL-SNAPSHOT-RUNBOOK.md`](../../docs/GHL-SNAPSHOT-RUNBOOK.md)
+
 Must include:
 
 - [ ] Mobile homepage: sticky click-to-call, hero, services, service area, reviews block, GBP link
