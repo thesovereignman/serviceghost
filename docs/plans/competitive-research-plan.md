@@ -54,7 +54,8 @@
 
 | Item | Notes |
 |------|-------|
-| Pricing / ACV ballpark | Demo-gated; compare to Ghost Agent / Concierge |
+| Pricing / ACV | **Partial:** mid-market **$20–40K ACV**, enterprise **$200K+** from Broccoli job posts — `research/broccoli/pricing-discovery-2026-08.md`. Unit meter still unknown. |
+| Demo quote (unit + minimums) | Founder/proxy sits demo — confirm per-min vs per-call, floors, setup |
 | TOP_300 CRM split | ServiceTitan / Housecall Pro vs needs GHL install |
 | Downmarket watch | Re-crawl ICP bands quarterly |
 | First-proof template | Match their call-library / case-story **structure** with real SG installs |
@@ -88,8 +89,9 @@
 - [x] Strategy analysis `research/broccoli/broccoli-competitive-analysis.md`  
 - [x] SG-framed verdict `docs/research/broccoli-competitive-2026-08.md`  
 - [x] Registry + dig list in this plan  
-- [ ] Setter kit / dial script objection card (human ops)  
-- [ ] Pricing discovery pass (founder)  
+- [x] Off-site pricing dig → mid $20–40K ACV (job posts); unit rates still open — `research/broccoli/pricing-discovery-2026-08.md`  
+- [ ] Setter kit / dial script objection card (human ops) — include ACV contrast  
+- [ ] Demo quote for $/min or $/call + minimums (founder)  
 - [ ] Next re-crawl date (≤90 days)
 
 ---

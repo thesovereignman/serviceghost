@@ -35,7 +35,7 @@ Service Ghost still owns white space Broccoli does not market: **dead/weak site 
 | ICP (public) | $2–10M / $10–50M / $50M+ / 10+ locations; PE, franchise, platforms |
 | Verticals | HVAC, plumbing, electrical, roofing (+ solar, cleaning, pest, garage door) |
 | Motion | Book demo / Talk to human / Talk to AI; app.broccoli.com |
-| Pricing | **Not public** |
+| Pricing | **Not public** on site. **First-party deal sizes:** mid-market **$20K–$40K ACV**; enterprise **$200K+ ACV** (Broccoli job posts). Unit meter (per-min / per-call) third-party only — see `research/broccoli/pricing-discovery-2026-08.md` |
 | Proof style | Named testimonials, call library, Any Hour outage story ($250K+ saved) |
 
 ### Claimed metrics (unverified marketing)
@@ -67,7 +67,8 @@ Service Ghost still owns white space Broccoli does not market: **dead/weak site 
 |--------|------|-------------------|------|-------|
 | **P0** | Objection card + fence line | Prospects will conflate SG with Broccoli/Heyfield | Now | Dialer / Launch Call / Assessment |
 | **P0** | Keep Grand Slam = site + agent | Phones-only pitch collapses into their category | Now | Offer / site copy |
-| **P1** | Pricing / ACV ballpark | Need Ghost Agent price psychology vs their ACV | Light founder pass | Continuity pricing |
+| **P1** | Pricing / ACV ballpark | Need Ghost Agent price psychology vs their ACV | **Done (partial)** — mid $20–40K ACV first-party; unit rates still demo-gated | Continuity pricing / objections |
+| **P1** | Demo quote for unit meter + minimums | Confirm per-min vs per-call + floors | Founder/proxy demo | Pricing discovery doc |
 | **P1** | TOP_300 CRM split (ST/HCP vs none/GHL) | Qualifies who is Broccoli-ready vs SG-ready | Assessment / dial script | ICP filters |
 | **P1** | Quarterly homepage/ICP re-crawl | Catch downmarket or GHL messaging | Cadence | Competitive plan |
 | **P2** | Ghost Agent features: estimate follow-up, speed-to-lead, QA | Product lessons after cash | After ≥1–3 live agents | Agent roadmap |
@@ -83,12 +84,14 @@ Service Ghost still owns white space Broccoli does not market: **dead/weak site 
 2. **Do not** change Job Capture pricing or drop the 72h site wedge because Broccoli exists.  
 3. **Do** use Broccoli as evidence the market pays for booked-job outcomes when pitching Scorecard → Launch Call.  
 4. **Watch** franchise partner pages (Mr. Electric, SBE Odyssey) and Any Hour–class logos in SF/Tampa.  
-5. **Ghost Growth:** low relevance — do not conflate.
+5. **Ghost Growth:** low relevance — do not conflate.  
+6. **Pricing:** treat **$20–40K ACV** as the mid-market Broccoli anchor for objections; do not invent a public $/min rate. Details: `research/broccoli/pricing-discovery-2026-08.md`.
 
 ---
 
 ## Sources
 
 - Crawl: `research/broccoli/sitemap-scrape/` (2026-08-11)  
+- Pricing dig: `research/broccoli/pricing-discovery-2026-08.md`  
 - https://www.broccoli.com/ · /demo · /ai-calls · /industries/* · /customerstories/anyhourmay2026 · /fulfillment-policy · /partners/*  
 - Related: `docs/research/heyturbine-competitive-2026-08.md` (Heyfield-class phone lane) · `docs/plans/competitive-research-plan.md`

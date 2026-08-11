@@ -55,6 +55,17 @@ Copy also speaks to PE operators, franchises, and large platforms (“boardroom�
 
 **ICP vs SG:** Broccoli’s public ICP sits **above** SG’s sweet spot (owner-ops ~1–25 trucks). Overlap starts where a growing trade shop already runs ServiceTitan/HCP and is shopping AI CSR — not where the website is dead and the owner still answers the phone in the truck.
 
+### Pricing (off-site dig, 2026-08-11)
+
+No public price list. First-party from Broccoli hiring copy:
+
+- Mid-market typical ACV **$20K–$40K**
+- Enterprise **$200K+ ACV** (PE / franchise 5+ locations)
+
+Third-party only (do not lock): usage from ~$2/call (Shyft) vs per-minute (CraftFlow). Customer framing ~$5.77/hr (Armstrong Plumbing CEO). Full table: `pricing-discovery-2026-08.md`.
+
+**SG angle:** publish transparent SKUs; win shops that will not buy mid-market ACV ST platforms — especially with a dead website.
+
 ### Sales motion
 
 - Primary CTA: **Book a demo** (45-min, no CC) / Talk To Human / Try an AI Call  

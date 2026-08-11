@@ -215,7 +215,7 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 | “We’ve tried GHL” | Software without install is a login. We clone a done snapshot into **your** account, brand it, wire the agent. |
 | “Do you own our setup?” | No — it lives in your GHL. Transferable. We don’t hostage your automations. |
 | “Is this like those AI employee tools?” | Those live in Slack for office teams. We live on your business line for customers hiring you. |
-| “Isn’t this like Broccoli / AI receptionist?” | Broccoli is an AI call platform for bigger ServiceTitan shops. We install a **live job-capture site** on **your** GHL **and** put a Ghost on the phones — site + phones for owner-operators. |
+| “Isn’t this like Broccoli / AI receptionist?” | Broccoli is an AI call platform for bigger ServiceTitan shops — mid-market deals often land around **$20–40K/year**. We install a **live job-capture site** on **your** GHL **and** put a Ghost on the phones for published cash + **$497/mo** continuity — site + phones for owner-operators. |
 
 ---
 

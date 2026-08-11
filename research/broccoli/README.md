@@ -10,6 +10,7 @@
 | Path | Role |
 |------|------|
 | [`broccoli-competitive-analysis.md`](broccoli-competitive-analysis.md) | Strategy interpretation + SG implications |
+| [`pricing-discovery-2026-08.md`](pricing-discovery-2026-08.md) | Off-site pricing dig — ACV from job posts; unit rates still open |
 | [`sitemap-scrape/`](sitemap-scrape/) | Full public crawl: `pages.json`, `urls.txt`, `sitemap.xml`, `manifest.json` |
 
 ## Fence (read first)
@@ -22,6 +23,6 @@
 ## Dig-ourselves priority (summary)
 
 1. **P0 now:** Dialer/Launch Call objection card; ICP band (they sell $2–50M+ / multi-location; we sell owner-ops).  
-2. **P1:** Pricing discovery (demo-gated); ServiceTitan vs GHL buyer split; whether they sell downmarket into 1–25 truck shops.  
+2. **P1 (partial):** Pricing — **$20–40K mid ACV / $200K+ enterprise** from Broccoli job posts; still need demo for unit meter. See [`pricing-discovery-2026-08.md`](pricing-discovery-2026-08.md).  
 3. **P2:** Product depth to steal for Ghost Agent roadmap (outbound estimate follow-up, speed-to-lead, QA) — only after first cash installs.  
 4. **Park:** Copying their enterprise/PE positioning or inventing matching case-study metrics.
