@@ -26,7 +26,18 @@
       "has": [{ "type": "host", "value": "www.serviceghost.ai" }],
       "destination": "https://serviceghost.ai/:path*",
       "permanent": true
-    }
+    },
+    { "source": "/scorecard", "destination": "/assessment", "permanent": true },
+    { "source": "/blog", "destination": "/", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/", "permanent": true },
+    { "source": "/products", "destination": "/pricing", "permanent": true },
+    { "source": "/products/:path*", "destination": "/pricing", "permanent": true },
+    { "source": "/solutions", "destination": "/", "permanent": true },
+    { "source": "/solutions/:path*", "destination": "/", "permanent": true },
+    { "source": "/customers", "destination": "/", "permanent": true },
+    { "source": "/manifesto", "destination": "/", "permanent": true },
+    { "source": "/redesign", "destination": "/", "permanent": true },
+    { "source": "/dealone", "destination": "/", "permanent": true }
   ],
   "crons": [
     {

@@ -1,21 +1,69 @@
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
-import { HeroScanForm } from '@/components/marketing/hero-scan-form'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageMetadata } from '@/lib/seo/metadata'
+import {
+  FLAGSHIP_OFFERS,
+  graphSchema,
+  organizationSchema,
+  serviceSchema,
+  websiteSchema,
+} from '@/lib/seo/jsonld'
 
-export const metadata = {
+/** Keep hero LCP on brand + headline — load the scan form after first paint. */
+const HeroScanForm = dynamic(
+  () =>
+    import('@/components/marketing/hero-scan-form').then((m) => m.HeroScanForm),
+  {
+    loading: () => (
+      <div
+        style={{
+          minHeight: 160,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'var(--sg-muted)',
+          fontFamily: 'var(--sg-font-mono)',
+          fontSize: 12,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+        }}
+      >
+        Loading scan…
+      </div>
+    ),
+  }
+)
+
+export const metadata = pageMetadata({
   title: 'Job Capture for money trades',
   description:
     'Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical.',
-}
+  path: '/',
+})
 
 const BOOK = '/book'
+
+const homeJsonLd = graphSchema(
+  organizationSchema(),
+  websiteSchema(),
+  serviceSchema({
+    name: 'Job Capture for money trades',
+    description:
+      'Missed calls become booked jobs. Live lead-capture site in GoHighLevel plus Ghost phone coverage for roofing, HVAC, plumbing, and electrical — Tampa and San Francisco.',
+    url: '/',
+    offers: FLAGSHIP_OFFERS,
+  })
+)
 
 export default function HomePage() {
   return (
     <div className="sg-rail">
+      <JsonLd data={homeJsonLd} />
       <NavLanding />
       <main id="content">
         {/* Hero */}
@@ -426,6 +474,26 @@ export default function HomePage() {
               Get Job Leak Assessment
             </a>
           </div>
+          <p
+            style={{
+              margin: '22px 0 0',
+              fontSize: 14,
+              color: 'var(--sg-muted)',
+              textAlign: 'center',
+            }}
+          >
+            <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>
+              How it works
+            </Link>
+            {' · '}
+            <Link href="/job-capture" style={{ color: 'var(--sg-ink)' }}>
+              Job Capture Launch
+            </Link>
+            {' · '}
+            <Link href="/pricing" style={{ color: 'var(--sg-ink)' }}>
+              Pricing
+            </Link>
+          </p>
         </section>
       </main>
       <FooterLanding />

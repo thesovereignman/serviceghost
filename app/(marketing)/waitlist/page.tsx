@@ -1,18 +1,15 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { WaitlistForm } from '@/components/marketing/waitlist-form'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Capacity & Waitlist',
   description:
     'Four Job Capture installs per week. When seats are open, claim one. When full, join the waitlist.',
-  openGraph: {
-    title: 'Capacity & Waitlist — Service Ghost',
-    description: 'Four installs per week. Seats remaining or waitlist.',
-  },
-}
+  path: '/waitlist',
+})
 
 /** Capacity lock from brand handoff — change when founder updates intake. */
 const INSTALLS_PER_WEEK = 4

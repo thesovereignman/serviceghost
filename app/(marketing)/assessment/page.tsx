@@ -2,16 +2,37 @@ import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
+import { FaqSection } from '@/components/marketing/faq-section'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageMetadata } from '@/lib/seo/metadata'
+import { ASSESSMENT_FAQS } from '@/lib/seo/faqs'
+import {
+  breadcrumbSchema,
+  faqPageSchema,
+  graphSchema,
+  organizationSchema,
+} from '@/lib/seo/jsonld'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Job Leak Assessment',
   description:
-    'Free scan of your site, read by a person, back within a day. No call, no pitch attached.',
-}
+    'Free Job Leak Scorecard — human-reviewed scan of your site, named findings, back within a day. No call, no pitch attached.',
+  path: '/assessment',
+})
+
+const assessmentJsonLd = graphSchema(
+  organizationSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Job Leak Assessment', path: '/assessment' },
+  ]),
+  faqPageSchema([...ASSESSMENT_FAQS])
+)
 
 export default function AssessmentPage() {
   return (
     <div className="sg-rail sg-rail-wide">
+      <JsonLd data={assessmentJsonLd} />
       <NavSite active="assessment" />
 
       <section
@@ -24,7 +45,7 @@ export default function AssessmentPage() {
           style={{ paddingTop: 72, paddingBottom: 72, borderRight: '1.5px solid var(--sg-ink)' }}
         >
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-            Free assessment · no call required
+            Free Job Leak Scorecard · no call required
           </div>
           <h1
             style={{
@@ -38,8 +59,9 @@ export default function AssessmentPage() {
             See what your site is losing.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '50ch', margin: '0 0 34px' }}>
-            Give us the address. We scan it, a person reads the results, and the report is back within a day. No
-            call, no pitch attached, nothing to cancel.
+            A free Job Leak Assessment (Scorecard on cold — never an &quot;audit&quot;). Give us the address. We
+            scan it, a person reads the results, and the report is back within a day. No call, no pitch attached,
+            nothing to cancel.
           </p>
 
           <div
@@ -194,6 +216,8 @@ export default function AssessmentPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection items={ASSESSMENT_FAQS} heading="Assessment questions" />
 
       <FooterSite />
     </div>

@@ -1,18 +1,48 @@
 import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
+import { FaqSection } from '@/components/marketing/faq-section'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { pageMetadata } from '@/lib/seo/metadata'
+import { PRICING_FAQS } from '@/lib/seo/faqs'
+import {
+  breadcrumbSchema,
+  faqPageSchema,
+  FLAGSHIP_OFFERS,
+  graphSchema,
+  organizationSchema,
+  serviceSchema,
+} from '@/lib/seo/jsonld'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Pricing',
   description:
     'Job Capture Launch $4,997 · Website Launch $1,997 · Ghost Agent $997 + $497/mo · Job Leak Assessment free.',
-}
+  path: '/pricing',
+})
 
 const BOOK = '/book'
+
+const pricingJsonLd = graphSchema(
+  organizationSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Pricing', path: '/pricing' },
+  ]),
+  serviceSchema({
+    name: 'Service Ghost offers',
+    description:
+      'Job Capture, Website Launch, Ghost Agent, and free Job Leak Assessment for money trades in Tampa and San Francisco.',
+    url: '/pricing',
+    offers: FLAGSHIP_OFFERS,
+  }),
+  faqPageSchema([...PRICING_FAQS])
+)
 
 export default function PricingPage() {
   return (
     <div className="sg-rail sg-rail-wide">
+      <JsonLd data={pricingJsonLd} />
       <NavSite active="pricing" />
 
       <section
@@ -376,6 +406,8 @@ export default function PricingPage() {
           Get Assessment
         </Link>
       </section>
+
+      <FaqSection items={PRICING_FAQS} heading="Pricing questions" />
 
       <FooterSite />
     </div>
