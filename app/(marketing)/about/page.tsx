@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -77,22 +78,33 @@ export default function AboutPage() {
             position: 'relative',
             minHeight: 440,
             background: 'var(--sg-ink)',
-            display: 'flex',
-            alignItems: 'flex-end',
-            padding: 24,
+            overflow: 'hidden',
           }}
-          aria-label="Photo slot — Jason at the desk"
         >
+          <Image
+            src="/brand/jason-rashidnia.png"
+            alt="Jason Rashidnia, founder of Service Ghost"
+            fill
+            sizes="(max-width: 900px) 100vw, 50vw"
+            priority
+            style={{ objectFit: 'cover', objectPosition: 'center top' }}
+          />
           <div
             style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: 0,
+              padding: '48px 24px 20px',
+              background: 'linear-gradient(transparent, oklch(22% 0.045 290 / 0.85))',
               fontFamily: 'var(--sg-font-mono)',
               fontSize: 11,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: 'oklch(95.5% 0.018 90 / 0.55)',
+              color: 'oklch(95.5% 0.018 90 / 0.9)',
             }}
           >
-            Documentary desk slot · photography pending
+            Jason Rashidnia · founder
           </div>
         </div>
       </section>

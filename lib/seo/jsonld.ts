@@ -115,6 +115,7 @@ export function personSchema() {
     '@id': `${SITE_URL}/#founder`,
     name: 'Jason Rashidnia',
     url: absoluteUrl('/about'),
+    image: absoluteUrl('/brand/jason-rashidnia.png'),
     jobTitle: 'Founder',
     worksFor: { '@id': `${SITE_URL}/#organization` },
     description:
