@@ -40,11 +40,15 @@ Start at [`docs/REPOS.md`](docs/REPOS.md). Lightning ops: [`docs/LIGHTNING-PATH.
 
 ## Readable docs → Canvas (founder preference)
 
-When Jason asks for **playbooks, handouts, ops boards, cheat sheets, or anything meant to be read by humans**, deliver a **Cursor Canvas** (`.canvas.tsx` under `docs/canvases/`, mirror in `omega/07_Canvases/` when it is company-brain material).
+When Jason asks for **playbooks, handouts, ops boards, cheat sheets, or anything meant to be read by humans**, deliver a **Cursor Canvas**.
 
+- **IDE-readable (required):** write `.canvas.tsx` to the workspace managed folder  
+  `~/.cursor/projects/<workspace>/canvases/<name>.canvas.tsx`  
+  (only that exact directory is detected — not `docs/canvases/`).
+- **Git copy (optional):** mirror under `docs/canvases/` + `omega/07_Canvases/` for versioning.
 - Markdown is **source / print / git** only — not the primary reading surface.
 - Prefer tabs, tables, callouts, stats over walls of prose.
-- Team playbooks board: [`docs/canvases/team-playbooks.canvas.tsx`](docs/canvases/team-playbooks.canvas.tsx)
+- Always link the managed canvas with its full absolute path in chat.
 
 ## Wave 0
 
