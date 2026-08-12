@@ -2,4 +2,4 @@
 
 **Plan:** [`docs/plans/ghost-agent-voice-portal.md`](../../docs/plans/ghost-agent-voice-portal.md)
 
-**Lock:** Vapi = call spine (GHL-native tools) · Fish = voice clone via custom TTS · ServiceTitan = optional post-talk / mid-call connector through SG control plane · Client OS remains GHL.
+**Lock (2026-08-12):** **All-in Vapi + client GHL** (native Vapi GHL tools). ServiceTitan optional via SG control plane. **Fish Audio deferred** for a later voice-quality review.
