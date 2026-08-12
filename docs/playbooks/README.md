@@ -1,9 +1,13 @@
 # Service Ghost — Team playbooks (handouts)
 
+**Read on the canvas (preferred):** [`docs/canvases/team-playbooks.canvas.tsx`](../canvases/team-playbooks.canvas.tsx) — open as a Cursor Canvas.
+
+Markdown below is printable/source. Prefer the canvas when reviewing with humans.
+
 **Owner:** Jason (founder)  
 **Updated:** 2026-08-12  
 
-Give people **one primary PDF/print** each. Deep links are optional for leads only.
+Give people **one primary handout** each (canvas tab or print). Deep links are optional for leads only.
 
 ## Who gets what
 
