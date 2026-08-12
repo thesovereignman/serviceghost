@@ -1,8 +1,9 @@
-# SDR Setter handout — Service Ghost
+# SDR handout — Jeth (Service Ghost)
 
 **Your job:** Cold dial money-trade owners → book a **15–20 min Launch Call** with Jason.  
 **You do not:** Close, discount, run Assessments, install GHL, or publish ads.  
-**Lead:** Benjamin · **Performance:** Jeth + Jason  
+**BPO / accountability:** **Benjamin** (owns the VA BPO staffing you; Jason’s inside man on SDR delivery)  
+**Founder:** Jason closes and owns warm Assessments  
 
 Read this once. Live it every dial block.
 
@@ -29,7 +30,7 @@ Read this once. Live it every dial block.
 |--------|----------------|
 | Dial attempts / week | **400–500** |
 | Connects / week | **40–60** |
-| Launch Calls booked / week | Fill open slots (team target from Benjamin) |
+| Launch Calls booked / week | Fill open slots (target from Benjamin / Jason) |
 | Log rate | **100%** same day |
 
 Daily floor: **80 dials** or until list block empty.
@@ -44,7 +45,7 @@ Daily floor: **80 dials** or until list block empty.
 4. Connect: opener → 2 pain questions → one-breath pitch → **ask for Launch Call**.  
 5. Book live: https://cal.com/coolestcompanyever/service-ghost  
 6. SMS/email confirm + day-before and 1-hour reminders.  
-7. Dump VOC phrases to Benjamin end of block.
+7. Dump VOC phrases to **Benjamin** end of block.
 
 **Windows (prospect local):** often 7:30–9:00a and 4:00–6:00p for trades.
 
@@ -117,4 +118,4 @@ Scorecard: https://serviceghost.ai/scorecard
 
 ## 8. When stuck
 
-Ask **Benjamin**. Do not invent offers. Do not message Jason about install details — that’s fulfillment.
+Ask **Benjamin** (BPO / accountability). Do not invent offers. Do not message Jason about install details — that’s fulfillment (Shadin).
