@@ -4,36 +4,28 @@
 
 **Archive (do not delete):** `prospecting-hub` · `service-ghost` · `prospecting`
 
-Hardened README + `ARCHIVED.md` redirects are already merged on all three.
+Hardened README + `ARCHIVED.md` redirects were already merged; GitHub Archive applied 2026-08-12.
 
 ## Status (2026-08-12)
 
 | Repo | README redirect | GitHub Archive |
 |------|-----------------|----------------|
-| prospecting-hub | ✅ PR #12 | ⬜ founder (bot/Cursor token = 403; Composio Enhanced Controls blocked PATCH) |
-| service-ghost | ✅ PR #9 | ⬜ founder |
-| prospecting | ✅ PR #2 | ⬜ founder |
+| prospecting-hub | ✅ PR #12 | ✅ archived |
+| service-ghost | ✅ PR #9 | ✅ archived |
+| prospecting | ✅ PR #2 | ✅ archived |
 
-## One-shot (your Mac, admin `gh`)
+Repos are read-only on GitHub. Canon remains [`thesovereignman/serviceghost`](https://github.com/thesovereignman/serviceghost) → **serviceghost.ai**.
+
+## Re-run / unarchive
+
+Founder script (admin `gh`): `scripts/archive-superseded-repos.sh`  
+Unarchive only from GitHub UI if you truly need write access again.
+
+## Local cleanup (optional)
 
 ```bash
-cd ~/path/to/serviceghost
-chmod +x scripts/archive-superseded-repos.sh
-./scripts/archive-superseded-repos.sh
+# from your multi-repo workspace — do NOT delete serviceghost / serviceghost-dev / ghostgrowth
+rm -rf prospecting-hub service-ghost prospecting
 ```
 
-Or:
-
-```bash
-gh repo archive thesovereignman/prospecting-hub -y
-gh repo archive thesovereignman/service-ghost -y
-gh repo archive thesovereignman/prospecting -y
-```
-
-Or GitHub UI: **Settings → Danger zone → Archive this repository** on each.
-
-## After archive
-
-- Optional: remove local clones of the three archived repos.
-- Keep Omega SSD lead CSVs (never in git).
-- Do **not** delete `serviceghost-dev` or `ghostgrowth`.
+Keep Omega SSD lead CSVs — they were never in git.
