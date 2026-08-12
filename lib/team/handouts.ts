@@ -18,63 +18,69 @@ export type Handout = {
 export const HANDOUTS: Handout[] = [
   {
     slug: 'benjamin',
-    title: 'Benjamin — SDR lead',
-    role: 'SDR lead · under Jeth',
+    title: 'Benjamin — BPO / SDR accountability',
+    role: "VA BPO owner · Jason's inside man",
     audience: 'Benjamin',
     summary:
-      "Fill Jason's Launch Call calendar with qualified owner-ops. Do not close or install. Performance review with Jeth + Jason.",
+      "You own the VA BPO that staffs Jeth as Service Ghost's SDR. You don't dial — you make sure Jeth delivers Launch Calls, dial quality, and process against Jason's business needs.",
     sections: [
+      {
+        type: 'callout',
+        tone: 'info',
+        title: 'How the chain works',
+        body: "Jason (client / outcomes) → Benjamin (BPO accountability) → Jeth (SDR on the phones). Jason reviews delivery with you. You coach and hold Jeth to the setter playbook. Issue Jeth: /team/setter.",
+      },
       {
         type: 'stats',
         items: [
-          { value: 'Launch Calls', label: 'North star / week' },
-          { value: '400–500', label: 'Team dials / week' },
+          { value: 'Launch Calls', label: 'Outcome you own via Jeth' },
+          { value: 'Jeth', label: 'SDR dialer (your BPO)' },
           { value: 'Warm', label: 'Founder-owned (not Day-1 SDR)' },
         ],
       },
       {
         type: 'table',
-        title: 'Daily rhythm',
+        title: 'Your rhythm',
         headers: ['When', 'Do'],
         rows: [
-          ['Start of block', 'List slice loaded; Cal slots open'],
-          ['During', 'Spot-check 3–5 calls / week; coach opener + ask'],
-          ['End', 'VOC phrases → Jason'],
-          ['Daily', 'Books in Attio; invites correct'],
-          ['Weekly', 'Scoreboard to Jeth + Jason'],
+          ['Start of block', 'Jeth has list + open Cal slots; targets clear'],
+          ['During', 'Spot-check calls; coach opener + ask; fix process'],
+          ['End', 'VOC from Jeth → Jason'],
+          ['Daily', 'Books logged in Attio; invites correct'],
+          ['Weekly', 'Scoreboard to Jason (copy Jeth)'],
         ],
       },
       {
         type: 'list',
-        title: 'Weekly scoreboard (send)',
+        title: 'Weekly scoreboard (send Jason)',
         items: [
           'Dials · connects · books · shows · wins',
           'Top 5 objections',
           '5 verbatim VOC lines',
           'Wrong-number % / not-ICP %',
-          'One script or list change',
+          'One script or list change · Jeth delivery notes',
         ],
       },
       {
         type: 'callout',
         tone: 'warning',
-        title: 'Coach non-negotiables',
-        body: 'Book Launch Calls only. Say Scorecard — never audit. No discounts / fake proof. Every live connect ends booked · Scorecard+scheduled follow-up · hard no. Attio for our pipeline. Tone: owner-to-owner.',
+        title: 'Hold Jeth to (non-negotiables)',
+        body: 'Book Launch Calls only. Say Scorecard — never audit. No discounts / fake proof. Every live connect ends booked · Scorecard+scheduled follow-up · hard no. Attio for SG pipeline. Tone: owner-to-owner.',
       },
       {
         type: 'paragraph',
-        title: 'Escalate same day',
-        body: 'Week-3 setter ≥300 dials and under 4 books · broken list/ICP · legal/custom asks · books past open slots or install capacity. Fulfillment questions → Shadin (not your SDR meeting).',
+        title: 'Escalate to Jason same day',
+        body: 'Jeth week-3 ≥300 dials and under 4 books · broken list/ICP · legal/custom asks · books past open slots or install capacity · BPO staffing risk on the SDR seat. Fulfillment questions → Shadin (not the SDR thread).',
       },
     ],
   },
   {
     slug: 'setter',
-    title: 'Setter handout',
-    role: 'SDR setter',
-    audience: 'Every dialer under Benjamin',
+    title: 'SDR handout — Jeth',
+    role: 'SDR · staffed via Benjamin’s BPO',
+    audience: 'Jeth (and any future setters Benjamin places)',
     summary:
-      'Cold dial → book 15–20 min Launch Call with Jason. You do not close, discount, install, or run Assessments.',
+      'Cold dial → book 15–20 min Launch Call with Jason. Benjamin is your BPO lead and Jason’s accountability partner — escalate process issues to Benjamin, not Jason.',
     sections: [
       {
         type: 'callout',
@@ -138,6 +144,11 @@ export const HANDOUTS: Handout[] = [
         title: 'Before you hang up',
         body: 'Owner name · trade · city · Cal invite · they said they can make it · SMS confirm · note site pain / phone pain / both.',
       },
+      {
+        type: 'paragraph',
+        title: 'When stuck',
+        body: 'Ask Benjamin (BPO / accountability). Do not invent offers. Do not message Jason about install details — that’s fulfillment (Shadin).',
+      },
     ],
   },
   {
@@ -146,7 +157,7 @@ export const HANDOUTS: Handout[] = [
     role: 'Fulfillment lead · Jason direct',
     audience: 'Shadin',
     summary:
-      'Turn Won + Deposit into Live. Lead GHL expert + AI operator. SDR setting is Benjamin / Jeth — not your lane.',
+      'Turn Won + Deposit into Live. Lead GHL expert + AI operator. SDR setting is Jeth (via Benjamin’s BPO) — not your lane.',
     sections: [
       {
         type: 'stats',

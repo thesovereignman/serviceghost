@@ -13,7 +13,7 @@ export default function TeamIndexPage() {
   return (
     <HandoutShell>
       <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 14 }}>
-        Internal · shareable links
+        Internal · shareable links · flat paper (no wool)
       </div>
       <h1
         style={{
@@ -25,10 +25,23 @@ export default function TeamIndexPage() {
       >
         Team handouts
       </h1>
-      <p style={{ fontSize: 17, color: 'var(--sg-muted)', margin: '0 0 28px', maxWidth: 560 }}>
-        Send each person their link. These pages are noindex and blocked in robots.txt. Not a full
-        internal portal — just readable playbooks.
+      <p style={{ fontSize: 17, color: 'var(--sg-muted)', margin: '0 0 20px', maxWidth: 560 }}>
+        Send each person their link. Noindex + robots Disallow. Not a full internal portal — readable
+        playbooks only.
       </p>
+
+      <div
+        style={{
+          border: '1.5px solid var(--sg-ink)',
+          padding: '14px 16px',
+          marginBottom: 20,
+          fontSize: 15,
+          lineHeight: 1.45,
+        }}
+      >
+        <strong>SDR chain:</strong> Jason → Benjamin (VA BPO / inside man) → Jeth (SDR on the phones).
+        Fulfillment is Shadin direct with Jason.
+      </div>
 
       <div
         style={{

@@ -154,7 +154,7 @@ export function HandoutShell({
             Service Ghost · Internal
           </div>
           <div style={{ fontSize: 14, color: 'var(--sg-muted)' }}>
-            Team handout · noindex · share the link, not the public site
+            Team handout · flat paper · noindex · share the link
           </div>
         </div>
         <Link href="/team" style={{ color: 'var(--sg-ink)', fontSize: 14 }}>
