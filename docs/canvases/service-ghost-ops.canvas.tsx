@@ -143,7 +143,7 @@ function NowTab({ openDoc }: { openDoc: (p: string) => void }) {
         </Button>
         <Button
           variant="secondary"
-          onClick={() => openDoc("docs/canvases/team-playbooks.canvas.tsx")}
+          onClick={() => openDoc("docs/canvases/team-playbooks-index.canvas.tsx")}
         >
           Team playbooks
         </Button>
@@ -399,6 +399,7 @@ function DocsTab({ openDoc }: { openDoc: (p: string) => void }) {
           ["docs/plans/service-ghost-build-plan.md", "P0→P5"],
           ["docs/sdr/", "SDR pack"],
           ["docs/canvases/sg-offers-sdr.canvas.tsx", "Offer cheat sheet"],
+          ["docs/canvases/team-playbooks-index.canvas.tsx", "Benjamin / Shadin / specialist handouts"],
           [".agents/product-marketing.md", "v4 offer + voice"],
         ]}
         striped
@@ -407,6 +408,12 @@ function DocsTab({ openDoc }: { openDoc: (p: string) => void }) {
       <Row gap={8} wrap>
         <Button variant="primary" onClick={() => openDoc("docs/SERVICE-GHOST-HANDOFF.md")}>
           Handoff
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={() => openDoc("docs/canvases/team-playbooks-index.canvas.tsx")}
+        >
+          Team playbooks
         </Button>
         <Button variant="secondary" onClick={() => openDoc("docs/plans/sg-model-updates-2026-08-01.md")}>
           Model updates
