@@ -1,13 +1,22 @@
 # Service Ghost — Team playbooks (handouts)
 
-**Read on the canvas (preferred):** [`docs/canvases/team-playbooks.canvas.tsx`](../canvases/team-playbooks.canvas.tsx) — open as a Cursor Canvas.
+**Read on Cursor Canvases (preferred)** — one board per role (managed `canvases/` folder):
 
-Markdown below is printable/source. Prefer the canvas when reviewing with humans.
+| Who | Canvas |
+|-----|--------|
+| Index | `team-playbooks-index.canvas.tsx` |
+| Benjamin | `sdr-lead-benjamin.canvas.tsx` |
+| Setters | `sdr-setter-handout.canvas.tsx` |
+| Shadin | `fulfillment-shadin.canvas.tsx` |
+| GHL specialist | `fulfillment-ghl-expert.canvas.tsx` |
+| AI operator | `fulfillment-ai-operator.canvas.tsx` |
+
+Git mirrors: `docs/canvases/*.canvas.tsx`. Markdown below is printable/source.
 
 **Owner:** Jason (founder)  
 **Updated:** 2026-08-12  
 
-Give people **one primary handout** each (canvas tab or print). Deep links are optional for leads only.
+Give people **one primary handout** each. Deep links are optional for leads only.
 
 ## Who gets what
 
