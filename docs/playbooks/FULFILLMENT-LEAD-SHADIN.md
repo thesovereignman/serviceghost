@@ -3,7 +3,7 @@
 **Role:** Lead Service Ghost fulfillment & ops  
 **Reports to:** Jason (direct)  
 **Your pod includes:** GHL expert(s) + AI operator(s)  
-**You do not:** Own cold dial / Launch Call setting (that’s Benjamin / Jeth)
+**You do not:** Own cold dial / Launch Call setting (that’s **Jeth**, via Benjamin’s BPO)
 
 Issue to specialists:
 

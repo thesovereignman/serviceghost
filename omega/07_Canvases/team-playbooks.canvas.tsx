@@ -46,8 +46,8 @@ export default function TeamPlaybooksCanvas() {
           </Pill>
         </Row>
         <Text tone="secondary">
-          Readable board for Benjamin (SDR), setters, Shadin (fulfillment), GHL expert, and AI
-          operator. Jason coaches Jeth + Benjamin on SDR; speaks with Shadin direct on ops.
+          Prefer https://serviceghost.ai/team (flat paper). Chain: Jason → Benjamin (BPO) → Jeth (SDR).
+          Shadin direct on fulfillment.
         </Text>
       </Stack>
 
@@ -60,7 +60,7 @@ export default function TeamPlaybooksCanvas() {
         {(
           [
             ["home", "Who gets what"],
-            ["benjamin", "Benjamin · SDR lead"],
+            ["benjamin", "Benjamin · BPO"],
             ["setter", "Setter handout"],
             ["shadin", "Shadin · Ops lead"],
             ["ghl", "GHL expert"],
@@ -93,7 +93,7 @@ function HomeTab({ openDoc }: { openDoc: (p: string) => void }) {
   return (
     <Stack gap={16}>
       <Grid columns={3} gap={12}>
-        <Stat value="Benjamin" label="SDR lead · Jeth + Jason review" tone="info" />
+        <Stat value="Benjamin" label="BPO · Jason inside man" tone="info" />
         <Stat value="Shadin" label="Fulfillment · Jason direct" tone="success" />
         <Stat value="4/wk" label="Install capacity" />
       </Grid>
@@ -102,8 +102,8 @@ function HomeTab({ openDoc }: { openDoc: (p: string) => void }) {
       <Table
         headers={["Person", "Primary tab", "Also"]}
         rows={[
-          ["Benjamin", "Benjamin · SDR lead", "Setter handout → every dialer"],
-          ["SDR setters", "Setter handout", "—"],
+          ["Benjamin", "Benjamin · BPO", "Holds Jeth to setter handout"],
+          ["Jeth (SDR)", "Setter handout", "—"],
           ["Shadin", "Shadin · Ops lead", "GHL + AI tabs for her specialists"],
           ["GHL specialist", "GHL expert", "Snapshot runbook"],
           ["AI operator", "AI operator", "Vapi + client GHL only"],
@@ -149,14 +149,13 @@ function BenjaminTab() {
   return (
     <Stack gap={16}>
       <Row gap={8} align="center">
-        <H2>Benjamin — SDR lead</H2>
+        <H2>Benjamin — BPO / SDR accountability</H2>
         <Pill tone="info" active>
-          Under Jeth
+          Jason's inside man
         </Pill>
       </Row>
       <Text tone="secondary">
-        Fill Jason&apos;s Launch Call calendar with qualified owner-ops. Do not close or install.
-        Performance review / coaching with Jeth + Jason.
+        You own the VA BPO staffing Jeth as SDR. You are Jason's inside man on delivery — not the dialer.
       </Text>
 
       <Grid columns={3} gap={12}>
@@ -217,7 +216,7 @@ function SetterTab() {
         <Pill active>Print / share this tab</Pill>
       </Row>
       <Text tone="secondary">
-        Cold dial → book 15–20 min Launch Call with Jason. Lead: Benjamin. You do not close,
+        Cold dial → book 15–20 min Launch Call with Jason. You are Jeth (via Benjamin’s BPO). You do not close,
         discount, install, or run Assessments.
       </Text>
 
@@ -306,8 +305,7 @@ function ShadinTab({ openDoc }: { openDoc: (p: string) => void }) {
         </Pill>
       </Row>
       <Text tone="secondary">
-        Turn Won + Deposit into Live. Lead GHL expert + AI operator. SDR setting is Benjamin /
-        Jeth — not your lane.
+        Turn Won + Deposit into Live. Lead GHL expert + AI operator. SDR is Jeth (Benjamin’s BPO) — not your lane.
       </Text>
 
       <Grid columns={3} gap={12}>

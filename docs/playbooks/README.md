@@ -5,25 +5,32 @@
 | Who | URL |
 |-----|-----|
 | Index | https://serviceghost.ai/team |
-| Benjamin | https://serviceghost.ai/team/benjamin |
-| Setters | https://serviceghost.ai/team/setter |
+| Benjamin (BPO / SDR accountability) | https://serviceghost.ai/team/benjamin |
+| Jeth (SDR) | https://serviceghost.ai/team/setter |
 | Shadin | https://serviceghost.ai/team/shadin |
 | GHL specialist | https://serviceghost.ai/team/ghl |
 | AI operator | https://serviceghost.ai/team/ai |
 
-Markdown below is printable/source. Cursor canvases are optional for Jason only.
+Markdown below is printable/source. Pages use flat paper (no wool) for readability.
 
 **Owner:** Jason (founder)  
 **Updated:** 2026-08-12  
 
-Give people **one primary handout** each. Deep links are optional for leads only.
+## Roles (locked)
+
+| Person | Role |
+|--------|------|
+| **Benjamin** | Owns the VA **BPO** staffing the SDR seat. Jason’s **inside man** — ensures **Jeth** delivers on SDR business needs. |
+| **Jeth** | **SDR** on the phones (hired/placed via Benjamin’s BPO). Dials → books Launch Calls. |
+| **Jason** | Reviews SDR outcomes with **Benjamin**; closes deals; speaks with **Shadin** direct on fulfillment. |
+| **Shadin** | Fulfillment / ops lead (GHL + AI specialists). |
 
 ## Who gets what
 
 | Person / role | Primary handout | Also keep |
 |---------------|-----------------|-----------|
-| **Benjamin** (SDR lead) | [SDR-LEAD-BENJAMIN.md](./SDR-LEAD-BENJAMIN.md) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) (issue to every setter) |
-| SDR setters (under Benjamin) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) | — |
+| **Benjamin** (BPO / accountability) | [SDR-LEAD-BENJAMIN.md](./SDR-LEAD-BENJAMIN.md) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) (issue to Jeth) |
+| **Jeth** (SDR) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) | — |
 | **Shadin** (fulfillment / ops lead) | [FULFILLMENT-LEAD-SHADIN.md](./FULFILLMENT-LEAD-SHADIN.md) | Both specialist sheets below |
 | GHL specialist (Shadin’s team) | [FULFILLMENT-GHL-EXPERT.md](./FULFILLMENT-GHL-EXPERT.md) | Snapshot runbook link inside |
 | AI operator (Shadin’s team) | [FULFILLMENT-AI-OPERATOR.md](./FULFILLMENT-AI-OPERATOR.md) | Voice plan link inside |
@@ -32,7 +39,7 @@ Give people **one primary handout** each. Deep links are optional for leads only
 
 | You speak with | About |
 |----------------|--------|
-| **Jeth + Benjamin** | SDR performance review, coaching, dial quality, books/shows |
+| **Benjamin** | SDR delivery via Jeth — books/shows, dial quality, BPO staffing of the seat |
 | **Shadin** (direct) | Fulfillment ops, install SLA, Ghost Agent live, client GHL quality |
 
 Do **not** put vendor / agency branding on client-facing or team docs. Service Ghost only.

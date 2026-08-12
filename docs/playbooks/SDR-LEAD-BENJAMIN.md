@@ -1,59 +1,62 @@
-# SDR Lead playbook — Benjamin
+# BPO / SDR accountability — Benjamin
 
-**Role:** Lead the SDR / setter pod under Jeth  
-**Reports performance to:** Jeth + Jason (coaching / review)  
-**Product:** Service Ghost — money trades (roof / HVAC / plumb / elec)  
-**Your job:** Fill Jason’s Launch Call calendar with **qualified owner-ops**. You do not close or install.
+**Role:** Own the VA BPO that staffs **Jeth** as Service Ghost’s SDR  
+**You are:** Jason’s **inside man** — make sure Jeth delivers on SDR business needs  
+**You are not:** The dialer / setter on the phones (that’s Jeth)  
+**Product:** Service Ghost — money trades (roof / HVAC / plumb / elec)
 
-Issue every setter: [`SDR-SETTER-HANDOUT.md`](./SDR-SETTER-HANDOUT.md).
+**Chain:** Jason (outcomes) → **Benjamin** (BPO accountability) → **Jeth** (SDR dials & books)
+
+Issue Jeth (and any future setters you place): [`SDR-SETTER-HANDOUT.md`](./SDR-SETTER-HANDOUT.md) · live: https://serviceghost.ai/team/setter
 
 ---
 
-## 1. North star
+## 1. North star (outcomes you own via Jeth)
 
 | Metric | You own |
 |--------|---------|
-| **Launch Calls booked / week** (confirmed on Cal) | Primary |
+| **Launch Calls booked / week** (confirmed on Cal) | Primary delivery from Jeth |
 | Show rate | Influence (reminders, hygiene) — Jason owns close |
-| Dial / connect volume | Process + coaching |
+| Dial / connect volume | Process + coaching Jeth |
 | List quality flags | Escalate bad ICP / bad numbers fast |
+| BPO staffing of the SDR seat | Jeth shows up, trained, replaceable if needed |
 
-**Capacity fence:** Fulfillment max **4 installs / week**. Do not overbook past open Launch Call slots.
+**Capacity fence:** Fulfillment max **4 installs / week**. Do not let Jeth overbook past open Launch Call slots.
 
-**Warm Assessments + meetup:** Founder-owned unless Jason explicitly assigns. Default SDR work = **cold dial TOP_300** → Launch Call.
+**Warm Assessments + meetup:** Founder-owned unless Jason explicitly assigns. Default SDR work = **cold dial** → Launch Call.
 
 ---
 
-## 2. Daily rhythm (lead)
+## 2. Daily rhythm (accountability)
 
 | When | Do |
 |------|-----|
-| Start of block | Confirm today’s list slice loaded; slots open on Cal |
-| During block | Spot-check 3–5 live calls / week; coach opener + ask |
-| End of block | Collect VOC (verbatim pain) from setters → Jason |
+| Start of block | Confirm Jeth has list slice + open Cal slots; targets clear |
+| During block | Spot-check live calls; coach opener + ask |
+| End of block | Collect VOC (verbatim pain) from Jeth → Jason |
 | Daily | Books logged in **Attio**; calendar invites correct |
-| Weekly | Scoreboard with Jeth; 20-min retro packet for Jason |
+| Weekly | Scoreboard to **Jason** (copy Jeth) |
 
-### Weekly scoreboard (send to Jeth + Jason)
+### Weekly scoreboard (send to Jason)
 
 1. Dials · connects · books · shows · (wins if known)  
 2. Top 5 objections  
 3. 5 verbatim VOC lines  
 4. Wrong-number % / not-ICP %  
-5. One script change for next week  
+5. One script / list change · notes on Jeth delivery  
 
 ---
 
-## 3. What you coach (non-negotiables)
+## 3. What you hold Jeth to (non-negotiables)
 
 1. **One job on the phone:** book a 15–20 min **Launch Call** — not a pitch dump.  
 2. **Language:** Job Leak **Scorecard** — never “audit.”  
 3. **Never:** discount, invent proof, promise custom apps, sell “Prospecting Hub,” say SOC 2 / “600+ SMBs.”  
 4. **Every live connect ends as:** Launch Call booked · Scorecard + **scheduled** follow-up · hard no / DNC.  
-5. **CRM:** Attio for *our* pipeline. GHL is for **client installs**, not the long-term sales source of truth.  
+5. **CRM:** Attio for *our* pipeline. GHL is for **client installs**, not SG sales source of truth.  
 6. **Tone:** Owner-to-owner, calm, no hype.
 
-### SKU awareness (setters don’t close)
+### SKU awareness (Jeth doesn’t close)
 
 | Path | Price | When |
 |------|-------|------|
@@ -65,7 +68,7 @@ Issue every setter: [`SDR-SETTER-HANDOUT.md`](./SDR-SETTER-HANDOUT.md).
 
 ---
 
-## 4. Links setters must use
+## 4. Links Jeth must use
 
 | Use | URL |
 |-----|-----|
@@ -73,23 +76,24 @@ Issue every setter: [`SDR-SETTER-HANDOUT.md`](./SDR-SETTER-HANDOUT.md).
 | Scorecard | https://serviceghost.ai/scorecard |
 | Site | https://serviceghost.ai |
 
-Deposit / Assessment payment links are **founder close** — setters do not send Stripe unless Jason says so.
+Deposit / Assessment payment links are **founder close** — Jeth does not send Stripe unless Jason says so.
 
 ---
 
-## 5. Escalation to Jason / Jeth
+## 5. Escalation to Jason
 
 Escalate same day if:
 
-- ≥300 dials/week and **&lt;4 books** by week 3 of a setter  
+- Jeth ≥300 dials/week and **&lt;4 books** by week 3  
 - Script or list is broken (wrong ICP flood)  
 - Prospect asks legal / custom / enterprise scope  
 - Capacity: books &gt; open slots or &gt; install capacity  
+- BPO risk: Jeth unavailable / needs replacement on the SDR seat  
 
 ---
 
-## 6. Coaching with Jason + Jeth
+## 6. Working with Jason
 
-Bring: scoreboard, 2 call recordings (good + weak), VOC list, ask for **one** script or list change.
+Bring: scoreboard, 2 call recordings (good + weak), VOC list, ask for **one** script or list change, status on Jeth delivery.
 
 Do not bring fulfillment questions — those go to **Shadin** (Jason speaks with Shadin direct).
