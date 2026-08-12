@@ -1,6 +1,8 @@
 # Ghost Growth (Line 2)
 
-**Repo (live):** [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) — https://github.com/thesovereignman/ghostgrowth.git
+**Repo (live):** [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) — https://github.com/thesovereignman/ghostgrowth.git  
+
+**Scaffold:** fence `README.md` + `AGENTS.md` seeded on `main` (2026-08-12). Specs still live here until migrated.
 
 **Fence:** Ghost Growth is **not** Job Capture. Do not put creators CTAs on cold dial, Scorecard, or serviceghost.ai Job Capture pages.
 

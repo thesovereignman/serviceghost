@@ -18,13 +18,13 @@
 
 ## Vercel cutover
 
-**Complete.** Production **serviceghost.ai** deploys from **this** repo (`serviceghost`) `main`. See [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md). GitHub-Archive former hosts when ready.
+**Complete.** Production **serviceghost.ai** deploys from **this** repo (`serviceghost`) `main`. See [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md).
 
 ## Archives
 
-README redirects are live on `prospecting-hub`, `service-ghost`, and `prospecting`.
+README + `ARCHIVED.md` redirects are live on `prospecting-hub`, `service-ghost`, and `prospecting` (hardened 2026-08-12).
 
-**GitHub Archive (founder):** cloud tokens cannot PATCH `archived=true` (403). In each repo on GitHub: **Settings → Danger zone → Archive this repository**.
+**GitHub Archive applied 2026-08-12** (all three read-only). Details: [`ARCHIVE-OLD-REPOS.md`](ARCHIVE-OLD-REPOS.md) · `scripts/archive-superseded-repos.sh`. Keep `serviceghost-dev` + `ghostgrowth` (not archived).
 
 ## Workspace map
 
@@ -38,6 +38,8 @@ See [REPOS.md](REPOS.md).
 | `plans/service-ghost-build-plan.md` | P0→P5 (mirrored as `omega/05_Plans/PRODUCT-BUILD-PLAN.md`) |
 | `REVENUE-NOW` / `GAPS` / `offer.md` | SUPERSEDED banners → handoff |
 | `LIGHTNING-PATH.md` | P0 cash checklist |
+| `GHL-SNAPSHOT-RUNBOOK.md` | Founder click-path for master client snapshot |
+| `WARM-10.md` | Warm outreach list + SMS pack |
 | `STRIPE.md` | Live Payment Links + product IDs |
 | `POSTHOG.md` | Funnel events + SDK notes |
 | `WAVE0-DEFERRED.md` | Scaffold status for VSL / checkout / waitlist / ledger / ops |
