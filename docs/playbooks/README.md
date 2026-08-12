@@ -1,13 +1,22 @@
 # Service Ghost — Team playbooks (handouts)
 
-**Read on the canvas (preferred):** [`docs/canvases/team-playbooks.canvas.tsx`](../canvases/team-playbooks.canvas.tsx) — open as a Cursor Canvas.
+**Share these links (preferred — noindex on serviceghost.ai):**
 
-Markdown below is printable/source. Prefer the canvas when reviewing with humans.
+| Who | URL |
+|-----|-----|
+| Index | https://serviceghost.ai/team |
+| Benjamin | https://serviceghost.ai/team/benjamin |
+| Setters | https://serviceghost.ai/team/setter |
+| Shadin | https://serviceghost.ai/team/shadin |
+| GHL specialist | https://serviceghost.ai/team/ghl |
+| AI operator | https://serviceghost.ai/team/ai |
+
+Markdown below is printable/source. Cursor canvases are optional for Jason only.
 
 **Owner:** Jason (founder)  
 **Updated:** 2026-08-12  
 
-Give people **one primary handout** each (canvas tab or print). Deep links are optional for leads only.
+Give people **one primary handout** each. Deep links are optional for leads only.
 
 ## Who gets what
 

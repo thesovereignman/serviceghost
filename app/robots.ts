@@ -15,6 +15,8 @@ export default function robots(): MetadataRoute.Robots {
           '/ops/',
           '/client',
           '/checkout',
+          '/team',
+          '/team/',
           '/t/',
           '/tools/',
         ],

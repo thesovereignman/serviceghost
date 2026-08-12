@@ -34,9 +34,15 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 | `serviceghost-dev` | Private peer LP lab; promote only after profitable returns → see `docs/PROMOTE-FROM-DEV.md` |
 | Design `.dc.html` | Reference only — rebuild natively; do not port `support.js` |
 
-## Where to edit
+## Readable docs → Canvas / share pages (founder preference)
 
-Start at [`docs/REPOS.md`](docs/REPOS.md). Lightning ops: [`docs/LIGHTNING-PATH.md`](docs/LIGHTNING-PATH.md).
+When Jason asks for **playbooks, handouts, ops boards, cheat sheets, or anything meant to be read by humans**:
+
+1. **Shareable (team):** ship noindex Next pages under `/team` (see `app/(marketing)/team/`) — send people `serviceghost.ai/team/<slug>`.
+2. **Jason in Cursor:** optional managed canvas at `~/.cursor/projects/<workspace>/canvases/` (IDE only detects that folder — not `docs/canvases/`).
+3. Markdown is **source / print / git** only.
+
+Prefer tabs/tables/callouts over walls of prose. Team index: `/team`.
 
 ## Readable docs → Canvas (founder preference)
 
