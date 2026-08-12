@@ -38,6 +38,18 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 
 Start at [`docs/REPOS.md`](docs/REPOS.md). Lightning ops: [`docs/LIGHTNING-PATH.md`](docs/LIGHTNING-PATH.md).
 
+## Readable docs → Canvas (founder preference)
+
+When Jason asks for **playbooks, handouts, ops boards, cheat sheets, or anything meant to be read by humans**, deliver a **Cursor Canvas**.
+
+- **IDE-readable (required):** write `.canvas.tsx` to the workspace managed folder  
+  `~/.cursor/projects/<workspace>/canvases/<name>.canvas.tsx`  
+  (only that exact directory is detected — not `docs/canvases/`).
+- **Git copy (optional):** mirror under `docs/canvases/` + `omega/07_Canvases/` for versioning.
+- Markdown is **source / print / git** only — not the primary reading surface.
+- Prefer tabs, tables, callouts, stats over walls of prose.
+- Always link the managed canvas with its full absolute path in chat.
+
 ## Wave 0
 
 Marketing rebuilt from `brand/design_handoff/` (Job Capture). Fake SaaS claims removed from live marketing routes.

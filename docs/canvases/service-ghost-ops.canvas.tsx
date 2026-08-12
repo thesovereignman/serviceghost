@@ -141,6 +141,12 @@ function NowTab({ openDoc }: { openDoc: (p: string) => void }) {
         <Button variant="secondary" onClick={() => openDoc("docs/canvases/sg-offers-sdr.canvas.tsx")}>
           Offer cheat sheet
         </Button>
+        <Button
+          variant="secondary"
+          onClick={() => openDoc("docs/canvases/team-playbooks.canvas.tsx")}
+        >
+          Team playbooks
+        </Button>
       </Row>
     </Stack>
   );

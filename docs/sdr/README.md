@@ -1,5 +1,8 @@
 # Service Ghost — SDR pack
 
+**Human-readable board:** [`docs/canvases/team-playbooks.canvas.tsx`](../canvases/team-playbooks.canvas.tsx) (Canvas).
+
+
 Hire an SDR for **3 months @ $3,600** ($1,200/mo) to book Launch Calls. Founder closes.
 
 | Doc | Who | Purpose |
@@ -12,7 +15,9 @@ Hire an SDR for **3 months @ $3,600** ($1,200/mo) to book Launch Calls. Founder 
 | [OMEGA-SYNC.md](./OMEGA-SYNC.md) | You | Sync local Omega brain into repo for deeper packet |
 | [../canvases/service-ghost-ops.canvas.tsx](../canvases/service-ghost-ops.canvas.tsx) | You | Ops canvas — build plan + SDR + 100M on one board |
 
-**Give the SDR:** `ONBOARDING-PACKET.md` + `PLAYBOOK.md` on Day 0.
+**Give setters (Day 0):** handout [`docs/playbooks/SDR-SETTER-HANDOUT.md`](../playbooks/SDR-SETTER-HANDOUT.md) (primary). Optional deep pack: `ONBOARDING-PACKET.md` + `PLAYBOOK.md`.
+
+**Benjamin (SDR lead):** [`docs/playbooks/SDR-LEAD-BENJAMIN.md`](../playbooks/SDR-LEAD-BENJAMIN.md) · **Shadin (fulfillment):** [`docs/playbooks/FULFILLMENT-LEAD-SHADIN.md`](../playbooks/FULFILLMENT-LEAD-SHADIN.md) · Index: [`docs/playbooks/README.md`](../playbooks/README.md).
 
 **Omega home for this session:** stage in repo `omega-staging/` → run `omega-staging/PUSH-TO-OMEGA.sh` on your Mac to land under `/Volumes/Omega SSD/8. Service Ghost/`.
 
