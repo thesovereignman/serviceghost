@@ -22,6 +22,8 @@
 
 Prefer roofing / HVAC / plumbing / electrical owner-ops in Tampa or SF. Adjacent OK.
 
+**Agent note (2026-08-12):** Attio scan of Coolest Company Ever people/companies did **not** surface 10 warm money-trade owner-ops you already know (mostly weak/cold emails + non-ICP). Fill from **phone / iMessage / Instagram / past clients** — not CRM scrap. Do not text cold Attio rows as “warm.”
+
 | # | Name | Trade / biz | City | Channel (SMS/iMessage/IG/LI) | Handle / phone | Sent? | Reply? | Next step |
 |---|------|-------------|------|------------------------------|----------------|-------|--------|-----------|
 | 1 | | | | | | | | |

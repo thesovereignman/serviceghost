@@ -18,14 +18,13 @@
 
 ## Vercel cutover
 
-**Complete.** Production **serviceghost.ai** deploys from **this** repo (`serviceghost`) `main`. See [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md). GitHub-Archive former hosts when ready.
+**Complete.** Production **serviceghost.ai** deploys from **this** repo (`serviceghost`) `main`. See [VERCEL-CUTOVER.md](VERCEL-CUTOVER.md).
 
 ## Archives
 
 README + `ARCHIVED.md` redirects are live on `prospecting-hub`, `service-ghost`, and `prospecting` (hardened 2026-08-12).
 
-**GitHub Archive (founder — one command):** [`ARCHIVE-OLD-REPOS.md`](ARCHIVE-OLD-REPOS.md) · `scripts/archive-superseded-repos.sh`  
-Cloud tokens cannot PATCH `archived=true` (403). Do **not** delete; Archive only. Keep `serviceghost-dev` + `ghostgrowth`.
+**GitHub Archive applied 2026-08-12** (all three read-only). Details: [`ARCHIVE-OLD-REPOS.md`](ARCHIVE-OLD-REPOS.md) · `scripts/archive-superseded-repos.sh`. Keep `serviceghost-dev` + `ghostgrowth` (not archived).
 
 ## Workspace map
 
