@@ -6,12 +6,14 @@
 |------|------|--------|
 | **serviceghost** | Production app + strategy (`omega/`) + brand (`brand/design_handoff/`) + research | **Edit code & strategy here** |
 | **serviceghost-dev** | Private peer LPs / offer experiments (`*.serviceghost.dev`) | Lab only — promote after profitable returns ([PROMOTE-FROM-DEV.md](PROMOTE-FROM-DEV.md)) |
-| **ghostgrowth** | Line 2 creators / content engine | [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) — [GHOST-GROWTH.md](GHOST-GROWTH.md) |
-| prospecting-hub | Former HOT app | **Archived redirect** — do not develop |
-| service-ghost | Former strategy vault | **Archived redirect** — do not develop |
-| prospecting | Empty stub | **Archived redirect** — do not develop |
+| **ghostgrowth** | Line 2 creators / content engine | Keep (fence) — [GHOST-GROWTH.md](GHOST-GROWTH.md) |
+| prospecting-hub | Former HOT app | **Archive** — README redirect live · [ARCHIVE-OLD-REPOS.md](ARCHIVE-OLD-REPOS.md) |
+| service-ghost | Former strategy vault | **Archive** — README redirect live · [ARCHIVE-OLD-REPOS.md](ARCHIVE-OLD-REPOS.md) |
+| prospecting | Empty stub | **Archive** — README redirect live · [ARCHIVE-OLD-REPOS.md](ARCHIVE-OLD-REPOS.md) |
 
 **Brand rule:** product brand = **Service Ghost**. “Prospecting Hub” = historical internal tool/repo name only.
+
+**Founder:** run `scripts/archive-superseded-repos.sh` (or GitHub UI) — cloud agents get 403 on Archive.
 
 ## Canon load order
 
@@ -34,4 +36,4 @@
 | Offers, SDR, plans | `omega/` |
 | Ops checklists | `docs/LIGHTNING-PATH.md`, `docs/sdr/` |
 
-See also: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md).
+See also: [REPO-CONSOLIDATION.md](REPO-CONSOLIDATION.md) · [ARCHIVE-OLD-REPOS.md](ARCHIVE-OLD-REPOS.md).

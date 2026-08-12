@@ -22,9 +22,10 @@
 
 ## Archives
 
-README redirects are live on `prospecting-hub`, `service-ghost`, and `prospecting`.
+README + `ARCHIVED.md` redirects are live on `prospecting-hub`, `service-ghost`, and `prospecting` (hardened 2026-08-12).
 
-**GitHub Archive (founder):** cloud tokens cannot PATCH `archived=true` (403). In each repo on GitHub: **Settings → Danger zone → Archive this repository**.
+**GitHub Archive (founder — one command):** [`ARCHIVE-OLD-REPOS.md`](ARCHIVE-OLD-REPOS.md) · `scripts/archive-superseded-repos.sh`  
+Cloud tokens cannot PATCH `archived=true` (403). Do **not** delete; Archive only. Keep `serviceghost-dev` + `ghostgrowth`.
 
 ## Workspace map
 
