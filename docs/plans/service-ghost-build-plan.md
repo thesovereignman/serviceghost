@@ -14,7 +14,7 @@
 **Lagging:** Cash collected (30d) + Ghost Agent / Concierge MRR  
 **Capacity:** Max 4 installs / week
 
-Do not block revenue on brand polish, MotherDuck, Graphed, or Hub→GHL sync.
+Do not block revenue on brand polish, MotherDuck, Graphed, Hub→GHL sync, or the Ghost Agent voice portal (manual Vapi setup is allowed for first installs — see `docs/plans/ghost-agent-voice-portal.md`).
 
 ---
 

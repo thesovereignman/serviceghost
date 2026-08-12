@@ -55,3 +55,6 @@ research/content/reel-outlier-research/runs/
 .DS_Store
 *.pem
 !.env.example
+
+# Firecrawl local scrape cache
+.firecrawl/
