@@ -38,6 +38,14 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 
 Start at [`docs/REPOS.md`](docs/REPOS.md). Lightning ops: [`docs/LIGHTNING-PATH.md`](docs/LIGHTNING-PATH.md).
 
+## Readable docs → Canvas (founder preference)
+
+When Jason asks for **playbooks, handouts, ops boards, cheat sheets, or anything meant to be read by humans**, deliver a **Cursor Canvas** (`.canvas.tsx` under `docs/canvases/`, mirror in `omega/07_Canvases/` when it is company-brain material).
+
+- Markdown is **source / print / git** only — not the primary reading surface.
+- Prefer tabs, tables, callouts, stats over walls of prose.
+- Team playbooks board: [`docs/canvases/team-playbooks.canvas.tsx`](docs/canvases/team-playbooks.canvas.tsx)
+
 ## Wave 0
 
 Marketing rebuilt from `brand/design_handoff/` (Job Capture). Fake SaaS claims removed from live marketing routes.
