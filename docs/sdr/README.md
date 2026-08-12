@@ -1,6 +1,6 @@
 # Service Ghost — SDR pack
 
-**Human-readable board:** [`docs/canvases/team-playbooks.canvas.tsx`](../canvases/team-playbooks.canvas.tsx) (Canvas).
+**Human-readable boards:** [`team-playbooks-index.canvas.tsx`](../canvases/team-playbooks-index.canvas.tsx) + role canvases (`sdr-lead-benjamin`, `sdr-setter-handout`).
 
 
 Hire an SDR for **3 months @ $3,600** ($1,200/mo) to book Launch Calls. Founder closes.
