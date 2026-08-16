@@ -327,17 +327,34 @@ export const HANDOUTS: Handout[] = [
   },
   {
     slug: 'rnd',
-    title: 'R&D — Neurosymbolic memory',
+    title: 'R&D — Zurvn / neurosymbolic engine',
     role: 'Internal architecture · Jason + technical co-builder',
     audience: 'Jason + engineer',
     summary:
-      'Internal name for persistent strategic memory: neural systems interpret messy world data; symbolic systems hold enforceable business truth; meta-cognition decides what may be believed, said, spent, or published. Never lead owner-facing copy with “neurosymbolic.”',
+      'Neurosymbolic layer is the core engine behind Zurvn. Zurvn powers Company Arc and Service Ghost. Shared engine, separate brands, GTM, and tenants. Never lead Job Capture copy with “neurosymbolic,” Zurvn, or Company Arc.',
     sections: [
+      {
+        type: 'callout',
+        tone: 'success',
+        title: 'Engine lock (2026-08-16)',
+        body: 'Neurosymbolic layer → Zurvn (core engine) → Company Arc + Service Ghost. Build the brain once in Zurvn. Apps consume it. Job Capture cash is still P0 — do not stall Launch Calls for the engine.',
+      },
+      {
+        type: 'table',
+        title: 'Portfolio stack',
+        headers: ['Layer', 'Role', 'Public?'],
+        rows: [
+          ['Neurosymbolic', 'Technology: neural + symbolic + write policy + meta-cognition', 'Never on cold'],
+          ['Zurvn', 'Shared engine that implements the layer', 'Not a Job Capture SKU'],
+          ['Company Arc', 'App — AI cofounder / company-building', 'Arc GTM only'],
+          ['Service Ghost', 'App — Job Capture for money trades', 'Scorecard / Launch $4,997'],
+        ],
+      },
       {
         type: 'callout',
         tone: 'warning',
         title: 'Fence',
-        body: 'Owners buy continuity, judgment, and booked jobs — not ontology. Public language: “it remembers,” “knows your rules,” “won’t invent,” “asks before changing the plan.” Job Capture GTM stays Scorecard / Launch $4,997.',
+        body: 'SG owners buy continuity, judgment, and booked jobs — not ontology. Public SG language: “it remembers,” “knows your rules,” “won’t invent,” “asks before changing the plan.” No Zurvn or Arc on the dialer.',
       },
       {
         type: 'stats',
@@ -400,7 +417,7 @@ export const HANDOUTS: Handout[] = [
       {
         type: 'paragraph',
         title: 'Source (git / print)',
-        body: 'research/2026-08-01/neurosymbolic-ai-synthesis.md · paper catalog research/2026-08-01/raw/neurosymbolic-paper-catalog.md · landscape research/2026-07-31/landscape-and-product-strategy.md · Ghost Growth engineer brief docs/plans/ghost-growth-technical-build-plan.md §5. Imported from archived service-ghost PR #1 (bc-bedaafeb).',
+        body: 'Lock: docs/ZURVN.md. Synthesis: research/2026-08-01/neurosymbolic-ai-synthesis.md. Catalog: research/2026-08-01/raw/neurosymbolic-paper-catalog.md. Landscape: research/2026-07-31/landscape-and-product-strategy.md. Ghost Growth §5 consumes Zurvn — do not fork a second brain.',
       },
     ],
   },

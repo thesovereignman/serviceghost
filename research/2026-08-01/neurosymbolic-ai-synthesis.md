@@ -149,4 +149,5 @@ Full bibliographic detail: `raw/neurosymbolic-paper-catalog.md`.
 
 - Extends `research/2026-07-31/landscape-and-product-strategy.md` § persistent memory / neurosymbolic rationale with primary literature.  
 - Does not change Job Capture Grand Slam, Scorecard language, or GHL-as-client-OS locks.  
-- Keeps Company Arc / “AI cofounder” concepts out of Service Ghost’s public category (portfolio boundary unchanged).
+- **Engine lock (2026-08-16):** this layer is the core of **Zurvn**. Zurvn powers **Company Arc** and **Service Ghost**. Shared engine; separate brands, GTM, and tenants. See `docs/ZURVN.md`.  
+- Company Arc / “AI cofounder” stays out of Service Ghost’s *public* category. The shared engine does not merge the products.

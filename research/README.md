@@ -1,6 +1,6 @@
 # Research index
 
-- `2026-08-01/` — **Neurosymbolic AI R&D** (internal architecture). Synthesis + 13-paper catalog imported from archived `service-ghost` PR #1 / [`bc-bedaafeb`](https://cursor.com/agents/bc-bedaafeb-b43d-42b0-bfa6-1ddcda83379f). Shareable: `/team/rnd`. Do not use “neurosymbolic” in owner-facing copy.
+- `2026-08-01/` — **Neurosymbolic AI R&D** (internal architecture). This layer is the core of **Zurvn**; Zurvn powers Company Arc + Service Ghost ([`docs/ZURVN.md`](../docs/ZURVN.md)). Shareable: `/team/rnd`. Do not use “neurosymbolic” / Zurvn / Arc on Job Capture cold.
 - `2026-07-31/landscape-and-product-strategy.md` — landscape + persistent memory layers (foundation the NeSy papers extend)
 - `verticals/senior-care/` — **PARKED** East Bay senior care; future **site section**, fenced from Job Capture ICP
 - `ideabrowser/roof-replacement-estimate-calculator.md` — Roof Quote Layer (white-label estimate widget); demo at `/tools/roof-estimate`; fenced from Job Capture CTAs

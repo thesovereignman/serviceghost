@@ -103,7 +103,8 @@ ghost-growth/
 ## 5. Neurosymbolic memory core (build this first)
 
 Reference: `research/2026-07-31/landscape-and-product-strategy.md` §§ memory layers.  
-Primary literature + SG stack: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · paper catalog `research/2026-08-01/raw/neurosymbolic-paper-catalog.md`.
+Primary literature + SG stack: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · paper catalog `research/2026-08-01/raw/neurosymbolic-paper-catalog.md`.  
+**Engine lock:** this memory core is **Zurvn** (shared). Service Ghost and Company Arc consume it — do not fork a second brain inside Job Capture Hub. See `docs/ZURVN.md`.
 
 ### 5.1 Symbolic store (Postgres)
 

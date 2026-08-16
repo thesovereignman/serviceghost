@@ -18,7 +18,7 @@ import {
   useCanvasAction,
 } from "cursor/canvas";
 
-type Tab = "verdict" | "stack" | "surfaces" | "papers" | "opens";
+type Tab = "portfolio" | "verdict" | "stack" | "surfaces" | "papers" | "opens";
 
 /**
  * Neurosymbolic AI R&D board for Jason / technical co-builder.
@@ -26,7 +26,7 @@ type Tab = "verdict" | "stack" | "surfaces" | "papers" | "opens";
  * Shareable: https://serviceghost.ai/team/rnd
  */
 export default function NeurosymbolicRdCanvas() {
-  const [tab, setTab] = useCanvasState<Tab>("tab", "verdict");
+  const [tab, setTab] = useCanvasState<Tab>("tab", "portfolio");
   const dispatch = useCanvasAction();
   const openDoc = (path: string) => dispatch({ type: "openFile", path });
 
@@ -34,25 +34,24 @@ export default function NeurosymbolicRdCanvas() {
     <Stack gap={20} style={{ padding: 20, maxWidth: 1100 }}>
       <Stack gap={6}>
         <Row gap={8} align="center">
-          <H1>Neurosymbolic memory — R&amp;D</H1>
+          <H1>Zurvn engine — neurosymbolic R&amp;D</H1>
           <Spacer />
-          <Pill tone="info" active>
-            Internal architecture
+          <Pill tone="success" active>
+            Engine lock
           </Pill>
           <Pill tone="info" active>
-            2026-08-01
+            2026-08-16
           </Pill>
         </Row>
         <Text tone="secondary">
-          Neural systems interpret messy world data. Symbolic systems hold enforceable business
-          truth. Meta-cognition decides what may be believed, said, spent, or published. Owners
-          never hear the word “neurosymbolic.”
+          Neurosymbolic layer → Zurvn (core engine) → Company Arc + Service Ghost. Shared engine.
+          Separate brands, GTM, and tenants. Job Capture owners never hear “neurosymbolic.”
         </Text>
       </Stack>
 
       <Callout tone="warning" title="Fence">
-        Public language: “it remembers,” “knows your rules,” “won’t invent,” “asks before changing
-        the plan.” Job Capture GTM stays Scorecard / Launch $4,997. Do not mix this into cold dial.
+        SG public language: “it remembers,” “knows your rules,” “won’t invent,” “asks before
+        changing the plan.” No Zurvn or Company Arc on the dialer. Launch Calls stay P0.
       </Callout>
 
       <Row gap={12}>
@@ -65,6 +64,7 @@ export default function NeurosymbolicRdCanvas() {
       <Row gap={8} wrap>
         {(
           [
+            ["portfolio", "Portfolio"],
             ["verdict", "Verdict"],
             ["stack", "Stack"],
             ["surfaces", "Surfaces"],
@@ -83,6 +83,40 @@ export default function NeurosymbolicRdCanvas() {
       </Row>
 
       <Divider />
+
+      {tab === "portfolio" && (
+        <Stack gap={16}>
+          <H2>How the stack sits</H2>
+          <Table
+            headers={["Layer", "Role", "Public?"]}
+            rows={[
+              [
+                "Neurosymbolic",
+                "Technology: neural + symbolic + write policy + meta-cognition",
+                "Never on cold",
+              ],
+              ["Zurvn", "Shared engine that implements the layer", "Not a Job Capture SKU"],
+              ["Company Arc", "App — AI cofounder / company-building", "Arc GTM only"],
+              ["Service Ghost", "App — Job Capture for money trades", "Scorecard / Launch $4,997"],
+            ]}
+          />
+          <Callout tone="success" title="Build once">
+            Memory core lives in Zurvn. Service Ghost and Company Arc consume it. Do not fork a
+            second brain inside Job Capture Hub. Tenant isolation is hard.
+          </Callout>
+          <Row gap={8} wrap>
+            <Button variant="secondary" onClick={() => openDoc("docs/ZURVN.md")}>
+              Open Zurvn lock
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => openDoc("research/2026-08-01/neurosymbolic-ai-synthesis.md")}
+            >
+              Open synthesis
+            </Button>
+          </Row>
+        </Stack>
+      )}
 
       {tab === "verdict" && (
         <Stack gap={16}>
@@ -132,6 +166,9 @@ export default function NeurosymbolicRdCanvas() {
               onClick={() => openDoc("docs/plans/ghost-growth-technical-build-plan.md")}
             >
               Open Ghost Growth §5
+            </Button>
+            <Button variant="secondary" onClick={() => openDoc("docs/ZURVN.md")}>
+              Open Zurvn lock
             </Button>
           </Row>
         </Stack>

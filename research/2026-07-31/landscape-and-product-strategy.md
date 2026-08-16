@@ -299,7 +299,7 @@ This wedge is urgent, measurable and has a short time to value.
 
 ## What not to build—or claim—yet
 
-- Do not outwardly call SG a company-building intelligence platform or AI cofounder; that remains Company Arc.
+- Do not outwardly call SG a company-building intelligence platform or AI cofounder; that remains Company Arc. Both apps will run on **Zurvn** (shared neurosymbolic engine) — see `docs/ZURVN.md`. Do not merge the brands.
 - Do not lead with “neurosymbolic AI,” knowledge graphs or orchestration architecture.
 - Do not clone all of GoHighLevel before proving the owner-experience layer.
 - Do not promise fully autonomous paid media before attribution and guardrails are reliable.

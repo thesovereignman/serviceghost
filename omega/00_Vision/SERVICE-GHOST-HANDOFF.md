@@ -231,6 +231,7 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 | **Marketing site plan (P2)** | `docs/plans/sg-marketing-site-plan.md` |
 | Owner.com site/messaging research | `docs/research/owner-com-site-messaging-2026-08.md` |
 | **Neurosymbolic memory R&D** (internal) | `research/2026-08-01/` · `/team/rnd` |
+| **Zurvn engine lock** | `docs/ZURVN.md` — NeSy → Zurvn → Company Arc + Service Ghost |
 | Product build plan | `docs/plans/service-ghost-build-plan.md` |
 | SDR hire pack | `docs/sdr/` |
 | Legacy $199 redesign | `docs/offer.md` — secondary only |
