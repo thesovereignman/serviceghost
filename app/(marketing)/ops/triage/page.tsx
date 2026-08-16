@@ -28,11 +28,11 @@ export default function OpsTriagePage() {
             maxWidth: '18ch',
           }}
         >
-          Queue lives in Attio until this screen is built.
+          Queue lives in GHL sales until this screen is built.
         </h1>
         <p style={{ fontSize: 17, color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 520 }}>
           Spec: <code>Operator Triage.dc.html</code>. For now: pull Scorecard form rows + dial outcomes into
-          Attio stages per <code>docs/ATTIO.md</code>.
+          GHL sales stages per <code>docs/GHL-API.md</code>.
         </p>
         <Link className="sg-btn sg-btn-ghost" href="/ops">
           ← Operator Desk

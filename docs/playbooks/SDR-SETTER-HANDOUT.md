@@ -41,7 +41,7 @@ Daily floor: **80 dials** or until list block empty.
 
 1. Open today’s list slice.  
 2. Call. Short VM only if Benjamin approved.  
-3. Disposition + 1-line note every time (**Attio** / dialer as instructed).  
+3. Disposition + 1-line note every time (**GHL sales** / dialer as instructed).  
 4. Connect: opener → 2 pain questions → one-breath pitch → **ask for Launch Call**.  
 5. Book live: https://cal.com/coolestcompanyever/service-ghost  
 6. SMS/email confirm + day-before and 1-hour reminders.  

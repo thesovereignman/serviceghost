@@ -1,0 +1,3542 @@
+[
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/Authorization/OAuth2.0",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/Authorization/OAuth2-0.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/Authorization/Scopes",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/Authorization/Scopes.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/Authorization/TargetUserAgency",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/Authorization/TargetUserAgency.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/Authorization/TargetUserSubAccount",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/Authorization/TargetUserSubAccount.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/add-calendar-to-schedule",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/add-calendar-to-schedule.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/availability",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/availability.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/calendar-events",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/calendar-events.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/calendar-notifications",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/calendar-notifications.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/calendar-resources",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/calendar-resources.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/calendars",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/calendars.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/create-appointment-note",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/create-appointment-note.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/create-service-booking",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/create-service-booking.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/create-service-location",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/create-service-location.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/delete-event",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/delete-event.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/delete-event-notification",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/delete-event-notification.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/fetch-calendar-resources",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/fetch-calendar-resources.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-all-schedules",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-all-schedules.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendar-events",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-calendar-events.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-calendars",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-calendars.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-event-notification",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-event-notification.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-schedule-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-schedule-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-service-booking-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-service-booking-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-service-catalog-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-service-catalog-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-service-location-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-service-location-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-service-locations",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-service-locations.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-slots",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-slots.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/get-user-wise-free-slots/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/get-user-wise-free-slots/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/list-calendars",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/list-calendars.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/service-bookings",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/service-bookings.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/services",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/services.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/sitemap.xml",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/sitemap-xml.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-appointment-note",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/update-appointment-note.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-calendar-resource",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/update-calendar-resource.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-calendar-schedule",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/update-calendar-schedule.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-event-notification",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/update-event-notification.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/calendars/update-service-location",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/calendars/update-service-location.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/add-contact-to-campaign",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/add-contact-to-campaign.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/add-followers-contact",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/add-followers-contact.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/add-tags",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/add-tags.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/contacts-api/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/contacts-api/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/create-contact",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/create-contact.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/create-note",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/create-note.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/create-task",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/create-task.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/delete-contact",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/delete-contact.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/delete-contact-from-workflow",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/delete-contact-from-workflow.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/delete-note",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/delete-note.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/followers",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/followers.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-contact",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/get-contact.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-note",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/get-note.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/get-task",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/get-task.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/remove-contact-from-every-campaign",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/remove-contact-from-every-campaign.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/search",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/search.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/search-contacts",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/search-contacts.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/sitemap.xml",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/sitemap-xml.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/update-task-completed",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/update-task-completed.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/contacts/workflow",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/contacts/workflow.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/cancel-scheduled-message",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/cancel-scheduled-message.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/conversations",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/conversations.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/conversations-api",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/conversations-api.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/create-a-new-conversation/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/create-a-new-conversation/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/delete-conversation",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/delete-conversation.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/email",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/email.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-call-recording-by-message-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/get-call-recording-by-message-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-conversation-by-id/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/get-conversation-by-id/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-email-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/get-email-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-message",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/get-message.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/get-message-recording",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/get-message-recording.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/live-chat-agent-typing",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/live-chat-agent-typing.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/messages/get-messages/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/messages/get-messages/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/search",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/search.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/search-conversation",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/search-conversation.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/update-email-message-status",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/update-email-message-status.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/update-message-status",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/update-message-status.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/conversations/upload-file-attachments",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/conversations/upload-file-attachments.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/custom-fields.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/create-custom-field-folder",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/custom-fields/create-custom-field-folder.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/custom-fields-v-2",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/custom-fields/custom-fields-v-2.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/custom-fields-v-2-api",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/custom-fields/custom-fields-v-2-api.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/delete-custom-field",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/custom-fields/delete-custom-field.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/sitemap.xml",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/custom-fields/sitemap-xml.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/custom-fields/update-custom-field-folder",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/custom-fields/update-custom-field-folder.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/create-custom-field",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/create-custom-field.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/create-custom-value",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/create-custom-value.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/create-sub-account",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/create-sub-account.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/custom-field",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/custom-field.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/custom-value",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/custom-value.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/delete-an-email-sms-template",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/delete-an-email-sms-template.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/delete-custom-field",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/delete-custom-field.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/delete-custom-value",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/delete-custom-value.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/delete-tag",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/delete-tag.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-all-or-email-sms-templates",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/get-all-or-email-sms-templates.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-business-info",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/get-business-info.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-conversation-channel",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/get-conversation-channel.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-custom-field",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/get-custom-field.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-custom-field-list",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/get-custom-field-list.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-custom-value",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/get-custom-value.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/get-location",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/get-location.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/locations",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/locations.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/put-location",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/put-location.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/search",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/search.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/search-locations",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/search-locations.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/sub-account-formerly-location",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/sub-account-formerly-location.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/template",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/template.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/update-custom-field",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/update-custom-field.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/update-custom-value",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/update-custom-value.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/update-location-permissions",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/update-location-permissions.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/update-recurring-task",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/update-recurring-task.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/locations/update-tag",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/locations/update-tag.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/oauth/refresh-access-token",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/oauth/refresh-access-token.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/add-followers-opportunity",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/add-followers-opportunity.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/create-opportunity",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/create-opportunity.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/get-opportunity",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/get-opportunity.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/lost-reason",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/lost-reason.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/opportunities",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/opportunities.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/opportunities-api/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/opportunities-api/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/remove-followers-opportunity",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/remove-followers-opportunity.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/search-opportunities",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/search-opportunities.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/search-opportunities/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/search-opportunities/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/opportunities/update-opportunity",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/opportunities/update-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001060529-highlevel-api-documentation.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/saas/locations/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/saas/locations/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/webhooks/create-webhook/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/webhooks/create-webhook/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/AgencyVsSubAccount",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/AgencyVsSubAccount.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/AppDistribution",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/AppDistribution.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/AppReviewGuidelines",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/AppReviewGuidelines.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/ExternalAuthentication",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/ExternalAuthentication.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/Faqs",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/Faqs.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/HowToUpdateYourAPP",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/HowToUpdateYourAPP.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/Scopes",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/Scopes.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/TestingApp",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/TestingApp.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/external-auth/ConfigureYourFields",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/external-auth/ConfigureYourFields.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/external-auth/OAuth2",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/oauth/external-auth/OAuth2.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/rate-limits",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/rate-limits.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/tags",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/tags.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/tags/country",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/tags/country.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/tags/o-auth-2-0",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/tags/o-auth-2-0.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/tags/webhook-response",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/tags/webhook-response.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/Changelog",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/Changelog.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/MarketplacePolicies/RefundPolicy",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/MarketplacePolicies/RefundPolicy.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/api",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/api.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/category/funnels",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/category/funnels.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/category/sites",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/category/sites.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/facebook-ads",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/facebook-ads.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-add-custom-audience-member",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-add-custom-audience-member.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-batch-update-audience-members",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-batch-update-audience-members.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-create-integration",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-create-integration.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-delete-ad",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-delete-ad.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-delete-ad-account",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-delete-ad-account.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-delete-custom-audience",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-delete-custom-audience.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-delete-page",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-delete-page.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-ad-accounts",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-ad-accounts.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-campaign",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-campaign.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-campaign-publishing-progress",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-campaign-publishing-progress.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-conversation-forms",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-conversation-forms.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-custom-audiences",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-custom-audiences.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-entity",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-entity.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-instagram-accounts",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-instagram-accounts.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-integration",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-integration.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-page-lead-forms",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-page-lead-forms.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-pages",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-pages.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-get-reporting-list",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-get-reporting-list.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-publish-campaign",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-publish-campaign.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-remove-custom-audience-member",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-remove-custom-audience-member.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-resume-adset",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-resume-adset.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-resume-campaign",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-resume-campaign.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-set-default-page",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-set-default-page.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-update-custom-audience",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-update-custom-audience.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-upsert-ad",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-upsert-ad.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-upsert-campaign",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-upsert-campaign.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/fb-upsert-pixel",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/fb-upsert-pixel.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-ads",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-ads.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-create-offline-user-list-job",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-create-offline-user-list-job.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-delete-ad-account",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-delete-ad-account.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-delete-conversion",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-delete-conversion.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-ad-account-details",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-ad-account-details.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-ad-accounts",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-ad-accounts.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-assets",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-assets.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-audience-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-audience-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-audiences",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-audiences.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-campaign-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-campaign-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-campaign-reporting",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-campaign-reporting.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-conversion-goals",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-conversion-goals.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-current-user",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-current-user.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-integration",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-integration.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-reporting",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-reporting.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-reporting-list",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-reporting-list.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-segment-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-segment-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-get-target-interests",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-get-target-interests.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-reporting",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-reporting.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-upsert-assets",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-upsert-assets.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-upsert-audience",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-upsert-audience.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-upsert-campaign",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-upsert-campaign.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/google-upsert-segment",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/google-upsert-segment.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/li-create-lead-form",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/li-create-lead-form.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/li-get-ad-analytics",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/li-get-ad-analytics.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/li-get-current-user",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/li-get-current-user.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/li-update-ad-status",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/li-update-ad-status.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/linked-in-ads",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/linked-in-ads.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/linked-in-integration",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/linked-in-integration.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/ad-publishing/linked-in-reporting",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/ad-publishing/linked-in-reporting.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/affiliate-manager/affiliates",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/affiliate-manager/affiliates.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/affiliate-manager/commissions",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/affiliate-manager/commissions.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/affiliate-manager/list-payouts",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/affiliate-manager/list-payouts.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/affiliate-manager/payouts",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/affiliate-manager/payouts.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/affiliate-manager/sitemap.xml",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/affiliate-manager/sitemap-xml.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/agent-studio/agents",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/agent-studio/agents.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/agent-studio/create-agent",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/agent-studio/create-agent.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/agent-studio/delete-agent",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/agent-studio/delete-agent.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/agent-studio/execute-agent-deprecated",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/agent-studio/execute-agent-deprecated.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/agent-studio/get-agent-by-id",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/agent-studio/get-agent-by-id.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/agent-studio/get-agents",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/agent-studio/get-agents.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/agent-studio/update-agent-version",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/agent-studio/update-agent-version.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/associations/associations-api",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/associations/associations-api.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/associations/create-association",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/associations/create-association.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/associations/delete-association",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/associations/delete-association.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/associations/find-associations",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/associations/find-associations.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/associations/get-association-key-by-key-name",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/associations/get-association-key-by-key-name.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/associations/relations",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/associations/relations.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/associations/update-association",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/associations/update-association.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/blogs/blogs",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/blogs/blogs.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/blogs/blogs-api",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/blogs/blogs-api.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/blogs/check-url-slug-exists",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/blogs/check-url-slug-exists.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/blogs/get-all-blog-authors-by-location",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/blogs/get-all-blog-authors-by-location.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/blogs/get-blog-sites/index.html",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/blogs/get-blog-sites/index-html.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/brand-boards/brand-boards-api-v-3",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/brand-boards/brand-boards-api-v-3.md"
+  },
+  {
+    "url": "https://marketplace.gohighlevel.com/docs/ghl/brand-boards/brand-voices",
+    "ok": true,
+    "section": "marketplace",
+    "path": "research/ghl-docs/marketplace/docs/ghl/brand-boards/brand-voices.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003973-conversations-group-chat-for-sms-mobile-desktop-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003973-conversations-group-chat-for-sms-mobile-desktop-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001167703-bulk-actions-for-contacts-smartlists",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001167703-bulk-actions-for-contacts-smartlists.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008323-global-search-v2",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008323-global-search-v2.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007947-import-data-from-hubspot",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007947-import-data-from-hubspot.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005143-csv-file-format-for-importing-objects",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005143-csv-file-format-for-importing-objects.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003905-importing-contacts-and-opportunities-via-csv",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003905-importing-contacts-and-opportunities-via-csv.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001241-how-to-filter-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001241-how-to-filter-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001241-filtering-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001241-filtering-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006651-contacts-all-new-contact-detail-page",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006651-contacts-all-new-contact-detail-page.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008266-how-to-manage-conversation-ai-bot-channels-and-routing",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008266-how-to-manage-conversation-ai-bot-channels-and-routing.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005615-conversation-ai-human-handover-action",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005615-conversation-ai-human-handover-action.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001161579-how-to-use-custom-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001161579-how-to-use-custom-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001161579,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001161579-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008031-how-to-use-custom-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008031-how-to-use-custom-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008030-how-to-use-custom-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008030-how-to-use-custom-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008030",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008030.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007718-workflow-action-associate-records",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007718-workflow-action-associate-records.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006674-how-to-rename-standard-objects-in-your-crm",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006674-how-to-rename-standard-objects-in-your-crm.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005529-unified-task-management-across-contacts-and-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005529-unified-task-management-across-contacts-and-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004754-workflow-action-add-owner-to-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004754-workflow-action-add-owner-to-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000886-workflow-trigger-opportunity-changed",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000886-workflow-trigger-opportunity-changed.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003976-workflow-oauth2-in-custom-webhook",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003976-workflow-oauth2-in-custom-webhook.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003976,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003976-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001077108-contacts-date-of-birth-birthday-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001077108-contacts-date-of-birth-birthday-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001062094-how-to-create-manage-smart-lists",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001062094-how-to-create-manage-smart-lists.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001062094-getting-started-with-smart-lists",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001062094-getting-started-with-smart-lists.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008427-conditional-custom-fields-for-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008427-conditional-custom-fields-for-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007889-payments-tab-in-contacts-and-opportunities-on-mobile",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007889-payments-tab-in-contacts-and-opportunities-on-mobile.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007506-how-to-duplicate-copy-pipelines-to-sub-account-s-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007506-how-to-duplicate-copy-pipelines-to-sub-account-s-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007424-using-notes-in-custom-objects",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007424-using-notes-in-custom-objects.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006513--add-contact-form-upgrade-and-customizations",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006513--add-contact-form-upgrade-and-customizations.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006504-contacts-revamped-list-view-smartlists",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006504-contacts-revamped-list-view-smartlists.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005152-how-to-use-opportunity-notes-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005152-how-to-use-opportunity-notes-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005006-crm-notes-association-link-notes-across-contacts-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005006-crm-notes-association-link-notes-across-contacts-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004555-highlevel-notes-for-managing-contacts-opportunities-and-company-records",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004555-highlevel-notes-for-managing-contacts-opportunities-and-company-records.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004555-efficiently-using-highlevel-notes-for-managing-contacts-opportunities-and-company-records",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004555-efficiently-using-highlevel-notes-for-managing-contacts-opportunities-and-company-records.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004555-adding-and-managing-notes",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004555-adding-and-managing-notes.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002273-how-to-decouple-owners-for-contacts-and-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002273-how-to-decouple-owners-for-contacts-and-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002270-how-to-decouple-owners-for-contacts-and-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002270-how-to-decouple-owners-for-contacts-and-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002066-whatsapp-contact-management-and-smartlist",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002066-whatsapp-contact-management-and-smartlist.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002066,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002066-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002066",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002066.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001362-contact-and-opportunity-followers-in-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001362-contact-and-opportunity-followers-in-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000521-how-to-use-custom-fields-for-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000521-how-to-use-custom-fields-for-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000521",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000521.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001222031-how-to-edit-your-email-format-for-mobile-under-appearance-tab",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001222031-how-to-edit-your-email-format-for-mobile-under-appearance-tab.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001222031,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001222031-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001213546-workflow-trigger-contact-tag",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001213546-workflow-trigger-contact-tag.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001213546,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001213546-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001060529,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001060529-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007595-how-to-add-contacts-in-bulk-to-a-workflow",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007595-how-to-add-contacts-in-bulk-to-a-workflow.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007096-api-center-of-excellence-python-and-php-sdks",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007096-api-center-of-excellence-python-and-php-sdks.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005352-tag-contacts-from-campaign-statistics",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005352-tag-contacts-from-campaign-statistics.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005314-understanding-leadconnector-inbound-call-rate-limits",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005314-understanding-leadconnector-inbound-call-rate-limits.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004384-using-add-tags-in-the-send-or-schedule-page-email-campaigns",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004384-using-add-tags-in-the-send-or-schedule-page-email-campaigns.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003266-workflow-action-remove-contact-tag",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003266-workflow-action-remove-contact-tag.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003226-private-integrations-how-to-create-a-private-integration",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003226-private-integrations-how-to-create-a-private-integration.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003111-workflow-action-add-contact-tag",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003111-workflow-action-add-contact-tag.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002830-adding-contact-tags-to-multiple-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002830-adding-contact-tags-to-multiple-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002482-workflow-trigger-contact-tag",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002482-workflow-trigger-contact-tag.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002482",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002482.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002471-workflow-action-if-else",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002471-workflow-action-if-else.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006653-workflow-trigger-scheduler",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006653-workflow-trigger-scheduler.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005073-getting-started-connect-stripe",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005073-getting-started-connect-stripe.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004935-how-to-create-and-use-call-scripts-in-web-app-dialers",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004935-how-to-create-and-use-call-scripts-in-web-app-dialers.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002686-workflow-action-find-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002686-workflow-action-find-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002445-inbound-webhook-trigger-overview-setup-guide",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002445-inbound-webhook-trigger-overview-setup-guide.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007340-conversations-api-add-inbound-message-with-contact-id-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007340-conversations-api-add-inbound-message-with-contact-id-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004417-bot-goals-overview-conversation-ai",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004417-bot-goals-overview-conversation-ai.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004096-bot-status-for-individual-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004096-bot-status-for-individual-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004095-how-to-configure-bot-goals-in-conversation-ai",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004095-how-to-configure-bot-goals-in-conversation-ai.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001982-understanding-pipelines",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001982-understanding-pipelines.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001240108,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001240108-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001238482-contacts-export-as-csv-upgrade",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001238482-contacts-export-as-csv-upgrade.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223155-troubleshooting-bulk-imports-via-csv",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223155-troubleshooting-bulk-imports-via-csv.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001211386-restore-deleted-contacts-or-undo-bulk-deletes",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001211386-restore-deleted-contacts-or-undo-bulk-deletes.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001204027-how-do-i-migrate-my-agency-and-sub-account-over-to-lc-phone-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001204027-how-do-i-migrate-my-agency-and-sub-account-over-to-lc-phone-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001204027,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001204027-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007236-import-contacts-and-automatically-create-associate-companies",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007236-import-contacts-and-automatically-create-associate-companies.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006551-new-ui-for-email-creation-via-bulk-action-in-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006551-new-ui-for-email-creation-via-bulk-action-in-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005056-getting-started-import-existing-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005056-getting-started-import-existing-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004998-removing-contact-tags-from-multiple-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004998-removing-contact-tags-from-multiple-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004432-importing-contacts-using-a-csv-file",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004432-importing-contacts-using-a-csv-file.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004432-importing-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004432-importing-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004052-how-to-use-woocommerce-integration-in-e-commerce-stores-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004052-how-to-use-woocommerce-integration-in-e-commerce-stores-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004052-how-to-use-woocommerce-integration-in-e-commerce-stores",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004052-how-to-use-woocommerce-integration-in-e-commerce-stores.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004052-how-to-integrate-woocommerce-with-e-commerce-stores",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004052-how-to-integrate-woocommerce-with-e-commerce-stores.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004052,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004052-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000136,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000136-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005476-how-to-reach-out-to-prospect-leads-generated-via-the-prospecting-tool",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005476-how-to-reach-out-to-prospect-leads-generated-via-the-prospecting-tool.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003272-workflow-action-copy-contact-to-sub-account",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003272-workflow-action-copy-contact-to-sub-account.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001183358-contact-got-reassigned-to-another-user-when-booking-an-appointment-in-group-calendar",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001183358-contact-got-reassigned-to-another-user-when-booking-an-appointment-in-group-calendar.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001163821-funnel-troubleshooting-sticky-contacts-not-working-on-calendar-form-in-funnels",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001163821-funnel-troubleshooting-sticky-contacts-not-working-on-calendar-form-in-funnels.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001163821,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001163821-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001160284-finding-the-pipeline-and-stage-id-using-zapier",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001160284-finding-the-pipeline-and-stage-id-using-zapier.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001160284,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001160284-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001152117-dashboard-opportunities-pipeline-value-conversion-rate-funnel-stages-distribution",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001152117-dashboard-opportunities-pipeline-value-conversion-rate-funnel-stages-distribution.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000979919-sticky-contact-in-forms-surveys-and-calendars",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000979919-sticky-contact-in-forms-surveys-and-calendars.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007996-conversation-ai-agent-logs",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007996-conversation-ai-agent-logs.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007739-how-to-customize-pipeline-stage-colors-in-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007739-how-to-customize-pipeline-stage-colors-in-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007528-use-kanban-view-in-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007528-use-kanban-view-in-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007426-add-prospects-to-a-pipeline-from-the-prospecting-tool",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007426-add-prospects-to-a-pipeline-from-the-prospecting-tool.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006642-how-to-color-code-opportunity-pipelines-smart-tags-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006642-how-to-color-code-opportunity-pipelines-smart-tags-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005536-bulk-actions-for-opportunity-cards",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005536-bulk-actions-for-opportunity-cards.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005500-conversation-ai-auto-follow-up-action",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005500-conversation-ai-auto-follow-up-action.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005500",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005500.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004560-powering-up-your-pipeline-smart-ads-strategies-for-electricians-using-highlevel-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004560-powering-up-your-pipeline-smart-ads-strategies-for-electricians-using-highlevel-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004541-how-to-create-customer-list-custom-audience",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004541-how-to-create-customer-list-custom-audience.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004541,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004541-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004097-how-to-use-the-add-contact-info-action-in-conversation-ai",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004097-how-to-use-the-add-contact-info-action-in-conversation-ai.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003877-conversations-how-to-add-internal-comments-mention-users",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003877-conversations-how-to-add-internal-comments-mention-users.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003097-bulk-edit-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003097-bulk-edit-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003097,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003097-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003074-how-to-switch-contacts-and-use-custom-values-in-the-mobile-app-calendar",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003074-how-to-switch-contacts-and-use-custom-values-in-the-mobile-app-calendar.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002517-importing-opportunities-using-a-csv-file",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002517-importing-opportunities-using-a-csv-file.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001999-step-by-step-guide-to-creating-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001999-step-by-step-guide-to-creating-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001985-step-by-step-guide-creating-pipelines",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001985-step-by-step-guide-creating-pipelines.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001985",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001985.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001983-understanding-opportunities-in-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001983-understanding-opportunities-in-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001983",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001983.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001692-one-time-link",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001692-one-time-link.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001692",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001692.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001032-how-to-enable-consent-checkbox-calendars",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001032-how-to-enable-consent-checkbox-calendars.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001032-consent-checkbox-for-compliance",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001032-consent-checkbox-for-compliance.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223546-workflow-action-if-else",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223546-workflow-action-if-else.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001207525-troubleshooting-warning-please-contact-your-agency-to-change-email-settings",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001207525-troubleshooting-warning-please-contact-your-agency-to-change-email-settings.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001207525,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001207525-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001207525",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001207525.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008021-how-to-add-custom-contact-views-to-snapshots",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008021-how-to-add-custom-contact-views-to-snapshots.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007851-copy-custom-contact-views-using-snapshots",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007851-copy-custom-contact-views-using-snapshots.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007696-prospecting-free-tier-in-agency-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007696-prospecting-free-tier-in-agency-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006144-using-custom-fields-in-sub-account-dashboard-table-widgets",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006144-using-custom-fields-in-sub-account-dashboard-table-widgets.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006082-interactive-whatsapp-messages",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006082-interactive-whatsapp-messages.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004603-conversations-activity-cards",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004603-conversations-activity-cards.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003447-how-to-manage-appointments-with-appointment-list-view",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003447-how-to-manage-appointments-with-appointment-list-view.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001305-how-to-configure-contacts-limit-for-saas-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001305-how-to-configure-contacts-limit-for-saas-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001305,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001305-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982581-how-to-import-snapshots",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982581-how-to-import-snapshots.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005064-getting-started-create-calendar",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005064-getting-started-create-calendar.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223546-what-is-the-native-phone-system-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223546-what-is-the-native-phone-system-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223546,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223546-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008394-typescript-javascript-sdk-for-oauth-2-0-automation",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008394-typescript-javascript-sdk-for-oauth-2-0-automation.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008391-highlevel-mcp-for-anthropic-increased-scopes",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008391-highlevel-mcp-for-anthropic-increased-scopes.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008391",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008391.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008287-how-to-setup-the-ask-ai-leadconnector-chrome-extension",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008287-how-to-setup-the-ask-ai-leadconnector-chrome-extension.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008046-grey-label-api-documentation",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008046-grey-label-api-documentation.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008004-multi-oauth-support-for-marketplace-apps",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008004-multi-oauth-support-for-marketplace-apps.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007515-how-to-use-public-apis-in-agent-studio",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007515-how-to-use-public-apis-in-agent-studio.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005560-the-complete-guide-to-the-leadconnector-lc-wordpress-plugin",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005560-the-complete-guide-to-the-leadconnector-lc-wordpress-plugin.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005002-api-security-oauth-consent-for-marketplace-apps",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005002-api-security-oauth-consent-for-marketplace-apps.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003054-private-integrations-everything-you-need-to-know",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003054-private-integrations-everything-you-need-to-know.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003054,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003054-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002352-how-to-use-leadconnector-twilio-phone-number-for-whatsapp-business-account",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002352-how-to-use-leadconnector-twilio-phone-number-for-whatsapp-business-account.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002352,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002352-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001216170-workflow-action-update-contact-field-date-type-field",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001216170-workflow-action-update-contact-field-date-type-field.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001216170,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001216170-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001214849-how-to-use-do-not-disturb-dnd-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001214849-how-to-use-do-not-disturb-dnd-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001214441-workflow-action-update-contact-field",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001214441-workflow-action-update-contact-field.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001214441,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001214441-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000981397-zapier-troubleshooting-duplicate-contacts-or-added-to-campaigns-multiple-times",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000981397-zapier-troubleshooting-duplicate-contacts-or-added-to-campaigns-multiple-times.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008386-how-to-use-workflow-ai-assistant-performance-analytics",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008386-how-to-use-workflow-ai-assistant-performance-analytics.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007955-how-to-use-hubspot-workflow-actions-triggers-in-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007955-how-to-use-hubspot-workflow-actions-triggers-in-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007749-workflow-action-email-verification",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007749-workflow-action-email-verification.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007464-workflow-action-merge-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007464-workflow-action-merge-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007392-workflow-action-generate-marketing-audit-report",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007392-workflow-action-generate-marketing-audit-report.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007217-google-forms-actions-and-triggers-in-workflows",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007217-google-forms-actions-and-triggers-in-workflows.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006617-workflow-action-clear-fields-of-company-or-associated-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006617-workflow-action-clear-fields-of-company-or-associated-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006607-workflow-action-clear-associated-company-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006607-workflow-action-clear-associated-company-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006606-workflow-action-update-associated-company",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006606-workflow-action-update-associated-company.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006580-workflow-action-create-and-associate-company",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006580-workflow-action-create-and-associate-company.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006578-workflow-action-update-company-or-associated-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006578-workflow-action-update-company-or-associated-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006574-workflow-action-create-company-or-associated-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006574-workflow-action-create-company-or-associated-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006486-workflow-action-add-associated-records-to-workflow",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006486-workflow-action-add-associated-records-to-workflow.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006485-workflow-action-remove-associated-records-from-workflow",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006485-workflow-action-remove-associated-records-from-workflow.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005673-workflow-trigger-and-action-google-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005673-workflow-trigger-and-action-google-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005649-workflow-action-ai-decision-maker",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005649-workflow-action-ai-decision-maker.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005649",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005649.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005614-smart-prompts-for-bulk-saas-enablement",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005614-smart-prompts-for-bulk-saas-enablement.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005055-getting-started-create-new-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005055-getting-started-create-new-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005055-getting-started-create-and-manage-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005055-getting-started-create-and-manage-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004589-workflow-action-clear-fields-of-associated-record-for-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004589-workflow-action-clear-fields-of-associated-record-for-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004588-workflow-action-update-an-associated-record-for-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004588-workflow-action-update-an-associated-record-for-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004588,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004588-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004586-workflow-action-create-an-associated-record-for-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004586-workflow-action-create-an-associated-record-for-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004586,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004586-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004437-workflow-trigger-quiz-submitted",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004437-workflow-trigger-quiz-submitted.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004437,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004437-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004437",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004437.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004356-adding-custom-fields-in-the-chat-widget-contact-form",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004356-adding-custom-fields-in-the-chat-widget-contact-form.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004356,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004356-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003992-workflows-improved-execution-logs-enrollment-history",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003992-workflows-improved-execution-logs-enrollment-history.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003992,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003992-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003903-how-to-personalize-your-campaigns-with-conditional-elements",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003903-how-to-personalize-your-campaigns-with-conditional-elements.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003534-workflow-trigger-payment-received",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003534-workflow-trigger-payment-received.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003534,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003534-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003497-workflow-trigger-linkedin-lead-form-submitted",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003497-workflow-trigger-linkedin-lead-form-submitted.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003497,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003497-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003496-workflow-trigger-contact-engagement-score",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003496-workflow-trigger-contact-engagement-score.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003496,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003496-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003426,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003426-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003425,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003425-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003424-workflow-actions-modify-contact-engagement-score",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003424-workflow-actions-modify-contact-engagement-score.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003424,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003424-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003423-workflow-actions-delete-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003423-workflow-actions-delete-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003423,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003423-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003270-workflow-action-dnd-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003270-workflow-action-dnd-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002688-workflow-action-update-contact-field",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002688-workflow-action-update-contact-field.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002685",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002685.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002486-workflow-trigger-contact-created",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002486-workflow-trigger-contact-created.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002477-workflow-trigger-contact-changed",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002477-workflow-trigger-contact-changed.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002477",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002477.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002470-workflow-action-wait",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002470-workflow-action-wait.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002445-introduction-to-workflows-and-automations",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002445-introduction-to-workflows-and-automations.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002044-how-to-automatically-assign-users-to-leads-in-workflows",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002044-how-to-automatically-assign-users-to-leads-in-workflows.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002027-page-view-triggers-for-funnels-and-websites",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002027-page-view-triggers-for-funnels-and-websites.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002027,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002027-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001222121-overview-of-conversation-filters",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001222121-overview-of-conversation-filters.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001222121-how-to-accept-payments",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001222121-how-to-accept-payments.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008013-how-to-bulk-edit-calendar-availability-for-multiple-team-members",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008013-how-to-bulk-edit-calendar-availability-for-multiple-team-members.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007963-what-is-ask-ai-memory-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007963-what-is-ask-ai-memory-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006610-getting-started-with-the-conversations-tab",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006610-getting-started-with-the-conversations-tab.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006610",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006610.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004091-workflow-action-custom-webhook",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004091-workflow-action-custom-webhook.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001157632-step-by-step-guide-to-facebook-integration-in-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001157632-step-by-step-guide-to-facebook-integration-in-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001157632,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001157632-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982199-editing-opportunities-status",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982199-editing-opportunities-status.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008300-opportunity-score-for-meta-campaigns",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008300-opportunity-score-for-meta-campaigns.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008180-how-to-use-opportunity-score-in-ad-manager",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008180-how-to-use-opportunity-score-in-ad-manager.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006670-email-campaign-agent-beta-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006670-email-campaign-agent-beta-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004757-workflow-action-remove-followers-from-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004757-workflow-action-remove-followers-from-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004756-workflow-action-add-follower-s-to-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004756-workflow-action-add-follower-s-to-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004755-workflow-action-remove-owner-from-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004755-workflow-action-remove-owner-from-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004752-workflow-action-create-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004752-workflow-action-create-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004561-workflow-action-find-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004561-workflow-action-find-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004039,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004039-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003974-workflows-advanced-filters-smart-list",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003974-workflows-advanced-filters-smart-list.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003974,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003974-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003897-creating-and-editing-custom-objects",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003897-creating-and-editing-custom-objects.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003499-workflow-trigger-opportunity-created",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003499-workflow-trigger-opportunity-created.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003499,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003499-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003440-multiple-opportunities-toggle-in-workflows",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003440-multiple-opportunities-toggle-in-workflows.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003365-workflow-action-remove-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003365-workflow-action-remove-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003365,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003365-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003252-workflow-trigger-opportunity-status-changed",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003252-workflow-trigger-opportunity-status-changed.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002000-opportunities-faqs",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002000-opportunities-faqs.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000887-workflow-triggers-opportunity-created",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000887-workflow-triggers-opportunity-created.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001237029-how-to-manage-multiple-email-addresses-for-a-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001237029-how-to-manage-multiple-email-addresses-for-a-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001233833-facebook-conversion-leads-walkthrough",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001233833-facebook-conversion-leads-walkthrough.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001233833,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001233833-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001231698-how-to-disable-lc-phone-system-for-subaccount-location-lc-to-twilio-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001231698-how-to-disable-lc-phone-system-for-subaccount-location-lc-to-twilio-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001231698,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001231698-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001224427-how-to-set-up-custom-notifications-as-a-user-in-a-sub-account",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001224427-how-to-set-up-custom-notifications-as-a-user-in-a-sub-account.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223777-company-object-feature-a-manual-way-to-organize-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223777-company-object-feature-a-manual-way-to-organize-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001202210-how-to-manage-and-merge-duplicate-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001202210-how-to-manage-and-merge-duplicate-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001185820-contact-profile-picture",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001185820-contact-profile-picture.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts-contact-deduplication-preferences-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001181714-allow-duplicate-contacts-contact-deduplication-preferences-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001173609-how-to-automatically-add-email-addresses-phone-numbers-from-fb-chat-into-contact-record",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001173609-how-to-automatically-add-email-addresses-phone-numbers-from-fb-chat-into-contact-record.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001171922-adding-files-to-contacts-using-a-custom-field",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001171922-adding-files-to-contacts-using-a-custom-field.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001078171-list-of-merge-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001078171-list-of-merge-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001078171,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001078171-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982582-load-snapshots-into-existing-sub-account",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982582-load-snapshots-into-existing-sub-account.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982582",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982582.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982200-disable-contact-timezone-how-to-remove-ability-to-adjust-timezones-when-scheduling",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982200-disable-contact-timezone-how-to-remove-ability-to-adjust-timezones-when-scheduling.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000981397,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000981397-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000980319-sticky-contact-two-step-order-form",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000980319-sticky-contact-two-step-order-form.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000979919,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000979919-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000979915-where-do-survey-answers-show-up",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000979915-where-do-survey-answers-show-up.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000979915,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000979915-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008390-audit-logs-for-email-preferences-and-subscriptions",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008390-audit-logs-for-email-preferences-and-subscriptions.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008388-enhanced-document-privacy-access-controls",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008388-enhanced-document-privacy-access-controls.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008387-whatsapp-usernames",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008387-whatsapp-usernames.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008361-how-to-create-custom-profile-card-qr-codes",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008361-how-to-create-custom-profile-card-qr-codes.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008320-imported-snapshots-load-modal-and-history-tracking",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008320-imported-snapshots-load-modal-and-history-tracking.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008265-file-share-notifications-for-contacts-in-the-client-portal",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008265-file-share-notifications-for-contacts-in-the-client-portal.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008265-client-portal-file-share-notifications-for-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008265-client-portal-file-share-notifications-for-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008249-auto-enable-email-dnd-when-a-contact-s-email-bounces",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008249-auto-enable-email-dnd-when-a-contact-s-email-bounces.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008246-bulk-enable-disable-ai-studio-across-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008246-bulk-enable-disable-ai-studio-across-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008108-contacts-widgets-in-dashboards-reports",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008108-contacts-widgets-in-dashboards-reports.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008047-how-prospecting-creates-contacts-in-your-crm",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008047-how-prospecting-creates-contacts-in-your-crm.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007880-email-blocking-for-invalid-or-restricted-recipient-domains",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007880-email-blocking-for-invalid-or-restricted-recipient-domains.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007751-contact-activity-tab-on-mobile",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007751-contact-activity-tab-on-mobile.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007493-notes-on-custom-objects-in-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007493-notes-on-custom-objects-in-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007245-save-whatsapp-media-to-contact-documents-add-to-documents-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007245-save-whatsapp-media-to-contact-documents-add-to-documents-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007171-timezone-adaptation-in-countdown-timers",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007171-timezone-adaptation-in-countdown-timers.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006913-map-quiz-results-directly-to-crm-custom-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006913-map-quiz-results-directly-to-crm-custom-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006576-simplify-your-template-library-by-hiding-types-and-tags",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006576-simplify-your-template-library-by-hiding-types-and-tags.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006342-bulk-eject-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006342-bulk-eject-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006223-business-profile-settings",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006223-business-profile-settings.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006099-why-doesn-t-my-business-name-display-after-cnam-registration-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006099-why-doesn-t-my-business-name-display-after-cnam-registration-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006078-xero-integration-with-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006078-xero-integration-with-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005843-unified-contacts-workspace-in-mobile-app",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005843-unified-contacts-workspace-in-mobile-app.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005766-saas-bulk-rebilling-setup-for-multiple-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005766-saas-bulk-rebilling-setup-for-multiple-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005749-new-sub-accounts-list-ui-for-97-297-agency-plans",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005749-new-sub-accounts-list-ui-for-97-297-agency-plans.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005740-how-to-create-custom-business-card-qr-codes",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005740-how-to-create-custom-business-card-qr-codes.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005640-how-to-create-vcards-in-the-qr-code-builder",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005640-how-to-create-vcards-in-the-qr-code-builder.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005484-how-to-generate-a-contact-s-summary-using-ask-ai",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005484-how-to-generate-a-contact-s-summary-using-ask-ai.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005437-how-to-use-mobile-app-dnd-in-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005437-how-to-use-mobile-app-dnd-in-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005433-how-to-set-default-values-for-custom-fields-via-conditional-sending",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005433-how-to-set-default-values-for-custom-fields-via-conditional-sending.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005429-how-to-integrate-jobber-with-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005429-how-to-integrate-jobber-with-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005421-sub-account-affiliate-manager-bulk-actions-for-affiliate-commissions",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005421-sub-account-affiliate-manager-bulk-actions-for-affiliate-commissions.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005415-collect-visitor-details-before-live-chat-starts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005415-collect-visitor-details-before-live-chat-starts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005270-how-to-bulk-manage-saas-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005270-how-to-bulk-manage-saas-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004690-voice-ai-custom-variable-support-in-prompt",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004690-voice-ai-custom-variable-support-in-prompt.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004690-how-to-use-custom-values-in-voice-ai-agent-prompts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004690-how-to-use-custom-values-in-voice-ai-agent-prompts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004671-how-to-import-whatsapp-templates-using-snapshots-into-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004671-how-to-import-whatsapp-templates-using-snapshots-into-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004570-sub-accounts-transfers-bulk-transfer-sub-accounts-to-an-existing-agency",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004570-sub-accounts-transfers-bulk-transfer-sub-accounts-to-an-existing-agency.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004570,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004570-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004549,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004549-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004191-survey-create-contact-on-partial-completion",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004191-survey-create-contact-on-partial-completion.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004191,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004191-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004064-how-to-create-subscriptions-invoices-from-contact-s-profile",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004064-how-to-create-subscriptions-invoices-from-contact-s-profile.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004064,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004064-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004056-how-to-migrate-shopify-stores-to-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004056-how-to-migrate-shopify-stores-to-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004056,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004056-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004029-list-view-for-custom-objects-sort-filter-and-manage-records",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004029-list-view-for-custom-objects-sort-filter-and-manage-records.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003918-associating-contacts-using-custom-labels",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003918-associating-contacts-using-custom-labels.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003903,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003903-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003591-contact-custom-fields-in-certificate-builder",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003591-contact-custom-fields-in-certificate-builder.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003439-guide-to-pre-built-contact-segments",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003439-guide-to-pre-built-contact-segments.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003439,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003439-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003417-whatsapp-coexistence-feature-for-dual-platform-messaging",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003417-whatsapp-coexistence-feature-for-dual-platform-messaging.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003417,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003417-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003383-give-community-groups-access-via-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003383-give-community-groups-access-via-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003223-how-to-quickly-add-and-edit-custom-fields-in-forms-and-surveys",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003223-how-to-quickly-add-and-edit-custom-fields-in-forms-and-surveys.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003223,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003223-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003209-contacts-sync-attachments-to-document-management-tab",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003209-contacts-sync-attachments-to-document-management-tab.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003074,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003074-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003055-what-happens-when-you-delete-a-contact-linked-to-a-community-group",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003055-what-happens-when-you-delete-a-contact-linked-to-a-community-group.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003055,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003055-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003049-how-to-use-the-business-card-scanner-in-the-mobile-app",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003049-how-to-use-the-business-card-scanner-in-the-mobile-app.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003049,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003049-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003043-populate-custom-fields-and-capture-in-submission-using-custom-html-javascript-logic",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003043-populate-custom-fields-and-capture-in-submission-using-custom-html-javascript-logic.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003043,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003043-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002666-how-to-send-personalized-payment-links-to-multiple-contacts-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002666-how-to-send-personalized-payment-links-to-multiple-contacts-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002666,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002666-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002665,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002665-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002665",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002665.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002526-easy-management-of-documents-and-contracts-within-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002526-easy-management-of-documents-and-contracts-within-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002526,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002526-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001522-how-to-preview-custom-field-in-email-builder-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001522-how-to-preview-custom-field-in-email-builder-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001522,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001522-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001302-contact-types",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001302-contact-types.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001251-contact-engagement-score",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001251-contact-engagement-score.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000585-how-to-export-a-list-of-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000585-how-to-export-a-list-of-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000583,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000583-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000448-adding-multiple-phone-numbers-for-a-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000448-adding-multiple-phone-numbers-for-a-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000330-how-to-filter-contacts-by-email-statistics",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000330-how-to-filter-contacts-by-email-statistics.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000330,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000330-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001236604-eliza-agent-platform-dashboard",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001236604-eliza-agent-platform-dashboard.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001236604,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001236604-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001236604",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001236604.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223768-sharing-social-planner-content-across-sub-accounts-via-a-snapshot",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223768-sharing-social-planner-content-across-sub-accounts-via-a-snapshot.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001152117,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001152117-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001077359-understanding-the-create-new-opportunity-toggle",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001077359-understanding-the-create-new-opportunity-toggle.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001066144-multiple-opportunities-for-the-same-person-in-the-same-pipeline",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001066144-multiple-opportunities-for-the-same-person-in-the-same-pipeline.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008397-opportunities-v2-mobile-app",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008397-opportunities-v2-mobile-app.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008295-prospect-ai-activity-center-crm-pipeline-integration",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008295-prospect-ai-activity-center-crm-pipeline-integration.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008080-reordering-pipelines-in-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008080-reordering-pipelines-in-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008008-smart-lists-in-companies",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008008-smart-lists-in-companies.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007734-smart-lists-in-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007734-smart-lists-in-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006523-how-to-manage-pipeline-permissions",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006523-how-to-manage-pipeline-permissions.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006186-business-profile-settings-business-physical-address",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006186-business-profile-settings-business-physical-address.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005894-how-to-duplicate-a-calendar",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005894-how-to-duplicate-a-calendar.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005704-communities-how-to-use-group-filter-in-smartlist",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005704-communities-how-to-use-group-filter-in-smartlist.md"
+  }
+]

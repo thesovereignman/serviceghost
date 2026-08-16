@@ -52,7 +52,7 @@ export default function SdrLeadBenjamin() {
           ["Start of block", "Jeth has list + open Cal slots; targets clear"],
           ["During", "Spot-check calls; coach opener + ask; fix process"],
           ["End", "VOC from Jeth → Jason"],
-          ["Daily", "Books in Attio; invites correct"],
+          ["Daily", "Books in GHL sales; invites correct"],
           ["Weekly", "Scoreboard to Jason (copy Jeth)"],
         ]}
       />
@@ -72,7 +72,7 @@ export default function SdrLeadBenjamin() {
 
       <Callout tone="warning" title="Hold Jeth to">
         Book Launch Calls only. Say Scorecard — never audit. No discounts / fake proof. Every live
-        connect ends booked · Scorecard+scheduled follow-up · hard no. Attio for SG pipeline. Tone:
+        connect ends booked · Scorecard+scheduled follow-up · hard no. GHL sales for SG pipeline. Tone:
         owner-to-owner.
       </Callout>
 

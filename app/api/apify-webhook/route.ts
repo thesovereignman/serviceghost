@@ -7,6 +7,7 @@ import { eq } from 'drizzle-orm'
 import { fetchDatasetItems, normalizePlace } from '@/lib/apify'
 import { getPagespeedScore, scoreManyWithLimit } from '@/lib/pagespeed'
 import { qualify } from '@/lib/qualification/score'
+import { syncQualifiedProspectToGhl } from '@/lib/ghl'
 
 /**
  * Apify webhook receiver.
@@ -152,6 +153,12 @@ export async function POST(request: NextRequest) {
         .returning({
           id: prospects.id,
           placeId: prospects.placeId,
+          name: prospects.name,
+          phone: prospects.phone,
+          email: prospects.email,
+          address: prospects.address,
+          city: prospects.city,
+          niche: prospects.niche,
           websiteUrl: prospects.websiteUrl,
           rating: prospects.rating,
           reviewCount: prospects.reviewCount,
@@ -210,6 +217,25 @@ export async function POST(request: NextRequest) {
             status: 'qualified',
           })
           .where(eq(prospects.id, p.id))
+
+        // Fire-and-forget Gold/Silver → SG sales GHL (never block webhook on CRM).
+        void syncQualifiedProspectToGhl({
+          id: p.id,
+          name: p.name,
+          phone: p.phone,
+          email: p.email,
+          address: p.address,
+          city: p.city,
+          niche: p.niche,
+          websiteUrl: p.websiteUrl,
+          qualificationScore: score,
+          qualificationTier: finalTier,
+        }).catch((err) => {
+          console.error('[apify-webhook] GHL sync failed', {
+            prospectId: p.id,
+            message: err instanceof Error ? err.message : String(err),
+          })
+        })
       }
     }
 
