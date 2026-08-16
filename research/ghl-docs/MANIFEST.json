@@ -2806,5 +2806,701 @@
     "ok": true,
     "section": "help",
     "path": "research/ghl-docs/help/support/solutions/articles/155000003365-workflow-action-remove-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003365,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003365-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003252-workflow-trigger-opportunity-status-changed",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003252-workflow-trigger-opportunity-status-changed.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002000-opportunities-faqs",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002000-opportunities-faqs.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000887-workflow-triggers-opportunity-created",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000887-workflow-triggers-opportunity-created.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001237029-how-to-manage-multiple-email-addresses-for-a-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001237029-how-to-manage-multiple-email-addresses-for-a-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001233833-facebook-conversion-leads-walkthrough",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001233833-facebook-conversion-leads-walkthrough.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001233833,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001233833-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001231698-how-to-disable-lc-phone-system-for-subaccount-location-lc-to-twilio-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001231698-how-to-disable-lc-phone-system-for-subaccount-location-lc-to-twilio-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001231698,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001231698-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001224427-how-to-set-up-custom-notifications-as-a-user-in-a-sub-account",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001224427-how-to-set-up-custom-notifications-as-a-user-in-a-sub-account.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223777-company-object-feature-a-manual-way-to-organize-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223777-company-object-feature-a-manual-way-to-organize-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001202210-how-to-manage-and-merge-duplicate-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001202210-how-to-manage-and-merge-duplicate-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001185820-contact-profile-picture",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001185820-contact-profile-picture.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001181714-allow-duplicate-contacts-contact-deduplication-preferences-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001181714-allow-duplicate-contacts-contact-deduplication-preferences-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001173609-how-to-automatically-add-email-addresses-phone-numbers-from-fb-chat-into-contact-record",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001173609-how-to-automatically-add-email-addresses-phone-numbers-from-fb-chat-into-contact-record.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001171922-adding-files-to-contacts-using-a-custom-field",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001171922-adding-files-to-contacts-using-a-custom-field.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001078171-list-of-merge-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001078171-list-of-merge-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001078171,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001078171-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982582-load-snapshots-into-existing-sub-account",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982582-load-snapshots-into-existing-sub-account.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982582",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982582.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982200-disable-contact-timezone-how-to-remove-ability-to-adjust-timezones-when-scheduling",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982200-disable-contact-timezone-how-to-remove-ability-to-adjust-timezones-when-scheduling.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000981397,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000981397-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000980319-sticky-contact-two-step-order-form",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000980319-sticky-contact-two-step-order-form.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000979919,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000979919-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000979915-where-do-survey-answers-show-up",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000979915-where-do-survey-answers-show-up.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000979915,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000979915-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008390-audit-logs-for-email-preferences-and-subscriptions",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008390-audit-logs-for-email-preferences-and-subscriptions.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008388-enhanced-document-privacy-access-controls",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008388-enhanced-document-privacy-access-controls.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008387-whatsapp-usernames",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008387-whatsapp-usernames.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008361-how-to-create-custom-profile-card-qr-codes",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008361-how-to-create-custom-profile-card-qr-codes.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008320-imported-snapshots-load-modal-and-history-tracking",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008320-imported-snapshots-load-modal-and-history-tracking.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008265-file-share-notifications-for-contacts-in-the-client-portal",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008265-file-share-notifications-for-contacts-in-the-client-portal.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008265-client-portal-file-share-notifications-for-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008265-client-portal-file-share-notifications-for-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008249-auto-enable-email-dnd-when-a-contact-s-email-bounces",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008249-auto-enable-email-dnd-when-a-contact-s-email-bounces.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008246-bulk-enable-disable-ai-studio-across-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008246-bulk-enable-disable-ai-studio-across-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008108-contacts-widgets-in-dashboards-reports",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008108-contacts-widgets-in-dashboards-reports.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008047-how-prospecting-creates-contacts-in-your-crm",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008047-how-prospecting-creates-contacts-in-your-crm.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007880-email-blocking-for-invalid-or-restricted-recipient-domains",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007880-email-blocking-for-invalid-or-restricted-recipient-domains.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007751-contact-activity-tab-on-mobile",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007751-contact-activity-tab-on-mobile.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007493-notes-on-custom-objects-in-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007493-notes-on-custom-objects-in-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007245-save-whatsapp-media-to-contact-documents-add-to-documents-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007245-save-whatsapp-media-to-contact-documents-add-to-documents-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007171-timezone-adaptation-in-countdown-timers",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007171-timezone-adaptation-in-countdown-timers.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006913-map-quiz-results-directly-to-crm-custom-fields",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006913-map-quiz-results-directly-to-crm-custom-fields.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006576-simplify-your-template-library-by-hiding-types-and-tags",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006576-simplify-your-template-library-by-hiding-types-and-tags.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006342-bulk-eject-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006342-bulk-eject-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006223-business-profile-settings",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006223-business-profile-settings.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006099-why-doesn-t-my-business-name-display-after-cnam-registration-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006099-why-doesn-t-my-business-name-display-after-cnam-registration-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006078-xero-integration-with-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006078-xero-integration-with-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005843-unified-contacts-workspace-in-mobile-app",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005843-unified-contacts-workspace-in-mobile-app.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005766-saas-bulk-rebilling-setup-for-multiple-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005766-saas-bulk-rebilling-setup-for-multiple-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005749-new-sub-accounts-list-ui-for-97-297-agency-plans",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005749-new-sub-accounts-list-ui-for-97-297-agency-plans.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005740-how-to-create-custom-business-card-qr-codes",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005740-how-to-create-custom-business-card-qr-codes.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005640-how-to-create-vcards-in-the-qr-code-builder",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005640-how-to-create-vcards-in-the-qr-code-builder.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005484-how-to-generate-a-contact-s-summary-using-ask-ai",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005484-how-to-generate-a-contact-s-summary-using-ask-ai.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005437-how-to-use-mobile-app-dnd-in-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005437-how-to-use-mobile-app-dnd-in-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005433-how-to-set-default-values-for-custom-fields-via-conditional-sending",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005433-how-to-set-default-values-for-custom-fields-via-conditional-sending.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005429-how-to-integrate-jobber-with-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005429-how-to-integrate-jobber-with-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005421-sub-account-affiliate-manager-bulk-actions-for-affiliate-commissions",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005421-sub-account-affiliate-manager-bulk-actions-for-affiliate-commissions.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005415-collect-visitor-details-before-live-chat-starts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005415-collect-visitor-details-before-live-chat-starts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005270-how-to-bulk-manage-saas-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005270-how-to-bulk-manage-saas-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004690-voice-ai-custom-variable-support-in-prompt",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004690-voice-ai-custom-variable-support-in-prompt.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004690-how-to-use-custom-values-in-voice-ai-agent-prompts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004690-how-to-use-custom-values-in-voice-ai-agent-prompts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004671-how-to-import-whatsapp-templates-using-snapshots-into-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004671-how-to-import-whatsapp-templates-using-snapshots-into-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004570-sub-accounts-transfers-bulk-transfer-sub-accounts-to-an-existing-agency",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004570-sub-accounts-transfers-bulk-transfer-sub-accounts-to-an-existing-agency.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004570,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004570-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004549,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004549-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004191-survey-create-contact-on-partial-completion",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004191-survey-create-contact-on-partial-completion.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004191,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004191-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004064-how-to-create-subscriptions-invoices-from-contact-s-profile",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004064-how-to-create-subscriptions-invoices-from-contact-s-profile.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004064,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004064-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004056-how-to-migrate-shopify-stores-to-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004056-how-to-migrate-shopify-stores-to-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004056,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004056-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004029-list-view-for-custom-objects-sort-filter-and-manage-records",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004029-list-view-for-custom-objects-sort-filter-and-manage-records.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003918-associating-contacts-using-custom-labels",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003918-associating-contacts-using-custom-labels.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003903,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003903-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003591-contact-custom-fields-in-certificate-builder",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003591-contact-custom-fields-in-certificate-builder.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003439-guide-to-pre-built-contact-segments",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003439-guide-to-pre-built-contact-segments.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003439,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003439-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003417-whatsapp-coexistence-feature-for-dual-platform-messaging",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003417-whatsapp-coexistence-feature-for-dual-platform-messaging.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003417,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003417-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003383-give-community-groups-access-via-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003383-give-community-groups-access-via-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003223-how-to-quickly-add-and-edit-custom-fields-in-forms-and-surveys",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003223-how-to-quickly-add-and-edit-custom-fields-in-forms-and-surveys.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003223,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003223-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003209-contacts-sync-attachments-to-document-management-tab",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003209-contacts-sync-attachments-to-document-management-tab.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003074,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003074-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003055-what-happens-when-you-delete-a-contact-linked-to-a-community-group",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003055-what-happens-when-you-delete-a-contact-linked-to-a-community-group.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003055,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003055-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003049-how-to-use-the-business-card-scanner-in-the-mobile-app",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003049-how-to-use-the-business-card-scanner-in-the-mobile-app.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003049,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003049-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003043-populate-custom-fields-and-capture-in-submission-using-custom-html-javascript-logic",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003043-populate-custom-fields-and-capture-in-submission-using-custom-html-javascript-logic.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003043,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003043-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002666-how-to-send-personalized-payment-links-to-multiple-contacts-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002666-how-to-send-personalized-payment-links-to-multiple-contacts-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002666,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002666-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002665,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002665-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002665",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002665.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002526-easy-management-of-documents-and-contracts-within-contacts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002526-easy-management-of-documents-and-contracts-within-contacts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002526,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002526-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001522-how-to-preview-custom-field-in-email-builder-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001522-how-to-preview-custom-field-in-email-builder-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001522,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001522-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001302-contact-types",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001302-contact-types.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000001251-contact-engagement-score",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000001251-contact-engagement-score.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000585-how-to-export-a-list-of-sub-accounts",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000585-how-to-export-a-list-of-sub-accounts.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000583,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000583-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000448-adding-multiple-phone-numbers-for-a-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000448-adding-multiple-phone-numbers-for-a-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000330-how-to-filter-contacts-by-email-statistics",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000330-how-to-filter-contacts-by-email-statistics.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000000330,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000000330-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001236604-eliza-agent-platform-dashboard",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001236604-eliza-agent-platform-dashboard.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001236604,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001236604-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001236604",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001236604.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001223768-sharing-social-planner-content-across-sub-accounts-via-a-snapshot",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001223768-sharing-social-planner-content-across-sub-accounts-via-a-snapshot.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001152117,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001152117-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001077359-understanding-the-create-new-opportunity-toggle",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001077359-understanding-the-create-new-opportunity-toggle.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001066144-multiple-opportunities-for-the-same-person-in-the-same-pipeline",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001066144-multiple-opportunities-for-the-same-person-in-the-same-pipeline.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008397-opportunities-v2-mobile-app",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008397-opportunities-v2-mobile-app.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008295-prospect-ai-activity-center-crm-pipeline-integration",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008295-prospect-ai-activity-center-crm-pipeline-integration.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008080-reordering-pipelines-in-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008080-reordering-pipelines-in-opportunities.md"
   }
 ]
