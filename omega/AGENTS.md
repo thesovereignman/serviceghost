@@ -5,7 +5,7 @@ When working on Service Ghost:
 1. Speak **Service Ghost** only — never “Prospecting Hub” as a product brand.  
 2. Sell / set **Job Capture Launch ($4,997)** as Grand Slam; Website Launch / Ghost Agent as ladder.  
 3. **Client OS:** GoHighLevel (**client-owned**).  
-4. **SG sales CRM:** **Attio** (pipeline / Launch Calls). GHL is not our sales CRM of record.  
+4. **SG sales CRM:** **GoHighLevel sales location** (pipeline / Launch Calls / Gold·Silver dial queues). Attio deprecated. Client installs = client GHL sub-accounts.  
 5. Optimize for **Launch Calls + deposits**, not homepage redesign vanity.  
 6. Never invent proof, SOC 2, or “600+ SMBs.”  
 7. Free wedge language: **Job Leak Scorecard / Assessment** — never “audit” to clients.  

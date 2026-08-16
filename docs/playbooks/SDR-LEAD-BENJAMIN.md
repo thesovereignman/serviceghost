@@ -34,7 +34,7 @@ Issue Jeth (and any future setters you place): [`SDR-SETTER-HANDOUT.md`](./SDR-S
 | Start of block | Confirm Jeth has list slice + open Cal slots; targets clear |
 | During block | Spot-check live calls; coach opener + ask |
 | End of block | Collect VOC (verbatim pain) from Jeth → Jason |
-| Daily | Books logged in **Attio**; calendar invites correct |
+| Daily | Books logged in **GHL sales**; calendar invites correct |
 | Weekly | Scoreboard to **Jason** (copy Jeth) |
 
 ### Weekly scoreboard (send to Jason)
@@ -53,7 +53,7 @@ Issue Jeth (and any future setters you place): [`SDR-SETTER-HANDOUT.md`](./SDR-S
 2. **Language:** Job Leak **Scorecard** — never “audit.”  
 3. **Never:** discount, invent proof, promise custom apps, sell “Prospecting Hub,” say SOC 2 / “600+ SMBs.”  
 4. **Every live connect ends as:** Launch Call booked · Scorecard + **scheduled** follow-up · hard no / DNC.  
-5. **CRM:** Attio for *our* pipeline. GHL is for **client installs**, not SG sales source of truth.  
+5. **CRM:** GHL **sales location** for *our* pipeline. Client sub-accounts for **installs**, not SG sales source of truth.  
 6. **Tone:** Owner-to-owner, calm, no hype.
 
 ### SKU awareness (Jeth doesn’t close)

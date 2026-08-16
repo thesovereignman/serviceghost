@@ -2,7 +2,7 @@
 
 **Status:** CANON direction (founder 2026-08-12) — **all-in Vapi + GHL**  
 **Product:** Ghost Agent ($997 setup + $497/mo) · included month 1 on Job Capture Launch  
-**Canon locks:** Client OS = **GHL (client-owned)** · SG sales CRM = Attio · Do not block P0 cash on a proprietary voice layer  
+**Canon locks:** Client OS = **GHL (client-owned)** · SG sales CRM = **GHL sales location** (Attio deprecated) · Do not block P0 cash on a proprietary voice layer  
 **Research sources:** [Vapi docs](https://docs.vapi.ai/llms.txt) · ServiceTitan developer program / CRM Bookings write-path · (Fish Audio parked — see §13)
 
 ---
@@ -117,7 +117,7 @@ Caller ──► Client DID (forward / SIP / Vapi number)
               (always if wired) (if tenant mapped)
                       │
                       ▼
-              Attio note (SG ops) + operator portal UI
+              GHL sales note (SG ops) + operator portal UI
 ```
 
 **Principles**
@@ -135,7 +135,7 @@ Internal app (start under `serviceghost` dashboard or thin `ops.serviceghost.ai`
 
 ### 5.1 Trigger
 
-Stripe / checkout: Job Capture deposit paid **or** Ghost Agent setup paid → Attio deal stage → portal creates **Client Voice Workspace**.
+Stripe / checkout: Job Capture deposit paid **or** Ghost Agent setup paid → GHL sales opportunity stage → portal creates **Client Voice Workspace**.
 
 ### 5.2 Screens (MVP)
 
@@ -233,7 +233,7 @@ Map into Vapi `analysisPlan.structuredDataSchema` / structured outputs.
 | Mid-call (blocking custom tool) | Capacity check; create booking if slot confirmed |
 | Mid-call (async) | Tag / note append |
 | Post-call (`end-of-call-report`) | Upsert customer+location; ensure booking exists; attach summary + recording URL |
-| Failure | Retry queue + Slack/Attio task for operator |
+| Failure | Retry queue + Slack/GHL sales task for operator |
 
 ### 7.4 GHL + ST together
 
@@ -259,7 +259,7 @@ Map into Vapi `analysisPlan.structuredDataSchema` / structured outputs.
 1. DB: `voice_clients`, `call_events`, `crm_write_attempts`, `st_tenant_maps`.  
 2. Routes: `POST /api/voice/vapi` (verify + handle `end-of-call-report`, `status-update`).  
 3. Operator UI: client create + paste Vapi assistant/phone ids + GHL calendar id + go-live flags.  
-4. Attio: log Ghost Agent live date.
+4. GHL sales: log Ghost Agent live date.
 
 ### Phase 2 — Provisioning automation
 

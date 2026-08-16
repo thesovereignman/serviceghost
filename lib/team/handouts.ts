@@ -46,7 +46,7 @@ export const HANDOUTS: Handout[] = [
           ['Start of block', 'Jeth has list + open Cal slots; targets clear'],
           ['During', 'Spot-check calls; coach opener + ask; fix process'],
           ['End', 'VOC from Jeth → Jason'],
-          ['Daily', 'Books logged in Attio; invites correct'],
+          ['Daily', 'Books logged in GHL sales; invites correct'],
           ['Weekly', 'Scoreboard to Jason (copy Jeth)'],
         ],
       },
@@ -65,7 +65,7 @@ export const HANDOUTS: Handout[] = [
         type: 'callout',
         tone: 'warning',
         title: 'Hold Jeth to (non-negotiables)',
-        body: 'Book Launch Calls only. Say Scorecard — never audit. No discounts / fake proof. Every live connect ends booked · Scorecard+scheduled follow-up · hard no. Attio for SG pipeline. Tone: owner-to-owner.',
+        body: 'Book Launch Calls only. Say Scorecard — never audit. No discounts / fake proof. Every live connect ends booked · Scorecard+scheduled follow-up · hard no. GHL sales for SG pipeline. Tone: owner-to-owner.',
       },
       {
         type: 'paragraph',

@@ -1,35 +1,41 @@
-# Hub → GoHighLevel integration (document now — implement after 2A file move)
+# Hub → GoHighLevel integration
 
-**Status:** Spec only. Not blocking workspace consolidation.  
-**CRM:** GHL is system of record. No Twenty/Espo/SuiteCRM.
+**Status:** Implemented for Gold/Silver dial sync (2026-08-16).  
+**CRM:** **GHL sales location** is SG sales system of record. Attio deprecated (`docs/ATTIO.md`).
 
 ## Goals
 
-1. Sales location stays the operator’s pipeline + Launch Call calendar.  
-2. Qualified Hub prospects / form leads upsert into GHL without CSV glue.  
-3. Client fulfillment remains snapshot clone in GHL sub-accounts.
+1. Sales location = operator pipeline + Gold/Silver dial queues + Launch Call ops.  
+2. Qualified Hub prospects upsert into sales GHL without CSV glue.  
+3. Client fulfillment remains snapshot clone in **client** GHL sub-accounts.
 
-## Phase checklist (implement later)
+## Live path
 
-1. **Private Integration Token** for the **sales** location (SG pipeline).  
-2. On prospect `qualified` / marketing form lead:  
-   - Upsert GHL **contact**  
-   - Create/update **opportunity**  
-   - Apply tags: `website_first` / `bundle` (Job Capture) / `ai_agent_first`  
-3. **Calendar:** Launch Call booking link on contact success + setter packs.  
-4. Keep existing Hub `/api/crm-webhook` as **inbound** GHL → tenants when needed.
+```
+Apify scrape → Hub prospects → PageSpeed + presence score
+  → tier gold|silver|skip
+  → if gold/silver + phone: POST /contacts/upsert + Add Tags (Gold|Silver)
+  → Jeth dials smart lists in sales GHL
+```
 
-## Non-goals (this doc)
+Code: `lib/ghl/` · env `GHL_PIT_TOKEN` · `GHL_LOCATION_ID` · `GHL_SYNC_ENABLED`  
+Checklist: [`docs/GHL-DIAL-QUEUE.md`](../GHL-DIAL-QUEUE.md) · API cheat: [`docs/GHL-API.md`](../GHL-API.md)
 
-- Building the sync code in pass 2A  
-- Replacing GHL with another CRM  
-- Auto-publishing SMS/email without human approve  
+## Tags + custom fields
 
-## Dependencies
+| Hub | GHL |
+|-----|-----|
+| `qualificationTier=gold` | tag `Gold` + custom `qualification_tier` |
+| `qualificationTier=silver` | tag `Silver` + custom `qualification_tier` |
+| `qualificationScore` | custom `presence_score` |
+| prospect `id` | custom `hub_prospect_id` |
+| `niche` / `city` | custom `niche` / `source_city` |
+| `skip` | **not synced** |
 
-- Workspace tree live under `8. Service Ghost/`  
-- First manual installs working (snapshot + calendar) preferred before API sync  
+## Fence
 
-## Related
+Ghost Agent / snapshot installs never use the sales location PIT.
 
-`../00_Vision/VISION.md` · `../HOT-CODE.md` · Hub repo `app/api/crm-webhook`
+## Inbound
+
+Keep `/api/crm-webhook` for optional GHL → Hub tenant provisioning (`CRM_WEBHOOK_SECRET`).
