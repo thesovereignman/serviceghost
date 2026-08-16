@@ -1,7 +1,7 @@
 # Service Ghost — Persistent strategic memory layer
 
 **Status:** CANON (operator instruction)  
-**Updated:** 2026-08-04  
+**Updated:** 2026-08-16  
 
 The strategic memory layer is built to hold **multiple focuses at once**. Agents must not collapse the business into a single SKU or discard secondary lines as “noise.” Track each focus with status, priority, and fence — then execute the active P0 without erasing the others.
 
@@ -33,6 +33,7 @@ The strategic memory layer is built to hold **multiple focuses at once**. Agents
 | `ops-analytics` | MotherDuck | Deferred | P4 | build plan P4 |
 | `site-p2` | serviceghost.ai marketing site | **PLANNED** (after P0 cash) | P2 | `docs/plans/sg-marketing-site-plan.md` |
 | `competitive` | Turbine, Heyfield, Owner.com (site IA/messaging), fences | Living research | Reference | `docs/research/` |
+| `rnd-nesy` | Neurosymbolic memory R&D (internal architecture) | Living research | Reference | `research/2026-08-01/` · `/team/rnd` |
 
 ---
 
@@ -68,3 +69,4 @@ SuperMemory / external    when MCP connected — sync from this registry, don’
 - Session rollup: `docs/omega-venture/SESSION_MEMORY.md`  
 - Company Brain pointer: `omega-staging/8. Service Ghost/04_Company-Brain/POINTER.md`  
 - Line 2: `docs/plans/ghost-growth-line-2.md`  
+- Neurosymbolic R&D: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · landscape `research/2026-07-31/landscape-and-product-strategy.md`  

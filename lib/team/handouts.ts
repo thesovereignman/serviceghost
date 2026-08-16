@@ -325,6 +325,85 @@ export const HANDOUTS: Handout[] = [
       },
     ],
   },
+  {
+    slug: 'rnd',
+    title: 'R&D — Neurosymbolic memory',
+    role: 'Internal architecture · Jason + technical co-builder',
+    audience: 'Jason + engineer',
+    summary:
+      'Internal name for persistent strategic memory: neural systems interpret messy world data; symbolic systems hold enforceable business truth; meta-cognition decides what may be believed, said, spent, or published. Never lead owner-facing copy with “neurosymbolic.”',
+    sections: [
+      {
+        type: 'callout',
+        tone: 'warning',
+        title: 'Fence',
+        body: 'Owners buy continuity, judgment, and booked jobs — not ontology. Public language: “it remembers,” “knows your rules,” “won’t invent,” “asks before changing the plan.” Job Capture GTM stays Scorecard / Launch $4,997.',
+      },
+      {
+        type: 'stats',
+        items: [
+          { value: '13', label: 'Primary papers ingested' },
+          { value: '5%', label: 'NeSy papers on meta-cognition' },
+          { value: 'LLM→Symbolic', label: 'Preferred integration' },
+          { value: 'Unknown', label: 'First-class state' },
+        ],
+      },
+      {
+        type: 'list',
+        title: 'Stack (internal)',
+        items: [
+          'Neural (System 1): calls, site, reviews, photos, SMS, CRM crumbs',
+          'Grounding: foundation models extract candidate facts / intents',
+          'Symbolic (System 2): business graph + rules + permissions + brand locks',
+          'Agent loop: retrieve → propose → verify → HITL if required → execute → write',
+          'Meta-cognition: confidence, contradiction, lock / correct / forget, decision memory',
+        ],
+      },
+      {
+        type: 'table',
+        title: 'Non-negotiable symbolic objects',
+        headers: ['Class', 'Write authority'],
+        rows: [
+          ['Hard facts (name, geo, hours, licenses)', 'Owner confirm if high impact'],
+          ['Commercial rules (offers, floors, exclusions)', 'Owner / ops approve'],
+          ['Permissions (consent, frequency, DNC)', 'System enforced'],
+          ['Brand likeness (voice, forbidden claims)', 'Owner lockable'],
+          ['Evidence + decision memory', 'System measured + review'],
+        ],
+      },
+      {
+        type: 'table',
+        title: 'By surface',
+        headers: ['Surface', 'Neural', 'Symbolic / meta'],
+        rows: [
+          ['Job Capture', 'Intent, urgency, address', 'Hours, serviceability, never invent coverage'],
+          ['Plan / Create', 'Draft in likeness', 'Approved offers + claim whitelist'],
+          ['Customers / Results', 'Summarize objections', 'Consent, attribution, close the loop'],
+        ],
+      },
+      {
+        type: 'callout',
+        tone: 'danger',
+        title: 'Do not',
+        body: 'Store only embeddings and call that memory. Promote a caller opinion or one LLM pass to positioning. Train an end-to-end NeSy model per trade before a typed business graph exists. Equate Chain-of-Thought with System 2 guarantees.',
+      },
+      {
+        type: 'list',
+        title: 'Open questions',
+        items: [
+          'Minimum viable business graph for a 72-hour roof/HVAC/plumb/elec install?',
+          'Which writes are hard-gated vs soft-gated inside policy?',
+          'Decision memory per-business only, or anonymized trade/geo priors?',
+          'GHL as system-of-record vs SG symbolic ledger authority?',
+        ],
+      },
+      {
+        type: 'paragraph',
+        title: 'Source (git / print)',
+        body: 'research/2026-08-01/neurosymbolic-ai-synthesis.md · paper catalog research/2026-08-01/raw/neurosymbolic-paper-catalog.md · landscape research/2026-07-31/landscape-and-product-strategy.md · Ghost Growth engineer brief docs/plans/ghost-growth-technical-build-plan.md §5. Imported from archived service-ghost PR #1 (bc-bedaafeb).',
+      },
+    ],
+  },
 ]
 
 export function getHandout(slug: string): Handout | undefined {
