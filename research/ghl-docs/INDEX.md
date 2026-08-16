@@ -1,6 +1,6 @@
 # HighLevel docs brain
 
-_Generated 2026-08-16 09:55 UTC_
+_Generated 2026-08-16 09:56 UTC_
 
 Curated scrapes of HighLevel help + Marketplace API docs for Service Ghost agents.
 Operator cheat sheet: [`docs/GHL-API.md`](../../docs/GHL-API.md).
@@ -10,10 +10,10 @@ Operator cheat sheet: [`docs/GHL-API.md`](../../docs/GHL-API.md).
 | Source | Mapped URLs | Scraped OK | Notes |
 |--------|-------------|------------|-------|
 | Marketplace API (`marketplace.gohighlevel.com/docs`) | 535 | 225 | Prefer non-versioned OpenAPI pages |
-| Help portal priority | 750 (of 3987 articles) | 359 | Full help site exceeds Firecrawl credits; priority set first |
-| **Total** | — | **584** OK / 0 fail | See `MANIFEST.json` |
+| Help portal priority | 750 (of 3987 articles) | 365 | Full help site exceeds Firecrawl credits; priority set first |
+| **Total** | — | **590** OK / 0 fail | See `MANIFEST.json` |
 
-On-disk markdown pages (excl. INDEX): **585**
+On-disk markdown pages (excl. INDEX): **591**
 
 ## Critical pages present
 
@@ -52,11 +52,11 @@ On-disk markdown pages (excl. INDEX): **585**
 - `help/support/solutions/articles/155000006913-map-quiz-results-directly-to-crm-custom-fields.md`
 - `help/support/solutions/articles/155000007392-workflow-action-generate-marketing-audit-report.md`
 - `help/support/solutions/articles/155000007528-use-kanban-view-in-opportunities.md`
+- `help/support/solutions/articles/155000007734-smart-lists-in-opportunities.md`
 - `help/support/solutions/articles/155000007739-how-to-customize-pipeline-stage-colors-in-opportunities.md`
 - `help/support/solutions/articles/155000007889-payments-tab-in-contacts-and-opportunities-on-mobile.md`
 - `help/support/solutions/articles/155000008030-how-to-use-custom-fields.md`
 - `help/support/solutions/articles/155000008031-how-to-use-custom-fields.md`
-- `help/support/solutions/articles/155000008080-reordering-pipelines-in-opportunities.md`
 
 ## Layout
 

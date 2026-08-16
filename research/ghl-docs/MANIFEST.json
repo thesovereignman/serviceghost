@@ -3502,5 +3502,41 @@
     "ok": true,
     "section": "help",
     "path": "research/ghl-docs/help/support/solutions/articles/155000008080-reordering-pipelines-in-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008008-smart-lists-in-companies",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008008-smart-lists-in-companies.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007734-smart-lists-in-opportunities",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007734-smart-lists-in-opportunities.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006523-how-to-manage-pipeline-permissions",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006523-how-to-manage-pipeline-permissions.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006186-business-profile-settings-business-physical-address",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006186-business-profile-settings-business-physical-address.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005894-how-to-duplicate-a-calendar",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005894-how-to-duplicate-a-calendar.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000005704-communities-how-to-use-group-filter-in-smartlist",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000005704-communities-how-to-use-group-filter-in-smartlist.md"
   }
 ]
