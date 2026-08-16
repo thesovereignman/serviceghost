@@ -1,6 +1,6 @@
 # HighLevel docs brain
 
-_Generated 2026-08-16 09:27 UTC_
+_Generated 2026-08-16 09:35 UTC_
 
 Curated scrapes of HighLevel help + Marketplace API docs for Service Ghost agents.
 Operator cheat sheet: [`docs/GHL-API.md`](../../docs/GHL-API.md).
@@ -10,10 +10,10 @@ Operator cheat sheet: [`docs/GHL-API.md`](../../docs/GHL-API.md).
 | Source | Mapped URLs | Scraped OK | Notes |
 |--------|-------------|------------|-------|
 | Marketplace API (`marketplace.gohighlevel.com/docs`) | 535 | 225 | Prefer non-versioned OpenAPI pages |
-| Help portal priority | 750 (of 3987 articles) | 199 | Full help site exceeds Firecrawl credits; priority set first |
-| **Total** | — | **424** OK / 0 fail | See `MANIFEST.json` |
+| Help portal priority | 750 (of 3987 articles) | 243 | Full help site exceeds Firecrawl credits; priority set first |
+| **Total** | — | **468** OK / 0 fail | See `MANIFEST.json` |
 
-On-disk markdown pages (excl. INDEX): **425**
+On-disk markdown pages (excl. INDEX): **469**
 
 ## Critical pages present
 
@@ -26,6 +26,7 @@ On-disk markdown pages (excl. INDEX): **425**
 - `help/support/solutions/articles/155000002273-how-to-decouple-owners-for-contacts-and-opportunities.md`
 - `help/support/solutions/articles/155000002517-importing-opportunities-using-a-csv-file.md`
 - `help/support/solutions/articles/155000003097-bulk-edit-opportunities.md`
+- `help/support/solutions/articles/155000003440-multiple-opportunities-toggle-in-workflows.md`
 - `help/support/solutions/articles/155000003905-importing-contacts-and-opportunities-via-csv.md`
 - `help/support/solutions/articles/155000004052-how-to-integrate-woocommerce-with-e-commerce-stores.md`
 - `help/support/solutions/articles/155000004356-adding-custom-fields-in-the-chat-widget-contact-form.md`
@@ -46,6 +47,7 @@ On-disk markdown pages (excl. INDEX): **425**
 - `help/support/solutions/articles/155000008031-how-to-use-custom-fields.md`
 - `help/support/solutions/articles/155000008391-highlevel-mcp-for-anthropic-increased-scopes.md`
 - `help/support/solutions/articles/155000008427-conditional-custom-fields-for-opportunities.md`
+- `help/support/solutions/articles/48000982199-editing-opportunities-status.md`
 - `help/support/solutions/articles/48001152117-dashboard-opportunities-pipeline-value-conversion-rate-funnel-stages-distribution.md`
 - `help/support/solutions/articles/48001161579-how-to-use-custom-fields.md`
 - `help/support/solutions/articles/48001204027-how-do-i-migrate-my-agency-and-sub-account-over-to-lc-phone-.md`
@@ -55,8 +57,6 @@ On-disk markdown pages (excl. INDEX): **425**
 - `marketplace/docs/Authorization/TargetUserSubAccount.md`
 - `marketplace/docs/ghl/contacts/add-tags.md`
 - `marketplace/docs/ghl/contacts/create-contact.md`
-- `marketplace/docs/ghl/contacts/search-contacts.md`
-- `marketplace/docs/ghl/contacts/upsert-contact.md`
 
 ## Layout
 

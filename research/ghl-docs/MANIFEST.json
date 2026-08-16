@@ -2548,5 +2548,263 @@
     "ok": true,
     "section": "help",
     "path": "research/ghl-docs/help/support/solutions/articles/155000003496-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003426,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003426-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003425,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003425-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003424-workflow-actions-modify-contact-engagement-score",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003424-workflow-actions-modify-contact-engagement-score.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003424,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003424-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003423-workflow-actions-delete-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003423-workflow-actions-delete-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003423,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003423-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003270-workflow-action-dnd-contact",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003270-workflow-action-dnd-contact.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002688-workflow-action-update-contact-field",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002688-workflow-action-update-contact-field.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002685",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002685.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002486-workflow-trigger-contact-created",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002486-workflow-trigger-contact-created.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002477-workflow-trigger-contact-changed",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002477-workflow-trigger-contact-changed.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002477",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002477.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002470-workflow-action-wait",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002470-workflow-action-wait.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002445-introduction-to-workflows-and-automations",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002445-introduction-to-workflows-and-automations.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002044-how-to-automatically-assign-users-to-leads-in-workflows",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002044-how-to-automatically-assign-users-to-leads-in-workflows.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002027-page-view-triggers-for-funnels-and-websites",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002027-page-view-triggers-for-funnels-and-websites.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000002027,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000002027-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001222121-overview-of-conversation-filters",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001222121-overview-of-conversation-filters.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001222121-how-to-accept-payments",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001222121-how-to-accept-payments.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008013-how-to-bulk-edit-calendar-availability-for-multiple-team-members",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008013-how-to-bulk-edit-calendar-availability-for-multiple-team-members.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000007963-what-is-ask-ai-memory-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000007963-what-is-ask-ai-memory-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006610-getting-started-with-the-conversations-tab",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006610-getting-started-with-the-conversations-tab.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006610",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006610.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004091-workflow-action-custom-webhook",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004091-workflow-action-custom-webhook.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001157632-step-by-step-guide-to-facebook-integration-in-highlevel",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001157632-step-by-step-guide-to-facebook-integration-in-highlevel.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48001157632,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48001157632-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/48000982199-editing-opportunities-status",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/48000982199-editing-opportunities-status.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008300-opportunity-score-for-meta-campaigns",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008300-opportunity-score-for-meta-campaigns.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000008180-how-to-use-opportunity-score-in-ad-manager",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000008180-how-to-use-opportunity-score-in-ad-manager.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000006670-email-campaign-agent-beta-",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000006670-email-campaign-agent-beta-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004757-workflow-action-remove-followers-from-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004757-workflow-action-remove-followers-from-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004756-workflow-action-add-follower-s-to-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004756-workflow-action-add-follower-s-to-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004755-workflow-action-remove-owner-from-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004755-workflow-action-remove-owner-from-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004752-workflow-action-create-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004752-workflow-action-create-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004561-workflow-action-find-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004561-workflow-action-find-opportunity.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000004039,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000004039-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003974-workflows-advanced-filters-smart-list",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003974-workflows-advanced-filters-smart-list.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003974,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003974-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003897-creating-and-editing-custom-objects",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003897-creating-and-editing-custom-objects.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003499-workflow-trigger-opportunity-created",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003499-workflow-trigger-opportunity-created.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003499,",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003499-.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003440-multiple-opportunities-toggle-in-workflows",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003440-multiple-opportunities-toggle-in-workflows.md"
+  },
+  {
+    "url": "https://help.gohighlevel.com/support/solutions/articles/155000003365-workflow-action-remove-opportunity",
+    "ok": true,
+    "section": "help",
+    "path": "research/ghl-docs/help/support/solutions/articles/155000003365-workflow-action-remove-opportunity.md"
   }
 ]
