@@ -1,0 +1,20 @@
+{
+  "source": "https://okara.ai/sitemap.xml",
+  "discovered": 433,
+  "successful": 433,
+  "failed": 0,
+  "crawled_at": "2026-08-11T07:49:50.426Z",
+  "sections": {
+    "home": 1,
+    "pricing": 1,
+    "agency": 1,
+    "agents": 9,
+    "marketing_automation": 27,
+    "skills": 80,
+    "prompts": 16,
+    "blog": 247,
+    "docs": 43,
+    "tools": 1,
+    "legal": 6
+  }
+}

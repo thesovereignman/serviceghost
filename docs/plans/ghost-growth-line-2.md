@@ -53,7 +53,7 @@ Detached ladder. Names provisional.
 
 ---
 
-## Delivery framework (borrow Turbine, keep SG ops DNA)
+## Delivery framework (borrow Turbine + Okara OS, keep SG ops DNA)
 
 1. **Learn brand** — site, trucks, before/after jobs, voice (partner/foundation DNA)  
 2. **Plan week** — channels that fit trades (GBP posts, Meta, short vertical; skip vanity)  
@@ -62,6 +62,30 @@ Detached ladder. Names provisional.
 5. **Learn** — back winners; kill losers  
 
 **Assess → Optimize → Automate** still applies: fix offer/CTA clarity before automating a content firehose.
+
+### Client foundation docs (from Okara OS — adapt, don’t copy UX)
+
+For every Growth client, keep five persistent docs (same benefit as Okara’s shared source of truth):
+
+1. Product and business context  
+2. ICP, market, and competitor map  
+3. Positioning, offer, and messaging  
+4. Brand voice and proof library  
+5. Growth strategy, channel plan, and KPI definitions  
+
+Every asset carries metadata: audience, funnel stage, intent, evidence, CTA, owner, approval status, publish date, KPI. Report **qualified demand / conversion**, not post count.
+
+### Okara-weighted future items (Line 2 only)
+
+| Weight | Item | Notes |
+|--------|------|-------|
+| **P1** | Map foundation docs + approval cadence into delivery SOP | Before scaling retainers |
+| **P1** | Path B check: Okara agency workspace vs in-house / Turbine-class tool | Margin + brand control; founder decision |
+| **P2** | Optional GEO / AI-search slice inside Growth Snapshot | No citation guarantees; methodology > magic |
+| **P2** | Public methodology pages (few, deep) on ghostgrowth | Not Job Capture primary nav |
+| **Park** | Okara $99 price anchor; horizontal vertical farm; unreviewed community spam | Explicit non-goals |
+
+Full weights: `docs/research/okara-competitive-2026-08.md` · plan: `docs/plans/competitive-research-plan.md`
 
 ---
 
@@ -126,5 +150,7 @@ LINE 2:       Warm / meetup / post-install / inbound creative → Growth Snapsho
 ## Related
 
 - Turbine research: `docs/research/heyturbine-competitive-2026-08.md`  
+- Okara research: `docs/research/okara-competitive-2026-08.md` · package `research/okara/`  
+- Competitive plan: `docs/plans/competitive-research-plan.md`  
 - Primary canon: `docs/SERVICE-GHOST-HANDOFF.md`  
 - P0 plan: `docs/plans/service-ghost-build-plan.md`  

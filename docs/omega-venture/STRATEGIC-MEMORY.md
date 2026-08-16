@@ -1,7 +1,7 @@
 # Service Ghost — Persistent strategic memory layer
 
 **Status:** CANON (operator instruction)  
-**Updated:** 2026-08-04  
+**Updated:** 2026-08-11  
 
 The strategic memory layer is built to hold **multiple focuses at once**. Agents must not collapse the business into a single SKU or discard secondary lines as “noise.” Track each focus with status, priority, and fence — then execute the active P0 without erasing the others.
 
@@ -32,7 +32,7 @@ The strategic memory layer is built to hold **multiple focuses at once**. Agents
 | `hub-code` | Hub→GHL sync, Scorecard PDF, dial logger | Deferred | P3 | build plan P3 |
 | `ops-analytics` | MotherDuck | Deferred | P4 | build plan P4 |
 | `site-p2` | serviceghost.ai marketing site | **PLANNED** (after P0 cash) | P2 | `docs/plans/sg-marketing-site-plan.md` |
-| `competitive` | Turbine, Heyfield, Owner.com (site IA/messaging), fences | Living research | Reference | `docs/research/` |
+| `competitive` | Turbine, Okara, Heyfield, Owner.com (site IA/messaging), fences | Living research | Reference | `docs/research/` · plan `docs/plans/competitive-research-plan.md` |
 
 ---
 
@@ -45,7 +45,7 @@ Venture Vision            8. Service Ghost/00_Vision/ + HOT docs/SERVICE-GHOST-H
         ↓ session rollup
 SESSION_MEMORY            00_Vision/SESSION_MEMORY.md + docs/omega-venture/SESSION_MEMORY.md
         ↓ focus plans
-plans/ + research/        ghost-growth-line-2, warm-pipeline, build-plan, heyturbine-*, …
+plans/ + research/        ghost-growth-line-2, warm-pipeline, build-plan, heyturbine-*, okara-*, …
         ↓ optional
 SuperMemory / external    when MCP connected — sync from this registry, don’t replace it
 ```
