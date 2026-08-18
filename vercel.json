@@ -37,7 +37,9 @@
     { "source": "/customers", "destination": "/", "permanent": true },
     { "source": "/manifesto", "destination": "/", "permanent": true },
     { "source": "/redesign", "destination": "/", "permanent": true },
-    { "source": "/dealone", "destination": "/", "permanent": true }
+    { "source": "/dealone", "destination": "/", "permanent": true },
+    { "source": "/watch", "destination": "/before-the-call", "permanent": true },
+    { "source": "/precall", "destination": "/before-the-call", "permanent": true }
   ],
   "crons": [
     {

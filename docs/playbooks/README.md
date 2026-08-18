@@ -60,4 +60,5 @@ Do **not** put vendor / agency branding on client-facing or team docs. Service G
 - Offers / ICP: [`docs/SERVICE-GHOST-HANDOFF.md`](../SERVICE-GHOST-HANDOFF.md)  
 - Sales CRM: **GHL sales location** · Client OS: **client GHL** — [`docs/ATTIO.md`](../ATTIO.md)  
 - Ghost Agent stack: **Vapi + client GHL** — [`docs/plans/ghost-agent-voice-portal.md`](../plans/ghost-agent-voice-portal.md)  
-- Full SDR archive: [`docs/sdr/`](../sdr/)
+- Full SDR archive: [`docs/sdr/`](../sdr/)  
+- Pre–Launch Call letter (VSL + SMS): [`LAUNCH-CALL-LETTER.md`](./LAUNCH-CALL-LETTER.md) · live: https://serviceghost.ai/before-the-call

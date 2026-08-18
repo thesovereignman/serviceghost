@@ -44,7 +44,7 @@ Daily floor: **80 dials** or until list block empty.
 3. Disposition + 1-line note every time (**GHL sales** / dialer as instructed).  
 4. Connect: opener → 2 pain questions → one-breath pitch → **ask for Launch Call**.  
 5. Book live: https://cal.com/coolestcompanyever/service-ghost  
-6. SMS/email confirm + day-before and 1-hour reminders.  
+6. SMS/email confirm + **before-the-call letter** (https://serviceghost.ai/watch) + day-before and 1-hour reminders.  See [`LAUNCH-CALL-LETTER.md`](./LAUNCH-CALL-LETTER.md).  
 7. Dump VOC phrases to **Benjamin** end of block.
 
 **Windows (prospect local):** often 7:30–9:00a and 4:00–6:00p for trades.
@@ -103,8 +103,8 @@ Scorecard: https://serviceghost.ai/scorecard
 - [ ] Trade + city  
 - [ ] Cal invite sent  
 - [ ] They said they can make the time  
-- [ ] SMS confirm with Cal link  
-- [ ] Note: site pain / phone pain / both  
+- [ ] SMS confirm with Cal link **and** the letter: https://serviceghost.ai/watch  
+- [ ] Note: site pain / phone pain / both   
 
 ---
 

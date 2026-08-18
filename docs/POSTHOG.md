@@ -16,6 +16,7 @@ SDK is mounted in root layout via `AnalyticsProviders` → pageviews on all rout
 | `checkout_cta_click` | `/checkout` Stripe button | Live |
 | `checkout_paid` | Stripe webhook | TODO |
 | `vsl_play` / `vsl_cta_reveal` / `vsl_cta_click` | `/vsl` | Live |
+| `precall_vsl_play` | `/before-the-call` | Live when film URL is set |
 
 Deliberately off (handoff): session replay, heatmaps, scroll-depth ad cookies — client init sets `disable_session_recording` + `enable_heatmaps: false`.
 
