@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { graphSchema, organizationSchema, websiteSchema } from "@/lib/seo/jsonld";
 import { defaultOgImages } from "@/lib/seo/metadata";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo/site";
+import { TWITTER_HANDLE } from "@/lib/marketing/social";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -56,6 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: TWITTER_HANDLE,
     images: [absoluteUrl("/twitter-image")],
   },
   alternates: {

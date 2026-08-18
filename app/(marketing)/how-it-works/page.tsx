@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { WorksWithNote } from '@/components/marketing/works-with-note'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { HOW_IT_WORKS_FAQS } from '@/lib/seo/faqs'
@@ -33,7 +34,7 @@ const STEPS = [
   {
     n: '03',
     title: 'Go live in 72 business hours',
-    body: 'We install a proven capture snapshot into your GoHighLevel. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
+    body: 'We install a proven capture site, wired to your CRM and calendar. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
   },
   {
     n: '04',
@@ -76,8 +77,8 @@ export default function HowItWorksPage() {
           How does Service Ghost work?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost is DFY job capture for money trades: diagnose the leak, install a live capture site in
-          your GHL within 72 business hours, then put a Ghost on the phones so missed calls become booked jobs.
+          Service Ghost is DFY job capture for money trades: diagnose the leak, install a live capture site
+          within 72 business hours, then put a Ghost on the phones so missed calls become booked jobs.
         </p>
       </section>
 
@@ -114,6 +115,10 @@ export default function HowItWorksPage() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className="sg-pad" style={{ paddingTop: 40, paddingBottom: 8 }}>
+        <WorksWithNote />
       </section>
 
       <FaqSection items={HOW_IT_WORKS_FAQS} heading="Straight answers" />

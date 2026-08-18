@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { WorksWithNote } from '@/components/marketing/works-with-note'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { JOB_CAPTURE_FAQS } from '@/lib/seo/faqs'
@@ -16,12 +17,12 @@ import {
 export const metadata = pageMetadata({
   title: 'Job Capture Launch',
   description:
-    'Job Capture Launch $4,997 — live lead-capture site in your GHL plus Ghost on the phones in 72 business hours for roofing, HVAC, plumbing, and electrical.',
+    'Job Capture Launch $4,997 — live lead-capture site plus Ghost on the phones in 72 business hours for roofing, HVAC, plumbing, and electrical.',
   path: '/job-capture',
 })
 
 const INCLUDED = [
-  'Live GHL capture site ≤72 business hours',
+  'Live capture site ≤72 business hours',
   'Mobile-first forms → CRM · calendar-ready',
   'Missed-call / after-hours path',
   'Estimate follow-up that books',
@@ -37,13 +38,13 @@ const jsonLd = graphSchema(
   serviceSchema({
     name: 'Job Capture Launch',
     description:
-      'Live lead-capture site in your GoHighLevel plus Ghost phone coverage and month 1 — for roofing, HVAC, plumbing, and electrical.',
+      'Live lead-capture site plus Ghost phone coverage and month 1 — for roofing, HVAC, plumbing, and electrical.',
     url: '/job-capture',
     offers: [
       {
         name: 'Job Capture Launch',
         description:
-          'Live lead-capture site in your GHL + Ghost on the phones + month 1. Live in 72 business hours.',
+          'Live lead-capture site + Ghost on the phones + month 1. Live in 72 business hours.',
         price: '4997',
         url: '/job-capture',
       },
@@ -77,9 +78,8 @@ export default function JobCapturePage() {
           What is Job Capture?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          Job Capture is Service Ghost&apos;s flagship for money trades: a mobile-first lead-capture site in{' '}
-          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>your</strong> GoHighLevel plus a Ghost on
-          missed and after-hours calls — so jobs book while owners stay on the tools. One payment:{' '}
+          Job Capture is Service Ghost&apos;s flagship for money trades: a mobile-first lead-capture site plus a
+          Ghost on missed and after-hours calls — so jobs book while owners stay on the tools. One payment:{' '}
           <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>$4,997</strong>. Live in 72 business hours.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
@@ -110,9 +110,12 @@ export default function JobCapturePage() {
             site <em>and</em> uncovered phones.
           </p>
           <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
-            Not an SEO agency, not a seat-fee SaaS, not a chatbot widget. You own the GHL; we install capture and
-            phone coverage.
+            Not an SEO agency, not a seat-fee SaaS, not a chatbot widget. You own the CRM and calendar; we
+            install capture and phone coverage.
           </p>
+          <div style={{ marginTop: 20 }}>
+            <WorksWithNote />
+          </div>
           <p style={{ marginTop: 24, fontSize: 14 }}>
             <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>
               See how it works →

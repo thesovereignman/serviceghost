@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
+import { SocialLinks } from '@/components/marketing/social-links'
 import { ContactForm } from '@/components/marketing/contact-form'
 import { pageMetadata } from '@/lib/seo/metadata'
 
@@ -33,6 +34,7 @@ export default function ContactPage() {
             </Link>
             .
           </p>
+          <SocialLinks variant="footer" />
         </div>
         <div className="sg-pad" style={{ paddingTop: 64, paddingBottom: 64, background: 'var(--sg-raised)' }}>
           <ContactForm />

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { WorksWithNote } from '@/components/marketing/works-with-note'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { PRICING_FAQS } from '@/lib/seo/faqs'
@@ -156,12 +157,12 @@ export default function PricingPage() {
             one payment · ≤72 business hours
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
-            Live lead-capture site in your GHL + Ghost on the phones + month 1. The default close when the site
+            Live lead-capture site + Ghost on the phones + month 1. The default close when the site
             is the leak.
           </p>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, opacity: 0.85, marginBottom: 24, flex: 1 }}>
             {[
-              'Live GHL capture site ≤72h',
+              'Live capture site ≤72h',
               'Forms → CRM · calendar-ready',
               'Missed-call / after-hours path',
               'Estimate follow-up that books',
@@ -217,7 +218,7 @@ export default function PricingPage() {
           </p>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, color: 'var(--sg-muted)', marginBottom: 24, flex: 1 }}>
             {[
-              'Live GHL capture site ≤72h',
+              'Live capture site ≤72h',
               'Mobile-first · forms to CRM',
               'Calendar-ready booking path',
               'No Ghost Agent included',
@@ -368,6 +369,9 @@ export default function PricingPage() {
             We install capture + phone coverage — not a content retainer. If you need a creative agency, say so
             and we&apos;ll tell you honestly.
           </p>
+          <div style={{ marginTop: 20 }}>
+            <WorksWithNote />
+          </div>
         </div>
       </section>
 

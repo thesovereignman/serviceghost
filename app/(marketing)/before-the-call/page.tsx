@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { FooterLanding } from '@/components/marketing/footer'
+import { SocialLinks } from '@/components/marketing/social-links'
 import { PrecallPlayer } from '@/components/marketing/precall-player'
 import { CheckoutStripeButton } from '@/components/marketing/checkout-stripe-button'
 import { pageMetadata } from '@/lib/seo/metadata'
@@ -20,7 +21,7 @@ const OFFERS = [
     name: 'Job Capture Launch',
     price: '$4,997',
     note: 'Most shops · one payment',
-    body: 'Live lead-capture site in your GoHighLevel in ≤72 business hours, Ghost on the phones, month 1 included.',
+    body: 'Live lead-capture site in ≤72 business hours, Ghost on the phones, month 1 included.',
   },
   {
     name: 'Website Launch',
@@ -49,20 +50,23 @@ export default function BeforeTheCallPage() {
           <GhostMark size={22} />
           <span className="sg-wordmark">Service Ghost</span>
         </Link>
-        <span
-          style={{
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 11,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: 'var(--sg-muted)',
-            textAlign: 'right',
-            maxWidth: '18ch',
-            lineHeight: 1.35,
-          }}
-        >
-          For your Launch Call
-        </span>
+        <div className="sg-header-end">
+          <SocialLinks variant="nav" />
+          <span
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 11,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              color: 'var(--sg-muted)',
+              textAlign: 'right',
+              maxWidth: '18ch',
+              lineHeight: 1.35,
+            }}
+          >
+            For your Launch Call
+          </span>
+        </div>
       </header>
 
       <main id="content">
@@ -170,7 +174,8 @@ export default function BeforeTheCallPage() {
           </div>
           <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--sg-muted)', margin: '8px 0 24px' }}>
             Default for a weak site or both leaks: Job Capture Launch. 50% deposit starts the clock. You own
-            the GoHighLevel account. Max 4 installs a week — real, not a countdown timer.
+            the CRM and calendar. We integrate with GoHighLevel and ServiceTitan. Max 4 installs a week — real,
+            not a countdown timer.
           </p>
         </section>
 
@@ -191,13 +196,13 @@ export default function BeforeTheCallPage() {
             <p>
               Service Ghost is for roofing, HVAC, plumbing, and electrical shops. You make money on the tools.
               You lose money when a lead calls and nobody answers, or the website is dead on a phone. Agencies
-              take months. Chat widgets don&apos;t pick up the phone. GoHighLevel by itself is a login without
-              a recipe.
+              take months. Chat widgets don&apos;t pick up the phone. A CRM login by itself is not a recipe.
             </p>
             <p>
-              We clone a done snapshot into <strong>your</strong> GoHighLevel, brand it, get a job-capture site
-              live in about 72 business hours, and put a Ghost on missed calls so jobs book while you stay on
-              the job. You own the account. We don&apos;t hostage it.
+              We get a job-capture site live in about 72 business hours, wired to the CRM and calendar you
+              already run, and put a Ghost on missed calls so jobs book while you stay on the job. We integrate
+              with <strong>GoHighLevel</strong> and <strong>ServiceTitan</strong>. You own the accounts. We
+              don&apos;t hostage them.
             </p>
             <p>
               Most owners do Job Capture Launch at four thousand nine hundred ninety-seven — site, Ghost, first

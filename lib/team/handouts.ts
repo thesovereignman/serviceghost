@@ -86,7 +86,7 @@ export const HANDOUTS: Handout[] = [
         type: 'callout',
         tone: 'success',
         title: 'Memorize',
-        body: 'Phones covered + live job-capture site in ~72 business hours on their GoHighLevel — missed calls become booked jobs while the owner stays on the tools. Default path: Job Capture Launch $4,997. Capacity 4 installs/week. ICP: roof / HVAC / plumb / elec owner-ops.',
+        body: 'Phones covered + live job-capture site in ~72 business hours — missed calls become booked jobs while the owner stays on the tools. Default path: Job Capture Launch $4,997. Capacity 4 installs/week. ICP: roof / HVAC / plumb / elec owner-ops. Do not say GHL / GoHighLevel on cold unless they say it first.',
       },
       {
         type: 'stats',
@@ -119,7 +119,7 @@ export const HANDOUTS: Handout[] = [
       {
         type: 'script',
         title: 'Pitch → book',
-        body: '“We get you phones covered and a live job-capture site in about 72 business hours — installs on your GoHighLevel, AI on missed calls that books into your calendar. That’s our Job Capture setup. Next step is a short Launch Call — 15 minutes. I’ve got [slot A] or [slot B] — which is better?”',
+        body: '“We get you phones covered and a live job-capture site in about 72 business hours — AI on missed calls that books into your calendar. That’s our Job Capture setup. Next step is a short Launch Call — 15 minutes. I’ve got [slot A] or [slot B] — which is better?”',
       },
       {
         type: 'script',
@@ -134,8 +134,8 @@ export const HANDOUTS: Handout[] = [
           ['Have an agency', '72-hour lead-capture map — keep them for brand. Launch Call.'],
           ['AI chatbots suck', 'Agree on toys. This answers the phone and books the calendar.'],
           ['Too expensive', 'One recovered job often covers it. Site-only ~$2k. Launch Call math.'],
-          ['Tried GHL', 'Login ≠ install. We clone a done snapshot into your account.'],
-          ['Own our setup?', 'No — lives in your GoHighLevel. You own it.'],
+          ['Tried GHL', 'Login ≠ install. We wire capture + phones into the CRM you already run — GoHighLevel, ServiceTitan, or whatever you use. You own it.'],
+          ['Own our setup?', 'No — it lives in your CRM and calendar. You own it. We integrate with GoHighLevel and ServiceTitan if that’s what you run.'],
           ['Email me', 'Sure + scorecard — and Launch Call [A] or [B] while I’ve got you.'],
         ],
       },

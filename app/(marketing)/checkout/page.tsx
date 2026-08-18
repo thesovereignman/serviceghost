@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { SocialLinks } from '@/components/marketing/social-links'
 import { CheckoutStripeButton } from '@/components/marketing/checkout-stripe-button'
+import { WorksWithNote } from '@/components/marketing/works-with-note'
 import { STRIPE_CHECKOUT_URL } from '@/lib/marketing/urls'
 
 export const metadata: Metadata = {
@@ -23,17 +25,20 @@ export default function CheckoutPage() {
           <GhostMark size={24} />
           <span className="sg-wordmark">Service Ghost</span>
         </Link>
-        <span
-          style={{
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 12,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            color: 'var(--sg-muted)',
-          }}
-        >
-          Secure · Stripe
-        </span>
+        <div className="sg-header-end">
+          <SocialLinks variant="nav" />
+          <span
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 12,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              color: 'var(--sg-muted)',
+            }}
+          >
+            Secure · Stripe
+          </span>
+        </div>
       </header>
 
       <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 72 }}>
@@ -90,10 +95,10 @@ export default function CheckoutPage() {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14.5, lineHeight: 1.55 }}>
               {[
-                'Live lead-capture site in your GHL ≤72 business hours',
+                'Live lead-capture site ≤72 business hours',
                 'Ghost on the phones — missed / after-hours / estimate follow-up',
                 'Month 1 Ghost Agent included',
-                'You own the GHL account',
+                'You own the CRM and calendar',
               ].map((line) => (
                 <li
                   key={line}
@@ -106,6 +111,9 @@ export default function CheckoutPage() {
                 </li>
               ))}
             </ul>
+            <div style={{ marginTop: 18 }}>
+              <WorksWithNote compact />
+            </div>
             <div
               style={{
                 display: 'flex',

@@ -54,7 +54,7 @@ const homeJsonLd = graphSchema(
   serviceSchema({
     name: 'Job Capture for money trades',
     description:
-      'Missed calls become booked jobs. Live lead-capture site in GoHighLevel plus Ghost phone coverage for roofing, HVAC, plumbing, and electrical — Tampa and San Francisco.',
+      'Missed calls become booked jobs. Live lead-capture site plus Ghost phone coverage for roofing, HVAC, plumbing, and electrical — Tampa and San Francisco.',
     url: '/',
     offers: FLAGSHIP_OFFERS,
   })
@@ -103,7 +103,7 @@ export default function HomePage() {
               margin: '0 auto 34px',
             }}
           >
-            A lead-capture site in your GHL plus a Ghost on the phones — so roofing, HVAC, plumbing, and
+            A live capture site plus a Ghost on the phones — so roofing, HVAC, plumbing, and
             electrical owners stay on the tools.
           </p>
           <div className="sg-panel" style={{ padding: 24, textAlign: 'left', maxWidth: 760, margin: '0 auto' }}>
@@ -194,7 +194,7 @@ export default function HomePage() {
               [
                 [
                   'Live capture site',
-                  'Installed in your GoHighLevel — mobile-first, forms to CRM, calendar-ready — within 72 business hours.',
+                  'Mobile-first, forms to your CRM, calendar-ready — live within 72 business hours.',
                   'Live',
                 ],
                 [
@@ -204,7 +204,7 @@ export default function HomePage() {
                 ],
                 [
                   'You own the account',
-                  "Client-owned GHL. Install + recipes + accountability — not software seats you can't leave.",
+                  "You own the CRM and calendar. Install + recipes + accountability — not software seats you can't leave.",
                   'Yours',
                 ],
               ] as const
@@ -371,7 +371,7 @@ export default function HomePage() {
                 ],
                 [
                   '“I\'ve been burned by agencies.”',
-                  "We're not a 90-day rebrand. Job Capture is a 72-hour lead-capture install into your GHL plus a booking agent path. Written timeline: live in 72 business hours or we work free until it is.",
+                  "We're not a 90-day rebrand. Job Capture is a 72-hour lead-capture install plus a booking agent path, wired to the CRM and calendar you already run. Written timeline: live in 72 business hours or we work free until it is.",
                 ],
                 [
                   '“Too expensive.”',

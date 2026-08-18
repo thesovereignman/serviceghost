@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
+import { SocialLinks } from '@/components/marketing/social-links'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -65,13 +66,14 @@ export default function AboutPage() {
             Based in Tampa and San Francisco. ICP: roofing, HVAC, plumbing, and electrical owners who lose jobs
             to missed calls and weak mobile capture.
           </p>
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0, maxWidth: '56ch' }}>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
             That&apos;s the whole company. Contact:{' '}
             <a href="mailto:hello@serviceghost.ai" style={{ color: 'var(--sg-ink)' }}>
               hello@serviceghost.ai
             </a>
             .
           </p>
+          <SocialLinks variant="footer" />
         </div>
         <div
           style={{

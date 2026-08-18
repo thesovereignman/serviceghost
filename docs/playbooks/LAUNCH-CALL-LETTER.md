@@ -26,13 +26,13 @@ So I made this letter. Watch it before we talk. Then the call can just be: do yo
 
 If you run roofing, HVAC, plumbing, or electrical, you make money on the tools. You lose it when a lead calls and you’re on a roof — or the website is dead on a phone and they bounce.
 
-Agencies take months. Chat widgets don’t pick up the phone. GoHighLevel by itself is a login with no recipe.
+Agencies take months. Chat widgets don’t pick up the phone. A CRM login by itself is not a recipe.
 
 ### 1:00 — What we do (~40s)
 
-We clone a done snapshot into **your** GoHighLevel. Brand it. Get a job-capture site live in about seventy-two business hours. Put a Ghost on missed calls so jobs book while you stay on the job.
+We get a job-capture site live in about seventy-two business hours, wired to the CRM and calendar you already run. Put a Ghost on missed calls so jobs book while you stay on the job.
 
-You own the account. We don’t hostage it. Tampa and San Francisco first — same install anywhere we take the work.
+We integrate with **GoHighLevel** and **ServiceTitan**. You own the accounts. We don’t hostage them. Tampa and San Francisco first — same install anywhere we take the work.
 
 ### 1:40 — The three numbers (~50s)
 
@@ -107,4 +107,4 @@ Service Ghost
 
 > Did you get a chance to watch the letter? … Cool. Anything unclear — or are you ready to move?
 
-If they didn’t watch: **don’t punish.** 90-second live recap (leak → 72h on their GHL → C at $4,997 / A / B) → same question. Don’t run a 15-minute pitch dump.
+If they didn’t watch: **don’t punish.** 90-second live recap (leak → 72h capture site on their CRM/calendar → we integrate with GoHighLevel and ServiceTitan → C at $4,997 / A / B) → same question. Don’t run a 15-minute pitch dump.
