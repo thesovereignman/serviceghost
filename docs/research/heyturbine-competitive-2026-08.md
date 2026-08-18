@@ -91,6 +91,7 @@ Worth tracking for Ghost Agent / phone lane (not for Turbine):
 
 | Company | Offer | vs SG |
 |---------|-------|-------|
+| **Avoca** | **Category leader — AI front office / AI CSR for PE + $3M+ ST shops.** $125M+ / $1B val (Apr 2026). Phone + nurture + CSR coach. **No DFY site.** | **Real Ghost Agent adjacent.** Fence: they are the call center; we are 72h site + Ghost for owner-ops. Research: `docs/research/avoca-competitive-2026-08.md` |
 | **Heyfield** | Trade AI receptionist; book + SMS; $49/150min, $99/400, $199/800 | Phone MRR competitor; no 72h site Grand Slam |
 | **Rosie / Dialzara / Frontdesk / Sameday** | AI answering (various) | Same lane as Heyfield — minute bundles |
 | **GHL Voice AI native** | Platform AI Employee $50–$97 + telephony | Software without install — SG sells recipe + accountability |
@@ -101,7 +102,7 @@ Worth tracking for Ghost Agent / phone lane (not for Turbine):
 ## Implications / recommendations
 
 1. **Do not add Turbine to SG dialer competitive objections** unless prospect brings up “AI marketing team / reels tool.”  
-2. **Do add Heyfield-class tools** to Ghost Agent objection card: “Answering apps cover the phone; we also fix the dead site and wire booking into *your* GHL.”  
+2. **Do add Avoca / Heyfield-class tools** to Ghost Agent objection cards. Avoca = PE / ServiceTitan call center. Heyfield = minute-bundle receptionist. SG = dead site + phones for owner-ops. See `docs/research/avoca-competitive-2026-08.md`.  
 3. **Line 2 option:** Productize a trade-specific Ghost Growth pod (post-install / warm only) — fence hard from Job Capture.  
 4. **Do not** lead TOP_300 with reels or merge Growth into the $4,997 stack as a fake bonus.  
 5. **Watch:** Turbine early-access pricing + whether they verticalize into local services.

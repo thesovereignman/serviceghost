@@ -134,6 +134,8 @@ export const HANDOUTS: Handout[] = [
           ['AI chatbots suck', 'Agree on toys. This answers the phone and books the calendar.'],
           ['Too expensive', 'One recovered job often covers it. Site-only ~$2k. Launch Call math.'],
           ['Tried GHL', 'Login ≠ install. We clone a done snapshot into your account.'],
+          ['Looking at Avoca', 'AI call center for CSR teams + ServiceTitan. We also fix the dead site. Launch Call maps the leak.'],
+          ['Already on Avoca', 'Phones covered — keep them. If the site leaks, Website Launch. Launch Call.'],
           ['Own our setup?', 'No — lives in your GoHighLevel. You own it.'],
           ['Email me', 'Sure + scorecard — and Launch Call [A] or [B] while I’ve got you.'],
         ],

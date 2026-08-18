@@ -228,6 +228,7 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 | Company Brain save / apply | `docs/omega-venture/COMPANY-BRAIN-SAVE.md` · `omega-staging/APPLY-MEMORY-TO-OMEGA.sh` |
 | Company Brain distill | `omega-staging/8. Service Ghost/04_Company-Brain/SG-STRATEGIC-SAVE-2026-08-02.md` |
 | Turbine research | `docs/research/heyturbine-competitive-2026-08.md` |
+| **Avoca research** | `docs/research/avoca-competitive-2026-08.md` |
 | **Marketing site plan (P2)** | `docs/plans/sg-marketing-site-plan.md` |
 | Owner.com site/messaging research | `docs/research/owner-com-site-messaging-2026-08.md` |
 | Product build plan | `docs/plans/service-ghost-build-plan.md` |
