@@ -13,6 +13,7 @@ Canon: [`SERVICE-GHOST-HANDOFF.md`](SERVICE-GHOST-HANDOFF.md) · build plan P0 �
 | 5 | **Scorecard / Assessment** | Free 1-pager deliverable + `/assessment` form | Public `/assessment` (+ `/scorecard`); rubric [`SCORECARD-RUBRIC.md`](SCORECARD-RUBRIC.md) |
 | 6 | **Warm-10** | 10 Assessment texts sent | Pack ready → [`WARM-10.md`](WARM-10.md) (you send 1:1) |
 | 7 | **SCORECARD content** | YouTube/reels CTA → `/scorecard` | Film pack ready → [`CONTENT-SCORECARD-GTM.md`](CONTENT-SCORECARD-GTM.md) |
+| 8 | **Canonical domain guard** | `serviceghost.co` / `www.*` always 308 to `https://serviceghost.ai` | CI: `.github/workflows/domain-canonical-guard.yml` · runbook: [`VERCEL-CUTOVER.md`](VERCEL-CUTOVER.md) |
 
 **Exit:** ≥1 paid Job Capture / Website Launch deposit + install clock started.
 
