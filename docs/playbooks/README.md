@@ -31,6 +31,7 @@ Markdown below is printable/source. Pages use flat paper (no wool) for readabili
 |---------------|-----------------|-----------|
 | **Benjamin** (BPO / accountability) | [SDR-LEAD-BENJAMIN.md](./SDR-LEAD-BENJAMIN.md) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) (issue to Jeth) |
 | **Jeth** (SDR) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) | — |
+| **Jason** (Day 0 with Jeth) | [JETH-DAY0-CEO.md](./JETH-DAY0-CEO.md) | Packet: [`docs/sdr/ONBOARDING-PACKET.md`](../sdr/ONBOARDING-PACKET.md) · founder prep: [`docs/sdr/FOUNDER-PREP.md`](../sdr/FOUNDER-PREP.md) |
 | **Shadin** (fulfillment / ops lead) | [FULFILLMENT-LEAD-SHADIN.md](./FULFILLMENT-LEAD-SHADIN.md) | Both specialist sheets below |
 | GHL specialist (Shadin’s team) | [FULFILLMENT-GHL-EXPERT.md](./FULFILLMENT-GHL-EXPERT.md) | Snapshot runbook link inside |
 | AI operator (Shadin’s team) | [FULFILLMENT-AI-OPERATOR.md](./FULFILLMENT-AI-OPERATOR.md) | Voice plan link inside |
