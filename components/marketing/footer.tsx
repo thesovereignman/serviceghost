@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { GhostMark } from './ghost-mark'
+import { SocialLinks } from './social-links'
 
 const FOOTER_LINKS = [
   { href: '/how-it-works', label: 'How it works' },
@@ -17,8 +18,9 @@ export function FooterLanding() {
     <footer className="sg-footer-landing" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 14 }}>
       <span className="sg-footer-landing-left">
         <GhostMark size={15} solid />
-        <span>Your GHL. Your data. Tampa &amp; San Francisco.</span>
+        <span>You own the accounts. You keep the data. Tampa &amp; San Francisco.</span>
       </span>
+      <SocialLinks variant="footer" />
       <nav
         style={{
           display: 'flex',
@@ -45,7 +47,7 @@ export function FooterLanding() {
 /** Simple site footer (Aug Pricing / Assessment). */
 export function FooterSite({ tagline = 'Automated, human-reviewed, back within a day.' }: { tagline?: string }) {
   return (
-    <footer className="sg-footer-site" style={{ flexWrap: 'wrap', gap: 16 }}>
+    <footer className="sg-footer-site" style={{ flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
       <span>Service Ghost</span>
       <nav
         style={{
@@ -65,6 +67,7 @@ export function FooterSite({ tagline = 'Automated, human-reviewed, back within a
           </Link>
         ))}
       </nav>
+      <SocialLinks variant="footer" />
       <span>{tagline}</span>
     </footer>
   )

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { FooterLanding } from '@/components/marketing/footer'
+import { SocialLinks } from '@/components/marketing/social-links'
 import { VslPlayer } from '@/components/marketing/vsl-player'
 import { pageMetadata } from '@/lib/seo/metadata'
 
@@ -29,17 +30,20 @@ export default function VslPage() {
           <GhostMark size={22} />
           <span className="sg-wordmark">Service Ghost</span>
         </Link>
-        <span
-          style={{
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 11,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            opacity: 0.7,
-          }}
-        >
-          A film · 07:12
-        </span>
+        <div className="sg-header-end">
+          <SocialLinks variant="nav" />
+          <span
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 11,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              opacity: 0.7,
+            }}
+          >
+            A film · 07:12
+          </span>
+        </div>
       </header>
 
       <section

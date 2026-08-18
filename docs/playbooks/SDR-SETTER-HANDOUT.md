@@ -1,7 +1,7 @@
 # SDR handout — Jeth (Service Ghost)
 
 **Your job:** Cold dial money-trade owners → book a **15–20 min Launch Call** with Jason.  
-**You do not:** Close, discount, run Assessments, install GHL, or publish ads.  
+**You do not:** Close, discount, run Assessments, install software, or publish ads.  
 **BPO / accountability:** **Benjamin** (owns the VA BPO staffing you; Jason’s inside man on SDR delivery)  
 **Founder:** Jason closes and owns warm Assessments  
 
@@ -13,7 +13,7 @@ Read this once. Live it every dial block.
 
 **Service Ghost** gets local money trades (roof, HVAC, plumb, elec) **phones covered and a live job-capture site in ~72 business hours** — so missed calls become booked jobs while the owner stays on the tools.
 
-- Install lives in **their GoHighLevel** — they own it.  
+- Lives in **their CRM and calendar** — they own it. We integrate with GoHighLevel and ServiceTitan if that’s what they run — **only if they ask, or on the Launch Call.** Do not say “GHL” on a cold connect.  
 - Not SEO. Not a big agency retainer. Not a chatbot toy.  
 - Attraction: free **Job Leak Scorecard** (never say “audit”).  
 - Default Launch Call path: **Job Capture Launch — $4,997**.  
@@ -44,7 +44,7 @@ Daily floor: **80 dials** or until list block empty.
 3. Disposition + 1-line note every time (**GHL sales** / dialer as instructed).  
 4. Connect: opener → 2 pain questions → one-breath pitch → **ask for Launch Call**.  
 5. Book live: https://cal.com/coolestcompanyever/service-ghost  
-6. SMS/email confirm + day-before and 1-hour reminders.  
+6. SMS/email confirm + **before-the-call letter** (https://serviceghost.ai/watch) + day-before and 1-hour reminders.  See [`LAUNCH-CALL-LETTER.md`](./LAUNCH-CALL-LETTER.md).  
 7. Dump VOC phrases to **Benjamin** end of block.
 
 **Windows (prospect local):** often 7:30–9:00a and 4:00–6:00p for trades.
@@ -69,7 +69,7 @@ Gatekeeper:
 
 ### Pitch → book
 
-> “We get you phones covered and a live job-capture site in about 72 business hours — installs on your GoHighLevel, AI on missed calls that books into your calendar. That’s our Job Capture setup. Owners stay on the tools. Next step is a short Launch Call — 15 minutes — we map whether the full install fits your shop. I’ve got [Tue 7:45a] or [Wed 5:15p] — which is better?”
+> “We get you phones covered and a live job-capture site in about 72 business hours — AI on missed calls that books into your calendar. That’s our Job Capture setup. Owners stay on the tools. Next step is a short Launch Call — 15 minutes — we map whether the full install fits your shop. I’ve got [Tue 7:45a] or [Wed 5:15p] — which is better?”
 
 ### Soft bridge (hesitation)
 
@@ -91,8 +91,8 @@ Scorecard: https://serviceghost.ai/scorecard
 | “We have a guy / agency” | “Not a 90-day rebrand — 72-hour lead-capture. Keep them for brand if you want. Launch Call is just a map.” |
 | “AI chatbots suck” | “Agree on toys. This answers the phone, texts missed calls, books your calendar.” |
 | “Too expensive” | “One recovered job often covers the full install. There’s a site-only path around two thousand. Launch Call shows the math.” |
-| “We’ve tried GHL” | “Software without install is a login. We clone a done snapshot into **your** account and make it work.” |
-| “Do you own our setup?” | “No — it lives in your GoHighLevel. You own it.” |
+| “We’ve tried GHL” | “Software without install is a login. We wire capture + phones into the CRM you already run — GoHighLevel, ServiceTitan, or whatever you use. You own it.” |
+| “Do you own our setup?” | “No — it lives in your CRM and calendar. You own it. We integrate with GoHighLevel and ServiceTitan if that’s what you run.” |
 | “Send me an email” | “Happy to — and the scorecard. While I’ve got you: Launch Call [A] or [B]?” |
 
 ---
@@ -103,8 +103,8 @@ Scorecard: https://serviceghost.ai/scorecard
 - [ ] Trade + city  
 - [ ] Cal invite sent  
 - [ ] They said they can make the time  
-- [ ] SMS confirm with Cal link  
-- [ ] Note: site pain / phone pain / both  
+- [ ] SMS confirm with Cal link **and** the letter: https://serviceghost.ai/watch  
+- [ ] Note: site pain / phone pain / both   
 
 ---
 
@@ -112,7 +112,7 @@ Scorecard: https://serviceghost.ai/scorecard
 
 **YES:** missed calls, booked jobs, live in 72 hours, after-hours, Launch Call, Job Capture Launch, Job Leak Scorecard.  
 
-**NO:** audit (to client), Launch Stack, game-changing, 10x, “600+ SMBs,” SEO as the pitch, ads management as the pitch, fake case studies.
+**NO:** audit (to client), Launch Stack, game-changing, 10x, “600+ SMBs,” SEO as the pitch, ads management as the pitch, fake case studies, **GHL / GoHighLevel on cold** (only if they say it first, or on the Launch Call).
 
 ---
 

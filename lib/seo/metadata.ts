@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/seo/site'
+import { TWITTER_HANDLE } from '@/lib/marketing/social'
 
 /** File-based OG routes from app/opengraph-image.tsx + app/twitter-image.tsx */
 export const OG_IMAGE_PATH = '/opengraph-image'
@@ -55,6 +56,7 @@ export function pageMetadata({
     },
     twitter: {
       card: 'summary_large_image',
+      site: TWITTER_HANDLE,
       title: resolvedTitle,
       description,
       images: [absoluteUrl(TWITTER_IMAGE_PATH)],

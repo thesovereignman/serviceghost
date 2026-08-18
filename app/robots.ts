@@ -19,6 +19,9 @@ export default function robots(): MetadataRoute.Robots {
           '/team/',
           '/t/',
           '/tools/',
+          '/before-the-call',
+          '/watch',
+          '/precall',
         ],
       },
       // Allow answer-engine crawlers for citation / AEO (default: allow).

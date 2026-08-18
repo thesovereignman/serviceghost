@@ -1,3 +1,4 @@
+import { SOCIAL_URLS } from '@/lib/marketing/social'
 import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/seo/site'
 
 type FaqItem = { question: string; answer: string }
@@ -18,7 +19,8 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: absoluteUrl('/brand/favicon.svg'),
     description:
-      'DFY job capture for money trades — live lead-capture site in GoHighLevel plus phone coverage so missed calls become booked jobs.',
+      'DFY job capture for money trades — live lead-capture site plus phone coverage so missed calls become booked jobs.',
+    sameAs: [...SOCIAL_URLS],
     areaServed: [
       { '@type': 'City', name: 'Tampa' },
       { '@type': 'City', name: 'San Francisco' },
@@ -142,13 +144,13 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
     name: 'Job Capture Launch',
     description:
-      'Live lead-capture site in your GoHighLevel plus Ghost on the phones and month 1 — live in 72 business hours.',
+      'Live lead-capture site plus Ghost on the phones and month 1 — live in 72 business hours.',
     price: '4997',
     url: '/job-capture',
   },
   {
     name: 'Website Launch',
-    description: 'Live GHL capture site only — for owners whose phones are already covered.',
+    description: 'Live capture site only — for owners whose phones are already covered.',
     price: '1997',
     url: '/pricing',
   },

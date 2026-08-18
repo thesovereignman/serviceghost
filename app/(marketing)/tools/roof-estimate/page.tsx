@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { SocialLinks } from '@/components/marketing/social-links'
 import {
   ContractorInterestForm,
   RoofEstimateCalculator,
@@ -25,9 +26,12 @@ export default function RoofEstimatePage() {
           <GhostMark size={24} />
           <span className="sg-wordmark">Service Ghost</span>
         </Link>
-        <span className="sg-eyebrow" style={{ margin: 0 }}>
-          Lab · Ideabrowser
-        </span>
+        <div className="sg-header-end">
+          <SocialLinks variant="nav" />
+          <span className="sg-eyebrow" style={{ margin: 0 }}>
+            Lab · Ideabrowser
+          </span>
+        </div>
       </header>
 
       <section
@@ -66,8 +70,8 @@ export default function RoofEstimatePage() {
             }}
           >
             White-label estimate calculator for roofing sites. Homeowner gets a confidence-graded
-            ballpark; you get the lead in the CRM you already run — GHL, JobNimbus, AccuLynx, or a
-            webhook.
+            ballpark; you get the lead in the CRM you already run — GoHighLevel, ServiceTitan, JobNimbus,
+            AccuLynx, or a webhook.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <a href="#demo" className="sg-btn sg-btn-primary">
@@ -182,7 +186,7 @@ export default function RoofEstimatePage() {
           >
             <li>Your pricing rules, your materials, your service area</li>
             <li>Confidence-graded ranges — not fake exact bids</li>
-            <li>Webhook / GHL first; natives later</li>
+            <li>Webhook / CRM first; natives later</li>
             <li>Not another AccuLynx. Not another JobNimbus.</li>
           </ul>
         </div>
@@ -191,8 +195,9 @@ export default function RoofEstimatePage() {
         </div>
       </section>
 
-      <footer className="sg-footer-site">
+      <footer className="sg-footer-site" style={{ alignItems: 'center' }}>
         <span>Service Ghost Lab</span>
+        <SocialLinks variant="footer" />
         <span>
           Ideabrowser experiment ·{' '}
           <Link href="/assessment" className="sg-hide-hand">

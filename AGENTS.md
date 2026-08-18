@@ -25,6 +25,8 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 - **Fonts (production):** Instrument Serif + Satoshi/Geist — **not** Klim/Untitled trial fonts
 - **Proof:** No “600+ SMBs,” fake logos, or fictional trade case studies
 - **GHL docs brain:** `research/ghl-docs/` + `docs/GHL-API.md`
+- **Public copy:** Do **not** lead with “GHL” / “GoHighLevel.” Cold pages talk site / phones / CRM / calendar. Name **GoHighLevel** and **ServiceTitan** only as integrations at consider/install (pricing, how-it-works, job-capture, checkout, booked-call letter). Setter cold pitch never says GHL unless the owner says it first.
+- **Social (live):** Instagram / X / Facebook `@serviceghostai` — `lib/marketing/social.ts`
 
 ## Fences
 
