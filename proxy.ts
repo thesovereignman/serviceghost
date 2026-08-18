@@ -10,7 +10,12 @@ import {
 /**
  * Next 16 file convention: `proxy.ts` (formerly `middleware.ts`).
  *
- * Two jobs, in order:
+ * Three jobs, in order:
+ *
+ * 0. Public alias hosts (`serviceghost.co`, `www.serviceghost.co`,
+ *    `www.serviceghost.ai`) 308 to the canonical apex `serviceghost.ai`
+ *    (path + query preserved). `vercel.json` also does this; `/:path*`
+ *    does not match `/`, so the homepage must be covered here too.
  *
  * 1. Wildcard tenant subdomains — `bowen.serviceghost.dev` rewrites to
  *    `/t/bowen` (same app, tenant resolved by slug in the page). The
@@ -32,7 +37,24 @@ import {
 // Subdomains that are never tenants — they belong to the main app/infra.
 // Mirrors RESERVED_SLUGS in lib/tenants/slug.ts (proxy must not import
 // app modules that pull in db/env).
+const CANONICAL_HOST = 'serviceghost.ai'
+const ALIAS_HOSTS = new Set([
+  'serviceghost.co',
+  'www.serviceghost.co',
+  'www.serviceghost.ai',
+])
+
 const RESERVED_SUBDOMAINS = new Set(['www', 'app', 'admin', 'api', 'staging', 'dev'])
+
+function redirectAliasToCanonical(request: NextRequest): NextResponse | null {
+  const host = request.headers.get('host')?.split(':')[0].toLowerCase()
+  if (!host || !ALIAS_HOSTS.has(host)) return null
+  const url = request.nextUrl.clone()
+  url.protocol = 'https:'
+  url.hostname = CANONICAL_HOST
+  url.port = ''
+  return NextResponse.redirect(url, 308)
+}
 
 function tenantSlugFromHost(host: string | null): string | null {
   if (!host) return null
@@ -56,6 +78,9 @@ function tenantSlugFromHost(host: string | null): string | null {
 }
 
 export function proxy(request: NextRequest) {
+  const aliasRedirect = redirectAliasToCanonical(request)
+  if (aliasRedirect) return aliasRedirect
+
   const isProduction = process.env.NODE_ENV === 'production'
   const { pathname } = request.nextUrl
 

@@ -10,15 +10,33 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "serviceghost.co" }],
+      "destination": "https://serviceghost.ai/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "serviceghost.co" }],
       "destination": "https://serviceghost.ai/:path*",
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.serviceghost.co" }],
+      "destination": "https://serviceghost.ai/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.serviceghost.co" }],
       "destination": "https://serviceghost.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.serviceghost.ai" }],
+      "destination": "https://serviceghost.ai/",
       "permanent": true
     },
     {
