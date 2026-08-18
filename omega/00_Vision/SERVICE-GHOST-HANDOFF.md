@@ -232,7 +232,7 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 | **Marketing site plan (P2)** | `docs/plans/sg-marketing-site-plan.md` |
 | Owner.com site/messaging research | `docs/research/owner-com-site-messaging-2026-08.md` |
 | Product build plan | `docs/plans/service-ghost-build-plan.md` |
-| SDR hire pack | `docs/sdr/` |
+| SDR hire pack | `docs/sdr/` · Day 0 CEO script: `docs/playbooks/JETH-DAY0-CEO.md` |
 | Legacy $199 redesign | `docs/offer.md` — secondary only |
 | Canon strategy (Omega) | `/Volumes/Omega SSD/8. Service Ghost/` |
 | **Brand guidelines (CANON)** | `/Volumes/Omega SSD/8. Service Ghost/02_Brand/Service Ghost Branding/` |
