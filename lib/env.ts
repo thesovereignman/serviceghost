@@ -86,6 +86,9 @@ const Env = z.object({
   NEXT_PUBLIC_POSTHOG_KEY: z.string().min(1).optional(),
   NEXT_PUBLIC_POSTHOG_HOST: z.string().url().optional(),
 
+  // Unlisted YouTube / Vimeo / mp4 for /before-the-call
+  NEXT_PUBLIC_PRECALL_VSL_URL: z.string().url().optional(),
+
   // --- Video / voice (optional) -----------------------------------------
   ELEVENLABS_API_KEY: z.string().min(1).optional(),
 

@@ -100,7 +100,7 @@ export const HANDOUTS: Handout[] = [
       {
         type: 'paragraph',
         title: 'Dial SOP',
-        body: 'List → call → disposition → opener → 2 pain Qs → one-breath pitch → book Cal → SMS confirm → T−1 day + T−1 hour reminders → VOC to Benjamin.',
+        body: 'List → call → disposition → opener → 2 pain Qs → one-breath pitch → book Cal → SMS confirm + https://serviceghost.ai/watch → T−1 day + T−1 hour reminders → VOC to Benjamin.',
       },
       {
         type: 'list',
@@ -108,6 +108,7 @@ export const HANDOUTS: Handout[] = [
         items: [
           'Launch Call: https://cal.com/coolestcompanyever/service-ghost',
           'Scorecard: https://serviceghost.ai/scorecard',
+          'Before the call: https://serviceghost.ai/watch',
         ],
       },
       {
@@ -144,7 +145,7 @@ export const HANDOUTS: Handout[] = [
         type: 'callout',
         tone: 'info',
         title: 'Before you hang up',
-        body: 'Owner name · trade · city · Cal invite · they said they can make it · SMS confirm · note site pain / phone pain / both.',
+        body: 'Owner name · trade · city · Cal invite · they said they can make it · SMS confirm + serviceghost.ai/watch · note site pain / phone pain / both.',
       },
       {
         type: 'paragraph',

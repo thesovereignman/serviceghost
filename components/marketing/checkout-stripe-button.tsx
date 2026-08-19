@@ -6,9 +6,11 @@ import { captureEvent } from '@/lib/analytics/posthog'
 export function CheckoutStripeButton({
   href,
   label = 'Continue to Stripe · $2,498.50',
+  event = 'checkout_cta_click',
 }: {
   href: string
   label?: string
+  event?: string
 }) {
   return (
     <a
@@ -16,7 +18,7 @@ export function CheckoutStripeButton({
       href={href}
       style={{ width: '100%', padding: 16, textAlign: 'center' }}
       onClick={() =>
-        captureEvent('checkout_cta_click', {
+        captureEvent(event, {
           offer: 'job-capture-launch',
           amount_cents: 249850,
         })
