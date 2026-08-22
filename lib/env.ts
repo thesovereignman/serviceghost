@@ -50,6 +50,13 @@ const Env = z.object({
   // without a CRM connected expose nothing.
   CRM_WEBHOOK_SECRET: z.string().min(16, 'CRM_WEBHOOK_SECRET should be 16+ chars').optional(),
 
+  // --- GoHighLevel sales location (Gold/Silver dial sync) ----------------
+  // Private Integration Token + location id for SG **sales** GHL.
+  // Writes are gated by GHL_SYNC_ENABLED=true.
+  GHL_PIT_TOKEN: z.string().min(1).optional(),
+  GHL_LOCATION_ID: z.string().min(1).optional(),
+  GHL_SYNC_ENABLED: z.enum(['true', 'false']).optional(),
+
   // --- AI ---------------------------------------------------------------
   // Optional. lib/ai/generate.ts throws at call time when missing —
   // local dev typically skips AI scoring entirely. Anthropic keys

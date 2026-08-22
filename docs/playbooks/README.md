@@ -15,7 +15,7 @@
 Markdown below is printable/source. Pages use flat paper (no wool) for readability.
 
 **Owner:** Jason (founder)  
-**Updated:** 2026-08-12  
+**Updated:** 2026-08-18  
 
 ## Roles (locked)
 
@@ -32,6 +32,7 @@ Markdown below is printable/source. Pages use flat paper (no wool) for readabili
 |---------------|-----------------|-----------|
 | **Benjamin** (BPO / accountability) | [SDR-LEAD-BENJAMIN.md](./SDR-LEAD-BENJAMIN.md) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) (issue to Jeth) |
 | **Jeth** (SDR) | [SDR-SETTER-HANDOUT.md](./SDR-SETTER-HANDOUT.md) | — |
+| **Jason** (Day 0 with Jeth — review later) | [JETH-DAY0-CEO.md](./JETH-DAY0-CEO.md) | Packet: [`docs/sdr/ONBOARDING-PACKET.md`](../sdr/ONBOARDING-PACKET.md) · founder prep: [`docs/sdr/FOUNDER-PREP.md`](../sdr/FOUNDER-PREP.md) |
 | **Shadin** (fulfillment / ops lead) | [FULFILLMENT-LEAD-SHADIN.md](./FULFILLMENT-LEAD-SHADIN.md) | Both specialist sheets below |
 | GHL specialist (Shadin’s team) | [FULFILLMENT-GHL-EXPERT.md](./FULFILLMENT-GHL-EXPERT.md) | Snapshot runbook link inside |
 | AI operator (Shadin’s team) | [FULFILLMENT-AI-OPERATOR.md](./FULFILLMENT-AI-OPERATOR.md) | Voice plan link inside |
@@ -59,6 +60,6 @@ Do **not** put vendor / agency branding on client-facing or team docs. Service G
 ## Canon (leads only)
 
 - Offers / ICP: [`docs/SERVICE-GHOST-HANDOFF.md`](../SERVICE-GHOST-HANDOFF.md)  
-- Sales CRM: **Attio** · Client OS: **GHL** — [`docs/ATTIO.md`](../ATTIO.md)  
+- Sales CRM: **GHL sales location** · Client OS: **client GHL** — [`docs/ATTIO.md`](../ATTIO.md)  
 - Ghost Agent stack: **Vapi + client GHL** — [`docs/plans/ghost-agent-voice-portal.md`](../plans/ghost-agent-voice-portal.md)  
 - Full SDR archive: [`docs/sdr/`](../sdr/)

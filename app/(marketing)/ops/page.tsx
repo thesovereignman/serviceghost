@@ -30,7 +30,7 @@ export default function OpsDeskPage() {
             maxWidth: '16ch',
           }}
         >
-          Run the desk from Attio + GHL until the native UI ships.
+          Run the desk from GHL sales + client GHL until the native UI ships.
         </h1>
         <p style={{ fontSize: 17, color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 560 }}>
           Brand spec: Operator Desk / Triage in <code>brand/design_handoff/designs/</code>. Ops notes:{' '}

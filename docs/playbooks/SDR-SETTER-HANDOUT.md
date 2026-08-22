@@ -41,7 +41,7 @@ Daily floor: **80 dials** or until list block empty.
 
 1. Open today’s list slice.  
 2. Call. Short VM only if Benjamin approved.  
-3. Disposition + 1-line note every time (**Attio** / dialer as instructed).  
+3. Disposition + 1-line note every time (**GHL sales** / dialer as instructed).  
 4. Connect: opener → 2 pain questions → one-breath pitch → **ask for Launch Call**.  
 5. Book live: https://cal.com/coolestcompanyever/service-ghost  
 6. SMS/email confirm + day-before and 1-hour reminders.  
@@ -91,7 +91,8 @@ Scorecard: https://serviceghost.ai/scorecard
 | “We have a guy / agency” | “Not a 90-day rebrand — 72-hour lead-capture. Keep them for brand if you want. Launch Call is just a map.” |
 | “AI chatbots suck” | “Agree on toys. This answers the phone, texts missed calls, books your calendar.” |
 | “Too expensive” | “One recovered job often covers the full install. There’s a site-only path around two thousand. Launch Call shows the math.” |
-| “We’ve tried GHL” | “Software without install is a login. We clone a done snapshot into **your** account and make it work.” |
+| “We already use Avoca.” | “Phones are covered — keep them. If the website is the leak, that’s a different path. Launch Call maps it.” |
+| “We’re looking at Avoca.” | “That’s the AI call center for shops with a CSR team and ServiceTitan. We also fix the dead site and go live in 72 hours. Launch Call is a map.” |
 | “Do you own our setup?” | “No — it lives in your GoHighLevel. You own it.” |
 | “Send me an email” | “Happy to — and the scorecard. While I’ve got you: Launch Call [A] or [B]?” |
 

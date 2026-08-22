@@ -27,7 +27,7 @@ You sell = **install + recipes + accountability**, not software seats.
 | Category | DFY **lead recovery** for money trades — not SEO SaaS, not growth agency, not Slack AI employee, not beauty PLG |
 | Positioning | Technical translator / outcome seller — clients buy **booked jobs + time back**, not “AI” |
 | Client OS | **GoHighLevel** (site, CRM, SMS, Voice AI, Conversation AI, missed-call text-back, calendars, reviews) — **in the client’s account** |
-| SG sales CRM | **Attio** (pipeline / Launch Calls / Assessments). GHL remains client OS only — see `docs/ATTIO.md` |
+| SG sales CRM | **GoHighLevel sales location** (pipeline / Launch Calls / Assessments / Gold·Silver dial queues). Client installs stay in **client** GHL sub-accounts — see `docs/GHL-API.md` · `docs/ATTIO.md` (deprecated) |
 | Acquisition engine | Prospecting Hub tooling (scrape → score → copy) + cold dial queues + **warm network + monthly meetup** |
 | Primary GTM | Dual offer: site wedge + AI booking agent → cash + MRR toward **$50k/mo** |
 | Sales motion (cold) | Cold dial → **Job Leak Scorecard** bridge if needed → **Launch Call** → deposit → snapshot |
@@ -228,12 +228,13 @@ Partner foundation → Optimize → Voice / Conversation AI + missed-call + cale
 | Company Brain save / apply | `docs/omega-venture/COMPANY-BRAIN-SAVE.md` · `omega-staging/APPLY-MEMORY-TO-OMEGA.sh` |
 | Company Brain distill | `omega-staging/8. Service Ghost/04_Company-Brain/SG-STRATEGIC-SAVE-2026-08-02.md` |
 | Turbine research | `docs/research/heyturbine-competitive-2026-08.md` |
+| **Avoca research** | `docs/research/avoca-competitive-2026-08.md` |
 | **Marketing site plan (P2)** | `docs/plans/sg-marketing-site-plan.md` |
 | Owner.com site/messaging research | `docs/research/owner-com-site-messaging-2026-08.md` |
 | **Neurosymbolic memory R&D** (internal) | `research/2026-08-01/` · `/team/rnd` |
 | **Zurvn engine lock** | `docs/ZURVN.md` — NeSy → Zurvn → Company Arc + Service Ghost |
 | Product build plan | `docs/plans/service-ghost-build-plan.md` |
-| SDR hire pack | `docs/sdr/` |
+| SDR hire pack | `docs/sdr/` · Day 0 CEO script: `docs/playbooks/JETH-DAY0-CEO.md` |
 | Legacy $199 redesign | `docs/offer.md` — secondary only |
 | Canon strategy (Omega) | `/Volumes/Omega SSD/8. Service Ghost/` |
 | **Brand guidelines (CANON)** | `/Volumes/Omega SSD/8. Service Ghost/02_Brand/Service Ghost Branding/` |

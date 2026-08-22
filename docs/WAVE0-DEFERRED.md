@@ -13,7 +13,7 @@ Canon specs live in `brand/design_handoff/designs/`. Production rebuilds are nat
 | Checkout | `/checkout` | Live — Stripe deposit Payment Link |
 | Capacity and Waitlist | `/waitlist` | Scaffold — 4 seats/week; `?state=full\|confirm` previews |
 | The Ledger | `/ledger` | Scaffold — Grow Moringa + “us” only (no unverified comps) |
-| Operator Desk | `/ops` | Scaffold — Attio/GHL until native UI |
+| Operator Desk | `/ops` | Scaffold — GHL sales + Hub until native UI |
 | Operator Triage | `/ops/triage` | Scaffold |
 | Client Desk | `/client` | Scaffold |
 | Book / Launch Call | `/book` | Live — Cal.com embed |

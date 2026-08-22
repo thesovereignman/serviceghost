@@ -31,7 +31,7 @@ Turn **Won + Deposit Paid** into **Live** installs:
 | Intake / foundation notes | Partner or you | Hours, services, cities, phone, brand, job types, after-hours rules |
 | **GHL install** | GHL expert | Snapshot cloned, domain, forms, SMS, calendar smoke pass |
 | **Ghost Agent** | AI operator | Vapi assistant live, GHL tools on **client** location, transfer works |
-| QA + handoff | You | Client approval; Attio/sales stage → Live; Day-7 booked |
+| QA + handoff | You | Client approval; GHL sales stage → Live; Day-7 booked |
 
 Never skip Optimize (hours, job types, who answers) before wiring the agent.
 
@@ -56,7 +56,7 @@ Deposit (C): https://buy.stripe.com/28E00k6sebmo19Q8Z633W00 — confirm paid bef
 |--------|-----|
 | **Client GHL** | Site, CRM, SMS, calendars, workflows — **they own it** |
 | **Vapi** | Ghost Agent voice (all-in for v1) |
-| **Attio** | SG sales stages (Deposit → Installing → Live) — update when you ship |
+| **GHL sales** | SG sales stages (Deposit → Installing → Live) — update when you ship |
 | **Cal.com** | Launch Call is sales; client estimate calendars live in **their** GHL |
 | ServiceTitan | Optional later — only if Jason assigns a Titan client |
 

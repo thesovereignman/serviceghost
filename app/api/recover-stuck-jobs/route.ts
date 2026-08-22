@@ -6,6 +6,7 @@ import { ApifyClient } from 'apify-client'
 import { fetchDatasetItems, normalizePlace } from '@/lib/apify'
 import { getPagespeedScore, scoreManyWithLimit } from '@/lib/pagespeed'
 import { qualify } from '@/lib/qualification/score'
+import { syncQualifiedProspectToGhl } from '@/lib/ghl'
 
 /**
  * Stuck-job recovery cron.
@@ -139,6 +140,12 @@ export async function GET(request: NextRequest) {
             .onConflictDoNothing({ target: prospects.placeId })
             .returning({
               id: prospects.id,
+              name: prospects.name,
+              phone: prospects.phone,
+              email: prospects.email,
+              address: prospects.address,
+              city: prospects.city,
+              niche: prospects.niche,
               websiteUrl: prospects.websiteUrl,
               rating: prospects.rating,
               reviewCount: prospects.reviewCount,
@@ -182,6 +189,24 @@ export async function GET(request: NextRequest) {
                 status: 'qualified',
               })
               .where(eq(prospects.id, p.id))
+
+            void syncQualifiedProspectToGhl({
+              id: p.id,
+              name: p.name,
+              phone: p.phone,
+              email: p.email,
+              address: p.address,
+              city: p.city,
+              niche: p.niche,
+              websiteUrl: p.websiteUrl,
+              qualificationScore: score,
+              qualificationTier: finalTier,
+            }).catch((err) => {
+              console.error('[recover-stuck-jobs] GHL sync failed', {
+                prospectId: p.id,
+                message: err instanceof Error ? err.message : String(err),
+              })
+            })
           }
         }
 

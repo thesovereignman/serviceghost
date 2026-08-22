@@ -1,19 +1,13 @@
-# Attio = Service Ghost sales CRM
+# Attio — DEPRECATED for SG sales CRM
 
-| System | Role |
-|--------|------|
-| **Attio** | **SG sales CRM** — pipeline, Launch Calls, Assessment deals, warm-10, founder dial outcomes |
-| **GoHighLevel** | **Client OS** — site, CRM, SMS, Voice AI, calendars, reviews **in the client’s account** |
+> **Superseded 2026-08-16.** Service Ghost **sales CRM = GoHighLevel sales location**.  
+> Do **not** use Attio for pipeline / Launch Calls / dial dispositions.  
+> See [`docs/GHL-API.md`](GHL-API.md) · [`docs/omega-venture/GHL-INTEGRATION.md`](omega-venture/GHL-INTEGRATION.md) · Hub→GHL Gold/Silver sync.
 
-## Rules
+| System | Role (current) |
+|--------|----------------|
+| **GHL sales location** | **SG sales CRM** — pipeline, Launch Calls, Assessments, Gold/Silver dial queues |
+| **GHL client sub-accounts** | **Client OS** — site, SMS, calendar, Ghost Agent tools |
+| **Attio** | **Deprecated** for SG sales — do not dual-write |
 
-- Do not use GHL sales location as the long-term source of truth for *our* pipeline if Attio is connected.
-- Snapshot / install still happens in **client GHL**.
-- Calendar booking links may live in Attio, Cal.com, or GHL — one public URL on the site (`NEXT_PUBLIC_LAUNCH_CALL_URL`).
-- Composio / Attio MCP: use for CRM reads/writes when authenticated; never invent deal stages.
-
-## Stages (minimum)
-
-`Lead → Scorecard sent → Launch Call booked → Assessment ($999) → Won A/B/C/Concierge → Deposit → Install → Live → Retained`
-
-Align field names with [`SERVICE-GHOST-HANDOFF.md`](SERVICE-GHOST-HANDOFF.md) § offer ladder.
+Historical note only: Attio was briefly locked as sales CRM (2026-08). Founder reversed — keep sales inside GHL.

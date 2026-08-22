@@ -1,7 +1,7 @@
 # Service Ghost — Persistent strategic memory layer
 
 **Status:** CANON (operator instruction)  
-**Updated:** 2026-08-16  
+**Updated:** 2026-08-22
 
 The strategic memory layer is built to hold **multiple focuses at once**. Agents must not collapse the business into a single SKU or discard secondary lines as “noise.” Track each focus with status, priority, and fence — then execute the active P0 without erasing the others.
 
@@ -32,7 +32,7 @@ The strategic memory layer is built to hold **multiple focuses at once**. Agents
 | `hub-code` | Hub→GHL sync, Scorecard PDF, dial logger | Deferred | P3 | build plan P3 |
 | `ops-analytics` | MotherDuck | Deferred | P4 | build plan P4 |
 | `site-p2` | serviceghost.ai marketing site | **PLANNED** (after P0 cash) | P2 | `docs/plans/sg-marketing-site-plan.md` |
-| `competitive` | Turbine, Heyfield, Owner.com (site IA/messaging), fences | Living research | Reference | `docs/research/` |
+| `competitive` | Avoca (phone/front-office king), Heyfield, Turbine, Owner.com (site IA), fences | Living research | Reference | `docs/research/` |
 | `rnd-nesy` | Neurosymbolic layer (research) | Living research | Reference | `research/2026-08-01/` · `/team/rnd` |
 | `zurvn` | Shared engine that implements the neurosymbolic layer | **CANON lock** | Parallel R&D (not L1 cash) | [`docs/ZURVN.md`](../../docs/ZURVN.md) · [`zurvn`](https://github.com/thesovereignman/zurvn) |
 | `company-arc` | App on Zurvn — AI cofounder / company-building | Fence from SG GTM | Parallel | `docs/ZURVN.md` — do not mix into Job Capture |

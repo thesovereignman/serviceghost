@@ -123,7 +123,7 @@ function HomeTab({ openDoc }: { openDoc: (p: string) => void }) {
       />
 
       <Callout tone="info" title="Systems">
-        Attio = SG sales CRM. Client GHL = site / SMS / calendar / install. Ghost Agent = Vapi +
+        GHL sales = SG sales CRM. Client GHL = site / SMS / calendar / install. Ghost Agent = Vapi +
         client GHL tools. Never put agent tools on the sales location.
       </Callout>
 
@@ -173,7 +173,7 @@ function BenjaminTab() {
               ["Start of block", "List slice loaded; Cal slots open"],
               ["During", "Spot-check 3–5 calls / week; coach opener + ask"],
               ["End", "VOC phrases → Jason"],
-              ["Daily", "Books in Attio; invites correct"],
+              ["Daily", "Books in GHL sales; invites correct"],
               ["Weekly", "Scoreboard to Jeth + Jason"],
             ]}
           />
@@ -195,7 +195,7 @@ function BenjaminTab() {
 
       <Callout tone="warning" title="Coach non-negotiables">
         Book Launch Calls only. Say Scorecard — never audit. No discounts / fake proof. Every live
-        connect ends booked · Scorecard+scheduled follow-up · hard no. Attio for our pipeline. Tone:
+        connect ends booked · Scorecard+scheduled follow-up · hard no. GHL sales for our pipeline. Tone:
         owner-to-owner.
       </Callout>
 

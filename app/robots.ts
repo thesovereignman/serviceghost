@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
           '/team/',
           '/t/',
           '/tools/',
+          '/aptspeed-scorecard',
         ],
       },
       // Allow answer-engine crawlers for citation / AEO (default: allow).
