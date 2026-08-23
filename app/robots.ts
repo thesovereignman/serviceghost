@@ -20,9 +20,9 @@ export default function robots(): MetadataRoute.Robots {
           '/t/',
           '/tools/',
           '/aptspeed-scorecard',
+          '/aptspeed-assessment',
         ],
       },
-      // Allow answer-engine crawlers for citation / AEO (default: allow).
       { userAgent: 'GPTBot', allow: '/' },
       { userAgent: 'ClaudeBot', allow: '/' },
       { userAgent: 'PerplexityBot', allow: '/' },
