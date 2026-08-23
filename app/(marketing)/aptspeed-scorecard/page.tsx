@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 export const metadata = pageMetadata({
   title: 'APT Job Leak Scorecard',
   description:
-    'Prepared for Richard Kerster. Athletes Performance Training scored 42. Three leaks on aptspeed.com — sessions, not furnaces.',
+    'Prepared for Richard Kerster. Parents type Soccer 5 1,600 times a month. They type aptspeed never. APT scored 42.',
   path: '/aptspeed-scorecard',
   noIndex: true,
 })
@@ -52,23 +52,26 @@ export default function AptSpeedScorecardPage() {
         style={{ paddingTop: 68, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}
       >
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          Job Leak Scorecard · prepared for Richard Kerster
+          Job Leak Scorecard · Coconut Creek marketplace · Richard Kerster
         </div>
         <h1
           style={{
-            fontSize: 'clamp(38px, 5.2vw, 58px)',
+            fontSize: 'clamp(34px, 5vw, 56px)',
             lineHeight: 1.03,
             letterSpacing: '-0.02em',
             margin: '0 0 22px',
-            maxWidth: '18ch',
+            maxWidth: '16ch',
           }}
         >
-          Richie — APT scored a 42.
+          Parents type Soccer&nbsp;5 1,600 times a month. They type aptspeed never.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 28px' }}>
-          Parents in Coconut Creek are looking for soccer training. A lot of them hit aptspeed.com on a
-          phone. The homepage takes <strong style={{ color: 'var(--sg-ink)' }}>15 seconds</strong> to show
-          the hero. Most of them are gone before the $15 session is even visible.
+          Google already picked a front door in your zip. Soccer&nbsp;5 — two miles away — has{' '}
+          <strong style={{ color: 'var(--sg-ink)' }}>163 reviews</strong> and the branded search. D1 and My
+          Speed Trainer own “speed and agility.” You show up{' '}
+          <strong style={{ color: 'var(--sg-ink)' }}>14th</strong> for youth soccer training. When a parent
+          does find APT, the homepage takes <strong style={{ color: 'var(--sg-ink)' }}>15 seconds</strong> to
+          paint. The field is not the leak. The map is.
         </p>
         <div
           style={{
@@ -87,7 +90,7 @@ export default function AptSpeedScorecardPage() {
           <span>aptspeed.com</span>
           <span>Athletes Performance Training</span>
           <span>Coconut Creek, FL</span>
-          <span>Collected 22 Aug 2026</span>
+          <span>Market pull 23 Aug 2026</span>
         </div>
       </section>
 
@@ -121,8 +124,58 @@ export default function AptSpeedScorecardPage() {
         ))}
       </section>
 
-      <section className="sg-pad" style={{ paddingTop: 56, paddingBottom: 20 }}>
-        <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '58ch', margin: '0 0 8px' }}>
+      <section className="sg-pad" style={{ paddingTop: 56, paddingBottom: 12 }}>
+        <div
+          style={{
+            fontFamily: 'var(--sg-font-mono)',
+            fontSize: 12,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            color: 'var(--sg-muted)',
+            marginBottom: 16,
+          }}
+        >
+          What parents in this zip actually type
+        </div>
+        <p style={{ fontSize: 16, lineHeight: 1.6, maxWidth: '62ch', margin: '0 0 8px' }}>
+          Google Ads search volume, United States, pulled 23 Aug 2026. Local pack ranks are Maps results
+          centered on Coconut Creek.
+        </p>
+      </section>
+
+      {(
+        [
+          ['soccer 5 coconut creek', 'Soccer 5 · 4.9 / 163', '1,600', false],
+          ['weston fc', 'Club west of I-75', '1,900', false],
+          ['inter miami academy', 'MLS pathway · 825 reviews', '1,300', false],
+          ['raptors soccer academy', '#1 local pack', '320', false],
+          ['coral springs soccer academy', 'CSSA · 4.6 / 73', '170', false],
+          ['aptspeed', 'APT · 4.8 / 62', '0', true],
+        ] as const
+      ).map(([kw, who, vol, apt]) => (
+        <div
+          key={kw}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1.4fr 0.8fr 0.6fr',
+            borderBottom: apt ? '1.5px solid var(--sg-ink)' : '1px solid var(--sg-rule)',
+            background: apt ? '#f3e6d8' : undefined,
+            fontSize: 14,
+          }}
+        >
+          <span style={{ padding: '12px 16px' }}>{kw}</span>
+          <span style={{ padding: '12px 16px', color: 'var(--sg-muted)' }}>{who}</span>
+          <span style={{ padding: '12px 16px', fontWeight: 600 }}>{vol}</span>
+        </div>
+      ))}
+
+      <section className="sg-pad" style={{ paddingTop: 40, paddingBottom: 20 }}>
+        <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--sg-muted)', maxWidth: '62ch', margin: '0 0 16px' }}>
+          On Maps, “youth soccer training” in Coconut Creek is Raptors, Brazil Academy, CSSA, then Soccer 5.
+          APT is 14th. “Soccer academy” does not list you at all. “Speed and agility” is D1, then My Speed
+          Trainer on Lyons Technology — your park — then South Florida Speed School. You are 7th.
+        </p>
+        <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '58ch', margin: 0 }}>
           Three leaks, from the live homepage — not a guess. Coaching is not the problem. The front door is.
         </p>
       </section>
@@ -283,7 +336,7 @@ export default function AptSpeedScorecardPage() {
             maxWidth: '18ch',
           }}
         >
-          Fifteen minutes. I will walk you through it.
+          The zip already voted. We fix the door.
         </h2>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           This page is private — not in Google, not in the sitemap. Share it with DJ if you want him in the
