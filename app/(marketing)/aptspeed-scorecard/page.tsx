@@ -56,26 +56,13 @@ export default function AptSpeedScorecardPage() {
       </nav>
 
       <section className="sg-pad apt-poster">
-        <div className="apt-claim">
-          <div className="sg-eyebrow apt-eyebrow">
-            Job Leak Scorecard · Coconut Creek marketplace · Richard Kerster
-          </div>
-          <h1 className="apt-h1">
-            They type Soccer&nbsp;5 1,600 times a month.
-            <span className="apt-line2">They type aptspeed never.</span>
-          </h1>
-          <p className="apt-lede">
-            When a parent does find APT, the homepage takes <strong>15 seconds</strong> to paint. On Maps
-            you show up <strong>14th</strong> for youth soccer training. The field is not the leak. The map
-            is.
-          </p>
-          <div className="apt-meta">
-            <span>aptspeed.com</span>
-            <span>Athletes Performance Training</span>
-            <span>Coconut Creek, FL</span>
-            <span>Market pull 23 Aug 2026</span>
-          </div>
+        <div className="sg-eyebrow apt-eyebrow">
+          Job Leak Scorecard · Coconut Creek marketplace · Richard Kerster
         </div>
+        <h1 className="apt-h1">
+          They type Soccer&nbsp;5 1,600 times a month.
+          <span className="apt-line2">They type aptspeed never.</span>
+        </h1>
         <div className="apt-verdict" aria-label="Scores">
           <div className="apt-42">
             42<span>/100</span>
@@ -107,6 +94,17 @@ export default function AptSpeedScorecardPage() {
           <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
             Book a walkthrough
           </a>
+        </div>
+        <p className="apt-lede">
+          When a parent does find APT, the homepage takes <strong>15 seconds</strong> to paint. On Maps
+          you show up <strong>14th</strong> for youth soccer training. The field is not the leak. The map
+          is.
+        </p>
+        <div className="apt-meta">
+          <span>aptspeed.com</span>
+          <span>Athletes Performance Training</span>
+          <span>Coconut Creek, FL</span>
+          <span>Market pull 23 Aug 2026</span>
         </div>
       </section>
 
@@ -232,7 +230,7 @@ export default function AptSpeedScorecardPage() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            '(function(){var b=document.getElementById("apt-sticky");if(!b||window.matchMedia("(min-width:721px)").matches)return;function o(){var y=window.scrollY||document.documentElement.scrollTop;var d=document.documentElement.scrollHeight-window.innerHeight;b.classList.toggle("show",d>0&&y/d>=0.4);}window.addEventListener("scroll",o,{passive:true});o();})();',
+            '(function(){var b=document.getElementById("apt-sticky");var c=document.querySelector(".apt-verdict .apt-btn");if(!b)return;function n(){return window.matchMedia("(max-width:820px)").matches;}function o(){if(!n()){b.classList.remove("show");return;}var y=window.scrollY||document.documentElement.scrollTop;var p=c?c.getBoundingClientRect().bottom<0:y>160;b.classList.toggle("show",p);}window.addEventListener("scroll",o,{passive:true});window.addEventListener("resize",o);o();})();',
         }}
       />
     </div>
@@ -252,10 +250,20 @@ const CSS = `
 .apt-eyebrow { color: var(--sg-madder); margin-bottom: 20px; }
 .apt-poster {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
-  gap: 48px; align-items: start;
+  grid-template-areas:
+    "eyebrow verdict"
+    "title   verdict"
+    "lede    verdict"
+    "meta    verdict";
+  column-gap: 48px; row-gap: 0; align-items: start;
   padding-top: 56px; padding-bottom: 56px;
   border-bottom: 1.5px solid var(--sg-ink);
 }
+.apt-eyebrow { grid-area: eyebrow; }
+.apt-h1 { grid-area: title; }
+.apt-lede { grid-area: lede; }
+.apt-meta { grid-area: meta; }
+.apt-verdict { grid-area: verdict; }
 .apt-h1 {
   font-family: var(--sg-font-sans);
   font-size: clamp(26px, 3.2vw, 38px);
@@ -425,13 +433,17 @@ const CSS = `
 .apt-sticky.show { display: flex; }
 .apt-s-score { color: #e8c4c4; }
 @media (max-width: 820px) {
-  .apt-poster { grid-template-columns: 1fr; gap: 28px; }
-  .apt-claim { display: contents; }
-  .apt-eyebrow { order: 1; }
-  .apt-h1 { order: 2; }
-  .apt-verdict { order: 3; }
-  .apt-lede { order: 4; margin-bottom: 16px; }
-  .apt-meta { order: 5; }
+  .apt-poster {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "verdict"
+      "lede"
+      "meta";
+    row-gap: 16px;
+  }
+  .apt-lede { margin-bottom: 8px; }
   .apt-disp { font-size: clamp(64px, 18vw, 88px); }
   .apt-leak { grid-template-columns: 64px 1fr; gap: 4px 14px; }
 }
