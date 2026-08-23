@@ -10,6 +10,7 @@
 | Shadin | https://serviceghost.ai/team/shadin |
 | GHL specialist | https://serviceghost.ai/team/ghl |
 | AI operator | https://serviceghost.ai/team/ai |
+| R&D (Zurvn / neurosymbolic engine) | https://serviceghost.ai/team/rnd |
 
 Markdown below is printable/source. Pages use flat paper (no wool) for readability.
 

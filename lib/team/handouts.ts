@@ -327,6 +327,102 @@ export const HANDOUTS: Handout[] = [
       },
     ],
   },
+  {
+    slug: 'rnd',
+    title: 'R&D — Zurvn / neurosymbolic engine',
+    role: 'Internal architecture · Jason + technical co-builder',
+    audience: 'Jason + engineer',
+    summary:
+      'Neurosymbolic layer is the core engine behind Zurvn. Zurvn powers Company Arc and Service Ghost. Shared engine, separate brands, GTM, and tenants. Never lead Job Capture copy with “neurosymbolic,” Zurvn, or Company Arc.',
+    sections: [
+      {
+        type: 'callout',
+        tone: 'success',
+        title: 'Engine lock (2026-08-16)',
+        body: 'Neurosymbolic layer → Zurvn (core engine) → Company Arc + Service Ghost. Build the brain once in Zurvn. Apps consume it. Job Capture cash is still P0 — do not stall Launch Calls for the engine.',
+      },
+      {
+        type: 'table',
+        title: 'Portfolio stack',
+        headers: ['Layer', 'Role', 'Public?'],
+        rows: [
+          ['Neurosymbolic', 'Technology: neural + symbolic + write policy + meta-cognition', 'Never on cold'],
+          ['Zurvn', 'Shared engine that implements the layer', 'Not a Job Capture SKU'],
+          ['Company Arc', 'App — AI cofounder / company-building', 'Arc GTM only'],
+          ['Service Ghost', 'App — Job Capture for money trades', 'Scorecard / Launch $4,997'],
+        ],
+      },
+      {
+        type: 'callout',
+        tone: 'warning',
+        title: 'Fence',
+        body: 'SG owners buy continuity, judgment, and booked jobs — not ontology. Public SG language: “it remembers,” “knows your rules,” “won’t invent,” “asks before changing the plan.” No Zurvn or Arc on the dialer.',
+      },
+      {
+        type: 'stats',
+        items: [
+          { value: '13', label: 'Primary papers ingested' },
+          { value: '5%', label: 'NeSy papers on meta-cognition' },
+          { value: 'LLM→Symbolic', label: 'Preferred integration' },
+          { value: 'Unknown', label: 'First-class state' },
+        ],
+      },
+      {
+        type: 'list',
+        title: 'Stack (internal)',
+        items: [
+          'Neural (System 1): calls, site, reviews, photos, SMS, CRM crumbs',
+          'Grounding: foundation models extract candidate facts / intents',
+          'Symbolic (System 2): business graph + rules + permissions + brand locks',
+          'Agent loop: retrieve → propose → verify → HITL if required → execute → write',
+          'Meta-cognition: confidence, contradiction, lock / correct / forget, decision memory',
+        ],
+      },
+      {
+        type: 'table',
+        title: 'Non-negotiable symbolic objects',
+        headers: ['Class', 'Write authority'],
+        rows: [
+          ['Hard facts (name, geo, hours, licenses)', 'Owner confirm if high impact'],
+          ['Commercial rules (offers, floors, exclusions)', 'Owner / ops approve'],
+          ['Permissions (consent, frequency, DNC)', 'System enforced'],
+          ['Brand likeness (voice, forbidden claims)', 'Owner lockable'],
+          ['Evidence + decision memory', 'System measured + review'],
+        ],
+      },
+      {
+        type: 'table',
+        title: 'By surface',
+        headers: ['Surface', 'Neural', 'Symbolic / meta'],
+        rows: [
+          ['Job Capture', 'Intent, urgency, address', 'Hours, serviceability, never invent coverage'],
+          ['Plan / Create', 'Draft in likeness', 'Approved offers + claim whitelist'],
+          ['Customers / Results', 'Summarize objections', 'Consent, attribution, close the loop'],
+        ],
+      },
+      {
+        type: 'callout',
+        tone: 'danger',
+        title: 'Do not',
+        body: 'Store only embeddings and call that memory. Promote a caller opinion or one LLM pass to positioning. Train an end-to-end NeSy model per trade before a typed business graph exists. Equate Chain-of-Thought with System 2 guarantees.',
+      },
+      {
+        type: 'list',
+        title: 'Open questions',
+        items: [
+          'Minimum viable business graph for a 72-hour roof/HVAC/plumb/elec install?',
+          'Which writes are hard-gated vs soft-gated inside policy?',
+          'Decision memory per-business only, or anonymized trade/geo priors?',
+          'GHL as system-of-record vs SG symbolic ledger authority?',
+        ],
+      },
+      {
+        type: 'paragraph',
+        title: 'Source (git / print)',
+        body: 'Lock: docs/ZURVN.md. Synthesis: research/2026-08-01/neurosymbolic-ai-synthesis.md. Catalog: research/2026-08-01/raw/neurosymbolic-paper-catalog.md. Landscape: research/2026-07-31/landscape-and-product-strategy.md. Ghost Growth §5 consumes Zurvn — do not fork a second brain.',
+      },
+    ],
+  },
 ]
 
 export function getHandout(slug: string): Handout | undefined {

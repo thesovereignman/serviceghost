@@ -1,7 +1,7 @@
 # Service Ghost — Persistent strategic memory layer
 
 **Status:** CANON (operator instruction)  
-**Updated:** 2026-08-18  
+**Updated:** 2026-08-22
 
 The strategic memory layer is built to hold **multiple focuses at once**. Agents must not collapse the business into a single SKU or discard secondary lines as “noise.” Track each focus with status, priority, and fence — then execute the active P0 without erasing the others.
 
@@ -33,6 +33,9 @@ The strategic memory layer is built to hold **multiple focuses at once**. Agents
 | `ops-analytics` | MotherDuck | Deferred | P4 | build plan P4 |
 | `site-p2` | serviceghost.ai marketing site | **PLANNED** (after P0 cash) | P2 | `docs/plans/sg-marketing-site-plan.md` |
 | `competitive` | Avoca (phone/front-office king), Heyfield, Turbine, Owner.com (site IA), fences | Living research | Reference | `docs/research/` |
+| `rnd-nesy` | Neurosymbolic layer (research) | Living research | Reference | `research/2026-08-01/` · `/team/rnd` |
+| `zurvn` | Shared engine that implements the neurosymbolic layer | **CANON lock** | Parallel R&D (not L1 cash) | [`docs/ZURVN.md`](../ZURVN.md) · [`zurvn`](https://github.com/thesovereignman/zurvn) |
+| `company-arc` | App on Zurvn — AI cofounder / company-building | Fence from SG GTM | Parallel | `docs/ZURVN.md` — do not mix into Job Capture |
 
 ---
 
@@ -58,7 +61,8 @@ SuperMemory / external    when MCP connected — sync from this registry, don’
 2. When working L2 Growth: keep L1 fences explicit; do not rewrite Grand Slam.  
 3. When working L1 dialer: keep L2 in memory as “consider / post-cash,” not “doesn’t exist.”  
 4. Brand imagery: use Brand focus CANON path; don’t invent from HOT CSS alone.  
-5. Founder is final authority on promoting CONSIDER → ACTIVE CANON.
+5. Founder is final authority on promoting CONSIDER → ACTIVE CANON.  
+6. Zurvn is the shared engine (neurosymbolic layer). Do not invent a second memory core inside Service Ghost, and do not put Zurvn/Arc on Job Capture GTM.
 
 ---
 
@@ -68,3 +72,5 @@ SuperMemory / external    when MCP connected — sync from this registry, don’
 - Session rollup: `docs/omega-venture/SESSION_MEMORY.md`  
 - Company Brain pointer: `omega-staging/8. Service Ghost/04_Company-Brain/POINTER.md`  
 - Line 2: `docs/plans/ghost-growth-line-2.md`  
+- Neurosymbolic R&D: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · landscape `research/2026-07-31/landscape-and-product-strategy.md`  
+- Engine lock: `docs/ZURVN.md` — neurosymbolic → Zurvn → Company Arc + Service Ghost  

@@ -34,6 +34,7 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 | Ghost Growth | **[`ghostgrowth`](https://github.com/thesovereignman/ghostgrowth)** — creators Line 2; no Job Capture CTAs — see `docs/GHOST-GROWTH.md` |
 | `serviceghost-dev` | Private peer LP lab; promote only after profitable returns → see `docs/PROMOTE-FROM-DEV.md` |
 | Design `.dc.html` | Reference only — rebuild natively; do not port `support.js` |
+| **Zurvn engine** | Neurosymbolic layer → **Zurvn** (shared core) → **Company Arc** + **Service Ghost**. Shared engine, separate brands/GTM/tenants. Do not put Zurvn or Arc on Job Capture cold. See [`docs/ZURVN.md`](docs/ZURVN.md). |
 
 ## Readable docs → Canvas / share pages (founder preference)
 
