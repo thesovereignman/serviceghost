@@ -54,6 +54,8 @@ export function serviceSchema(opts: {
   description: string
   url: string
   offers?: OfferInput[]
+  /** Override default Tampa / San Francisco when page is geo- or trade-specific */
+  areaServed?: string[]
 }) {
   return {
     '@type': 'Service',
@@ -61,7 +63,7 @@ export function serviceSchema(opts: {
     description: opts.description,
     url: absoluteUrl(opts.url),
     provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: ['Tampa', 'San Francisco'],
+    areaServed: opts.areaServed?.length ? opts.areaServed : ['Tampa', 'San Francisco'],
     serviceType: 'Lead capture and missed-call booking for trades',
     ...(opts.offers?.length
       ? {

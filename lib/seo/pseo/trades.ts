@@ -1,0 +1,705 @@
+/**
+ * pSEO trade catalog — Tier A/B niches that share missed/after-hours + weak mobile capture.
+ * Primary keywords are what owners type; pages answer them without thin city spam.
+ */
+
+export type TradeTier = 'A' | 'B' | 'core'
+
+export type Trade = {
+  slug: string
+  name: string
+  plural: string
+  tier: TradeTier
+  /** Owner-language label for H1 */
+  headlineNoun: string
+  /** What dies when the phone / site leaks */
+  leakExamples: [string, string, string]
+  /** After-hours / urgency angle */
+  urgency: string
+  /** Primary search phrases (intent clusters) */
+  primaryKeywords: string[]
+  /** Supporting / long-tail */
+  secondaryKeywords: string[]
+  /** AEO question → short answer seeds */
+  faqs: { question: string; answer: string }[]
+}
+
+export const TRADES: Trade[] = [
+  // —— Core (original ICP) ——
+  {
+    slug: 'roofing',
+    name: 'Roofing',
+    plural: 'roofers',
+    tier: 'core',
+    headlineNoun: 'roofing companies',
+    leakExamples: [
+      'Storm and leak calls that hit while crews are on a roof',
+      'After-hours emergency texts that go to voicemail',
+      'Mobile sites that can’t book an inspection from the driveway',
+    ],
+    urgency: 'Weather and insurance windows don’t wait for office hours.',
+    primaryKeywords: [
+      'missed call booking for roofers',
+      'after hours answering for roofing company',
+      'lead capture website for roofing contractors',
+      'job capture for roofing companies',
+    ],
+    secondaryKeywords: [
+      'GoHighLevel for roofers',
+      'roofing company missed calls',
+      'mobile booking site roofing',
+      'storm lead follow up roofing',
+    ],
+    faqs: [
+      {
+        question: 'Do roofers need Job Capture or just an answering service?',
+        answer:
+          'An answering service takes a message. Job Capture installs a mobile lead-capture site in your GoHighLevel plus missed-call and after-hours paths that book into the calendar — so storm and leak jobs don’t die in voicemail.',
+      },
+      {
+        question: 'How fast can a roofing capture site go live?',
+        answer:
+          'Job Capture Launch goes live in 72 business hours of intake and access, or we work free until it is.',
+      },
+    ],
+  },
+  {
+    slug: 'hvac',
+    name: 'HVAC',
+    plural: 'HVAC contractors',
+    tier: 'core',
+    headlineNoun: 'HVAC companies',
+    leakExamples: [
+      'No-cool / no-heat calls after 5pm',
+      'Estimate follow-ups that never get a second touch',
+      'Mobile forms that drop before a service slot books',
+    ],
+    urgency: 'Comfort emergencies peak nights and weekends — when owners are still on service calls.',
+    primaryKeywords: [
+      'after hours answering service for HVAC contractors',
+      'missed call text back HVAC',
+      'lead capture website for HVAC company',
+      'job capture for HVAC',
+    ],
+    secondaryKeywords: [
+      'GoHighLevel for HVAC',
+      'HVAC booking website mobile',
+      'after hours HVAC dispatch booking',
+    ],
+    faqs: [
+      {
+        question: 'Is this an AI chatbot for HVAC?',
+        answer:
+          'No. Missed-call text-back, after-hours coverage, and estimate follow-up are wired to your CRM and calendar. Voice stack is chosen for the niche — not a one-size chatbot toy.',
+      },
+    ],
+  },
+  {
+    slug: 'plumbing',
+    name: 'Plumbing',
+    plural: 'plumbers',
+    tier: 'core',
+    headlineNoun: 'plumbing companies',
+    leakExamples: [
+      'Burst pipe and drain emergencies after hours',
+      'Water heater quote requests that sit cold',
+      'Sites that don’t work on a homeowner’s phone at 9pm',
+    ],
+    urgency: 'Water damage clocks start the moment the call is missed.',
+    primaryKeywords: [
+      'lead capture website for plumbing company',
+      'missed calls plumbing business',
+      'after hours plumbing booking',
+      'job capture for plumbers',
+    ],
+    secondaryKeywords: [
+      'GoHighLevel for plumbers',
+      'mobile plumbing booking site',
+      'emergency plumbing lead capture',
+    ],
+    faqs: [
+      {
+        question: 'Can Job Capture handle emergency plumbing calls?',
+        answer:
+          'Yes — missed and after-hours paths route toward booking, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
+      },
+    ],
+  },
+  {
+    slug: 'electrical',
+    name: 'Electrical',
+    plural: 'electricians',
+    tier: 'core',
+    headlineNoun: 'electrical contractors',
+    leakExamples: [
+      'Panel and outage calls nights and weekends',
+      'EV charger / generator quote forms that never convert',
+      'Desktop-only contractor sites on mobile search',
+    ],
+    urgency: 'Safety and power-loss jobs don’t schedule themselves from voicemail.',
+    primaryKeywords: [
+      'missed call booking for electricians',
+      'lead capture website electrical contractor',
+      'after hours electrician answering',
+      'job capture for electrical companies',
+    ],
+    secondaryKeywords: [
+      'GoHighLevel for electricians',
+      'EV charger booking website',
+      'generator install lead capture',
+    ],
+    faqs: [
+      {
+        question: 'Does this replace our office admin?',
+        answer:
+          'No. It covers the leak when nobody can pick up — missed calls, after-hours, and a site that books — so admin time goes to real jobs, not recovering dead leads.',
+      },
+    ],
+  },
+
+  // —— Tier A ——
+  {
+    slug: 'restoration',
+    name: 'Restoration',
+    plural: 'restoration companies',
+    tier: 'A',
+    headlineNoun: 'water, fire, and storm restoration companies',
+    leakExamples: [
+      'Water mitigation calls at 2am',
+      'Insurance referral leads that need instant response',
+      'Mobile sites that can’t start a claim intake',
+    ],
+    urgency: 'Mitigation SLAs punish every unanswered ring.',
+    primaryKeywords: [
+      'missed call text back for restoration company',
+      'after hours answering water damage restoration',
+      'lead capture website restoration contractor',
+      'job capture for restoration companies',
+    ],
+    secondaryKeywords: [
+      'storm restoration booking system',
+      'fire restoration missed calls',
+      'GoHighLevel for restoration',
+    ],
+    faqs: [
+      {
+        question: 'Is Job Capture built for 24/7 restoration?',
+        answer:
+          'Job Capture covers missed and after-hours paths into booking plus a live capture site in your GHL — the stack restoration owners need when every hour of silence costs the job.',
+      },
+    ],
+  },
+  {
+    slug: 'garage-doors',
+    name: 'Garage doors',
+    plural: 'garage door companies',
+    tier: 'A',
+    headlineNoun: 'garage door companies',
+    leakExamples: [
+      'Spring and opener emergencies after work',
+      'Same-day service requests that hit voicemail',
+      'Thin brochure sites with no mobile book path',
+    ],
+    urgency: 'Stuck doors and broken springs are evening-peak jobs.',
+    primaryKeywords: [
+      'missed calls garage door company',
+      'after hours garage door booking',
+      'lead capture website garage door',
+      'GoHighLevel for garage door company',
+    ],
+    secondaryKeywords: [
+      'garage door same day booking site',
+      'job capture garage door contractors',
+    ],
+    faqs: [
+      {
+        question: 'Will this work for a one-truck garage door shop?',
+        answer:
+          'Yes. Job Capture is built for owner-ops — live capture in your GHL in 72 business hours, plus phone coverage so you stay on installs while jobs still book.',
+      },
+    ],
+  },
+  {
+    slug: 'pest-control',
+    name: 'Pest control',
+    plural: 'pest control companies',
+    tier: 'A',
+    headlineNoun: 'pest control companies',
+    leakExamples: [
+      'Same-week pest sightings that call after dinner',
+      'Recurring service quotes that never get a text-back',
+      'Mobile forms that abandon before the address is saved',
+    ],
+    urgency: 'Homeowners call when they see the bug — not during your route window.',
+    primaryKeywords: [
+      'missed calls pest control business',
+      'lead capture website pest control',
+      'after hours pest control booking',
+      'job capture for pest control',
+    ],
+    secondaryKeywords: [
+      'GoHighLevel for pest control',
+      'pest control mobile booking site',
+    ],
+    faqs: [
+      {
+        question: 'Is this only for termite companies?',
+        answer:
+          'No. General pest, termite, and wildlife exclusion shops that live on the phone get the same Job Capture install — site + missed-call path in your GHL.',
+      },
+    ],
+  },
+  {
+    slug: 'windows-doors',
+    name: 'Windows & doors',
+    plural: 'window and door companies',
+    tier: 'A',
+    headlineNoun: 'window and door companies',
+    leakExamples: [
+      'In-home estimate requests after showroom hours',
+      'Storm-window and replacement leads that go cold',
+      'Desktop catalogs that don’t book on mobile',
+    ],
+    urgency: 'High-ticket estimate demand spikes evenings and weekends in growth suburbs.',
+    primaryKeywords: [
+      'mobile booking site for windows and doors company',
+      'lead capture website window replacement',
+      'missed calls door and window contractors',
+      'job capture windows and doors',
+    ],
+    secondaryKeywords: [
+      'GoHighLevel for window companies',
+      'after hours window estimate booking',
+    ],
+    faqs: [
+      {
+        question: 'Do you build us a full marketing site or a capture site?',
+        answer:
+          'Job Capture is a lead-capture install into your GoHighLevel — mobile-first forms to CRM and calendar — not a 90-day rebrand. Website Launch is the site-only path if phones are already covered.',
+      },
+    ],
+  },
+  {
+    slug: 'siding',
+    name: 'Siding',
+    plural: 'siding contractors',
+    tier: 'A',
+    headlineNoun: 'siding contractors',
+    leakExamples: [
+      'Storm and hail siding leads nights and weekends',
+      'Estimate follow-ups that never leave the inbox',
+      'Weak mobile capture on insurance-driven traffic',
+    ],
+    urgency: 'Storm seasons fill the phone — and punish slow follow-up.',
+    primaryKeywords: [
+      'lead capture website siding contractor',
+      'missed calls siding company',
+      'job capture for siding contractors',
+      'after hours siding estimate booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for siding companies', 'storm siding lead follow up'],
+    faqs: [
+      {
+        question: 'Can this help with storm-season volume?',
+        answer:
+          'Yes. Capture + missed-call / after-hours booking paths keep storm leads from dying while crews are on roofs and walls.',
+      },
+    ],
+  },
+  {
+    slug: 'insulation',
+    name: 'Insulation',
+    plural: 'insulation contractors',
+    tier: 'A',
+    headlineNoun: 'insulation and energy contractors',
+    leakExamples: [
+      'Attic and spray-foam quote requests after hours',
+      'Energy-rebate leads that need fast booking',
+      'Sites that don’t convert on a homeowner’s phone',
+    ],
+    urgency: 'New-build and retrofit demand in boom metros rewards whoever books first.',
+    primaryKeywords: [
+      'lead capture website insulation company',
+      'missed calls spray foam contractor',
+      'job capture for insulation contractors',
+      'mobile booking insulation estimate',
+    ],
+    secondaryKeywords: ['GoHighLevel for insulation', 'attic insulation after hours booking'],
+    faqs: [
+      {
+        question: 'Is this for spray foam only?',
+        answer:
+          'No. Spray foam, attic, and weatherization shops with phone-led demand all fit Job Capture — live GHL capture plus phone coverage.',
+      },
+    ],
+  },
+  {
+    slug: 'solar',
+    name: 'Solar',
+    plural: 'solar installers',
+    tier: 'A',
+    headlineNoun: 'solar and home-energy installers',
+    leakExamples: [
+      'Consultation requests that hit after the sales floor closes',
+      'Site-survey follow-ups that stall',
+      'Lead forms that don’t sync to a real calendar',
+    ],
+    urgency: 'High-ticket consults die when the first response is slow.',
+    primaryKeywords: [
+      'DFY website for solar installers',
+      'lead capture website solar company',
+      'missed calls solar installers',
+      'job capture for solar contractors',
+    ],
+    secondaryKeywords: [
+      'GoHighLevel for solar companies',
+      'solar consultation booking mobile',
+    ],
+    faqs: [
+      {
+        question: 'Do you run our solar ads?',
+        answer:
+          'No. We don’t touch ad budgets. Job Capture fixes the leak on the site and phones so the leads you already pay for actually book.',
+      },
+    ],
+  },
+  {
+    slug: 'generators',
+    name: 'Generators',
+    plural: 'generator installers',
+    tier: 'A',
+    headlineNoun: 'generator and backup-power companies',
+    leakExamples: [
+      'Outage-driven generator inquiries after storms',
+      'Transfer-switch quotes that never get a callback',
+      'Mobile sites that can’t book a site survey',
+    ],
+    urgency: 'Outage spikes are pure after-hours demand.',
+    primaryKeywords: [
+      'missed calls generator company',
+      'lead capture website generator install',
+      'after hours generator booking',
+      'job capture for generator contractors',
+    ],
+    secondaryKeywords: ['GoHighLevel for generator dealers', 'backup power estimate booking'],
+    faqs: [
+      {
+        question: 'Does this cover standby and portable generator shops?',
+        answer:
+          'Yes — any owner-led generator install business that loses jobs to missed calls and a weak mobile capture site.',
+      },
+    ],
+  },
+  {
+    slug: 'tree-service',
+    name: 'Tree service',
+    plural: 'tree service companies',
+    tier: 'A',
+    headlineNoun: 'tree service and arborist companies',
+    leakExamples: [
+      'Storm tree emergencies after hours',
+      'Removal quotes that go unanswered while crews are aloft',
+      'Sites that don’t book from a phone in the driveway',
+    ],
+    urgency: 'Storms create same-day demand — voicemail loses to whoever answers.',
+    primaryKeywords: [
+      'missed calls tree service',
+      'after hours tree removal booking',
+      'lead capture website tree service',
+      'job capture for tree companies',
+    ],
+    secondaryKeywords: ['GoHighLevel for tree service', 'storm tree emergency booking'],
+    faqs: [
+      {
+        question: 'Can this help with storm call surges?',
+        answer:
+          'Yes. Missed-call and after-hours paths plus a live capture site keep storm jobs booking while crews are in the field.',
+      },
+    ],
+  },
+  {
+    slug: 'pool-spa',
+    name: 'Pool & spa',
+    plural: 'pool and spa companies',
+    tier: 'A',
+    headlineNoun: 'pool and spa contractors',
+    leakExamples: [
+      'Service and remodel inquiries evenings and weekends',
+      'Equipment failure calls that hit voicemail',
+      'Brochure sites with no mobile book path',
+    ],
+    urgency: 'Seasonal peaks and equipment failures don’t respect office hours.',
+    primaryKeywords: [
+      'missed calls pool service company',
+      'lead capture website pool contractor',
+      'job capture for pool and spa',
+      'after hours pool booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for pool companies', 'pool remodel estimate booking'],
+    faqs: [
+      {
+        question: 'Service routes or remodel — who is this for?',
+        answer:
+          'Both. If the leak is phones and a weak mobile capture site, Job Capture installs the fix in your GHL in 72 business hours.',
+      },
+    ],
+  },
+  {
+    slug: 'foundation-waterproofing',
+    name: 'Foundation & waterproofing',
+    plural: 'foundation and waterproofing contractors',
+    tier: 'A',
+    headlineNoun: 'foundation and waterproofing companies',
+    leakExamples: [
+      'Basement leak calls during and after storms',
+      'Inspection requests that die overnight',
+      'High-ticket estimate forms that don’t work on mobile',
+    ],
+    urgency: 'Water in the basement makes every unanswered call expensive.',
+    primaryKeywords: [
+      'missed calls waterproofing company',
+      'lead capture website foundation repair',
+      'job capture foundation contractors',
+      'after hours basement waterproofing booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for foundation repair', 'crawlspace waterproofing booking'],
+    faqs: [
+      {
+        question: 'Is this only for emergency waterproofing?',
+        answer:
+          'Emergency and planned foundation/waterproofing work both fit — Job Capture covers the capture site and missed-call path so quotes don’t die overnight.',
+      },
+    ],
+  },
+
+  // —— Tier B ——
+  {
+    slug: 'remodeling',
+    name: 'Remodeling',
+    plural: 'remodeling contractors',
+    tier: 'B',
+    headlineNoun: 'remodeling and renovation companies',
+    leakExamples: [
+      'Kitchen and bath consult requests after showroom hours',
+      'Design-lead follow-ups that stall for days',
+      'Portfolio sites that don’t book a consult on mobile',
+    ],
+    urgency: 'High-ticket consults go to whoever responds first.',
+    primaryKeywords: [
+      'lead capture website remodeling contractor',
+      'missed calls general contractor remodel',
+      'job capture for remodeling companies',
+      'mobile booking remodel consultation',
+    ],
+    secondaryKeywords: ['GoHighLevel for remodelers', 'kitchen remodel lead capture'],
+    faqs: [
+      {
+        question: 'We’re not an emergency trade — do we still need this?',
+        answer:
+          'If consults and estimates come by phone and your site doesn’t book on mobile, yes. Job Capture is for the leak — not only for burst pipes.',
+      },
+    ],
+  },
+  {
+    slug: 'painting',
+    name: 'Painting',
+    plural: 'painting contractors',
+    tier: 'B',
+    headlineNoun: 'painting contractors',
+    leakExamples: [
+      'Interior/exterior estimate requests evenings',
+      'Quote follow-ups that never get a text-back',
+      'Gallery sites with no mobile capture',
+    ],
+    urgency: 'Seasonal painting demand rewards fast booking, not pretty portfolios alone.',
+    primaryKeywords: [
+      'lead capture website painting contractor',
+      'missed calls painting company',
+      'job capture for painters',
+      'mobile painting estimate booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for painters', 'after hours painting quotes'],
+    faqs: [
+      {
+        question: 'Interior and exterior shops?',
+        answer:
+          'Both. Owner-led painting companies that lose jobs to missed calls and weak mobile capture are the fit.',
+      },
+    ],
+  },
+  {
+    slug: 'flooring',
+    name: 'Flooring',
+    plural: 'flooring companies',
+    tier: 'B',
+    headlineNoun: 'flooring companies',
+    leakExamples: [
+      'Measure and install requests after store hours',
+      'Showroom leads that never get a callback',
+      'Catalog sites that don’t book on a phone',
+    ],
+    urgency: 'Move-in and remodel timelines punish slow first response.',
+    primaryKeywords: [
+      'lead capture website flooring company',
+      'missed calls flooring contractor',
+      'job capture for flooring companies',
+      'mobile flooring estimate booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for flooring stores', 'hardwood flooring lead capture'],
+    faqs: [
+      {
+        question: 'Retail showroom or mobile installer?',
+        answer:
+          'Either — if the phone and mobile site are the leak, Job Capture installs capture into your GHL and covers missed calls.',
+      },
+    ],
+  },
+  {
+    slug: 'landscaping',
+    name: 'Landscaping',
+    plural: 'landscaping companies',
+    tier: 'B',
+    headlineNoun: 'landscaping and lawn companies',
+    leakExamples: [
+      'Design and lawn leads that call while crews are on-site',
+      'Seasonal quote requests nights and weekends',
+      'Weak mobile sites in new-construction suburbs',
+    ],
+    urgency: 'Spring and storm seasons flood the phone.',
+    primaryKeywords: [
+      'after hours calls landscaping business',
+      'lead capture website landscaping company',
+      'missed calls lawn care business',
+      'job capture for landscapers',
+    ],
+    secondaryKeywords: ['GoHighLevel for landscaping', 'lawn care mobile booking'],
+    faqs: [
+      {
+        question: 'Lawn care only or design-build?',
+        answer:
+          'Both. Phone-led landscaping, lawn, and hardscape shops with weak mobile capture are in scope.',
+      },
+    ],
+  },
+  {
+    slug: 'concrete-paving',
+    name: 'Concrete & paving',
+    plural: 'concrete and paving contractors',
+    tier: 'B',
+    headlineNoun: 'concrete and paving companies',
+    leakExamples: [
+      'Driveway and flatwork quotes after hours',
+      'Builder and homeowner leads that go cold',
+      'Sites that don’t capture a job address on mobile',
+    ],
+    urgency: 'Weather windows and builder schedules reward fast booking.',
+    primaryKeywords: [
+      'lead capture website concrete contractor',
+      'missed calls paving company',
+      'job capture for concrete companies',
+      'mobile concrete estimate booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for concrete contractors', 'asphalt paving lead capture'],
+    faqs: [
+      {
+        question: 'Residential flatwork or commercial lots?',
+        answer:
+          'Both fit when the leak is missed calls and a site that doesn’t convert on mobile.',
+      },
+    ],
+  },
+  {
+    slug: 'fencing',
+    name: 'Fencing',
+    plural: 'fence companies',
+    tier: 'B',
+    headlineNoun: 'fence companies',
+    leakExamples: [
+      'Fence estimate requests evenings in new subdivisions',
+      'Storm repair calls that hit voicemail',
+      'Thin sites with no book-now path',
+    ],
+    urgency: 'New-build metros create evening estimate demand.',
+    primaryKeywords: [
+      'lead capture website fence company',
+      'missed calls fencing contractor',
+      'job capture for fence companies',
+      'mobile fence estimate booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for fence companies', 'after hours fence quotes'],
+    faqs: [
+      {
+        question: 'Wood, vinyl, or iron — does it matter?',
+        answer:
+          'No. If you book jobs by phone and lose them to voicemail or a weak mobile site, Job Capture is the install.',
+      },
+    ],
+  },
+  {
+    slug: 'locksmith',
+    name: 'Locksmith',
+    plural: 'locksmiths',
+    tier: 'B',
+    headlineNoun: 'locksmith companies',
+    leakExamples: [
+      'Lockout calls nights and weekends',
+      'Rekey and access jobs that need instant booking',
+      'Directory-dependent shops with no owned capture site',
+    ],
+    urgency: 'Lockouts are pure after-hours, first-to-answer jobs.',
+    primaryKeywords: [
+      'missed calls locksmith business',
+      'after hours locksmith booking',
+      'lead capture website locksmith',
+      'job capture for locksmiths',
+    ],
+    secondaryKeywords: ['GoHighLevel for locksmiths', 'mobile locksmith booking site'],
+    faqs: [
+      {
+        question: 'Mobile locksmith or shop-based?',
+        answer:
+          'Mobile-first locksmiths especially — Job Capture covers missed/after-hours booking and a live capture site you own in GHL.',
+      },
+    ],
+  },
+  {
+    slug: 'appliance-repair',
+    name: 'Appliance repair',
+    plural: 'appliance repair companies',
+    tier: 'B',
+    headlineNoun: 'appliance repair companies',
+    leakExamples: [
+      'Same-week repair requests after dinner',
+      'Booking links that don’t work on mobile',
+      'Missed calls while techs are on prior jobs',
+    ],
+    urgency: 'Broken appliances create evening call spikes.',
+    primaryKeywords: [
+      'missed calls appliance repair',
+      'lead capture website appliance repair',
+      'job capture appliance repair company',
+      'mobile appliance repair booking',
+    ],
+    secondaryKeywords: ['GoHighLevel for appliance repair', 'after hours appliance service booking'],
+    faqs: [
+      {
+        question: 'Residential only?',
+        answer:
+          'Residential and light commercial appliance repair shops that live on the phone both fit.',
+      },
+    ],
+  },
+]
+
+export function getTrade(slug: string): Trade | undefined {
+  return TRADES.find((t) => t.slug === slug)
+}
+
+export function tradePath(slug: string): string {
+  return `/for/${slug}`
+}
+
+export function tradesByTier(tier: TradeTier | 'all' = 'all'): Trade[] {
+  if (tier === 'all') return TRADES
+  return TRADES.filter((t) => t.tier === tier)
+}
