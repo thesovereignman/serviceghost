@@ -4,6 +4,8 @@ import { GhostMark } from './ghost-mark'
 const FOOTER_LINKS = [
   { href: '/how-it-works', label: 'How it works' },
   { href: '/job-capture', label: 'Job Capture' },
+  { href: '/for', label: 'Trades' },
+  { href: '/markets', label: 'Markets' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/assessment', label: 'Assessment' },
   { href: '/about', label: 'About' },

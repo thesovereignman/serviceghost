@@ -20,6 +20,8 @@ export const SITEMAP_PATHS = [
   '/job-capture',
   '/privacy',
   '/terms',
+  '/for',
+  '/markets',
 ] as const
 
 export type SitemapPath = (typeof SITEMAP_PATHS)[number]

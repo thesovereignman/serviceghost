@@ -12,6 +12,7 @@ Learned from serviceghost.ai GSC (2026-08): 45 not indexed / 23 indexed / 4 impr
 - [ ] Soft `redirect()` stubs are **not** shipped — use permanent **301** at the edge (`vercel.json`) for aliases
 - [ ] Internal tools (`/login`, `/dashboard`, `/ops`, `/checkout`, experiments) are `noindex` + Disallow
 - [ ] Apex host is canonical (`www` / alternate TLDs → apex 301)
+- [ ] pSEO stays allowlisted (`/for`, `/markets`, `/for/[trade]`, `/markets/[metro]` from `lib/seo/pseo`) — **no** thin city×trade matrix until GSC shows hub demand (see `docs/PSEO-KEYWORD-MAP.md`)
 
 ### Metadata
 - [ ] Unique title (≤60) + description (150–160) per indexable page
