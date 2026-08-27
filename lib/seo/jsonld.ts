@@ -28,6 +28,13 @@ export function organizationSchema() {
       '@id': `${SITE_URL}/#founder`,
       name: 'Jason Rashidnia',
       url: absoluteUrl('/about'),
+      sameAs: [
+        'https://jasonrashidnia.com',
+        'https://www.linkedin.com/in/jasonrashidnia',
+        'https://twitter.com/jasonrashidnia',
+        'https://github.com/thesovereignman',
+        'https://www.instagram.com/jasonrashidnia/',
+      ],
     },
     contactPoint: {
       '@type': 'ContactPoint',
@@ -122,6 +129,13 @@ export function personSchema() {
     worksFor: { '@id': `${SITE_URL}/#organization` },
     description:
       'Founder of Service Ghost. Builds job-capture installs for roofing, HVAC, plumbing, and electrical — Tampa and San Francisco.',
+    sameAs: [
+      'https://jasonrashidnia.com',
+      'https://www.linkedin.com/in/jasonrashidnia',
+      'https://twitter.com/jasonrashidnia',
+      'https://github.com/thesovereignman',
+      'https://www.instagram.com/jasonrashidnia/',
+    ],
   }
 }
 
