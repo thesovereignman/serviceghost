@@ -62,6 +62,13 @@ export default function AboutPage() {
             <em>fully autonomous</em>.
           </p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
+            More about the founder, current work, and writing:{' '}
+            <a href="https://jasonrashidnia.com" rel="me" style={{ color: 'var(--sg-ink)' }}>
+              jasonrashidnia.com
+            </a>
+            .
+          </p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
             Based in Tampa and San Francisco. ICP: roofing, HVAC, plumbing, and electrical owners who lose jobs
             to missed calls and weak mobile capture.
           </p>
