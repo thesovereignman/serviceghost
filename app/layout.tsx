@@ -3,7 +3,7 @@ import { Instrument_Serif, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { graphSchema, organizationSchema, websiteSchema } from "@/lib/seo/jsonld";
+import { graphSchema, organizationSchema, personSchema, websiteSchema } from "@/lib/seo/jsonld";
 import { defaultOgImages } from "@/lib/seo/metadata";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo/site";
 
@@ -68,7 +68,7 @@ export const viewport: Viewport = {
   themeColor: "#F5F0E3",
 };
 
-const rootJsonLd = graphSchema(organizationSchema(), websiteSchema());
+const rootJsonLd = graphSchema(organizationSchema(), websiteSchema(), personSchema());
 
 export default function RootLayout({
   children,
