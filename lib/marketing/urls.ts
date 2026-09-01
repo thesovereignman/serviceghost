@@ -5,7 +5,7 @@
 
 export const LAUNCH_CALL_URL =
   process.env.NEXT_PUBLIC_LAUNCH_CALL_URL ||
-  'https://cal.com/coolestcompanyever/service-ghost'
+  'https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi'
 
 /** Job Capture Launch — 50% deposit ($2,498.50). */
 export const STRIPE_CHECKOUT_URL =
@@ -17,7 +17,7 @@ export const STRIPE_ASSESSMENT_URL =
   process.env.NEXT_PUBLIC_STRIPE_ASSESSMENT_URL ||
   'https://buy.stripe.com/5kQ9AUg2O624aKq1wE33W01'
 
-/** Cal.com embed src (same event; embed flag for iframe chrome). */
+/** Calendar embed src. GHL and Cal.com both tolerate the embed query flag. */
 export function launchCallEmbedUrl(base = LAUNCH_CALL_URL): string {
   try {
     const u = new URL(base)

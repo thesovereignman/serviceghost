@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
   title: 'Book a Launch Call',
-  description: '15–20 minute Launch Call for Job Capture. Tampa & San Francisco money trades.',
+  description: '15-minute Launch Call for Job Capture.',
   path: '/book',
 })
 
@@ -32,7 +32,7 @@ export default function BookPage() {
             Book a Launch Call
           </h1>
           <p style={{ fontSize: 17, color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 520 }}>
-            15–20 minutes. Pick Job Capture Launch, Website Launch, or Ghost Agent. Capacity: 4 installs / week.
+            15 minutes with Jason. See whether Job Capture Launch, Website Launch, or Ghost Agent fits the gaps in your current follow-up.
           </p>
 
           <div className="sg-panel" style={{ minHeight: 640, overflow: 'hidden' }}>
@@ -46,7 +46,7 @@ export default function BookPage() {
           <p style={{ marginTop: 16, fontSize: 13, color: 'var(--sg-muted)' }}>
             Calendar not loading?{' '}
             <a href={LAUNCH_CALL_URL} style={{ color: 'var(--sg-madder)' }}>
-              Open Cal.com
+              Open GHL calendar
             </a>
             {' · '}
             <Link href="/assessment" style={{ color: 'var(--sg-madder)' }}>
