@@ -22,6 +22,7 @@ export const SITEMAP_PATHS = [
   '/terms',
   '/for',
   '/markets',
+  '/namecrawl',
 ] as const
 
 export type SitemapPath = (typeof SITEMAP_PATHS)[number]

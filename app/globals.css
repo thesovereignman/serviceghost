@@ -526,6 +526,20 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 
+.marketing .namecrawl-steps {
+  display: grid;
+  gap: 32px 40px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .marketing .namecrawl-hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .marketing .namecrawl-steps {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
 /* Legacy inner helper */
 .marketing .sg-inner {
   max-width: 1120px;

@@ -86,6 +86,7 @@ export const leads = pgTable('leads', {
   notes: text('notes'),
   // 'assessment' | 'scorecard' | 'contact' | 'waitlist' | 'capacity-claim' | 'redesign' (parked)
   // | 'roof-estimate' | 'roof-estimate-contractor' (Ideabrowser lab)
+  // | 'namecrawl-audit'
   source: text('source').notNull().default('redesign'),
   // new → contacted → won | lost
   status: text('status').notNull().default('new'),

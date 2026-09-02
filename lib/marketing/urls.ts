@@ -17,6 +17,9 @@ export const STRIPE_ASSESSMENT_URL =
   process.env.NEXT_PUBLIC_STRIPE_ASSESSMENT_URL ||
   'https://buy.stripe.com/5kQ9AUg2O624aKq1wE33W01'
 
+/** Namecrawl Placement Sprint — $299. Empty until the Payment Link is created. */
+export const STRIPE_NAMECRAWL_URL = process.env.NEXT_PUBLIC_STRIPE_NAMECRAWL_URL || ''
+
 /** Calendar embed src. GHL and Cal.com both tolerate the embed query flag. */
 export function launchCallEmbedUrl(base = LAUNCH_CALL_URL): string {
   try {

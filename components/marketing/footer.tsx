@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
   { href: '/markets', label: 'Markets' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/assessment', label: 'Assessment' },
+  { href: '/namecrawl', label: 'Namecrawl' },
   { href: '/about', label: 'About' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
