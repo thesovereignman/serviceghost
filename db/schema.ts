@@ -54,6 +54,57 @@ export const prospects = pgTable('prospects', {
   status: text('status').notNull().default('sourced'),
 })
 
+// Client-facing Job Leak Scorecard (7 Job Leak + 5 Local Dominance dimensions).
+// Only created for gold/silver qualified prospects when generating a scorecard.
+// Matches the APT scorecard structure from lib/apt/scorecard.ts.
+export const prospectScorecards = pgTable('prospect_scorecards', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  prospectId: uuid('prospect_id')
+    .notNull()
+    .unique()
+    .references(() => prospects.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+
+  // Overall scorecard results
+  overallScore: integer('overall_score'), // 0-100 (jobLeakTotal + localTotal)
+  recommendedSku: text('recommended_sku'), // 'Job Capture Launch' | 'Website Launch' | etc.
+  skuPrice: text('sku_price'), // '$4,997' | '$1,997' | etc.
+  primaryLeak: text('primary_leak'), // Human-readable primary issue
+
+  // Job Leak dimensions (7 checks, max 70 points)
+  jlSpeedFirstImpression: integer('jl_speed_first_impression'), // 0-10
+  jlSpeedEvidence: text('jl_speed_evidence'),
+  jlPhoneTapToCall: integer('jl_phone_tap_to_call'), // 0-10
+  jlPhoneEvidence: text('jl_phone_evidence'),
+  jlBookingFormCapture: integer('jl_booking_form_capture'), // 0-10
+  jlBookingEvidence: text('jl_booking_evidence'),
+  jlAfterHoursMissed: integer('jl_after_hours_missed'), // 0-10
+  jlAfterHoursEvidence: text('jl_after_hours_evidence'),
+  jlOfferCta: integer('jl_offer_cta'), // 0-10
+  jlOfferEvidence: text('jl_offer_evidence'),
+  jlOnSiteTrust: integer('jl_on_site_trust'), // 0-10
+  jlOnSiteTrustEvidence: text('jl_on_site_trust_evidence'),
+  jlFollowUpTracking: integer('jl_follow_up_tracking'), // 0-10
+  jlFollowUpEvidence: text('jl_follow_up_evidence'),
+
+  // Local Dominance dimensions (5 checks, max 30 points)
+  ldMapsGbp: integer('ld_maps_gbp'), // 0-6
+  ldMapsEvidence: text('ld_maps_evidence'),
+  ldLocalPackKeywords: integer('ld_local_pack_keywords'), // 0-6
+  ldLocalPackEvidence: text('ld_local_pack_evidence'),
+  ldNapConsistency: integer('ld_nap_consistency'), // 0-6
+  ldNapEvidence: text('ld_nap_evidence'),
+  ldServiceGeoPages: integer('ld_service_geo_pages'), // 0-6
+  ldServiceGeoEvidence: text('ld_service_geo_evidence'),
+  ldReviewVolumeVsMarket: integer('ld_review_volume_vs_market'), // 0-6
+  ldReviewEvidence: text('ld_review_evidence'),
+
+  // Scorecard lifecycle
+  // 'not_started' | 'in_progress' | 'completed' | 'delivered'
+  status: text('status').notNull().default('not_started'),
+})
+
 export const aiOutputs = pgTable('ai_outputs', {
   id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
   prospectId: uuid('prospect_id')
@@ -184,6 +235,8 @@ export type ScraperJob = typeof scraperJobs.$inferSelect
 export type NewScraperJob = typeof scraperJobs.$inferInsert
 export type Prospect = typeof prospects.$inferSelect
 export type NewProspect = typeof prospects.$inferInsert
+export type ProspectScorecard = typeof prospectScorecards.$inferSelect
+export type NewProspectScorecard = typeof prospectScorecards.$inferInsert
 export type AiOutput = typeof aiOutputs.$inferSelect
 export type NewAiOutput = typeof aiOutputs.$inferInsert
 export type Lead = typeof leads.$inferSelect
