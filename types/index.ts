@@ -12,6 +12,8 @@ export type QualificationTier = 'gold' | 'silver' | 'skip'
 
 export type ScraperJobStatus = 'pending' | 'running' | 'succeeded' | 'failed'
 
+export type ScorecardStatus = 'not_started' | 'in_progress' | 'completed' | 'delivered'
+
 // Raw shape returned by Apify google-maps-scraper actor
 export interface ApifyPlaceResult {
   placeId?: string
