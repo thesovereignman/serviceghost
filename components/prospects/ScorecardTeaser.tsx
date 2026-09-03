@@ -19,12 +19,46 @@ export function ScorecardTeaser({
   const [isPending, startTransition] = useTransition()
   const [isEditing, setIsEditing] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [formData, setFormData] = useState<Partial<ScorecardInput>>(
-    scorecard || {
-      prospectId,
-      status: 'not_started',
+  const [formData, setFormData] = useState<Partial<ScorecardInput>>(() => {
+    if (scorecard) {
+      return {
+        prospectId: scorecard.prospectId,
+        overallScore: scorecard.overallScore,
+        recommendedSku: scorecard.recommendedSku,
+        skuPrice: scorecard.skuPrice,
+        primaryLeak: scorecard.primaryLeak,
+        jlSpeedFirstImpression: scorecard.jlSpeedFirstImpression,
+        jlSpeedEvidence: scorecard.jlSpeedEvidence,
+        jlPhoneTapToCall: scorecard.jlPhoneTapToCall,
+        jlPhoneEvidence: scorecard.jlPhoneEvidence,
+        jlBookingFormCapture: scorecard.jlBookingFormCapture,
+        jlBookingEvidence: scorecard.jlBookingEvidence,
+        jlAfterHoursMissed: scorecard.jlAfterHoursMissed,
+        jlAfterHoursEvidence: scorecard.jlAfterHoursEvidence,
+        jlOfferCta: scorecard.jlOfferCta,
+        jlOfferEvidence: scorecard.jlOfferEvidence,
+        jlOnSiteTrust: scorecard.jlOnSiteTrust,
+        jlOnSiteTrustEvidence: scorecard.jlOnSiteTrustEvidence,
+        jlFollowUpTracking: scorecard.jlFollowUpTracking,
+        jlFollowUpEvidence: scorecard.jlFollowUpEvidence,
+        ldMapsGbp: scorecard.ldMapsGbp,
+        ldMapsEvidence: scorecard.ldMapsEvidence,
+        ldLocalPackKeywords: scorecard.ldLocalPackKeywords,
+        ldLocalPackEvidence: scorecard.ldLocalPackEvidence,
+        ldNapConsistency: scorecard.ldNapConsistency,
+        ldNapEvidence: scorecard.ldNapEvidence,
+        ldServiceGeoPages: scorecard.ldServiceGeoPages,
+        ldServiceGeoEvidence: scorecard.ldServiceGeoEvidence,
+        ldReviewVolumeVsMarket: scorecard.ldReviewVolumeVsMarket,
+        ldReviewEvidence: scorecard.ldReviewEvidence,
+        status: scorecard.status as 'not_started' | 'in_progress' | 'completed' | 'delivered',
+      }
     }
-  )
+    return {
+      prospectId,
+      status: 'not_started' as const,
+    }
+  })
 
   const jobLeakTotal = (formData.jlSpeedFirstImpression || 0) +
     (formData.jlPhoneTapToCall || 0) +

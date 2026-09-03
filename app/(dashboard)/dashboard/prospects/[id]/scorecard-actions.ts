@@ -77,18 +77,18 @@ export async function upsertScorecard(input: ScorecardInput) {
   const now = new Date()
 
   if (existing) {
-    // Update
+    // Update (exclude prospectId from update)
+    const { prospectId, ...updateData } = data
     await db
       .update(prospectScorecards)
       .set({
-        ...data,
+        ...updateData,
         updatedAt: now,
       })
       .where(eq(prospectScorecards.id, existing.id))
   } else {
     // Insert
     await db.insert(prospectScorecards).values({
-      prospectId: data.prospectId,
       ...data,
       createdAt: now,
       updatedAt: now,
