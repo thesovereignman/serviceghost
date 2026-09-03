@@ -83,27 +83,47 @@ export default async function ScorecardSharePage({
     )
   }
 
-  const jobLeakDims = [
-    { id: 'JL1', name: 'Speed & first impression', score: scorecard.jlSpeedFirstImpression || 0, max: 10, evidence: scorecard.jlSpeedEvidence },
-    { id: 'JL2', name: 'Phone / tap-to-call', score: scorecard.jlPhoneTapToCall || 0, max: 10, evidence: scorecard.jlPhoneEvidence },
-    { id: 'JL3', name: 'Booking / form capture', score: scorecard.jlBookingFormCapture || 0, max: 10, evidence: scorecard.jlBookingEvidence },
-    { id: 'JL4', name: 'After-hours / missed inquiry', score: scorecard.jlAfterHoursMissed || 0, max: 10, evidence: scorecard.jlAfterHoursEvidence },
-    { id: 'JL5', name: 'Offer & CTA', score: scorecard.jlOfferCta || 0, max: 10, evidence: scorecard.jlOfferEvidence },
-    { id: 'JL6', name: 'On-site trust', score: scorecard.jlOnSiteTrust || 0, max: 10, evidence: scorecard.jlOnSiteTrustEvidence },
-    { id: 'JL7', name: 'Follow-up / tracking', score: scorecard.jlFollowUpTracking || 0, max: 10, evidence: scorecard.jlFollowUpEvidence },
+  // Collect all dimensions with scores to find the three worst
+  const allDims = [
+    { id: '01', door: 'Site', name: 'Speed & first impression', score: scorecard.jlSpeedFirstImpression || 0, max: 10, evidence: scorecard.jlSpeedEvidence },
+    { id: '02', door: 'Ghost', name: 'Phone / tap-to-call', score: scorecard.jlPhoneTapToCall || 0, max: 10, evidence: scorecard.jlPhoneEvidence },
+    { id: '03', door: 'Site', name: 'Booking / form capture', score: scorecard.jlBookingFormCapture || 0, max: 10, evidence: scorecard.jlBookingEvidence },
+    { id: '04', door: 'Ghost', name: 'After-hours / missed inquiry', score: scorecard.jlAfterHoursMissed || 0, max: 10, evidence: scorecard.jlAfterHoursEvidence },
+    { id: '05', door: 'Site', name: 'Offer & CTA', score: scorecard.jlOfferCta || 0, max: 10, evidence: scorecard.jlOfferEvidence },
+    { id: '06', door: 'Site', name: 'On-site trust', score: scorecard.jlOnSiteTrust || 0, max: 10, evidence: scorecard.jlOnSiteTrustEvidence },
+    { id: '07', door: 'Ghost', name: 'Follow-up / tracking', score: scorecard.jlFollowUpTracking || 0, max: 10, evidence: scorecard.jlFollowUpEvidence },
+    { id: '08', door: 'Local', name: 'Maps / GBP presence', score: scorecard.ldMapsGbp || 0, max: 6, evidence: scorecard.ldMapsEvidence },
+    { id: '09', door: 'Local', name: 'Local pack / money keywords', score: scorecard.ldLocalPackKeywords || 0, max: 6, evidence: scorecard.ldLocalPackEvidence },
+    { id: '10', door: 'Local', name: 'NAP consistency', score: scorecard.ldNapConsistency || 0, max: 6, evidence: scorecard.ldNapEvidence },
+    { id: '11', door: 'Local', name: 'Service & geo pages', score: scorecard.ldServiceGeoPages || 0, max: 6, evidence: scorecard.ldServiceGeoEvidence },
+    { id: '12', door: 'Local', name: 'Review volume vs market', score: scorecard.ldReviewVolumeVsMarket || 0, max: 6, evidence: scorecard.ldReviewEvidence },
   ]
 
-  const localDims = [
-    { id: 'LD1', name: 'Maps / GBP presence', score: scorecard.ldMapsGbp || 0, max: 6, evidence: scorecard.ldMapsEvidence },
-    { id: 'LD2', name: 'Local pack / money keywords', score: scorecard.ldLocalPackKeywords || 0, max: 6, evidence: scorecard.ldLocalPackEvidence },
-    { id: 'LD3', name: 'NAP consistency', score: scorecard.ldNapConsistency || 0, max: 6, evidence: scorecard.ldNapEvidence },
-    { id: 'LD4', name: 'Service & geo pages', score: scorecard.ldServiceGeoPages || 0, max: 6, evidence: scorecard.ldServiceGeoEvidence },
-    { id: 'LD5', name: 'Review volume vs market', score: scorecard.ldReviewVolumeVsMarket || 0, max: 6, evidence: scorecard.ldReviewEvidence },
-  ]
+  // Find the three worst-scoring dimensions (lowest % of max) with evidence
+  const threeLeaks = allDims
+    .filter(d => d.evidence && d.evidence.length > 10) // Only dimensions with real evidence
+    .sort((a, b) => (a.score / a.max) - (b.score / b.max)) // Sort by % of max score (worst first)
+    .slice(0, 3)
 
-  const jobLeakTotal = jobLeakDims.reduce((sum, d) => sum + d.score, 0)
-  const localTotal = localDims.reduce((sum, d) => sum + d.score, 0)
-  const overall = scorecard.overallScore || (jobLeakTotal + localTotal)
+  const jobLeakTotal = (
+    (scorecard.jlSpeedFirstImpression ?? 0) +
+    (scorecard.jlPhoneTapToCall ?? 0) +
+    (scorecard.jlBookingFormCapture ?? 0) +
+    (scorecard.jlAfterHoursMissed ?? 0) +
+    (scorecard.jlOfferCta ?? 0) +
+    (scorecard.jlOnSiteTrust ?? 0) +
+    (scorecard.jlFollowUpTracking ?? 0)
+  )
+
+  const localTotal = (
+    (scorecard.ldMapsGbp ?? 0) +
+    (scorecard.ldLocalPackKeywords ?? 0) +
+    (scorecard.ldNapConsistency ?? 0) +
+    (scorecard.ldServiceGeoPages ?? 0) +
+    (scorecard.ldReviewVolumeVsMarket ?? 0)
+  )
+
+  const overall = scorecard.overallScore ?? (jobLeakTotal + localTotal)
 
   return (
     <div className="sg-rail sg-rail-wide apt-sc">
@@ -172,63 +192,58 @@ export default async function ScorecardSharePage({
       </section>
 
       <section className="sg-pad apt-leaks-kicker">
-        <div className="apt-kicker">Job Leak dimensions (7 checks)</div>
+        <div className="apt-kicker">Three leaks. Your work is not the problem.</div>
       </section>
 
-      {jobLeakDims.map((dim, i) => (
-        <section
-          key={dim.id}
-          className="sg-pad apt-leak"
-          style={i === jobLeakDims.length - 1 ? undefined : { borderBottom: '1px solid var(--sg-rule)' }}
-        >
+      {threeLeaks.length > 0 ? (
+        threeLeaks.map((leak, i) => (
+          <section
+            key={leak.id}
+            className="sg-pad apt-leak"
+            style={i === threeLeaks.length - 1 ? { borderBottom: '1.5px solid var(--sg-ink)' } : undefined}
+          >
+            <div>
+              <div className="apt-mark">{leak.id}</div>
+              <div className="apt-kind">{leak.door}</div>
+            </div>
+            <div>
+              <h2 className="apt-leak-title">{leak.name}</h2>
+              <p className="apt-body">{leak.evidence}</p>
+              <p className="apt-cost">{leak.id} · {leak.score}/{leak.max}</p>
+            </div>
+          </section>
+        ))
+      ) : (
+        <section className="sg-pad apt-leak" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
           <div>
-            <div className="apt-mark">{dim.id}</div>
-            <div className="apt-kind">{dim.score}/{dim.max}</div>
+            <div className="apt-mark">—</div>
+            <div className="apt-kind">Site</div>
           </div>
           <div>
-            <h2 className="apt-leak-title">{dim.name}</h2>
-            {dim.evidence && <p className="apt-body">{dim.evidence}</p>}
-          </div>
-        </section>
-      ))}
-
-      <section className="sg-pad apt-leaks-kicker" style={{ marginTop: 48 }}>
-        <div className="apt-kicker">Local Dominance dimensions (5 checks)</div>
-      </section>
-
-      {localDims.map((dim, i) => (
-        <section
-          key={dim.id}
-          className="sg-pad apt-leak"
-          style={i === localDims.length - 1 ? { borderBottom: '1.5px solid var(--sg-ink)' } : { borderBottom: '1px solid var(--sg-rule)' }}
-        >
-          <div>
-            <div className="apt-mark">{dim.id}</div>
-            <div className="apt-kind">{dim.score}/{dim.max}</div>
-          </div>
-          <div>
-            <h2 className="apt-leak-title">{dim.name}</h2>
-            {dim.evidence && <p className="apt-body">{dim.evidence}</p>}
+            <h2 className="apt-leak-title">{scorecard.primaryLeak || 'Scorecard in progress'}</h2>
+            <p className="apt-body">
+              Your Job Leak Scorecard is being prepared. We'll send the full version when it's ready.
+            </p>
           </div>
         </section>
-      ))}
+      )}
 
       <section className="apt-split">
         <div className="sg-pad apt-split-l">
           <div className="apt-kicker">What we would fix first</div>
-          <p className="apt-serif">{scorecard.recommendedSku || 'Job Capture Launch'}</p>
-          {scorecard.primaryLeak && (
-            <p className="apt-fact">{scorecard.primaryLeak}</p>
-          )}
+          <p className="apt-serif">
+            {scorecard.primaryLeak || `${threeLeaks[0]?.name || 'The front door'}.`}
+          </p>
+          <p className="apt-fact">
+            Then the next two leaks. Your work is not the problem. The door is.
+          </p>
         </div>
         <div className="sg-pad apt-split-r">
           <div className="apt-sku-head">If you want the door fixed</div>
-          {scorecard.recommendedSku && scorecard.skuPrice && (
-            <div className="apt-sku">
-              <span>{scorecard.recommendedSku}</span>
-              <span className="apt-price">{scorecard.skuPrice}</span>
-            </div>
-          )}
+          <div className="apt-sku">
+            <span>{scorecard.recommendedSku || 'Job Capture Launch'}</span>
+            <span className="apt-price">{scorecard.skuPrice || '$4,997'}</span>
+          </div>
         </div>
       </section>
 
