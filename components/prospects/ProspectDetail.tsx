@@ -6,9 +6,10 @@ import { useRouter } from 'next/navigation'
 import { ChevronLeft, ExternalLink, Loader2 } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { EditableField } from './EditableField'
+import { ScorecardTeaser } from './ScorecardTeaser'
 import { updateProspectStatus } from '@/app/(dashboard)/dashboard/prospects/[id]/actions'
 import { scoreProspectPresence } from '@/lib/presence/prospect'
-import type { Prospect, AiOutput } from '@/db/schema'
+import type { Prospect, AiOutput, ProspectScorecard } from '@/db/schema'
 import type { ProspectStatus } from '@/types'
 
 const NEXT_STATUS: Partial<Record<ProspectStatus, { next: ProspectStatus; label: string }>> = {
@@ -30,9 +31,11 @@ function fieldEdited(userEdits: unknown, field: string): boolean {
 export function ProspectDetail({
   prospect,
   output,
+  scorecard,
 }: {
   prospect: Prospect
   output: AiOutput | null
+  scorecard: ProspectScorecard | null
 }) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
@@ -193,8 +196,17 @@ export function ProspectDetail({
           )}
         </aside>
 
-        {/* Right: AI outputs */}
+        {/* Right: Scorecard + AI outputs */}
         <div className="space-y-5">
+          {/* Scorecard teaser (gold/silver only) */}
+          {(prospect.qualificationTier === 'gold' || prospect.qualificationTier === 'silver') && (
+            <ScorecardTeaser
+              prospectId={prospect.id}
+              prospectName={prospect.name}
+              scorecard={scorecard}
+            />
+          )}
+
           {!output && (
             <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
               No AI copy generated yet. Go back to{' '}

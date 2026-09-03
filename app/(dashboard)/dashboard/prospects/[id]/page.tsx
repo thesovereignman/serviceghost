@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { db } from '@/db'
-import { prospects, aiOutputs } from '@/db/schema'
+import { prospects, aiOutputs, prospectScorecards } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { ProspectDetail } from '@/components/prospects/ProspectDetail'
 
@@ -28,5 +28,11 @@ export default async function ProspectDetailPage({
     .where(eq(aiOutputs.prospectId, id))
     .limit(1)
 
-  return <ProspectDetail prospect={prospect} output={output ?? null} />
+  const [scorecard] = await db
+    .select()
+    .from(prospectScorecards)
+    .where(eq(prospectScorecards.prospectId, id))
+    .limit(1)
+
+  return <ProspectDetail prospect={prospect} output={output ?? null} scorecard={scorecard ?? null} />
 }
