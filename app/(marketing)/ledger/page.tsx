@@ -43,14 +43,14 @@ const ENTRIES: LedgerEntry[] = [
   {
     id: 'service-ghost',
     trade: 'Home services',
-    market: 'Tampa & SF',
+    market: 'Across the US',
     status: 'ours',
     headline: 'Service Ghost — building in public on our own stack',
-    body: 'We run Job Capture on ourselves first. Assessment → deposit → install capacity. This page will fill with client ledgers as installs clear for publication.',
+    body: 'We run Job Capture on ourselves first. Scorecard → deposit → install capacity. This page will fill with client ledgers as installs clear for publication.',
     metric: 'Live',
     metricLabel: 'Operator status',
     href: '/assessment',
-    cta: 'Start with Assessment',
+    cta: 'Start with Scorecard',
   },
 ]
 
@@ -207,7 +207,7 @@ export default function LedgerPage() {
         <p style={{ marginTop: 28, fontSize: 14, color: 'var(--sg-muted)' }}>
           More client ledgers publish here after install + clearance. Want yours on this page?{' '}
           <Link href="/assessment" style={{ color: 'var(--sg-madder)' }}>
-            Book Assessment
+            Get Scorecard
           </Link>
           .
         </p>

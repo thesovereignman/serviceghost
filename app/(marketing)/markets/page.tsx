@@ -9,7 +9,7 @@ import { MARKETS, marketsByState } from '@/lib/seo/pseo/markets'
 export const metadata = pageMetadata({
   title: 'Job Capture markets',
   description:
-    'Job Capture for growth metros in Texas, North Carolina, Tennessee, Alabama, Oklahoma, Idaho — plus Tampa and San Francisco. Missed-call and mobile capture for home-service trades.',
+    'Job Capture for home-service contractors across the US. Explore local market guides, get missed-call coverage, and start with a free Job Leak Scorecard.',
   path: '/markets',
 })
 
@@ -49,12 +49,12 @@ export default function MarketsHubPage() {
             maxWidth: '18ch',
           }}
         >
-          Where is Service Ghost expanding Job Capture?
+          Where does Service Ghost work?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          {MARKETS.length} metro pages for contractors in fast-growing Sun Belt and Mountain West corridors — plus
-          our Tampa and San Francisco beachheads. Same product: GHL job capture + after-hours phone coverage. Free
-          Job Leak Scorecard to start.
+          We serve home-service contractors across the US. These {MARKETS.length} local guides are a starting point,
+          not a limit on coverage. Get a lead-capture website and phone coverage, wherever your business operates
+          in the US. Start with a free Job Leak Scorecard.
         </p>
       </section>
 

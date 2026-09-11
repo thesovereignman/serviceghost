@@ -7,7 +7,7 @@ const FOOTER_LINKS = [
   { href: '/for', label: 'Trades' },
   { href: '/markets', label: 'Markets' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/assessment', label: 'Assessment' },
+  { href: '/assessment', label: 'Scorecard' },
   { href: '/about', label: 'About' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
@@ -19,7 +19,7 @@ export function FooterLanding() {
     <footer className="sg-footer-landing" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 14 }}>
       <span className="sg-footer-landing-left">
         <GhostMark size={15} solid />
-        <span>Your GHL. Your data. Tampa &amp; San Francisco.</span>
+        <span>Your business. Your data. Across the US.</span>
       </span>
       <nav
         style={{

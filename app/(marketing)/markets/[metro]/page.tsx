@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   if (!market) return {}
   return pageMetadata({
     title: `Job Capture in ${market.name}, ${market.stateCode}`,
-    description: `Missed-call and mobile job capture for home-service contractors in ${market.region}. Live GHL install + after-hours coverage — free Job Leak Scorecard.`,
+    description: `Missed-call and mobile job capture for home-service contractors in ${market.region}. Live website setup + after-hours coverage — free Job Leak Scorecard.`,
     path: `/markets/${market.slug}`,
   })
 }
@@ -60,7 +60,7 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
     ]),
     serviceSchema({
       name: `Job Capture — ${market.name}`,
-      description: `DFY job capture for money trades in ${market.region}: GoHighLevel lead-capture site plus missed-call and after-hours booking.`,
+      description: `DFY job capture for money trades in ${market.region}: lead-capture site plus missed-call and after-hours booking.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed,
@@ -92,7 +92,7 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
           How do {market.name} contractors stop missed after-hours jobs?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          In {market.region}, Job Capture installs a mobile lead-capture site in your GoHighLevel and covers missed
+          In {market.region}, Job Capture installs a mobile lead-capture website you own and covers missed
           and after-hours calls so booked jobs don’t die in voicemail. {market.growthAngle} Start with a free Job Leak
           Scorecard.
         </p>
@@ -143,7 +143,7 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
         </div>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
           Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live in
-          72 business hours. You own the GHL sub-account; we install capture and phone coverage.
+          72 business hours. You own your account and data; we install capture and phone coverage.
         </p>
         <p style={{ fontSize: 15, margin: '20px 0 0' }}>
           <Link href="/for" style={{ color: 'var(--sg-ink)' }}>

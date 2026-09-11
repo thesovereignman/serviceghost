@@ -90,10 +90,10 @@ export default function CheckoutPage() {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14.5, lineHeight: 1.55 }}>
               {[
-                'Live lead-capture site in your GHL ≤72 business hours',
+                'Live lead-capture website you own ≤72 business hours',
                 'Ghost on the phones — missed / after-hours / estimate follow-up',
                 'Month 1 Ghost Agent included',
-                'You own the GHL account',
+                'You own your account and data',
               ].map((line) => (
                 <li
                   key={line}

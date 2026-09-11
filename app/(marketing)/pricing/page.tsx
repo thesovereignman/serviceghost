@@ -17,7 +17,7 @@ import {
 export const metadata = pageMetadata({
   title: 'Pricing',
   description:
-    'Job Capture Launch $4,997 · Website Launch $1,997 · Ghost Agent $997 + $497/mo · Job Leak Assessment free.',
+    'Job Capture Launch $4,997 · Website Launch $1,997 · Ghost Agent $997 + $497/mo · Job Leak Scorecard free.',
   path: '/pricing',
 })
 
@@ -32,7 +32,7 @@ const pricingJsonLd = graphSchema(
   serviceSchema({
     name: 'Service Ghost offers',
     description:
-      'Job Capture, Website Launch, Ghost Agent, and free Job Leak Assessment for money trades in Tampa and San Francisco.',
+      'Job Capture, Website Launch, Ghost Agent, and free Job Leak Scorecard for money trades across the US.',
     url: '/pricing',
     offers: FLAGSHIP_OFFERS,
   }),
@@ -65,7 +65,7 @@ export default function PricingPage() {
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '58ch', margin: 0 }}>
           No &quot;contact us for pricing&quot;, no discovery call to find out what something costs. If you want
-          the cheapest version of this: the assessment is free and you can act on it yourself.
+          the cheapest version of this: the scorecard is free and you can act on it yourself.
         </p>
       </section>
 
@@ -83,7 +83,7 @@ export default function PricingPage() {
               marginBottom: 14,
             }}
           >
-            Job Leak Assessment
+            Job Leak Scorecard
           </div>
           <div
             style={{
@@ -156,12 +156,12 @@ export default function PricingPage() {
             one payment · ≤72 business hours
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
-            Live lead-capture site in your GHL + Ghost on the phones + month 1. The default close when the site
+            Live lead-capture website you own + Ghost on the phones + month 1. The default close when the site
             is the leak.
           </p>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, opacity: 0.85, marginBottom: 24, flex: 1 }}>
             {[
-              'Live GHL capture site ≤72h',
+              'Live lead-capture site ≤72h',
               'Forms → CRM · calendar-ready',
               'Missed-call / after-hours path',
               'Estimate follow-up that books',
@@ -217,7 +217,7 @@ export default function PricingPage() {
           </p>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, color: 'var(--sg-muted)', marginBottom: 24, flex: 1 }}>
             {[
-              'Live GHL capture site ≤72h',
+              'Live lead-capture site ≤72h',
               'Mobile-first · forms to CRM',
               'Calendar-ready booking path',
               'No Ghost Agent included',
@@ -333,7 +333,7 @@ export default function PricingPage() {
           <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 13, lineHeight: 1.9 }}>
             {(
               [
-                ['Agency retainer, Tampa', '$2–5k/mo'],
+                ['Agency retainer', '$2–5k/mo'],
                 ['One junior marketer', '$1.8k/mo + time'],
                 ['Doing it yourself', '~6 hrs/week'],
               ] as const
@@ -395,7 +395,7 @@ export default function PricingPage() {
               maxWidth: '26ch',
             }}
           >
-            Not sure which one? The assessment answers it.
+            Not sure which one? The scorecard helps you choose.
           </div>
           <div style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '52ch' }}>
             It tells you whether the leak is the site, the phones, or both. Free, back within a day — then book
@@ -403,7 +403,7 @@ export default function PricingPage() {
           </div>
         </div>
         <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '18px 28px', whiteSpace: 'nowrap' }}>
-          Get Assessment
+          Get Scorecard
         </Link>
       </section>
 

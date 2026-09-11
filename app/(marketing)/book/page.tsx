@@ -46,11 +46,11 @@ export default function BookPage() {
           <p style={{ marginTop: 16, fontSize: 13, color: 'var(--sg-muted)' }}>
             Calendar not loading?{' '}
             <a href={LAUNCH_CALL_URL} style={{ color: 'var(--sg-madder)' }}>
-              Open GHL calendar
+              Open booking calendar
             </a>
             {' · '}
             <Link href="/assessment" style={{ color: 'var(--sg-madder)' }}>
-              Get Assessment
+              Get Scorecard
             </Link>
           </p>
         </div>

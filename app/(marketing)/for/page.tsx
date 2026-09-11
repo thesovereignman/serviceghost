@@ -9,7 +9,7 @@ import { TRADES, tradesByTier } from '@/lib/seo/pseo/trades'
 export const metadata = pageMetadata({
   title: 'Job Capture by trade',
   description:
-    'Job Capture for roofing, HVAC, plumbing, electrical, and expanded home-service trades — stop missed after-hours calls with a GHL capture site and phone coverage.',
+    'Job Capture for roofing, HVAC, plumbing, electrical, and expanded home-service trades — stop missed after-hours calls with a lead-capture site and phone coverage.',
   path: '/for',
 })
 
@@ -85,7 +85,7 @@ export default function ForTradesHubPage() {
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
           Service Ghost builds Job Capture for owner-ops where missed and after-hours calls leak revenue —{' '}
-          {TRADES.length} trade pages below. Same offer everywhere: live GHL capture site + phone coverage, starting
+          {TRADES.length} trade pages below. Same offer everywhere: live lead capture site + phone coverage, starting
           with a free Job Leak Scorecard.
         </p>
       </section>
@@ -102,7 +102,7 @@ export default function ForTradesHubPage() {
         </p>
       </section>
 
-      <FooterSite tagline="Your GHL. Your data. Score the leak first." />
+      <FooterSite tagline="Your business. Your data. Score the leak first." />
     </div>
   )
 }

@@ -19,9 +19,10 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 - **Flagship:** Job Capture Launch **$4,997**
 - **Free wedge:** Job Leak **Scorecard** (never say “audit” on cold)
 - **Warm deep dive:** Assessment **$999**
+- **Public copy:** Say “Free Job Leak Scorecard”; describe account ownership and lead capture in plain language. Keep GHL/GoHighLevel as internal implementation terminology.
 - **Client OS:** GoHighLevel (**client-owned** sub-accounts)
 - **SG sales CRM:** **GoHighLevel sales location** (not Attio) — see `docs/GHL-API.md` · `docs/GHL-DIAL-QUEUE.md`
-- **ICP:** Roofing / HVAC / plumbing / electrical — Tampa & SF
+- **ICP:** Roofing / HVAC / plumbing / electrical — owner-operated home-service companies across the US
 - **Fonts (production):** Instrument Serif + Satoshi/Geist — **not** Klim/Untitled trial fonts
 - **Proof:** No “600+ SMBs,” fake logos, or fictional trade case studies
 - **GHL docs brain:** `research/ghl-docs/` + `docs/GHL-API.md`

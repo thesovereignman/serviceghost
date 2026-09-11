@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
   title: 'Contact',
-  description: 'Reach Service Ghost — Launch Call or Job Leak Assessment for money trades.',
+  description: 'Reach Service Ghost — Launch Call or Job Leak Scorecard for money trades.',
   path: '/contact',
 })
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
             </Link>
             . Prefer the free wedge?{' '}
             <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
-              Get an Assessment
+              Get a Scorecard
             </Link>
             .
           </p>

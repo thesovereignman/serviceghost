@@ -7,7 +7,7 @@ import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
 
-/** Three-field assessment form — Website, Name, Email (Aug Free Assessment / Landing wedge). */
+/** Three-field assessment form — Website, Name, Email (Aug Free Scorecard / Landing wedge). */
 export function AssessmentForm({
   surface = 'page',
 }: {
@@ -157,7 +157,7 @@ export function AssessmentForm({
           className="sg-btn sg-btn-primary"
           style={{ width: '100%', padding: 17, marginTop: 6 }}
         >
-          {pending ? 'Reading your site…' : 'Send me the assessment'}
+          {pending ? 'Reading your site…' : 'Send me the scorecard'}
         </button>
       </form>
       <div

@@ -133,7 +133,7 @@ export function HeroScanForm() {
             marginTop: 14,
           }}
         >
-          Free Job Leak Assessment. The ghost reads your site and names what&apos;s leaking — within a day.
+          Free Job Leak Scorecard. Send your website and see what to fix first — within a day.
           Then book a Launch Call if you want the fix.
         </div>
       ) : null}
@@ -147,7 +147,7 @@ export function HeroScanForm() {
             marginTop: 14,
           }}
         >
-          Your Job Leak Assessment is queued — {domain}. Real notes on your site and capture gaps, within a
+          Your Job Leak Scorecard is queued — {domain}. Real notes on your site and capture gaps, within a
           day.
         </div>
       ) : null}

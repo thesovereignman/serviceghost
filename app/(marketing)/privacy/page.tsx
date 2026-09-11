@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 export const metadata = pageMetadata({
   title: 'Privacy',
   description:
-    'Service Ghost privacy policy — what we collect for assessments and client work, why we hold it, and how to delete it.',
+    'Service Ghost privacy policy — what we collect for scorecard requests and client work, why we hold it, and how to delete it.',
   path: '/privacy',
 })
 
@@ -47,11 +47,11 @@ export default function PrivacyPage() {
           [
             [
               '01 · What we collect',
-              'When you request an assessment: the website address you enter, your name, and your email address. When you become a client: billing details held by our payment processor, and access to the marketing accounts you choose to connect. We do not use tracking pixels from advertising networks on this site. Analytics are first-party and record page views without cross-site ad identifiers.',
+              'When you request a scorecard: the website address you enter, your name, and your email address. When you become a client: billing details held by our payment processor, and access to the marketing accounts you choose to connect. We do not use tracking pixels from advertising networks on this site. Analytics are first-party and record page views without cross-site ad identifiers.',
             ],
             [
               '02 · Why we hold it',
-              'To produce and send the assessment you asked for, to deliver work you have paid for, and to keep records our accountant needs. Nothing else. We will not email you about anything you didn’t ask for.',
+              'To produce and send the scorecard you asked for, to deliver work you have paid for, and to keep records our accountant needs. Nothing else. We will not email you about anything you didn’t ask for.',
             ],
             [
               '03 · Who else sees it',
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             ],
             [
               '04 · How long',
-              'Assessment requests: 12 months, then deleted. Client records: 7 years, because tax law requires it. Ask us to delete an assessment request earlier and we will, same day.',
+              'Scorecard requests: 12 months, then deleted. Client records: 7 years, because tax law requires it. Ask us to delete a scorecard request earlier and we will, same day.',
             ],
             [
               '05 · Your rights',
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           .
         </p>
       </section>
-      <FooterSite tagline="Tampa & San Francisco · privacy@serviceghost.ai" />
+      <FooterSite tagline="Across the US · privacy@serviceghost.ai" />
     </div>
   )
 }

@@ -20,10 +20,10 @@ const SITE_LINKS = [
   { href: '/work/grow-moringa', label: 'Work', hideHand: true },
   { href: '/pricing', label: 'Pricing', hideHand: true },
   { href: '/about', label: 'About', hideHand: true },
-  { href: '/assessment', label: 'Free assessment', hideHand: false },
+  { href: '/assessment', label: 'Free scorecard', hideHand: false },
 ] as const
 
-/** Site nav — Work · Pricing · About · Free assessment (Aug Pricing/Assessment). */
+/** Site nav — Work · Pricing · About · Free scorecard (Aug Pricing/Assessment). */
 export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'assessment' }) {
   return (
     <header className="sg-header">

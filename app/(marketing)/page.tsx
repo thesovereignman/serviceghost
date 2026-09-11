@@ -54,7 +54,7 @@ const homeJsonLd = graphSchema(
   serviceSchema({
     name: 'Job Capture for money trades',
     description:
-      'Missed calls become booked jobs. Live lead-capture site in GoHighLevel plus Ghost phone coverage for roofing, HVAC, plumbing, and electrical — Tampa and San Francisco.',
+      'Missed calls become booked jobs. Live lead-capture website you own plus Ghost phone coverage for roofing, HVAC, plumbing, and electrical — across the US.',
     url: '/',
     offers: FLAGSHIP_OFFERS,
   })
@@ -80,7 +80,7 @@ export default function HomePage() {
             <GhostMark size={28} />
           </div>
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-            Job capture for money trades · Tampa &amp; San Francisco
+            Job capture for money trades · Across the US
           </div>
           <h1
             style={{
@@ -103,7 +103,7 @@ export default function HomePage() {
               margin: '0 auto 34px',
             }}
           >
-            A lead-capture site in your GHL plus a Ghost on the phones — so roofing, HVAC, plumbing, and
+            A lead-capture website plus a Ghost on the phones — so roofing, HVAC, plumbing, and
             electrical owners stay on the tools.
           </p>
           <div className="sg-panel" style={{ padding: 24, textAlign: 'left', maxWidth: 760, margin: '0 auto' }}>
@@ -194,7 +194,7 @@ export default function HomePage() {
               [
                 [
                   'Live capture site',
-                  'Installed in your GoHighLevel — mobile-first, forms to CRM, calendar-ready — within 72 business hours.',
+                  'Built for your business — mobile-first, forms to CRM, calendar-ready — within 72 business hours.',
                   'Live',
                 ],
                 [
@@ -204,7 +204,7 @@ export default function HomePage() {
                 ],
                 [
                   'You own the account',
-                  "Client-owned GHL. Install + recipes + accountability — not software seats you can't leave.",
+                  "Your account, your customer data. Setup + support + accountability — not software seats you can't leave.",
                   'Yours',
                 ],
               ] as const
@@ -340,10 +340,10 @@ export default function HomePage() {
         >
           <div style={{ maxWidth: 760 }}>
             <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-              The wedge · free assessment
+              Free Job Leak Scorecard
             </div>
             <h2 style={{ fontSize: 'clamp(27px, 3.4vw, 38px)', margin: '0 0 18px' }}>
-              Send your URL. Get what&apos;s leaking.
+              See what to fix first.
             </h2>
             <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
               The ghost reads your site and sends a short, real teardown — mobile capture gaps, missed-call
@@ -371,7 +371,7 @@ export default function HomePage() {
                 ],
                 [
                   '“I\'ve been burned by agencies.”',
-                  "We're not a 90-day rebrand. Job Capture is a 72-hour lead-capture install into your GHL plus a booking agent path. Written timeline: live in 72 business hours or we work free until it is.",
+                  "We're not a 90-day rebrand. Job Capture is a 72-hour lead-capture setup for your business plus a booking agent path. Written timeline: live in 72 business hours or we work free until it is.",
                 ],
                 [
                   '“Too expensive.”',
@@ -426,7 +426,7 @@ export default function HomePage() {
           <div style={{ maxWidth: 560, margin: '0 auto 34px', textAlign: 'left' }}>
             {(
               [
-                'Free Job Leak Assessment — or skip straight to a Launch Call.',
+                'Free Job Leak Scorecard — or skip straight to a Launch Call.',
                 '15–20 min Launch Call → pick Job Capture, Website Launch, or Ghost Agent.',
                 '50% deposit → site live in ≤72 business hours. Four installs a week, max.',
               ] as const
@@ -471,7 +471,7 @@ export default function HomePage() {
               Book Launch Call
             </Link>
             <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
-              Get Job Leak Assessment
+              Get Job Leak Scorecard
             </a>
           </div>
           <p
@@ -598,7 +598,7 @@ function SampleWho() {
           padding: '15px 20px',
         }}
       >
-        <span style={{ fontSize: 14, fontWeight: 600 }}>Tampa & San Francisco · owner-ops</span>
+        <span style={{ fontSize: 14, fontWeight: 600 }}>Across the US · owner-ops</span>
         <span style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 11.5, color: 'var(--sg-muted)' }}>08:17</span>
       </div>
     </div>

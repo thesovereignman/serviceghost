@@ -45,7 +45,7 @@ export const TRADES: Trade[] = [
       'job capture for roofing companies',
     ],
     secondaryKeywords: [
-      'GoHighLevel for roofers',
+      'Lead capture for roofers',
       'roofing company missed calls',
       'mobile booking site roofing',
       'storm lead follow up roofing',
@@ -54,7 +54,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do roofers need Job Capture or just an answering service?',
         answer:
-          'An answering service takes a message. Job Capture installs a mobile lead-capture site in your GoHighLevel plus missed-call and after-hours paths that book into the calendar — so storm and leak jobs don’t die in voicemail.',
+          'An answering service takes a message. Job Capture installs a mobile lead-capture website you own plus missed-call and after-hours paths that book into the calendar — so storm and leak jobs don’t die in voicemail.',
       },
       {
         question: 'How fast can a roofing capture site go live?',
@@ -82,7 +82,7 @@ export const TRADES: Trade[] = [
       'job capture for HVAC',
     ],
     secondaryKeywords: [
-      'GoHighLevel for HVAC',
+      'Lead capture for HVAC',
       'HVAC booking website mobile',
       'after hours HVAC dispatch booking',
     ],
@@ -113,7 +113,7 @@ export const TRADES: Trade[] = [
       'job capture for plumbers',
     ],
     secondaryKeywords: [
-      'GoHighLevel for plumbers',
+      'Lead capture for plumbers',
       'mobile plumbing booking site',
       'emergency plumbing lead capture',
     ],
@@ -144,7 +144,7 @@ export const TRADES: Trade[] = [
       'job capture for electrical companies',
     ],
     secondaryKeywords: [
-      'GoHighLevel for electricians',
+      'Lead capture for electricians',
       'EV charger booking website',
       'generator install lead capture',
     ],
@@ -179,13 +179,13 @@ export const TRADES: Trade[] = [
     secondaryKeywords: [
       'storm restoration booking system',
       'fire restoration missed calls',
-      'GoHighLevel for restoration',
+      'Lead capture for restoration',
     ],
     faqs: [
       {
         question: 'Is Job Capture built for 24/7 restoration?',
         answer:
-          'Job Capture covers missed and after-hours paths into booking plus a live capture site in your GHL — the stack restoration owners need when every hour of silence costs the job.',
+          'Job Capture covers missed and after-hours paths into booking plus a live capture website you own — the stack restoration owners need when every hour of silence costs the job.',
       },
     ],
   },
@@ -205,7 +205,7 @@ export const TRADES: Trade[] = [
       'missed calls garage door company',
       'after hours garage door booking',
       'lead capture website garage door',
-      'GoHighLevel for garage door company',
+      'Lead capture for garage door company',
     ],
     secondaryKeywords: [
       'garage door same day booking site',
@@ -215,7 +215,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Will this work for a one-truck garage door shop?',
         answer:
-          'Yes. Job Capture is built for owner-ops — live capture in your GHL in 72 business hours, plus phone coverage so you stay on installs while jobs still book.',
+          'Yes. Job Capture is built for owner-ops — live capture connected to your customer account in 72 business hours, plus phone coverage so you stay on installs while jobs still book.',
       },
     ],
   },
@@ -238,14 +238,14 @@ export const TRADES: Trade[] = [
       'job capture for pest control',
     ],
     secondaryKeywords: [
-      'GoHighLevel for pest control',
+      'Lead capture for pest control',
       'pest control mobile booking site',
     ],
     faqs: [
       {
         question: 'Is this only for termite companies?',
         answer:
-          'No. General pest, termite, and wildlife exclusion shops that live on the phone get the same Job Capture install — site + missed-call path in your GHL.',
+          'No. General pest, termite, and wildlife exclusion shops that live on the phone get the same Job Capture install — site + missed-call path connected to your customer account.',
       },
     ],
   },
@@ -268,14 +268,14 @@ export const TRADES: Trade[] = [
       'job capture windows and doors',
     ],
     secondaryKeywords: [
-      'GoHighLevel for window companies',
+      'Lead capture for window companies',
       'after hours window estimate booking',
     ],
     faqs: [
       {
         question: 'Do you build us a full marketing site or a capture site?',
         answer:
-          'Job Capture is a lead-capture install into your GoHighLevel — mobile-first forms to CRM and calendar — not a 90-day rebrand. Website Launch is the site-only path if phones are already covered.',
+          'Job Capture is a lead-capture setup for your business — mobile-first forms to CRM and calendar — not a 90-day rebrand. Website Launch is the site-only path if phones are already covered.',
       },
     ],
   },
@@ -297,7 +297,7 @@ export const TRADES: Trade[] = [
       'job capture for siding contractors',
       'after hours siding estimate booking',
     ],
-    secondaryKeywords: ['GoHighLevel for siding companies', 'storm siding lead follow up'],
+    secondaryKeywords: ['Lead capture for siding companies', 'storm siding lead follow up'],
     faqs: [
       {
         question: 'Can this help with storm-season volume?',
@@ -324,12 +324,12 @@ export const TRADES: Trade[] = [
       'job capture for insulation contractors',
       'mobile booking insulation estimate',
     ],
-    secondaryKeywords: ['GoHighLevel for insulation', 'attic insulation after hours booking'],
+    secondaryKeywords: ['Lead capture for insulation', 'attic insulation after hours booking'],
     faqs: [
       {
         question: 'Is this for spray foam only?',
         answer:
-          'No. Spray foam, attic, and weatherization shops with phone-led demand all fit Job Capture — live GHL capture plus phone coverage.',
+          'No. Spray foam, attic, and weatherization shops with phone-led demand all fit Job Capture — live lead capture plus phone coverage.',
       },
     ],
   },
@@ -352,7 +352,7 @@ export const TRADES: Trade[] = [
       'job capture for solar contractors',
     ],
     secondaryKeywords: [
-      'GoHighLevel for solar companies',
+      'Lead capture for solar companies',
       'solar consultation booking mobile',
     ],
     faqs: [
@@ -381,7 +381,7 @@ export const TRADES: Trade[] = [
       'after hours generator booking',
       'job capture for generator contractors',
     ],
-    secondaryKeywords: ['GoHighLevel for generator dealers', 'backup power estimate booking'],
+    secondaryKeywords: ['Lead capture for generator dealers', 'backup power estimate booking'],
     faqs: [
       {
         question: 'Does this cover standby and portable generator shops?',
@@ -408,7 +408,7 @@ export const TRADES: Trade[] = [
       'lead capture website tree service',
       'job capture for tree companies',
     ],
-    secondaryKeywords: ['GoHighLevel for tree service', 'storm tree emergency booking'],
+    secondaryKeywords: ['Lead capture for tree service', 'storm tree emergency booking'],
     faqs: [
       {
         question: 'Can this help with storm call surges?',
@@ -435,12 +435,12 @@ export const TRADES: Trade[] = [
       'job capture for pool and spa',
       'after hours pool booking',
     ],
-    secondaryKeywords: ['GoHighLevel for pool companies', 'pool remodel estimate booking'],
+    secondaryKeywords: ['Lead capture for pool companies', 'pool remodel estimate booking'],
     faqs: [
       {
         question: 'Service routes or remodel — who is this for?',
         answer:
-          'Both. If the leak is phones and a weak mobile capture site, Job Capture installs the fix in your GHL in 72 business hours.',
+          'Both. If the leak is phones and a weak mobile capture site, Job Capture sets up your website and phone coverage in 72 business hours.',
       },
     ],
   },
@@ -462,7 +462,7 @@ export const TRADES: Trade[] = [
       'job capture foundation contractors',
       'after hours basement waterproofing booking',
     ],
-    secondaryKeywords: ['GoHighLevel for foundation repair', 'crawlspace waterproofing booking'],
+    secondaryKeywords: ['Lead capture for foundation repair', 'crawlspace waterproofing booking'],
     faqs: [
       {
         question: 'Is this only for emergency waterproofing?',
@@ -491,7 +491,7 @@ export const TRADES: Trade[] = [
       'job capture for remodeling companies',
       'mobile booking remodel consultation',
     ],
-    secondaryKeywords: ['GoHighLevel for remodelers', 'kitchen remodel lead capture'],
+    secondaryKeywords: ['Lead capture for remodelers', 'kitchen remodel lead capture'],
     faqs: [
       {
         question: 'We’re not an emergency trade — do we still need this?',
@@ -518,7 +518,7 @@ export const TRADES: Trade[] = [
       'job capture for painters',
       'mobile painting estimate booking',
     ],
-    secondaryKeywords: ['GoHighLevel for painters', 'after hours painting quotes'],
+    secondaryKeywords: ['Lead capture for painters', 'after hours painting quotes'],
     faqs: [
       {
         question: 'Interior and exterior shops?',
@@ -545,12 +545,12 @@ export const TRADES: Trade[] = [
       'job capture for flooring companies',
       'mobile flooring estimate booking',
     ],
-    secondaryKeywords: ['GoHighLevel for flooring stores', 'hardwood flooring lead capture'],
+    secondaryKeywords: ['Lead capture for flooring stores', 'hardwood flooring lead capture'],
     faqs: [
       {
         question: 'Retail showroom or mobile installer?',
         answer:
-          'Either — if the phone and mobile site are the leak, Job Capture installs capture into your GHL and covers missed calls.',
+          'Either — if the phone and mobile site are the leak, Job Capture sets up your website and inquiry handling and covers missed calls.',
       },
     ],
   },
@@ -572,7 +572,7 @@ export const TRADES: Trade[] = [
       'missed calls lawn care business',
       'job capture for landscapers',
     ],
-    secondaryKeywords: ['GoHighLevel for landscaping', 'lawn care mobile booking'],
+    secondaryKeywords: ['Lead capture for landscaping', 'lawn care mobile booking'],
     faqs: [
       {
         question: 'Lawn care only or design-build?',
@@ -599,7 +599,7 @@ export const TRADES: Trade[] = [
       'job capture for concrete companies',
       'mobile concrete estimate booking',
     ],
-    secondaryKeywords: ['GoHighLevel for concrete contractors', 'asphalt paving lead capture'],
+    secondaryKeywords: ['Lead capture for concrete contractors', 'asphalt paving lead capture'],
     faqs: [
       {
         question: 'Residential flatwork or commercial lots?',
@@ -626,7 +626,7 @@ export const TRADES: Trade[] = [
       'job capture for fence companies',
       'mobile fence estimate booking',
     ],
-    secondaryKeywords: ['GoHighLevel for fence companies', 'after hours fence quotes'],
+    secondaryKeywords: ['Lead capture for fence companies', 'after hours fence quotes'],
     faqs: [
       {
         question: 'Wood, vinyl, or iron — does it matter?',
@@ -653,12 +653,12 @@ export const TRADES: Trade[] = [
       'lead capture website locksmith',
       'job capture for locksmiths',
     ],
-    secondaryKeywords: ['GoHighLevel for locksmiths', 'mobile locksmith booking site'],
+    secondaryKeywords: ['Lead capture for locksmiths', 'mobile locksmith booking site'],
     faqs: [
       {
         question: 'Mobile locksmith or shop-based?',
         answer:
-          'Mobile-first locksmiths especially — Job Capture covers missed/after-hours booking and a live capture site you own in GHL.',
+          'Mobile-first locksmiths especially — Job Capture covers missed/after-hours booking and a live capture website you own.',
       },
     ],
   },
@@ -680,7 +680,7 @@ export const TRADES: Trade[] = [
       'job capture appliance repair company',
       'mobile appliance repair booking',
     ],
-    secondaryKeywords: ['GoHighLevel for appliance repair', 'after hours appliance service booking'],
+    secondaryKeywords: ['Lead capture for appliance repair', 'after hours appliance service booking'],
     faqs: [
       {
         question: 'Residential only?',
