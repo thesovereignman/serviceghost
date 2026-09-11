@@ -43,14 +43,14 @@ const ENTRIES: LedgerEntry[] = [
   {
     id: 'service-ghost',
     trade: 'Home services',
-    market: 'Tampa & SF',
+    market: 'US',
     status: 'ours',
     headline: 'Service Ghost — building in public on our own stack',
     body: 'We run Job Capture on ourselves first. Assessment → deposit → install capacity. This page will fill with client ledgers as installs clear for publication.',
     metric: 'Live',
     metricLabel: 'Operator status',
     href: '/assessment',
-    cta: 'Start with Assessment',
+    cta: 'Get Job Leak Scorecard',
   },
 ]
 

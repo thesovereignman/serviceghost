@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} — Job Capture for money trades`,
   },
   description:
-    "Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical — Tampa & San Francisco.",
+    "Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical owners across the US.",
   // Brand ghost mark — SVG + generated app/icon.png (file convention). No blank default .ico.
   icons: {
     icon: [

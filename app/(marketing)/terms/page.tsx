@@ -103,7 +103,7 @@ export default function TermsPage() {
           .
         </p>
       </section>
-      <FooterSite tagline="Tampa & San Francisco · hello@serviceghost.ai" />
+      <FooterSite tagline="Job Capture for home-service companies across the US · hello@serviceghost.ai" />
     </div>
   )
 }

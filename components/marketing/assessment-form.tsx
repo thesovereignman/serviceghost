@@ -4,10 +4,13 @@ import { useActionState, useEffect, useRef } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
+import { ATTRIBUTION_FIELDS, type Attribution } from '@/lib/analytics/attribution'
+import { persistClientAttribution } from '@/lib/analytics/attribution-client'
+import { FUNNEL_EVENTS } from '@/lib/analytics/funnel'
 
 const initial: AssessmentState = null
 
-/** Three-field assessment form — Website, Name, Email (Aug Free Assessment / Landing wedge). */
+/** Three-field scorecard form — Website, Name, Email. Attribution is hidden. */
 export function AssessmentForm({
   surface = 'page',
 }: {
@@ -16,16 +19,52 @@ export function AssessmentForm({
   const [state, action, pending] = useActionState(submitAssessment, initial)
   const started = useRef(false)
 
+  function currentAttrs(): Attribution {
+    return persistClientAttribution({
+      scorecard_variant: surface === 'landing' ? 'homepage-wedge' : 'assessment-page',
+    })
+  }
+
   useEffect(() => {
     if (state?.status !== 'success' || state.email === 'ok') return
+    const attrs = persistClientAttribution({
+      scorecard_variant: surface === 'landing' ? 'homepage-wedge' : 'assessment-page',
+    })
     identifyEmail(state.email, { website: state.website })
-    captureEvent('assessment_submitted', { surface, website: state.website })
+    captureEvent(FUNNEL_EVENTS.scorecard_submitted, {
+      surface,
+      website: state.website,
+      trade: attrs.trade,
+      geo: attrs.geo,
+      problem: attrs.problem,
+      landing_page: attrs.landing_page,
+      campaign: attrs.latest_touch_campaign || attrs.first_touch_campaign,
+      lead_source: attrs.latest_touch_source || attrs.first_touch_source,
+      scorecard_variant: attrs.scorecard_variant,
+      offer: 'job-leak-scorecard',
+      price: 0,
+    })
   }, [state, surface])
 
   function onStarted() {
     if (started.current) return
     started.current = true
-    captureEvent('assessment_started', { surface })
+    const attrs = currentAttrs()
+    captureEvent(FUNNEL_EVENTS.scorecard_started, {
+      surface,
+      trade: attrs.trade,
+      geo: attrs.geo,
+      problem: attrs.problem,
+      scorecard_variant: attrs.scorecard_variant,
+    })
+  }
+
+  function fillAttribution(form: HTMLFormElement) {
+    const attrs = currentAttrs()
+    for (const name of ATTRIBUTION_FIELDS) {
+      const input = form.elements.namedItem(name)
+      if (input instanceof HTMLInputElement) input.value = attrs[name] ?? ''
+    }
   }
 
   if (state?.status === 'success') {
@@ -115,8 +154,15 @@ export function AssessmentForm({
       >
         Three fields. That&apos;s the whole form.
       </div>
-      <form action={action} noValidate>
+      <form
+        action={action}
+        noValidate
+        onSubmit={(e) => fillAttribution(e.currentTarget)}
+      >
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden style={{ display: 'none' }} />
+        {ATTRIBUTION_FIELDS.map((name) => (
+          <input key={name} type="hidden" name={name} defaultValue="" />
+        ))}
         <Field
           label="Website"
           name="website"
@@ -157,7 +203,7 @@ export function AssessmentForm({
           className="sg-btn sg-btn-primary"
           style={{ width: '100%', padding: 17, marginTop: 6 }}
         >
-          {pending ? 'Reading your site…' : 'Send me the assessment'}
+          {pending ? 'Reading your site…' : 'Send me the Scorecard'}
         </button>
       </form>
       <div

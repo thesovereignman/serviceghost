@@ -6,6 +6,8 @@ import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import { ATTRIBUTION_FIELDS, formatAttributionNotes, pickAttributionFromRecord } from '@/lib/analytics/attribution'
+import { FUNNEL_EVENTS } from '@/lib/analytics/funnel'
 import { enqueueScorecardRun, processScorecardRun } from '@/lib/scorecard/run'
 
 const assessmentSchema = z.object({
@@ -55,6 +57,11 @@ export async function submitAssessment(
   }
 
   const { website, name, email } = parsed.data
+  const attribution = pickAttributionFromRecord(
+    Object.fromEntries(ATTRIBUTION_FIELDS.map((k) => [k, formData.get(k)]))
+  )
+  const attrNotes = formatAttributionNotes(attribution)
+  const notes = ['Job Leak Scorecard request', attrNotes].filter(Boolean).join('\n')
 
   try {
     const [lead] = await db
@@ -63,7 +70,7 @@ export async function submitAssessment(
         name,
         email,
         websiteUrl: `https://${website}`,
-        notes: 'Job Leak Assessment request',
+        notes,
         source: 'assessment',
       })
       .returning()
@@ -90,9 +97,18 @@ export async function submitAssessment(
   }
 
   try {
-    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
+    await captureServerEvent(email.toLowerCase(), FUNNEL_EVENTS.scorecard_submitted, {
       website,
       surface: 'assessment',
+      trade: attribution.trade,
+      geo: attribution.geo,
+      problem: attribution.problem,
+      landing_page: attribution.landing_page,
+      campaign: attribution.latest_touch_campaign || attribution.first_touch_campaign,
+      lead_source: attribution.latest_touch_source || attribution.first_touch_source,
+      scorecard_variant: attribution.scorecard_variant,
+      offer: 'job-leak-scorecard',
+      price: 0,
     })
   } catch (err) {
     console.error('[assessment] posthog failed', err)
@@ -132,6 +148,11 @@ export async function submitHeroAssessment(
 
   const { website, email, name } = parsed.data
   const displayName = name?.trim() || email.split('@')[0] || 'Owner'
+  const attribution = pickAttributionFromRecord(
+    Object.fromEntries(ATTRIBUTION_FIELDS.map((k) => [k, formData.get(k)]))
+  )
+  const attrNotes = formatAttributionNotes(attribution)
+  const notes = ['Job Leak Scorecard (hero)', attrNotes].filter(Boolean).join('\n')
 
   try {
     const [lead] = await db
@@ -140,7 +161,7 @@ export async function submitHeroAssessment(
         name: displayName,
         email,
         websiteUrl: `https://${website}`,
-        notes: 'Job Leak Assessment (hero)',
+        notes,
         source: 'assessment',
       })
       .returning()
@@ -167,9 +188,18 @@ export async function submitHeroAssessment(
   }
 
   try {
-    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
+    await captureServerEvent(email.toLowerCase(), FUNNEL_EVENTS.scorecard_submitted, {
       website,
       surface: 'hero',
+      trade: attribution.trade,
+      geo: attribution.geo,
+      problem: attribution.problem,
+      landing_page: attribution.landing_page,
+      campaign: attribution.latest_touch_campaign || attribution.first_touch_campaign,
+      lead_source: attribution.latest_touch_source || attribution.first_touch_source,
+      scorecard_variant: attribution.scorecard_variant || 'hero',
+      offer: 'job-leak-scorecard',
+      price: 0,
     })
   } catch (err) {
     console.error('[assessment-hero] posthog failed', err)

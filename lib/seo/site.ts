@@ -13,13 +13,19 @@ export const SITEMAP_PATHS = [
   '/book',
   '/contact',
   '/waitlist',
-  '/ledger',
-  '/vsl',
-  '/work/grow-moringa',
   '/how-it-works',
   '/job-capture',
+  '/trades',
+  '/roofing',
+  '/hvac',
+  '/plumbing',
+  '/electrical',
+  '/missed-calls',
+  '/after-hours-answering',
+  '/estimate-follow-up',
   '/privacy',
   '/terms',
+  '/namecrawl',
 ] as const
 
 export type SitemapPath = (typeof SITEMAP_PATHS)[number]

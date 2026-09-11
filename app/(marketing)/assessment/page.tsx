@@ -1,9 +1,13 @@
-import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
+import { ScorecardViewed } from '@/components/analytics/FunnelContext'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
+import { CtaPair } from '@/components/marketing/cta'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { FooterSite } from '@/components/marketing/footer'
+import { NavSite } from '@/components/marketing/nav'
+import { PricingSnapshot } from '@/components/marketing/pricing-snapshot'
+import { PROCESS_PROOF, ProofSection } from '@/components/marketing/proof-section'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { COPY, MONEY, OFFER, ROUTES } from '@/lib/commerce/offer'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { ASSESSMENT_FAQS } from '@/lib/seo/faqs'
 import {
@@ -14,17 +18,17 @@ import {
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Job Leak Assessment',
+  title: 'Job Leak Scorecard',
   description:
-    'Free Job Leak Scorecard — human-reviewed scan of your site, named findings, back within a day. No call, no pitch attached.',
-  path: '/assessment',
+    'Free Job Leak Scorecard — scan of your site, named findings, back within a day. No call, no pitch attached. Not an SEO audit.',
+  path: ROUTES.scorecard,
 })
 
 const assessmentJsonLd = graphSchema(
   organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Job Leak Assessment', path: '/assessment' },
+    { name: 'Job Leak Scorecard', path: ROUTES.scorecard },
   ]),
   faqPageSchema([...ASSESSMENT_FAQS])
 )
@@ -33,17 +37,11 @@ export default function AssessmentPage() {
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={assessmentJsonLd} />
+      <ScorecardViewed variant="assessment-page" />
       <NavSite active="assessment" />
 
-      <section
-        id="assessment"
-        className="sg-split-2"
-        style={{ borderBottom: '1.5px solid var(--sg-ink)' }}
-      >
-        <div
-          className="sg-pad"
-          style={{ paddingTop: 72, paddingBottom: 72, borderRight: '1.5px solid var(--sg-ink)' }}
-        >
+      <section id="assessment" className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <div className="sg-pad" style={{ paddingTop: 72, paddingBottom: 72, borderRight: '1.5px solid var(--sg-ink)' }}>
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
             Free Job Leak Scorecard · no call required
           </div>
@@ -59,31 +57,26 @@ export default function AssessmentPage() {
             See what your site is losing.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '50ch', margin: '0 0 34px' }}>
-            A free Job Leak Assessment (Scorecard on cold — never an &quot;audit&quot;). Give us the address. We
-            scan it, a person reads the results, and the report is back within a day. No call, no pitch attached,
-            nothing to cancel.
+            A free Job Leak Scorecard (Assessment is the explanatory name — never an &quot;audit&quot;). Website,
+            name, email. We scan it, a person reads the results, and the report is back within a day. No call,
+            no pitch attached. If you already want the install, book a Launch Call instead.
           </p>
 
           <div
             className="sg-seam-grid"
             style={{
               maxWidth: 560,
-              gridTemplateColumns:
-                'repeat(auto-fit, minmax(clamp(30%, calc((1260px - 100vw) * 999), 100%), 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(clamp(30%, calc((1260px - 100vw) * 999), 100%), 1fr))',
             }}
           >
             {(
               [
                 ['Step one', 'The scan runs. Every page, every form, every link.'],
-                ['Step two', "Jason reads it and cuts anything that isn't true."],
-                ['Within a day', 'The report lands in your inbox, signed.'],
+                ['Step two', "A person reads it and cuts anything that isn't true."],
+                ['Within a day', 'The report lands in your inbox.'],
               ] as const
             ).map(([label, body]) => (
-              <div
-                key={label}
-                className="sg-seam-cell"
-                style={{ background: 'var(--sg-paper)', padding: '18px 20px' }}
-              >
+              <div key={label} className="sg-seam-cell" style={{ background: 'var(--sg-paper)', padding: '18px 20px' }}>
                 <div
                   style={{
                     fontFamily: 'var(--sg-font-mono)',
@@ -119,105 +112,56 @@ export default function AssessmentPage() {
         </div>
       </section>
 
-      <section className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <div
-          id="work"
-          className="sg-pad"
-          style={{ paddingTop: 56, paddingBottom: 56, borderRight: '1.5px solid var(--sg-rule)' }}
-        >
-          <div
-            style={{
-              fontFamily: 'var(--sg-font-mono)',
-              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: 'var(--sg-muted)',
-              marginBottom: 18,
-            }}
-          >
-            One client, named
-          </div>
-          <div
-            style={{
-              fontFamily: 'var(--sg-font-serif)',
-              fontSize: 'clamp(25px, 3vw, 34px)',
-              lineHeight: 1.2,
-              letterSpacing: '-0.01em',
-              marginBottom: 16,
-              maxWidth: '22ch',
-            }}
-          >
-            Kendrick Henry tripled Grow Moringa&apos;s annual revenue.
-          </div>
-          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '52ch', margin: '0 0 18px' }}>
-            Email and SMS automations, plus better video sales letters on social. No new hires, no ad budget
-            experiment — the existing audience, worked properly.
-          </p>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 22,
-              paddingTop: 14,
-              borderTop: '1px solid var(--sg-rule)',
-              fontFamily: 'var(--sg-font-mono)',
-              fontSize: 11,
-              letterSpacing: '0.04em',
-              color: 'var(--sg-muted)',
-            }}
-          >
-            <span>growmoringa.com</span>
-            <span>Levers · email · SMS · VSL</span>
-            <span>3× annual revenue</span>
-          </div>
-          <p style={{ marginTop: 18, fontSize: 14 }}>
-            <Link href="/work/grow-moringa" style={{ color: 'var(--sg-ink)' }}>
-              Full case study →
-            </Link>
-          </p>
-        </div>
-        <div id="pricing" className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, background: 'var(--sg-raised)' }}>
-          <div
-            style={{
-              fontFamily: 'var(--sg-font-mono)',
-              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: 'var(--sg-muted)',
-              borderBottom: '1.5px solid var(--sg-ink)',
-              paddingBottom: 10,
-              marginBottom: 4,
-            }}
-          >
-            What things cost, if you go on
-          </div>
-          <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 14 }}>
-            {(
-              [
-                ['Job Leak Assessment', '$0'],
-                ['Launch', '$4,997'],
-                ['Website', '$1,997'],
-                ['Ghost Agent', '$997 + $497/mo'],
-              ] as const
-            ).map(([a, b], i, arr) => (
+      <ProofSection type="process" heading="What the Scorecard looks at — not a published /100 score">
+        <p style={{ fontSize: 15, color: 'var(--sg-muted)', maxWidth: '58ch', margin: '0 0 20px' }}>
+          We store structured observations so a reviewer can work the file. We do not publish an arbitrary
+          weighted score until a methodology is approved.
+        </p>
+        <div className="sg-panel" style={{ maxWidth: 760 }}>
+          {['Mobile capture', 'Call capture', 'Speed-to-lead', 'Estimate follow-up', 'Trust / conversion'].map(
+            (row, i, arr) => (
               <div
-                key={a}
+                key={row}
                 style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  padding: '15px 0',
+                  padding: '14px 22px',
                   borderBottom: i < arr.length - 1 ? '1px solid var(--sg-rule)' : undefined,
+                  fontSize: 15,
                 }}
               >
-                <span>{a}</span>
-                <span>{b}</span>
+                {row}
               </div>
-            ))}
-          </div>
+            )
+          )}
         </div>
+        <div className="sg-panel" style={{ maxWidth: 760, marginTop: 16 }}>
+          {PROCESS_PROOF.launchChecklist.map(([title, body], i, arr) => (
+            <div
+              key={title}
+              style={{
+                padding: '14px 22px',
+                borderBottom: i < arr.length - 1 ? '1px solid var(--sg-rule)' : undefined,
+              }}
+            >
+              <strong>{title}.</strong> <span style={{ color: 'var(--sg-muted)' }}>{body}</span>
+            </div>
+          ))}
+        </div>
+      </ProofSection>
+
+      <section className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <h2 style={{ fontSize: 28, margin: '0 0 12px' }}>If you already know you want the install</h2>
+        <p style={{ fontSize: 16, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 20px' }}>
+          {OFFER.jobCapture.name} is {MONEY.jobCapture}. {COPY.depositLine} Do not wait on a Scorecard if you are
+          ready for a Launch Call.
+        </p>
+        <PricingSnapshot location="scorecard-pricing" />
       </section>
 
-      <FaqSection items={ASSESSMENT_FAQS} heading="Assessment questions" />
+      <FaqSection items={ASSESSMENT_FAQS} heading="Scorecard questions" />
+
+      <section className="sg-pad" style={{ paddingTop: 40, paddingBottom: 40, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <CtaPair location="scorecard-footer" />
+      </section>
 
       <FooterSite />
     </div>

@@ -1,74 +1,80 @@
+import { COPY, MONEY, OFFER } from '@/lib/commerce/offer'
+
 /** Shared FAQ copy for on-page AEO + FAQPage JSON-LD. */
 
 export const PRICING_FAQS = [
   {
     question: 'What is Job Capture Launch?',
-    answer:
-      'Job Capture Launch is a $4,997 one-time install: a live lead-capture site in your GoHighLevel plus Ghost phone coverage and month 1. Site goes live in 72 business hours of intake and access, or we work free until it is.',
+    answer: `Job Capture Launch is a ${MONEY.jobCapture} install: a live lead-capture site in your GoHighLevel plus Ghost phone coverage and month 1. ${COPY.depositLine} Site target: ${OFFER.jobCapture.launchWindowBusinessHours} business hours after intake and access, or we work free until it is.`,
   },
   {
-    question: 'What does the free Job Leak Assessment include?',
+    question: 'What does the free Job Leak Scorecard include?',
     answer:
-      'A human-reviewed scan of your website with named findings and a ranked fix list, back within a day. No call required and no pitch attached. It is yours to keep whether or not you buy.',
+      'A scan of your website with named findings and a ranked fix list, back within a day. No call required. It is yours to keep whether or not you buy. On cold outreach we call it a Scorecard — not an SEO audit.',
   },
   {
     question: 'Do I own the GoHighLevel account?',
-    answer:
-      'Yes. Client OS is GoHighLevel owned by you. We install capture and phone paths into your accounts — we do not resell your data.',
+    answer: COPY.ownership,
+  },
+  {
+    question: 'Is the $997 Ghost Agent setup added to Job Capture Launch?',
+    answer: `No. Job Capture Launch is ${MONEY.jobCapture} total and includes month 1 of Ghost Agent, then ${MONEY.ghostMonthly}/month. The ${MONEY.ghostSetup} setup applies only to standalone Ghost Agent when you are not buying Job Capture.`,
   },
   {
     question: 'Can I cancel Ghost Agent?',
-    answer:
-      'Yes. Ghost Agent is $997 setup then $497 per month, cancel any month. Job Capture Launch and Website Launch are one-off installs.',
+    answer: `Yes. After the included first month on Job Capture Launch, Ghost Agent is ${MONEY.ghostMonthly} per month, month-to-month. Standalone Ghost Agent is ${COPY.standaloneGhost}.`,
   },
 ] as const
 
 export const ASSESSMENT_FAQS = [
   {
-    question: 'What is a Job Leak Assessment?',
+    question: 'What is a Job Leak Scorecard?',
     answer:
-      'A free, human-reviewed teardown of your site that names mobile capture gaps, missed-call paths, form friction, and estimate follow-up holes — with the three highest-leverage fixes. Back within a day.',
+      'A free teardown of your site that names mobile capture gaps, missed-call paths, form friction, and estimate follow-up holes — with the highest-leverage fixes. Back within a day. Assessment is the explanatory name; Scorecard is the cold name. Never an SEO audit.',
   },
   {
     question: 'Is this an SEO audit?',
     answer:
-      'No. On cold outreach we call it a Job Leak Scorecard or Assessment — never an audit. It is about jobs dying on the phone and on a site that does not convert, not rankings.',
+      'No. It is about jobs dying on the phone and on a site that does not convert, not rankings.',
   },
   {
     question: 'What happens after I submit my site?',
     answer:
-      'The scan runs, Jason reads the results and cuts anything that is not true, and the signed report lands in your inbox within a day. You can book a Launch Call only if you want the fix.',
+      'The scan runs, a person reads the results and cuts anything that is not true, and the report lands in your inbox within a day. Book a Launch Call only if you want the fix installed.',
   },
 ] as const
 
 export const HOW_IT_WORKS_FAQS = [
   {
     question: 'How does Service Ghost work?',
-    answer:
-      'Four steps: score the leak with a free Assessment, pick the path on a Launch Call, go live in 72 business hours with a capture site in your GHL, then cover phones and optimize with Ghost Agent.',
+    answer: COPY.whatIsServiceGhost,
   },
   {
     question: 'How fast is the site live?',
-    answer:
-      'Within 72 business hours of intake and access. If it is not live under those terms, we work free until it is.',
+    answer: COPY.launchWindowLong,
   },
   {
     question: 'Who is this for?',
-    answer:
-      'Roofing, HVAC, plumbing, and electrical owners in Tampa and San Francisco who lose jobs to missed calls and weak mobile capture — not SEO SaaS and not a growth agency retainer.',
+    answer: `${COPY.geography} Primary trades: roofing, HVAC, plumbing, and electrical. Owner-operated shops, roughly 1–25 trucks or crews.`,
+  },
+  {
+    question: 'How is Service Ghost different from an AI receptionist?',
+    answer: COPY.vsReceptionist,
   },
 ] as const
 
 export const JOB_CAPTURE_FAQS = [
   {
     question: 'What is Job Capture for contractors?',
-    answer:
-      'Job Capture is Service Ghost’s flagship install for money trades: a mobile-first lead-capture site in your GoHighLevel plus a Ghost on missed and after-hours calls so jobs book while you stay on the tools. Price: $4,997.',
+    answer: `Job Capture is Service Ghost’s flagship install: a mobile-first lead-capture site in your GoHighLevel plus a Ghost on missed and after-hours calls so jobs book while you stay on the tools. Price: ${MONEY.jobCapture}.`,
   },
   {
     question: 'What is included in Job Capture Launch?',
-    answer:
-      'Live GHL capture site in ≤72 business hours, forms to CRM and calendar-ready booking, missed-call and after-hours path, estimate follow-up that books, and month 1 of Ghost Agent.',
+    answer: `Live GHL capture site in ≤${OFFER.jobCapture.launchWindowBusinessHours} business hours, forms to CRM and calendar-ready booking, missed-call and after-hours path, estimate follow-up, and month 1 of Ghost Agent. ${COPY.depositLine}`,
+  },
+  {
+    question: 'Is month 1 of Ghost Agent included?',
+    answer: `Yes. ${COPY.month1}. ${COPY.thenMonthly}.`,
   },
   {
     question: 'Is this a chatbot widget?',

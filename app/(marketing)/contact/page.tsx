@@ -1,16 +1,15 @@
-import Link from 'next/link'
+import { CtaPair } from '@/components/marketing/cta'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { ContactForm } from '@/components/marketing/contact-form'
+import { COPY } from '@/lib/commerce/offer'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
   title: 'Contact',
-  description: 'Reach Service Ghost — Launch Call or Job Leak Assessment for money trades.',
+  description: 'Reach Service Ghost — Launch Call or Job Leak Scorecard for home-service companies across the US.',
   path: '/contact',
 })
-
-const BOOK = '/book'
 
 export default function ContactPage() {
   return (
@@ -23,16 +22,9 @@ export default function ContactPage() {
           </div>
           <h1 style={{ fontSize: 'clamp(36px, 5vw, 48px)', margin: '0 0 16px' }}>Talk to Service Ghost</h1>
           <p style={{ color: 'var(--sg-muted)', maxWidth: 420, marginBottom: 24 }}>
-            Prefer a calendar?{' '}
-            <Link href={BOOK} style={{ color: 'var(--sg-ink)' }}>
-              Book a Launch Call
-            </Link>
-            . Prefer the free wedge?{' '}
-            <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
-              Get an Assessment
-            </Link>
-            .
+            {COPY.geography} Prefer a calendar or the free Scorecard:
           </p>
+          <CtaPair location="contact-page" />
         </div>
         <div className="sg-pad" style={{ paddingTop: 64, paddingBottom: 64, background: 'var(--sg-raised)' }}>
           <ContactForm />

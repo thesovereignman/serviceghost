@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           .
         </p>
       </section>
-      <FooterSite tagline="Tampa & San Francisco · privacy@serviceghost.ai" />
+      <FooterSite tagline="Job Capture for home-service companies across the US · privacy@serviceghost.ai" />
     </div>
   )
 }

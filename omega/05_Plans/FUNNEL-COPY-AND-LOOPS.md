@@ -388,7 +388,8 @@ Adopt order: **1 → 2 → 3** in week 1; **4** when first client live; **5** wh
 ---
 
 ### Loop 3 — Audit → Launch Call follow-up nurture  
-*(custom; gated send — not blast nurture SaaS)*
+*(custom; gated send — not blast nurture SaaS)*  
+**Canon copy:** [`ASSESSMENT-FOLLOW-UP-MACHINE.md`](ASSESSMENT-FOLLOW-UP-MACHINE.md) — 3-leak teaser (C0) + value-driven indoctrination (new contacts only) + Just Following Up. This loop is the **ops cadence**; that file is the emails. Never say “audit” in prospect copy.
 
 | Part | Spec |
 |------|------|

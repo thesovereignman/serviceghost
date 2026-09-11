@@ -27,7 +27,9 @@ export async function notifyNewLead(lead: Lead): Promise<void> {
               ? 'Roof estimate calculator (homeowner demo)'
               : lead.source === 'roof-estimate-contractor'
                 ? 'Roof Quote Layer (contractor interest)'
-                : lead.source,
+                : lead.source === 'namecrawl-audit'
+                  ? 'Namecrawl AI Visibility Audit'
+                  : lead.source,
     ],
     ['Name', lead.name],
     ['Email', lead.email],

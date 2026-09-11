@@ -1,8 +1,11 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
+import { CtaPair } from '@/components/marketing/cta'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { FooterSite } from '@/components/marketing/footer'
+import { NavSite } from '@/components/marketing/nav'
+import { PricingSnapshot } from '@/components/marketing/pricing-snapshot'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { COPY, MONEY, OFFER, ROUTES } from '@/lib/commerce/offer'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { HOW_IT_WORKS_FAQS } from '@/lib/seo/faqs'
 import {
@@ -15,30 +18,30 @@ import {
 export const metadata = pageMetadata({
   title: 'How it works',
   description:
-    'Score the leak, pick the path, go live in 72 business hours, then cover phones — Job Capture for roofing, HVAC, plumbing, and electrical.',
-  path: '/how-it-works',
+    'Score the leak, pick the path, go live in 72 business hours, then cover phones — Job Capture for roofing, HVAC, plumbing, and electrical owners across the US.',
+  path: ROUTES.howItWorks,
 })
 
 const STEPS = [
   {
     n: '01',
     title: 'Score the leak',
-    body: 'Start with a free Job Leak Assessment (Scorecard on cold). We map site and phone gaps in owner language — jobs and calls, not SEO scores.',
+    body: 'Start with a free Job Leak Scorecard. We map site and phone gaps in owner language — jobs and calls, not SEO scores. Skip this if you already want the install.',
   },
   {
     n: '02',
     title: 'Pick the path',
-    body: 'Book a Launch Call. Choose Job Capture Launch ($4,997), Website Launch ($1,997), or Ghost Agent — C is the default when the site is the leak.',
+    body: `Book a Launch Call. Default is Job Capture Launch (${MONEY.jobCapture}). Website Launch (${MONEY.websiteLaunch}) if phones are covered. Standalone Ghost Agent (${COPY.standaloneGhost}) if the site is already fine.`,
   },
   {
     n: '03',
     title: 'Go live in 72 business hours',
-    body: 'We install a proven capture snapshot into your GoHighLevel. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
+    body: `We install a capture snapshot into your GoHighLevel. ${COPY.launchWindowLong}`,
   },
   {
     n: '04',
-    title: 'Cover phones + optimize',
-    body: 'Missed calls, after-hours, and estimate follow-up route to a booking agent wired to the same CRM. You stay on the tools; jobs book into the calendar.',
+    title: 'Cover phones + follow-up',
+    body: 'Missed calls, after-hours, and estimate follow-up route to a booking path wired to the same CRM. You stay on the tools; jobs book into the calendar.',
   },
 ] as const
 
@@ -46,7 +49,7 @@ const jsonLd = graphSchema(
   organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'How it works', path: '/how-it-works' },
+    { name: 'How it works', path: ROUTES.howItWorks },
   ]),
   faqPageSchema([...HOW_IT_WORKS_FAQS])
 )
@@ -55,12 +58,9 @@ export default function HowItWorksPage() {
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={jsonLd} />
-      <NavSite />
+      <NavSite active="how-it-works" />
 
-      <section
-        className="sg-pad"
-        style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
-      >
+      <section className="sg-pad" style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
           How it works · four steps
         </div>
@@ -75,10 +75,11 @@ export default function HowItWorksPage() {
         >
           How does Service Ghost work?
         </h1>
-        <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost is DFY job capture for money trades: diagnose the leak, install a live capture site in
-          your GHL within 72 business hours, then put a Ghost on the phones so missed calls become booked jobs.
+        <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 16px' }}>
+          {COPY.whatIsServiceGhost}
         </p>
+        <p style={{ fontSize: 15, fontWeight: 600, margin: '0 0 28px' }}>{COPY.nearCta}</p>
+        <CtaPair location="how-it-works-hero" />
       </section>
 
       <section style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
@@ -96,14 +97,7 @@ export default function HowItWorksPage() {
               alignItems: 'start',
             }}
           >
-            <div
-              style={{
-                fontFamily: 'var(--sg-font-mono)',
-                fontSize: 13,
-                letterSpacing: '0.1em',
-                color: 'var(--sg-madder)',
-              }}
-            >
+            <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 13, letterSpacing: '0.1em', color: 'var(--sg-madder)' }}>
               {step.n}
             </div>
             <div>
@@ -114,6 +108,15 @@ export default function HowItWorksPage() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <h2 style={{ fontSize: 26, margin: '0 0 16px' }}>Deposit</h2>
+        <p style={{ fontSize: 16, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 20px' }}>
+          {COPY.depositLine} {OFFER.jobCapture.name} includes month 1 of Ghost Agent. After that,{' '}
+          {MONEY.ghostMonthly}/month.
+        </p>
+        <PricingSnapshot location="how-it-works-pricing" showCtas={false} />
       </section>
 
       <FaqSection items={HOW_IT_WORKS_FAQS} heading="Straight answers" />
@@ -132,17 +135,20 @@ export default function HowItWorksPage() {
         }}
       >
         <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)', maxWidth: '42ch' }}>
-          Next: get the free Assessment, or skip to a Launch Call if you already know the leak.
+          Next: get the free Scorecard, or skip to a Launch Call if you already know the leak.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
-            Free Assessment
-          </Link>
-          <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '14px 22px' }}>
-            Book Launch Call
-          </Link>
-        </div>
+        <CtaPair location="how-it-works-footer" />
       </section>
+
+      <p className="sg-pad" style={{ fontSize: 14, paddingTop: 20, paddingBottom: 20 }}>
+        <Link href={ROUTES.jobCapture} style={{ color: 'var(--sg-ink)' }}>
+          Job Capture
+        </Link>
+        {' · '}
+        <Link href={ROUTES.pricing} style={{ color: 'var(--sg-ink)' }}>
+          Pricing
+        </Link>
+      </p>
 
       <FooterSite />
     </div>

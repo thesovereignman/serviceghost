@@ -1,3 +1,4 @@
+import { COPY, MONEY, OFFER, ROUTES } from '@/lib/commerce/offer'
 import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/seo/site'
 
 type FaqItem = { question: string; answer: string }
@@ -17,12 +18,8 @@ export function organizationSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     logo: absoluteUrl('/brand/favicon.svg'),
-    description:
-      'DFY job capture for money trades — live lead-capture site in GoHighLevel plus phone coverage so missed calls become booked jobs.',
-    areaServed: [
-      { '@type': 'City', name: 'Tampa' },
-      { '@type': 'City', name: 'San Francisco' },
-    ],
+    description: COPY.whatIsServiceGhost,
+    areaServed: { '@type': 'Country', name: 'United States' },
     founder: {
       '@type': 'Person',
       '@id': `${SITE_URL}/#founder`,
@@ -61,8 +58,8 @@ export function serviceSchema(opts: {
     description: opts.description,
     url: absoluteUrl(opts.url),
     provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: ['Tampa', 'San Francisco'],
-    serviceType: 'Lead capture and missed-call booking for trades',
+    areaServed: { '@type': 'Country', name: 'United States' },
+    serviceType: 'Job Capture — lead-capture site and missed-call booking for home-service companies',
     ...(opts.offers?.length
       ? {
           hasOfferCatalog: {
@@ -119,11 +116,10 @@ export function personSchema() {
     jobTitle: 'Founder',
     worksFor: { '@id': `${SITE_URL}/#organization` },
     description:
-      'Founder of Service Ghost. Builds job-capture installs for roofing, HVAC, plumbing, and electrical — Tampa and San Francisco.',
+      'Founder of Service Ghost. Builds Job Capture installs for roofing, HVAC, plumbing, and electrical companies across the US.',
   }
 }
 
-/** Combine schemas into a single @graph document. */
 export function graphSchema(...nodes: Record<string, unknown>[]) {
   return {
     '@context': 'https://schema.org',
@@ -133,30 +129,28 @@ export function graphSchema(...nodes: Record<string, unknown>[]) {
 
 export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
-    name: 'Job Leak Assessment',
+    name: OFFER.scorecard.publicName,
     description:
-      'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
+      'Free scan of your site — named findings and ranked fixes, back within a day. Scorecard on cold; Assessment as explanation.',
     price: '0',
-    url: '/assessment',
+    url: ROUTES.scorecard,
   },
   {
-    name: 'Job Capture Launch',
-    description:
-      'Live lead-capture site in your GoHighLevel plus Ghost on the phones and month 1 — live in 72 business hours.',
-    price: '4997',
-    url: '/job-capture',
+    name: OFFER.jobCapture.name,
+    description: COPY.jobCapturePriceStack,
+    price: String(OFFER.jobCapture.price),
+    url: ROUTES.jobCapture,
   },
   {
-    name: 'Website Launch',
-    description: 'Live GHL capture site only — for owners whose phones are already covered.',
-    price: '1997',
-    url: '/pricing',
+    name: OFFER.websiteLaunch.name,
+    description: `Live GHL capture site only — ${MONEY.websiteLaunch}. For owners whose phones are already covered.`,
+    price: String(OFFER.websiteLaunch.price),
+    url: ROUTES.pricing,
   },
   {
-    name: 'Ghost Agent setup',
-    description:
-      'Missed-call, after-hours, and estimate follow-up coverage. Setup then $497/mo, cancel any month.',
-    price: '997',
-    url: '/pricing',
+    name: `${OFFER.ghostAgent.name} setup`,
+    description: `Standalone Ghost Agent: ${COPY.standaloneGhost}. Not added on top of Job Capture Launch.`,
+    price: String(OFFER.ghostAgent.setup),
+    url: ROUTES.pricing,
   },
 ]

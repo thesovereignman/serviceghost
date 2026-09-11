@@ -44,6 +44,7 @@
     "omega-staging",
     "docs",
     "**/*.canvas.tsx",
+    "**/*.test.ts",
     "**/page 2.tsx",
     "**/primitives 2.tsx"
   ]

@@ -1,58 +1,56 @@
 import Link from 'next/link'
+import { CTA, ROUTES } from '@/lib/commerce/offer'
 import { GhostMark } from './ghost-mark'
+import { LaunchCallLink } from './cta'
 
-/** Landing header — mark + wordmark + madder Book CTA only (Aug Landing Page). */
+const SITE_LINKS = [
+  { href: ROUTES.jobCapture, label: 'Job Capture', key: 'job-capture' },
+  { href: ROUTES.howItWorks, label: 'How It Works', key: 'how-it-works' },
+  { href: ROUTES.trades, label: 'Trades', key: 'trades' },
+  { href: ROUTES.pricing, label: 'Pricing', key: 'pricing' },
+  { href: ROUTES.scorecard, label: 'Scorecard', key: 'assessment' },
+] as const
+
+export type NavActive = (typeof SITE_LINKS)[number]['key'] | 'book' | 'about' | 'work'
+
+function Lockup() {
+  return (
+    <Link href="/" className="sg-lockup">
+      <GhostMark size={22} />
+      <span className="sg-wordmark">Service Ghost</span>
+    </Link>
+  )
+}
+
+/** Landing header — mark + wordmark + Book CTA. */
 export function NavLanding() {
   return (
     <header className="sg-header sg-header-sticky">
-      <Link href="/" className="sg-lockup">
-        <GhostMark size={22} />
-        <span className="sg-wordmark">Service Ghost</span>
-      </Link>
-      <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">
-        Book Launch Call
-      </Link>
+      <Lockup />
+      <LaunchCallLink location="nav-landing" className="sg-btn sg-btn-primary sg-btn-nav" />
     </header>
   )
 }
 
-const SITE_LINKS = [
-  { href: '/work/grow-moringa', label: 'Work', hideHand: true },
-  { href: '/pricing', label: 'Pricing', hideHand: true },
-  { href: '/about', label: 'About', hideHand: true },
-  { href: '/assessment', label: 'Free assessment', hideHand: false },
-] as const
-
-/** Site nav — Work · Pricing · About · Free assessment (Aug Pricing/Assessment). */
-export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'assessment' }) {
+/** Primary site nav: Job Capture · How It Works · Trades · Pricing · Scorecard · Book */
+export function NavSite({ active }: { active?: NavActive }) {
   return (
-    <header className="sg-header">
-      <Link href="/" className="sg-lockup">
-        <GhostMark size={24} />
-        <span className="sg-wordmark">Service Ghost</span>
-      </Link>
-      <nav className="sg-nav-links">
-        {SITE_LINKS.map((l) => {
-          const key = l.href.includes('work')
-            ? 'work'
-            : l.href.includes('pricing')
-              ? 'pricing'
-              : l.href.includes('about')
-                ? 'about'
-                : 'assessment'
-          const isActive = active === key
-          return (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={l.hideHand ? 'sg-hide-hand' : undefined}
-              style={isActive ? { color: 'oklch(22% 0.045 290)' } : undefined}
-            >
-              {l.label}
-            </Link>
-          )
-        })}
+    <header className="sg-header sg-header-sticky">
+      <Lockup />
+      <nav className="sg-nav-links sg-nav-links-desktop" aria-label="Primary">
+        {SITE_LINKS.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            style={active === l.key ? { color: 'oklch(22% 0.045 290)' } : undefined}
+          >
+            {l.label}
+          </Link>
+        ))}
       </nav>
+      <LaunchCallLink location={`nav-${active ?? 'site'}`} className="sg-btn sg-btn-primary sg-btn-nav">
+        {CTA.primary.label}
+      </LaunchCallLink>
     </header>
   )
 }
