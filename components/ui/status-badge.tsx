@@ -31,8 +31,11 @@ const STATUS_STYLES: Record<string, string> = {
   won: 'bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30',
   lost: 'bg-zinc-50 text-zinc-500 ring-zinc-200 dark:bg-zinc-500/5 dark:text-zinc-500 dark:ring-zinc-500/20',
 
-  // Tiers
-  gold: 'bg-amber-100 text-amber-900 ring-amber-300 dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-500/40',
+  // Scorecard run statuses
+  queued: 'bg-slate-50 text-slate-700 ring-slate-200 dark:bg-slate-500/10 dark:text-slate-300 dark:ring-slate-500/30',
+  collecting: 'bg-blue-50 text-blue-800 ring-blue-200 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/30',
+  drafted: 'bg-violet-50 text-violet-800 ring-violet-200 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/30',
+  held: 'bg-amber-50 text-amber-800 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-500/30',
   silver: 'bg-slate-100 text-slate-800 ring-slate-300 dark:bg-slate-500/20 dark:text-slate-200 dark:ring-slate-500/40',
   skip: 'bg-zinc-50 text-zinc-500 ring-zinc-200 dark:bg-zinc-500/5 dark:text-zinc-500 dark:ring-zinc-500/20',
 }

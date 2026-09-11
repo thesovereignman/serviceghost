@@ -1,10 +1,12 @@
 'use server'
 
 import { z } from 'zod'
+import { after } from 'next/server'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import { enqueueScorecardRun, processScorecardRun } from '@/lib/scorecard/run'
 
 const assessmentSchema = z.object({
   website: z
@@ -66,7 +68,19 @@ export async function submitAssessment(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead) {
+      await notifyNewLead(lead)
+      const runId = await enqueueScorecardRun(lead.id)
+      if (runId) {
+        after(async () => {
+          try {
+            await processScorecardRun(runId)
+          } catch (err) {
+            console.error('[assessment] scorecard worker failed', err)
+          }
+        })
+      }
+    }
   } catch (err) {
     console.error('[assessment] insert failed', err)
     return {
@@ -131,7 +145,19 @@ export async function submitHeroAssessment(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead) {
+      await notifyNewLead(lead)
+      const runId = await enqueueScorecardRun(lead.id)
+      if (runId) {
+        after(async () => {
+          try {
+            await processScorecardRun(runId)
+          } catch (err) {
+            console.error('[assessment] scorecard worker failed', err)
+          }
+        })
+      }
+    }
   } catch (err) {
     console.error('[assessment-hero] insert failed', err)
     return {

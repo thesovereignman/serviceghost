@@ -89,6 +89,13 @@ const Env = z.object({
   // --- Video / voice (optional) -----------------------------------------
   ELEVENLABS_API_KEY: z.string().min(1).optional(),
 
+  // --- Job Leak Scorecard (optional) ------------------------------------
+  // When true, auto-send teaser email after quality gate passes.
+  SCORECARD_AUTO_SEND: z.enum(['true', 'false']).optional(),
+  // DataForSEO credentials for GBP/keyword collectors. Optional.
+  DATAFORSEO_LOGIN: z.string().min(1).optional(),
+  DATAFORSEO_PASSWORD: z.string().min(1).optional(),
+
   // --- Vercel-provided (optional at build time) -------------------------
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 })

@@ -91,6 +91,27 @@ export const leads = pgTable('leads', {
   status: text('status').notNull().default('new'),
 })
 
+// Job Leak Scorecard pipeline — one run per inbound assessment lead.
+export const scorecardRuns = pgTable('scorecard_runs', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  leadId: uuid('lead_id')
+    .notNull()
+    .references(() => leads.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  // queued → collecting → drafted → sent | held | failed
+  status: text('status').notNull().default('queued'),
+  evidence: jsonb('evidence'),
+  scores: jsonb('scores'),
+  leaks: jsonb('leaks'),
+  recommendedSku: text('recommended_sku'),
+  teaserHtml: text('teaser_html'),
+  pitchMd: text('pitch_md'),
+  playbookMd: text('playbook_md'),
+  qualityFlags: jsonb('quality_flags'),
+  error: text('error'),
+})
+
 // ---------------------------------------------------------------------------
 // Multi-tenant platform (Phase 1 of the ServiceGhost blueprint)
 //
@@ -188,6 +209,8 @@ export type AiOutput = typeof aiOutputs.$inferSelect
 export type NewAiOutput = typeof aiOutputs.$inferInsert
 export type Lead = typeof leads.$inferSelect
 export type NewLead = typeof leads.$inferInsert
+export type ScorecardRun = typeof scorecardRuns.$inferSelect
+export type NewScorecardRun = typeof scorecardRuns.$inferInsert
 export type Tenant = typeof tenants.$inferSelect
 export type NewTenant = typeof tenants.$inferInsert
 export type LandingPage = typeof landingPages.$inferSelect
