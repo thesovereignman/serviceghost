@@ -37,7 +37,7 @@ export const MARKETS: Market[] = [
       'missed call booking Tampa roofers',
       'lead capture website Tampa HVAC',
     ],
-    secondaryKeywords: ['GoHighLevel setup Tampa trades', 'after hours answering Tampa plumbers'],
+    secondaryKeywords: ['Lead capture setup Tampa trades', 'after hours answering Tampa plumbers'],
   },
   {
     slug: 'san-francisco-ca',
@@ -53,7 +53,7 @@ export const MARKETS: Market[] = [
       'missed calls Bay Area trades',
       'lead capture website SF HVAC',
     ],
-    secondaryKeywords: ['GoHighLevel Bay Area contractors', 'after hours booking San Francisco plumbers'],
+    secondaryKeywords: ['Lead capture Bay Area contractors', 'after hours booking San Francisco plumbers'],
   },
 
   // Texas
@@ -82,7 +82,7 @@ export const MARKETS: Market[] = [
       'after hours garage door Fort Worth',
     ],
     secondaryKeywords: [
-      'GoHighLevel DFW trades',
+      'Lead capture DFW trades',
       'pest control booking Celina',
       'windows doors lead capture Plano',
     ],
@@ -103,7 +103,7 @@ export const MARKETS: Market[] = [
       'lead capture website Fulshear roofers',
       'after hours restoration Houston',
     ],
-    secondaryKeywords: ['GoHighLevel Houston trades', 'generator booking The Woodlands'],
+    secondaryKeywords: ['Lead capture Houston trades', 'generator booking The Woodlands'],
   },
   {
     slug: 'austin-tx',
@@ -120,7 +120,7 @@ export const MARKETS: Market[] = [
       'lead capture website Georgetown HVAC',
       'solar lead capture Austin',
     ],
-    secondaryKeywords: ['GoHighLevel Austin trades', 'fencing booking Leander'],
+    secondaryKeywords: ['Lead capture Austin trades', 'fencing booking Leander'],
   },
   {
     slug: 'san-antonio-tx',
@@ -136,7 +136,7 @@ export const MARKETS: Market[] = [
       'missed calls New Braunfels HVAC',
       'lead capture website San Antonio plumbers',
     ],
-    secondaryKeywords: ['GoHighLevel San Antonio trades', 'pest control booking Boerne'],
+    secondaryKeywords: ['Lead capture San Antonio trades', 'pest control booking Boerne'],
   },
 
   // North Carolina
@@ -155,7 +155,7 @@ export const MARKETS: Market[] = [
       'lead capture website Charlotte roofers',
       'after hours plumbing Charlotte',
     ],
-    secondaryKeywords: ['GoHighLevel Charlotte trades', 'garage door booking Huntersville'],
+    secondaryKeywords: ['Lead capture Charlotte trades', 'garage door booking Huntersville'],
   },
   {
     slug: 'raleigh-durham-nc',
@@ -172,7 +172,7 @@ export const MARKETS: Market[] = [
       'lead capture website Apex plumbers',
       'pest control booking Wake Forest',
     ],
-    secondaryKeywords: ['GoHighLevel Triangle trades', 'remodeling consult booking Durham'],
+    secondaryKeywords: ['Lead capture Triangle trades', 'remodeling consult booking Durham'],
   },
 
   // Tennessee
@@ -191,7 +191,7 @@ export const MARKETS: Market[] = [
       'lead capture website Franklin roofers',
       'after hours restoration Nashville',
     ],
-    secondaryKeywords: ['GoHighLevel Nashville trades', 'landscaping booking Spring Hill'],
+    secondaryKeywords: ['Lead capture Nashville trades', 'landscaping booking Spring Hill'],
   },
   {
     slug: 'knoxville-tn',
@@ -207,7 +207,7 @@ export const MARKETS: Market[] = [
       'missed calls Knoxville HVAC',
       'lead capture website Knoxville plumbers',
     ],
-    secondaryKeywords: ['GoHighLevel Knoxville trades', 'tree service booking Maryville'],
+    secondaryKeywords: ['Lead capture Knoxville trades', 'tree service booking Maryville'],
   },
   {
     slug: 'chattanooga-tn',
@@ -223,7 +223,7 @@ export const MARKETS: Market[] = [
       'missed calls Chattanooga HVAC',
       'lead capture website Chattanooga roofers',
     ],
-    secondaryKeywords: ['GoHighLevel Chattanooga trades'],
+    secondaryKeywords: ['Lead capture Chattanooga trades'],
   },
 
   // Alabama
@@ -242,7 +242,7 @@ export const MARKETS: Market[] = [
       'lead capture website Huntsville electricians',
       'garage door booking Madison AL',
     ],
-    secondaryKeywords: ['GoHighLevel Huntsville trades', 'pest control booking Athens AL'],
+    secondaryKeywords: ['Lead capture Huntsville trades', 'pest control booking Athens AL'],
   },
   {
     slug: 'gulf-shores-foley-al',
@@ -259,7 +259,7 @@ export const MARKETS: Market[] = [
       'lead capture website Daphne plumbers',
       'pool service booking Orange Beach',
     ],
-    secondaryKeywords: ['GoHighLevel Baldwin County trades', 'restoration booking Fairhope'],
+    secondaryKeywords: ['Lead capture Baldwin County trades', 'restoration booking Fairhope'],
   },
   {
     slug: 'birmingham-al',
@@ -275,7 +275,7 @@ export const MARKETS: Market[] = [
       'missed calls Hoover HVAC',
       'lead capture website Birmingham plumbers',
     ],
-    secondaryKeywords: ['GoHighLevel Birmingham trades'],
+    secondaryKeywords: ['Lead capture Birmingham trades'],
   },
 
   // Oklahoma
@@ -294,7 +294,7 @@ export const MARKETS: Market[] = [
       'lead capture website Norman roofers',
       'garage door booking OKC',
     ],
-    secondaryKeywords: ['GoHighLevel OKC trades', 'pest control booking Yukon'],
+    secondaryKeywords: ['Lead capture OKC trades', 'pest control booking Yukon'],
   },
   {
     slug: 'tulsa-ok',
@@ -310,7 +310,7 @@ export const MARKETS: Market[] = [
       'missed calls Broken Arrow HVAC',
       'lead capture website Tulsa plumbers',
     ],
-    secondaryKeywords: ['GoHighLevel Tulsa trades', 'landscaping booking Owasso'],
+    secondaryKeywords: ['Lead capture Tulsa trades', 'landscaping booking Owasso'],
   },
 
   // Idaho
@@ -330,7 +330,7 @@ export const MARKETS: Market[] = [
       'lead capture website Kuna roofers',
       'fencing booking Eagle ID',
     ],
-    secondaryKeywords: ['GoHighLevel Boise trades', 'garage door booking Nampa'],
+    secondaryKeywords: ['Lead capture Boise trades', 'garage door booking Nampa'],
   },
   {
     slug: 'coeur-d-alene-id',
@@ -346,7 +346,7 @@ export const MARKETS: Market[] = [
       'missed calls Post Falls HVAC',
       'lead capture website Coeur d Alene roofers',
     ],
-    secondaryKeywords: ['GoHighLevel North Idaho trades'],
+    secondaryKeywords: ['Lead capture North Idaho trades'],
   },
   {
     slug: 'idaho-falls-id',
@@ -362,7 +362,7 @@ export const MARKETS: Market[] = [
       'missed calls Idaho Falls HVAC',
       'lead capture website Ammon plumbers',
     ],
-    secondaryKeywords: ['GoHighLevel Idaho Falls trades'],
+    secondaryKeywords: ['Lead capture Idaho Falls trades'],
   },
 ]
 
@@ -389,7 +389,7 @@ export function marketFaqs(market: Market): { question: string; answer: string }
   return [
     {
       question: `Does Service Ghost serve contractors in ${market.name}?`,
-      answer: `Yes. Job Capture installs a mobile lead-capture site in your GoHighLevel and covers missed and after-hours calls — the same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free Job Leak Scorecard.`,
+      answer: `Yes. Job Capture installs a mobile lead-capture website you own and covers missed and after-hours calls — the same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free Job Leak Scorecard.`,
     },
     {
       question: `What trades in ${market.region} fit Job Capture?`,

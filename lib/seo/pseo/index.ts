@@ -25,11 +25,11 @@ export const INTENT_CLUSTERS = [
   },
   {
     id: 'ghl',
-    label: 'GHL / CRM install intent',
+    label: 'Lead capture / CRM install intent',
     patterns: [
-      'GoHighLevel for {trade}',
-      'GHL setup {trade} company',
-      'GoHighLevel lead capture {trade}',
+      'Lead capture for {trade}',
+      'Lead capture setup {trade} company',
+      'lead capture {trade}',
     ],
   },
   {

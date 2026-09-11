@@ -14,7 +14,7 @@ import {
 export const metadata = pageMetadata({
   title: 'About',
   description:
-    'Service Ghost is Jason Rashidnia — one person and a lot of software. Human-reviewed job capture for money trades in Tampa and San Francisco.',
+    'Service Ghost is Jason Rashidnia — one person and a lot of software. Human-reviewed job capture for money trades across the US.',
   path: '/about',
 })
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
             .
           </p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
-            Based in Tampa and San Francisco. ICP: roofing, HVAC, plumbing, and electrical owners who lose jobs
+            Serving roofing, HVAC, plumbing, and electrical owners across the US who lose jobs
             to missed calls and weak mobile capture.
           </p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0, maxWidth: '56ch' }}>
@@ -171,7 +171,7 @@ export default function AboutPage() {
         <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)' }}>
           Ready?{' '}
           <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
-            Get a Job Leak Assessment
+            Get a Job Leak Scorecard
           </Link>{' '}
           or{' '}
           <Link href="/book" style={{ color: 'var(--sg-ink)' }}>

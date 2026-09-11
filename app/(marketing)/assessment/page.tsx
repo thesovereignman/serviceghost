@@ -14,7 +14,7 @@ import {
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Job Leak Assessment',
+  title: 'Job Leak Scorecard',
   description:
     'Free Job Leak Scorecard — human-reviewed scan of your site, named findings, back within a day. No call, no pitch attached.',
   path: '/assessment',
@@ -24,7 +24,7 @@ const assessmentJsonLd = graphSchema(
   organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Job Leak Assessment', path: '/assessment' },
+    { name: 'Job Leak Scorecard', path: '/assessment' },
   ]),
   faqPageSchema([...ASSESSMENT_FAQS])
 )
@@ -56,12 +56,12 @@ export default function AssessmentPage() {
               maxWidth: '16ch',
             }}
           >
-            See what your site is losing.
+            See what to fix first.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '50ch', margin: '0 0 34px' }}>
-            A free Job Leak Assessment (Scorecard on cold — never an &quot;audit&quot;). Give us the address. We
-            scan it, a person reads the results, and the report is back within a day. No call, no pitch attached,
-            nothing to cancel.
+            Get your free Job Leak Scorecard. Send your website and see the gaps in how customers contact you,
+            with the fixes to tackle first. A person reviews the findings before your report arrives within a day.
+            For home-service businesses across the US. No call required.
           </p>
 
           <div
@@ -74,7 +74,7 @@ export default function AssessmentPage() {
           >
             {(
               [
-                ['Step one', 'The scan runs. Every page, every form, every link.'],
+                ['Step one', 'We review your website and the paths customers use to contact you.'],
                 ['Step two', "Jason reads it and cuts anything that isn't true."],
                 ['Within a day', 'The report lands in your inbox, signed.'],
               ] as const
@@ -194,7 +194,7 @@ export default function AssessmentPage() {
           <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 14 }}>
             {(
               [
-                ['Job Leak Assessment', '$0'],
+                ['Job Leak Scorecard', '$0'],
                 ['Launch', '$4,997'],
                 ['Website', '$1,997'],
                 ['Ghost Agent', '$997 + $497/mo'],
@@ -217,7 +217,7 @@ export default function AssessmentPage() {
         </div>
       </section>
 
-      <FaqSection items={ASSESSMENT_FAQS} heading="Assessment questions" />
+      <FaqSection items={ASSESSMENT_FAQS} heading="Scorecard questions" />
 
       <FooterSite />
     </div>

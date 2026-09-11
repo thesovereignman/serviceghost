@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   if (!trade) return {}
   return pageMetadata({
     title: `Job Capture for ${trade.name}`,
-    description: `Stop missed after-hours calls for ${trade.headlineNoun}. Job Capture installs a mobile lead-capture site in your GoHighLevel plus phone coverage — free Job Leak Scorecard to start.`,
+    description: `Stop missed after-hours calls for ${trade.headlineNoun}. Job Capture installs a mobile lead-capture website you own plus phone coverage — free Job Leak Scorecard to start.`,
     path: `/for/${trade.slug}`,
   })
 }
@@ -55,10 +55,10 @@ export default async function TradePage({ params }: { params: Promise<Params> })
     ]),
     serviceSchema({
       name: `Job Capture for ${trade.name}`,
-      description: `DFY job capture for ${trade.headlineNoun}: live GoHighLevel lead-capture site plus missed-call and after-hours booking so jobs don’t die in voicemail.`,
+      description: `DFY job capture for ${trade.headlineNoun}: live lead-capture site plus missed-call and after-hours booking so jobs don’t die in voicemail.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
-      areaServed: ['Tampa', 'San Francisco', 'United States'],
+      areaServed: ['United States'],
     }),
     faqPageSchema(trade.faqs)
   )
@@ -87,8 +87,8 @@ export default async function TradePage({ params }: { params: Promise<Params> })
           How do {trade.headlineNoun} stop leaking jobs after hours?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          Job Capture for {trade.headlineNoun} installs a mobile lead-capture site in{' '}
-          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>your</strong> GoHighLevel and covers missed
+          Job Capture for {trade.headlineNoun} installs a mobile lead-capture website{' '}
+          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> and covers missed
           and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free Job Leak
           Scorecard — never a cold “audit.”
         </p>
@@ -132,7 +132,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>The offer</h2>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 20px' }}>
           Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live
-          GHL capture site + Ghost on the phones + month 1, in 72 business hours. Website Launch ($1,997) if phones
+          lead-capture site + Ghost on the phones + month 1, in 72 business hours. Website Launch ($1,997) if phones
           are already covered. Free Job Leak Scorecard first.
         </p>
         <p style={{ fontSize: 15, margin: 0 }}>

@@ -10,7 +10,7 @@ export const defaultOgImages = [
     url: absoluteUrl(OG_IMAGE_PATH),
     width: 1200,
     height: 630,
-    alt: 'Where are your jobs leaking? Free Job Leak Assessment — serviceghost.ai',
+    alt: 'Where are your jobs leaking? Free Job Leak Scorecard — serviceghost.ai',
     type: 'image/png',
   },
 ] as const

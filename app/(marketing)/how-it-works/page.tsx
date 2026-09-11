@@ -23,7 +23,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Score the leak',
-    body: 'Start with a free Job Leak Assessment (Scorecard on cold). We map site and phone gaps in owner language — jobs and calls, not SEO scores.',
+    body: 'Start with a free Job Leak Scorecard. We map site and phone gaps in owner language — jobs and calls, not SEO scores.',
   },
   {
     n: '02',
@@ -33,7 +33,7 @@ const STEPS = [
   {
     n: '03',
     title: 'Go live in 72 business hours',
-    body: 'We install a proven capture snapshot into your GoHighLevel. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
+    body: 'We set up a lead-capture website for your business. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
   },
   {
     n: '04',
@@ -76,8 +76,7 @@ export default function HowItWorksPage() {
           How does Service Ghost work?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost is DFY job capture for money trades: diagnose the leak, install a live capture site in
-          your GHL within 72 business hours, then put a Ghost on the phones so missed calls become booked jobs.
+          Service Ghost is DFY job capture for money trades: diagnose the leak, launch a lead-capture website you own within 72 business hours, then put a Ghost on the phones so missed calls become booked jobs.
         </p>
       </section>
 
@@ -132,11 +131,11 @@ export default function HowItWorksPage() {
         }}
       >
         <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)', maxWidth: '42ch' }}>
-          Next: get the free Assessment, or skip to a Launch Call if you already know the leak.
+          Next: get the free Scorecard, or skip to a Launch Call if you already know the leak.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
-            Free Assessment
+            Free Scorecard
           </Link>
           <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '14px 22px' }}>
             Book Launch Call

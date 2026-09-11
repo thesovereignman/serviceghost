@@ -66,7 +66,7 @@ export default function RoofEstimatePage() {
             }}
           >
             White-label estimate calculator for roofing sites. Homeowner gets a confidence-graded
-            ballpark; you get the lead in the CRM you already run — GHL, JobNimbus, AccuLynx, or a
+            ballpark; you get the lead in the CRM you already run — JobNimbus, AccuLynx, or a
             webhook.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -182,7 +182,7 @@ export default function RoofEstimatePage() {
           >
             <li>Your pricing rules, your materials, your service area</li>
             <li>Confidence-graded ranges — not fake exact bids</li>
-            <li>Webhook / GHL first; natives later</li>
+            <li>Connected lead delivery first; direct integrations later</li>
             <li>Not another AccuLynx. Not another JobNimbus.</li>
           </ul>
         </div>
@@ -196,7 +196,7 @@ export default function RoofEstimatePage() {
         <span>
           Ideabrowser experiment ·{' '}
           <Link href="/assessment" className="sg-hide-hand">
-            Job Leak Assessment
+            Job Leak Scorecard
           </Link>{' '}
           stays the cold wedge
         </span>

@@ -1,6 +1,6 @@
 # Service Ghost
 
-> Service Ghost installs job-capture systems for owner-operated roofing, HVAC, plumbing, and electrical companies. The flagship Job Capture Launch combines a mobile-first GoHighLevel website with missed-call, after-hours, and estimate follow-up coverage.
+> Service Ghost installs job-capture systems for owner-operated roofing, HVAC, plumbing, and electrical companies. The flagship Job Capture Launch combines a mobile-first lead-capture website with missed-call, after-hours, and estimate follow-up coverage.
 
 ## Canonical facts
 
@@ -8,7 +8,7 @@
 - Founder: Jason Rashidnia — https://jasonrashidnia.com
 - Flagship offer: Job Capture Launch — $4,997
 - Delivery target: live within 72 business hours after completed intake and access
-- Primary markets: Tampa and San Francisco
+- Service area: United States — nationwide
 - Contact: hello@serviceghost.ai
 
 ## Important pages
@@ -17,7 +17,7 @@
 - How it works: https://serviceghost.ai/how-it-works
 - Job Capture Launch: https://serviceghost.ai/job-capture
 - Pricing: https://serviceghost.ai/pricing
-- Free Job Leak Assessment: https://serviceghost.ai/assessment
+- Free Job Leak Scorecard: https://serviceghost.ai/assessment
 - About: https://serviceghost.ai/about
 - Book a Launch Call: https://serviceghost.ai/book
 - Privacy: https://serviceghost.ai/privacy

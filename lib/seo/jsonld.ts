@@ -18,10 +18,9 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: absoluteUrl('/brand/favicon.svg'),
     description:
-      'DFY job capture for money trades — live lead-capture site in GoHighLevel plus phone coverage so missed calls become booked jobs.',
+      'DFY job capture for money trades — live lead-capture website you own plus phone coverage so missed calls become booked jobs.',
     areaServed: [
-      { '@type': 'City', name: 'Tampa' },
-      { '@type': 'City', name: 'San Francisco' },
+      { '@type': 'Country', name: 'United States' },
     ],
     founder: {
       '@type': 'Person',
@@ -61,7 +60,7 @@ export function serviceSchema(opts: {
   description: string
   url: string
   offers?: OfferInput[]
-  /** Override default Tampa / San Francisco when page is geo- or trade-specific */
+  /** Override default United States when page is geo- or trade-specific */
   areaServed?: string[]
 }) {
   return {
@@ -70,7 +69,7 @@ export function serviceSchema(opts: {
     description: opts.description,
     url: absoluteUrl(opts.url),
     provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: opts.areaServed?.length ? opts.areaServed : ['Tampa', 'San Francisco'],
+    areaServed: opts.areaServed?.length ? opts.areaServed : ['United States'],
     serviceType: 'Lead capture and missed-call booking for trades',
     ...(opts.offers?.length
       ? {
@@ -128,7 +127,7 @@ export function personSchema() {
     jobTitle: 'Founder',
     worksFor: { '@id': `${SITE_URL}/#organization` },
     description:
-      'Founder of Service Ghost. Builds job-capture installs for roofing, HVAC, plumbing, and electrical — Tampa and San Francisco.',
+      'Founder of Service Ghost. Builds job-capture installs for roofing, HVAC, plumbing, and electrical — across the US.',
     sameAs: [
       'https://jasonrashidnia.com',
       'https://www.linkedin.com/in/jasonrashidnia',
@@ -149,7 +148,7 @@ export function graphSchema(...nodes: Record<string, unknown>[]) {
 
 export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
-    name: 'Job Leak Assessment',
+    name: 'Job Leak Scorecard',
     description:
       'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
     price: '0',
@@ -158,13 +157,13 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
     name: 'Job Capture Launch',
     description:
-      'Live lead-capture site in your GoHighLevel plus Ghost on the phones and month 1 — live in 72 business hours.',
+      'Live lead-capture website you own plus Ghost on the phones and month 1 — live in 72 business hours.',
     price: '4997',
     url: '/job-capture',
   },
   {
     name: 'Website Launch',
-    description: 'Live GHL capture site only — for owners whose phones are already covered.',
+    description: 'Live lead-capture site only — for owners whose phones are already covered.',
     price: '1997',
     url: '/pricing',
   },

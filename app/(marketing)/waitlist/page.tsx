@@ -149,7 +149,7 @@ export default async function WaitlistPage({
                 href="/assessment"
                 style={{ color: isFull ? 'var(--sg-paper)' : 'var(--sg-madder)' }}
               >
-                Book the Job Leak Assessment
+                Get the Job Leak Scorecard
               </Link>
               .
             </p>

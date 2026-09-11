@@ -182,7 +182,7 @@ export function VslPlayer() {
             style={{ padding: '16px 28px' }}
             onClick={() => captureEvent('vsl_cta_click', { page: 'vsl' })}
           >
-            Get my free assessment
+            Get my free scorecard
           </Link>
           <div
             style={{

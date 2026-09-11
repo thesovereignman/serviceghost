@@ -73,7 +73,7 @@ export default function GrowMoringaPage() {
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '14px 22px' }}>
-            Get Assessment
+            Get Scorecard
           </Link>
           <Link href="/pricing" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
             See pricing
