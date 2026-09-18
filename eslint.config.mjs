@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Cursor canvases + Omega staging are not app code
     "docs/canvases/**",
     "omega-staging/**",
+    "integrations/upstream/**",
     "**/*.canvas.tsx",
   ]),
 ]);

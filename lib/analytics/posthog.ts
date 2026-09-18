@@ -1,4 +1,5 @@
 import posthog from 'posthog-js'
+import { isPrivatePlatformPath } from '@/lib/platform/private-path'
 
 export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
 export const POSTHOG_HOST =
@@ -12,7 +13,7 @@ let initialized = false
  * Pageviews are manual via PostHogPageView for App Router.
  */
 export function initPostHog() {
-  if (initialized || typeof window === 'undefined' || !POSTHOG_KEY) return
+  if (initialized || typeof window === 'undefined' || !POSTHOG_KEY || isPrivatePlatformPath(window.location.pathname)) return
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
     person_profiles: 'identified_only',
@@ -21,6 +22,7 @@ export function initPostHog() {
     persistence: 'localStorage+cookie',
     disable_session_recording: true,
     enable_heatmaps: false,
+    before_send: (event) => isPrivatePlatformPath(window.location.pathname) ? null : event,
   })
   initialized = true
 }

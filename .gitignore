@@ -59,3 +59,11 @@ research/content/reel-outlier-research/runs/
 # Firecrawl local scrape cache
 .firecrawl/
 .env*
+
+# Local third-party source checkouts (tracked by integration manifests)
+/integrations/upstream/
+
+# Disposable browser verification artifacts and auth state
+/test-results/
+/playwright-report/
+/playwright/.auth/

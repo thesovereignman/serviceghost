@@ -7,8 +7,16 @@ import {
   integer,
   boolean,
   jsonb,
+  index,
+  unique,
+  foreignKey,
+  check,
+  bigint,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
+import type { DecisionBrief, DecisionReview, DecisionStatus, TenantRole } from '@/lib/platform/decisions'
+import type { BusinessFoundation } from '@/lib/platform/business-foundation'
+import type { OpportunitySnapshot } from '@/lib/platform/ghl-opportunities'
 
 export const scraperJobs = pgTable('scraper_jobs', {
   id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
@@ -219,3 +227,237 @@ export type LandingPageSection = typeof landingPageSections.$inferSelect
 export type AccountSignal = typeof accountSignals.$inferSelect
 export type NewAccountSignal = typeof accountSignals.$inferInsert
 export type WebhookDelivery = typeof webhookDeliveries.$inferSelect
+
+// Private platform identity is separate from the legacy shared staff password.
+// Better Auth adapter maps these exports explicitly; no public self-signup.
+export const platformUsers = pgTable('platform_users', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  emailVerified: boolean('email_verified').notNull().default(false),
+  image: text('image'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false),
+})
+
+export const platformSessions = pgTable('platform_sessions', {
+  id: text('id').primaryKey(),
+  token: text('token').notNull().unique(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  ipAddress: text('ip_address'),
+  userAgent: text('user_agent'),
+  userId: text('user_id').notNull().references(() => platformUsers.id, { onDelete: 'cascade' }),
+}, (table) => [index('platform_sessions_user_idx').on(table.userId)])
+
+export const platformAccounts = pgTable('platform_accounts', {
+  id: text('id').primaryKey(),
+  accountId: text('account_id').notNull(),
+  providerId: text('provider_id').notNull(),
+  userId: text('user_id').notNull().references(() => platformUsers.id, { onDelete: 'cascade' }),
+  accessToken: text('access_token'),
+  refreshToken: text('refresh_token'),
+  idToken: text('id_token'),
+  accessTokenExpiresAt: timestamp('access_token_expires_at', { withTimezone: true }),
+  refreshTokenExpiresAt: timestamp('refresh_token_expires_at', { withTimezone: true }),
+  scope: text('scope'),
+  password: text('password'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index('platform_accounts_user_idx').on(table.userId), unique('platform_accounts_provider_key').on(table.providerId, table.accountId)])
+
+export const platformVerifications = pgTable('platform_verifications', {
+  id: text('id').primaryKey(),
+  identifier: text('identifier').notNull(),
+  value: text('value').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index('platform_verifications_identifier_idx').on(table.identifier)])
+
+export const platformTwoFactors = pgTable('platform_two_factors', {
+  id: text('id').primaryKey(),
+  secret: text('secret').notNull(),
+  backupCodes: text('backup_codes').notNull(),
+  userId: text('user_id').notNull().unique().references(() => platformUsers.id, { onDelete: 'cascade' }),
+  verified: boolean('verified').notNull().default(true),
+  failedVerificationCount: integer('failed_verification_count').notNull().default(0),
+  lockedUntil: timestamp('locked_until', { withTimezone: true }),
+})
+
+export const platformRateLimits = pgTable('platform_rate_limits', {
+  id: text('id').primaryKey(),
+  key: text('key').notNull().unique(),
+  count: integer('count').notNull(),
+  lastRequest: bigint('last_request', { mode: 'number' }).notNull(),
+})
+
+// A configured authenticator is not session assurance. Grants expire and are
+// destroyed when either the session or enrolled factor is removed/replaced.
+export const platformMfaGrants = pgTable('platform_mfa_grants', {
+  sessionId: text('session_id').primaryKey().references(() => platformSessions.id, { onDelete: 'cascade' }),
+  userId: text('user_id').notNull().references(() => platformUsers.id, { onDelete: 'cascade' }),
+  factorId: text('factor_id').notNull().references(() => platformTwoFactors.id, { onDelete: 'cascade' }),
+  verifiedAt: timestamp('verified_at', { withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+}, (table) => [index('platform_mfa_grants_user_idx').on(table.userId)])
+
+export const tenantMemberships = pgTable('tenant_memberships', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull().references(() => tenants.id),
+  userId: text('user_id').notNull().references(() => platformUsers.id),
+  role: text('role').$type<TenantRole>().notNull(),
+  revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('tenant_memberships_tenant_user_key').on(table.tenantId, table.userId),
+  index('tenant_memberships_user_idx').on(table.userId),
+  check('tenant_memberships_role_check', sql`${table.role} in ('owner', 'member', 'sg_operator')`),
+])
+
+export const commercialDecisions = pgTable('commercial_decisions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull().references(() => tenants.id),
+  version: integer('version').notNull().default(1),
+  status: text('status').$type<DecisionStatus>().notNull().default('draft'),
+  createdBy: text('created_by').notNull().references(() => platformUsers.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('commercial_decisions_tenant_id_key').on(table.tenantId, table.id),
+  index('commercial_decisions_tenant_status_idx').on(table.tenantId, table.status),
+  check('commercial_decisions_version_check', sql`${table.version} > 0`),
+  check('commercial_decisions_status_check', sql`${table.status} in ('draft', 'in_review', 'approved', 'running', 'reviewed', 'rejected', 'cancelled')`),
+])
+
+// Append-only through the repository: editing always inserts a new version.
+export const decisionRevisions = pgTable('decision_revisions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull(),
+  decisionId: uuid('decision_id').notNull(),
+  version: integer('version').notNull(),
+  brief: jsonb('brief').$type<DecisionBrief>().notNull(),
+  foundationVersion: integer('foundation_version'),
+  contentHash: text('content_hash').notNull(),
+  createdBy: text('created_by').notNull().references(() => platformUsers.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('decision_revisions_tenant_decision_version_key').on(table.tenantId, table.decisionId, table.version),
+  foreignKey({ columns: [table.tenantId, table.foundationVersion], foreignColumns: [foundationConfirmations.tenantId, foundationConfirmations.version], name: 'decision_revisions_confirmed_context_fk' }),
+  foreignKey({ columns: [table.tenantId, table.decisionId], foreignColumns: [commercialDecisions.tenantId, commercialDecisions.id], name: 'decision_revisions_scoped_decision_fk' }),
+  check('decision_revisions_version_check', sql`${table.version} > 0`),
+])
+
+export const decisionEvents = pgTable('decision_events', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull(),
+  decisionId: uuid('decision_id').notNull(),
+  version: integer('version').notNull(),
+  actorId: text('actor_id').notNull().references(() => platformUsers.id),
+  kind: text('kind').notNull(),
+  contentHash: text('content_hash').notNull(),
+  note: text('note'),
+  review: jsonb('review').$type<DecisionReview>(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  foreignKey({ columns: [table.tenantId, table.decisionId, table.version], foreignColumns: [decisionRevisions.tenantId, decisionRevisions.decisionId, decisionRevisions.version], name: 'decision_events_scoped_revision_fk' }),
+  index('decision_events_tenant_decision_idx').on(table.tenantId, table.decisionId, table.createdAt),
+])
+
+// Immutable context revisions; confirmations apply to exactly one fingerprint.
+export const businessFoundations = pgTable('business_foundations', {
+  tenantId: uuid('tenant_id').notNull().references(() => tenants.id),
+  version: integer('version').notNull(),
+  content: jsonb('content').$type<BusinessFoundation>().notNull(),
+  contentHash: text('content_hash').notNull(),
+  createdBy: text('created_by').notNull().references(() => platformUsers.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('business_foundations_tenant_version_key').on(table.tenantId, table.version),
+  check('business_foundations_version_check', sql`${table.version} > 0`),
+])
+
+export const foundationConfirmations = pgTable('foundation_confirmations', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull(),
+  version: integer('version').notNull(),
+  contentHash: text('content_hash').notNull(),
+  confirmedBy: text('confirmed_by').notNull().references(() => platformUsers.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('foundation_confirmations_tenant_version_key').on(table.tenantId, table.version),
+  foreignKey({ columns: [table.tenantId, table.version], foreignColumns: [businessFoundations.tenantId, businessFoundations.version], name: 'foundation_confirmations_scoped_version_fk' }),
+])
+
+export const customerConnections = pgTable('customer_connections', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull().references(() => tenants.id),
+  provider: text('provider').notNull().default('ghl'),
+  locationId: text('location_id').notNull(),
+  version: integer('version').notNull().default(1),
+  state: text('state').$type<'authorized' | 'revoked'>().notNull(),
+  encryptedToken: text('encrypted_token'),
+  authorizedBy: text('authorized_by').notNull().references(() => platformUsers.id),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('customer_connections_tenant_provider_key').on(table.tenantId, table.provider),
+  unique('customer_connections_tenant_id_key').on(table.tenantId, table.id),
+  check('customer_connections_provider_check', sql`${table.provider} = 'ghl'`),
+  check('customer_connections_version_check', sql`${table.version} > 0`),
+  check('customer_connections_state_check', sql`(${table.state} = 'authorized' and ${table.encryptedToken} is not null) or (${table.state} = 'revoked' and ${table.encryptedToken} is null)`),
+])
+
+export const connectionEvents = pgTable('connection_events', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull(),
+  connectionId: uuid('connection_id').notNull(),
+  version: integer('version').notNull(),
+  kind: text('kind').$type<'authorized' | 'revoked'>().notNull(),
+  actorId: text('actor_id').notNull().references(() => platformUsers.id),
+  locationId: text('location_id').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('connection_events_connection_version_key').on(table.connectionId, table.version),
+  foreignKey({ columns: [table.tenantId, table.connectionId], foreignColumns: [customerConnections.tenantId, customerConnections.id], name: 'connection_events_scoped_connection_fk' }),
+  check('connection_events_kind_check', sql`${table.kind} in ('authorized', 'revoked')`),
+])
+
+export const opportunitySyncJobs = pgTable('opportunity_sync_jobs', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull(),
+  connectionId: uuid('connection_id').notNull(),
+  connectionVersion: integer('connection_version').notNull(),
+  requestKey: uuid('request_key').notNull(),
+  requestedBy: text('requested_by').notNull().references(() => platformUsers.id),
+  state: text('state').$type<'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'>().notNull().default('queued'),
+  attempts: integer('attempts').notNull().default(0),
+  availableAt: timestamp('available_at', { withTimezone: true }).notNull().defaultNow(),
+  leaseToken: uuid('lease_token'),
+  leaseExpiresAt: timestamp('lease_expires_at', { withTimezone: true }),
+  errorCode: text('error_code'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+}, (table) => [
+  unique('opportunity_sync_jobs_request_key').on(table.tenantId, table.requestKey),
+  unique('opportunity_sync_jobs_tenant_id_key').on(table.tenantId, table.id),
+  index('opportunity_sync_jobs_poll_idx').on(table.state, table.availableAt),
+  foreignKey({ columns: [table.tenantId, table.connectionId], foreignColumns: [customerConnections.tenantId, customerConnections.id], name: 'opportunity_sync_jobs_scoped_connection_fk' }),
+  check('opportunity_sync_jobs_state_check', sql`${table.state} in ('queued', 'running', 'succeeded', 'failed', 'cancelled')`),
+  check('opportunity_sync_jobs_attempts_check', sql`${table.attempts} >= 0 and ${table.attempts} <= 3`),
+  check('opportunity_sync_jobs_version_check', sql`${table.connectionVersion} > 0`),
+  check('opportunity_sync_jobs_lease_check', sql`(${table.state} = 'running' and ${table.leaseToken} is not null and ${table.leaseExpiresAt} is not null) or (${table.state} <> 'running' and ${table.leaseToken} is null and ${table.leaseExpiresAt} is null)`),
+])
+
+export const opportunitySnapshots = pgTable('opportunity_snapshots', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull(),
+  jobId: uuid('job_id').notNull().unique(),
+  connectionVersion: integer('connection_version').notNull(),
+  snapshot: jsonb('snapshot').$type<OpportunitySnapshot>().notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  foreignKey({ columns: [table.tenantId, table.jobId], foreignColumns: [opportunitySyncJobs.tenantId, opportunitySyncJobs.id], name: 'opportunity_snapshots_scoped_job_fk' }),
+  index('opportunity_snapshots_tenant_created_idx').on(table.tenantId, table.createdAt),
+])

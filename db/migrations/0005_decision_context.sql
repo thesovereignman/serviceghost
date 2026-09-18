@@ -1,0 +1,2 @@
+ALTER TABLE "decision_revisions" ADD COLUMN "foundation_version" integer;--> statement-breakpoint
+ALTER TABLE "decision_revisions" ADD CONSTRAINT "decision_revisions_confirmed_context_fk" FOREIGN KEY ("tenant_id","foundation_version") REFERENCES "public"."foundation_confirmations"("tenant_id","version") ON DELETE no action ON UPDATE no action;
