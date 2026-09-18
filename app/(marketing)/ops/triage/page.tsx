@@ -238,6 +238,9 @@ export default async function OpsTriagePage() {
                       <div className="text-xs text-muted-foreground">/ 100</div>
                       <div className="text-xs text-muted-foreground ml-auto">
                         JL {jobLeakTotal}/70 · LD {localTotal}/30
+                        {scorecard.smOverallScore != null
+                          ? ` · Social ${scorecard.smOverallScore}/20`
+                          : ''}
                       </div>
                     </div>
 

@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { demoProspect, demoScorecard } from '@/lib/seed/scorecard-demo'
+import { NewspaperSocial, NEWSPAPER_SOCIAL_CSS } from '@/components/scorecard/NewspaperSocial'
+import { SOCIAL_OVERALL_MAX, socialTotal } from '@/lib/scorecard/social'
 
 export const metadata = pageMetadata({
   title: 'Job Leak Scorecard — Demo',
@@ -54,10 +56,11 @@ export default function DemoScorecardPage() {
   )
 
   const overall = scorecard.overallScore ?? (jobLeakTotal + localTotal)
+  const socialScore = scorecard.smOverallScore ?? socialTotal(scorecard)
 
   return (
     <div className="sg-rail sg-rail-wide apt-sc">
-      <style>{CSS}</style>
+      <style>{CSS + NEWSPAPER_SOCIAL_CSS}</style>
 
       <nav className="apt-nav">
         <Link href="/" className="apt-mark">
@@ -101,6 +104,15 @@ export default function DemoScorecardPage() {
               <i style={{ width: `${(localTotal / 30) * 100}%` }} />
             </div>
           </div>
+          <div className="apt-fill-row">
+            <div className="apt-fill-lab">
+              <span>Social</span>
+              <span className="apt-w">{socialScore} / {SOCIAL_OVERALL_MAX}</span>
+            </div>
+            <div className="apt-fill" aria-hidden="true">
+              <i style={{ width: `${(socialScore / SOCIAL_OVERALL_MAX) * 100}%` }} />
+            </div>
+          </div>
           <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
             Book a walkthrough
           </a>
@@ -142,6 +154,8 @@ export default function DemoScorecardPage() {
           </div>
         </section>
       ))}
+
+      <NewspaperSocial card={scorecard} />
 
       <section className="apt-split">
         <div className="sg-pad apt-split-l">

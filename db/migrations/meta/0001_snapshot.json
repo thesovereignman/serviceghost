@@ -1,0 +1,1242 @@
+{
+  "id": "48ce6c1b-8296-42b6-a573-3ca1bcd08bc8",
+  "prevId": "63e0c78c-9786-4a45-9521-838e57141b1f",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.account_signals": {
+      "name": "account_signals",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "detected_at": {
+          "name": "detected_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "signal_type": {
+          "name": "signal_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "signal_category": {
+          "name": "signal_category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "severity": {
+          "name": "severity",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'info'"
+        },
+        "headline": {
+          "name": "headline",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "explanation": {
+          "name": "explanation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recommended_action": {
+          "name": "recommended_action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'open'"
+        },
+        "resolved_at": {
+          "name": "resolved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "account_signals_tenant_id_tenants_id_fk": {
+          "name": "account_signals_tenant_id_tenants_id_fk",
+          "tableFrom": "account_signals",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ai_outputs": {
+      "name": "ai_outputs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "prospect_id": {
+          "name": "prospect_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "model": {
+          "name": "model",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "diagnosis": {
+          "name": "diagnosis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "site_brief": {
+          "name": "site_brief",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cold_message": {
+          "name": "cold_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cold_subject": {
+          "name": "cold_subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "follow_up_1": {
+          "name": "follow_up_1",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "follow_up_2": {
+          "name": "follow_up_2",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_edited": {
+          "name": "user_edited",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "user_edits": {
+          "name": "user_edits",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ai_outputs_prospect_id_prospects_id_fk": {
+          "name": "ai_outputs_prospect_id_prospects_id_fk",
+          "tableFrom": "ai_outputs",
+          "tableTo": "prospects",
+          "columnsFrom": [
+            "prospect_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ai_outputs_prospect_id_unique": {
+          "name": "ai_outputs_prospect_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "prospect_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.landing_page_sections": {
+      "name": "landing_page_sections",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "landing_page_id": {
+          "name": "landing_page_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "content": {
+          "name": "content",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "landing_page_sections_landing_page_id_landing_pages_id_fk": {
+          "name": "landing_page_sections_landing_page_id_landing_pages_id_fk",
+          "tableFrom": "landing_page_sections",
+          "tableTo": "landing_pages",
+          "columnsFrom": [
+            "landing_page_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.landing_pages": {
+      "name": "landing_pages",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'published'"
+        },
+        "published_at": {
+          "name": "published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "landing_pages_tenant_id_tenants_id_fk": {
+          "name": "landing_pages_tenant_id_tenants_id_fk",
+          "tableFrom": "landing_pages",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.leads": {
+      "name": "leads",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "website_url": {
+          "name": "website_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "business_name": {
+          "name": "business_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "business_type": {
+          "name": "business_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'redesign'"
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'new'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.prospect_scorecards": {
+      "name": "prospect_scorecards",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "prospect_id": {
+          "name": "prospect_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "overall_score": {
+          "name": "overall_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recommended_sku": {
+          "name": "recommended_sku",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sku_price": {
+          "name": "sku_price",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "primary_leak": {
+          "name": "primary_leak",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_speed_first_impression": {
+          "name": "jl_speed_first_impression",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_speed_evidence": {
+          "name": "jl_speed_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_phone_tap_to_call": {
+          "name": "jl_phone_tap_to_call",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_phone_evidence": {
+          "name": "jl_phone_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_booking_form_capture": {
+          "name": "jl_booking_form_capture",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_booking_evidence": {
+          "name": "jl_booking_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_after_hours_missed": {
+          "name": "jl_after_hours_missed",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_after_hours_evidence": {
+          "name": "jl_after_hours_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_offer_cta": {
+          "name": "jl_offer_cta",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_offer_evidence": {
+          "name": "jl_offer_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_on_site_trust": {
+          "name": "jl_on_site_trust",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_on_site_trust_evidence": {
+          "name": "jl_on_site_trust_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_follow_up_tracking": {
+          "name": "jl_follow_up_tracking",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jl_follow_up_evidence": {
+          "name": "jl_follow_up_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_maps_gbp": {
+          "name": "ld_maps_gbp",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_maps_evidence": {
+          "name": "ld_maps_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_local_pack_keywords": {
+          "name": "ld_local_pack_keywords",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_local_pack_evidence": {
+          "name": "ld_local_pack_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_nap_consistency": {
+          "name": "ld_nap_consistency",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_nap_evidence": {
+          "name": "ld_nap_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_service_geo_pages": {
+          "name": "ld_service_geo_pages",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_service_geo_evidence": {
+          "name": "ld_service_geo_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_review_volume_vs_market": {
+          "name": "ld_review_volume_vs_market",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ld_review_evidence": {
+          "name": "ld_review_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_facebook_score": {
+          "name": "sm_facebook_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_facebook_url": {
+          "name": "sm_facebook_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_facebook_evidence": {
+          "name": "sm_facebook_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_instagram_score": {
+          "name": "sm_instagram_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_instagram_url": {
+          "name": "sm_instagram_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_instagram_evidence": {
+          "name": "sm_instagram_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_youtube_score": {
+          "name": "sm_youtube_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_youtube_url": {
+          "name": "sm_youtube_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_youtube_evidence": {
+          "name": "sm_youtube_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_tiktok_score": {
+          "name": "sm_tiktok_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_tiktok_url": {
+          "name": "sm_tiktok_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_tiktok_evidence": {
+          "name": "sm_tiktok_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_overall_score": {
+          "name": "sm_overall_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_1_title": {
+          "name": "sm_gap_1_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_1_evidence": {
+          "name": "sm_gap_1_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_1_fix": {
+          "name": "sm_gap_1_fix",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_2_title": {
+          "name": "sm_gap_2_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_2_evidence": {
+          "name": "sm_gap_2_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_2_fix": {
+          "name": "sm_gap_2_fix",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_3_title": {
+          "name": "sm_gap_3_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_3_evidence": {
+          "name": "sm_gap_3_evidence",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sm_gap_3_fix": {
+          "name": "sm_gap_3_fix",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'not_started'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "prospect_scorecards_prospect_id_prospects_id_fk": {
+          "name": "prospect_scorecards_prospect_id_prospects_id_fk",
+          "tableFrom": "prospect_scorecards",
+          "tableTo": "prospects",
+          "columnsFrom": [
+            "prospect_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "prospect_scorecards_prospect_id_unique": {
+          "name": "prospect_scorecards_prospect_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "prospect_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.prospects": {
+      "name": "prospects",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "scraper_job_id": {
+          "name": "scraper_job_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "place_id": {
+          "name": "place_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "niche": {
+          "name": "niche",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "city": {
+          "name": "city",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "address": {
+          "name": "address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "website_url": {
+          "name": "website_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rating": {
+          "name": "rating",
+          "type": "numeric(2, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "review_count": {
+          "name": "review_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "years_on_map": {
+          "name": "years_on_map",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pagespeed_mobile": {
+          "name": "pagespeed_mobile",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pagespeed_desktop": {
+          "name": "pagespeed_desktop",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ssl_valid": {
+          "name": "ssl_valid",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "has_website": {
+          "name": "has_website",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "qualification_score": {
+          "name": "qualification_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "qualification_tier": {
+          "name": "qualification_tier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "standout_review_quote": {
+          "name": "standout_review_quote",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unique_angle": {
+          "name": "unique_angle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'sourced'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "prospects_scraper_job_id_scraper_jobs_id_fk": {
+          "name": "prospects_scraper_job_id_scraper_jobs_id_fk",
+          "tableFrom": "prospects",
+          "tableTo": "scraper_jobs",
+          "columnsFrom": [
+            "scraper_job_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "prospects_place_id_unique": {
+          "name": "prospects_place_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "place_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.scraper_jobs": {
+      "name": "scraper_jobs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "apify_run_id": {
+          "name": "apify_run_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "niche": {
+          "name": "niche",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "city": {
+          "name": "city",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "results_count": {
+          "name": "results_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error": {
+          "name": "error",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "scraper_jobs_apify_run_id_unique": {
+          "name": "scraper_jobs_apify_run_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "apify_run_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tenants": {
+      "name": "tenants",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "crm_account_id": {
+          "name": "crm_account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'lead'"
+        },
+        "primary_domain": {
+          "name": "primary_domain",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "report_visibility": {
+          "name": "report_visibility",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'public'"
+        },
+        "health_score": {
+          "name": "health_score",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_synced_at": {
+          "name": "last_synced_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tenants_slug_unique": {
+          "name": "tenants_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        },
+        "tenants_crm_account_id_unique": {
+          "name": "tenants_crm_account_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "crm_account_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.webhook_deliveries": {
+      "name": "webhook_deliveries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "received_at": {
+          "name": "received_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'crm'"
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "payload": {
+          "name": "payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'processed'"
+        },
+        "error": {
+          "name": "error",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "webhook_deliveries_tenant_id_tenants_id_fk": {
+          "name": "webhook_deliveries_tenant_id_tenants_id_fk",
+          "tableFrom": "webhook_deliveries",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
