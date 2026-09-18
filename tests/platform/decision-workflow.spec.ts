@@ -338,3 +338,69 @@ test('customer connection saves encrypted authorization, rejects stale and membe
   expect((await page.goto(`/portal/${tenantB}/connections`))?.status()).toBe(404)
   await stale.close()
 })
+
+test('owner queues one collection per request, a member cannot, and stored evidence renders with its retrieval date', async ({ page, context }) => {
+  await signIn(context)
+  await page.goto(`/portal/${tenantA}/connections`)
+  const authorize = page.locator('form').filter({ has: page.getByRole('button', { name: 'Authorize customer CRM reads' }) })
+  await authorize.getByLabel('Customer GHL location ID').fill('synthetic-customer-location')
+  await authorize.getByLabel('Customer private integration token').fill(`synthetic-token-${randomUUID()}`)
+  await authorize.getByRole('checkbox').check()
+  await authorize.getByRole('button').click()
+  await expect(page.locator('.sg-room-status').first()).toContainText('Read authorization saved — not verified')
+  await expect(page.getByText('Nothing collected yet.', { exact: false })).toBeVisible()
+
+  const sync = page.locator('form').filter({ has: page.getByRole('button', { name: 'Request a collection' }) })
+  await sync.getByRole('button').click()
+  await expect(sync.getByRole('status')).toContainText('Collection queued')
+  const [queued] = await sql`select id, state, attempts, connection_version from opportunity_sync_jobs where tenant_id = ${tenantA}`
+  expect(queued.state).toBe('queued')
+  expect(queued.attempts).toBe(0)
+  await expect(page.getByText('Queued — not collected yet', { exact: false })).toBeVisible()
+
+  // A second request while one is pending resolves to the same job: an owner
+  // cannot stack repeated reads against their provider by clicking again.
+  await sync.getByRole('button').click()
+  await expect(sync.getByRole('status')).toContainText('Collection queued')
+  expect((await sql`select id from opportunity_sync_jobs where tenant_id = ${tenantA}`).length).toBe(1)
+
+  // The worker endpoint is cron-authenticated and never browser-reachable.
+  for (const headers of [{}, { Authorization: 'Bearer wrong-secret' }]) {
+    const response = await context.request.get('/api/platform-sync', { headers, failOnStatusCode: false })
+    expect(response.status()).toBe(401)
+  }
+  expect((await sql`select state, attempts from opportunity_sync_jobs where id = ${queued.id}`)[0].attempts).toBe(0)
+
+  // Stand in for the worker: no provider is contacted anywhere in this suite.
+  const fetchedAt = new Date(Date.now() - 3600000).toISOString()
+  const snapshot = {
+    tenantId: tenantA, locationId: 'synthetic-customer-location', provider: 'ghl', endpoint: '/opportunities/search', apiVersion: 'v3',
+    startedAt: fetchedAt, fetchedAt, coverage: 'complete', pages: 1,
+    records: [
+      { id: 'synthetic-1', locationId: 'synthetic-customer-location', status: 'open', pipelineId: 'pipeline-1', pipelineStageId: 'stage-1', monetaryValue: 4997, createdAt: fetchedAt, updatedAt: fetchedAt, lastStageChangeAt: '2026-01-01T00:00:00+00:00', lastStatusChangeAt: fetchedAt },
+      { id: 'synthetic-2', locationId: 'synthetic-customer-location', status: 'won', pipelineId: 'pipeline-1', pipelineStageId: 'stage-2', monetaryValue: null, createdAt: fetchedAt, updatedAt: fetchedAt, lastStageChangeAt: fetchedAt, lastStatusChangeAt: fetchedAt },
+    ],
+    limitations: ['Synthetic browser-test snapshot; no customer account was contacted.'],
+  }
+  await sql`update opportunity_sync_jobs set state = 'succeeded', attempts = 1, completed_at = now() where id = ${queued.id}`
+  await sql`insert into opportunity_snapshots (tenant_id, job_id, connection_version, snapshot) values (${tenantA}, ${queued.id}, ${queued.connection_version}, ${sql.json(snapshot)})`
+  await page.reload()
+  await expect(page.getByText(`Retrieved ${fetchedAt}`, { exact: false })).toBeVisible()
+  await expect(page.getByText('Collected within the last day.')).toBeVisible()
+  await expect(page.getByText('Open 1 · Won 1 · Lost 0 · Abandoned 0')).toBeVisible()
+  await expect(page.getByText('Open and unchanged for 14+ days: 1', { exact: false })).toBeVisible()
+  await expect(page.getByText('not collected cash, deposits, profit, unique customers or attribution', { exact: false })).toBeVisible()
+  await expect(page.getByText('Synthetic browser-test snapshot; no customer account was contacted.')).toBeVisible()
+  await expect(page.getByText('Collected', { exact: false }).first()).toBeVisible()
+  // Raw customer record identifiers are not rendered into the page.
+  expect(await page.content()).not.toContain('synthetic-1')
+
+  // A member holding an owner-rendered form still cannot queue a provider read.
+  await context.clearCookies()
+  await signIn(context, 'member@example.test')
+  await sync.getByRole('button').click()
+  await expect(sync.getByRole('status')).toContainText('membership cannot')
+  expect((await sql`select id from opportunity_sync_jobs where tenant_id = ${tenantA}`).length).toBe(1)
+  await page.reload()
+  await expect(page.getByText('Only a workspace owner can request a collection.')).toBeVisible()
+})

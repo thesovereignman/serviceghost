@@ -28,9 +28,9 @@ Evidence from the worktree (not from conversation memory):
 2. **No DataForSEO credentials.** `DATAFORSEO_LOGIN` / `DATAFORSEO_PASSWORD` are empty in `.env.example`; no key is configured. Nothing in the OpenSEO port can be verified against live data until an account and a spend cap exist.
 3. **`SG_PLATFORM_ENABLED` is false everywhere.** Nothing is deployed; all migrations so far have only been applied to disposable synthetic databases. That stays true until the launch gates in the ledger are met.
 
-## Slice 1 — finish the interrupted sync slice (highest priority)
+## Slice 1 — finish the interrupted sync slice — DONE 2026-09-17
 
-Goal: `opportunity-sync.ts` becomes a used, tested, observable feature instead of dead code.
+Goal: `opportunity-sync.ts` becomes a used, tested, observable feature instead of dead code. Delivered; see the durable collection worker checkpoint in the ledger. Verification also found and fixed an app-clock/database-clock defect in job eligibility and lease expiry. Next agent starts at Slice 2.
 
 1. Worker entry point: `app/api/platform-sync/route.ts`, modelled on `app/api/recover-stuck-jobs/route.ts` — `CRON_SECRET` bearer check, no browser callability, bounded batch per invocation, no publish/send/spend side effects.
 2. Owner-facing surface on `/portal/[tenantId]/connections`: request-a-sync action (exact-origin server action, client-generated `request_key` for idempotency), job history with state/attempts/error code, and the snapshot's **retrieval date** shown as provenance. Label it collected evidence, never "your current results".

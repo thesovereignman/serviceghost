@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test lib/commerce/offer.test.ts lib/commerce/copy-invariants.test.ts lib/platform/decisions.test.ts lib/platform/decision-form.test.ts lib/platform/business-foundation.test.ts lib/platform/foundation-form.test.ts",
+    "test": "node --import tsx --test lib/commerce/offer.test.ts lib/commerce/copy-invariants.test.ts lib/platform/decisions.test.ts lib/platform/decision-form.test.ts lib/platform/business-foundation.test.ts lib/platform/foundation-form.test.ts lib/platform/opportunity-sync-policy.test.ts",
     "test:platform:integration": "node --conditions=react-server --import tsx --test lib/platform/database.integration.test.ts",
     "test:platform:adapters": "node --conditions=react-server --import tsx --test lib/platform/ghl-opportunities.test.ts lib/platform/credential-vault.test.ts",
     "test:platform:e2e": "node --import tsx scripts/platform-e2e.ts",

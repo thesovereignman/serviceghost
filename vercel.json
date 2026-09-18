@@ -6,6 +6,9 @@
     },
     "app/api/recover-stuck-jobs/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/platform-sync/route.ts": {
+      "maxDuration": 60
     }
   },
   "redirects": [
