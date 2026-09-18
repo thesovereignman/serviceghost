@@ -1,0 +1,2 @@
+ALTER TABLE "decision_revisions" ADD COLUMN "evidence_snapshot_id" uuid;--> statement-breakpoint
+ALTER TABLE "decision_revisions" ADD CONSTRAINT "decision_revisions_evidence_snapshot_fk" FOREIGN KEY ("tenant_id","evidence_snapshot_id") REFERENCES "public"."opportunity_snapshots"("tenant_id","id") ON DELETE no action ON UPDATE no action;

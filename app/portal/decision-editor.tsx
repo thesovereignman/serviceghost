@@ -1,8 +1,56 @@
 'use client'
 import { useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import type { DecisionBrief } from '@/lib/platform/decisions'
+import type { DecisionBrief, Evidence } from '@/lib/platform/decisions'
+import type { CollectedEvidence } from '@/lib/platform/snapshot-evidence'
 import { saveDecisionAction } from './decision-actions'
+
+/** Everything a decision page may show about the retrieval an owner could
+ * attach. Scalars only — no snapshot jsonb, no records, no stage identifiers. */
+export type AttachableSnapshot =
+  | { state: 'none' }
+  | { state: 'unreadable'; storedAt: string }
+  | { state: 'ready'; retrieval: 'fresh' | 'stale' | 'unreadable_time' | 'stored_before_retrieved'; storedAt: string
+      evidence: CollectedEvidence
+      display: { asOf: string; coverage: 'complete' | 'partial'; retrievedCount: number
+        counts: { open: number; won: number; lost: number; abandoned: number }
+        agingOpen: number; unknownOpenStageAge: number; missingValues: number; stageAgeDays: number; limitations: string[] } }
+
+type EvidenceRow = { key: string; item?: Evidence; bound?: CollectedEvidence }
+
+function coverageText(coverage: 'complete' | 'partial') {
+  return coverage === 'complete' ? 'Traversal reached an empty page' : 'Partial — page budget reached'
+}
+
+/** The retrieval an owner can attach, described in the terms the data supports.
+ * A saved authorization is not data, and a dated retrieval is not a result. */
+function CollectionCard({ tenantId, collected, onAttach, canAttach }: { tenantId: string; collected: AttachableSnapshot; onAttach: () => void; canAttach: boolean }) {
+  const request = <Link href={`/portal/${tenantId}/connections`}>Request a collection →</Link>
+  if (collected.state === 'none') {
+    return <section className="sg-room-card"><h3>Your collected CRM data</h3>
+      <p>Nothing collected yet. A saved authorization is not data. {request} — the retrieval date appears here once the collection worker runs.</p>
+      <p>Anything you type below is your own report, not a measurement.</p></section>
+  }
+  if (collected.state === 'unreadable' || collected.retrieval === 'unreadable_time') {
+    return <section className="sg-room-card"><h3>Your collected CRM data</h3>
+      <p className="sg-room-error">The stored retrieval from {collected.storedAt} could not be read. Request another collection before using it as evidence.</p>{request}</section>
+  }
+  if (collected.retrieval === 'stored_before_retrieved') {
+    return <section className="sg-room-card"><h3>Your collected CRM data</h3>
+      <p className="sg-room-error">This retrieval reports a retrieval time later than when it was stored, so its date cannot be trusted. Request another collection before using it as evidence.</p>{request}</section>
+  }
+  const { display, evidence, retrieval } = collected
+  return <section className="sg-room-card"><h3>Your collected CRM data</h3>
+    <p className="sg-room-status">Retrieved {evidence.observedAt} (UTC) · {coverageText(display.coverage)} · {display.retrievedCount} opportunity records{retrieval === 'fresh' ? ' · Collected within the last day.' : ''}</p>
+    <p>Open {display.counts.open} · Won {display.counts.won} · Lost {display.counts.lost} · Abandoned {display.counts.abandoned}</p>
+    <p>Open and unchanged for {display.stageAgeDays}+ days: {display.agingOpen}. Open with unknown stage age: {display.unknownOpenStageAge}. Records with no value recorded: {display.missingValues}.</p>
+    <p>These are CRM record counts, not collected cash, deposits, profit, unique customers or attribution.</p>
+    <p>A collected retrieval expires one day after it was retrieved. Submit for review, approve and start within that day, or collect again and revise this decision.</p>
+    {retrieval === 'stale' && <><p className="sg-room-error">This retrieval is over a day old. Treat it as dated evidence, not your current pipeline. You can attach it to this draft, but you cannot submit it for review, approve it or start it until you collect again.</p>{request}</>}
+    <button type="button" onClick={onAttach} disabled={!canAttach}>Attach the collected retrieval</button>
+  </section>
+}
 
 function Field({ name, label, value, type = 'text', optional = false }: { name: string; label: string; value?: string | number | null; type?: string; optional?: boolean }) {
   return <label>{label}<input name={name} type={type} defaultValue={value ?? ''} required={!optional} maxLength={4000} step={type === 'number' ? 'any' : type === 'datetime-local' ? 1 : undefined} /></label>
@@ -14,11 +62,16 @@ function Choice({ name, label, value, options }: { name: string; label: string; 
   return <label>{label}<select name={name} defaultValue={value ?? ''} required><option value="" disabled>Choose explicitly</option>{options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select></label>
 }
 
-export function DecisionEditor({ tenantId, decisionId, version, brief }: { tenantId: string; decisionId?: string; version?: number; brief?: DecisionBrief }) {
+export function DecisionEditor({ tenantId, decisionId, version, brief, collected = { state: 'none' } }: { tenantId: string; decisionId?: string; version?: number; brief?: DecisionBrief; collected?: AttachableSnapshot }) {
   const router = useRouter()
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
-  const [evidenceCount, setEvidenceCount] = useState(brief?.evidence.length ?? 1)
+  // Keyed rows: a row's identity, its hidden id and its typed text can never
+  // desync, and a bound row can be removed or replaced without shifting indexes.
+  const [rows, setRows] = useState<EvidenceRow[]>(() => brief?.evidence.map((item) => ({
+    key: item.id, item, bound: item.snapshotId ? (item as CollectedEvidence) : undefined,
+  })) ?? [{ key: crypto.randomUUID() }])
+  const boundRow = rows.find((row) => row.bound)
   const [optionCount, setOptionCount] = useState(brief?.options.length ?? 2)
   return <form onSubmit={async (event) => {
     event.preventDefault()
@@ -32,7 +85,7 @@ export function DecisionEditor({ tenantId, decisionId, version, brief }: { tenan
     finally { setPending(false) }
   }}>
     <input type="hidden" name="tenantId" value={tenantId} /><input type="hidden" name="decisionId" value={decisionId ?? ''} /><input type="hidden" name="version" value={version ?? ''} />
-    <input type="hidden" name="evidenceCount" value={evidenceCount} /><input type="hidden" name="optionCount" value={optionCount} />
+    <input type="hidden" name="evidenceCount" value={rows.length} /><input type="hidden" name="optionCount" value={optionCount} />
     <fieldset disabled={pending}><legend><h2>1. Name the decision</h2></legend>
       <Field name="title" label="Short title" value={brief?.title} />
       <LongField name="question" label="What choice must this business make?" value={brief?.question} />
@@ -43,9 +96,32 @@ export function DecisionEditor({ tenantId, decisionId, version, brief }: { tenan
     </fieldset>
     <fieldset disabled={pending} className="sg-room-section"><legend><h2>2. Show your evidence</h2></legend>
       <p>Separate observations from interpretations. An attributed report is not an independently verified fact. All date/time fields below use UTC.</p>
-      {Array.from({ length: evidenceCount }, (_, index) => {
-        const item = brief?.evidence[index]; const prefix = `evidence.${index}.`
-        return <section className="sg-room-card" key={index}><h3>Evidence {index + 1}</h3><input type="hidden" name={`${prefix}id`} value={item?.id ?? ''} />
+      <CollectionCard tenantId={tenantId} collected={collected} canAttach={!boundRow && rows.length < 30}
+        onAttach={() => collected.state === 'ready' && setRows((current) => [...current, { key: crypto.randomUUID(), bound: collected.evidence }])} />
+      {rows.map((row, index) => {
+        const prefix = `evidence.${index}.`
+        if (row.bound) {
+          const bound = row.bound
+          // Generated, never typed. Hidden inputs carry exactly what the server
+          // will re-derive and byte-compare; the instants travel at full
+          // precision, never through a datetime-local field.
+          return <section className="sg-room-card" key={row.key}><h3>Evidence {index + 1} · Collected retrieval</h3>
+            <input type="hidden" name={`${prefix}id`} value={row.item?.id ?? ''} />
+            {(['snapshotId', 'kind', 'statement', 'source', 'observedAt', 'validUntil', 'limitations'] as const).map((field) =>
+              <input key={field} type="hidden" name={prefix + field} value={bound[field]} />)}
+            <p>{bound.statement}</p>
+            <p>Source: {bound.source}</p>
+            <p>Retrieved {bound.observedAt} (UTC) · Recheck after {bound.validUntil} (UTC)</p>
+            <p>Evidence type: Reported — an attributed read of your CRM at that moment, not an independent measurement.</p>
+            <p>{bound.limitations}</p>
+            <p>This row is generated from the stored retrieval and cannot be edited. Remove it and attach the latest collection to change it.</p>
+            {collected.state === 'ready' && collected.evidence.snapshotId !== bound.snapshotId &&
+              <button type="button" onClick={() => setRows((current) => current.map((entry) => entry.key === row.key ? { ...entry, bound: collected.evidence } : entry))}>Replace with the latest retrieval</button>}
+            <button type="button" disabled={rows.length <= 1} onClick={() => setRows((current) => current.filter((entry) => entry.key !== row.key))}>Remove this evidence</button>
+          </section>
+        }
+        const item = row.item
+        return <section className="sg-room-card" key={row.key}><h3>Evidence {index + 1}</h3><input type="hidden" name={`${prefix}id`} value={item?.id ?? ''} />
           <LongField name={`${prefix}statement`} label="What does this evidence tell us?" value={item?.statement} />
           <Choice name={`${prefix}kind`} label="Evidence type" value={item?.kind} options={[
             ['measured', 'Measured — observed in a source system'], ['reported', 'Reported — attributed to someone'], ['inferred', 'Inferred — an interpretation'], ['assumed', 'Assumed — not yet established'],
@@ -54,10 +130,10 @@ export function DecisionEditor({ tenantId, decisionId, version, brief }: { tenan
           <Field name={`${prefix}sourceUrl`} label="Source URL (optional)" value={item?.sourceUrl} type="url" optional />
           <div className="sg-room-grid"><Field name={`${prefix}observedAt`} label="Observed at (UTC)" type="datetime-local" value={item ? new Date(item.observedAt).toISOString().slice(0, 19) : ''} /><Field name={`${prefix}validUntil`} label="Recheck after (UTC)" type="datetime-local" value={item ? new Date(item.validUntil).toISOString().slice(0, 19) : ''} /></div>
           <LongField name={`${prefix}limitations`} label="What does this not establish?" value={item?.limitations} />
+          <button type="button" disabled={rows.length <= 1} onClick={() => setRows((current) => current.filter((entry) => entry.key !== row.key))}>Remove this evidence</button>
         </section>
       })}
-      <button type="button" disabled={evidenceCount >= 30} onClick={() => setEvidenceCount((count) => count + 1)}>Add evidence</button>
-      <button type="button" disabled={evidenceCount <= 1} onClick={() => setEvidenceCount((count) => count - 1)}>Remove last evidence</button>
+      <button type="button" disabled={rows.length >= 30} onClick={() => setRows((current) => [...current, { key: crypto.randomUUID() }])}>Add evidence</button>
     </fieldset>
     <fieldset disabled={pending} className="sg-room-section"><legend><h2>3. Compare the alternatives</h2></legend><p>Include exactly one option to do nothing. State its downside as carefully as the proposed action’s. Cost ceilings are in USD cents.</p>
       {Array.from({ length: optionCount }, (_, index) => {

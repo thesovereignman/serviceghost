@@ -8,6 +8,9 @@ import { platformDb } from './database'
 import { DecisionError, requireDecisionRole } from './decisions'
 import { openCustomerToken } from './credential-vault'
 import { GhlReadError, readGhlOpportunities, type OpportunitySnapshot } from './ghl-opportunities'
+import { opportunitySnapshotSchema } from './opportunity-snapshot'
+import { collectedDisplay, collectedEvidence } from './snapshot-evidence'
+import { snapshotRetrievalState } from './opportunity-sync-policy'
 import { backoffMs, classifyProviderFailure, MAX_SYNC_ATTEMPTS, MIN_SYNC_INTERVAL_MS, resolveJobOutcome, SYNC_LEASE_MS, UNCLASSIFIED_FAILURE } from './opportunity-sync-policy'
 
 export async function enqueueOpportunitySync(input: unknown) {
@@ -34,7 +37,8 @@ export async function getOpportunitySyncState(tenantId: string) {
   return withTenant(tenantId, async (tx) => {
     const jobs = await tx.select({ id: opportunitySyncJobs.id, connectionVersion: opportunitySyncJobs.connectionVersion, state: opportunitySyncJobs.state, attempts: opportunitySyncJobs.attempts, errorCode: opportunitySyncJobs.errorCode, createdAt: opportunitySyncJobs.createdAt, completedAt: opportunitySyncJobs.completedAt })
       .from(opportunitySyncJobs).where(eq(opportunitySyncJobs.tenantId, tenantId)).orderBy(desc(opportunitySyncJobs.createdAt)).limit(10)
-    const [snapshot] = await tx.select().from(opportunitySnapshots).where(eq(opportunitySnapshots.tenantId, tenantId)).orderBy(desc(opportunitySnapshots.createdAt)).limit(1)
+    const [snapshot] = await tx.select({ id: opportunitySnapshots.id, snapshot: opportunitySnapshots.snapshot, createdAt: opportunitySnapshots.createdAt, now: sql<Date>`now()`.mapWith(opportunitySnapshots.createdAt) })
+      .from(opportunitySnapshots).where(eq(opportunitySnapshots.tenantId, tenantId)).orderBy(desc(opportunitySnapshots.createdAt)).limit(1)
     return { jobs, snapshot: snapshot ?? null }
   })
 }
@@ -99,5 +103,30 @@ export async function runNextOpportunitySync(options: { fetcher?: typeof fetch }
       errorCode: !usable ? 'connection_unavailable' : snapshot ? null : errorCode,
     }).where(eq(opportunitySyncJobs.id, job.id))
     return { jobId: job.id, state }
+  })
+}
+
+/** The single most recent stored retrieval, reduced to what a decision page may
+ * render. The snapshot jsonb, its records array and summarizeOpportunities'
+ * stage identifiers never leave this function. Inside withTenant, so it inherits
+ * the membership recheck, archived-tenant rejection and MFA step-up.
+ */
+export async function attachableSnapshot(tenantId: string) {
+  z.string().uuid().parse(tenantId)
+  return withTenant(tenantId, async (tx) => {
+    const [row] = await tx.select({ id: opportunitySnapshots.id, snapshot: opportunitySnapshots.snapshot,
+      createdAt: opportunitySnapshots.createdAt, now: sql<Date>`now()`.mapWith(opportunitySnapshots.createdAt) })
+      .from(opportunitySnapshots).where(eq(opportunitySnapshots.tenantId, tenantId))
+      .orderBy(desc(opportunitySnapshots.createdAt)).limit(1)
+    if (!row) return { state: 'none' as const }
+    const parsed = opportunitySnapshotSchema.safeParse(row.snapshot)
+    if (!parsed.success || parsed.data.tenantId !== tenantId) return { state: 'unreadable' as const, storedAt: row.createdAt.toISOString() }
+    return {
+      state: 'ready' as const,
+      retrieval: snapshotRetrievalState({ fetchedAt: parsed.data.fetchedAt, storedAt: row.createdAt, now: row.now }),
+      storedAt: row.createdAt.toISOString(),
+      evidence: collectedEvidence(row.id, parsed.data),
+      display: collectedDisplay(parsed.data),
+    }
   })
 }

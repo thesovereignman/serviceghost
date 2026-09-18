@@ -50,10 +50,39 @@ export function nextAvailableAt(attempts: number, now: Date): Date {
   return new Date(now.getTime() + backoffMs(attempts))
 }
 
+/** Retrieval AGE: how long ago a collection read the CRM. This is a different
+ * measurement from the stage-age threshold in opportunity-insights (how long a
+ * record has sat in a CRM stage). They never share a name or a sentence. */
+export const SNAPSHOT_RECHECK_HOURS = 24
+/** Ordinary clock jitter between the worker process and the database. */
+export const SNAPSHOT_CLOCK_TOLERANCE_MS = 5 * 60 * 1000
+
+export type SnapshotRetrievalState = 'fresh' | 'stale' | 'unreadable_time' | 'stored_before_retrieved'
+
+/** The single verdict on a stored retrieval. Every surface — the connections
+ * page, the decision editor and the advance-time gate — calls this with the
+ * DATABASE clock as `now`, so two screens can never disagree about one row.
+ */
+export function snapshotRetrievalState(input: { fetchedAt: string; storedAt: Date; now: Date }): SnapshotRetrievalState {
+  const observed = Date.parse(input.fetchedAt)
+  if (!Number.isFinite(observed)) return 'unreadable_time'
+  // A retrieval cannot have happened after the row recording it was stored.
+  if (observed > input.storedAt.getTime() + SNAPSHOT_CLOCK_TOLERANCE_MS) return 'stored_before_retrieved'
+  if (observed > input.now.getTime()) return 'fresh'
+  return snapshotFreshness(input.fetchedAt, input.now).state === 'stale' ? 'stale' : 'fresh'
+}
+
+/** When a collected retrieval stops counting as current evidence. */
+export function snapshotRecheckAfter(fetchedAt: string): string {
+  const observed = Date.parse(fetchedAt)
+  if (!Number.isFinite(observed)) throw new Error('Snapshot retrieval time required')
+  return new Date(observed + SNAPSHOT_RECHECK_HOURS * 3600000).toISOString()
+}
+
 /** Owner-visible freshness. An old snapshot is stale evidence, not current
  * results; the caller must show the retrieval date either way.
  */
-export function snapshotFreshness(fetchedAt: string, now: Date, staleAfterHours = 24) {
+export function snapshotFreshness(fetchedAt: string, now: Date, staleAfterHours = SNAPSHOT_RECHECK_HOURS) {
   const observed = Date.parse(fetchedAt)
   if (!Number.isFinite(observed)) return { ageHours: null, state: 'unknown' as const }
   const ageHours = (now.getTime() - observed) / 3600000

@@ -1,34 +1,14 @@
 import 'server-only'
 import { z } from 'zod'
+import { identifier, opportunityRecordSchema, type OpportunityRecord, type OpportunitySnapshot } from './opportunity-snapshot'
 
-const identifier = z.string().trim().min(1).max(200).regex(/^[A-Za-z0-9_-]+$/)
-const date = z.string().datetime({ offset: true }).nullish()
-const opportunity = z.object({
-  id: identifier,
-  locationId: identifier,
-  status: z.enum(['open', 'won', 'lost', 'abandoned']),
-  pipelineId: identifier,
-  pipelineStageId: identifier,
-  monetaryValue: z.number().finite().nonnegative().max(Number.MAX_SAFE_INTEGER).nullish(),
-  createdAt: date, updatedAt: date, lastStageChangeAt: date, lastStatusChangeAt: date,
-}) // Strip contact details, names, free text, custom fields and other unused PII.
-const pageSchema = z.object({ opportunities: z.array(opportunity).max(100) })
+// The record schema strips contact details, names, free text, custom fields and
+// other unused PII. It lives in opportunity-snapshot.ts so stored rows can be
+// re-validated on read without importing this server-only adapter.
+const pageSchema = z.object({ opportunities: z.array(opportunityRecordSchema).max(100) })
 const connectionSchema = z.object({ tenantId: z.string().uuid(), locationId: identifier, accessToken: z.string().min(1).max(10000) }).strict()
 
-export type OpportunityRecord = z.infer<typeof opportunity>
-export type OpportunitySnapshot = {
-  tenantId: string
-  locationId: string
-  provider: 'ghl'
-  endpoint: '/opportunities/search'
-  apiVersion: 'v3'
-  startedAt: string
-  fetchedAt: string
-  coverage: 'complete' | 'partial'
-  pages: number
-  records: OpportunityRecord[]
-  limitations: string[]
-}
+export type { OpportunityRecord, OpportunitySnapshot }
 
 export class GhlReadError extends Error {
   constructor(public readonly code: 'configuration' | 'transport' | 'unauthorized' | 'rate_limited' | 'provider' | 'invalid_response' | 'tenant_mismatch' | 'pagination_changed', public readonly status?: number) {

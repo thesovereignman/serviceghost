@@ -41,7 +41,7 @@ test('private platform migrations, constraints and magic-link identity', { skip:
       await assert.rejects(sql`insert into tenant_memberships (tenant_id, user_id, role) values (${tenantB}, 'test-owner', 'superadmin')`, { code: '23514' })
     })
     await suite.test('generated migrations contain no destructive statements', async () => {
-      for (const file of ['0001_commercial_decisions.sql', '0002_identity_guards.sql', '0003_session_mfa.sql', '0004_business_foundations.sql', '0005_decision_context.sql', '0006_customer_connections.sql', '0007_opportunity_sync.sql']) {
+      for (const file of ['0001_commercial_decisions.sql', '0002_identity_guards.sql', '0003_session_mfa.sql', '0004_business_foundations.sql', '0005_decision_context.sql', '0006_customer_connections.sql', '0007_opportunity_sync.sql', '0008_snapshot_tenant_key.sql', '0009_decision_evidence_snapshot.sql']) {
         assert.doesNotMatch(await readFile(`db/migrations/${file}`, 'utf8'), /\b(?:DROP|TRUNCATE|DELETE)\s+(?:TABLE|FROM|COLUMN)/i)
       }
     })
@@ -81,6 +81,30 @@ test('private platform migrations, constraints and magic-link identity', { skip:
       await assert.rejects(sql`update opportunity_sync_jobs set state = 'running' where id = ${jobId}`, { code: '23514' }, 'A running job must hold a lease')
       await assert.rejects(sql`insert into opportunity_snapshots (tenant_id, job_id, connection_version, snapshot) values (${tenantB}, ${jobId}, 2, '{}'::jsonb)`, { code: '23503' }, 'A snapshot cannot be attributed to another tenant')
       await sql`delete from opportunity_sync_jobs where id = ${jobId}`
+    })
+
+    await suite.test('a decision revision cannot cite another tenant\'s retrieval or one that does not exist', async () => {
+      // Both jobs are inserted already terminal: a claimable job would be picked
+      // up by the worker subtests below and break their assertions.
+      const [connection] = await sql`select id, version from customer_connections where tenant_id = ${tenantA}`
+      const snapshotOf = async (tenant: string, connectionId: string, version: number) => {
+        const jobId = randomUUID()
+        await sql`insert into opportunity_sync_jobs (id, tenant_id, connection_id, connection_version, request_key, requested_by, state, attempts, completed_at)
+          values (${jobId}, ${tenant}, ${connectionId}, ${version}, ${randomUUID()}, 'test-owner', 'succeeded', 1, now())`
+        const [snapshot] = await sql`insert into opportunity_snapshots (tenant_id, job_id, connection_version, snapshot)
+          values (${tenant}, ${jobId}, ${version}, '{}'::jsonb) returning id`
+        return snapshot.id as string
+      }
+      const ours = await snapshotOf(tenantA, connection.id, connection.version)
+      const otherConnection = randomUUID()
+      await sql`insert into customer_connections (id, tenant_id, location_id, state, encrypted_token, authorized_by) values (${otherConnection}, ${tenantB}, 'synthetic-location-b', 'authorized', 'synthetic-ciphertext', 'test-owner')`
+      const theirs = await snapshotOf(tenantB, otherConnection, 1)
+
+      await assert.rejects(sql`update decision_revisions set evidence_snapshot_id = ${theirs} where decision_id = ${decisionId}`, { code: '23503' }, 'A decision cannot cite another tenant\'s retrieval')
+      await assert.rejects(sql`update decision_revisions set evidence_snapshot_id = ${randomUUID()} where decision_id = ${decisionId}`, { code: '23503' })
+      await sql`update decision_revisions set evidence_snapshot_id = ${ours} where decision_id = ${decisionId}`
+      await assert.rejects(sql`delete from opportunity_snapshots where id = ${ours}`, { code: '23503' }, 'A cited retrieval cannot be removed from under a recorded decision')
+      await sql`update decision_revisions set evidence_snapshot_id = null where decision_id = ${decisionId}`
     })
 
     process.env.SG_PLATFORM_ENABLED = 'true'

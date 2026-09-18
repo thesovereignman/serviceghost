@@ -92,3 +92,57 @@ test('review must agree with the approved target and direction', () => {
   assert.throws(() => validateReview(fixtureBrief(), review, now), /target/)
   assert.equal(validateReview(fixtureBrief(), { ...review, actual: 9 }, now).outcome, 'met')
 })
+
+test('citing a stored retrieval does not change the hash of decisions that cite none', () => {
+  // Pinned: every stored revision self-checks briefHash(brief) === content_hash
+  // at transition time, and every recorded approval matches a content hash.
+  assert.equal(briefHash(fixtureBrief()), 'c326b3e5a0de5f55852285c12fc4bc81bf39f22d7fe534dc97eb6c24a6d01e08')
+  const explicit = fixtureBrief()
+  explicit.evidence[0].snapshotId = undefined
+  assert.equal(briefHash(explicit), briefHash(fixtureBrief()))
+  const cited = fixtureBrief()
+  cited.evidence[0].snapshotId = '30000000-0000-4000-8000-000000000001'
+  assert.notEqual(briefHash(cited), briefHash(fixtureBrief()))
+})
+test('a brief may cite at most one collected retrieval', () => {
+  const brief = fixtureBrief()
+  brief.evidence[0].snapshotId = '30000000-0000-4000-8000-000000000001'
+  brief.evidence.push({ ...brief.evidence[0], id: '10000000-0000-4000-8000-000000000002', snapshotId: '30000000-0000-4000-8000-000000000002' })
+  const rejected = decisionBriefSchema.safeParse(brief)
+  assert.equal(rejected.success, false)
+  assert.match(String(rejected.error), /Cite one collected retrieval per decision/)
+  const single = fixtureBrief()
+  single.evidence[0].snapshotId = '30000000-0000-4000-8000-000000000001'
+  assert.equal(decisionBriefSchema.safeParse(single).success, true)
+  const malformed = fixtureBrief()
+  malformed.evidence[0].snapshotId = 'collection-1'
+  assert.equal(decisionBriefSchema.safeParse(malformed).success, false)
+})
+test('a collected retrieval is an attributed report with no separate source link', () => {
+  for (const kind of ['measured', 'inferred', 'assumed'] as const) {
+    const brief = fixtureBrief()
+    brief.evidence[0].kind = kind
+    brief.evidence[0].snapshotId = '30000000-0000-4000-8000-000000000001'
+    const rejected = decisionBriefSchema.safeParse(brief)
+    assert.equal(rejected.success, false, `${kind} must not be claimed for a collected retrieval`)
+    assert.match(String(rejected.error), /attributed report of your CRM/)
+  }
+  const linked = fixtureBrief()
+  linked.evidence[0].snapshotId = '30000000-0000-4000-8000-000000000001'
+  linked.evidence[0].sourceUrl = 'https://example.test/report'
+  assert.equal(decisionBriefSchema.safeParse(linked).success, false)
+  const bound = fixtureBrief()
+  bound.evidence[0].snapshotId = '30000000-0000-4000-8000-000000000001'
+  assert.equal(decisionBriefSchema.safeParse(bound).success, true)
+  assertReviewReady(decisionBriefSchema.parse(bound), new Date('2026-09-17T12:00:00Z'))
+})
+test('Service Ghost attribution cannot survive dropping the citation', () => {
+  const dropped = fixtureBrief()
+  dropped.evidence[0].source = 'GoHighLevel opportunity records for location synthetic-location, collected by Service Ghost (collection 30000000-0000-4000-8000-000000000001)'
+  const rejected = decisionBriefSchema.safeParse(dropped)
+  assert.equal(rejected.success, false)
+  assert.match(String(rejected.error), /must cite that retrieval/)
+  const typed = fixtureBrief()
+  typed.evidence[0].source = 'Numbers collected by Service Ghost (collection unknown)'
+  assert.equal(decisionBriefSchema.safeParse(typed).success, false)
+})

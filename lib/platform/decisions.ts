@@ -5,6 +5,10 @@ const prose = z.string().trim().min(1).max(4000)
 const money = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 const instant = z.string().datetime({ offset: true })
 
+/** The fixed mark Service Ghost writes into a generated collection source. An
+ * evidence row carrying it must cite the retrieval it came from. */
+export const COLLECTED_SOURCE_MARK = 'collected by Service Ghost (collection '
+
 /** Evidence is not made true by an AI confidence score. Preserve its provenance. */
 export const evidenceSchema = z.object({
   id: z.string().uuid(),
@@ -12,6 +16,9 @@ export const evidenceSchema = z.object({
   kind: z.enum(['measured', 'reported', 'inferred', 'assumed']),
   source: prose,
   sourceUrl: z.string().url().refine((value) => /^https?:\/\//.test(value)).optional(),
+  // Plain .optional(): an absent key stays absent through parse, so adding this
+  // field does not move briefHash for any already-approved brief.
+  snapshotId: z.string().uuid().optional(),
   observedAt: instant,
   validUntil: instant,
   limitations: prose,
@@ -67,6 +74,22 @@ export const decisionBriefSchema = z.object({
   if (!brief.options.some((option) => option.id === brief.recommendedOptionId)) {
     ctx.addIssue({ code: 'custom', path: ['recommendedOptionId'], message: 'Recommendation must identify an option' })
   }
+  if (brief.evidence.filter((item) => item.snapshotId).length > 1) {
+    ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'Cite one collected retrieval per decision' })
+  }
+  brief.evidence.forEach((item, index) => {
+    // A collected retrieval is a dated read of the customer's own CRM: an
+    // attributed report, never an independent measurement, and it has no
+    // separate source link to open.
+    if (item.snapshotId && (item.kind !== 'reported' || item.sourceUrl !== undefined)) {
+      ctx.addIssue({ code: 'custom', path: ['evidence', index], message: 'A collected retrieval is an attributed report of your CRM with no separate source link' })
+    }
+    // Service Ghost attribution cannot outlive its citation, and cannot be typed
+    // onto a row the server never generated.
+    if (!item.snapshotId && item.source.includes(COLLECTED_SOURCE_MARK)) {
+      ctx.addIssue({ code: 'custom', path: ['evidence', index, 'source'], message: 'Evidence attributed to a Service Ghost collection must cite that retrieval' })
+    }
+  })
 })
 
 export type DecisionBrief = z.infer<typeof decisionBriefSchema>

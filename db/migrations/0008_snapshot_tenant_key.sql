@@ -1,0 +1,1 @@
+ALTER TABLE "opportunity_snapshots" ADD CONSTRAINT "opportunity_snapshots_tenant_id_key" UNIQUE("tenant_id","id");

@@ -42,9 +42,9 @@ Goal: `opportunity-sync.ts` becomes a used, tested, observable feature instead o
 
 Gate: typecheck, focused lint, `npm test`, `npm run test:platform:integration`, `npm run test:platform:e2e`, production build, commit.
 
-## Slice 2 — sync output becomes decision evidence
+## Slice 2 — sync output becomes decision evidence — DONE 2026-09-17
 
-- Bind a snapshot to decision evidence records with source, observation date and freshness, reusing the existing evidence contracts in `lib/platform/decisions.ts`.
+- Bind a snapshot to decision evidence records with source, observation date and freshness, reusing the existing evidence contracts in `lib/platform/decisions.ts`. Delivered; see the collected-retrieval checkpoint in the ledger. Verification found and fixed a drizzle raw-`now()` decoding defect that crashed every page rendering a stored retrieval. Next agent starts at Slice 3 (the OpenSEO port).
 - Stale snapshots block submission/approval the same way missing confirmed business context already does.
 - Keep the existing prohibition: opportunity values are not revenue, deposits, profit, unique customers, or causal attribution.
 

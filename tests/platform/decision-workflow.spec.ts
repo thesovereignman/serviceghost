@@ -404,3 +404,114 @@ test('owner queues one collection per request, a member cannot, and stored evide
   await page.reload()
   await expect(page.getByText('Only a workspace owner can request a collection.')).toBeVisible()
 })
+
+test('a fresh retrieval becomes bound evidence; a dated or altered one blocks review, approval and start', async ({ page, context }) => {
+  await signIn(context)
+  // Earlier scenarios left context version 4 unconfirmed; the foundation gate
+  // would otherwise fire before the retrieval gate is ever reached.
+  await page.goto(`/portal/${tenantA}/foundation`)
+  await page.getByRole('checkbox').check()
+  await page.getByRole('button', { name: 'Confirm context version 4' }).click()
+  await expect(page.locator('.sg-room-status')).toContainText('Version 4 · Owner confirmed')
+
+  const [collected] = await sql`select s.id, s.snapshot->>'fetchedAt' as fetched_at, j.connection_id, j.connection_version
+    from opportunity_snapshots s join opportunity_sync_jobs j on j.id = s.job_id where s.tenant_id = ${tenantA}`
+  await page.goto(`/portal/${tenantA}/decisions/new`)
+  await expect(page.getByText(`Retrieved ${collected.fetched_at} (UTC)`, { exact: false })).toBeVisible()
+  await expect(page.getByText('Collected within the last day.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Open 1 · Won 1 · Lost 0 · Abandoned 0')).toBeVisible()
+  await expect(page.getByText('not collected cash, deposits, profit, unique customers or attribution', { exact: false })).toBeVisible()
+  await expect(page.getByText('A collected retrieval expires one day after it was retrieved', { exact: false })).toBeVisible()
+  // Customer record, pipeline and stage identifiers never reach a decision page.
+  for (const leak of ['synthetic-1', 'pipeline-1', 'stage-1']) expect(await page.content()).not.toContain(leak)
+
+  await fillBrief(page, 'Synthetic collected-evidence decision')
+  await page.getByRole('button', { name: 'Attach the collected retrieval' }).click()
+  await expect(page.getByRole('heading', { name: 'Evidence 2 · Collected retrieval' })).toBeVisible()
+  await expect(page.getByText(`Retrieved ${collected.fetched_at} (UTC)`, { exact: false }).nth(1)).toBeVisible()
+  await expect(page.getByText('Reported — an attributed read of your CRM', { exact: false })).toBeVisible()
+  // A generated row offers nothing to type into.
+  for (const name of ['evidence.1.statement', 'evidence.1.kind', 'evidence.1.source', 'evidence.1.sourceUrl']) {
+    expect(await page.locator(`textarea[name="${name}"], select[name="${name}"], input[type="text"][name="${name}"], input[type="url"][name="${name}"]`).count()).toBe(0)
+  }
+  await page.getByRole('button', { name: 'Save decision draft' }).click()
+  await expect(page).toHaveURL(new RegExp(`/portal/${tenantA}/decisions/[a-f0-9-]{36}$`))
+  const decisionId = page.url().split('/').pop()!
+  const [stored] = await sql`select r.evidence_snapshot_id, r.brief->'evidence'->1->>'observedAt' as observed_at, r.brief->'evidence'->1->>'kind' as kind
+    from decision_revisions r where r.decision_id = ${decisionId} and r.version = 1`
+  expect(stored.evidence_snapshot_id).toBe(collected.id)
+  expect(stored.observed_at).toBe(collected.fetched_at)
+  expect(stored.kind).toBe('reported')
+  for (const leak of ['synthetic-1', 'pipeline-1', 'stage-1']) expect(await page.content()).not.toContain(leak)
+  await expect(page.getByText('This is dated evidence, not your current pipeline.', { exact: false })).toBeVisible()
+
+  await change(page, 'in_review')
+  await change(page, 'approved')
+  await expect(page.locator('.sg-room-status').first()).toContainText('approved')
+
+  // An altered retrieval cannot be advanced: the generated row no longer matches
+  // what is stored, and that is reported as tampering, not as staleness.
+  await sql`update opportunity_snapshots set snapshot = jsonb_set(snapshot, '{records,0,status}', '"won"') where id = ${collected.id}`
+  await change(page, 'running')
+  await expect(page.getByRole('status').filter({ hasText: 'no longer matches the stored retrieval' })).toBeVisible()
+  expect((await sql`select id from decision_events where decision_id = ${decisionId} and kind = 'running'`).length).toBe(0)
+  await sql`update opportunity_snapshots set snapshot = jsonb_set(snapshot, '{records,0,status}', '"open"') where id = ${collected.id}`
+  await page.reload()
+  await change(page, 'running')
+  await expect(page.locator('.sg-room-status').first()).toContainText('running')
+
+  // Stopping is never trapped by an unusable retrieval.
+  await sql`update opportunity_snapshots set snapshot = jsonb_set(snapshot, '{records,0,status}', '"lost"') where id = ${collected.id}`
+  await page.reload()
+  await change(page, 'cancelled')
+  await expect(page.locator('.sg-room-status').first()).toContainText('cancelled')
+  await sql`update opportunity_snapshots set snapshot = jsonb_set(snapshot, '{records,0,status}', '"open"') where id = ${collected.id}`
+
+  // A dated retrieval: storable in a draft, never advanceable. Stored now so it
+  // is the latest retrieval, with its read 30 hours in the past.
+  const staleJob = randomUUID()
+  await sql`insert into opportunity_sync_jobs (id, tenant_id, connection_id, connection_version, request_key, requested_by, state, attempts, completed_at)
+    values (${staleJob}, ${tenantA}, ${collected.connection_id}, ${collected.connection_version}, ${randomUUID()}, 'e2e-owner', 'succeeded', 1, now())`
+  const staleFetchedAt = new Date(Date.now() - 30 * 3600000).toISOString()
+  const [staleSnapshot] = await sql`insert into opportunity_snapshots (tenant_id, job_id, connection_version, snapshot)
+    values (${tenantA}, ${staleJob}, ${collected.connection_version}, ${sql.json({
+      tenantId: tenantA, locationId: 'synthetic-customer-location', provider: 'ghl', endpoint: '/opportunities/search', apiVersion: 'v3',
+      startedAt: staleFetchedAt, fetchedAt: staleFetchedAt, coverage: 'complete', pages: 1,
+      records: [{ id: 'synthetic-9', locationId: 'synthetic-customer-location', status: 'open', pipelineId: 'pipeline-9', pipelineStageId: 'stage-9', monetaryValue: 100, createdAt: staleFetchedAt, updatedAt: staleFetchedAt, lastStageChangeAt: staleFetchedAt, lastStatusChangeAt: staleFetchedAt }],
+      limitations: ['Synthetic browser-test snapshot; no customer account was contacted.'],
+    })}) returning id`
+
+  await page.goto(`/portal/${tenantA}/decisions/new`)
+  await expect(page.getByText('This retrieval is over a day old', { exact: false })).toBeVisible()
+  await expect(page.getByText('you cannot submit it for review, approve it or start it until you collect again', { exact: false })).toBeVisible()
+  await fillBrief(page, 'Synthetic dated-evidence decision')
+  await page.getByRole('button', { name: 'Attach the collected retrieval' }).click()
+  await page.getByRole('button', { name: 'Save decision draft' }).click()
+  await expect(page).toHaveURL(new RegExp(`/portal/${tenantA}/decisions/[a-f0-9-]{36}$`))
+  const dated = page.url().split('/').pop()!
+  expect((await sql`select evidence_snapshot_id from decision_revisions where decision_id = ${dated}`)[0].evidence_snapshot_id).toBe(staleSnapshot.id)
+  await change(page, 'in_review')
+  await expect(page.getByRole('status').filter({ hasText: 'This retrieval is over a day old' })).toBeVisible()
+  expect((await sql`select status from commercial_decisions where id = ${dated}`)[0].status).toBe('draft')
+  expect((await sql`select id from decision_events where decision_id = ${dated} and kind = 'in_review'`).length).toBe(0)
+
+  // A citation the browser forged is rejected before anything is written.
+  const revisionsBefore = (await sql`select id from decision_revisions where tenant_id = ${tenantA}`).length
+  await page.goto(`/portal/${tenantA}/decisions/new`)
+  await fillBrief(page, 'Synthetic forged-citation decision')
+  await page.getByRole('button', { name: 'Attach the collected retrieval' }).click()
+  await page.evaluate(() => { (document.querySelector('[name="evidence.1.snapshotId"]') as HTMLInputElement).value = '44444444-4444-4444-8444-444444444444' })
+  await page.getByRole('button', { name: 'Save decision draft' }).click()
+  await expect(page.getByRole('status')).toContainText('not available in this workspace')
+  expect((await sql`select id from decision_revisions where tenant_id = ${tenantA}`).length).toBe(revisionsBefore)
+
+  // A real citation beside a fabricated claim is rejected at save time, so the
+  // fabrication never reaches a draft under a collection provenance line.
+  await page.goto(`/portal/${tenantA}/decisions/new`)
+  await fillBrief(page, 'Synthetic fabricated-claim decision')
+  await page.getByRole('button', { name: 'Attach the collected retrieval' }).click()
+  await page.evaluate(() => { (document.querySelector('[name="evidence.1.statement"]') as HTMLInputElement).value = 'Service Ghost measured $412,000 in collected deposits this month.' })
+  await page.getByRole('button', { name: 'Save decision draft' }).click()
+  await expect(page.getByRole('status')).toContainText('does not match the stored retrieval')
+  expect((await sql`select id from decision_revisions where tenant_id = ${tenantA}`).length).toBe(revisionsBefore)
+})

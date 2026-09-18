@@ -40,6 +40,8 @@ export function parseDecisionForm(data: FormData) {
         id: formText(data, `${prefix}id`) || randomUUID(),
         ...Object.fromEntries(['statement', 'kind', 'source', 'limitations'].map((key) => [key, formText(data, prefix + key)])),
         ...(formText(data, `${prefix}sourceUrl`) ? { sourceUrl: formText(data, `${prefix}sourceUrl`) } : {}),
+        // Mirrors sourceUrl: an unattached row omits the key rather than sending ''.
+        ...(formText(data, `${prefix}snapshotId`) ? { snapshotId: formText(data, `${prefix}snapshotId`) } : {}),
         observedAt: formInstant(data, `${prefix}observedAt`), validUntil: formInstant(data, `${prefix}validUntil`),
       }
     }),

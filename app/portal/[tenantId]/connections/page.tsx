@@ -5,7 +5,8 @@ import { platformEnabled } from '@/lib/platform/auth'
 import { platformIdentity } from '@/lib/platform/access'
 import { getCustomerConnection } from '@/lib/platform/connection-repository'
 import { getOpportunitySyncState } from '@/lib/platform/opportunity-sync'
-import { snapshotFreshness } from '@/lib/platform/opportunity-sync-policy'
+import { snapshotRetrievalState } from '@/lib/platform/opportunity-sync-policy'
+import { coverageLabel } from '@/lib/platform/snapshot-evidence'
 import { summarizeOpportunities } from '@/lib/platform/opportunity-insights'
 import { DecisionError } from '@/lib/platform/decisions'
 import { ConnectionControls } from '@/app/portal/connection-controls'
@@ -34,7 +35,8 @@ export default async function ConnectionsPage({ params }: { params: Promise<{ te
   // rendered as partial results.
   let summary: ReturnType<typeof summarizeOpportunities> | null = null
   try { summary = stored ? summarizeOpportunities(stored.snapshot) : null } catch { summary = null }
-  const freshness = stored ? snapshotFreshness(stored.snapshot.fetchedAt, new Date()) : null
+  // One verdict, one anchor (the retrieval instant), one clock (the database's).
+  const retrieval = stored ? snapshotRetrievalState({ fetchedAt: stored.snapshot.fetchedAt, storedAt: stored.createdAt, now: stored.now }) : null
   return <><Link href={`/portal/${tenantId}`}>← Decision journal</Link><h1>Your customer data connections.</h1><p>Client-owned GHL remains your operating system. SG reads evidence to support decisions; authorizing a connection does not authorize external actions.</p>
     <section className="sg-room-section"><h2>GoHighLevel opportunities</h2><p className="sg-room-status">{connection ? `Version ${connection.version} · ${connection.state === 'revoked' ? 'Revoked' : 'Read authorization saved — not verified'}` : 'Not configured'}</p>
       {connection && <p>Customer location: {connection.locationId}</p>}
@@ -43,8 +45,11 @@ export default async function ConnectionsPage({ params }: { params: Promise<{ te
     </section>
     <section className="sg-room-section"><h2>Collected evidence</h2>
       {stored && summary ? <>
-        <p className="sg-room-status">Retrieved {stored.snapshot.fetchedAt} · {summary.coverage === 'complete' ? 'Full traversal' : 'Partial — page budget reached'} · {summary.retrievedCount} opportunity records</p>
-        <p>{freshness?.state === 'stale' ? 'This retrieval is over a day old. Treat it as dated evidence, not your current pipeline.' : freshness?.state === 'unknown' ? 'This retrieval time could not be read. Collect again before relying on it.' : 'Collected within the last day.'}</p>
+        <p className="sg-room-status">Retrieved {stored.snapshot.fetchedAt} · {coverageLabel(summary.coverage)} · {summary.retrievedCount} opportunity records</p>
+        <p>{retrieval === 'stale' ? 'This retrieval is over a day old. Treat it as dated evidence, not your current pipeline.'
+          : retrieval === 'stored_before_retrieved' ? 'This retrieval reports a retrieval time later than when it was stored, so its date cannot be trusted. Request another collection before using it as evidence.'
+          : retrieval === 'unreadable_time' ? 'This retrieval time could not be read. Collect again before relying on it.'
+          : 'Collected within the last day.'}</p>
         <p>Open {summary.counts.open} · Won {summary.counts.won} · Lost {summary.counts.lost} · Abandoned {summary.counts.abandoned}</p>
         <p>Open and unchanged for {summary.staleAfterDays}+ days: {summary.agingOpen}. Open with unknown stage age: {summary.unknownOpenStageAge}. Records with no value recorded: {summary.missingValues}.</p>
         <p>Collected as of {summary.asOf}. These are CRM record counts, not collected cash, deposits, profit, unique customers or attribution.</p>

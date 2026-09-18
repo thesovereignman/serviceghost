@@ -16,7 +16,7 @@ import {
 import { sql } from 'drizzle-orm'
 import type { DecisionBrief, DecisionReview, DecisionStatus, TenantRole } from '@/lib/platform/decisions'
 import type { BusinessFoundation } from '@/lib/platform/business-foundation'
-import type { OpportunitySnapshot } from '@/lib/platform/ghl-opportunities'
+import type { OpportunitySnapshot } from '@/lib/platform/opportunity-snapshot'
 
 export const scraperJobs = pgTable('scraper_jobs', {
   id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
@@ -340,12 +340,15 @@ export const decisionRevisions = pgTable('decision_revisions', {
   version: integer('version').notNull(),
   brief: jsonb('brief').$type<DecisionBrief>().notNull(),
   foundationVersion: integer('foundation_version'),
+  // The stored retrieval this revision's generated evidence row was derived from.
+  evidenceSnapshotId: uuid('evidence_snapshot_id'),
   contentHash: text('content_hash').notNull(),
   createdBy: text('created_by').notNull().references(() => platformUsers.id),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
   unique('decision_revisions_tenant_decision_version_key').on(table.tenantId, table.decisionId, table.version),
   foreignKey({ columns: [table.tenantId, table.foundationVersion], foreignColumns: [foundationConfirmations.tenantId, foundationConfirmations.version], name: 'decision_revisions_confirmed_context_fk' }),
+  foreignKey({ columns: [table.tenantId, table.evidenceSnapshotId], foreignColumns: [opportunitySnapshots.tenantId, opportunitySnapshots.id], name: 'decision_revisions_evidence_snapshot_fk' }),
   foreignKey({ columns: [table.tenantId, table.decisionId], foreignColumns: [commercialDecisions.tenantId, commercialDecisions.id], name: 'decision_revisions_scoped_decision_fk' }),
   check('decision_revisions_version_check', sql`${table.version} > 0`),
 ])
@@ -458,6 +461,8 @@ export const opportunitySnapshots = pgTable('opportunity_snapshots', {
   snapshot: jsonb('snapshot').$type<OpportunitySnapshot>().notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
+  // Lets a decision revision cite a retrieval with a tenant-scoped foreign key.
+  unique('opportunity_snapshots_tenant_id_key').on(table.tenantId, table.id),
   foreignKey({ columns: [table.tenantId, table.jobId], foreignColumns: [opportunitySyncJobs.tenantId, opportunitySyncJobs.id], name: 'opportunity_snapshots_scoped_job_fk' }),
   index('opportunity_snapshots_tenant_created_idx').on(table.tenantId, table.createdAt),
 ])

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { backoffMs, classifyProviderFailure, MAX_SYNC_ATTEMPTS, nextAvailableAt, resolveJobOutcome, snapshotFreshness, UNCLASSIFIED_FAILURE } from './opportunity-sync-policy'
+import { backoffMs, classifyProviderFailure, MAX_SYNC_ATTEMPTS, nextAvailableAt, resolveJobOutcome, snapshotFreshness, snapshotRecheckAfter, snapshotRetrievalState, SNAPSHOT_RECHECK_HOURS, UNCLASSIFIED_FAILURE } from './opportunity-sync-policy'
 
 test('only provider failures that can differ on a retry are retried', () => {
   assert.deepEqual(classifyProviderFailure('transport'), { errorCode: 'transport', retryable: true })
@@ -47,4 +47,26 @@ test('freshness reports age, staleness and refuses to guess an unusable observat
   assert.deepEqual(snapshotFreshness('not-a-date', now), { ageHours: null, state: 'unknown' })
   // A future retrieval time is not evidence of freshness.
   assert.deepEqual(snapshotFreshness('2026-09-18T12:00:00.000Z', now), { ageHours: null, state: 'unknown' })
+})
+
+test('the recheck instant and the staleness threshold are the same one day', () => {
+  const fetchedAt = '2026-09-17T11:00:12.345Z'
+  const recheck = snapshotRecheckAfter(fetchedAt)
+  assert.equal(Date.parse(recheck) - Date.parse(fetchedAt), SNAPSHOT_RECHECK_HOURS * 3600000)
+  assert.equal(snapshotFreshness(fetchedAt, new Date(recheck)).state, 'stale', 'The recheck instant is itself stale')
+  assert.throws(() => snapshotRecheckAfter('not-a-date'), /retrieval time required/)
+})
+
+test('one verdict distinguishes a dated retrieval from a mis-timed one', () => {
+  const now = new Date('2026-09-17T12:00:00.000Z')
+  const at = (iso: string) => new Date(iso)
+  assert.equal(snapshotRetrievalState({ fetchedAt: '2026-09-17T11:00:00.000Z', storedAt: at('2026-09-17T11:00:01.000Z'), now }), 'fresh')
+  assert.equal(snapshotRetrievalState({ fetchedAt: '2026-09-16T11:00:00.000Z', storedAt: at('2026-09-16T11:00:01.000Z'), now }), 'stale')
+  // A retrieval recorded as happening well after the row was written is not
+  // merely old; its date cannot be trusted at all.
+  assert.equal(snapshotRetrievalState({ fetchedAt: '2026-09-17T11:06:00.000Z', storedAt: at('2026-09-17T11:00:00.000Z'), now }), 'stored_before_retrieved')
+  assert.equal(snapshotRetrievalState({ fetchedAt: '2026-09-17T11:01:00.000Z', storedAt: at('2026-09-17T11:00:00.000Z'), now }), 'fresh')
+  assert.equal(snapshotRetrievalState({ fetchedAt: 'not-a-date', storedAt: at('2026-09-17T11:00:00.000Z'), now }), 'unreadable_time')
+  // The browser fixture's 60-minute retrieval-to-storage gap is ordinary, not skew.
+  assert.equal(snapshotRetrievalState({ fetchedAt: '2026-09-17T11:00:00.000Z', storedAt: at('2026-09-17T12:00:00.000Z'), now }), 'fresh')
 })

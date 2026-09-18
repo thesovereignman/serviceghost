@@ -1,4 +1,4 @@
-import type { OpportunitySnapshot } from './ghl-opportunities'
+import type { OpportunitySnapshot } from './opportunity-snapshot'
 
 /** Descriptive CRM observations only. No revenue attribution or causal claims. */
 export function summarizeOpportunities(snapshot: OpportunitySnapshot, staleAfterDays = 14) {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { formInstant, formNumber, parseDecisionForm } from './decision-form'
+import { briefHash } from './decisions'
 import { fixtureBrief } from './decision-fixture'
 
 function fixtureForm() {
@@ -60,4 +61,26 @@ test('UTC minute and second input is interpreted explicitly, not in server timez
   assert.equal(formInstant(data, 'time'), '2026-09-17T14:35:00Z')
   data.set('time', '2026-09-17T14:35:43')
   assert.equal(formInstant(data, 'time'), '2026-09-17T14:35:43Z')
+})
+
+test('an unattached evidence row omits the retrieval reference instead of sending an empty one', () => {
+  const { brief, data } = fixtureForm()
+  data.set('evidence.0.snapshotId', '')
+  const parsed = parseDecisionForm(data)
+  assert.equal(Object.prototype.hasOwnProperty.call(parsed.evidence[0], 'snapshotId'), false)
+  assert.equal(briefHash(parsed), briefHash(brief))
+})
+test('a millisecond-precision retrieval instant survives the form unchanged', () => {
+  // Bound instants travel in hidden inputs; the datetime-local path would slice
+  // them to seconds and record a retrieval time the snapshot never had.
+  const { data } = fixtureForm()
+  data.set('evidence.0.snapshotId', '30000000-0000-4000-8000-000000000001')
+  data.set('evidence.0.kind', 'reported')
+  data.delete('evidence.0.sourceUrl')
+  data.set('evidence.0.observedAt', '2026-09-17T12:34:56.789Z')
+  data.set('evidence.0.validUntil', '2026-09-18T12:34:56.789Z')
+  assert.equal(formInstant(data, 'evidence.0.observedAt'), '2026-09-17T12:34:56.789Z')
+  const parsed = parseDecisionForm(data)
+  assert.equal(parsed.evidence[0].observedAt, '2026-09-17T12:34:56.789Z')
+  assert.equal(parsed.evidence[0].snapshotId, '30000000-0000-4000-8000-000000000001')
 })
