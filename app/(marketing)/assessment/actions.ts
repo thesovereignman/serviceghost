@@ -3,7 +3,7 @@
 import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
-import { notifyNewLead } from '@/lib/leads/notify'
+import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
 
 const assessmentSchema = z.object({
@@ -66,7 +66,17 @@ export async function submitAssessment(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead) {
+      // Notify Jason (internal notification)
+      await notifyNewLead(lead)
+      
+      // Send customer confirmation email
+      await sendScorecardConfirmation({
+        email,
+        name,
+        website,
+      })
+    }
   } catch (err) {
     console.error('[assessment] insert failed', err)
     return {
@@ -131,7 +141,17 @@ export async function submitHeroAssessment(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead) {
+      // Notify Jason (internal notification)
+      await notifyNewLead(lead)
+      
+      // Send customer confirmation email
+      await sendScorecardConfirmation({
+        email,
+        name: displayName,
+        website,
+      })
+    }
   } catch (err) {
     console.error('[assessment-hero] insert failed', err)
     return {
