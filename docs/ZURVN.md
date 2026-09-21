@@ -42,6 +42,7 @@ Company Arc     Service Ghost
 | Paper catalog | `research/2026-08-01/raw/neurosymbolic-paper-catalog.md` |
 | Landscape / memory layers | `research/2026-07-31/landscape-and-product-strategy.md` |
 | TypeSafe / Jev (System One) vs Zurvn | `research/2026-09-21/typesafe-jev-system-one.md` |
+| Almeida corpus → Zurvn builder rules | `research/2026-09-21/almeida-zurvn-dossier.md` |
 | SG engineer brief (consumes Zurvn) | `docs/plans/ghost-growth-technical-build-plan.md` §5 |
 | Shareable | `/team/rnd` |
 
@@ -50,6 +51,8 @@ Company Arc     Service Ghost
 **TypeSafe AI / Jev** (launched 2026-09-15) is a Kahneman System 1 **decision API**: unstructured state in, typed Choice/Score/Noul probabilities out, ~100 ms, no text, no memory. Their manifesto even names neuro-symbolic “smart if-statements.” That overlaps our **neural/grounding** step only.
 
 It is **not** the Zurvn core. Jev does not hold a tenant graph, permissions, evidence, or lock/correct/forget. There is **no TypeSafe white paper** (RLCD is a named objective). If we ever call it, it sits *behind* Zurvn as a judgment vendor — never as the engine, never on Job Capture cold. Full note: [`research/2026-09-21/typesafe-jev-system-one.md`](../research/2026-09-21/typesafe-jev-system-one.md).
+
+Almeida’s own papers/essays/talk (InstructGPT, *Bitterest Lesson*, KV-cache, *What’s next after RLHF?*) are the better builder source: **you get what you optimize for; HITL in the objective produces assistants; memory must live outside the prompt.** Dossier: [`research/2026-09-21/almeida-zurvn-dossier.md`](../research/2026-09-21/almeida-zurvn-dossier.md).
 
 ## Open (do not invent)
 

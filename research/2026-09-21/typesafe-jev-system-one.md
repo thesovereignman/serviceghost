@@ -215,3 +215,5 @@ Arithmetic, dates, counts, price floors stay in **code**. Brand claims stay in t
 Press: [BusinessWire $40M / DCVC](https://www.businesswire.com/news/home/20260915525333/en/TypeSafe-AI-Emerges-From-Stealth-With-%2440M-in-Funding-With-New-Model-for-Composable-AI) · [TechCrunch 2026-09-18](https://techcrunch.com/2026/09/18/a-new-kind-of-ai-model-from-a-chatgpt-inventor-is-thrilling-developers/) · [The Register](https://www.theregister.com/ai-and-ml/2026/09/16/typesafe-ai-debuts-model-for-machines-that-plays-doom/5296711)
 
 Firecrawl: keyless scrape of the above (CLI v1.23.3). `map` / `search-feedback` required login; docs `llms.txt` + `llms-full.txt` covered the site map. Raw scrapes in gitignored `.firecrawl/` (local only).
+
+**Builder follow-on:** Almeida’s own writings (InstructGPT as primary author, Complete Skeptic, *What’s next after RLHF?*) are distilled in [`almeida-zurvn-dossier.md`](almeida-zurvn-dossier.md). That corpus is how we steal the *objective* lesson without copying Jev.

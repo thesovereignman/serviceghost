@@ -15,7 +15,7 @@ import {
   useCanvasAction,
 } from "cursor/canvas";
 
-type Tab = "verdict" | "system" | "vs-zurvn" | "papers" | "if-ever";
+type Tab = "verdict" | "system" | "vs-zurvn" | "papers" | "almeida" | "if-ever";
 
 /**
  * TypeSafe / Jev vs Zurvn — R&D board.
@@ -65,6 +65,7 @@ export default function TypesafeJevCanvas() {
             ["system", "What it is"],
             ["vs-zurvn", "vs Zurvn"],
             ["papers", "Papers"],
+            ["almeida", "Almeida → Zurvn"],
             ["if-ever", "If we ever call it"],
           ] as const
         ).map(([id, label]) => (
@@ -201,6 +202,42 @@ export default function TypesafeJevCanvas() {
             typesafe-ai/LLaDA exists (diffusion LMs). Parallel sampling is consistent. Do not
             claim Jev is LLaDA.
           </Callout>
+        </Stack>
+      )}
+
+      {tab === "almeida" && (
+        <Stack gap={16}>
+          <H2>Steal the objective, not Jev</H2>
+          <Text>
+            Almeida is a starred InstructGPT author who now argues RLHF put the human in the
+            loop by construction. Read him as a negative print of ChatGPT-era post-training.
+            Zurvn still has to build System 2 + meta-cognition — he did not.
+          </Text>
+          <Table
+            headers={["His writing", "Zurvn rule"]}
+            rows={[
+              ["Bitterest Lesson / Fig. 31", "Right task > scale. Task = durable truth + unknown."],
+              ["InstructGPT alignment tax + KL-from-SFT", "Neural updates must not overwrite locked graph."],
+              ["Reward-model punishes visible doubt", "Unknown is first-class. Never train abstain away."],
+              ["KV cache essay (N×T re-reads)", "Memory lives outside the prompt — graph, not context."],
+              ["API shape follows objective", "Typed fact/rule/unknown/evidence, not a chatbot on GHL."],
+              ["Lies, Damned Lies", "Private evals: invented coverage, lock violations."],
+            ]}
+          />
+          <Row gap={8} wrap>
+            <Button
+              variant="secondary"
+              onClick={() => openDoc("research/2026-09-21/almeida-zurvn-dossier.md")}
+            >
+              Open Almeida dossier
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => openDoc("research/2026-09-21/raw/almeida-bibliography.md")}
+            >
+              Open bibliography
+            </Button>
+          </Row>
         </Stack>
       )}
 

@@ -72,5 +72,5 @@ SuperMemory / external    when MCP connected — sync from this registry, don’
 - Session rollup: `docs/omega-venture/SESSION_MEMORY.md`  
 - Company Brain pointer: `omega-staging/8. Service Ghost/04_Company-Brain/POINTER.md`  
 - Line 2: `docs/plans/ghost-growth-line-2.md`  
-- Neurosymbolic R&D: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · landscape `research/2026-07-31/landscape-and-product-strategy.md` · TypeSafe/Jev `research/2026-09-21/typesafe-jev-system-one.md`  
+- Neurosymbolic R&D: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · landscape `research/2026-07-31/landscape-and-product-strategy.md` · TypeSafe/Jev `research/2026-09-21/typesafe-jev-system-one.md` · Almeida → Zurvn `research/2026-09-21/almeida-zurvn-dossier.md`  
 - Engine lock: `docs/ZURVN.md` — neurosymbolic → Zurvn → Company Arc + Service Ghost  

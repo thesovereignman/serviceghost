@@ -150,5 +150,5 @@ Full bibliographic detail: `raw/neurosymbolic-paper-catalog.md`.
 - Extends `research/2026-07-31/landscape-and-product-strategy.md` § persistent memory / neurosymbolic rationale with primary literature.  
 - Does not change Job Capture Grand Slam, Scorecard language, or GHL-as-client-OS locks.  
 - **Engine lock (2026-08-16):** this layer is the core of **Zurvn**. Zurvn powers **Company Arc** and **Service Ghost**. Shared engine; separate brands, GTM, and tenants. See `docs/ZURVN.md`.  
-- **TypeSafe / Jev (2026-09-21):** industrial System 1 decision API. Related to the neural/grounding step only — not the memory core. No vendor white paper. See `research/2026-09-21/typesafe-jev-system-one.md`.  
+- **TypeSafe / Jev (2026-09-21):** industrial System 1 decision API. Related to the neural/grounding step only — not the memory core. No vendor white paper. See `research/2026-09-21/typesafe-jev-system-one.md`. Almeida corpus (InstructGPT + essays + RLHF talk) distilled for builders: `research/2026-09-21/almeida-zurvn-dossier.md`.  
 - Company Arc / “AI cofounder” stays out of Service Ghost’s *public* category. The shared engine does not merge the products.

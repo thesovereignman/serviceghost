@@ -410,7 +410,7 @@ export const HANDOUTS: Handout[] = [
         type: 'callout',
         tone: 'info',
         title: 'TypeSafe / Jev (2026-09-21)',
-        body: 'Fast System 1 decision API (typed probabilities, ~100 ms, no memory). Related to Zurvn’s neural/grounding step only — not the engine. No white paper. Do not put it on Job Capture cold. Note: research/2026-09-21/typesafe-jev-system-one.md.',
+        body: 'Fast System 1 decision API (typed probabilities, ~100 ms, no memory). Related to Zurvn’s neural/grounding step only — not the engine. No white paper. Do not put it on Job Capture cold. Note: research/2026-09-21/typesafe-jev-system-one.md. Almeida corpus (InstructGPT, Bitterest Lesson, KV-cache, RLHF talk) → builder rules: research/2026-09-21/almeida-zurvn-dossier.md.',
       },
       {
         type: 'list',

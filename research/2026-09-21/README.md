@@ -7,6 +7,8 @@
 | File | Role |
 |------|------|
 | [`typesafe-jev-system-one.md`](typesafe-jev-system-one.md) | Company, model, API, papers, Zurvn comparison |
+| [`almeida-zurvn-dossier.md`](almeida-zurvn-dossier.md) | Everything Almeida wrote/cited → Zurvn builder rules |
+| [`raw/almeida-bibliography.md`](raw/almeida-bibliography.md) | Primary papers, essays, InstructGPT citation stack |
 
 **Related:** [`../2026-08-01/`](../2026-08-01/) (NeSy synthesis) · [`docs/ZURVN.md`](../../docs/ZURVN.md)  
 **Shareable:** [serviceghost.ai/team/rnd](https://serviceghost.ai/team/rnd)  
