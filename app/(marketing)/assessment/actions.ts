@@ -5,6 +5,7 @@ import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import { syncMarketingLeadToGhl } from '@/lib/ghl'
 
 const assessmentSchema = z.object({
   website: z
@@ -76,6 +77,9 @@ export async function submitAssessment(
         name,
         website,
       })
+      
+      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
+      await syncMarketingLeadToGhl(lead)
     }
   } catch (err) {
     console.error('[assessment] insert failed', err)
@@ -151,6 +155,9 @@ export async function submitHeroAssessment(
         name: displayName,
         website,
       })
+      
+      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
+      await syncMarketingLeadToGhl(lead)
     }
   } catch (err) {
     console.error('[assessment-hero] insert failed', err)
