@@ -33,7 +33,7 @@ The strategic memory layer is built to hold **multiple focuses at once**. Agents
 | `ops-analytics` | MotherDuck | Deferred | P4 | build plan P4 |
 | `site-p2` | serviceghost.ai marketing site | **PLANNED** (after P0 cash) | P2 | `docs/plans/sg-marketing-site-plan.md` |
 | `competitive` | Avoca (phone/front-office king), Heyfield, Turbine, Owner.com (site IA), fences | Living research | Reference | `docs/research/` |
-| `rnd-nesy` | Neurosymbolic layer (research) | Living research | Reference | `research/2026-08-01/` · `/team/rnd` |
+| `rnd-nesy` | Neurosymbolic layer (research) | Living research | Reference | `research/2026-08-01/` · `research/2026-09-21/` · `/team/rnd` |
 | `zurvn` | Shared engine that implements the neurosymbolic layer | **CANON lock** | Parallel R&D (not L1 cash) | [`docs/ZURVN.md`](../ZURVN.md) · [`zurvn`](https://github.com/thesovereignman/zurvn) |
 | `company-arc` | App on Zurvn — AI cofounder / company-building | Fence from SG GTM | Parallel | `docs/ZURVN.md` — do not mix into Job Capture |
 
@@ -72,5 +72,5 @@ SuperMemory / external    when MCP connected — sync from this registry, don’
 - Session rollup: `docs/omega-venture/SESSION_MEMORY.md`  
 - Company Brain pointer: `omega-staging/8. Service Ghost/04_Company-Brain/POINTER.md`  
 - Line 2: `docs/plans/ghost-growth-line-2.md`  
-- Neurosymbolic R&D: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · landscape `research/2026-07-31/landscape-and-product-strategy.md`  
+- Neurosymbolic R&D: `research/2026-08-01/neurosymbolic-ai-synthesis.md` · landscape `research/2026-07-31/landscape-and-product-strategy.md` · TypeSafe/Jev `research/2026-09-21/typesafe-jev-system-one.md`  
 - Engine lock: `docs/ZURVN.md` — neurosymbolic → Zurvn → Company Arc + Service Ghost  

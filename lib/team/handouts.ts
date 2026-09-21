@@ -407,6 +407,12 @@ export const HANDOUTS: Handout[] = [
         body: 'Store only embeddings and call that memory. Promote a caller opinion or one LLM pass to positioning. Train an end-to-end NeSy model per trade before a typed business graph exists. Equate Chain-of-Thought with System 2 guarantees.',
       },
       {
+        type: 'callout',
+        tone: 'info',
+        title: 'TypeSafe / Jev (2026-09-21)',
+        body: 'Fast System 1 decision API (typed probabilities, ~100 ms, no memory). Related to Zurvn’s neural/grounding step only — not the engine. No white paper. Do not put it on Job Capture cold. Note: research/2026-09-21/typesafe-jev-system-one.md.',
+      },
+      {
         type: 'list',
         title: 'Open questions',
         items: [
@@ -419,7 +425,7 @@ export const HANDOUTS: Handout[] = [
       {
         type: 'paragraph',
         title: 'Source (git / print)',
-        body: 'Lock: docs/ZURVN.md. Synthesis: research/2026-08-01/neurosymbolic-ai-synthesis.md. Catalog: research/2026-08-01/raw/neurosymbolic-paper-catalog.md. Landscape: research/2026-07-31/landscape-and-product-strategy.md. Ghost Growth §5 consumes Zurvn — do not fork a second brain.',
+        body: 'Lock: docs/ZURVN.md. Synthesis: research/2026-08-01/neurosymbolic-ai-synthesis.md. Catalog: research/2026-08-01/raw/neurosymbolic-paper-catalog.md. Landscape: research/2026-07-31/landscape-and-product-strategy.md. TypeSafe/Jev (System 1 vendor, not the engine): research/2026-09-21/typesafe-jev-system-one.md. Ghost Growth §5 consumes Zurvn — do not fork a second brain.',
       },
     ],
   },

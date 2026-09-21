@@ -27,7 +27,7 @@ Company Arc     Service Ghost
 ## Rules
 
 1. **Build the memory core once, in Zurvn** — graph, rules, permissions, evidence, decision memory, lock/correct/forget. Service Ghost and Company Arc consume it; they do not each invent a second brain.
-2. **Tenant isolation is hard.** Client A (SG trade) never sees Client B. Company Arc orgs never leak into Service Ghost jobs. SG sales memory (Attio / our pipeline) is a different tenant from a client’s Ghost.
+2. **Tenant isolation is hard.** Client A (SG trade) never sees Client B. Company Arc orgs never leak into Service Ghost jobs. SG sales memory (**GHL sales location** / our pipeline) is a different tenant from a client’s Ghost.
 3. **Product language stays local.** SG owners hear “remembers / knows your rules / won’t invent / asks before changing the plan.” Arc language stays Arc. Zurvn may have its own surface later — never as a Job Capture opener.
 4. **GHL stays client OS for SG installs.** Zurvn is the intelligence engine, not a replacement CRM for the owner’s account.
 5. **Ghost Growth** (creators Line 2) also sits on this engine when built — still fenced from Job Capture cold dial. See [`GHOST-GROWTH.md`](GHOST-GROWTH.md).
@@ -41,8 +41,15 @@ Company Arc     Service Ghost
 | Paper synthesis | `research/2026-08-01/neurosymbolic-ai-synthesis.md` |
 | Paper catalog | `research/2026-08-01/raw/neurosymbolic-paper-catalog.md` |
 | Landscape / memory layers | `research/2026-07-31/landscape-and-product-strategy.md` |
+| TypeSafe / Jev (System One) vs Zurvn | `research/2026-09-21/typesafe-jev-system-one.md` |
 | SG engineer brief (consumes Zurvn) | `docs/plans/ghost-growth-technical-build-plan.md` §5 |
 | Shareable | `/team/rnd` |
+
+## Related industrial system (not Zurvn)
+
+**TypeSafe AI / Jev** (launched 2026-09-15) is a Kahneman System 1 **decision API**: unstructured state in, typed Choice/Score/Noul probabilities out, ~100 ms, no text, no memory. Their manifesto even names neuro-symbolic “smart if-statements.” That overlaps our **neural/grounding** step only.
+
+It is **not** the Zurvn core. Jev does not hold a tenant graph, permissions, evidence, or lock/correct/forget. There is **no TypeSafe white paper** (RLCD is a named objective). If we ever call it, it sits *behind* Zurvn as a judgment vendor — never as the engine, never on Job Capture cold. Full note: [`research/2026-09-21/typesafe-jev-system-one.md`](../research/2026-09-21/typesafe-jev-system-one.md).
 
 ## Open (do not invent)
 

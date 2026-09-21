@@ -13,6 +13,7 @@ Canon notes for *this* repo stay Service Ghost. Public SG language is unchanged:
 | [`neurosymbolic-ai-synthesis.md`](neurosymbolic-ai-synthesis.md) | SG-facing stack, object classes, do/don’t, builder reading order |
 | [`raw/neurosymbolic-paper-catalog.md`](raw/neurosymbolic-paper-catalog.md) | 13 primary papers + IBM/Springer program links |
 | [`../2026-07-31/landscape-and-product-strategy.md`](../2026-07-31/landscape-and-product-strategy.md) | Landscape + memory layers this research extends |
+| [`../2026-09-21/typesafe-jev-system-one.md`](../2026-09-21/typesafe-jev-system-one.md) | TypeSafe Jev / System One — related at System 1, not Zurvn’s core |
 
 **Shareable brief:** [serviceghost.ai/team/rnd](https://serviceghost.ai/team/rnd)  
 **Engine lock:** [`docs/ZURVN.md`](../../docs/ZURVN.md)  
