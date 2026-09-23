@@ -1,3 +1,5 @@
 export { upsertContact, addTags, isGhlSyncEnabled, GHL_API_BASE } from '@/lib/ghl/client'
 export { syncQualifiedProspectToGhl } from '@/lib/ghl/sync-prospect'
 export type { SyncableProspect } from '@/lib/ghl/sync-prospect'
+export { syncMarketingLeadToGhl } from '@/lib/ghl/sync-lead'
+export type { SyncableLead } from '@/lib/ghl/sync-lead'

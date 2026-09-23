@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
+import { syncMarketingLeadToGhl } from '@/lib/ghl'
 
 const contactSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(80).trim(),
@@ -63,7 +64,11 @@ export async function submitContactLead(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead) {
+      await notifyNewLead(lead)
+      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
+      await syncMarketingLeadToGhl(lead)
+    }
   } catch (err) {
     console.error('[contact-lead] insert failed', err)
     return {
