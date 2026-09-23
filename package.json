@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.52.0",
+    "@aws-sdk/client-sesv2": "^3.1136.0",
     "@base-ui/react": "^1.4.1",
     "@tanstack/react-table": "^8.21.3",
     "apify-client": "^2.12.3",

@@ -40,6 +40,8 @@ const Env = z.object({
 
   // --- Public app URL ---------------------------------------------------
   NEXT_PUBLIC_APP_URL: z.string().url(),
+  // Launch Call booking URL (GHL)
+  NEXT_PUBLIC_LAUNCH_CALL_URL: z.string().url().optional(),
 
   // --- Apify ------------------------------------------------------------
   APIFY_TOKEN:          z.string().min(1),
@@ -72,13 +74,21 @@ const Env = z.object({
   CRON_SECRET: z.string().min(16, 'CRON_SECRET should be 16+ chars'),
 
   // --- Lead notifications (all optional) --------------------------------
-  // When RESEND_API_KEY is unset, lead-form submissions still land in
-  // the leads table; the email notification is skipped with a log line.
+  // AWS SES credentials (preferred when set). Requires a verified domain
+  // in SES. Account must be out of sandbox for production recipients, or
+  // recipient emails must be individually verified.
+  AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
+  AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+  AWS_REGION: z.string().min(1).default('us-west-2'),
+  SES_FROM_EMAIL: z.string().min(1).default('Service Ghost <scorecards@news.serviceghostmail.com>'),
+  // Resend fallback. When RESEND_API_KEY is unset and SES creds are also
+  // missing, lead-form submissions still land in the leads table; the
+  // email notification is skipped with a log line.
   RESEND_API_KEY: z.string().min(1).optional(),
   // Inbox that receives new-lead notifications.
   LEAD_NOTIFY_EMAIL: z.string().email().default('jason@coolestcompanyever.com'),
-  // Sender identity. Resend's shared onboarding domain works without
-  // DNS setup; switch to a verified domain sender for deliverability.
+  // Sender identity for Resend fallback. Resend's shared onboarding domain
+  // works without DNS setup; switch to a verified domain sender for deliverability.
   RESEND_FROM: z.string().min(1).default('Service Ghost <onboarding@resend.dev>'),
 
   // --- Analytics (optional) ---------------------------------------------
