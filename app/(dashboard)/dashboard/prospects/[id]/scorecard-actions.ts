@@ -5,6 +5,7 @@ import { prospectScorecards, prospects } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
+import { sendScorecardReadyEmail } from '@/lib/leads/notify'
 
 const scorecardSchema = z.object({
   prospectId: z.string().uuid(),
@@ -118,6 +119,64 @@ export async function updateScorecardStatus(prospectId: string, status: 'not_sta
       updatedAt: new Date(),
     })
     .where(eq(prospectScorecards.id, existing.id))
+
+  revalidatePath(`/dashboard/prospects/${prospectId}`)
+  revalidatePath('/ops/triage')
+  return { ok: true }
+}
+
+/**
+ * Email the private scorecard link to the prospect (Path A: operator-triggered).
+ * Requires: prospect has an email on file and a completed scorecard exists.
+ */
+export async function emailScorecardLink(prospectId: string) {
+  // Verify prospect exists and has email
+  const [prospect] = await db
+    .select()
+    .from(prospects)
+    .where(eq(prospects.id, prospectId))
+    .limit(1)
+
+  if (!prospect) {
+    return { ok: false, error: 'Prospect not found' }
+  }
+
+  if (!prospect.email) {
+    return { ok: false, error: 'Prospect has no email on file' }
+  }
+
+  // Verify scorecard exists
+  const [scorecard] = await db
+    .select()
+    .from(prospectScorecards)
+    .where(eq(prospectScorecards.prospectId, prospectId))
+    .limit(1)
+
+  if (!scorecard) {
+    return { ok: false, error: 'No scorecard found for this prospect' }
+  }
+
+  // Send email via SES → Resend fallback
+  const result = await sendScorecardReadyEmail({
+    email: prospect.email,
+    name: prospect.name,
+    prospectId,
+  })
+
+  if (!result.success) {
+    return { ok: false, error: result.error || 'Email send failed' }
+  }
+
+  // Optionally update scorecard status to 'delivered' on successful send
+  if (scorecard.status !== 'delivered') {
+    await db
+      .update(prospectScorecards)
+      .set({
+        status: 'delivered',
+        updatedAt: new Date(),
+      })
+      .where(eq(prospectScorecards.id, scorecard.id))
+  }
 
   revalidatePath(`/dashboard/prospects/${prospectId}`)
   revalidatePath('/ops/triage')

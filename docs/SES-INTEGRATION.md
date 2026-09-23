@@ -8,6 +8,8 @@
 
 Wired Service Ghost scorecard/assessment form submissions to send emails via AWS SES (region us-west-2) using the verified domain `news.serviceghostmail.com`, with Resend fallback.
 
+**Path A (operator-triggered)**: Added operator-triggered scorecard delivery email — operators can now email the private newspaper scorecard URL directly from the prospect dashboard. See "Email Flow" below.
+
 ## What Changed
 
 ### Added Files
@@ -16,16 +18,31 @@ Wired Service Ghost scorecard/assessment form submissions to send emails via AWS
 
 ### Modified Files
 - `lib/env.ts` — Added SES env vars (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION, SES_FROM_EMAIL) + NEXT_PUBLIC_LAUNCH_CALL_URL
-- `lib/leads/notify.ts` — Refactored to use SES (preferred) → Resend (fallback) routing
+- `lib/leads/notify.ts` — Refactored to use SES (preferred) → Resend (fallback) routing + added `sendScorecardReadyEmail` (Path A)
+- `lib/email/templates.ts` — Added `generateScorecardReadyEmail` template (Path A)
 - `app/(marketing)/assessment/actions.ts` — Added customer confirmation email on form submit
+- `app/(dashboard)/dashboard/prospects/[id]/scorecard-actions.ts` — Added `emailScorecardLink` server action (Path A)
+- `components/prospects/ScorecardTeaser.tsx` — Added "Email scorecard link" button + success/error UI (Path A)
 - `.env.example` — Documented SES configuration with sandbox notes
 - `package.json` — Added `@aws-sdk/client-sesv2` dependency
 
 ## Email Flow (Per Submission)
 
+### Assessment Form Submission (Automatic)
 1. **Lead saved to database** (always succeeds)
 2. **Jason notification** — internal alert via SES or Resend
 3. **Customer confirmation** — immediate "scorecard queued" email with Launch Call CTA
+
+### Scorecard Ready (Manual / Path A)
+Operator-triggered from `/dashboard/prospects/[id]` after filling scorecard:
+1. Operator clicks **"Email scorecard link"** button in scorecard teaser
+2. Email sends to prospect's email on file (transactional, not cold)
+3. Email includes:
+   - Private newspaper URL: `/scorecard/[prospectId]`
+   - Launch Call CTA from NEXT_PUBLIC_LAUNCH_CALL_URL
+   - Personalized greeting using prospect name
+4. Scorecard status auto-updates to "delivered" on successful send
+5. UI shows success/failure feedback (no silent failures)
 
 Both emails use:
 - **From**: `Service Ghost <scorecards@news.serviceghostmail.com>` (SES)
@@ -69,35 +86,16 @@ RESEND_FROM=Service Ghost <leads@yourdomain.com>
 
 ## SES Sandbox Limitations
 
-### Current State
-- Account is in **SES Sandbox**
-- Only **verified recipient emails** can receive mail
-- Sending to unverified recipients returns `MessageRejected` error
+### Current State (Updated 2026-09-23)
+- **Production access approved** for us-west-2
+- Can now send to any recipient email without verification
+- Sandbox restrictions removed
 
-### Who Can Receive (Must Be Verified)
-- Jason's notification email (LEAD_NOTIFY_EMAIL)
-- Test customer emails (add in SES console)
-
-### What Happens on Sandbox Rejection
-```
-[ses] SES SANDBOX REJECTION — recipient not verified.
-In SES Sandbox, only verified email addresses can receive mail.
-To: customer@example.com
-Error: Email address is not verified
-```
-
-Form submission **still succeeds** — lead is saved, error is logged clearly.
-
-### Moving to Production
-
-Request **production access** in AWS SES console:
-1. AWS Console → SES → Account dashboard → Request production access
-2. Explain use case (transactional scorecard confirmations)
-3. Provide sample email content
-4. Typically approved within 24 hours
-
-Once approved:
-- ✅ Send to any email without verification
+### Remaining Best Practices
+While production access removes sandbox restrictions, still recommended:
+- Set up SNS bounce/complaint notifications
+- Configure account-level suppression list
+- Monitor sending reputation in SES console
 - ✅ Higher sending limits (50k/day default)
 - ✅ Better deliverability reputation
 
