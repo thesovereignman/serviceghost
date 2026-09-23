@@ -2,8 +2,8 @@
 
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import { FileText, Loader2, ExternalLink, Copy, Check } from 'lucide-react'
-import { upsertScorecard, updateScorecardStatus, type ScorecardInput } from '@/app/(dashboard)/dashboard/prospects/[id]/scorecard-actions'
+import { FileText, Loader2, ExternalLink, Copy, Check, Mail } from 'lucide-react'
+import { upsertScorecard, updateScorecardStatus, emailScorecardLink, type ScorecardInput } from '@/app/(dashboard)/dashboard/prospects/[id]/scorecard-actions'
 import type { ProspectScorecard } from '@/db/schema'
 
 export function ScorecardTeaser({
@@ -19,6 +19,8 @@ export function ScorecardTeaser({
   const [isPending, startTransition] = useTransition()
   const [isEditing, setIsEditing] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [emailSent, setEmailSent] = useState(false)
+  const [emailError, setEmailError] = useState<string | null>(null)
   const [formData, setFormData] = useState<Partial<ScorecardInput>>(() => {
     if (scorecard) {
       return {
@@ -102,6 +104,22 @@ export function ScorecardTeaser({
     setTimeout(() => setCopied(false), 2000)
   }
 
+  function handleEmailScorecard() {
+    setEmailError(null)
+    setEmailSent(false)
+    startTransition(async () => {
+      const result = await emailScorecardLink(prospectId)
+      if (result.ok) {
+        setEmailSent(true)
+        setTimeout(() => setEmailSent(false), 3000)
+        router.refresh()
+      } else {
+        setEmailError(result.error || 'Email send failed')
+        setTimeout(() => setEmailError(null), 5000)
+      }
+    })
+  }
+
   const statusBadgeClass = {
     not_started: 'bg-muted text-muted-foreground',
     in_progress: 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300',
@@ -148,18 +166,51 @@ export function ScorecardTeaser({
             {(formData.status || 'not_started').replace('_', ' ')}
           </span>
           {scorecard && (
-            <button
-              type="button"
-              onClick={copyShareLink}
-              disabled={isPending}
-              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Copied!' : 'Copy share link'}
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={handleEmailScorecard}
+                disabled={isPending}
+                title="Email private scorecard link to prospect"
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+              >
+                {emailSent ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-green-600" />
+                    <span className="text-green-600">Sent!</span>
+                  </>
+                ) : isPending ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Mail className="h-3.5 w-3.5" />
+                    Email scorecard link
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={copyShareLink}
+                disabled={isPending}
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? 'Copied!' : 'Copy share link'}
+              </button>
+            </>
           )}
         </div>
       </div>
+
+      {/* Email error banner */}
+      {emailError && (
+        <div className="px-6 py-3 bg-red-50 border-b border-red-100 text-sm text-red-900 dark:bg-red-900/20 dark:border-red-800 dark:text-red-200">
+          <strong>Email failed:</strong> {emailError}
+        </div>
+      )}
 
       {/* Overall Score */}
       <div className="px-6 py-4 border-b">

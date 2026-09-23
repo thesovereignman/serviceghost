@@ -1,7 +1,7 @@
 import { env } from '@/lib/env'
 import type { Lead } from '@/db/schema'
 import { sendEmailViaSES, isSESConfigured } from '@/lib/email/ses'
-import { generateLeadNotificationEmail, generateScorecardConfirmationEmail } from '@/lib/email/templates'
+import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail } from '@/lib/email/templates'
 
 /**
  * Send an email via SES (preferred) or Resend (fallback).
@@ -117,4 +117,49 @@ export async function sendScorecardConfirmation(params: {
       `customer will not receive confirmation email (lead is still saved)`
     )
   }
+}
+
+/**
+ * Send the private scorecard link to a prospect (Path A: operator-triggered).
+ * Never throws — returns success status so the caller can show UI feedback.
+ */
+export async function sendScorecardReadyEmail(params: {
+  email: string
+  name: string
+  prospectId: string
+}): Promise<{ success: boolean; error?: string }> {
+  if (!isSESConfigured() && !env.RESEND_API_KEY) {
+    return {
+      success: false,
+      error: 'No email provider configured (neither SES nor Resend)',
+    }
+  }
+
+  const { subject, html } = generateScorecardReadyEmail({
+    name: params.name,
+    prospectId: params.prospectId,
+    appUrl: env.NEXT_PUBLIC_APP_URL,
+  })
+  
+  const success = await sendEmail({
+    to: [params.email],
+    subject,
+    html,
+  })
+
+  if (!success) {
+    console.error(
+      `[leads] failed to send scorecard ready email to ${params.email} (prospect ${params.prospectId})`
+    )
+    return {
+      success: false,
+      error: 'Email send failed — check server logs for details',
+    }
+  }
+
+  console.log(
+    `[leads] sent scorecard ready email to ${params.email} (prospect ${params.prospectId})`
+  )
+
+  return { success: true }
 }
