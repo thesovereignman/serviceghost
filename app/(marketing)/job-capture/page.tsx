@@ -12,7 +12,7 @@ import {
   organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
-import { MONEY, OFFER } from '@/lib/commerce/offer'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Job Capture Launch',
@@ -150,7 +150,7 @@ export default function JobCapturePage() {
           Ready when the week still has capacity.
         </div>
         <p style={{ fontSize: 15, lineHeight: 1.6, opacity: 0.8, maxWidth: '48ch', margin: '0 0 24px' }}>
-          Four installs a week, max. {MONEY.deposit} deposit to start; site live in ≤72 business hours or we work free until
+          Four installs a week, max. 50% deposit to start; site live in ≤72 business hours or we work free until
           it is.
         </p>
         <Link

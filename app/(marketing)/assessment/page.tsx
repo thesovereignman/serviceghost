@@ -221,9 +221,64 @@ function LegacyAssessmentPage() {
         </div>
       </section>
 
-      {/* Off-ICP case studies stay on /work, not on the scorecard conversion path. */}
-      <section style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <div id="pricing" className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, background: 'var(--sg-raised)', maxWidth: 720 }}>
+      <section className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <div
+          id="work"
+          className="sg-pad"
+          style={{ paddingTop: 56, paddingBottom: 56, borderRight: '1.5px solid var(--sg-rule)' }}
+        >
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: 'var(--sg-muted)',
+              marginBottom: 18,
+            }}
+          >
+            One client, named
+          </div>
+          <div
+            style={{
+              fontFamily: 'var(--sg-font-serif)',
+              fontSize: 'clamp(25px, 3vw, 34px)',
+              lineHeight: 1.2,
+              letterSpacing: '-0.01em',
+              marginBottom: 16,
+              maxWidth: '22ch',
+            }}
+          >
+            Kendrick Henry tripled Grow Moringa&apos;s annual revenue.
+          </div>
+          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '52ch', margin: '0 0 18px' }}>
+            Email and SMS automations, plus better video sales letters on social. No new hires, no ad budget
+            experiment — the existing audience, worked properly.
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 22,
+              paddingTop: 14,
+              borderTop: '1px solid var(--sg-rule)',
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 11,
+              letterSpacing: '0.04em',
+              color: 'var(--sg-muted)',
+            }}
+          >
+            <span>growmoringa.com</span>
+            <span>Levers · email · SMS · VSL</span>
+            <span>3× annual revenue</span>
+          </div>
+          <p style={{ marginTop: 18, fontSize: 14 }}>
+            <Link href="/work/grow-moringa" style={{ color: 'var(--sg-ink)' }}>
+              Full case study →
+            </Link>
+          </p>
+        </div>
+        <div id="pricing" className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, background: 'var(--sg-raised)' }}>
           <div
             style={{
               fontFamily: 'var(--sg-font-mono)',

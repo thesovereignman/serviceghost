@@ -15,7 +15,7 @@ import {
   serviceSchema,
   websiteSchema,
 } from '@/lib/seo/jsonld'
-import { MONEY, OFFER } from '@/lib/commerce/offer'
+import { OFFER } from '@/lib/commerce/offer'
 
 /** Keep hero LCP on brand + headline — load the scan form after first paint. */
 const HeroScanForm = dynamic(
@@ -447,7 +447,7 @@ export default function HomePage() {
               [
                 `Free ${OFFER.scorecard.publicName} — or skip straight to a Launch Call.`,
                 '15–20 min Launch Call → pick Job Capture, Website Launch, or Ghost Agent.',
-                `${MONEY.deposit} deposit → site live in ≤72 business hours. Four installs a week, max.`,
+                '50% deposit → site live in ≤72 business hours. Four installs a week, max.',
               ] as const
             ).map((t, i) => (
               <div

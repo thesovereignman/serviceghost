@@ -13,7 +13,7 @@ import {
   organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
-import { MONEY, OFFER } from '@/lib/commerce/offer'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Pricing',
@@ -362,7 +362,7 @@ export default function PricingPage() {
               }}
             >
               <span>Launch + Ghost Agent</span>
-              <span>{MONEY.jobCapture} (month 1 included), then {MONEY.ghostMonthly}/mo</span>
+              <span>$4,997 + $997, then $497/mo</span>
             </div>
           </div>
           <p style={{ fontSize: 13.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '20px 0 0' }}>

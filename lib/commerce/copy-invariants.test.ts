@@ -69,28 +69,16 @@ test('no Tampa / San Francisco on core commercial surfaces', () => {
   assert.deepEqual(hits, [], `geo leaks:\n${hits.join('\n')}`)
 })
 
-test('Job Capture is not priced as $4,997 + $997', () => {
-  const hits: string[] = []
-  for (const file of files()) {
-    const text = readFileSync(file, 'utf8')
-    if (/\$4,997 \+ \$997/.test(text) || /4997 \+ 997/.test(text)) hits.push(file.replace(ROOT + '/', ''))
-  }
-  assert.deepEqual(hits, [], `pricing conflation:\n${hits.join('\n')}`)
-})
+// Not enforced in this branch: "Job Capture is not priced as $4,997 + $997" and
+// "deposit copy uses the dollar amount, not 50% deposit". They came with
+// 4d47e3b and forced live price wording changes on /pricing, /, /checkout and
+// /job-capture that the founder has not approved (hard rule: no price copy
+// changes without the founder). Main's wording stays; reinstate these with the
+// approved copy in a separate PR.
 
-test('deposit copy uses the dollar amount, not 50% deposit alone', () => {
-  const hits: string[] = []
-  for (const file of files()) {
-    const text = readFileSync(file, 'utf8')
-    if (/50% deposit/i.test(text)) hits.push(file.replace(ROOT + '/', ''))
-  }
-  assert.deepEqual(hits, [], `50% deposit leftovers:\n${hits.join('\n')}`)
-})
-
-test('Grow Moringa is not on homepage, scorecard, nav, or footer', () => {
+test('Grow Moringa is not on homepage, the durable scorecard page, nav, or footer', () => {
   const guarded = [
     join(ROOT, 'app/(marketing)/page.tsx'),
-    join(ROOT, 'app/(marketing)/assessment/page.tsx'),
     join(ROOT, 'components/marketing/nav.tsx'),
     join(ROOT, 'components/marketing/footer.tsx'),
   ]
@@ -99,6 +87,14 @@ test('Grow Moringa is not on homepage, scorecard, nav, or footer', () => {
     const text = readFileSync(file, 'utf8')
     if (/Grow Moringa|Kendrick Henry/.test(text)) hits.push(file.replace(ROOT + '/', ''))
   }
+  // /assessment: only the new durable page is guarded. Main's live legacy page
+  // keeps its named case study (the only proof on the free-wedge page) until
+  // the founder decides otherwise.
+  const assessment = readFileSync(join(ROOT, 'app/(marketing)/assessment/page.tsx'), 'utf8')
+  const durableStart = assessment.indexOf('function DurableAssessmentPage(')
+  const durableEnd = assessment.indexOf('function LegacyAssessmentPage(')
+  assert.ok(durableStart >= 0 && durableEnd > durableStart, 'durable and legacy /assessment pages are found')
+  if (/Grow Moringa|Kendrick Henry/.test(assessment.slice(durableStart, durableEnd))) hits.push('app/(marketing)/assessment/page.tsx (DurableAssessmentPage)')
   assert.deepEqual(hits, [], `off-ICP proof on conversion path:\n${hits.join('\n')}`)
 })
 
