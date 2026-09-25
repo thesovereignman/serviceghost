@@ -106,6 +106,26 @@ With the intake on, the scorecard is sent automatically; a person reviews only e
 - Logs and error tracking must redact private URL tokens, recipient email addresses and webhook bodies. Disable CDN caching and third-party analytics on private result/confirmation/unsubscribe pages.
 - Browser rendering must run with the collector's network interception intact. If the hosting platform cannot support it, keep that switch off and report those checks as unknown.
 
+## Revoking one case's private links (R10 stopgap)
+
+The owner and preview links are HMAC tokens derived from `SG_ASSESSMENT_TOKEN_SECRET` and the case ID (`lib/assessment/access.ts`). They are deterministic, cannot be revoked one at a time, last 90 days and appear in URL paths, so they can end up in request logs. Until per-case revocable tokens exist (R10, Phase 2), revoke a leaked or misdirected link by expiring its case. This is a production write: the founder runs it by hand in the Supabase SQL editor, on the one case, after reading it back first.
+
+```sql
+-- 1. Read it back: exactly one row, the right business.
+select id, website_url, token_expires_at from assessment_cases where id = '<case uuid>';
+-- 2. Expire it.
+update assessment_cases set token_expires_at = now() where id = '<case uuid>';
+```
+
+What that does, from the code:
+
+- The result and preview links stop opening (`getAssessmentByToken`), and the questionnaire and the reminder confirmation stop accepting changes.
+- Every email still queued for the case is cancelled at send time (`eligibility_changed`), because its links would not open. That includes a released plan.
+- The unsubscribe link keeps working: unsubscribes never check the expiry.
+- There is no undo short of setting `token_expires_at` back to a future time, which makes the same old links work again.
+
+Do not rotate `SG_ASSESSMENT_TOKEN_SECRET` to revoke links. Validation compares stored hashes, so links already sent keep working, while every new email for an existing case would carry links that do not open.
+
 ## Host-level rate limit (Vercel WAF, recommended)
 
 This branch does not configure Vercel. The founder adds this custom rule in the project's Firewall settings (or with `vercel firewall rules`) before the intake gets paid or public traffic. It sits in front of the app-side caps above.
