@@ -8,15 +8,25 @@ import { platformDb } from './database'
 import { mfaBefore, mfaAfter } from './mfa'
 
 /**
- * Sign-in email delivery: the transactional SES stream (sg-tx, tenant
- * service-ghost), with no Resend fallback. The SES module (and the app env it
- * validates) is loaded only when a link is actually sent. Integration tests
- * replace `send` so no message leaves the process.
+ * Sign-in email delivery through the SES guard (campaign sg-platform-auth,
+ * stream tx, sg-tx, tenant service-ghost), with no Resend fallback
+ * (docs/email/SES-RULES.md §3 row 11). The guard checks the invited member,
+ * suppression and caps again and records the send. The email modules are
+ * loaded only when a link is actually sent. Integration tests replace `send`
+ * so no message leaves the process.
  */
 export const signInMail = {
-  async send(message: { to: string; subject: string; text: string }): Promise<void> {
-    const { sendTransactionalEmail } = await import('@/lib/email/ses')
-    await sendTransactionalEmail({ ...message, tags: { message_kind: 'platform_sign_in' } })
+  async send(message: { to: string; userId: string; loginUrl: string }): Promise<void> {
+    const [{ sendGuardedEmail }, { campaignSubject }, { emailFooter, siteOrigin }] = await Promise.all([
+      import('@/lib/email/guard'), import('@/lib/email/campaigns'), import('@/lib/email/footer'),
+    ])
+    const footer = emailFooter({ origin: siteOrigin() })
+    const result = await sendGuardedEmail({
+      campaignId: 'sg-platform-auth', kind: 'sign_in', to: message.to, objectId: message.userId,
+      subject: campaignSubject('sg-platform-auth', 'sign_in'),
+      text: `Your private Service Ghost sign-in link expires in 15 minutes and can be used once.\n\n${message.loginUrl}\n\nIf you did not request this, ignore this email.${footer.text}`,
+    })
+    if (!result.ok) throw new Error(result.reason)
   },
 }
 
@@ -58,10 +68,7 @@ function createPlatformAuth() {
             .where(and(eq(platformUsers.email, email.toLowerCase()), isNull(tenantMemberships.revokedAt))).limit(1)
           if (!invited) return
           try {
-            await signInMail.send({
-              to: email, subject: 'Sign in to Service Ghost',
-              text: `Your private Service Ghost sign-in link expires in 15 minutes and can be used once.\n\n${loginURL}\n\nIf you did not request this, ignore this email.`,
-            })
+            await signInMail.send({ to: email, userId: invited.id, loginUrl: loginURL })
           } catch {
             // Never log the provider body, recipient, URL or token.
             throw new Error('Sign-in email could not be delivered')

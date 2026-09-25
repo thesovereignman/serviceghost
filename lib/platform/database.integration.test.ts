@@ -283,7 +283,7 @@ test('private platform magic-link identity', { skip: !socket }, async (suite) =>
     let sentURL: string | undefined
     let sendCount = 0
     signInMail.send = async (message) => {
-      sentURL = message.text.match(/https?:\/\/\S+/)?.[0]
+      sentURL = message.loginUrl
       sendCount++
     }
     // Any other outbound request (better-auth, a future auth.ts change) fails

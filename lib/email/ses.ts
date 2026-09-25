@@ -217,38 +217,3 @@ export async function sendEmail(message: TransportMessage, deps: TransportDeps =
     return classifySesError(error)
   }
 }
-
-// ---------------------------------------------------------------------------
-// Legacy entry points, removed once every caller uses the guard (next commits).
-// ---------------------------------------------------------------------------
-/** @deprecated Replaced by lib/email/guard.ts. */
-export async function sendEmailViaSES(params: { to: string[]; subject: string; html: string; replyTo?: string }): Promise<{ success: boolean; messageId?: string; error?: string }> {
-  try {
-    const result = await sesClient(process.env).send(new SendEmailCommand({
-      FromEmailAddress: process.env.SES_FROM_EMAIL || 'Service Ghost <scorecards@news.serviceghostmail.com>', Destination: { ToAddresses: params.to },
-      Content: { Simple: { Subject: { Data: params.subject, Charset: 'UTF-8' }, Body: { Html: { Data: params.html, Charset: 'UTF-8' } } } },
-      ReplyToAddresses: params.replyTo ? [params.replyTo] : undefined,
-    }))
-    return { success: true, messageId: result.MessageId }
-  } catch (err) {
-    return { success: false, error: (err instanceof Error && err.message) || String(err) }
-  }
-}
-
-/** @deprecated Replaced by lib/email/guard.ts. */
-export function isSESConfigured(): boolean {
-  return !!(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY)
-}
-
-/** @deprecated Replaced by lib/email/guard.ts. */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function getStreamSesClient(_options?: { maxAttempts?: number }): SESv2Client {
-  return sesClient(process.env)
-}
-
-/** @deprecated Replaced by lib/email/guard.ts. */
-export async function sendTransactionalEmail(params: { to: string; subject: string; text: string; tags?: Record<string, string> }): Promise<{ messageId: string | undefined }> {
-  const result = await sendEmail({ stream: 'tx', campaignId: 'sg-platform-auth', to: params.to, subject: params.subject, text: params.text, tags: { user_id: 'legacy', ...(params.tags ?? {}) } })
-  if (!result.ok) throw new Error(result.reason)
-  return { messageId: result.messageId }
-}

@@ -126,7 +126,7 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
     let outcome: AssessmentMailOutcome
     try {
       outcome = await send({ outboxId: intent.id, caseId: current.id, kind: intent.kind as AssessmentMailInput['kind'],
-        email: current.email, recipientName: current.name, ...assessmentLinks(current.id), calendarUrl,
+        email: current.email, ...assessmentLinks(current.id), calendarUrl,
         report: current.publicResult as WebsiteAssessment | undefined,
         reminderConsent: Boolean(current.reminderConfirmedAt) })
     } catch { outcome = { status: 'uncertain', error: 'provider_outcome_unknown' } }
