@@ -1,0 +1,134 @@
+import 'server-only'
+import { and, eq, sql } from 'drizzle-orm'
+import { emailSends, emailSuppressions } from '@/db/schema'
+import { platformDb } from '@/lib/platform/database'
+import { BRAND_DAILY_CAP, RECIPIENT_DOMAIN_DAILY_CAP } from './campaigns'
+import type { ConsentQuery, GuardStore, ReservationRequest, SendCompletion } from './guard'
+
+/**
+ * The database side of lib/email/guard.ts: consent lookups, the app
+ * suppression list and the email_sends log (migration 0005). Addresses are
+ * compared in the source tables and never written to the email tables; only
+ * the hashes from lib/email/hash.ts are.
+ */
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+/** Rows that may have reached SES: a crashed 'reserved' row counts too. */
+const COUNTED = sql`status in ('reserved', 'accepted', 'uncertain')`
+const UTC_DAY_START = sql`date_trunc('day', now() at time zone 'UTC') at time zone 'UTC'`
+
+async function exists(query: ReturnType<typeof sql>): Promise<boolean> {
+  const rows = await platformDb().execute(query)
+  return rows.length > 0
+}
+
+export async function hasConsent({ consent, recipient, objectId, doubleOptIn }: ConsentQuery): Promise<boolean> {
+  switch (consent) {
+    case 'lead_form':
+      // The recipient submitted this lead through a site form in the last day.
+      if (!UUID.test(objectId)) return false
+      return exists(sql`select 1 from leads where id = ${objectId}::uuid and lower(email) = ${recipient}
+        and source = 'assessment' and created_at > now() - interval '1 day' limit 1`)
+    case 'assessment_case':
+      // The recipient created the case this outbox row belongs to; news also
+      // needs the confirmed double opt-in (P5).
+      if (!UUID.test(objectId)) return false
+      return exists(sql`select 1 from assessment_outbox o join assessment_cases c on c.id = o.case_id
+        where o.id = ${objectId}::uuid and lower(c.email) = ${recipient} and c.suppressed_at is null
+        and (${!doubleOptIn} or c.reminder_confirmed_at is not null) limit 1`)
+    case 'platform_member':
+      // An invited member with an active membership asked for the link.
+      return exists(sql`select 1 from platform_users u join tenant_memberships m on m.user_id = u.id
+        where u.id = ${objectId} and lower(u.email) = ${recipient} and m.revoked_at is null limit 1`)
+    default:
+      return false
+  }
+}
+
+export async function isSuppressed(recipientHash: string, { ignoreUnsubscribe }: { ignoreUnsubscribe: boolean }): Promise<boolean> {
+  return exists(sql`select 1 from email_suppressions where recipient_hash = ${recipientHash}
+    and (${!ignoreUnsubscribe} or reason <> 'unsubscribe') limit 1`)
+}
+
+/**
+ * Check every cap and insert the 'reserved' row in one transaction under a
+ * global advisory lock, so two concurrent sends cannot both take the last
+ * slot (V1). The row is committed before SES is called.
+ */
+export async function reserve(request: ReservationRequest) {
+  const { campaign } = request
+  return platformDb().transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('sg-email-guard-v1', 0))`)
+    const [counts] = await tx.execute<{ brand: number; campaign: number; recipient: number; domain: number; object: number }>(sql`
+      select
+        count(*) filter (where sent_at >= ${UTC_DAY_START})::int as brand,
+        count(*) filter (where sent_at >= ${UTC_DAY_START} and campaign_id = ${campaign.id})::int as campaign,
+        count(*) filter (where sent_at > now() - interval '24 hours' and campaign_id = ${campaign.id}
+          and recipient_hash = ${request.recipientHash})::int as recipient,
+        count(*) filter (where sent_at >= ${UTC_DAY_START} and stream <> 'internal' and domain_hash = ${request.domainHash})::int as domain,
+        count(*) filter (where sent_at > now() - interval '24 hours' and campaign_id = ${campaign.id}
+          and object_id = ${request.objectId})::int as object
+      from email_sends where ${COUNTED} and sent_at > now() - interval '48 hours'`)
+    if (counts.brand >= BRAND_DAILY_CAP) return { ok: false as const, reason: 'brand_daily_cap' as const }
+    if (campaign.dailyBudget !== null && counts.campaign >= campaign.dailyBudget) return { ok: false as const, reason: 'campaign_daily_budget' as const }
+    if (campaign.perObjectPerDay !== null && counts.object >= campaign.perObjectPerDay) return { ok: false as const, reason: 'object_cooldown' as const }
+    if (campaign.perRecipientPerDay !== null && counts.recipient >= campaign.perRecipientPerDay) return { ok: false as const, reason: 'recipient_daily_limit' as const }
+    if (request.domainCapped && counts.domain >= RECIPIENT_DOMAIN_DAILY_CAP) return { ok: false as const, reason: 'recipient_domain_daily_cap' as const }
+    const [row] = await tx.insert(emailSends).values({
+      campaignId: campaign.id, stream: campaign.stream, messageKind: request.kind, objectId: request.objectId,
+      recipientHash: request.recipientHash, domainHash: request.domainHash, status: 'reserved',
+    }).returning({ id: emailSends.id })
+    return { ok: true as const, sendId: row.id }
+  })
+}
+
+export async function complete(sendId: string, completion: SendCompletion): Promise<void> {
+  await platformDb().update(emailSends).set(completion.status === 'accepted'
+    ? { status: 'accepted', messageId: completion.messageId, acceptedAt: sql`now()`, error: null }
+    : { status: completion.status, error: completion.error.slice(0, 200) })
+    .where(and(eq(emailSends.id, sendId), eq(emailSends.status, 'reserved')))
+}
+
+export function emailGuardStore(): GuardStore {
+  return { hasConsent, isSuppressed, reserve, complete }
+}
+
+// ---------------------------------------------------------------------------
+// Suppressions and SES events (U6-U8), for every Service Ghost campaign.
+// ---------------------------------------------------------------------------
+
+export type SuppressionReason = 'bounce' | 'complaint' | 'unsubscribe' | 'operator'
+export type SuppressionSource = 'ses_event' | 'unsubscribe_link' | 'operator'
+
+type Writer = Pick<ReturnType<typeof platformDb>, 'insert'>
+
+/** Idempotent: one row per recipient hash and reason. Works inside a caller's transaction. */
+export async function insertSuppression(db: Writer, row: {
+  recipientHash: string; reason: SuppressionReason; source: SuppressionSource; campaignId?: string | null; messageId?: string | null
+}): Promise<void> {
+  await db.insert(emailSuppressions).values({
+    recipientHash: row.recipientHash, reason: row.reason, source: row.source,
+    campaignId: row.campaignId ?? null, messageId: row.messageId ?? null,
+  }).onConflictDoNothing({ target: [emailSuppressions.recipientHash, emailSuppressions.reason] })
+}
+
+/**
+ * Apply one SES bounce, complaint or delivery event: permanent bounces and
+ * complaints suppress each affected recipient brand-wide (hashes from the
+ * event, or from email_sends by message id when the event names none), and
+ * the matching email_sends row records the latest event.
+ */
+export async function recordSesEmailEvent(event: {
+  type: 'bounce' | 'complaint' | 'delivery'; messageId: string; campaignId: string; occurredAt: string; recipientHashes: string[]
+}): Promise<{ suppressed: number }> {
+  return platformDb().transaction(async (tx) => {
+    const [send] = await tx.update(emailSends).set({ lastEvent: event.type, lastEventAt: new Date(event.occurredAt) })
+      .where(eq(emailSends.messageId, event.messageId)).returning({ recipientHash: emailSends.recipientHash })
+    if (event.type === 'delivery') return { suppressed: 0 }
+    const hashes = new Set(event.recipientHashes.length ? event.recipientHashes : send ? [send.recipientHash] : [])
+    for (const hash of hashes) {
+      await insertSuppression(tx, { recipientHash: hash, reason: event.type, source: 'ses_event', campaignId: event.campaignId, messageId: event.messageId })
+    }
+    return { suppressed: hashes.size }
+  })
+}

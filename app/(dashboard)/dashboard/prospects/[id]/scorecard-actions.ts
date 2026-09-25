@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { sendScorecardReadyEmail } from '@/lib/leads/notify'
+import { isAuthenticated } from '@/lib/auth/password'
 
 const scorecardSchema = z.object({
   prospectId: z.string().uuid(),
@@ -127,9 +128,23 @@ export async function updateScorecardStatus(prospectId: string, status: 'not_sta
 
 /**
  * Email the private scorecard link to the prospect (Path A: operator-triggered).
- * Requires: prospect has an email on file and a completed scorecard exists.
+ * Requires: prospect has an email on file and a scorecard exists.
+ *
+ * FOUNDER DECISION 2026-09-25 (docs/email/SES-RULES.md §6 row 1): this button
+ * stays enabled and sends without a recorded owner request. See
+ * sendScorecardReadyEmail in lib/leads/notify.ts before changing anything here.
+ * This action checks the session itself (K5) instead of relying on proxy.ts,
+ * and refuses a second send once the scorecard is 'delivered' (set it back to
+ * 'completed' to resend) or within 24 hours of the last send.
  */
 export async function emailScorecardLink(prospectId: string) {
+  if (!(await isAuthenticated())) {
+    return { ok: false, error: 'Unauthorized' }
+  }
+  if (!z.string().uuid().safeParse(prospectId).success) {
+    return { ok: false, error: 'Invalid prospect' }
+  }
+
   // Verify prospect exists and has email
   const [prospect] = await db
     .select()
@@ -156,7 +171,11 @@ export async function emailScorecardLink(prospectId: string) {
     return { ok: false, error: 'No scorecard found for this prospect' }
   }
 
-  // Send email via SES → Resend fallback
+  if (scorecard.status === 'delivered') {
+    return { ok: false, error: 'The scorecard link was already emailed (status is delivered). Set the status back to completed to send it again.' }
+  }
+
+  // SES only, through the transport (no Resend fallback, K3).
   const result = await sendScorecardReadyEmail({
     email: prospect.email,
     name: prospect.name,
@@ -167,16 +186,14 @@ export async function emailScorecardLink(prospectId: string) {
     return { ok: false, error: result.error || 'Email send failed' }
   }
 
-  // Optionally update scorecard status to 'delivered' on successful send
-  if (scorecard.status !== 'delivered') {
-    await db
-      .update(prospectScorecards)
-      .set({
-        status: 'delivered',
-        updatedAt: new Date(),
-      })
-      .where(eq(prospectScorecards.id, scorecard.id))
-  }
+  // Mark the scorecard delivered, which also blocks an accidental second send.
+  await db
+    .update(prospectScorecards)
+    .set({
+      status: 'delivered',
+      updatedAt: new Date(),
+    })
+    .where(eq(prospectScorecards.id, scorecard.id))
 
   revalidatePath(`/dashboard/prospects/${prospectId}`)
   revalidatePath('/ops/triage')

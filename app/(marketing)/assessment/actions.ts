@@ -96,12 +96,9 @@ export async function submitAssessment(
       // Notify Jason (internal notification)
       await notifyNewLead(lead)
       
-      // Send customer confirmation email
-      await sendScorecardConfirmation({
-        email,
-        name,
-        website,
-      })
+      // Confirm to the person who submitted the form (SES guard, tx). The
+      // template takes no submitted text (docs/email/SES-RULES.md P6).
+      await sendScorecardConfirmation({ leadId: lead.id, email })
       
       // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
@@ -177,12 +174,9 @@ export async function submitHeroAssessment(
       // Notify Jason (internal notification)
       await notifyNewLead(lead)
       
-      // Send customer confirmation email
-      await sendScorecardConfirmation({
-        email,
-        name: displayName,
-        website,
-      })
+      // Confirm to the person who submitted the form (SES guard, tx). The
+      // template takes no submitted text (docs/email/SES-RULES.md P6).
+      await sendScorecardConfirmation({ leadId: lead.id, email })
       
       // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)

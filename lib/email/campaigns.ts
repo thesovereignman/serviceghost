@@ -39,6 +39,14 @@ export interface CampaignMessageKind {
   commercial: boolean
 }
 
+/**
+ * Where the Reply-To comes from (F4). 'caller': the sender passes it (staff
+ * alerts use the lead's address). 'required': SES_REPLY_TO must be set, or
+ * nothing is sent. 'optional': SES_REPLY_TO when set, otherwise no Reply-To,
+ * and the copy must never ask for a reply.
+ */
+export type ReplyToPolicy = 'caller' | 'required' | 'optional'
+
 export interface Campaign {
   id: string
   stream: SesStream
@@ -49,10 +57,19 @@ export interface Campaign {
   guarded: boolean
   objectTag: ObjectTag
   kinds: Record<string, CampaignMessageKind>
+  replyTo: ReplyToPolicy
+  /**
+   * true only where the recipient asks for each message themselves (sign-in
+   * links): an unsubscribe does not block it. Bounces, complaints and operator
+   * suppressions block every campaign.
+   */
+  ignoresUnsubscribe: boolean
   /** Sends per UTC day for this campaign; null = only the brand cap applies. */
   dailyBudget: number | null
   /** Sends per recipient per rolling 24 hours; null = no per-recipient limit. */
   perRecipientPerDay: number | null
+  /** Sends about one object (lead, case, prospect) per rolling 24 hours; null = no limit. */
+  perObjectPerDay: number | null
   description: string
 }
 
@@ -68,19 +85,19 @@ export const CAMPAIGNS = {
   'sg-internal-alerts': {
     id: 'sg-internal-alerts', stream: 'internal', status: 'active', consent: 'staff_allowlist', doubleOptIn: false, guarded: true,
     objectTag: 'lead_id', kinds: { new_lead: { subject: null, commercial: false } },
-    dailyBudget: null, perRecipientPerDay: null,
+    replyTo: 'caller', ignoresUnsubscribe: false, dailyBudget: null, perRecipientPerDay: null, perObjectPerDay: 1,
     description: 'New-lead alert to Service Ghost staff (SES-RULES §3 rows 2 and 10). K3-a Resend fallback allowed.',
   },
   'sg-lead-confirmation': {
     id: 'sg-lead-confirmation', stream: 'tx', status: 'active', consent: 'lead_form', doubleOptIn: false, guarded: true,
     objectTag: 'lead_id', kinds: { scorecard_request: { subject: `Your ${SCORECARD} is being prepared`, commercial: false } },
-    dailyBudget: 20, perRecipientPerDay: 1,
+    replyTo: 'optional', ignoresUnsubscribe: false, dailyBudget: 20, perRecipientPerDay: 1, perObjectPerDay: 1,
     description: 'Legacy /assessment and hero form confirmation to the person who submitted it (§3 row 1).',
   },
   'sg-platform-auth': {
     id: 'sg-platform-auth', stream: 'tx', status: 'active', consent: 'platform_member', doubleOptIn: false, guarded: true,
     objectTag: 'user_id', kinds: { sign_in: { subject: 'Sign in to Service Ghost', commercial: false } },
-    dailyBudget: 20, perRecipientPerDay: 10,
+    replyTo: 'optional', ignoresUnsubscribe: true, dailyBudget: 20, perRecipientPerDay: 10, perObjectPerDay: null,
     description: 'Magic-link sign-in for invited platform members (§3 row 11).',
   },
   'sg-business-leak-v1': {
@@ -91,7 +108,7 @@ export const CAMPAIGNS = {
       consent: { subject: 'Confirm your two assessment reminders', commercial: false },
       plan: { subject: 'Your reviewed 30-day action plan is ready', commercial: false },
     },
-    dailyBudget: 40, perRecipientPerDay: 5,
+    replyTo: 'required', ignoresUnsubscribe: false, dailyBudget: 40, perRecipientPerDay: 5, perObjectPerDay: 1,
     description: `${SCORECARD} teaser, reminder double-opt-in confirmation and reviewed ${ASSESSMENT} plan (§3 rows 5, 6, 8).`,
   },
   'sg-business-leak-reminders-v1': {
@@ -103,7 +120,7 @@ export const CAMPAIGNS = {
       reminder_2: { subject: `Your ${ASSESSMENT} is still available`, commercial: true },
       reminder_5: { subject: `Your ${ASSESSMENT} is still available`, commercial: true },
     },
-    dailyBudget: 20, perRecipientPerDay: 1,
+    replyTo: 'required', ignoresUnsubscribe: false, dailyBudget: 20, perRecipientPerDay: 1, perObjectPerDay: 1,
     description: `Day 2 and day 5 ${ASSESSMENT} booking reminders, double opt-in only (§3 row 7).`,
   },
   'sg-path-a-ready': {
@@ -112,7 +129,8 @@ export const CAMPAIGNS = {
     // directly and is the only external send without the guard's consent step.
     id: 'sg-path-a-ready', stream: 'tx', status: 'active', consent: 'founder_path_a', doubleOptIn: false, guarded: false,
     objectTag: 'prospect_id', kinds: { scorecard_ready: { subject: null, commercial: true } },
-    dailyBudget: null, perRecipientPerDay: null,
+    // The only limit the founder allowed: one send per prospect per 24 hours.
+    replyTo: 'optional', ignoresUnsubscribe: false, dailyBudget: null, perRecipientPerDay: null, perObjectPerDay: 1,
     description: 'Path A: operator-triggered private scorecard link to a prospect (§3 row 3, founder exception).',
   },
 } as const satisfies Record<string, Campaign>
