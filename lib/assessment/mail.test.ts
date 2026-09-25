@@ -11,7 +11,7 @@ const noEnv = {} as NodeJS.ProcessEnv
 const OUTBOX = 'd498aac9-531a-44f3-bae2-0e16e6dbe9be'
 const CASE = 'ef89a192-2526-4fb9-9a65-8a2d152897dc'
 const POSTAL = '100 Example Street, Suite 1, Springfield, ST 00000'
-const input: AssessmentMailInput = { caseId:CASE,outboxId:OUTBOX,kind:'teaser',email:'success@simulator.amazonses.com',resultUrl:'https://serviceghost.ai/assessment/result/test',calendarUrl:'',reminderConsent:false,unsubscribeUrl:'https://serviceghost.ai/assessment/unsubscribe/test' }
+const input: AssessmentMailInput = { caseId:CASE,outboxId:OUTBOX,kind:'teaser',email:'success@simulator.amazonses.com',resultUrl:'https://serviceghost.ai/assessment/result/test',calendarUrl:'',reminderConsent:false,unsubscribeUrl:'https://serviceghost.ai/assessment/unsubscribe/test',country:'US' }
 const footer = { origin: 'https://serviceghost.ai', postalAddress: POSTAL }
 
 test('assessment mail is a guarded message on the business-leak campaign, tagged with case and outbox', () => {
@@ -81,7 +81,7 @@ test('P15: configuration refusals are blocked (retried after the fix, no attempt
     assert.equal(assessmentMailOutcome({ ok: false, reason, uncertain: false, retryable: false }).status, 'failed', reason)
   }
   const env = { SG_ASSESSMENT_EMAIL_ENABLED: 'true', SG_ASSESSMENT_PUBLIC_ORIGIN: 'https://serviceghost.ai' } as unknown as NodeJS.ProcessEnv
-  const store: GuardStore = { hasConsent: async () => assert.fail('never reached'), isSuppressed: async () => false, reserve: async () => assert.fail('never reached'), complete: async () => {} }
+  const store: GuardStore = { hasConsent: async () => assert.fail('never reached'), recipientCountry: async () => assert.fail('never reached'), isSuppressed: async () => false, reserve: async () => assert.fail('never reached'), complete: async () => {} }
   // A link on another origin is configuration (SG_ASSESSMENT_PUBLIC_ORIGIN vs the app URL); a bad identity is input.
   assert.equal((await sendAssessmentMail({ ...input, resultUrl: 'https://preview.example/assessment/result/test' }, { env, store })).status, 'blocked')
   assert.equal((await sendAssessmentMail({ ...input, calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/unset' }, { env, store })).status, 'blocked')
@@ -92,7 +92,7 @@ test('P15: configuration refusals are blocked (retried after the fix, no attempt
 test('an assessment send goes through the guard to SES with the tenant, sg-tx and a tx From', async () => {
   const sent: NonNullable<Parameters<SesSender['send']>[0]['input']>[] = []
   const client: SesSender = { async send(command) { sent.push(command.input); return { MessageId: 'synthetic' } } }
-  const store: GuardStore = { hasConsent: async () => true, isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
+  const store: GuardStore = { hasConsent: async () => true, recipientCountry: async () => 'US', isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
   const env = { SG_ASSESSMENT_EMAIL_ENABLED: 'true', SES_REPLY_TO: 'replies@simulator.amazonses.com', SG_SENDER_POSTAL_ADDRESS: POSTAL } as unknown as NodeJS.ProcessEnv
   const outcome = await sendAssessmentMail(input, { env, store, resolveMx: async () => true, transport: (message) => sendEmail(message, { client, env }) })
   assert.deepEqual(outcome, { status: 'accepted', messageId: 'synthetic' })
@@ -149,7 +149,7 @@ test('every assessment email: template subject, Privacy/Terms, no reply wording;
 
 test('without SG_SENDER_POSTAL_ADDRESS the guard refuses the teaser as postal_address_missing (blocked, P15); the plan still sends', async () => {
   const client: SesSender = { async send() { return { MessageId: 'synthetic' } } }
-  const store: GuardStore = { hasConsent: async () => true, isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
+  const store: GuardStore = { hasConsent: async () => true, recipientCountry: async () => 'US', isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
   const env = { SG_ASSESSMENT_EMAIL_ENABLED: 'true', SES_REPLY_TO: 'replies@simulator.amazonses.com' } as unknown as NodeJS.ProcessEnv
   const deps = { env, store, resolveMx: async () => true, transport: (message: Parameters<typeof sendEmail>[0]) => sendEmail(message, { client, env }) }
   assert.deepEqual(await sendAssessmentMail(input, deps), { status: 'blocked', error: 'Not sent (configuration): postal_address_missing' })
@@ -157,4 +157,30 @@ test('without SG_SENDER_POSTAL_ADDRESS the guard refuses the teaser as postal_ad
   // No Reply-To mailbox: assessment mail is refused outright (F4).
   const noReply = { ...env, SES_REPLY_TO: '', SG_SENDER_POSTAL_ADDRESS: POSTAL } as unknown as NodeJS.ProcessEnv
   assert.deepEqual(await sendAssessmentMail({ ...input, kind: 'plan' }, { ...deps, env: noReply }), { status: 'blocked', error: 'Not sent (configuration): missing_reply_to' })
+})
+
+test('C10: a recipient not known to be in the US gets the scorecard without its booking CTA, and no reminders', async () => {
+  for (const country of [null, undefined, 'CA', 'other']) {
+    const plain = { ...input, country, calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/growth' }
+    const mail = renderAssessmentMail(plain, footer)
+    assert.equal(mail.commercial, false, String(country))
+    assert.equal(mail.subject, campaignSubject('sg-business-leak-v1', 'teaser'), 'same subject')
+    for (const body of [mail.text, mail.html]) {
+      assert.doesNotMatch(body, /Book your free 30-minute/)
+      assert.equal(body.includes(POSTAL), false)
+      assert.doesNotMatch(body, /Stop all email from Service Ghost|link at the bottom/)
+      assert.match(body, /View my scorecard/)
+    }
+    const message = buildAssessmentMessage({ ...input, country }, noEnv)
+    assert.equal(message.kind, 'teaser_basic')
+    assert.equal(message.optOutUrl, undefined)
+    assert.throws(() => buildAssessmentMessage({ ...input, country, kind: 'reminder_2', reminderConsent: true }, noEnv), /US recipient/)
+  }
+  assert.equal(buildAssessmentMessage(input, noEnv).kind, 'teaser', 'a US recipient keeps the CTA')
+  // The basic teaser needs no postal address, so it sends even before the founder supplies one.
+  const client: SesSender = { async send() { return { MessageId: 'synthetic' } } }
+  const store: GuardStore = { hasConsent: async () => true, recipientCountry: async () => null, isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
+  const env = { SG_ASSESSMENT_EMAIL_ENABLED: 'true', SES_REPLY_TO: 'replies@simulator.amazonses.com' } as unknown as NodeJS.ProcessEnv
+  const deps = { env, store, resolveMx: async () => true, transport: (message: Parameters<typeof sendEmail>[0]) => sendEmail(message, { client, env }) }
+  assert.deepEqual(await sendAssessmentMail({ ...input, country: 'CA' }, deps), { status: 'accepted', messageId: 'synthetic' })
 })

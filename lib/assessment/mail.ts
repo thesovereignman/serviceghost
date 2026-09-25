@@ -2,7 +2,7 @@ import 'server-only'
 import { senderPostalAddress } from '@/lib/email/footer'
 import { sendGuardedEmail, type GuardDeps, type GuardedMessage, type GuardRefusal, type GuardResult } from '@/lib/email/guard'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
-import { assessmentCampaignId, isCommercialAssessmentMail, renderAssessmentMail, type AssessmentMailInput } from './templates'
+import { assessmentCampaignId, assessmentGuardKind, assessmentMailIsCommercial, commercialCountryAllowed, renderAssessmentMail, type AssessmentMailInput } from './templates'
 export type { AssessmentMailInput } from './templates'
 /**
  * How one send attempt ended, for the outbox (P15):
@@ -58,14 +58,16 @@ export function buildAssessmentMessage(input: AssessmentMailInput, env: NodeJS.P
   if (![input.caseId, input.outboxId].every(v => /^[a-zA-Z0-9_-]{1,128}$/.test(v))) throw new Error('Invalid tracking identity')
   const reminder = input.kind.startsWith('reminder_')
   if (reminder && !input.reminderConsent) throw new Error('Reminders require confirmed consent')
+  // C10: reminders are commercial, so only for a recipient known to be in the US.
+  if (reminder && !commercialCountryAllowed(input.country)) throw new Error('Reminders require a US recipient')
   const content = renderAssessmentMail(input, { origin, postalAddress: senderPostalAddress(env) })
   const oneClick = new URL('/api/assessment/unsubscribe', origin)
   oneClick.searchParams.set('token', new URL(input.unsubscribeUrl).pathname.split('/').pop() || '')
   return {
-    campaignId: assessmentCampaignId(input.kind), kind: input.kind, to: input.email,
+    campaignId: assessmentCampaignId(input.kind), kind: assessmentGuardKind(input), to: input.email,
     subject: content.subject, text: content.text, html: content.html,
     objectId: input.outboxId, tags: { case_id: input.caseId },
-    ...(isCommercialAssessmentMail(input.kind) ? { optOutUrl: input.unsubscribeUrl } : {}),
+    ...(assessmentMailIsCommercial(input) ? { optOutUrl: input.unsubscribeUrl } : {}),
     ...(reminder ? { listUnsubscribeUrl: oneClick.toString() } : {}),
   }
 }

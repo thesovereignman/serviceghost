@@ -35,12 +35,15 @@ export async function notifyNewLead(lead: Lead, deps: StaffAlertDeps = {}): Prom
 }
 
 /**
- * The Launch Call CTA may ride on the legacy confirmation only with the
- * founder's postal address (C1), a working stop-all link (U4, needs
- * SG_EMAIL_LINK_SECRET) and an https booking link. Missing any of them, the
- * confirmation goes out purely transactional (docs/email/SES-RULES.md S7).
+ * The Launch Call CTA may ride on the legacy confirmation only for a
+ * recipient recorded as being in the US (C10), with the founder's postal
+ * address (C1), a working stop-all link (U4, needs SG_EMAIL_LINK_SECRET) and
+ * an https booking link. Missing any of them, the confirmation goes out
+ * purely transactional (docs/email/SES-RULES.md S7). The legacy forms do not
+ * ask for the country, so today their confirmation is always transactional.
  */
-export function confirmationCta(email: string, env: NodeJS.ProcessEnv = process.env): ConfirmationCta | null {
+export function confirmationCta(email: string, env: NodeJS.ProcessEnv = process.env, country: string | null = null): ConfirmationCta | null {
+  if (country !== 'US') return null
   const postalAddress = senderPostalAddress(env)
   const optOutUrl = emailOptOutUrl(email, env)
   let launchCallUrl: string | null = null
@@ -58,9 +61,9 @@ export function confirmationCta(email: string, env: NodeJS.ProcessEnv = process.
  * submitted it. Consent is the leads row they just created (the guard checks
  * the id, the address and the time). Never throws; the lead is already saved.
  */
-export async function sendScorecardConfirmation(params: { leadId: string; email: string }, deps: GuardDeps = {}): Promise<void> {
+export async function sendScorecardConfirmation(params: { leadId: string; email: string; country?: string | null }, deps: GuardDeps = {}): Promise<void> {
   const runtimeEnv = deps.env ?? process.env
-  const content = generateScorecardConfirmationEmail({ origin: siteOrigin(runtimeEnv), cta: confirmationCta(params.email, runtimeEnv) })
+  const content = generateScorecardConfirmationEmail({ origin: siteOrigin(runtimeEnv), cta: confirmationCta(params.email, runtimeEnv, params.country ?? null) })
   const result = await sendGuardedEmail({
     campaignId: 'sg-lead-confirmation', kind: content.kind, to: params.email, subject: content.subject, text: content.text, html: content.html,
     objectId: params.leadId, ...(content.optOutUrl ? { optOutUrl: content.optOutUrl } : {}),

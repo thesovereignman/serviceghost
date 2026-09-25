@@ -53,6 +53,18 @@ export async function hasConsent({ consent, recipient, objectId, doubleOptIn }: 
 }
 
 /**
+ * C10: the country the recipient gave with their own request. Only the
+ * durable assessment intake asks (assessment_cases.country); the legacy forms
+ * and sign-in record none, so their mail is never commercial.
+ */
+export async function recipientCountry({ consent, recipient, objectId }: ConsentQuery): Promise<string | null> {
+  if (consent !== 'assessment_case' || !UUID.test(objectId)) return null
+  const [row] = await emailDb().execute<{ country: string | null }>(sql`select c.country from assessment_outbox o
+    join assessment_cases c on c.id = o.case_id where o.id = ${objectId}::uuid and lower(c.email) = ${recipient} limit 1`)
+  return row?.country ?? null
+}
+
+/**
  * U6-U8 and the unsubscribe scopes: bounces, complaints and operator
  * suppressions block every campaign; a "stop all" unsubscribe blocks every
  * campaign except sign-in links; a marketing-only opt-out (migration 0006)
@@ -115,7 +127,7 @@ export async function complete(sendId: string, completion: SendCompletion): Prom
 }
 
 export function emailGuardStore(): GuardStore {
-  return { hasConsent, isSuppressed, reserve, complete }
+  return { hasConsent, recipientCountry, isSuppressed, reserve, complete }
 }
 
 // ---------------------------------------------------------------------------

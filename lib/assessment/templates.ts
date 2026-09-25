@@ -16,6 +16,12 @@ export type AssessmentMailInput = {
   outboxId: string; caseId: string; kind: AssessmentMailKind; email: string
   resultUrl: string; calendarUrl: string
   reminderConsent: boolean; consentUrl?: string; unsubscribeUrl: string
+  /**
+   * C10: where the owner says the business is ('US', 'CA', 'other'; null when
+   * unknown). Only a US recipient gets commercial content: the teaser's
+   * booking CTA and the reminders. Everyone else gets the scorecard alone.
+   */
+  country?: string | null
   /** checks carries the per-check points for the partial score (D6); stored results always have it. */
   report?: Pick<WebsiteAssessment, 'score' | 'findings' | 'strengths' | 'coverage'> & Partial<Pick<WebsiteAssessment, 'checks'>>
 }
@@ -35,6 +41,25 @@ export function isCommercialAssessmentMail(kind: AssessmentMailKind) {
 }
 
 /**
+ * C10: commercial content only for a recipient whose country is known to be
+ * the US. The CASL, PECR and GDPR Art. 21 elements are not in these
+ * templates, so Canada and everywhere else get no commercial mail.
+ */
+export function commercialCountryAllowed(country: string | null | undefined) {
+  return country === 'US'
+}
+
+/** Whether this message goes out with its commercial content (CTA, postal address, opt-out). */
+export function assessmentMailIsCommercial(input: Pick<AssessmentMailInput, 'kind' | 'country'>) {
+  return isCommercialAssessmentMail(input.kind) && commercialCountryAllowed(input.country)
+}
+
+/** The guard's message kind: the teaser without its CTA is 'teaser_basic'. */
+export function assessmentGuardKind(input: Pick<AssessmentMailInput, 'kind' | 'country'>) {
+  return input.kind === 'teaser' && !assessmentMailIsCommercial(input) ? 'teaser_basic' : input.kind
+}
+
+/**
  * D6: the teaser scores only the checks that were actually assessed ("X of
  * Y points on the N of 10 checks assessed"). A /100 total appears only when
  * every check was assessed (rubric.ts issues a score only then); otherwise
@@ -49,8 +74,8 @@ export function teaserScoreLine(report: NonNullable<AssessmentMailInput['report'
 
 export function renderAssessmentMail(input: AssessmentMailInput, footerOptions: AssessmentMailFooter) {
   const reminder = input.kind.startsWith('reminder_')
-  const commercial = isCommercialAssessmentMail(input.kind)
-  const subject = campaignSubject(assessmentCampaignId(input.kind), input.kind)
+  const commercial = assessmentMailIsCommercial(input)
+  const subject = campaignSubject(assessmentCampaignId(input.kind), assessmentGuardKind(input))
   const introduction = input.kind === 'consent'
     ? `You asked for two reminders to book your free ${ASSESSMENT}. Confirm below to receive them, two and five days after your scorecard email. No confirmation means no reminders.`
     : input.kind === 'plan'
@@ -63,7 +88,9 @@ export function renderAssessmentMail(input: AssessmentMailInput, footerOptions: 
   const primaryLabel = input.kind === 'consent' ? 'Confirm my two reminders' : input.kind === 'plan' ? 'View my action plan' : 'View my scorecard'
   const booking = commercial && input.calendarUrl
     ? `\n\nBook your free 30-minute ${ASSESSMENT}: ${input.calendarUrl}\nWe will review your goals, marketing, sales follow-up, and operations, then agree on the next priorities.` : ''
-  const notRequested = input.kind === 'teaser' ? '\n\nIf you did not request this scorecard, ignore this email, or use the link at the bottom to stop all email from Service Ghost.' : ''
+  const notRequested = input.kind !== 'teaser' ? '' : commercial
+    ? '\n\nIf you did not request this scorecard, ignore this email, or use the link at the bottom to stop all email from Service Ghost.'
+    : '\n\nIf you did not request this scorecard, ignore this email.'
   const report = input.kind === 'teaser' ? input.report : undefined
   const needsAttention = Boolean(report?.findings.length)
   const labels = report ? (needsAttention ? report.findings : report.strengths).slice(0, 3).map((f) => f.title) : []

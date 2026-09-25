@@ -129,6 +129,8 @@ export const CAMPAIGNS = {
     objectTag: 'outbox_id',
     kinds: {
       teaser: { subject: `Your ${SCORECARD} is ready`, commercial: true },
+      // C10: the same scorecard without the booking CTA, for a recipient not known to be in the US.
+      teaser_basic: { subject: `Your ${SCORECARD} is ready`, commercial: false },
       consent: { subject: 'Confirm your two assessment reminders', commercial: false },
       plan: { subject: 'Your reviewed 30-day action plan is ready', commercial: false },
     },

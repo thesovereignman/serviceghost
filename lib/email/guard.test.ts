@@ -17,10 +17,11 @@ const ORIGIN = 'https://serviceghost.ai'
 const POSTAL = '100 Example Street, Suite 1, Springfield, ST 00000'
 const envOf = (vars: Record<string, string> = {}) => vars as unknown as NodeJS.ProcessEnv
 
-function fakeStore(options: { consent?: boolean; suppressed?: Set<string>; reserve?: ReservationRefusal; fail?: boolean } = {}) {
-  const calls = { consent: [] as ConsentQuery[], suppressed: [] as { hash: string; ignoreUnsubscribe: boolean; marketing: boolean }[], reserve: [] as ReservationRequest[], complete: [] as [string, SendCompletion][] }
+function fakeStore(options: { consent?: boolean; country?: string | null; suppressed?: Set<string>; reserve?: ReservationRefusal; fail?: boolean } = {}) {
+  const calls = { consent: [] as ConsentQuery[], country: [] as ConsentQuery[], suppressed: [] as { hash: string; ignoreUnsubscribe: boolean; marketing: boolean }[], reserve: [] as ReservationRequest[], complete: [] as [string, SendCompletion][] }
   const store: GuardStore = {
     async hasConsent(query) { if (options.fail) throw new Error('db down'); calls.consent.push(query); return options.consent ?? true },
+    async recipientCountry(query) { calls.country.push(query); return options.country === undefined ? 'US' : options.country },
     async isSuppressed(hash, { ignoreUnsubscribe, marketing }) { calls.suppressed.push({ hash, ignoreUnsubscribe, marketing }); return options.suppressed?.has(hash) ?? false },
     async reserve(request) { calls.reserve.push(request); return options.reserve ? { ok: false, reason: options.reserve } : { ok: true, sendId: 'send-1' } },
     async complete(sendId, completion) { calls.complete.push([sendId, completion]) },
@@ -205,4 +206,24 @@ test('a database failure or an uncertain SES outcome is never reported as sent',
   const result = await sendGuardedEmail(confirmation(), deps(store, lost.client))
   assert.deepEqual(result, { ok: false, reason: 'ses_outcome_unknown', uncertain: true, retryable: false })
   assert.deepEqual(calls.complete, [['send-1', { status: 'uncertain', error: 'ses_outcome_unknown' }]])
+})
+
+test('C10: commercial mail needs the recipient recorded as being in the US; unknown or elsewhere is refused before SES', async () => {
+  for (const country of [null, 'CA', 'other']) {
+    const { store, calls } = fakeStore({ country })
+    const { client, sent } = fakeSes()
+    const result = await sendGuardedEmail(teaser(POSTAL), deps(store, client, envOf({ SG_SENDER_POSTAL_ADDRESS: POSTAL, SES_REPLY_TO: 'replies@simulator.amazonses.com' })))
+    assert.equal(result.ok ? 'sent' : result.reason, 'recipient_country_not_us', String(country))
+    assert.equal(sent.length, 0)
+    assert.equal(calls.reserve.length, 0, 'refused before a send is reserved')
+    assert.deepEqual(calls.country.map((q) => [q.consent, q.objectId]), [['assessment_case', OUTBOX_ID]])
+  }
+  // The same scorecard without its CTA is not commercial: no country needed.
+  const { store, calls } = fakeStore({ country: null })
+  const { client, sent } = fakeSes()
+  const basic = { ...teaser(null), kind: 'teaser_basic', text: `Hello,\n\nView my scorecard: ${ORIGIN}/assessment/result/token${emailFooter({ origin: ORIGIN }).text}`, html: undefined, optOutUrl: undefined }
+  const result = await sendGuardedEmail(basic, deps(store, client, envOf({ SES_REPLY_TO: 'replies@simulator.amazonses.com' })))
+  assert.equal(result.ok, true)
+  assert.equal(sent.length, 1)
+  assert.equal(calls.country.length, 0)
 })

@@ -135,6 +135,13 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
       await db`update assessment_cases set reminder_requested = true, reminder_confirmed_at = now() where id = ${caseId}`
       assert.equal(await store.hasConsent({ consent: 'assessment_case', recipient: 'owner@seven.example', objectId: outbox.id, doubleOptIn: true }), true)
       assert.equal(await store.hasConsent({ consent: 'assessment_case', recipient: 'other@seven.example', objectId: outbox.id, doubleOptIn: false }), false)
+      // C10: the country comes from the recipient's own case, and nothing else records one.
+      const countryOf = (consent: 'assessment_case' | 'lead_form', recipient: string, objectId: string) => store.recipientCountry({ consent, recipient, objectId, doubleOptIn: false })
+      assert.equal(await countryOf('assessment_case', 'owner@seven.example', outbox.id), null, 'unknown')
+      await db`update assessment_cases set country = 'US' where id = ${caseId}`
+      assert.equal(await countryOf('assessment_case', 'owner@seven.example', outbox.id), 'US')
+      assert.equal(await countryOf('assessment_case', 'other@seven.example', outbox.id), null, 'another recipient learns nothing')
+      assert.equal(await countryOf('lead_form', 'owner@six.example', lead.id), null, 'the legacy forms record no country')
 
       const [tenant] = await db`insert into tenants (slug, name) values (${`t${randomUUID().slice(0, 8)}`}, 'Synthetic') returning id`
       await db`insert into platform_users (id, name, email) values ('user_1', 'Member', 'member@eight.example')`

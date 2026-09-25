@@ -22,7 +22,8 @@ import { emailGuardStore } from './store'
  *  7. content          template subject, no shortened links, Privacy/Terms,
  *                      postal address and opt-out on commercial mail
  *  4. consent          by stream: staff allowlist, a request the recipient
- *                      made, or confirmed double opt-in
+ *                      made, or confirmed double opt-in; commercial mail also
+ *                      needs the recipient's country recorded as the US (C10)
  *  5. suppression      the app tables (bounces, complaints, stop-all
  *                      unsubscribes; marketing-only opt-outs on news)
  *  6. caps             brand 50/day, campaign budget, per recipient (a day
@@ -61,7 +62,7 @@ export type GuardRefusal =
   | 'not_guarded_campaign' | 'news_requires_double_opt_in' | 'unknown_message_kind' | 'invalid_object_id'
   | 'recipient_role_address' | 'recipient_disposable_domain' | 'recipient_no_mx' | 'recipient_mx_unverified'
   | 'subject_not_template' | 'shortened_link' | 'missing_privacy_terms' | 'postal_address_missing' | 'postal_address_not_in_body' | 'missing_opt_out'
-  | 'missing_reply_to' | 'no_consent' | 'suppressed'
+  | 'missing_reply_to' | 'no_consent' | 'recipient_country_not_us' | 'suppressed'
   | ReservationRefusal | 'guard_store_unavailable'
 
 export type GuardResult =
@@ -99,6 +100,11 @@ export type SendCompletion =
 
 export interface GuardStore {
   hasConsent(query: ConsentQuery): Promise<boolean>
+  /**
+   * C10: the country recorded with the recipient's own request ('US', 'CA',
+   * 'other'), or null when none was recorded. Asked for commercial mail only.
+   */
+  recipientCountry(query: ConsentQuery): Promise<string | null>
   /** marketing: the campaign is news (marketing-only opt-outs apply, R1). */
   isSuppressed(recipientHash: string, options: { ignoreUnsubscribe: boolean; marketing: boolean }): Promise<boolean>
   /** Atomically checks every cap and inserts a 'reserved' email_sends row. */
@@ -222,6 +228,13 @@ export async function sendGuardedEmail(message: GuardedMessage, deps: GuardDeps 
       : campaign.consent !== 'founder_path_a' &&
         await store.hasConsent({ consent: campaign.consent, recipient: to, objectId: message.objectId, doubleOptIn: campaign.doubleOptIn })
     if (!consented) return refuse('no_consent')
+    // C10: commercial mail only to a recipient recorded as being in the US.
+    // Unknown means no commercial mail; Canada, the UK and the EU need
+    // elements (CASL, PECR, GDPR Art. 21) the templates do not carry.
+    if (kind.commercial && campaign.consent !== 'staff_allowlist' && campaign.consent !== 'founder_path_a') {
+      const country = await store.recipientCountry({ consent: campaign.consent, recipient: to, objectId: message.objectId, doubleOptIn: campaign.doubleOptIn })
+      if (country !== 'US') return refuse('recipient_country_not_us')
+    }
 
     // 5. Suppression (U6-U8).
     const hash = recipientHash(to)

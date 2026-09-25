@@ -147,7 +147,8 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
     // P16: the reviewed plan is an explicit operator release; the case status
     // (for example 'review' after a later hold) does not block it.
     const blocked = current.suppressedAt || suppression.length || expired || (intent.kind !== 'plan' && current.status !== 'ready') ||
-      (reminder && (process.env.SG_ASSESSMENT_REMINDERS_ENABLED !== 'true' || !current.reminderConfirmedAt || reminderStopped.length || !current.ghlContactId || !current.ghlLocationId)) ||
+      // C10: reminders are commercial, so only for a business recorded as being in the US.
+      (reminder && (process.env.SG_ASSESSMENT_REMINDERS_ENABLED !== 'true' || !current.reminderConfirmedAt || reminderStopped.length || !current.ghlContactId || !current.ghlLocationId || current.country !== 'US')) ||
       (intent.kind === 'consent' && (current.reminderConfirmedAt || reminderStopped.length || !current.reminderRequested))
     if (blocked || process.env.SG_ASSESSMENT_EMAIL_ENABLED !== 'true') {
       await tx.update(assessmentOutbox).set({ state: 'cancelled', leaseToken: null, leaseExpiresAt: null, errorCode: 'eligibility_changed' }).where(eq(assessmentOutbox.id, intent.id))
@@ -165,7 +166,7 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
       outcome = await send({ outboxId: intent.id, caseId: current.id, kind: intent.kind as AssessmentMailInput['kind'],
         email: current.email, ...assessmentLinks(current.id), calendarUrl,
         report: current.publicResult as WebsiteAssessment | undefined,
-        reminderConsent: Boolean(current.reminderConfirmedAt) })
+        reminderConsent: Boolean(current.reminderConfirmedAt), country: current.country })
     } catch {
       // Uncertain only if the send reached the provider boundary (P15).
       outcome = await providerAttempted(tx, intent.id)

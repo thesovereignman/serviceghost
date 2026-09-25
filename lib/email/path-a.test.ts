@@ -24,6 +24,7 @@ function fakeStore(options: { suppressed?: boolean; reserve?: ReservationRefusal
   const calls = { consent: 0, reserve: [] as ReservationRequest[], complete: [] as [string, SendCompletion][] }
   const store: GuardStore = {
     async hasConsent() { calls.consent++; return false },
+    async recipientCountry() { calls.consent++; return null },
     async isSuppressed() { return options.suppressed ?? false },
     async reserve(request) { calls.reserve.push(request); return options.reserve ? { ok: false, reason: options.reserve } : { ok: true, sendId: 'send-path-a' } },
     async complete(sendId, completion) { calls.complete.push([sendId, completion]) },

@@ -54,7 +54,7 @@ test('with the postal address and a stop-all link, the confirmation carries one 
 test('the guard refuses the CTA version without the postal address; the transactional version still sends', async () => {
   const sent: string[] = []
   const client: SesSender = { async send() { sent.push('x'); return { MessageId: `synthetic-${sent.length}` } } }
-  const store: GuardStore = { hasConsent: async () => true, isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
+  const store: GuardStore = { hasConsent: async () => true, recipientCountry: async () => 'US', isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
   const deps = (env: NodeJS.ProcessEnv): GuardDeps => ({ env, store, resolveMx: async () => true, transport: (message) => sendEmail(message, { client, env }) })
   const withCta = generateScorecardConfirmationEmail({ origin: ORIGIN, cta: CTA })
   const message = { campaignId: 'sg-lead-confirmation' as const, to: SIMULATOR, objectId: LEAD_ID, kind: withCta.kind, subject: withCta.subject, text: withCta.text, html: withCta.html, optOutUrl: withCta.optOutUrl }
@@ -73,15 +73,17 @@ test('the confirmation carries the CTA only when the postal address, the opt-out
   process.env.NEXT_PUBLIC_APP_URL = 'https://serviceghost.ai'
   const { confirmationCta } = await import('@/lib/leads/notify')
   const full = envOf({ NEXT_PUBLIC_APP_URL: ORIGIN, SG_SENDER_POSTAL_ADDRESS: POSTAL, SG_EMAIL_LINK_SECRET: 'synthetic-link-secret-0123456789abcdef' })
-  const cta = confirmationCta(SIMULATOR, full)
+  assert.equal(confirmationCta(SIMULATOR, full), null, 'C10: no recorded country (the legacy forms ask none), no CTA')
+  assert.equal(confirmationCta(SIMULATOR, full, 'CA'), null, 'C10: only a US recipient gets commercial content')
+  const cta = confirmationCta(SIMULATOR, full, 'US')
   assert.ok(cta)
   assert.equal(cta.postalAddress, POSTAL)
   assert.equal(cta.launchCallUrl, `${ORIGIN}/book`)
   assert.match(cta.optOutUrl, /^https:\/\/serviceghost\.ai\/email\/unsubscribe\/[a-f0-9]{64}\.[A-Za-z0-9_-]{43}$/)
-  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, SG_SENDER_POSTAL_ADDRESS: '' })), null, 'no postal address: no CTA')
-  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, SG_EMAIL_LINK_SECRET: '' })), null, 'no opt-out link: no CTA')
-  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, NEXT_PUBLIC_LAUNCH_CALL_URL: 'http://example.com/book' })), null, 'no plain-http booking link')
-  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, NEXT_PUBLIC_LAUNCH_CALL_URL: 'https://api.leadconnectorhq.com/widget/booking/x' }))?.launchCallUrl, 'https://api.leadconnectorhq.com/widget/booking/x')
+  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, SG_SENDER_POSTAL_ADDRESS: '' }), 'US'), null, 'no postal address: no CTA')
+  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, SG_EMAIL_LINK_SECRET: '' }), 'US'), null, 'no opt-out link: no CTA')
+  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, NEXT_PUBLIC_LAUNCH_CALL_URL: 'http://example.com/book' }), 'US'), null, 'no plain-http booking link')
+  assert.equal(confirmationCta(SIMULATOR, envOf({ ...full, NEXT_PUBLIC_LAUNCH_CALL_URL: 'https://api.leadconnectorhq.com/widget/booking/x' }), 'US')?.launchCallUrl, 'https://api.leadconnectorhq.com/widget/booking/x')
 })
 
 test('the staff alert keeps the lead details and gets a one-line subject', () => {
