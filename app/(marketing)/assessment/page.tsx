@@ -116,7 +116,9 @@ function DurableAssessmentPage() {
         </p>
       </section>
       <FaqSection items={GROWTH_ASSESSMENT_FAQS} heading="Before you start" />
-      <FooterSite />
+      {/* The default tagline promises a human-reviewed report within a day; the
+          durable scorecard is automatic and the reviewed plan follows the call. */}
+      <FooterSite tagline={`Automatic ${SCORECARD}. Reviewed plan after your ${ASSESSMENT}.`} />
     </div>
   )
 }

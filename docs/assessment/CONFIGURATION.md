@@ -45,6 +45,21 @@ AWS sender credentials must come from a restricted runtime identity. The develop
 
 Mail goes through the shared single-attempt SES client in `lib/email/ses.ts`; stream identities live in `lib/email/streams.ts`. The contract is fixed to us-west-2, tenant `service-ghost`, transactional stream `sg-tx` / `tx.serviceghostmail.com`, promotional reminder stream `sg-news` / `news.serviceghostmail.com`, with `campaign_id=sg-business-leak-v1`, brand, stream, case, outbox, and message-kind tags. No GHL email-sending API exists in this workflow. The CRM job uses the strict email-only upsert in `lib/ghl/client.ts` (no tags, names or phones). Main's other senders (internal lead alert, legacy owner confirmation, Path A) are unchanged in this branch.
 
+## Before switching the intake on: stale public promises (P20)
+
+With the intake on, the scorecard is sent automatically; a person reviews only exceptions and the 30-day plan. The pages below still promise a human-reviewed scan, a ranked fix list or a report "back within a day" whatever the switches say. Rewrite them (with the founder's approval of the copy) before `SG_ASSESSMENT_INTAKE_ENABLED` goes on. Legacy-only copy (main's `/assessment` page, `AssessmentForm`, the legacy hero form) disappears automatically when the intake is ready and is not listed.
+
+| Where | Text |
+|---|---|
+| `components/marketing/footer.tsx:48` | `FooterSite` default tagline "Automated, human-reviewed, back within a day." (every page using the default; the durable `/assessment` page already passes its own) |
+| `lib/seo/jsonld.ts:154` | `FLAGSHIP_OFFERS` scorecard description "Free human-reviewed scan … back within a day" (JSON-LD on `/` and `/pricing`) |
+| `lib/seo/faqs.ts:17` | `PRICING_FAQS` "A human-reviewed scan … back within a day" |
+| `lib/seo/pseo/markets.ts:401` | Market FAQ "(human-reviewed, back within a day)" on all `/markets/*` pages |
+| `app/(marketing)/pricing/page.tsx:111,115,402` | "read by a person, back within a day", "Human review", "Ranked fix list", "Free, back within a day" |
+| `app/(marketing)/how-it-works/page.tsx:27` | "We map site and phone gaps" |
+| `components/marketing/vsl-player.tsx:196` | "Free · within a day · nothing to cancel" |
+| `lib/og/outward-og-card.tsx:150`, `public/brand/og-card.svg:25` | "back within a day" on the OG card |
+
 ## External connections still need a real acceptance test
 
 1. Apply migrations 0001–0003 with `docs/db/PRODUCTION-MIGRATION-RUNBOOK.md` (backup, read-only pre-flight, rehearsal on a schema-only restore, baseline row, guarded apply). Never `db:push` production.
