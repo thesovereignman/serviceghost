@@ -1,0 +1,35 @@
+-- Roll back migrations 0001-0003 (operator identity, business assessment,
+-- RLS lockdown) and their ledger rows. Leaves every pre-existing table and
+-- row untouched, and keeps the 0000 baseline ledger row.
+--
+-- DESTRUCTIVE for the 13 new tables: any operator accounts, assessment cases,
+-- plans and outbox rows are deleted. Take a backup first (runbook step 1) and
+-- only run this if 0001-0003 must be removed. No CASCADE: if anything
+-- unexpected depends on these tables the transaction fails and nothing changes.
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '60s';
+-- Reverse foreign-key order: children first.
+DROP TABLE IF EXISTS public.assessment_events;
+DROP TABLE IF EXISTS public.assessment_jobs;
+DROP TABLE IF EXISTS public.assessment_outbox;
+DROP TABLE IF EXISTS public.assessment_plans;
+DROP TABLE IF EXISTS public.assessment_cases;
+DROP TABLE IF EXISTS public.platform_mfa_grants;
+DROP TABLE IF EXISTS public.tenant_memberships;
+DROP TABLE IF EXISTS public.platform_two_factors;
+DROP TABLE IF EXISTS public.platform_sessions;
+DROP TABLE IF EXISTS public.platform_accounts;
+DROP TABLE IF EXISTS public.platform_verifications;
+DROP TABLE IF EXISTS public.platform_rate_limits;
+DROP TABLE IF EXISTS public.platform_users;
+DELETE FROM drizzle.__drizzle_migrations WHERE created_at > 1788417910130;
+COMMIT;
+
+-- 0003 also revoked the DEFAULT privileges that granted anon/authenticated
+-- access to future public tables. Rolling back does NOT restore them, on
+-- purpose: re-granting would expose every new table through the Data API.
+-- Only if the founder explicitly wants the pre-0003 defaults back, run as the
+-- same role that ran the migration (postgres):
+--   ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;
+--   ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated;

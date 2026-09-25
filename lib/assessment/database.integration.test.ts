@@ -2,8 +2,7 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { test } from 'node:test'
 import postgres from 'postgres'
-import { drizzle } from 'drizzle-orm/postgres-js'
-import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { applyMigrations } from '../../db/migrate-guard'
 import type { AssessmentEvidence } from './types'
 
 // Explicit disposable Unix-socket opt-in. Never load .env or a deployed DB URL.
@@ -18,7 +17,8 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
   let closeApp: (() => Promise<void>) | undefined
   const originalFetch = globalThis.fetch
   try {
-    await migrate(drizzle(db), { migrationsFolder: './db/migrations' })
+    // Same guarded runner and chain (0000 baseline + 0001-0003) as production.
+    await applyMigrations(db)
     process.env.DATABASE_URL = `postgres:///${databaseName}`
     process.env.PGHOST = socket
     process.env.PGPORT = '55439'
@@ -61,6 +61,10 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.notEqual(a.resultUrl.split('/').at(-1), access.assessmentToken(a.id,'result'))
       assert.equal((await db`select * from assessment_cases`).length, 1)
       assert.equal((await db`select * from leads`).length, 1)
+      // B6: the lead lands where /ops/triage and the internal alert expect it,
+      // and only the call that created the case returns it (one alert, no replays).
+      assert.equal((await db`select source from leads`)[0].source, 'assessment')
+      assert.equal([a, b].filter((result) => result.lead).length, 1)
       assert.deepEqual((await db`select kind from assessment_jobs order by kind`).map((r) => r.kind), ['collect','crm'])
       await assert.rejects(repo.createAssessment({ ...input, requestKey: randomUUID(), website: String(input.website).replace('https://','http://www.') }), /private result link/)
       await assert.rejects(repo.createAssessment({ ...input, email: 'other@example.test' }), /already used/)
@@ -238,7 +242,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       await db`update assessment_outbox set attempted_at=now()-interval '2 days'`
       for (let i=0;i<10;i++) {
         const row=await repo.createAssessment(intake())
-        for (const kind of ['teaser','consent','reminder_2','reminder_5','plan'].slice(0,i===9?4:5)) await db`insert into assessment_outbox(case_id,kind,state,attempts,attempted_at,accepted_at,provider_message_id) values(${row.id},${kind},'accepted',1,now(),now(),${randomUUID()})`
+        for (const kind of ['teaser','consent','reminder_2','reminder_5','plan'].slice(0,i===9?4:5)) await db`insert into assessment_outbox(case_id,kind,plan_version,state,attempts,attempted_at,accepted_at,provider_message_id) values(${row.id},${kind},${kind === 'plan' ? 1 : null},'accepted',1,now(),now(),${randomUUID()})`
       }
       await isolate()
       await ready(); await ready()
@@ -267,6 +271,15 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.ok((await db`select suppressed_at from assessment_cases where id=${row.id}`)[0].suppressed_at)
       delete process.env.SG_OPERATOR_TENANT_ID
       await assert.rejects(repo.operatorAssessmentAction({caseId:row.id,action:'approve_result',note:'untrusted caller'}),/operator access is not configured/)
+    })
+
+    await suite.test('a revised plan gets its own email intent; a repeated release does not (B4)', async () => {
+      const { OUTBOX_PLAN_CONFLICT } = repo
+      const { assessmentOutbox } = await import('@/db/schema')
+      const row = await repo.createAssessment(intake())
+      const release = (planVersion: number) => platformDb().insert(assessmentOutbox).values({ caseId: row.id, kind: 'plan', planVersion }).onConflictDoNothing(OUTBOX_PLAN_CONFLICT)
+      await release(1); await release(1); await release(2)
+      assert.deepEqual((await db`select plan_version from assessment_outbox where case_id=${row.id} and kind='plan' order by plan_version`).map((r) => r.plan_version), [1, 2])
     })
 
     await suite.test('invalid money, consent, leases and plan effort are rejected', async () => {

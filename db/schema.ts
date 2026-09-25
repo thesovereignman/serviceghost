@@ -256,6 +256,8 @@ export type NewAccountSignal = typeof accountSignals.$inferInsert
 export type WebhookDelivery = typeof webhookDeliveries.$inferSelect
 
 // Private platform identity is separate from the legacy shared staff password.
+// Every private-platform and assessment table has RLS enabled with no policies
+// (migration 0003): Supabase's anon/authenticated roles can never read them.
 // Better Auth adapter maps these exports explicitly; no public self-signup.
 export const platformUsers = pgTable('platform_users', {
   id: text('id').primaryKey(),
@@ -266,7 +268,7 @@ export const platformUsers = pgTable('platform_users', {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false),
-})
+}).enableRLS()
 
 export const platformSessions = pgTable('platform_sessions', {
   id: text('id').primaryKey(),
@@ -277,7 +279,7 @@ export const platformSessions = pgTable('platform_sessions', {
   ipAddress: text('ip_address'),
   userAgent: text('user_agent'),
   userId: text('user_id').notNull().references(() => platformUsers.id, { onDelete: 'cascade' }),
-}, (table) => [index('platform_sessions_user_idx').on(table.userId)])
+}, (table) => [index('platform_sessions_user_idx').on(table.userId)]).enableRLS()
 
 export const platformAccounts = pgTable('platform_accounts', {
   id: text('id').primaryKey(),
@@ -293,7 +295,7 @@ export const platformAccounts = pgTable('platform_accounts', {
   password: text('password'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [index('platform_accounts_user_idx').on(table.userId), unique('platform_accounts_provider_key').on(table.providerId, table.accountId)])
+}, (table) => [index('platform_accounts_user_idx').on(table.userId), unique('platform_accounts_provider_key').on(table.providerId, table.accountId)]).enableRLS()
 
 export const platformVerifications = pgTable('platform_verifications', {
   id: text('id').primaryKey(),
@@ -302,7 +304,7 @@ export const platformVerifications = pgTable('platform_verifications', {
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [index('platform_verifications_identifier_idx').on(table.identifier)])
+}, (table) => [index('platform_verifications_identifier_idx').on(table.identifier)]).enableRLS()
 
 export const platformTwoFactors = pgTable('platform_two_factors', {
   id: text('id').primaryKey(),
@@ -312,14 +314,14 @@ export const platformTwoFactors = pgTable('platform_two_factors', {
   verified: boolean('verified').notNull().default(true),
   failedVerificationCount: integer('failed_verification_count').notNull().default(0),
   lockedUntil: timestamp('locked_until', { withTimezone: true }),
-})
+}).enableRLS()
 
 export const platformRateLimits = pgTable('platform_rate_limits', {
   id: text('id').primaryKey(),
   key: text('key').notNull().unique(),
   count: integer('count').notNull(),
   lastRequest: bigint('last_request', { mode: 'number' }).notNull(),
-})
+}).enableRLS()
 
 // A configured authenticator is not session assurance. Grants expire and are
 // destroyed when either the session or enrolled factor is removed/replaced.
@@ -329,7 +331,7 @@ export const platformMfaGrants = pgTable('platform_mfa_grants', {
   factorId: text('factor_id').notNull().references(() => platformTwoFactors.id, { onDelete: 'cascade' }),
   verifiedAt: timestamp('verified_at', { withTimezone: true }).notNull().defaultNow(),
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-}, (table) => [index('platform_mfa_grants_user_idx').on(table.userId)])
+}, (table) => [index('platform_mfa_grants_user_idx').on(table.userId)]).enableRLS()
 
 export const tenantMemberships = pgTable('tenant_memberships', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -342,7 +344,7 @@ export const tenantMemberships = pgTable('tenant_memberships', {
   unique('tenant_memberships_tenant_user_key').on(table.tenantId, table.userId),
   index('tenant_memberships_user_idx').on(table.userId),
   check('tenant_memberships_role_check', sql`${table.role} in ('owner', 'member', 'sg_operator')`),
-])
+]).enableRLS()
 
 export type PlatformUser = typeof platformUsers.$inferSelect
 export type TenantMembership = typeof tenantMemberships.$inferSelect
@@ -406,7 +408,7 @@ export const assessmentCases = pgTable('assessment_cases', {
   check('assessment_cases_stage_check', sql`${t.stage} in ('requested','teaser_ready','booked','attended','qualified','assessment_complete','plan_released','proposal','won','delivered','retained','lost','not_fit')`),
   check('assessment_cases_cost_check', sql`${t.costCents} >= 0 and ${t.operatorMinutes} >= 0 and ${t.cashCollectedCents} >= 0 and ${t.fulfillmentCostCents} >= 0 and ${t.acquisitionCostCents} >= 0`),
   check('assessment_cases_consent_check', sql`${t.reminderConfirmedAt} is null or ${t.reminderRequested} = true`),
-])
+]).enableRLS()
 
 export const assessmentJobs = pgTable('assessment_jobs', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -427,7 +429,7 @@ export const assessmentJobs = pgTable('assessment_jobs', {
   check('assessment_jobs_state_check', sql`${t.state} in ('queued','running','succeeded','failed','uncertain')`),
   check('assessment_jobs_attempts_check', sql`${t.attempts} between 0 and 3`),
   check('assessment_jobs_lease_check', sql`(${t.state} = 'running' and ${t.leaseToken} is not null and ${t.leaseExpiresAt} is not null) or (${t.state} <> 'running' and ${t.leaseToken} is null and ${t.leaseExpiresAt} is null)`),
-])
+]).enableRLS()
 
 export const assessmentOutbox = pgTable('assessment_outbox', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -457,7 +459,7 @@ export const assessmentOutbox = pgTable('assessment_outbox', {
   check('assessment_outbox_state_check', sql`${t.state} in ('queued','sending','accepted','delivered','failed','uncertain','cancelled')`),
   check('assessment_outbox_attempts_check', sql`${t.attempts} between 0 and 3`),
   check('assessment_outbox_lease_check', sql`(${t.state} = 'sending' and ${t.leaseToken} is not null and ${t.leaseExpiresAt} is not null) or (${t.state} <> 'sending' and ${t.leaseToken} is null and ${t.leaseExpiresAt} is null)`),
-])
+]).enableRLS()
 
 export const assessmentEvents = pgTable('assessment_events', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -474,7 +476,7 @@ export const assessmentEvents = pgTable('assessment_events', {
   unique('assessment_events_provider_key').on(t.provider, t.providerEventId),
   index('assessment_events_case_idx').on(t.caseId, t.receivedAt),
   check('assessment_events_status_check', sql`${t.status} in ('processed','review','ignored')`),
-])
+]).enableRLS()
 
 export const assessmentPlans = pgTable('assessment_plans', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -489,7 +491,7 @@ export const assessmentPlans = pgTable('assessment_plans', {
   unique('assessment_plans_case_version_key').on(t.caseId, t.version),
   check('assessment_plans_version_check', sql`${t.version} > 0`),
   check('assessment_plans_release_check', sql`${t.releasedAt} is null or ${t.reviewedBy} is not null`),
-])
+]).enableRLS()
 
 export type AssessmentCase = typeof assessmentCases.$inferSelect
 export type AssessmentOutbox = typeof assessmentOutbox.$inferSelect

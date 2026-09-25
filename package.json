@@ -15,6 +15,8 @@
     "test:assessment": "node --conditions=react-server --import tsx --test lib/assessment/abuse.test.ts lib/assessment/collector.test.ts lib/assessment/evidence.test.ts lib/assessment/rubric.test.ts lib/assessment/render.test.ts lib/assessment/mail.test.ts lib/assessment/events.test.ts lib/assessment/crm.test.ts lib/assessment/event-drain.test.ts",
     "test:assessment:integration": "node --conditions=react-server --import tsx --test lib/assessment/database.integration.test.ts",
     "test:assessment:ui": "node --import tsx scripts/assessment-ui-smoke.ts",
+    "test:platform:integration": "node --conditions=react-server --import tsx --test lib/platform/database.integration.test.ts",
+    "db:migrate:guarded": "node --import tsx scripts/db-migrate.ts",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:migrate": "drizzle-kit migrate"
