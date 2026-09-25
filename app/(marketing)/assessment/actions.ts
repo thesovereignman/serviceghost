@@ -261,9 +261,15 @@ export async function submitScorecardIntake(prev: AssessmentState, formData: For
       console.error('[assessment-intake] lead alert failed', err)
     }
     try {
+      // Keep main's server-side surface values ('assessment' for /assessment
+      // and the homepage #scan form, 'hero' for the hero) so existing PostHog
+      // insights filtered on them keep counting (D1: machine keys stay). The
+      // finer form placement goes in its own property.
+      const formSurface = String(formData.get('surface') || 'page')
       await captureServerEvent(result.email, 'assessment_submitted', {
         website: new URL(result.website).hostname,
-        surface: String(formData.get('surface') || 'assessment'),
+        surface: formSurface === 'hero' ? 'hero' : 'assessment',
+        form_surface: formSurface,
         intake: 'durable',
         offer: OFFER.scorecard.analyticsOffer,
       })
