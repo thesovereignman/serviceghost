@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { GhostMark } from './ghost-mark'
 import { OFFER } from '@/lib/commerce/offer'
 
-export { ASSESSMENT_FAQS } from '@/lib/seo/faqs'
+export { GROWTH_ASSESSMENT_FAQS } from '@/lib/seo/faqs'
 
 export const ASSESSMENT_PILLARS = [
   ['Offer & conversion', 'Can the right customer understand your offer and take the next step?'],

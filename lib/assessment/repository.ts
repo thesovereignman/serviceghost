@@ -2,7 +2,7 @@ import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { and, desc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox, assessmentPlans, leads } from '@/db/schema'
+import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox, assessmentPlans, leads, type Lead } from '@/db/schema'
 import { platformDb } from '@/lib/platform/database'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { OFFER } from '@/lib/commerce/offer'
@@ -49,13 +49,13 @@ export async function createAssessment(input: unknown) {
   const previewTokenHash = tokenHash(assessmentToken(id, 'preview'))!
   const consentTokenHash = tokenHash(assessmentToken(id, 'consent'))!
   const unsubscribeTokenHash = tokenHash(assessmentToken(id, 'unsubscribe'))!
-  const row = await platformDb().transaction(async (tx) => {
+  const { row, lead } = await platformDb().transaction(async (tx): Promise<{ row: typeof assessmentCases.$inferSelect; lead: Lead | null }> => {
     // The global lock makes all domain/recipient/global budget checks atomic.
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('assessment-intake-v1', 0))`)
     const [existing] = await tx.select().from(assessmentCases).where(eq(assessmentCases.requestKey, data.requestKey)).limit(1)
     if (existing) {
       if (existing.email !== data.email || existing.websiteUrl !== data.website) throw new Error('Request already used')
-      return existing
+      return { row: existing, lead: null }
     }
     const [duplicate] = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(
       eq(assessmentCases.email, data.email), sql`regexp_replace(${assessmentCases.websiteUrl}, '^https?://(www[.])?', '') = ${domain}`,
@@ -71,7 +71,7 @@ export async function createAssessment(input: unknown) {
       .where(and(eq(assessmentCases.email, data.email), sql`${assessmentCases.createdAt} > now() - interval '1 day'`))
     if (count >= 3) throw new Error('Please use your existing result or try again tomorrow')
     const [lead] = await tx.insert(leads).values({ name: data.name, email: data.email, websiteUrl: data.website,
-      businessName: data.businessName || null, source: 'assessment', notes: `${OFFER.scorecard.publicName} request` }).returning({ id: leads.id })
+      businessName: data.businessName || null, source: 'assessment', notes: `${OFFER.scorecard.publicName} request` }).returning()
     const [created] = await tx.insert(assessmentCases).values({ id, requestKey: data.requestKey, leadId: lead.id,
       email: data.email, name: data.name, businessName: data.businessName || null, websiteUrl: data.website,
       resultTokenHash, previewTokenHash, consentTokenHash, unsubscribeTokenHash, tokenExpiresAt: sql`now() + interval '90 days'`,
@@ -79,9 +79,11 @@ export async function createAssessment(input: unknown) {
     await tx.insert(assessmentJobs).values([{ caseId: id }, { caseId: id, kind: 'crm' }])
     await tx.insert(assessmentEvents).values({ caseId: id, provider: 'app', providerEventId: `intake:${data.requestKey}`,
       type: 'requested', occurredAt: time, details: { reminderRequested: data.reminderConsent, consentVersion: created.consentVersion } })
-    return created
+    return { row: created, lead }
   })
-  return { id: row.id, email: row.email, website: row.websiteUrl, resultUrl: assessmentLinks(row.id).previewUrl }
+  // `lead` is set only when this call created the case, so a replayed request
+  // never alerts twice. Callers notify after the transaction has committed.
+  return { id: row.id, email: row.email, website: row.websiteUrl, resultUrl: assessmentLinks(row.id).previewUrl, lead }
 }
 
 export async function getAssessmentByToken(token: string) {

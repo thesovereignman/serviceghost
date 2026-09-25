@@ -3,12 +3,29 @@
 import { useActionState, useEffect, useRef, useState, type FormEvent } from 'react'
 import { submitHeroAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { AssessmentIntakeForm } from '@/components/assessment/intake-form'
 import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
 
+/**
+ * Hero capture. While the durable intake is not ready this is main's two-step
+ * URL → email form on the legacy action; once it is ready the hero renders the
+ * durable scorecard intake instead (B5 gates at the page, never in the action).
+ */
+export function HeroScanForm({
+  intakeReady = false,
+  remindersEnabled = false,
+}: {
+  intakeReady?: boolean
+  remindersEnabled?: boolean
+}) {
+  if (intakeReady) return <AssessmentIntakeForm surface="hero" remindersEnabled={remindersEnabled} />
+  return <LegacyHeroScanForm />
+}
+
 /** Hero capture — two-step URL → email (Aug Landing Page). */
-export function HeroScanForm() {
+function LegacyHeroScanForm() {
   const [step, setStep] = useState<'url' | 'email'>('url')
   const [domain, setDomain] = useState('')
   const [clientErr, setClientErr] = useState('')

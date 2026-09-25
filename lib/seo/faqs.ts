@@ -1,5 +1,10 @@
 /** Shared FAQ copy for on-page AEO + FAQPage JSON-LD. */
 
+import { OFFER } from '@/lib/commerce/offer'
+
+const SCORECARD = OFFER.scorecard.publicName
+const ASSESSMENT = OFFER.scorecard.explanatoryName
+
 export const PRICING_FAQS = [
   {
     question: 'What is Job Capture Launch?',
@@ -39,6 +44,20 @@ export const ASSESSMENT_FAQS = [
     answer:
       'The scan runs, Jason reads the results and cuts anything that is not true, and the signed report lands in your inbox within a day. You can book a Launch Call only if you want the fix.',
   },
+] as const
+
+/**
+ * FAQs for the durable scorecard funnel (1ae2369): the automatic scorecard,
+ * then the free 30-minute Growth Assessment. Shown only once intake is ready;
+ * ASSESSMENT_FAQS above describe the live reviewed-by-hand flow.
+ */
+export const GROWTH_ASSESSMENT_FAQS = [
+  { question: `What does the free ${SCORECARD} include?`, answer: 'A private website snapshot with up to three supported observations, strengths, and the evidence behind them. When all ten checks are available, it includes a public website score out of 100. Higher is stronger.' },
+  { question: 'Does the score tell me how my whole business is performing?', answer: `No. Public pages cannot tell us your revenue, lead quality, response times, or how your team works. The free ${ASSESSMENT} adds your answers before we recommend priorities.` },
+  { question: 'What if you cannot check part of my website?', answer: 'We show what we could establish and mark the rest as unknown. We withhold the total score when a check is missing. A blocked or inaccessible page is not proof that your business has a problem.' },
+  { question: `What happens on the ${ASSESSMENT}?`, answer: 'In a free 30-minute conversation, we review your goals, acquisition, sales follow-up, capacity, and repeat business. You receive a reviewed 30-day action plan with up to three priorities. There is no purchase required.' },
+  { question: 'Will you sell me a service?', answer: 'If we find implementation work that fits, we can propose it separately, with a defined scope and price. You can also take the plan and act on it yourself.' },
+  { question: 'Will I receive follow-up emails?', answer: 'We email your requested scorecard and the logistics for your assessment.' },
 ] as const
 
 export const HOW_IT_WORKS_FAQS = [
