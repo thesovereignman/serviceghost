@@ -45,13 +45,18 @@ test('network, bad JSON and oversized verification response fail closed with no 
 })
 
 test('production intake needs explicit enablement and complete transactional dependencies', () => {
-  const ready:NodeJS.ProcessEnv={...env,SG_ASSESSMENT_INTAKE_ENABLED:'true',SG_ASSESSMENT_EMAIL_ENABLED:'true',ASSESSMENT_CALENDAR_VERIFIED:'true',ASSESSMENT_CALENDAR_URL:'https://api.leadconnectorhq.com/widget/booking/test',
+  const ready:NodeJS.ProcessEnv={...env,SG_ASSESSMENT_INTAKE_ENABLED:'true',SG_ASSESSMENT_EMAIL_ENABLED:'true',ASSESSMENT_CALENDAR_VERIFIED:'true',ASSESSMENT_CALENDAR_URL:'https://api.leadconnectorhq.com/widget/booking/test',SG_ASSESSMENT_GHL_CALENDAR_ID:'test',
     SG_ASSESSMENT_TOKEN_SECRET:'x'.repeat(32),NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY:'synthetic-site',DATABASE_URL:'postgres:///synthetic',
     SG_ASSESSMENT_SES_QUEUE_URL:'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events',SG_ASSESSMENT_SES_DLQ_URL:'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events-dlq'}
   assert.equal(isAssessmentIntakeReady(ready),true)
-  for (const key of ['SG_ASSESSMENT_INTAKE_ENABLED','SG_ASSESSMENT_EMAIL_ENABLED','ASSESSMENT_CALENDAR_URL','ASSESSMENT_CALENDAR_VERIFIED','SG_ASSESSMENT_TOKEN_SECRET','NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY','SG_ASSESSMENT_TURNSTILE_SECRET_KEY','DATABASE_URL','SG_ASSESSMENT_SES_QUEUE_URL','SG_ASSESSMENT_SES_DLQ_URL']) {
+  for (const key of ['SG_ASSESSMENT_INTAKE_ENABLED','SG_ASSESSMENT_EMAIL_ENABLED','ASSESSMENT_CALENDAR_URL','ASSESSMENT_CALENDAR_VERIFIED','SG_ASSESSMENT_GHL_CALENDAR_ID','SG_ASSESSMENT_TOKEN_SECRET','NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY','SG_ASSESSMENT_TURNSTILE_SECRET_KEY','DATABASE_URL','SG_ASSESSMENT_SES_QUEUE_URL','SG_ASSESSMENT_SES_DLQ_URL']) {
     assert.equal(isAssessmentIntakeReady({...ready,[key]:''}),false,key)
   }
+  // D4: the Launch Call calendar never opens the intake, on either allowed host.
+  for (const host of ['api.leadconnectorhq.com','link.serviceghost.co']) {
+    assert.equal(isAssessmentIntakeReady({...ready,ASSESSMENT_CALENDAR_URL:`https://${host}/widget/booking/eoNaOAb4piFQtpRhoXsi`,SG_ASSESSMENT_GHL_CALENDAR_ID:'eoNaOAb4piFQtpRhoXsi'}),false,host)
+  }
+  assert.equal(isAssessmentIntakeReady({...ready,SG_ASSESSMENT_GHL_CALENDAR_ID:'another-calendar'}),false)
   assert.equal(isAssessmentIntakeReady({NODE_ENV:'development'}),false)
   assert.equal(isAssessmentIntakeReady({NODE_ENV:'development',SG_ASSESSMENT_INTAKE_ENABLED:'true'}),true)
   assert.equal(isLocalAssessmentChallengeBypass({...env,SG_ASSESSMENT_PUBLIC_ORIGIN:'http://localhost:3000',SG_ASSESSMENT_TURNSTILE_SECRET_KEY:''}),false)
