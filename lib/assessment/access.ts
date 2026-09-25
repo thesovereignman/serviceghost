@@ -1,6 +1,7 @@
 import 'server-only'
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { withTenant } from '@/lib/platform/access'
+import { replyMailboxConfigured } from '@/lib/email/footer'
 
 export function assessmentToken(caseId: string, purpose: 'result' | 'preview' | 'consent' | 'unsubscribe') {
   const secret = process.env.SG_ASSESSMENT_TOKEN_SECRET
@@ -52,4 +53,13 @@ export async function withAssessmentOperator<T>(work: Parameters<typeof withTena
 export function isSameOriginAssessmentPost(request: Request) {
   const origin = request.headers.get('origin')
   return Boolean(origin && origin === assessmentOrigin())
+}
+
+/**
+ * A reply stops reminders only when replies reach a mailbox (SES_REPLY_TO)
+ * and the signed receipt bridge is configured (CONFIGURATION.md step 6).
+ * Until then, copy says reminders stop when the owner books or unsubscribes.
+ */
+export function remindersStopOnReply(env: NodeJS.ProcessEnv = process.env) {
+  return replyMailboxConfigured(env) && (env.SG_ASSESSMENT_REPLY_WEBHOOK_SECRET?.length ?? 0) >= 32
 }

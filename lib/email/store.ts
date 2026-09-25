@@ -1,6 +1,6 @@
 import 'server-only'
 import { and, eq, sql } from 'drizzle-orm'
-import { emailSends, emailSuppressions } from '@/db/schema'
+import { emailMarketingOptOuts, emailSends, emailSuppressions } from '@/db/schema'
 import { platformDb } from '@/lib/platform/database'
 import { BRAND_DAILY_CAP, RECIPIENT_DOMAIN_DAILY_CAP } from './campaigns'
 import type { ConsentQuery, GuardStore, ReservationRequest, SendCompletion } from './guard'
@@ -45,9 +45,18 @@ export async function hasConsent({ consent, recipient, objectId, doubleOptIn }: 
   }
 }
 
-export async function isSuppressed(recipientHash: string, { ignoreUnsubscribe }: { ignoreUnsubscribe: boolean }): Promise<boolean> {
+/**
+ * U6-U8 and the unsubscribe scopes: bounces, complaints and operator
+ * suppressions block every campaign; a "stop all" unsubscribe blocks every
+ * campaign except sign-in links; a marketing-only opt-out (migration 0006)
+ * blocks news-stream mail only, never the scorecard or the plan (R1).
+ */
+export async function isSuppressed(recipientHash: string, { ignoreUnsubscribe, marketing }: { ignoreUnsubscribe: boolean; marketing: boolean }): Promise<boolean> {
   return exists(sql`select 1 from email_suppressions where recipient_hash = ${recipientHash}
-    and (${!ignoreUnsubscribe} or reason <> 'unsubscribe') limit 1`)
+      and (${!ignoreUnsubscribe} or reason <> 'unsubscribe')
+    union all
+    select 1 from email_marketing_opt_outs where ${marketing} and recipient_hash = ${recipientHash}
+    limit 1`)
 }
 
 /**
@@ -110,6 +119,25 @@ export async function insertSuppression(db: Writer, row: {
     recipientHash: row.recipientHash, reason: row.reason, source: row.source,
     campaignId: row.campaignId ?? null, messageId: row.messageId ?? null,
   }).onConflictDoNothing({ target: [emailSuppressions.recipientHash, emailSuppressions.reason] })
+}
+
+/** Idempotent: one marketing-only opt-out per recipient hash (migration 0006). */
+export async function insertMarketingOptOut(db: Writer, row: {
+  recipientHash: string; source: 'one_click' | 'unsubscribe_link' | 'operator'; campaignId?: string | null
+}): Promise<void> {
+  await db.insert(emailMarketingOptOuts).values({ recipientHash: row.recipientHash, source: row.source, campaignId: row.campaignId ?? null })
+    .onConflictDoNothing({ target: [emailMarketingOptOuts.recipientHash] })
+}
+
+/**
+ * An unsubscribe from a brand-wide link (lib/email/opt-out.ts), applied at
+ * once (U5): 'all' stops every campaign but sign-in links, 'marketing' stops
+ * news-stream mail only. Assessment links go through
+ * lib/assessment/repository.ts instead, which also updates the case.
+ */
+export async function recordUnsubscribe(recipientHash: string, scope: 'all' | 'marketing', source: 'one_click' | 'unsubscribe_link'): Promise<void> {
+  if (scope === 'all') await insertSuppression(platformDb(), { recipientHash, reason: 'unsubscribe', source: 'unsubscribe_link' })
+  else await insertMarketingOptOut(platformDb(), { recipientHash, source })
 }
 
 /**

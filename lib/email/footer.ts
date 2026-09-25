@@ -40,6 +40,16 @@ export function sesReplyTo(env: NodeJS.ProcessEnv = process.env): string | null 
   return normalizeEmailAddress(value) ?? 'invalid'
 }
 
+/**
+ * F4/P9: copy may invite a reply ("reply to this email", "a reply stops
+ * reminders") only when SES_REPLY_TO names one mailbox. Unset or invalid:
+ * no reply wording anywhere, in email or on the pages the email links to.
+ */
+export function replyMailboxConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
+  const value = sesReplyTo(env)
+  return typeof value === 'string' && value !== 'invalid'
+}
+
 export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 }

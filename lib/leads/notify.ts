@@ -85,7 +85,7 @@ export async function sendScorecardReadyEmail(params: {
   const store = deps.store ?? emailGuardStore()
   let sendId: string
   try {
-    if (await store.isSuppressed(recipientHash(to), { ignoreUnsubscribe: campaign.ignoresUnsubscribe })) {
+    if (await store.isSuppressed(recipientHash(to), { ignoreUnsubscribe: campaign.ignoresUnsubscribe, marketing: false })) {
       return { success: false, error: 'This address bounced, complained or unsubscribed, so it cannot be emailed.' }
     }
     const reservation = await store.reserve({

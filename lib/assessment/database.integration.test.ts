@@ -212,7 +212,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       await isolate()
       const email = `${randomUUID()}@example.test`
       const first=await ready({ email }), second=await ready({ email })
-      await repo.unsubscribeAssessment(access.assessmentToken(first.id,'unsubscribe'))
+      await repo.unsubscribeAssessment(access.assessmentToken(first.id,'unsubscribe'), 'all')
       assert.equal((await db`select * from assessment_cases where email=${email} and suppressed_at is not null`).length,2)
       assert.equal((await db`select * from assessment_outbox where case_id=${second.id} and state='queued'`).length,0)
       // Brand-wide too: the email guard refuses this address on every campaign (U5, U8).
@@ -221,6 +221,56 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       const third=await ready({ email })
       assert.equal((await workflow.runNextAssessmentEmail(async () => { throw new Error('Suppressed recipient must never send') }))?.state,'cancelled')
       assert.equal((await db`select state from assessment_outbox where case_id=${third.id}`)[0].state,'cancelled')
+    })
+
+    await suite.test('RFC 8058: GET changes nothing; multipart and urlencoded one-click stop reminders only; the teaser and plan still send (U2, R1)', async () => {
+      await isolate()
+      const { POST: unsubscribe, GET: unsubscribePage } = await import('@/app/api/assessment/unsubscribe/route')
+      const { recipientHash } = await import('@/lib/email/hash')
+      const { isSuppressed } = await import('@/lib/email/store')
+      const email = `${randomUUID()}@example.test`
+      const row = await repo.createAssessment(intake({ email, reminderConsent: true }))
+      const token = access.assessmentToken(row.id, 'unsubscribe')
+      const state = async () => (await db`select suppressed_at, reminder_stopped_at from assessment_cases where id=${row.id}`)[0]
+
+      const get = await unsubscribePage(new Request(`http://localhost:3000/api/assessment/unsubscribe?token=${token}`))
+      assert.equal(get.status, 303)
+      assert.equal(get.headers.get('location'), `http://localhost:3000/assessment/unsubscribe/${token}`)
+      assert.deepEqual({ ...(await state()) }, { suppressed_at: null, reminder_stopped_at: null }, 'a GET never unsubscribes')
+
+      const multipart = new FormData()
+      multipart.set('List-Unsubscribe', 'One-Click')
+      const oneClick = await unsubscribe(new Request(`http://localhost:3000/api/assessment/unsubscribe?token=${token}`, { method: 'POST', body: multipart }))
+      assert.equal(oneClick.status, 200)
+      assert.equal(oneClick.headers.get('location'), null, 'never a redirect')
+      const replay = await unsubscribe(new Request(`http://localhost:3000/api/assessment/unsubscribe?token=${token}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' }))
+      assert.equal(replay.status, 200, 'urlencoded one-click, replayed: still 200')
+      const stopped = await state()
+      assert.equal(stopped.suppressed_at, null)
+      assert.ok(stopped.reminder_stopped_at)
+      const hash = recipientHash(email)
+      assert.deepEqual((await db`select source, campaign_id from email_marketing_opt_outs where recipient_hash=${hash}`).map((r) => [r.source, r.campaign_id]), [['one_click', 'sg-business-leak-reminders-v1']])
+      assert.equal((await db`select * from email_suppressions where recipient_hash=${hash}`).length, 0)
+      assert.equal(await isSuppressed(hash, { ignoreUnsubscribe: false, marketing: false }), false, 'tx mail (teaser, plan) is not blocked')
+      assert.equal(await isSuppressed(hash, { ignoreUnsubscribe: false, marketing: true }), true, 'news mail (reminders) is')
+
+      // The requested teaser still goes out; the reminder confirmation does not.
+      await workflow.runNextAssessmentCollection(async (url) => evidence(url))
+      const sent: string[] = []
+      const send = async (mail: { kind: string }) => { sent.push(mail.kind); return { status: 'accepted' as const, messageId: randomUUID() } }
+      for (let i = 0; i < 3; i++) await workflow.runNextAssessmentEmail(send)
+      assert.deepEqual(sent, ['teaser'])
+      assert.equal((await db`select state from assessment_outbox where case_id=${row.id} and kind='consent'`)[0].state, 'cancelled')
+      // So does a released plan.
+      await db`insert into assessment_outbox(case_id,kind,plan_version) values(${row.id},'plan',1)`
+      await workflow.runNextAssessmentEmail(send)
+      assert.deepEqual(sent, ['teaser', 'plan'])
+
+      // A complaint blocks everything (U7).
+      const [teaser] = await db`select id, provider_message_id from assessment_outbox where case_id=${row.id} and kind='teaser'`
+      assert.equal((await repo.consumeVerifiedAssessmentEvent({ provider: 'ses', eventId: `complaint-${row.id}`, type: 'complaint', occurredAt: eventTime(), caseId: row.id, outboxId: teaser.id, messageId: teaser.provider_message_id })).status, 'processed')
+      assert.ok((await state()).suppressed_at)
+      assert.equal(await isSuppressed(hash, { ignoreUnsubscribe: true, marketing: false }), true)
     })
 
     await suite.test('booking/reply lock orders serialize sends and suppression without deadlock', async () => {
@@ -271,6 +321,11 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       const row=await repo.createAssessment(intake())
       const token=access.assessmentToken(row.id,'unsubscribe')
       assert.equal((await unsubscribe(new Request(`http://localhost:3000/api/assessment/unsubscribe?token=${token}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'List-Unsubscribe=One-Click'}))).status,200)
+      // One-click is the reminders' List-Unsubscribe: it stops reminders, not the requested mail (R1).
+      const [afterOneClick]=await db`select suppressed_at, reminder_stopped_at from assessment_cases where id=${row.id}`
+      assert.equal(afterOneClick.suppressed_at,null); assert.ok(afterOneClick.reminder_stopped_at)
+      assert.equal((await unsubscribe(new Request('http://localhost:3000/api/assessment/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://attacker.example'},body:JSON.stringify({token,scope:'all'})}))).status,403)
+      assert.equal((await unsubscribe(new Request('http://localhost:3000/api/assessment/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json',Origin:'http://localhost:3000'},body:JSON.stringify({token,scope:'all'})}))).status,200)
       assert.ok((await db`select suppressed_at from assessment_cases where id=${row.id}`)[0].suppressed_at)
       delete process.env.SG_OPERATOR_TENANT_ID
       await assert.rejects(repo.operatorAssessmentAction({caseId:row.id,action:'approve_result',note:'untrusted caller'}),/operator access is not configured/)

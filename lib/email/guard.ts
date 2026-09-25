@@ -23,7 +23,8 @@ import { emailGuardStore } from './store'
  *                      postal address and opt-out on commercial mail
  *  4. consent          by stream: staff allowlist, a request the recipient
  *                      made, or confirmed double opt-in
- *  5. suppression      the app table (bounces, complaints, unsubscribes)
+ *  5. suppression      the app tables (bounces, complaints, stop-all
+ *                      unsubscribes; marketing-only opt-outs on news)
  *  6. caps             brand 50/day, campaign budget, per recipient, per
  *                      recipient domain and per object, reserved atomically
  * 8-9. send            lib/email/ses.ts (tenant, config set, From, tags)
@@ -97,7 +98,8 @@ export type SendCompletion =
 
 export interface GuardStore {
   hasConsent(query: ConsentQuery): Promise<boolean>
-  isSuppressed(recipientHash: string, options: { ignoreUnsubscribe: boolean }): Promise<boolean>
+  /** marketing: the campaign is news (marketing-only opt-outs apply, R1). */
+  isSuppressed(recipientHash: string, options: { ignoreUnsubscribe: boolean; marketing: boolean }): Promise<boolean>
   /** Atomically checks every cap and inserts a 'reserved' email_sends row. */
   reserve(request: ReservationRequest): Promise<{ ok: true; sendId: string } | { ok: false; reason: ReservationRefusal }>
   complete(sendId: string, completion: SendCompletion): Promise<void>
@@ -234,7 +236,7 @@ export async function sendGuardedEmail(message: GuardedMessage, deps: GuardDeps 
 
     // 5. Suppression (U6-U8).
     const hash = recipientHash(to)
-    if (await store.isSuppressed(hash, { ignoreUnsubscribe: campaign.ignoresUnsubscribe })) return refuse('suppressed')
+    if (await store.isSuppressed(hash, { ignoreUnsubscribe: campaign.ignoresUnsubscribe, marketing: campaign.stream === 'news' })) return refuse('suppressed')
 
     // 6. Caps (V1, P6), reserved atomically with the send log row (F7).
     const reservation = await store.reserve({

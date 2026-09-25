@@ -18,10 +18,10 @@ const POSTAL = '100 Example Street, Suite 1, Springfield, ST 00000'
 const envOf = (vars: Record<string, string> = {}) => vars as unknown as NodeJS.ProcessEnv
 
 function fakeStore(options: { consent?: boolean; suppressed?: Set<string>; reserve?: ReservationRefusal; fail?: boolean } = {}) {
-  const calls = { consent: [] as ConsentQuery[], suppressed: [] as { hash: string; ignoreUnsubscribe: boolean }[], reserve: [] as ReservationRequest[], complete: [] as [string, SendCompletion][] }
+  const calls = { consent: [] as ConsentQuery[], suppressed: [] as { hash: string; ignoreUnsubscribe: boolean; marketing: boolean }[], reserve: [] as ReservationRequest[], complete: [] as [string, SendCompletion][] }
   const store: GuardStore = {
     async hasConsent(query) { if (options.fail) throw new Error('db down'); calls.consent.push(query); return options.consent ?? true },
-    async isSuppressed(hash, { ignoreUnsubscribe }) { calls.suppressed.push({ hash, ignoreUnsubscribe }); return options.suppressed?.has(hash) ?? false },
+    async isSuppressed(hash, { ignoreUnsubscribe, marketing }) { calls.suppressed.push({ hash, ignoreUnsubscribe, marketing }); return options.suppressed?.has(hash) ?? false },
     async reserve(request) { calls.reserve.push(request); return options.reserve ? { ok: false, reason: options.reserve } : { ok: true, sendId: 'send-1' } },
     async complete(sendId, completion) { calls.complete.push([sendId, completion]) },
   }
@@ -71,7 +71,7 @@ test('a guarded send carries the tenant, config set, verified From, one recipien
   })
   assert.ok(input.Content?.Simple?.Body?.Text?.Data)
   assert.deepEqual(calls.consent, [{ consent: 'lead_form', recipient: SIMULATOR, objectId: LEAD_ID, doubleOptIn: false }])
-  assert.deepEqual(calls.suppressed, [{ hash: recipientHash(SIMULATOR), ignoreUnsubscribe: false }])
+  assert.deepEqual(calls.suppressed, [{ hash: recipientHash(SIMULATOR), ignoreUnsubscribe: false, marketing: false }], 'tx mail ignores marketing-only opt-outs (R1)')
   assert.equal(calls.reserve[0].recipientHash, recipientHash(SIMULATOR))
   assert.equal(calls.reserve[0].domainCapped, true)
   assert.deepEqual(calls.complete, [['send-1', { status: 'accepted', messageId: 'synthetic-message-id' }]])
@@ -191,7 +191,7 @@ test('staff alerts go only to the allowlist; sign-in links ignore unsubscribes b
   }
   const member = fakeStore()
   assert.equal((await sendGuardedEmail(signIn, deps(member.store, fakeSes().client))).ok, true)
-  assert.deepEqual(member.calls.suppressed[0], { hash: recipientHash(SIMULATOR), ignoreUnsubscribe: true })
+  assert.deepEqual(member.calls.suppressed[0], { hash: recipientHash(SIMULATOR), ignoreUnsubscribe: true, marketing: false })
   assert.equal(member.calls.consent[0].consent, 'platform_member')
 })
 

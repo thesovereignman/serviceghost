@@ -7,7 +7,7 @@ import { platformDb } from '@/lib/platform/database'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { OFFER } from '@/lib/commerce/offer'
 import { recipientHash } from '@/lib/email/hash'
-import { insertSuppression } from '@/lib/email/store'
+import { insertMarketingOptOut, insertSuppression } from '@/lib/email/store'
 import { assessmentLinks, assessmentToken, tokenHash, withAssessmentOperator } from './access'
 import type { WebsiteAssessment } from './types'
 
@@ -101,7 +101,7 @@ export async function getAssessmentByToken(token: string) {
   return { id: row.id, ownerAccess, websiteUrl: row.websiteUrl, businessName: row.businessName, status: row.status,
     publicResult: row.status === 'ready' ? row.publicResult as WebsiteAssessment | null : null,
     questionnaire: ownerAccess ? row.questionnaire : null, actionPlan: ownerAccess ? plan?.content ?? null : null, releasedAt: ownerAccess ? plan?.releasedAt ?? null : null,
-    calendarUrl: getAssessmentCalendarUrl(), reminderConsent: ownerAccess && Boolean(row.reminderConfirmedAt && !row.suppressedAt),
+    calendarUrl: getAssessmentCalendarUrl(), reminderConsent: ownerAccess && Boolean(row.reminderConfirmedAt && !row.suppressedAt && !row.reminderStoppedAt),
     reminderRequested: ownerAccess && row.reminderRequested, bookedAt: ownerAccess ? row.bookedAt : null, stage: ownerAccess ? row.stage : row.status === 'ready' ? 'teaser_ready' : 'requested' }
 }
 
@@ -143,7 +143,20 @@ export async function confirmAssessmentReminders(token: string) {
   })
 }
 
-export async function unsubscribeAssessment(token: string) {
+/**
+ * An unsubscribe from this case's link, applied at once (U5), in one of two
+ * scopes (lib/email/unsubscribe.ts):
+ * - 'all' ("stop all email from Service Ghost"): every case for the address
+ *   is suppressed, queued mail is cancelled and the brand-wide suppression
+ *   list blocks every campaign.
+ * - 'reminders' (the RFC 8058 one-click header on reminders, or the page's
+ *   "only stop reminders"): reminders and the reminder confirmation stop for
+ *   every case for the address, and a marketing-only opt-out blocks
+ *   news-stream mail brand-wide. The requested scorecard and the reviewed
+ *   plan still go out (R1). Hard bounces and complaints block everything
+ *   (suppressCase, from SES events).
+ */
+export async function unsubscribeAssessment(token: string, scope: 'all' | 'reminders', source: 'one_click' | 'unsubscribe_link' = 'unsubscribe_link') {
   const hash = tokenHash(token)
   if (!hash) throw new Error('Link unavailable')
   return platformDb().transaction(async (tx) => {
@@ -152,10 +165,26 @@ export async function unsubscribeAssessment(token: string) {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + lookup.email}, 0))`)
     const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.unsubscribeTokenHash, hash)).for('update').limit(1)
     if (!row) throw new Error('Link unavailable')
-    await suppressCase(tx, row.id, 'unsubscribe')
-    await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'app', providerEventId: `unsubscribe:${row.id}`,
-      type: 'unsubscribe', occurredAt: time, details: {} }).onConflictDoNothing()
+    if (scope === 'all') {
+      await suppressCase(tx, row.id, 'unsubscribe')
+      await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'app', providerEventId: `unsubscribe:${row.id}`,
+        type: 'unsubscribe', occurredAt: time, details: { scope, source } }).onConflictDoNothing()
+      return { scope }
+    }
+    await stopReminders(tx, row.email, 'reminders_unsubscribed')
+    await insertMarketingOptOut(tx, { recipientHash: recipientHash(row.email), source, campaignId: 'sg-business-leak-reminders-v1' })
+    await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'app', providerEventId: `reminders-stopped:${row.id}`,
+      type: 'reminders_stopped', occurredAt: time, details: { scope, source } }).onConflictDoNothing()
+    return { scope }
   })
+}
+
+/** Reminders and the reminder confirmation stop for every case of this address; nothing else changes. */
+async function stopReminders(tx: Transaction, email: string, reason: string) {
+  await tx.update(assessmentCases).set({ reminderStoppedAt: sql`coalesce(${assessmentCases.reminderStoppedAt}, now())`, updatedAt: time }).where(eq(assessmentCases.email, email))
+  await tx.update(assessmentOutbox).set({ state: 'cancelled', leaseToken: null, leaseExpiresAt: null, errorCode: reason })
+    .where(and(inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, email))),
+      eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent', 'reminder_2', 'reminder_5'])))
 }
 
 export async function scheduleReminders(tx: Transaction, caseId: string) {

@@ -123,14 +123,59 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
       assert.equal(send.last_event, 'bounce')
       const hash = recipientHash('owner@nine.example')
       assert.equal((await db`select count(*)::int as n from email_suppressions where recipient_hash = ${hash}`)[0].n, 1)
-      assert.equal(await store.isSuppressed(hash, { ignoreUnsubscribe: true }), true, 'a bounce blocks every campaign')
+      assert.equal(await store.isSuppressed(hash, { ignoreUnsubscribe: true, marketing: false }), true, 'a bounce blocks every campaign')
       const complainer = recipientHash('complainer@ten.example')
       await store.recordSesEmailEvent({ type: 'complaint', messageId: 'unknown-message', campaignId: 'smoke-service-ghost', occurredAt: new Date().toISOString(), recipientHashes: [complainer] })
-      assert.equal(await store.isSuppressed(complainer, { ignoreUnsubscribe: false }), true)
+      assert.equal(await store.isSuppressed(complainer, { ignoreUnsubscribe: false, marketing: false }), true)
       const unsubscribed = recipientHash('member@eleven.example')
       await store.insertSuppression(platformDb(), { recipientHash: unsubscribed, reason: 'unsubscribe', source: 'unsubscribe_link' })
-      assert.equal(await store.isSuppressed(unsubscribed, { ignoreUnsubscribe: false }), true)
-      assert.equal(await store.isSuppressed(unsubscribed, { ignoreUnsubscribe: true }), false)
+      assert.equal(await store.isSuppressed(unsubscribed, { ignoreUnsubscribe: false, marketing: false }), true)
+      assert.equal(await store.isSuppressed(unsubscribed, { ignoreUnsubscribe: true, marketing: false }), false)
+    })
+
+    await suite.test('unsubscribe scopes: marketing-only blocks news only; stop-all blocks all but sign-in; bounces block everything', async () => {
+      const marketing = recipientHash('marketing@twelve.example')
+      await store.insertMarketingOptOut(platformDb(), { recipientHash: marketing, source: 'one_click' })
+      await store.insertMarketingOptOut(platformDb(), { recipientHash: marketing, source: 'unsubscribe_link' })
+      assert.equal((await db`select count(*)::int as n from email_marketing_opt_outs where recipient_hash = ${marketing}`)[0].n, 1, 'idempotent')
+      assert.equal(await store.isSuppressed(marketing, { ignoreUnsubscribe: false, marketing: false }), false, 'the scorecard, plan and confirmation still go (R1)')
+      assert.equal(await store.isSuppressed(marketing, { ignoreUnsubscribe: false, marketing: true }), true, 'reminders and other news mail do not')
+      const all = recipientHash('all@twelve.example')
+      await store.recordUnsubscribe(all, 'all', 'unsubscribe_link')
+      assert.equal(await store.isSuppressed(all, { ignoreUnsubscribe: false, marketing: false }), true)
+      assert.equal(await store.isSuppressed(all, { ignoreUnsubscribe: false, marketing: true }), true)
+      assert.equal(await store.isSuppressed(all, { ignoreUnsubscribe: true, marketing: false }), false, 'a sign-in link the member asks for')
+      const bounced = recipientHash('bounced@twelve.example')
+      await store.insertSuppression(platformDb(), { recipientHash: bounced, reason: 'bounce', source: 'ses_event' })
+      for (const options of [{ ignoreUnsubscribe: true, marketing: false }, { ignoreUnsubscribe: false, marketing: true }]) assert.equal(await store.isSuppressed(bounced, options), true)
+    })
+
+    await suite.test('the brand unsubscribe route: one-click (multipart) stops marketing, the page post stops all, a GET nothing', async () => {
+      process.env.SG_EMAIL_LINK_SECRET = `synthetic-link-secret-${randomUUID()}`
+      process.env.NEXT_PUBLIC_APP_URL = 'https://serviceghost.ai'
+      const { emailOptOutToken } = await import('./opt-out')
+      const route = await import('@/app/api/email/unsubscribe/route')
+      const address = 'owner@thirteen.example'
+      const token = emailOptOutToken(address)!
+      const hash = recipientHash(address)
+      const rows = async () => ({
+        marketing: (await db`select source from email_marketing_opt_outs where recipient_hash = ${hash}`).map((r) => r.source),
+        all: (await db`select reason from email_suppressions where recipient_hash = ${hash}`).map((r) => r.reason),
+      })
+      const get = await route.GET(new Request(`https://serviceghost.ai/api/email/unsubscribe?token=${token}`))
+      assert.equal(get.status, 303)
+      assert.deepEqual(await rows(), { marketing: [], all: [] })
+      const form = new FormData()
+      form.set('List-Unsubscribe', 'One-Click')
+      const oneClick = await route.POST(new Request(`https://serviceghost.ai/api/email/unsubscribe?token=${token}`, { method: 'POST', body: form }))
+      assert.equal(oneClick.status, 200)
+      assert.deepEqual(await rows(), { marketing: ['one_click'], all: [] })
+      const page = await route.POST(new Request('https://serviceghost.ai/api/email/unsubscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: 'https://serviceghost.ai' }, body: `token=${token}&scope=all`,
+      }))
+      assert.equal(page.status, 200)
+      assert.deepEqual(await rows(), { marketing: ['one_click'], all: ['unsubscribe'] })
+      assert.doesNotMatch(JSON.stringify(await db`select * from email_marketing_opt_outs`), /thirteen\.example/)
     })
 
     await suite.test('end to end: a guarded send is refused for a suppressed lead and recorded for a fresh one', async () => {
