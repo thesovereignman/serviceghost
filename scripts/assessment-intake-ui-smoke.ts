@@ -12,6 +12,7 @@
  */
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
+import { rm } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
 const PORT = 3108
@@ -32,6 +33,10 @@ async function main() {
     NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY: TEST_SITE_KEY, SG_ASSESSMENT_TURNSTILE_SECRET_KEY: TEST_SECRET_KEY,
     AWS_PROFILE: 'synthetic-ui-no-provider', AWS_EC2_METADATA_DISABLED: 'true',
   }
+  // Start from a clean dev cache: NEXT_PUBLIC_* values (the Turnstile site key)
+  // are inlined at compile time, and a cache left by a run with other values
+  // leaks into the next dev session (it broke test:assessment:ui's locators).
+  await rm('.next/dev', { recursive: true, force: true })
   const child = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '--webpack', '--hostname', 'localhost', '--port', String(PORT)], { env, stdio: ['ignore', 'pipe', 'pipe'] })
   let serverLog = ''
   child.stdout?.on('data', (data) => { serverLog = (serverLog + String(data)).slice(-5000) })
@@ -91,6 +96,8 @@ async function main() {
       await Promise.race([new Promise((resolve) => child.once('exit', resolve)), new Promise((resolve) => setTimeout(resolve, 5000))])
       if (child.exitCode === null) child.kill('SIGKILL')
     }
+    // Do not leave the intake-on, test-key compile behind for the next dev session.
+    await rm('.next/dev', { recursive: true, force: true })
   }
 }
 

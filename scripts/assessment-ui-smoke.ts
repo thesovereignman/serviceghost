@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash, createHmac, randomUUID } from 'node:crypto'
 import { spawn } from 'node:child_process'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, rm, writeFile } from 'node:fs/promises'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -67,6 +67,7 @@ async function main() {
       console.log(`Synthetic fixture saved: ${fixturePath}`)
       return
     }
+    await rm('.next/dev', { recursive: true, force: true }) // clean dev cache: NEXT_PUBLIC_* from another run must not leak in
     child = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '--webpack', '--hostname', 'localhost', '--port', '3107'], { env, stdio: ['ignore', 'pipe', 'pipe'] })
     let serverLog = ''
     child.stdout?.on('data', (data) => { serverLog = (serverLog + String(data)).slice(-5000) })
