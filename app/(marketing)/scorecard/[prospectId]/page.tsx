@@ -60,388 +60,662 @@ export default async function ScorecardSharePage({
 
   if (!scorecard) {
     return (
-      <div className="sg-rail sg-rail-wide">
-        <nav className="apt-nav">
-          <Link href="/" className="apt-mark">
+      <div className="story-page">
+        <style>{CSS}</style>
+        <nav className="story-nav">
+          <Link href="/" className="story-brand">
             Service Ghost
           </Link>
-          <span className="apt-quiet">Private scorecard</span>
+          <span className="story-tag">Private</span>
         </nav>
-        <section className="sg-pad" style={{ paddingTop: 120, paddingBottom: 120, textAlign: 'center' }}>
+        <section className="story-section" style={{ paddingTop: 120, paddingBottom: 120, textAlign: 'center' }}>
           <h1 style={{ fontSize: 'clamp(28px, 4vw, 38px)', marginBottom: 16 }}>
             Scorecard not ready yet
           </h1>
           <p style={{ color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 480, margin: '0 auto 28px' }}>
             Your Job Leak Scorecard is being prepared. We'll send you the link when it's ready — typically within 24 hours.
           </p>
-          <Link className="sg-btn sg-btn-primary" href="/book">
+          <Link className="story-cta" href="/book">
             Book a Launch Call anyway
           </Link>
         </section>
-        <style>{CSS}</style>
       </div>
     )
   }
 
-  // Collect all dimensions with scores to find the three worst
-  const allDims = [
-    { id: '01', door: 'Site', name: 'Speed & first impression', score: scorecard.jlSpeedFirstImpression || 0, max: 10, evidence: scorecard.jlSpeedEvidence },
-    { id: '02', door: 'Ghost', name: 'Phone / tap-to-call', score: scorecard.jlPhoneTapToCall || 0, max: 10, evidence: scorecard.jlPhoneEvidence },
-    { id: '03', door: 'Site', name: 'Booking / form capture', score: scorecard.jlBookingFormCapture || 0, max: 10, evidence: scorecard.jlBookingEvidence },
-    { id: '04', door: 'Ghost', name: 'After-hours / missed inquiry', score: scorecard.jlAfterHoursMissed || 0, max: 10, evidence: scorecard.jlAfterHoursEvidence },
-    { id: '05', door: 'Site', name: 'Offer & CTA', score: scorecard.jlOfferCta || 0, max: 10, evidence: scorecard.jlOfferEvidence },
-    { id: '06', door: 'Site', name: 'On-site trust', score: scorecard.jlOnSiteTrust || 0, max: 10, evidence: scorecard.jlOnSiteTrustEvidence },
-    { id: '07', door: 'Ghost', name: 'Follow-up / tracking', score: scorecard.jlFollowUpTracking || 0, max: 10, evidence: scorecard.jlFollowUpEvidence },
-    { id: '08', door: 'Local', name: 'Maps / GBP presence', score: scorecard.ldMapsGbp || 0, max: 6, evidence: scorecard.ldMapsEvidence },
-    { id: '09', door: 'Local', name: 'Local pack / money keywords', score: scorecard.ldLocalPackKeywords || 0, max: 6, evidence: scorecard.ldLocalPackEvidence },
-    { id: '10', door: 'Local', name: 'NAP consistency', score: scorecard.ldNapConsistency || 0, max: 6, evidence: scorecard.ldNapEvidence },
-    { id: '11', door: 'Local', name: 'Service & geo pages', score: scorecard.ldServiceGeoPages || 0, max: 6, evidence: scorecard.ldServiceGeoEvidence },
-    { id: '12', door: 'Local', name: 'Review volume vs market', score: scorecard.ldReviewVolumeVsMarket || 0, max: 6, evidence: scorecard.ldReviewEvidence },
-  ]
-
-  // Find the three worst-scoring dimensions (lowest % of max) with evidence
-  const threeLeaks = allDims
-    .filter(d => d.evidence && d.evidence.length > 10) // Only dimensions with real evidence
-    .sort((a, b) => (a.score / a.max) - (b.score / b.max)) // Sort by % of max score (worst first)
-    .slice(0, 3)
-
-  const jobLeakTotal = (
-    (scorecard.jlSpeedFirstImpression ?? 0) +
-    (scorecard.jlPhoneTapToCall ?? 0) +
-    (scorecard.jlBookingFormCapture ?? 0) +
-    (scorecard.jlAfterHoursMissed ?? 0) +
-    (scorecard.jlOfferCta ?? 0) +
-    (scorecard.jlOnSiteTrust ?? 0) +
-    (scorecard.jlFollowUpTracking ?? 0)
-  )
-
-  const localTotal = (
-    (scorecard.ldMapsGbp ?? 0) +
-    (scorecard.ldLocalPackKeywords ?? 0) +
-    (scorecard.ldNapConsistency ?? 0) +
-    (scorecard.ldServiceGeoPages ?? 0) +
-    (scorecard.ldReviewVolumeVsMarket ?? 0)
-  )
-
-  const overall = scorecard.overallScore ?? (jobLeakTotal + localTotal)
+  // Story-only leaks (Path A) — no scoring on prospect page
+  const leaks = [
+    {
+      num: '01',
+      door: scorecard.storyLeak1Door || 'Ghost',
+      title: scorecard.storyLeak1Title || '',
+      observation: scorecard.storyLeak1Observation || '',
+      jobCost: scorecard.storyLeak1JobCost || '',
+    },
+    {
+      num: '02',
+      door: scorecard.storyLeak2Door || 'Site',
+      title: scorecard.storyLeak2Title || '',
+      observation: scorecard.storyLeak2Observation || '',
+      jobCost: scorecard.storyLeak2JobCost || '',
+    },
+    {
+      num: '03',
+      door: scorecard.storyLeak3Door || 'Both',
+      title: scorecard.storyLeak3Title || '',
+      observation: scorecard.storyLeak3Observation || '',
+      jobCost: scorecard.storyLeak3JobCost || '',
+    },
+  ].filter(leak => leak.title && leak.observation)
 
   return (
-    <div className="sg-rail sg-rail-wide apt-sc">
+    <div className="story-page grain">
       <style>{CSS}</style>
 
-      <nav className="apt-nav">
-        <Link href="/" className="apt-mark">
-          Service Ghost
-        </Link>
-        <span className="apt-quiet">Private scorecard</span>
-      </nav>
+      {/* Grain texture overlay */}
+      <svg className="wool" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <filter id="n">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.18  0 0 0 0.028 0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#n)"/>
+      </svg>
 
-      <section className="sg-pad apt-poster">
-        <div className="sg-eyebrow apt-eyebrow">
-          Job Leak Scorecard · {prospect.niche} · {prospect.city}
-        </div>
-        <h1 className="apt-h1">
-          {scorecard.primaryLeak || 'Where are your jobs leaking?'}
-        </h1>
-        <div className="apt-verdict" aria-label="Scores">
-          <div className="apt-42">
-            {overall}<span>/100</span>
-          </div>
-          <div className="apt-cap">Overall</div>
-          <div className="apt-fill-row">
-            <div className="apt-fill" aria-hidden="true">
-              <i style={{ width: `${overall}%` }} />
-            </div>
-          </div>
-          <div className="apt-fill-row">
-            <div className="apt-fill-lab">
-              <span>Job Leak</span>
-              <span className="apt-w">{jobLeakTotal} / 70</span>
-            </div>
-            <div className="apt-fill" aria-hidden="true">
-              <i style={{ width: `${(jobLeakTotal / 70) * 100}%` }} />
-            </div>
-          </div>
-          <div className="apt-fill-row">
-            <div className="apt-fill-lab">
-              <span>Local</span>
-              <span className="apt-w">{localTotal} / 30</span>
-            </div>
-            <div className="apt-fill" aria-hidden="true">
-              <i style={{ width: `${(localTotal / 30) * 100}%` }} />
-            </div>
-          </div>
-          <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
-            Book a walkthrough
-          </a>
-        </div>
-        <p className="apt-lede">
-          Human-reviewed Job Leak Scorecard for <strong>{prospect.name}</strong>.
-          {prospect.websiteUrl && (
-            <>
-              {' '}Site scanned: <a href={prospect.websiteUrl} target="_blank" rel="noopener noreferrer" className="underline">{prospect.websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>.
-            </>
-          )}
-        </p>
-        <div className="apt-meta">
-          <span>{prospect.name}</span>
-          <span>{prospect.niche}</span>
-          <span>{prospect.city}</span>
-          <span>Scorecard {new Date(scorecard.createdAt).toLocaleDateString()}</span>
-        </div>
-      </section>
+      <div className="page">
+        <header className="mast">
+          <span className="brand">Service Ghost</span>
+          <span className="tag">Private</span>
+        </header>
+        <p className="lede">Job Leak Scorecard</p>
 
-      <section className="sg-pad apt-leaks-kicker">
-        <div className="apt-kicker">Three leaks. Your work is not the problem.</div>
-      </section>
-
-      {threeLeaks.length > 0 ? (
-        threeLeaks.map((leak, i) => (
-          <section
-            key={leak.id}
-            className="sg-pad apt-leak"
-            style={i === threeLeaks.length - 1 ? { borderBottom: '1.5px solid var(--sg-ink)' } : undefined}
-          >
-            <div>
-              <div className="apt-mark">{leak.id}</div>
-              <div className="apt-kind">{leak.door}</div>
+        {/* 1. Status — quiet meta only */}
+        <section className="block-status" aria-label="Shop status">
+          <span className="sec-label">Status</span>
+          <h2 className="shop-name">{prospect.name}</h2>
+          <div className="meta-grid">
+            <div className="meta-row">
+              <span className="k">Niche</span>
+              <span className="v">{prospect.niche}</span>
             </div>
-            <div>
-              <h2 className="apt-leak-title">{leak.name}</h2>
-              <p className="apt-body">{leak.evidence}</p>
-              <p className="apt-cost">{leak.id} · {leak.score}/{leak.max}</p>
+            <div className="meta-row">
+              <span className="k">City</span>
+              <span className="v">{prospect.city}</span>
             </div>
-          </section>
-        ))
-      ) : (
-        <section className="sg-pad apt-leak" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
-          <div>
-            <div className="apt-mark">—</div>
-            <div className="apt-kind">Site</div>
-          </div>
-          <div>
-            <h2 className="apt-leak-title">{scorecard.primaryLeak || 'Scorecard in progress'}</h2>
-            <p className="apt-body">
-              Your Job Leak Scorecard is being prepared. We'll send the full version when it's ready.
-            </p>
+            {prospect.websiteUrl && (
+              <div className="meta-row">
+                <span className="k">Site</span>
+                <span className="v">
+                  <a href={prospect.websiteUrl} target="_blank" rel="noopener noreferrer">
+                    {prospect.websiteUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                  </a>
+                </span>
+              </div>
+            )}
           </div>
         </section>
-      )}
 
-      <section className="apt-split">
-        <div className="sg-pad apt-split-l">
-          <div className="apt-kicker">What we would fix first</div>
-          <p className="apt-serif">
-            {scorecard.primaryLeak || `${threeLeaks[0]?.name || 'The front door'}.`}
+        {/* 2. primaryLeak as H1 */}
+        <section className="block-headline" aria-label="Primary leak">
+          <span className="sec-label">The leak</span>
+          <h1 className="headline">{scorecard.primaryLeak || 'Where are your jobs leaking?'}</h1>
+        </section>
+
+        {/* 3. Exactly 3 leaks */}
+        {leaks.length > 0 && (
+          <section className="block-leaks" aria-label="Three job-cost leaks">
+            <span className="sec-label">Jobs walking out</span>
+
+            {leaks.map((leak) => (
+              <article key={leak.num} className="leak">
+                <div className="leak-top">
+                  <span className="chip">{leak.door}</span>
+                  <span className="leak-num">Leak {leak.num}</span>
+                </div>
+                <h3 className="leak-title">{leak.title}</h3>
+                <p className="leak-obs">{leak.observation}</p>
+                <div className="job-cost">
+                  <span className="jc-label">Job cost</span>
+                  <div className="jc-body" dangerouslySetInnerHTML={{
+                    __html: leak.jobCost
+                      .replace(/\b(five-figure|₱80,000|₱80–200k|\$800–\$4k)\b/gi, '<em>$&</em>')
+                      .replace(/\b(Perma-Liner|Pipe Lining Supply|317 Plumber|Mr\. Plumber|October 1-of-1 seats)\b/g, '<em>$&</em>')
+                  }} />
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {/* 4. What we fix */}
+        <section className="block-fix" aria-label="What we fix on the call">
+          <span className="sec-label">What we fix on the call</span>
+          <p className="fix-line">
+            {scorecard.fixOnCall || scorecard.primaryLeak || 'Make the door work so the jobs land with you.'}
           </p>
-          <p className="apt-fact">
-            Then the next two leaks. Your work is not the problem. The door is.
-          </p>
-        </div>
-        <div className="sg-pad apt-split-r">
-          <div className="apt-sku-head">If you want the door fixed</div>
-          <div className="apt-sku">
-            <span>{scorecard.recommendedSku || 'Job Capture Launch'}</span>
-            <span className="apt-price">{scorecard.skuPrice || '$4,997'}</span>
+        </section>
+
+        {/* 5. Ticket (no price) */}
+        <section className="block-ticket" aria-label="Walkthrough ticket">
+          <span className="sec-label">Walkthrough</span>
+          <div className="ticket" role="img" aria-label="Book a walkthrough ticket, 15 to 20 minutes, no price">
+            <div className="body">
+              <div className="brand-row">
+                <span className="t-brand">Service Ghost</span>
+                <span className="serial">SG · {prospect.name.slice(0, 3).toUpperCase()} · 001</span>
+              </div>
+              <a className="stamp" href={LAUNCH_CALL_URL}>Book a walkthrough</a>
+              <p className="path">Scorecard <span>→</span> Launch Call</p>
+            </div>
+            <div className="perf" aria-hidden="true"></div>
+            <div className="stub">
+              <div className="stub-label">Tear stub</div>
+              <div className="duration">15–20 MIN</div>
+              <div className="duration-sub">On the call</div>
+              <div className="admit">Admit one</div>
+            </div>
           </div>
-        </div>
-      </section>
+          <p className="ticket-note">The story is drawn. Tear the stub.</p>
+        </section>
 
-      <section className="sg-pad apt-close">
-        <h2 className="apt-cta">We fix the door. Book a walkthrough.</h2>
-        <p className="apt-lede" style={{ marginBottom: 28 }}>
-          This scorecard is private — not in Google, not in the sitemap. Service Ghost.
-        </p>
-        <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
-          Book a walkthrough
-        </a>
-        <div>
-          <Link href="/book" className="apt-cal">
-            Or open the calendar
-          </Link>
-        </div>
-      </section>
+        <footer className="foot">Private · not indexed</footer>
+      </div>
 
-      <footer className="apt-foot">
-        <span>Service Ghost</span>
-        <span>Private scorecard · not indexed.</span>
-      </footer>
-
-      <a id="apt-sticky" className="apt-sticky" href={LAUNCH_CALL_URL}>
-        <span className="apt-s-score">{overall}</span>
-        <span>Book a walkthrough</span>
-      </a>
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            '(function(){var b=document.getElementById("apt-sticky");var c=document.querySelector(".apt-verdict .apt-btn");if(!b)return;function n(){return window.matchMedia("(max-width:820px)").matches;}function o(){if(!n()){b.classList.remove("show");return;}var y=window.scrollY||document.documentElement.scrollTop;var p=c?c.getBoundingClientRect().bottom<0:y>160;b.classList.toggle("show",p);}window.addEventListener("scroll",o,{passive:true});window.addEventListener("resize",o);o();})();',
-        }}
-      />
+      {/* Sticky under thumb */}
+      <div className="sticky" id="book">
+        <a className="cta" href={LAUNCH_CALL_URL}>Book a walkthrough</a>
+        <p className="hint">15–20 min · Scorecard → Launch Call</p>
+      </div>
     </div>
   )
 }
 
-// Reuse APT scorecard CSS (paper, ink, madder system)
+// Story-only CSS — cream paper newspaper
 const CSS = `
-.apt-sc { padding-bottom: 56px; }
-.apt-nav {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 16px clamp(20px, 4vw, 36px);
-  border-bottom: 1.5px solid var(--sg-ink);
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+/* Service Ghost — Story-only scorecard (Path A)
+   Cream paper tokens. Radius 0. No ring geometry. Madder = leak accent. */
+
+:root {
+  --paper: #F5F0E3;
+  --raised: #FAF7EE;
+  --sunk: #E8E2D4;
+  --ink: #1A162E;
+  --muted: #5C5668;
+  --rule: #C9C1B0;
+  --madder: #9A2929;
+  --hair: 1px solid var(--rule);
+  --ink-hair: 1.5px solid var(--ink);
+  --serif: "Instrument Serif", Georgia, serif;
+  --ui: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
 }
-.apt-mark { font-weight: 600; text-decoration: none; color: inherit; }
-.apt-quiet { color: var(--sg-muted); }
-.apt-eyebrow { color: var(--sg-madder); margin-bottom: 20px; }
-.apt-poster {
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
-  grid-template-areas:
-    "eyebrow verdict"
-    "title   verdict"
-    "lede    verdict"
-    "meta    verdict";
-  column-gap: 48px; row-gap: 0; align-items: start;
-  padding-top: 56px; padding-bottom: 56px;
-  border-bottom: 1.5px solid var(--sg-ink);
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
 }
-.apt-eyebrow { grid-area: eyebrow; }
-.apt-h1 { grid-area: title; }
-.apt-lede { grid-area: lede; }
-.apt-meta { grid-area: meta; }
-.apt-verdict { grid-area: verdict; }
-.apt-h1 {
-  font-family: var(--sg-font-sans);
-  font-size: clamp(26px, 3.2vw, 38px);
-  line-height: 1.12; letter-spacing: -0.025em; font-weight: 600;
-  margin: 0 0 20px; max-width: 24ch;
+
+.story-page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: 88px;
+  position: relative;
 }
-.apt-lede {
-  font-size: 17px; line-height: 1.6; color: var(--sg-muted);
-  max-width: 46ch; margin: 0 0 28px;
+
+.grain::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.035;
+  background-image: radial-gradient(circle, var(--ink) 0.55px, transparent 0.6px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
 }
-.apt-lede strong { color: var(--sg-ink); font-weight: 600; }
-.apt-meta {
-  display: flex; flex-wrap: wrap; gap: 22px; padding-top: 18px;
-  border-top: 1px solid var(--sg-rule);
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--sg-muted);
+
+.wool {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  mix-blend-mode: multiply;
 }
-.apt-42 {
-  font-family: var(--sg-font-sans);
-  font-size: clamp(104px, 14vw, 148px);
-  line-height: 0.82; letter-spacing: -0.06em; font-weight: 700;
-  color: var(--sg-madder); margin: 0 0 6px;
+
+.page {
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 22px 20px 28px;
 }
-.apt-42 span {
-  font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em;
-  font-weight: 500; color: var(--sg-ink);
+
+/* ——— Mast ——— */
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 8px;
 }
-.apt-cap {
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--sg-muted); margin-bottom: 22px;
+.mast .brand {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
 }
-.apt-fill-row { margin-bottom: 14px; }
-.apt-fill-lab {
-  display: flex; justify-content: space-between; gap: 12px;
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.04em;
-  text-transform: uppercase; color: var(--sg-ink); margin-bottom: 6px;
+.mast .tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-.apt-w { color: var(--sg-muted); font-weight: 500; }
-.apt-fill { height: 4px; background: color-mix(in srgb, var(--sg-ink) 12%, transparent); }
-.apt-fill > i { display: block; height: 100%; background: var(--sg-madder); }
-.apt-btn { margin-top: 22px; }
-.apt-kicker {
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--sg-muted); margin-bottom: 16px;
+.lede {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 22px;
 }
-.apt-leaks-kicker { padding-top: 48px; padding-bottom: 0; }
-.apt-leak {
-  display: grid; grid-template-columns: 88px 1fr; gap: 8px 20px;
-  padding-top: 36px; padding-bottom: 40px;
-  border-bottom: 1px solid var(--sg-rule);
+
+/* ——— Status (quiet meta — no rings) ——— */
+.block-status {
+  padding-bottom: 22px;
+  border-bottom: var(--hair);
+  margin-bottom: 24px;
 }
-.apt-mark {
-  font-family: var(--sg-font-sans);
-  font-size: clamp(56px, 8vw, 80px);
-  line-height: 0.85; letter-spacing: -0.05em; font-weight: 700;
-  color: var(--sg-madder);
+.sec-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: block;
 }
-.apt-kind {
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--sg-muted); margin-top: 8px;
+.shop-name {
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 10px;
 }
-.apt-leak-title {
-  font-family: var(--sg-font-serif);
-  font-size: clamp(24px, 3vw, 32px); font-weight: 400;
-  line-height: 1.2; letter-spacing: -0.01em;
-  margin: 0 0 14px; max-width: 28ch;
+.meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
-.apt-body { font-size: 16px; line-height: 1.6; max-width: 62ch; margin: 0 0 12px; }
-.apt-fact { font-size: 15px; line-height: 1.55; color: var(--sg-muted); max-width: 62ch; margin: 0; }
-.apt-split {
-  display: grid; grid-template-columns: 1fr 1fr;
-  border-bottom: 1.5px solid var(--sg-ink);
+.meta-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  align-items: baseline;
 }
-.apt-split-l { padding-top: 56px; padding-bottom: 56px; border-right: 1.5px solid var(--sg-rule); }
-.apt-split-r { padding-top: 56px; padding-bottom: 56px; background: var(--sg-raised); }
-.apt-serif {
-  font-family: var(--sg-font-serif);
-  font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.01em;
-  margin: 0 0 16px; max-width: 20ch;
+.meta-row .k {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-.apt-sku-head {
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--sg-muted);
-  border-bottom: 1.5px solid var(--sg-ink); padding-bottom: 10px; margin-bottom: 4px;
+.meta-row .v {
+  font-family: var(--ui);
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.35;
+  word-break: break-word;
 }
-.apt-sku {
-  display: flex; justify-content: space-between; gap: 16px;
-  padding: 15px 0; font-family: var(--sg-font-mono); font-size: 14px;
+.meta-row .v a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
 }
-.apt-price { white-space: nowrap; }
-.apt-close { padding-top: 64px; padding-bottom: 72px; }
-.apt-cta {
-  font-family: var(--sg-font-sans);
-  font-size: clamp(24px, 3.4vw, 34px); font-weight: 600;
-  line-height: 1.12; letter-spacing: -0.02em;
-  margin: 0 0 16px; max-width: 22ch;
+
+/* ——— Headline ——— */
+.block-headline {
+  padding-bottom: 24px;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 26px;
 }
-.apt-cal {
-  display: inline-block; margin-top: 18px;
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--sg-muted);
-  text-decoration: underline; text-underline-offset: 3px;
+.block-headline .sec-label {
+  color: var(--madder);
+  margin-bottom: 12px;
 }
-.apt-foot {
-  display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between;
-  padding: 22px clamp(20px, 4vw, 36px);
-  border-top: 1.5px solid var(--sg-ink);
-  font-family: var(--sg-font-mono); font-size: 11px; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--sg-muted);
+.headline {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
-.apt-sticky {
-  display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  height: 44px; align-items: center; justify-content: space-between;
-  padding: 0 16px; background: var(--sg-ink); color: var(--sg-paper);
-  font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.08em;
-  text-transform: uppercase; text-decoration: none;
+
+/* ——— Leaks ——— */
+.block-leaks {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 8px;
 }
-.apt-sticky.show { display: flex; }
-.apt-s-score { color: #e8c4c4; }
-@media (max-width: 820px) {
-  .apt-poster {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "eyebrow"
-      "title"
-      "verdict"
-      "lede"
-      "meta";
-    row-gap: 16px;
+.block-leaks > .sec-label {
+  margin-bottom: 16px;
+}
+
+.leak {
+  background: var(--raised);
+  border: var(--hair);
+  border-bottom: 0;
+  padding: 18px 16px 20px;
+}
+.leak:last-of-type {
+  border-bottom: var(--hair);
+  margin-bottom: 28px;
+}
+.leak-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--madder);
+  border: 1.5px solid var(--ink);
+  padding: 4px 8px;
+}
+.leak-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.leak-title {
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.leak-obs {
+  font-family: var(--ui);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.job-cost {
+  border-top: var(--hair);
+  padding-top: 12px;
+}
+.job-cost .jc-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--madder);
+  margin-bottom: 6px;
+  display: block;
+}
+.job-cost .jc-body {
+  font-family: var(--ui);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.job-cost .jc-body em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--madder);
+}
+
+/* ——— Fix on call ——— */
+.block-fix {
+  padding: 20px 16px 22px;
+  background: var(--sunk);
+  border: var(--ink-hair);
+  margin-bottom: 28px;
+}
+.block-fix .sec-label {
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.fix-line {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* ——— Inline ticket (scroll end) ——— */
+.block-ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: var(--hair);
+  margin-bottom: 20px;
+}
+.ticket {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow:
+    5px 5px 0 0 var(--sunk),
+    0 0 0 1px var(--rule);
+}
+.ticket .body {
+  padding: 20px 18px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.ticket .brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+.ticket .t-brand {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.ticket .serial {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--madder);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 16px 12px;
+  margin-bottom: 14px;
+  border: 2px solid var(--ink);
+  text-align: center;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.path {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.path span { color: var(--muted); margin: 0 6px; }
+.perf {
+  height: 0;
+  position: relative;
+  border-top: 2px dashed var(--ink);
+  margin: 0 12px;
+}
+.perf::before,
+.perf::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 50% !important;
+}
+.perf::before { left: -20px; }
+.perf::after { right: -20px; }
+.stub {
+  padding: 16px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--raised);
+}
+.stub .stub-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.duration {
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.duration-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.admit {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--madder);
+}
+.ticket-note {
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ——— Footer ——— */
+.foot {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding: 8px 0 12px;
+}
+
+/* ——— Sticky Book ——— */
+.sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: var(--paper);
+  border-top: 1.5px solid var(--ink);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 0 0 var(--sunk);
+  max-width: 390px;
+  margin: 0 auto;
+}
+.sticky .cta {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  border: 2px solid var(--ink);
+  display: block;
+  text-align: center;
+  background: var(--madder);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.sticky .hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+@media (min-width: 391px) {
+  .page {
+    max-width: 100%;
+    padding: 32px 40px 40px;
   }
-  .apt-lede { margin-bottom: 8px; }
-  .apt-leak { grid-template-columns: 64px 1fr; gap: 4px 14px; }
-  .apt-split { grid-template-columns: 1fr; }
-  .apt-split-l { border-right: none; border-bottom: 1.5px solid var(--sg-rule); }
+  .headline {
+    font-size: 36px;
+  }
+  .leak-title {
+    font-size: 18px;
+  }
+  .sticky {
+    max-width: 100%;
+  }
 }
 `
