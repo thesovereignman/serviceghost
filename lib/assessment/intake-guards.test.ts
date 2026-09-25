@@ -78,3 +78,33 @@ test('/ and /assessment choose the intake at the page from isAssessmentIntakeRea
   assert.match(assessment, /import \{ isAssessmentIntakeReady \} from '@\/lib\/assessment\/abuse'/)
   assert.match(assessment, /if \(isAssessmentIntakeReady\(\)\) return <DurableAssessmentPage \/>\s*return <LegacyAssessmentPage \/>/)
 })
+
+test('the legacy forms refuse role and disposable addresses before any database, DNS or email work (P7)', async () => {
+  const saved = { ...process.env }
+  try {
+    for (const key of Object.keys(process.env)) if (key.startsWith('SG_ASSESSMENT_')) delete process.env[key]
+    const { submitAssessment, submitHeroAssessment } = await import('../../app/(marketing)/assessment/actions')
+    for (const email of ['postmaster@example.com', 'abuse+x@example.com', 'owner@mailinator.com']) {
+      const page = await submitAssessment(null, form({ website: 'example.com', name: 'Synthetic owner', email }))
+      assert.equal(page?.status, 'error', email)
+      assert.match(page?.status === 'error' ? String(page.fieldErrors?.email) : '', /Role addresses|Disposable/, email)
+      const hero = await submitHeroAssessment(null, form({ website: 'example.com', email }))
+      assert.equal(hero?.status, 'error', email)
+      assert.match(hero?.status === 'error' ? hero.error : '', /Role addresses|Disposable/, `${email}: the hero shows the reason`)
+    }
+  } finally {
+    process.env = saved
+  }
+})
+
+test('the legacy capture keeps the lead but sends no owner email on a failed MX lookup, a duplicate or missing counters', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const source = await readFile('app/(marketing)/assessment/actions.ts', 'utf8')
+  const capture = source.slice(source.indexOf('async function captureLegacyLead'), source.indexOf('export async function submitAssessment'))
+  assert.match(capture, /checkIntakeEmail\(params\.email\)/, 'MX is checked at collection')
+  assert.match(capture, /reserveIntakeSlot\(\{ surface: 'legacy_form', ipHash: await requestIpHash\(\), recipient: email, dedupeRecipient: true \}\)/)
+  assert.match(capture, /if \(slot\.outcome === 'refused'\) return/, 'a cap refuses the submission')
+  assert.match(capture, /const review = address\.mx === 'unverified' \|\| slot\.outcome === 'unavailable'/)
+  assert.match(capture, /if \(lead && !duplicate\) \{/, 'no second alert, confirmation or CRM sync for a repeat')
+  assert.match(capture, /if \(!review\) await sendScorecardConfirmation/, 'review, not accept')
+})

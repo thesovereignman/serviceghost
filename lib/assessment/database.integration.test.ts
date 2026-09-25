@@ -37,16 +37,21 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
     const access = await import('./access')
     const { platformDb } = await import('@/lib/platform/database')
     closeApp = () => platformDb().$client.end()
-    const intake = (overrides: Record<string, unknown> = {}) => ({ requestKey: randomUUID(), name: 'Synthetic owner', email: `${randomUUID()}@example.test`, website: `https://${randomUUID()}.example.test`, ...overrides })
+    // Each synthetic owner gets its own registrable domain, so the shared
+    // per-domain intake cap (lib/intake/limits.ts) never couples tests.
+    const intake = (overrides: Record<string, unknown> = {}) => ({ requestKey: randomUUID(), name: 'Synthetic owner', email: `owner@${randomUUID()}.test`, website: `https://${randomUUID()}.example.test`, ...overrides })
+    // No DNS in tests: the MX lookup is a fake that says the domain accepts mail.
+    const create = (input: unknown, options: Parameters<typeof repo.createAssessment>[1] = {}) => repo.createAssessment(input, { resolveMx: async () => true, ...options })
     const evidence = (url: string, eligible: AssessmentEvidence['eligibility'] = 'eligible'): AssessmentEvidence => ({ version: '1', websiteUrl: url, collectedAt: new Date().toISOString(), eligibility: eligible,
       pages: [{ url, requestedUrl: url, status: 200, collectedAt: new Date().toISOString(), title: 'Synthetic business', text: 'Synthetic plumbing business', links: [], truncated: false }],
       observations: [{ id: 'https', checkId: 'https', result: 'pass', sourceUrl: url, snippet: 'HTTPS response received', limitations: [], basis: 'http' }], limitations: ['Synthetic limited evidence'] })
     const isolate = async () => {
       await db`update assessment_jobs set state='failed', lease_token=null, lease_expires_at=null where state in ('queued','running')`
       await db`update assessment_outbox set state='cancelled', lease_token=null, lease_expires_at=null where state in ('queued','sending')`
+      await db`delete from intake_attempts`
     }
     const ready = async (overrides: Record<string, unknown> = {}) => {
-      const row = await repo.createAssessment(intake(overrides))
+      const row = await create(intake(overrides))
       await workflow.runNextAssessmentCollection(async (url) => evidence(url))
       return row
     }
@@ -54,7 +59,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
 
     await suite.test('concurrent request replay creates one lead, case and intent of each job kind', async () => {
       const input = intake({ reminderConsent: true })
-      const [a,b] = await Promise.all([repo.createAssessment(input), repo.createAssessment(input)])
+      const [a,b] = await Promise.all([create(input), create(input)])
       assert.equal(a.id, b.id)
       assert.equal(a.resultUrl, b.resultUrl)
       assert.equal(a.resultUrl.split('/').at(-1), access.assessmentToken(a.id,'preview'))
@@ -66,8 +71,8 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.equal((await db`select source from leads`)[0].source, 'assessment')
       assert.equal([a, b].filter((result) => result.lead).length, 1)
       assert.deepEqual((await db`select kind from assessment_jobs order by kind`).map((r) => r.kind), ['collect','crm'])
-      await assert.rejects(repo.createAssessment({ ...input, requestKey: randomUUID(), website: String(input.website).replace('https://','http://www.') }), /private result link/)
-      await assert.rejects(repo.createAssessment({ ...input, email: 'other@example.test' }), /already used/)
+      await assert.rejects(create({ ...input, requestKey: randomUUID(), website: String(input.website).replace('https://','http://www.') }), /private result link/)
+      await assert.rejects(create({ ...input, email: 'other@example.test' }), /already used/)
       const [stored] = await db`select * from assessment_cases where id=${a.id}`
       assert.notEqual(stored.result_token_hash, a.resultUrl.split('/').at(-1))
       assert.equal(stored.reminder_confirmed_at, null)
@@ -154,7 +159,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
 
     await suite.test('collection exception holds automatic delivery; expired safe collection retries', async () => {
       await isolate()
-      const row = await repo.createAssessment(intake())
+      const row = await create(intake())
       await db`update assessment_jobs set state='running', attempts=1, lease_token=${randomUUID()}, lease_expires_at=now()-interval '1 second' where case_id=${row.id} and kind='collect'`
       assert.equal((await workflow.runNextAssessmentCollection(async (url) => evidence(url,'unknown')))?.state,'review')
       assert.equal((await db`select * from assessment_outbox where case_id=${row.id}`).length,0)
@@ -163,7 +168,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
 
     await suite.test('unknown CRM acceptance is quarantined and never upserted twice', async () => {
       await isolate()
-      const row = await repo.createAssessment(intake())
+      const row = await create(intake())
       let calls=0
       assert.equal((await workflow.runNextAssessmentContactSync(async () => { calls++; return { status:'uncertain',error:'Synthetic timeout' } }))?.state,'uncertain')
       assert.equal(await workflow.runNextAssessmentContactSync(async () => { calls++; throw new Error('No retry') }),null)
@@ -229,7 +234,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       const { recipientHash } = await import('@/lib/email/hash')
       const { isSuppressed } = await import('@/lib/email/store')
       const email = `${randomUUID()}@example.test`
-      const row = await repo.createAssessment(intake({ email, reminderConsent: true }))
+      const row = await create(intake({ email, reminderConsent: true }))
       const token = access.assessmentToken(row.id, 'unsubscribe')
       const state = async () => (await db`select suppressed_at, reminder_stopped_at from assessment_cases where id=${row.id}`)[0]
 
@@ -294,7 +299,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       await isolate()
       await db`update assessment_outbox set attempted_at=now()-interval '2 days'`
       for (let i=0;i<10;i++) {
-        const row=await repo.createAssessment(intake())
+        const row=await create(intake())
         for (const kind of ['teaser','consent','reminder_2','reminder_5','plan'].slice(0,i===9?4:5)) await db`insert into assessment_outbox(case_id,kind,plan_version,state,attempts,attempted_at,accepted_at,provider_message_id) values(${row.id},${kind},${kind === 'plan' ? 1 : null},'accepted',1,now(),now(),${randomUUID()})`
       }
       await isolate()
@@ -307,8 +312,63 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
 
     await suite.test('domain intake budget is atomic and does not trust forwarded IP headers', async () => {
       const domain=`${randomUUID()}.example.test`
-      const results=await Promise.allSettled(Array.from({length:7},(_,i)=>repo.createAssessment(intake({ website:`${i%2?'http://www.':'https://'}${domain}` }))))
+      const results=await Promise.allSettled(Array.from({length:7},(_,i)=>create(intake({ website:`${i%2?'http://www.':'https://'}${domain}` }))))
       assert.equal(results.filter((r)=>r.status==='fulfilled').length,5)
+    })
+
+    await suite.test('P7 at intake: role, disposable and no-MX addresses are refused; a failed MX lookup holds the case for review', async () => {
+      await isolate()
+      // Duck-typed: the app and this test may load different builds of zod.
+      const fieldError = (pattern: RegExp) => (error: unknown) => (error as Error).name === 'ZodError' &&
+        pattern.test(String((error as { flatten(): { fieldErrors: Record<string, string[]> } }).flatten().fieldErrors.email))
+      await assert.rejects(create(intake({ email: `postmaster@${randomUUID()}.test` })), fieldError(/Role addresses/))
+      await assert.rejects(create(intake({ email: 'abuse+x@example.com' })), fieldError(/Role addresses/))
+      await assert.rejects(create(intake({ email: 'owner@mailinator.com' })), fieldError(/Disposable/))
+      await assert.rejects(create(intake({ email: 'owner@@broken' })), fieldError(/doesn't look complete/))
+      await assert.rejects(create(intake(), { resolveMx: async () => false }), fieldError(/cannot receive mail/))
+      assert.equal((await db`select count(*)::int as n from intake_attempts`)[0].n, 0, 'a refused address reserves nothing')
+
+      const held = await create(intake(), { resolveMx: async () => { throw Object.assign(new Error('timeout'), { code: 'ETIMEOUT' }) } })
+      assert.equal((await db`select type from assessment_events where case_id=${held.id} and type='email_unverified'`).length, 1)
+      assert.equal((await workflow.runNextAssessmentCollection(async (url) => evidence(url)))?.state, 'review')
+      assert.equal((await db`select status from assessment_cases where id=${held.id}`)[0].status, 'review')
+      assert.equal((await db`select * from assessment_outbox where case_id=${held.id}`).length, 0, 'no teaser is queued until an operator approves')
+    })
+
+    await suite.test('P19: per-IP and per-registrable-domain caps on the durable intake', async () => {
+      await isolate()
+      const { IntakeLimitError, INTAKE_IP_DAILY_CAP, INTAKE_RECIPIENT_DOMAIN_DAILY_CAP } = await import('@/lib/intake/limits')
+      const ipHash = 'a'.repeat(64)
+      for (let i = 0; i < INTAKE_IP_DAILY_CAP; i++) await create(intake(), { ipHash })
+      await assert.rejects(create(intake(), { ipHash }), (error: unknown) => error instanceof IntakeLimitError && error.reason === 'ip_daily_cap')
+      assert.ok(await create(intake(), { ipHash: 'b'.repeat(64) }), 'another IP is unaffected')
+      assert.ok(await create(intake(), { ipHash: null }), 'an untrusted or unknown IP skips only the per-IP cap')
+      assert.doesNotMatch(JSON.stringify(await db`select * from intake_attempts`), /\.test|owner@/, 'hashes only')
+
+      await isolate()
+      const company = `${randomUUID()}.test`
+      for (let i = 0; i < INTAKE_RECIPIENT_DOMAIN_DAILY_CAP; i++) await create(intake({ email: `person${i}@${i % 2 ? 'mail.' : ''}${company}` }))
+      await assert.rejects(create(intake({ email: `person9@${company}` })), (error: unknown) => error instanceof IntakeLimitError && error.reason === 'recipient_domain_daily_cap')
+      for (let i = 0; i < INTAKE_RECIPIENT_DOMAIN_DAILY_CAP + 1; i++) await create(intake({ email: `person${i}.${randomUUID().slice(0, 8)}@gmail.com` }))
+    })
+
+    await suite.test('the legacy form limits: recipient dedupe within 24 hours, IP cap, pruning after two days', async () => {
+      await isolate()
+      const { reserveIntakeSlot, INTAKE_IP_DAILY_CAP } = await import('@/lib/intake/limits')
+      const slot = (recipient: string, ipHash: string | null = null) => reserveIntakeSlot({ surface: 'legacy_form', ipHash, recipient, dedupeRecipient: true })
+      const recipient = `owner@${randomUUID()}.test`
+      assert.deepEqual(await slot(recipient), { outcome: 'accepted' })
+      assert.deepEqual(await slot(recipient), { outcome: 'duplicate' })
+      assert.deepEqual(await reserveIntakeSlot({ surface: 'assessment', ipHash: null, recipient, dedupeRecipient: true }), { outcome: 'accepted' }, 'dedupe is per form')
+      await db`update intake_attempts set created_at = now() - interval '25 hours'`
+      assert.deepEqual(await slot(recipient), { outcome: 'accepted' }, 'after 24 hours it is a new request')
+      await isolate()
+      const ipHash = 'c'.repeat(64)
+      for (let i = 0; i < INTAKE_IP_DAILY_CAP; i++) assert.equal((await slot(`owner@${randomUUID()}.test`, ipHash)).outcome, 'accepted')
+      assert.deepEqual(await slot(`owner@${randomUUID()}.test`, ipHash), { outcome: 'refused', reason: 'ip_daily_cap' })
+      await db`update intake_attempts set created_at = now() - interval '3 days'`
+      await slot(`owner@${randomUUID()}.test`, ipHash)
+      assert.equal((await db`select count(*)::int as n from intake_attempts`)[0].n, 1, 'rows older than two days are pruned')
     })
 
     await suite.test('public POST boundaries reject wrong origins; one-click unsubscribe is the sole originless mutation', async () => {
@@ -318,7 +378,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.equal((await consent(new Request('http://localhost:3000/api/assessment/consent',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://attacker.example'},body:'{}'}))).status,403)
       delete process.env.CRON_SECRET
       assert.equal((await sweep(new Request('http://localhost:3000/api/assessment/sweep'))).status,401)
-      const row=await repo.createAssessment(intake())
+      const row=await create(intake())
       const token=access.assessmentToken(row.id,'unsubscribe')
       assert.equal((await unsubscribe(new Request(`http://localhost:3000/api/assessment/unsubscribe?token=${token}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'List-Unsubscribe=One-Click'}))).status,200)
       // One-click is the reminders' List-Unsubscribe: it stops reminders, not the requested mail (R1).
@@ -334,7 +394,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
     await suite.test('a revised plan gets its own email intent; a repeated release does not (B4)', async () => {
       const { OUTBOX_PLAN_CONFLICT } = repo
       const { assessmentOutbox } = await import('@/db/schema')
-      const row = await repo.createAssessment(intake())
+      const row = await create(intake())
       const release = (planVersion: number) => platformDb().insert(assessmentOutbox).values({ caseId: row.id, kind: 'plan', planVersion }).onConflictDoNothing(OUTBOX_PLAN_CONFLICT)
       await release(1); await release(1); await release(2)
       assert.deepEqual((await db`select plan_version from assessment_outbox where case_id=${row.id} and kind='plan' order by plan_version`).map((r) => r.plan_version), [1, 2])

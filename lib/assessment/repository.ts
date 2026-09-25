@@ -1,13 +1,15 @@
 import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { and, desc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
-import { z } from 'zod'
+import { z, ZodError } from 'zod'
 import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox, assessmentPlans, leads, type Lead } from '@/db/schema'
 import { platformDb } from '@/lib/platform/database'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { OFFER } from '@/lib/commerce/offer'
 import { recipientHash } from '@/lib/email/hash'
 import { insertMarketingOptOut, insertSuppression } from '@/lib/email/store'
+import { checkIntakeEmail, INTAKE_EMAIL_MESSAGES, intakeEmailProblem, type IntakeEmailDeps } from '@/lib/intake/address'
+import { IntakeLimitError, reserveIntakeSlot } from '@/lib/intake/limits'
 import { assessmentLinks, assessmentToken, tokenHash, withAssessmentOperator } from './access'
 import type { WebsiteAssessment } from './types'
 
@@ -37,14 +39,35 @@ export const assessmentIntakeSchema = z.object({
     return `${url.protocol}//${url.hostname.toLowerCase()}`
   }),
   name: z.string().trim().min(1).max(120),
-  email: z.string().trim().email().max(200).transform((value) => value.toLowerCase()),
+  // P7 at collection: syntax, role addresses, disposable domains (the MX
+  // lookup runs in createAssessment, which can wait on DNS).
+  email: z.string().trim().max(200).transform((value) => value.toLowerCase()).superRefine((value, context) => {
+    const problem = intakeEmailProblem(value)
+    if (problem) context.addIssue({ code: z.ZodIssueCode.custom, message: INTAKE_EMAIL_MESSAGES[problem] })
+  }),
   businessName: z.string().trim().max(200).optional(),
   reminderConsent: z.boolean().default(false),
   attribution: z.record(z.string().max(500)).optional(),
 })
 
-export async function createAssessment(input: unknown) {
+export interface CreateAssessmentOptions extends IntakeEmailDeps {
+  /** The keyed client-IP hash (lib/intake/client-ip.ts); null or absent skips the per-IP cap. */
+  ipHash?: string | null
+}
+
+/**
+ * The durable intake. Besides its own budgets (100 a day, five per website
+ * domain, three per recipient, one per recipient and website), it applies
+ * the shared intake limits (lib/intake/limits.ts: per IP, per registrable
+ * recipient domain) and the P7 address checks. A recipient domain without MX
+ * is refused; a failed MX lookup keeps the request but marks the case
+ * 'email_unverified', so collection puts it in review instead of sending the
+ * teaser automatically.
+ */
+export async function createAssessment(input: unknown, options: CreateAssessmentOptions = {}) {
   const data = assessmentIntakeSchema.parse(input)
+  const address = await checkIntakeEmail(data.email, options)
+  if (!address.ok) throw new ZodError([{ code: z.ZodIssueCode.custom, path: ['email'], message: address.message }])
   const domain = new URL(data.website).hostname.replace(/^www\./, '')
   const id = randomUUID()
   const resultTokenHash = tokenHash(assessmentToken(id, 'result'))!
@@ -72,6 +95,8 @@ export async function createAssessment(input: unknown) {
     const [{ count }] = await tx.select({ count: sql<number>`count(*)::integer` }).from(assessmentCases)
       .where(and(eq(assessmentCases.email, data.email), sql`${assessmentCases.createdAt} > now() - interval '1 day'`))
     if (count >= 3) throw new Error('Please use your existing result or try again tomorrow')
+    const slot = await reserveIntakeSlot({ surface: 'assessment', ipHash: options.ipHash ?? null, recipient: data.email, dedupeRecipient: false }, tx)
+    if (slot.outcome === 'refused') throw new IntakeLimitError(slot.reason)
     const [lead] = await tx.insert(leads).values({ name: data.name, email: data.email, websiteUrl: data.website,
       businessName: data.businessName || null, source: 'assessment', notes: `${OFFER.scorecard.publicName} request` }).returning()
     const [created] = await tx.insert(assessmentCases).values({ id, requestKey: data.requestKey, leadId: lead.id,
@@ -81,12 +106,20 @@ export async function createAssessment(input: unknown) {
     await tx.insert(assessmentJobs).values([{ caseId: id }, { caseId: id, kind: 'crm' }])
     await tx.insert(assessmentEvents).values({ caseId: id, provider: 'app', providerEventId: `intake:${data.requestKey}`,
       type: 'requested', occurredAt: time, details: { reminderRequested: data.reminderConsent, consentVersion: created.consentVersion } })
+    if (address.mx === 'unverified') {
+      // P7: review, not accept. runNextAssessmentCollection holds the case for an operator.
+      await tx.insert(assessmentEvents).values({ caseId: id, provider: 'app', providerEventId: `email-unverified:${id}`,
+        type: EMAIL_UNVERIFIED_EVENT, occurredAt: time, details: { reason: 'mx_lookup_failed' } })
+    }
     return { row: created, lead }
   })
   // `lead` is set only when this call created the case, so a replayed request
   // never alerts twice. Callers notify after the transaction has committed.
   return { id: row.id, email: row.email, website: row.websiteUrl, resultUrl: assessmentLinks(row.id).previewUrl, lead }
 }
+
+/** Marks a case whose address could not be MX-verified at intake (P7). */
+export const EMAIL_UNVERIFIED_EVENT = 'email_unverified'
 
 export async function getAssessmentByToken(token: string) {
   const hash = tokenHash(token)

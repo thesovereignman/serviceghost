@@ -1,9 +1,9 @@
 import 'server-only'
-import { Resolver } from 'node:dns/promises'
 import { emailDomain, isBlockedRoleAddress, isDisposableDomain, normalizeEmailAddress, SHARED_MAILBOX_DOMAINS } from './address'
 import { getCampaign, type Campaign, type CampaignId, type CampaignMessageKind, type ConsentKind } from './campaigns'
 import { escapeHtml, senderPostalAddress, sesReplyTo } from './footer'
 import { recipientDomainHash, recipientHash } from './hash'
+import { domainHasMx } from './mx'
 import { sendEmail, sesSendingDisabled, type TransportMessage, type TransportRefusal, type TransportResult } from './ses'
 import { staffAllowlist } from './staff'
 import { emailGuardStore } from './store'
@@ -165,22 +165,7 @@ export function contentRefusal(campaign: Campaign, kind: CampaignMessageKind, me
   return null
 }
 
-/**
- * P7: the recipient domain publishes at least one usable MX record. A null
- * MX (RFC 7505) or a missing domain is false; a DNS failure throws, and the
- * guard refuses as unverified (retryable).
- */
-export async function domainHasMx(domain: string, timeoutMs = 3_000): Promise<boolean> {
-  const resolver = new Resolver({ timeout: timeoutMs, tries: 1 })
-  try {
-    const records = await resolver.resolveMx(domain)
-    return records.some((record) => record.exchange && record.exchange !== '.')
-  } catch (error) {
-    const code = (error as { code?: string }).code
-    if (code === 'ENODATA' || code === 'ENOTFOUND') return false
-    throw error
-  }
-}
+export { domainHasMx }
 
 function replyToFor(campaign: Campaign, message: GuardedMessage, env: NodeJS.ProcessEnv): { ok: true; replyTo?: string } | { ok: false; reason: GuardRefusal } {
   if (campaign.replyTo === 'caller') return { ok: true, replyTo: message.replyTo }

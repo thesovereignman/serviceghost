@@ -8,7 +8,7 @@ import { assessmentLinks } from './access'
 import { collectAssessmentEvidence } from './collector'
 import { scoreAssessment } from './rubric'
 import { sendAssessmentMail, type AssessmentMailInput, type AssessmentMailOutcome } from './mail'
-import { OUTBOX_INTENT_CONFLICT, resolvePendingAssessmentBookings, scheduleReminders } from './repository'
+import { EMAIL_UNVERIFIED_EVENT, OUTBOX_INTENT_CONFLICT, resolvePendingAssessmentBookings, scheduleReminders } from './repository'
 import { assessmentContactSyncEnabled, syncAssessmentContact } from './crm'
 import type { WebsiteAssessment } from './types'
 
@@ -39,11 +39,16 @@ export async function runNextAssessmentCollection(collect = collectAssessmentEvi
     const evidence = await collect(claimed.assessment.websiteUrl)
     const result = scoreAssessment(evidence)
     const homepage = evidence.pages[0]
-    const needsReview = evidence.eligibility !== 'eligible' || !homepage || homepage.status === null || homepage.status >= 400 || Boolean(homepage.error)
+    const evidenceReview = evidence.eligibility !== 'eligible' || !homepage || homepage.status === null || homepage.status >= 400 || Boolean(homepage.error)
+    let needsReview = evidenceReview
     const completed = await platformDb().transaction(async (tx) => {
       const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.id, claimed.job.id),
         eq(assessmentJobs.state, 'running'), eq(assessmentJobs.leaseToken, claimed.leaseToken), sql`${assessmentJobs.leaseExpiresAt} > now()`)).for('update').limit(1)
       if (!job) return false
+      // P7: an address whose MX lookup failed at intake is reviewed before any automatic email.
+      const [unverified] = await tx.select({ id: assessmentEvents.id }).from(assessmentEvents)
+        .where(and(eq(assessmentEvents.caseId, job.caseId), eq(assessmentEvents.type, EMAIL_UNVERIFIED_EVENT))).limit(1)
+      needsReview = evidenceReview || Boolean(unverified)
       await tx.update(assessmentCases).set({ publicResult: result, evidence, flags: evidence.limitations,
         status: needsReview ? 'review' : 'ready', stage: 'teaser_ready', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
       await tx.update(assessmentJobs).set({ state: 'succeeded', leaseToken: null, leaseExpiresAt: null, completedAt: time }).where(eq(assessmentJobs.id, job.id))
