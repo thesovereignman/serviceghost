@@ -9,12 +9,12 @@ SELECT c.relname, pg_get_userbyid(c.relowner) AS owner, c.relrowsecurity AS rls
 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE n.nspname = 'public' AND c.relkind = 'r' ORDER BY c.relname;
 
--- 2. None of the 15 tables that 0001, 0002 and 0005 create may exist yet (all NULL).
+-- 2. None of the 17 tables that 0001, 0002, 0005 and 0006 create may exist yet (all NULL).
 SELECT t AS table_name, to_regclass('public.' || t) AS existing
 FROM unnest(ARRAY['platform_users','platform_sessions','platform_accounts','platform_verifications',
   'platform_two_factors','platform_rate_limits','platform_mfa_grants','tenant_memberships',
   'assessment_cases','assessment_jobs','assessment_outbox','assessment_events','assessment_plans',
-  'email_sends','email_suppressions']) AS t;
+  'email_sends','email_suppressions','email_marketing_opt_outs','intake_attempts']) AS t;
 
 -- 3. Is there a drizzle ledger yet? (expected: NULL before the baseline step)
 SELECT to_regclass('drizzle.__drizzle_migrations') AS drizzle_ledger;

@@ -43,6 +43,13 @@
       "when": 1790335973410,
       "tag": "0005_email_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790343163628,
+      "tag": "0006_intake_limits",
+      "breakpoints": true
     }
   ]
 }

@@ -568,3 +568,57 @@ export const emailSuppressions = pgTable('email_suppressions', {
 
 export type EmailSend = typeof emailSends.$inferSelect
 export type EmailSuppression = typeof emailSuppressions.$inferSelect
+
+// ---------------------------------------------------------------------------
+// Marketing opt-outs and public-form intake limits (migration 0006,
+// docs/email/SES-RULES.md U2, U5, P6, P7, P19 and R1).
+// ---------------------------------------------------------------------------
+
+/**
+ * A recipient who stopped reminders and other marketing (news stream) only.
+ * Unlike email_suppressions it never blocks mail the person asked for: the
+ * scorecard, the reviewed plan, a sign-in link (R1). "Stop all", hard bounces
+ * and complaints stay in email_suppressions and block everything. Keyed by
+ * recipient hash (lib/email/hash.ts); no address is stored.
+ */
+export const emailMarketingOptOuts = pgTable('email_marketing_opt_outs', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  recipientHash: text('recipient_hash').notNull(),
+  /** 'one_click' (RFC 8058 POST), 'unsubscribe_link' (the preference page) or 'operator'. */
+  source: text('source').notNull(),
+  campaignId: text('campaign_id'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  unique('email_marketing_opt_outs_recipient_key').on(t.recipientHash),
+  check('email_marketing_opt_outs_source_check', sql`${t.source} in ('one_click','unsubscribe_link','operator')`),
+]).enableRLS()
+
+/**
+ * One row per accepted public-form submission that can trigger email
+ * (lib/intake/limits.ts): the per-IP daily cap, the per-recipient 24-hour
+ * dedupe and the per-registrable-domain daily cap. Only keyed hashes are
+ * stored, never an address or an IP, and rows older than two days are pruned.
+ */
+export const intakeAttempts = pgTable('intake_attempts', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  /** 'legacy_form' (main's /assessment and hero forms) or 'assessment' (the durable intake). */
+  surface: text('surface').notNull(),
+  /** 'accepted' or 'duplicate' (same recipient on the same surface within 24 hours). */
+  outcome: text('outcome').notNull(),
+  /** null when the client IP did not come from a trusted platform header. */
+  ipHash: text('ip_hash'),
+  recipientHash: text('recipient_hash').notNull(),
+  /** Hash of the recipient's registrable domain (example.co.uk for a@mail.example.co.uk). */
+  recipientDomainHash: text('recipient_domain_hash').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index('intake_attempts_created_idx').on(t.createdAt),
+  index('intake_attempts_ip_idx').on(t.ipHash, t.createdAt),
+  index('intake_attempts_recipient_idx').on(t.recipientHash, t.createdAt),
+  index('intake_attempts_domain_idx').on(t.recipientDomainHash, t.createdAt),
+  check('intake_attempts_surface_check', sql`${t.surface} in ('legacy_form','assessment')`),
+  check('intake_attempts_outcome_check', sql`${t.outcome} in ('accepted','duplicate')`),
+]).enableRLS()
+
+export type EmailMarketingOptOut = typeof emailMarketingOptOuts.$inferSelect
+export type IntakeAttempt = typeof intakeAttempts.$inferSelect
