@@ -13,6 +13,12 @@ import { OFFER } from '@/lib/commerce/offer'
  * Budgets are app-side ceilings inside the brand cap of 50 sends per UTC day
  * (V1). They are policy numbers the founder may tune; they are not quotas
  * anyone promised.
+ *
+ * Nothing the public can trigger may use up the brand cap for everyone else:
+ * staff alerts (one per lead, from any public form) have their own budget of
+ * 15 inside the cap, and an alert over it goes to the K3-a fallback; sign-in
+ * links go only to invited members, one per member per minute, and are
+ * exempt from the brand and domain caps so nobody can lock operators out.
  */
 
 export type SesStream = 'tx' | 'news' | 'internal'
@@ -64,16 +70,23 @@ export interface Campaign {
    * suppressions block every campaign.
    */
   ignoresUnsubscribe: boolean
+  /**
+   * Counts toward, and is refused by, the brand cap of 50 per UTC day (V1)
+   * and the per-recipient-domain cap (P6). false only for sign-in links.
+   */
+  brandCapped: boolean
   /** Sends per UTC day for this campaign; null = only the brand cap applies. */
   dailyBudget: number | null
   /** Sends per recipient per rolling 24 hours; null = no per-recipient limit. */
   perRecipientPerDay: number | null
+  /** Minimum seconds between two sends to one recipient; null = none. */
+  recipientCooldownSeconds: number | null
   /** Sends about one object (lead, case, prospect) per rolling 24 hours; null = no limit. */
   perObjectPerDay: number | null
   description: string
 }
 
-/** V1: service-ghost, tx + news + internal, per UTC day. */
+/** V1: service-ghost, tx + news + internal staff alerts, per UTC day (sign-in links exempt). */
 export const BRAND_DAILY_CAP = 50
 /** P6: external sends to one recipient domain per UTC day (large mailbox providers exempt). */
 export const RECIPIENT_DOMAIN_DAILY_CAP = 10
@@ -85,7 +98,9 @@ export const CAMPAIGNS = {
   'sg-internal-alerts': {
     id: 'sg-internal-alerts', stream: 'internal', status: 'active', consent: 'staff_allowlist', doubleOptIn: false, guarded: true,
     objectTag: 'lead_id', kinds: { new_lead: { subject: null, commercial: false } },
-    replyTo: 'caller', ignoresUnsubscribe: false, dailyBudget: null, perRecipientPerDay: null, perObjectPerDay: 1,
+    // Every public form alerts staff once per new lead, so the alerts get
+    // their own share of the brand cap; over it, K3-a (Resend) takes over.
+    replyTo: 'caller', ignoresUnsubscribe: false, brandCapped: true, dailyBudget: 15, perRecipientPerDay: null, recipientCooldownSeconds: null, perObjectPerDay: 1,
     description: 'New-lead alert to Service Ghost staff (SES-RULES §3 rows 2 and 10). K3-a Resend fallback allowed.',
   },
   'sg-lead-confirmation': {
@@ -97,13 +112,16 @@ export const CAMPAIGNS = {
       // The same confirmation with the secondary Launch Call CTA (S4, S7): postal address and stop-all link required.
       scorecard_request_cta: { subject: `Your ${SCORECARD} is being prepared`, commercial: true },
     },
-    replyTo: 'optional', ignoresUnsubscribe: false, dailyBudget: 20, perRecipientPerDay: 1, perObjectPerDay: 1,
+    replyTo: 'optional', ignoresUnsubscribe: false, brandCapped: true, dailyBudget: 20, perRecipientPerDay: 1, recipientCooldownSeconds: null, perObjectPerDay: 1,
     description: 'Legacy /assessment and hero form confirmation to the person who submitted it (§3 row 1).',
   },
   'sg-platform-auth': {
     id: 'sg-platform-auth', stream: 'tx', status: 'active', consent: 'platform_member', doubleOptIn: false, guarded: true,
     objectTag: 'user_id', kinds: { sign_in: { subject: 'Sign in to Service Ghost', commercial: false } },
-    replyTo: 'optional', ignoresUnsubscribe: true, dailyBudget: 20, perRecipientPerDay: 10, perObjectPerDay: null,
+    // Anyone can ask for a member's link, so a daily or per-domain limit would
+    // let them lock the member out. One link per member per minute bounds the
+    // volume instead (better-auth adds 3 requests per minute per IP).
+    replyTo: 'optional', ignoresUnsubscribe: true, brandCapped: false, dailyBudget: null, perRecipientPerDay: null, recipientCooldownSeconds: 60, perObjectPerDay: null,
     description: 'Magic-link sign-in for invited platform members (§3 row 11).',
   },
   'sg-business-leak-v1': {
@@ -114,7 +132,7 @@ export const CAMPAIGNS = {
       consent: { subject: 'Confirm your two assessment reminders', commercial: false },
       plan: { subject: 'Your reviewed 30-day action plan is ready', commercial: false },
     },
-    replyTo: 'required', ignoresUnsubscribe: false, dailyBudget: 40, perRecipientPerDay: 5, perObjectPerDay: 1,
+    replyTo: 'required', ignoresUnsubscribe: false, brandCapped: true, dailyBudget: 40, perRecipientPerDay: 5, recipientCooldownSeconds: null, perObjectPerDay: 1,
     description: `${SCORECARD} teaser, reminder double-opt-in confirmation and reviewed ${ASSESSMENT} plan (§3 rows 5, 6, 8).`,
   },
   'sg-business-leak-reminders-v1': {
@@ -126,7 +144,7 @@ export const CAMPAIGNS = {
       reminder_2: { subject: `Your ${ASSESSMENT} is still available`, commercial: true },
       reminder_5: { subject: `Your ${ASSESSMENT} is still available`, commercial: true },
     },
-    replyTo: 'required', ignoresUnsubscribe: false, dailyBudget: 20, perRecipientPerDay: 1, perObjectPerDay: 1,
+    replyTo: 'required', ignoresUnsubscribe: false, brandCapped: true, dailyBudget: 20, perRecipientPerDay: 1, recipientCooldownSeconds: null, perObjectPerDay: 1,
     description: `Day 2 and day 5 ${ASSESSMENT} booking reminders, double opt-in only (§3 row 7).`,
   },
   'sg-path-a-ready': {
@@ -136,12 +154,16 @@ export const CAMPAIGNS = {
     id: 'sg-path-a-ready', stream: 'tx', status: 'active', consent: 'founder_path_a', doubleOptIn: false, guarded: false,
     objectTag: 'prospect_id', kinds: { scorecard_ready: { subject: null, commercial: true } },
     // The only limit the founder allowed: one send per prospect per 24 hours.
-    replyTo: 'optional', ignoresUnsubscribe: false, dailyBudget: null, perRecipientPerDay: null, perObjectPerDay: 1,
+    replyTo: 'optional', ignoresUnsubscribe: false, brandCapped: true, dailyBudget: null, perRecipientPerDay: null, recipientCooldownSeconds: null, perObjectPerDay: 1,
     description: 'Path A: operator-triggered private scorecard link to a prospect (§3 row 3, founder exception).',
   },
 } as const satisfies Record<string, Campaign>
 
 export type CampaignId = keyof typeof CAMPAIGNS
+
+/** Campaigns outside the brand and recipient-domain caps (sign-in links). */
+export const BRAND_CAP_EXEMPT_CAMPAIGN_IDS: readonly string[] = Object.values(CAMPAIGNS as Record<string, Campaign>)
+  .filter((campaign) => !campaign.brandCapped).map((campaign) => campaign.id)
 
 export function isCampaignId(value: string): value is CampaignId {
   return Object.prototype.hasOwnProperty.call(CAMPAIGNS, value)

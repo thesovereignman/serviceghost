@@ -39,8 +39,9 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
 
     await suite.test('the brand cap of 50 per UTC day is atomic across concurrent sends (V1)', async () => {
       await reset()
+      // Path A has no budget of its own, so only the brand cap limits it here.
       const results = await Promise.all(Array.from({ length: 60 }, (_, i) =>
-        store.reserve({ ...request('sg-internal-alerts', `staff${i}@simulator.amazonses.com`), domainCapped: false })))
+        store.reserve({ ...request('sg-path-a-ready', `owner${i}@simulator.amazonses.com`), domainCapped: false })))
       assert.equal(results.filter((r) => r.ok).length, 50)
       assert.ok(results.filter((r) => !r.ok).every((r) => !r.ok && r.reason === 'brand_daily_cap'))
       const [{ n }] = await db`select count(*)::int as n from email_sends where status = 'reserved'`
@@ -57,9 +58,9 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
       await db`update email_sends set status = 'failed'`
       assert.equal((await store.reserve(request('sg-lead-confirmation', 'a@one.example'))).ok, true)
       await reset()
-      for (let i = 0; i < 10; i++) assert.equal((await store.reserve(request('sg-platform-auth', `user${i}@two.example`))).ok, true)
-      assert.deepEqual(await store.reserve(request('sg-platform-auth', 'user10@two.example')), { ok: false, reason: 'recipient_domain_daily_cap' })
-      assert.equal((await store.reserve({ ...request('sg-platform-auth', 'user10@two.example'), domainCapped: false })).ok, true, 'shared mailbox domains are exempt')
+      for (let i = 0; i < 10; i++) assert.equal((await store.reserve(request('sg-path-a-ready', `user${i}@two.example`))).ok, true)
+      assert.deepEqual(await store.reserve(request('sg-path-a-ready', 'user10@two.example')), { ok: false, reason: 'recipient_domain_daily_cap' })
+      assert.equal((await store.reserve({ ...request('sg-path-a-ready', 'user10@two.example'), domainCapped: false })).ok, true, 'shared mailbox domains are exempt')
       await reset()
       for (let i = 0; i < 20; i++) assert.equal((await store.reserve({ ...request('sg-lead-confirmation', `p${i}@three${i}.example`), domainCapped: false })).ok, true)
       assert.deepEqual(await store.reserve(request('sg-lead-confirmation', 'p20@three20.example')), { ok: false, reason: 'campaign_daily_budget' })
@@ -67,6 +68,31 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
       const prospect = randomUUID()
       assert.equal((await store.reserve({ ...request('sg-path-a-ready', 'owner@four.example', prospect), domainCapped: false })).ok, true)
       assert.deepEqual(await store.reserve({ ...request('sg-path-a-ready', 'owner@four.example', prospect), domainCapped: false }), { ok: false, reason: 'object_cooldown' }, 'Path A: one send per prospect per 24 hours')
+    })
+
+    await suite.test('public input cannot use up the brand cap: staff alerts stop at 15, sign-in links are exempt', async () => {
+      await reset()
+      // A flood of form submissions: one staff alert per new lead.
+      const alerts = []
+      for (let i = 0; i < 20; i++) alerts.push(await store.reserve({ ...request('sg-internal-alerts', 'staff@simulator.amazonses.com'), domainCapped: false }))
+      assert.equal(alerts.filter((r) => r.ok).length, 15)
+      assert.ok(alerts.slice(15).every((r) => !r.ok && r.reason === 'campaign_daily_budget'), 'alerts over 15 go to the K3-a fallback')
+      // Sign-in requests for many members, all on one domain: no brand, domain or daily limit.
+      for (let i = 0; i < 60; i++) assert.equal((await store.reserve(request('sg-platform-auth', `member${i}@six.example`))).ok, true, `sign-in ${i}`)
+      assert.equal((await store.reserve(request('sg-lead-confirmation', 'owner@six.example'))).ok, true, 'a customer confirmation still reserves')
+      const [{ n }] = await db`select count(*)::int as n from email_sends where campaign_id <> 'sg-platform-auth'`
+      assert.equal(n, 16)
+    })
+
+    await suite.test('sign-in links: one per member per minute, never a daily lockout', async () => {
+      await reset()
+      const member = 'member@seven.example'
+      assert.equal((await store.reserve(request('sg-platform-auth', member))).ok, true)
+      assert.deepEqual(await store.reserve(request('sg-platform-auth', member)), { ok: false, reason: 'recipient_cooldown' })
+      for (let i = 0; i < 30; i++) {
+        await db`update email_sends set sent_at = sent_at - interval '2 minutes' where campaign_id = 'sg-platform-auth'`
+        assert.equal((await store.reserve(request('sg-platform-auth', member))).ok, true, `link ${i + 2} after the cooldown`)
+      }
     })
 
     await suite.test('complete records the MessageId against the reserved row; addresses are never stored', async () => {

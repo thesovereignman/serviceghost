@@ -69,9 +69,13 @@ function createPlatformAuth() {
           if (!invited) return
           try {
             await signInMail.send({ to: email, userId: invited.id, loginUrl: loginURL })
-          } catch {
-            // Never log the provider body, recipient, URL or token.
-            throw new Error('Sign-in email could not be delivered')
+          } catch (error) {
+            // Same answer as for an uninvited address: a refusal (for example
+            // the one-per-minute cooldown) or an SES error must not tell a
+            // caller that the address belongs to a member. Log only the
+            // guard's reason code; never the provider body, recipient, URL or token.
+            const reason = error instanceof Error && /^[a-z_]{1,64}$/.test(error.message) ? error.message : 'error'
+            console.error(`[platform-auth] sign-in email not sent (${reason})`)
           }
         },
       }),

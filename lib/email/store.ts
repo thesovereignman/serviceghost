@@ -2,7 +2,7 @@ import 'server-only'
 import { and, eq, sql } from 'drizzle-orm'
 import { emailMarketingOptOuts, emailSends, emailSuppressions } from '@/db/schema'
 import { emailDb, platformDb } from '@/lib/platform/database'
-import { BRAND_DAILY_CAP, RECIPIENT_DOMAIN_DAILY_CAP } from './campaigns'
+import { BRAND_CAP_EXEMPT_CAMPAIGN_IDS, BRAND_DAILY_CAP, RECIPIENT_DOMAIN_DAILY_CAP } from './campaigns'
 import type { ConsentQuery, GuardStore, ReservationRequest, SendCompletion } from './guard'
 
 /**
@@ -67,26 +67,35 @@ export async function isSuppressed(recipientHash: string, { ignoreUnsubscribe, m
  * Check every cap and insert the 'reserved' row in one transaction under a
  * global advisory lock, so two concurrent sends cannot both take the last
  * slot (V1). The row is committed before SES is called.
+ *
+ * The brand total and the per-domain count leave out the campaigns exempt
+ * from them (sign-in links, lib/email/campaigns.ts), so requests nobody has
+ * to prove anything to make cannot use up the cap for every other send.
  */
 export async function reserve(request: ReservationRequest) {
   const { campaign } = request
+  const exempt = sql`campaign_id not in (${sql.join(BRAND_CAP_EXEMPT_CAMPAIGN_IDS.map((id) => sql`${id}`), sql`, `)})`
+  const cooldown = campaign.recipientCooldownSeconds ?? 0
   return emailDb().transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('sg-email-guard-v1', 0))`)
-    const [counts] = await tx.execute<{ brand: number; campaign: number; recipient: number; domain: number; object: number }>(sql`
+    const [counts] = await tx.execute<{ brand: number; campaign: number; recipient: number; cooldown: number; domain: number; object: number }>(sql`
       select
-        count(*) filter (where sent_at >= ${UTC_DAY_START})::int as brand,
+        count(*) filter (where sent_at >= ${UTC_DAY_START} and ${exempt})::int as brand,
         count(*) filter (where sent_at >= ${UTC_DAY_START} and campaign_id = ${campaign.id})::int as campaign,
         count(*) filter (where sent_at > now() - interval '24 hours' and campaign_id = ${campaign.id}
           and recipient_hash = ${request.recipientHash})::int as recipient,
-        count(*) filter (where sent_at >= ${UTC_DAY_START} and stream <> 'internal' and domain_hash = ${request.domainHash})::int as domain,
+        count(*) filter (where sent_at > now() - make_interval(secs => ${cooldown}) and campaign_id = ${campaign.id}
+          and recipient_hash = ${request.recipientHash})::int as cooldown,
+        count(*) filter (where sent_at >= ${UTC_DAY_START} and stream <> 'internal' and ${exempt} and domain_hash = ${request.domainHash})::int as domain,
         count(*) filter (where sent_at > now() - interval '24 hours' and campaign_id = ${campaign.id}
           and object_id = ${request.objectId})::int as object
       from email_sends where ${COUNTED} and sent_at > now() - interval '48 hours'`)
-    if (counts.brand >= BRAND_DAILY_CAP) return { ok: false as const, reason: 'brand_daily_cap' as const }
+    if (campaign.brandCapped && counts.brand >= BRAND_DAILY_CAP) return { ok: false as const, reason: 'brand_daily_cap' as const }
     if (campaign.dailyBudget !== null && counts.campaign >= campaign.dailyBudget) return { ok: false as const, reason: 'campaign_daily_budget' as const }
     if (campaign.perObjectPerDay !== null && counts.object >= campaign.perObjectPerDay) return { ok: false as const, reason: 'object_cooldown' as const }
     if (campaign.perRecipientPerDay !== null && counts.recipient >= campaign.perRecipientPerDay) return { ok: false as const, reason: 'recipient_daily_limit' as const }
-    if (request.domainCapped && counts.domain >= RECIPIENT_DOMAIN_DAILY_CAP) return { ok: false as const, reason: 'recipient_domain_daily_cap' as const }
+    if (campaign.recipientCooldownSeconds !== null && counts.cooldown > 0) return { ok: false as const, reason: 'recipient_cooldown' as const }
+    if (campaign.brandCapped && request.domainCapped && counts.domain >= RECIPIENT_DOMAIN_DAILY_CAP) return { ok: false as const, reason: 'recipient_domain_daily_cap' as const }
     const [row] = await tx.insert(emailSends).values({
       campaignId: campaign.id, stream: campaign.stream, messageKind: request.kind, objectId: request.objectId,
       recipientHash: request.recipientHash, domainHash: request.domainHash, status: 'reserved',

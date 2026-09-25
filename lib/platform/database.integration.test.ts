@@ -343,6 +343,21 @@ test('private platform magic-link identity', { skip: !socket }, async (suite) =>
       for (let attempt = 0; attempt < 4; attempt++) responses.push(await requestLink('uninvited@example.test'))
       assert.equal(responses[3].status, 429)
     })
+    await suite.test('a member whose sign-in email is refused gets the same answer as an uninvited address', async () => {
+      await sql`delete from platform_rate_limits`
+      const uninvited = await requestLink('uninvited@example.test')
+      const send = signInMail.send
+      // The guard refuses (for example the one-per-minute cooldown): no
+      // different status or body may reveal that the address is a member.
+      signInMail.send = async () => { throw new Error('recipient_cooldown') }
+      try {
+        const member = await requestLink('owner@example.test')
+        assert.equal(member.status, uninvited.status)
+        assert.deepEqual(await member.json(), await uninvited.json())
+      } finally {
+        signInMail.send = send
+      }
+    })
     await suite.test('revoked members receive no new sign-in emails', async () => {
       await sql`delete from platform_rate_limits`
       await sql`update tenant_memberships set revoked_at = now() where user_id = 'test-owner'`

@@ -25,8 +25,9 @@ import { emailGuardStore } from './store'
  *                      made, or confirmed double opt-in
  *  5. suppression      the app tables (bounces, complaints, stop-all
  *                      unsubscribes; marketing-only opt-outs on news)
- *  6. caps             brand 50/day, campaign budget, per recipient, per
- *                      recipient domain and per object, reserved atomically
+ *  6. caps             brand 50/day, campaign budget, per recipient (a day
+ *                      or a cooldown), per recipient domain and per object,
+ *                      reserved atomically
  * 8-9. send            lib/email/ses.ts (tenant, config set, From, tags)
  * 10. record           email_sends: message id, recipient hash, campaign
  *
@@ -80,7 +81,7 @@ export interface ConsentQuery {
 }
 
 export type ReservationRefusal =
-  | 'brand_daily_cap' | 'campaign_daily_budget' | 'recipient_daily_limit' | 'recipient_domain_daily_cap' | 'object_cooldown'
+  | 'brand_daily_cap' | 'campaign_daily_budget' | 'recipient_daily_limit' | 'recipient_cooldown' | 'recipient_domain_daily_cap' | 'object_cooldown'
 
 export interface ReservationRequest {
   campaign: Campaign
@@ -116,7 +117,7 @@ export interface GuardDeps {
 /** Ids tagged on the message and matched in the database. */
 const OBJECT_ID = /^[A-Za-z0-9_-]{1,128}$/
 /** Cap refusals that clear on their own (next UTC day or rolling window). */
-const RETRYABLE_RESERVATION: readonly ReservationRefusal[] = ['brand_daily_cap', 'campaign_daily_budget', 'recipient_domain_daily_cap']
+const RETRYABLE_RESERVATION: readonly ReservationRefusal[] = ['brand_daily_cap', 'campaign_daily_budget', 'recipient_cooldown', 'recipient_domain_daily_cap']
 
 function refuse(reason: GuardRefusal, { uncertain = false, retryable = false } = {}): GuardResult {
   return { ok: false, reason, uncertain, retryable }
