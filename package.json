@@ -17,7 +17,7 @@
     "test:assessment:ui": "node --import tsx scripts/assessment-ui-smoke.ts",
     "test:assessment:intake-ui": "node --import tsx scripts/assessment-intake-ui-smoke.ts",
     "test:platform:integration": "node --conditions=react-server --import tsx --test lib/platform/database.integration.test.ts",
-    "test:email": "node --conditions=react-server --import tsx --test lib/email/ses.test.ts lib/email/guard.test.ts lib/email/staff-alert.test.ts lib/email/path-a.test.ts lib/email/events.test.ts lib/email/templates.test.ts",
+    "test:email": "node --conditions=react-server --import tsx --test lib/email/ses.test.ts lib/email/guard.test.ts lib/email/staff-alert.test.ts lib/email/path-a.test.ts lib/email/events.test.ts lib/email/templates.test.ts lib/email/source-scan.test.ts",
     "test:email:integration": "node --conditions=react-server --import tsx --test lib/email/store.integration.test.ts",
     "test:all": "npm run typecheck && npm test && npm run test:email && npm run test:assessment",
     "db:migrate:guarded": "node --import tsx scripts/db-migrate.ts",
