@@ -5,6 +5,8 @@ import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import { leadFormIntake, overCapNote } from '@/lib/intake/lead-form'
+import { errorSummary } from '@/lib/log/error-summary'
 import {
   estimateRoofReplacement,
   type Complexity,
@@ -83,12 +85,15 @@ export async function submitRoofEstimateLead(
     knownSquares: data.knownSquares,
   })
 
+  // P6: per-IP and per-domain caps before a staff alert (lib/intake/lead-form.ts).
+  const intake = await leadFormIntake('roof_estimate', data.email, '[roof-estimate]')
   const notes = [
     data.intent === 'contractor' ? 'CONTRACTOR waitlist / demo request' : 'Homeowner estimate lead',
     `Address: ${data.address}`,
     `Band: ${data.sizeBand} · ${data.material} · ${data.complexity} · ${data.stories} story`,
     data.knownSquares ? `Known squares: ${data.knownSquares}` : null,
     `Ballpark: $${estimate.low}–$${estimate.high} (confidence ${estimate.confidence})`,
+    overCapNote(intake),
   ]
     .filter(Boolean)
     .join('\n')
@@ -112,9 +117,9 @@ export async function submitRoofEstimateLead(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead && intake.outcome !== 'over_cap') await notifyNewLead(lead)
   } catch (err) {
-    console.error('[roof-estimate] insert failed', err)
+    console.error('[roof-estimate] insert failed', errorSummary(err))
     return {
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',
@@ -132,7 +137,7 @@ export async function submitRoofEstimateLead(
       confidence: estimate.confidence,
     })
   } catch (err) {
-    console.error('[roof-estimate] posthog failed', err)
+    console.error('[roof-estimate] posthog failed', errorSummary(err))
   }
 
   return {

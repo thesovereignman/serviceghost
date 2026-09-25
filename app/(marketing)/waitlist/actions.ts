@@ -4,6 +4,8 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
+import { leadFormIntake, overCapNote } from '@/lib/intake/lead-form'
+import { errorSummary } from '@/lib/log/error-summary'
 
 const waitlistSchema = z.object({
   email: z.string().email("That email doesn't look complete.").max(200).trim(),
@@ -40,6 +42,9 @@ export async function submitWaitlist(
   }
 
   const { email, company, intent } = parsed.data
+  // P6: per-IP and per-domain caps before a staff alert (lib/intake/lead-form.ts).
+  const intake = await leadFormIntake('waitlist', email, '[waitlist]')
+  const capNote = overCapNote(intake)
 
   try {
     const [lead] = await db
@@ -48,17 +53,19 @@ export async function submitWaitlist(
         name: company?.trim() || email.split('@')[0] || 'Waitlist',
         email,
         businessName: company?.trim() || null,
-        notes:
+        notes: [
           intent === 'claim-seat'
             ? 'Capacity claim — seats remaining this week'
             : 'Capacity waitlist — week full',
+          capNote,
+        ].filter(Boolean).join('\n'),
         source: intent === 'claim-seat' ? 'capacity-claim' : 'waitlist',
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead && intake.outcome !== 'over_cap') await notifyNewLead(lead)
   } catch (err) {
-    console.error('[waitlist] insert failed', err)
+    console.error('[waitlist] insert failed', errorSummary(err))
     return {
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',

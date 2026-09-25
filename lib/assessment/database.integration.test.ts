@@ -363,11 +363,11 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       const { reserveIntakeSlot, INTAKE_IP_DAILY_CAP } = await import('@/lib/intake/limits')
       const slot = (recipient: string, ipHash: string | null = null) => reserveIntakeSlot({ surface: 'legacy_form', ipHash, recipient, dedupeRecipient: true })
       const recipient = `owner@${randomUUID()}.test`
-      assert.deepEqual(await slot(recipient), { outcome: 'accepted' })
-      assert.deepEqual(await slot(recipient), { outcome: 'duplicate' })
-      assert.deepEqual(await reserveIntakeSlot({ surface: 'assessment', ipHash: null, recipient, dedupeRecipient: true }), { outcome: 'accepted' }, 'dedupe is per form')
+      assert.equal((await slot(recipient)).outcome, 'accepted')
+      assert.equal((await slot(recipient)).outcome, 'duplicate')
+      assert.equal((await reserveIntakeSlot({ surface: 'assessment', ipHash: null, recipient, dedupeRecipient: true })).outcome, 'accepted', 'dedupe is per form')
       await db`update intake_attempts set created_at = now() - interval '25 hours'`
-      assert.deepEqual(await slot(recipient), { outcome: 'accepted' }, 'after 24 hours it is a new request')
+      assert.equal((await slot(recipient)).outcome, 'accepted', 'after 24 hours it is a new request')
       await isolate()
       const ipHash = 'c'.repeat(64)
       for (let i = 0; i < INTAKE_IP_DAILY_CAP; i++) assert.equal((await slot(`owner@${randomUUID()}.test`, ipHash)).outcome, 'accepted')

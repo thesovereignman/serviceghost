@@ -5,6 +5,8 @@ import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
+import { leadFormIntake, overCapNote } from '@/lib/intake/lead-form'
+import { errorSummary } from '@/lib/log/error-summary'
 
 const contactSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(80).trim(),
@@ -49,6 +51,9 @@ export async function submitContactLead(
   }
 
   const { firstName, lastName, email, company, phone, businessType, message } = parsed.data
+  // P6: per-IP and per-domain caps before a staff alert (lib/intake/lead-form.ts).
+  const intake = await leadFormIntake('contact', email, '[contact-lead]')
+  const capNote = overCapNote(intake)
 
   try {
     const [lead] = await db
@@ -59,18 +64,18 @@ export async function submitContactLead(
         phone: phone ?? null,
         businessName: company,
         businessType: businessType ?? null,
-        notes: message ?? null,
+        notes: [message, capNote].filter(Boolean).join('\n') || null,
         source: 'contact',
       })
       .returning()
 
-    if (lead) {
+    if (lead && intake.outcome !== 'over_cap') {
       await notifyNewLead(lead)
       // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
     }
   } catch (err) {
-    console.error('[contact-lead] insert failed', err)
+    console.error('[contact-lead] insert failed', errorSummary(err))
     return {
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',
