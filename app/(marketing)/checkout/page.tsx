@@ -4,10 +4,11 @@ import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { CheckoutStripeButton } from '@/components/marketing/checkout-stripe-button'
 import { STRIPE_CHECKOUT_URL } from '@/lib/marketing/urls'
+import { MONEY } from '@/lib/commerce/offer'
 
 export const metadata: Metadata = {
   title: 'Checkout',
-  description: 'Pay the first half of Job Capture Launch — 50% deposit via Stripe.',
+  description: `Pay the first half of Job Capture Launch — ${MONEY.deposit} deposit via Stripe.`,
   robots: { index: false, follow: false },
 }
 
@@ -59,7 +60,7 @@ export default function CheckoutPage() {
               Pay the first half.
             </h1>
             <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 24px' }}>
-              Job Capture Launch is $4,997. 50% deposit starts the clock. Balance invoiced on go-live — not
+              Job Capture Launch is {MONEY.jobCapture}. {MONEY.deposit} deposit starts the clock. Balance invoiced on go-live — not
               charged automatically.
             </p>
             <CheckoutStripeButton href={STRIPE_CHECKOUT_URL} />

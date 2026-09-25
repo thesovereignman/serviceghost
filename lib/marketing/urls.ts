@@ -17,13 +17,20 @@ export const STRIPE_ASSESSMENT_URL =
   process.env.NEXT_PUBLIC_STRIPE_ASSESSMENT_URL ||
   'https://buy.stripe.com/5kQ9AUg2O624aKq1wE33W01'
 
-/** Calendar embed src. GHL and Cal.com both tolerate the embed query flag. */
-export function launchCallEmbedUrl(base = LAUNCH_CALL_URL): string {
+/** Calendar embed src. GHL and Cal.com both tolerate the embed query flag.
+ * `extraQuery` carries first-party attribution (UTMs, visitor id) to the booking form. */
+export function launchCallEmbedUrl(base = LAUNCH_CALL_URL, extraQuery = ''): string {
   try {
     const u = new URL(base)
     u.searchParams.set('embed', 'true')
+    if (extraQuery) {
+      new URLSearchParams(extraQuery).forEach((value, key) => {
+        if (value) u.searchParams.set(key, value)
+      })
+    }
     return u.toString()
   } catch {
-    return `${base}${base.includes('?') ? '&' : '?'}embed=true`
+    const join = base.includes('?') ? '&' : '?'
+    return `${base}${join}embed=true${extraQuery ? `&${extraQuery}` : ''}`
   }
 }

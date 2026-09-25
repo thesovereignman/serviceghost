@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+
+const ROOT = join(import.meta.dirname, '../..')
+
+const SCAN_DIRS = [
+  join(ROOT, 'app/(marketing)'),
+  join(ROOT, 'components/marketing'),
+  join(ROOT, 'lib/seo'),
+  join(ROOT, 'lib/commerce'),
+  join(ROOT, 'app/layout.tsx'),
+]
+
+const EXCLUDE_RE =
+  /\/(tools|work|ledger|vsl|dealone|roof-estimate)/
+
+// The pSEO market data (lib/seo/pseo, #41/#42) exists to name one metro per
+// /markets/[metro] page, so a metro there is the page's subject, not a geo leak
+// on a nationwide core surface. It is exempt from the geography check only;
+// every pricing and deposit invariant still scans it.
+const GEO_EXEMPT_RE = /\/lib\/seo\/pseo\//
+
+function walk(path: string, acc: string[] = []): string[] {
+  const st = statSync(path)
+  if (st.isFile()) {
+    if (/\.(ts|tsx)$/.test(path) && !path.endsWith('.test.ts') && !EXCLUDE_RE.test(path)) acc.push(path)
+    return acc
+  }
+  for (const name of readdirSync(path)) {
+    if (name === 'node_modules') continue
+    walk(join(path, name), acc)
+  }
+  return acc
+}
+
+function files(): string[] {
+  const out: string[] = []
+  for (const p of SCAN_DIRS) walk(p, out)
+  return out
+}
+
+test('no Tampa / San Francisco on core commercial surfaces', () => {
+  const hits: string[] = []
+  for (const file of files()) {
+    if (GEO_EXEMPT_RE.test(file)) continue
+    const text = readFileSync(file, 'utf8')
+    if (/\bTampa\b/.test(text) || /San Francisco/.test(text)) hits.push(file.replace(ROOT + '/', ''))
+  }
+  assert.deepEqual(hits, [], `geo leaks:\n${hits.join('\n')}`)
+})
+
+test('Job Capture is not priced as $4,997 + $997', () => {
+  const hits: string[] = []
+  for (const file of files()) {
+    const text = readFileSync(file, 'utf8')
+    if (/\$4,997 \+ \$997/.test(text) || /4997 \+ 997/.test(text)) hits.push(file.replace(ROOT + '/', ''))
+  }
+  assert.deepEqual(hits, [], `pricing conflation:\n${hits.join('\n')}`)
+})
+
+test('deposit copy uses the dollar amount, not 50% deposit alone', () => {
+  const hits: string[] = []
+  for (const file of files()) {
+    const text = readFileSync(file, 'utf8')
+    if (/50% deposit/i.test(text)) hits.push(file.replace(ROOT + '/', ''))
+  }
+  assert.deepEqual(hits, [], `50% deposit leftovers:\n${hits.join('\n')}`)
+})
+
+test('Grow Moringa is not on homepage, scorecard, nav, or footer', () => {
+  const guarded = [
+    join(ROOT, 'app/(marketing)/page.tsx'),
+    join(ROOT, 'app/(marketing)/assessment/page.tsx'),
+    join(ROOT, 'components/marketing/nav.tsx'),
+    join(ROOT, 'components/marketing/footer.tsx'),
+  ]
+  const hits: string[] = []
+  for (const file of guarded) {
+    const text = readFileSync(file, 'utf8')
+    if (/Grow Moringa|Kendrick Henry/.test(text)) hits.push(file.replace(ROOT + '/', ''))
+  }
+  assert.deepEqual(hits, [], `off-ICP proof on conversion path:\n${hits.join('\n')}`)
+})
