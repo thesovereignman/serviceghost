@@ -1,6 +1,6 @@
-# Production migration runbook: 0001–0004
+# Production migration runbook: 0001–0005
 
-**Scope:** apply `0001_operator_identity`, `0002_business_assessment`, `0003_rls_lockdown` and `0004_story_only_leaks` to the production database (Supabase project `veiaffbeobrgpzrnggbq`, PostgreSQL 17.6) without losing existing tables or data.
+**Scope:** apply `0001_operator_identity`, `0002_business_assessment`, `0003_rls_lockdown`, `0004_story_only_leaks` and `0005_email_guard` to the production database (Supabase project `veiaffbeobrgpzrnggbq`, PostgreSQL 17.6) without losing existing tables or data.
 
 **Who:** the founder runs or approves every step that touches production. An agent may prepare, rehearse and read. No agent writes to production without explicit approval.
 
@@ -15,8 +15,9 @@
 | `0002_business_assessment` | Creates 5 tables: `assessment_cases`, `assessment_jobs`, `assessment_outbox`, `assessment_events`, `assessment_plans`, with partial unique indexes on the outbox | Adds inbound foreign keys to `leads` and `platform_users` only. |
 | `0003_rls_lockdown` (hand-written) | Enables RLS (no policies) on the 13 new tables. Revokes `anon`/`authenticated` on them. Revokes the default privileges that would grant those roles on future `public` tables and sequences **created by `postgres`, the migration role** | No. Existing tables keep their RLS state and grants. |
 | `0004_story_only_leaks` (generated, hand-guarded) | Makes the schema describe production's known drift (section 3): RLS on the 10 baseline tables, the 13 story columns on `prospect_scorecards`, and the 0000 names for 6 constraints production created with default names | On production only the 6 constraint renames change anything. `ENABLE ROW LEVEL SECURITY` is already on, and `ADD COLUMN IF NOT EXISTS` finds the columns already there, so their seeded data is untouched. On a database built from 0000 it enables RLS, adds the columns, and the renames do nothing. |
+| `0005_email_guard` (generated, hand-guarded) | Creates 2 tables for the email guard (`docs/email/SES-RULES.md`): `email_sends` (one row per send: campaign, stream, object id, recipient and domain **hashes**, status, SES MessageId) and `email_suppressions` (hard bounces, complaints, unsubscribes, keyed by recipient hash). Enables RLS (no policies) and revokes `anon`/`authenticated` on both | No. No foreign keys, no change to any existing table. |
 
-0001–0003 never alter an existing table. They use `CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, foreign keys inside `DO … EXCEPTION WHEN duplicate_object`, and idempotent `ENABLE RLS`/`REVOKE`. 0004 alters existing tables only in idempotent ways: `ENABLE ROW LEVEL SECURITY`, `ADD COLUMN IF NOT EXISTS … text`, and `RENAME CONSTRAINT` inside a `DO` block that runs only when the production name exists and the 0000 name is free. There is no `DROP`, `TRUNCATE`, `DELETE`, `UPDATE` or column change anywhere in 0001–0004, and `lib/platform/database.integration.test.ts` enforces that. The drizzle migrator runs all pending files in **one transaction**, so a failure leaves nothing behind.
+0001–0003 and 0005 never alter an existing table. They use `CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, foreign keys inside `DO … EXCEPTION WHEN duplicate_object`, and idempotent `ENABLE RLS`/`REVOKE`. 0004 alters existing tables only in idempotent ways: `ENABLE ROW LEVEL SECURITY`, `ADD COLUMN IF NOT EXISTS … text`, and `RENAME CONSTRAINT` inside a `DO` block that runs only when the production name exists and the 0000 name is free. There is no `DROP`, `TRUNCATE`, `DELETE`, `UPDATE` or column change anywhere in 0001–0005, and `lib/platform/database.integration.test.ts` enforces that. The drizzle migrator runs all pending files in **one transaction**, so a failure leaves nothing behind.
 
 **Locks.** Adding a foreign key takes a brief `SHARE ROW EXCLUSIVE` lock on the referenced table (`tenants`, `leads`, `platform_users`). 0004's `ENABLE ROW LEVEL SECURITY` and `RENAME CONSTRAINT` take a brief `ACCESS EXCLUSIVE` lock on each of the 10 baseline tables, `leads` included. That blocks reads and writes on each table for milliseconds. With `lock_timeout=5s` the migration fails fast instead of queueing behind a long transaction; retry in a quieter minute.
 
@@ -39,7 +40,7 @@ Production also holds 7 tables that `db/schema.ts` does not model (`scorecard_ru
 ### Other branches that carry migrations
 
 - `origin/cursor/scorecard-story-only-d366` has its own un-journaled `db/migrations/0001_story_only_leaks.sql` (plain `ADD COLUMN`). It clashes with `0001_operator_identity` and would fail on production. That branch must delete that file and its `db/schema.ts` column block, then rebase onto this chain; 0004 already models the columns.
-- `origin/cursor/scorecard-social-presence-b5ee` has a journaled `0001_add_scorecard_social_presence` with `when` 1789716183702, older than 0003. Appended after 0004 as it is, the drizzle migrator would skip it silently, because it applies only files whose `when` is later than the newest ledger row. The guarded runner now refuses any journal whose `when` values are not strictly increasing. Regenerate that migration with `drizzle-kit generate` on top of 0004.
+- `origin/cursor/scorecard-social-presence-b5ee` has a journaled `0001_add_scorecard_social_presence` with `when` 1789716183702, older than 0003. Appended after 0005 as it is, the drizzle migrator would skip it silently, because it applies only files whose `when` is later than the newest ledger row. The guarded runner now refuses any journal whose `when` values are not strictly increasing. Regenerate that migration with `drizzle-kit generate` on top of the latest migration (0005).
 
 ## 2. Prerequisites
 
@@ -51,7 +52,7 @@ Production also holds 7 tables that `db/schema.ts` does not model (`scorecard_ru
    `"$PGBIN/pg_dump" --format=custom --no-owner --file=sg-prod-$(date +%Y%m%d%H%M).dump "$MIGRATION_DATABASE_URL"`
    Keep it off the repository and out of chat.
 4. **Quiet window.** Low form traffic. Nothing else migrating.
-5. **Order.** Migrate first, then merge and deploy the branch (merging to main deploys production). The deployed app keeps every `SG_ASSESSMENT_*` switch and `SG_PLATFORM_ENABLED` off, so the legacy pages never read the new tables, and the `/api/assessment/sweep` cron returns `skipped: assessment_disabled` without opening a database connection. The private `/assessment/result/…` and `/portal` pages do read the new tables, so a deploy before the migration would return errors there. Never switch anything on before the migration.
+5. **Order.** Migrate first, then merge and deploy the branch (merging to main deploys production). The deployed app keeps every `SG_ASSESSMENT_*` switch and `SG_PLATFORM_ENABLED` off, and the `/api/assessment/sweep` cron returns `skipped: assessment_disabled` without opening a database connection. **The email guard, however, is live on every send from the first deploy:** the internal new-lead alert, the legacy form confirmation and the Path A button all write `email_sends` (0005), and the guard reads `email_suppressions`. Deployed before 0005, every send fails closed: the confirmation is not sent, the Path A button returns an error, and the lead alert falls back to Resend for the staff allowlist (exception K3-a). The private `/assessment/result/…` and `/portal` pages read the 0001–0002 tables, so a deploy before the migration would also return errors there. Never switch anything on before the migration.
 
 ## 3. Read-only pre-flight (production)
 
@@ -63,7 +64,7 @@ Run `docs/db/preflight-readonly.sql` in a read-only session (it sets `default_tr
 Confirm:
 
 - the connecting role owns the public tables (the app relies on the owner bypassing RLS). Record the owner and the role in `DATABASE_URL`;
-- all 13 new table names return `NULL` (none exist yet). **If any exists, stop**: someone ran `db:push` or a branch migration;
+- all 15 new table names return `NULL` (none exist yet). **If any exists, stop**: someone ran `db:push` or a branch migration;
 - `drizzle.__drizzle_migrations` does not exist yet;
 - `leads.id` and `tenants.id` are `uuid`;
 - query 7: `prospect_scorecards` has 46 columns, including the 13 story columns, all `text` and nullable. **Record `seeded_story_rows` and `seeded_fix_rows`**, which you compare after the apply. The 6 default-named constraints are listed.
@@ -120,7 +121,7 @@ export PGHOST="$SG_TEST_PG_SOCKET" PGPORT=55439 REHEARSAL_URL="postgres:///sg_re
 # c) Without the baseline row the runner must refuse.
 MIGRATION_DATABASE_URL="$REHEARSAL_URL" npm run db:migrate -- --dry-run          # expect: refusal mentioning the baseline
 
-# d) Baseline, then dry-run: exactly 0001-0004 pending; sessionLimits 5s / 1min.
+# d) Baseline, then dry-run: exactly 0001-0005 pending; sessionLimits 5s / 1min.
 "$PGBIN/psql" "$REHEARSAL_URL" -v ON_ERROR_STOP=1 -f docs/db/baseline-0000.sql
 MIGRATION_DATABASE_URL="$REHEARSAL_URL" npm run db:migrate -- --dry-run
 
@@ -130,14 +131,14 @@ MIGRATION_DATABASE_URL="$REHEARSAL_URL" npm run db:migrate -- --apply
 
 # f) Verify (section 6, including the privilege checks, which must now show false),
 #    then roll back, confirm the original state, and reapply.
-"$PGBIN/psql" "$REHEARSAL_URL" -v ON_ERROR_STOP=1 -f docs/db/rollback-0001-0003.sql
-MIGRATION_DATABASE_URL="$REHEARSAL_URL" npm run db:migrate -- --dry-run          # expect 0001-0004 pending again
+"$PGBIN/psql" "$REHEARSAL_URL" -v ON_ERROR_STOP=1 -f docs/db/rollback-0001-0005.sql
+MIGRATION_DATABASE_URL="$REHEARSAL_URL" npm run db:migrate -- --dry-run          # expect 0001-0005 pending again
 MIGRATION_DATABASE_URL="$REHEARSAL_URL" npm run db:migrate -- --apply
 unset PGHOST PGPORT REHEARSAL_URL
 scripts/platform-test-db.sh stop "$SG_TEST_PG_SOCKET"   # removes only this cluster; other sessions keep theirs
 ```
 
-The same sequence runs automatically in `npm run test:platform:integration`: refusal, baseline, 0001–0004 once, no-op rerun, rollback, clean reapply. It runs against a synthetic 0000 database that carries production's known drift (RLS on, the seeded story columns, the default constraint names, an unmodelled table). That test does not replace the rehearsal on the real production schema.
+The same sequence runs automatically in `npm run test:platform:integration`: refusal, baseline, 0001–0005 once, no-op rerun, rollback, clean reapply. It runs against a synthetic 0000 database that carries production's known drift (RLS on, the seeded story columns, the default constraint names, an unmodelled table). That test does not replace the rehearsal on the real production schema.
 
 ## 5. Production apply
 
@@ -150,7 +151,7 @@ Only after sections 2–4 pass, in the quiet window, with `MIGRATION_DATABASE_UR
 "$PGBIN/psql" "$MIGRATION_DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/db/baseline-0000.sql
 
 # 2. Dry run: must list exactly 0001_operator_identity, 0002_business_assessment, 0003_rls_lockdown,
-#    0004_story_only_leaks, with sessionLimits {"lock_timeout":"5s","statement_timeout":"1min","problem":null}.
+#    0004_story_only_leaks, 0005_email_guard, with sessionLimits {"lock_timeout":"5s","statement_timeout":"1min","problem":null}.
 npm run db:migrate -- --dry-run
 
 # 3. Apply (one transaction; the limits above are verified first).
@@ -168,22 +169,22 @@ If step 3 fails on a lock timeout, nothing was applied; wait and rerun. On any o
 ## 6. Verification (production, read-only)
 
 ```sql
--- Ledger: 5 rows (baseline + 0001-0004).
+-- Ledger: 6 rows (baseline + 0001-0005).
 SELECT id, created_at FROM drizzle.__drizzle_migrations ORDER BY created_at;
 
--- RLS on for all 13 new tables and the 10 baseline tables.
+-- RLS on for all 15 new tables and the 10 baseline tables.
 SELECT relname, relrowsecurity FROM pg_class
 WHERE relnamespace = 'public'::regnamespace AND relname IN
  ('platform_users','platform_sessions','platform_accounts','platform_verifications','platform_two_factors',
   'platform_rate_limits','platform_mfa_grants','tenant_memberships','assessment_cases','assessment_jobs',
-  'assessment_outbox','assessment_events','assessment_plans',
+  'assessment_outbox','assessment_events','assessment_plans','email_sends','email_suppressions',
   'scraper_jobs','prospects','prospect_scorecards','ai_outputs','leads','tenants','landing_pages',
   'landing_page_sections','account_signals','webhook_deliveries');
 
 -- anon/authenticated have no privilege on the new tables (expect all false).
 SELECT t, has_table_privilege('anon', 'public.' || t, 'SELECT') AS anon_select,
           has_table_privilege('authenticated', 'public.' || t, 'SELECT') AS authenticated_select
-FROM unnest(ARRAY['platform_users','assessment_cases','assessment_plans','tenant_memberships']) AS t;
+FROM unnest(ARRAY['platform_users','assessment_cases','assessment_plans','tenant_memberships','email_sends','email_suppressions']) AS t;
 
 -- The seeded story copy is untouched: same counts as recorded in pre-flight query 7.
 SELECT count(*) FILTER (WHERE story_leak_1_title IS NOT NULL) AS seeded_story_rows,
@@ -197,11 +198,11 @@ WHERE conname IN ('account_signals_tenant_id_tenants_id_fk','landing_pages_tenan
   'tenants_slug_unique','tenants_crm_account_id_unique');
 ```
 
-Then check that the live site still works with every switch off. `/assessment` and the homepage should submit a test lead that appears in `/ops/triage` and triggers the internal alert. `/book` should show the Launch Call. The Supabase security advisor should report no `rls_disabled_in_public`.
+Then check that the live site still works with every switch off. `/assessment` and the homepage should submit a test lead that appears in `/ops/triage` and triggers the internal alert; `SELECT campaign_id, status, message_id IS NOT NULL FROM email_sends ORDER BY sent_at DESC LIMIT 3` should show `sg-internal-alerts` as `accepted`. `/book` should show the Launch Call. The Supabase security advisor should report no `rls_disabled_in_public`.
 
 ## 7. Rollback
 
-`docs/db/rollback-0001-0003.sql` drops the 13 new tables in reverse foreign-key order (no `CASCADE`) and deletes every ledger row after the baseline (0001–0004). Existing tables, rows and grants are untouched, and the baseline row stays. It deliberately does **not** undo 0004: RLS stays on, the story columns stay (dropping them would destroy seeded copy), and the constraint names stay. Those describe production's own state, and a later reapply reruns 0004 as a no-op. It also does **not** re-grant the default privileges 0003 revoked, because re-granting would expose every new table through the Data API. The file shows the two statements to run only if the founder explicitly wants the old defaults back.
+`docs/db/rollback-0001-0005.sql` drops the 15 new tables in reverse foreign-key order (no `CASCADE`) and deletes every ledger row after the baseline (0001–0005). Export `email_suppressions` first if you will reapply: its rows are what stops mail to people who bounced, complained or unsubscribed. Existing tables, rows and grants are untouched, and the baseline row stays. It deliberately does **not** undo 0004: RLS stays on, the story columns stay (dropping them would destroy seeded copy), and the constraint names stay. Those describe production's own state, and a later reapply reruns 0004 as a no-op. It also does **not** re-grant the default privileges 0003 revoked, because re-granting would expose every new table through the Data API. The file shows the two statements to run only if the founder explicitly wants the old defaults back.
 
 Rolling back deletes any operator accounts, sessions, assessment cases and plans created since. Take or confirm a backup first. Switch off `SG_PLATFORM_ENABLED` and every `SG_ASSESSMENT_*` switch, and redeploy, before running it.
 

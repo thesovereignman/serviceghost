@@ -14,10 +14,11 @@ const NEW_TABLES = [
   'platform_users', 'platform_sessions', 'platform_accounts', 'platform_verifications', 'platform_two_factors',
   'platform_rate_limits', 'platform_mfa_grants', 'tenant_memberships',
   'assessment_cases', 'assessment_jobs', 'assessment_outbox', 'assessment_events', 'assessment_plans',
+  'email_sends', 'email_suppressions',
 ]
-const NEW_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown', '0004_story_only_leaks']
+const NEW_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown', '0004_story_only_leaks', '0005_email_guard']
 /** The migrations that create new tables; 0004 only aligns existing tables with production. */
-const TABLE_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown']
+const TABLE_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown', '0005_email_guard']
 const BASELINE_TABLES = ['scraper_jobs', 'prospects', 'prospect_scorecards', 'ai_outputs', 'leads', 'tenants', 'landing_pages',
   'landing_page_sections', 'account_signals', 'webhook_deliveries']
 const STORY_COLUMNS = ['fix_on_call', ...[1, 2, 3].flatMap((n) => ['title', 'observation', 'job_cost', 'door'].map((field) => `story_leak_${n}_${field}`))]
@@ -64,13 +65,13 @@ async function migrationStatements(tag: string) {
   return (await readFile(`db/migrations/${tag}.sql`, 'utf8')).split('--> statement-breakpoint')
 }
 
-test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: !socket }, async (suite) => {
+test('migration chain: baseline, 0001-0005, RLS lockdown and rollback', { skip: !socket }, async (suite) => {
   assert.match(socket!, /^\/private\/tmp\/sg-platform-pg\.[A-Za-z0-9]+$/)
 
-  await suite.test('generated migrations 0001-0004 contain no destructive statements', async () => {
+  await suite.test('generated migrations 0001-0005 contain no destructive statements', async () => {
     for (const tag of TABLE_MIGRATIONS) {
       const text = await readFile(`db/migrations/${tag}.sql`, 'utf8')
-      assert.doesNotMatch(text, /\b(?:DROP|TRUNCATE)\b|\bDELETE\s+FROM\b|\bALTER\s+TABLE\s+"(?!platform_|tenant_memberships|assessment_)/i, tag)
+      assert.doesNotMatch(text, /\b(?:DROP|TRUNCATE)\b|\bDELETE\s+FROM\b|\bALTER\s+TABLE\s+"(?!platform_|tenant_memberships|assessment_|email_)/i, tag)
     }
     // 0004 may only enable RLS, add the nullable story columns if missing, and
     // rename production's default-named constraints.
@@ -110,13 +111,13 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
         { lock_timeout: '5s', statement_timeout: '1min', problem: null })
     })
 
-    await suite.test('a fresh database migrates 0000-0004 once; a second run does nothing', async () => {
+    await suite.test('a fresh database migrates 0000-0005 once; a second run does nothing', async () => {
       const plan = await applyMigrations(fresh.sql)
       assert.deepEqual(plan.pending.map((m) => m.tag), ['0000_flowery_ultragirl', ...NEW_MIGRATIONS])
-      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 5)
+      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 6)
       const again = await applyMigrations(fresh.sql)
       assert.equal(again.pending.length, 0)
-      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 5)
+      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 6)
     })
 
     await suite.test('a fresh database matches production: RLS on the baseline tables and the story columns', async () => {
@@ -150,7 +151,7 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
       await fresh.sql.unsafe('drop table public.sg_future_probe')
     })
 
-    await suite.test('re-running the guarded 0001-0004 SQL by hand is a no-op, not an error', async () => {
+    await suite.test('re-running the guarded 0001-0005 SQL by hand is a no-op, not an error', async () => {
       for (const tag of NEW_MIGRATIONS) {
         await fresh.sql.begin(async (tx) => { for (const statement of await migrationStatements(tag)) await tx.unsafe(statement) })
       }
@@ -189,7 +190,7 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
   // Production rehearsal: a database built without drizzle (db:push), holding
   // data, with production's known drift from 0000 (RLS on, the 13 seeded
   // story columns, default-named constraints, an unmodelled table), gets the
-  // baseline row and then only 0001-0004.
+  // baseline row and then only 0001-0005.
   const prod = await freshDatabase('sg_baseline_test')
   try {
     await simulateSupabaseRoles(prod.sql)
@@ -211,7 +212,7 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
       assert.equal((await prod.sql`select to_regclass('public.platform_users') as t`)[0].t, null)
     })
 
-    await suite.test('the baseline row makes the migrator apply only 0001-0003, once', async () => {
+    await suite.test('the baseline row makes the migrator apply only 0001-0005, once', async () => {
       const hash = createHash('sha256').update(await readFile('db/migrations/0000_flowery_ultragirl.sql', 'utf8')).digest('hex')
       const baseline = await readFile('docs/db/baseline-0000.sql', 'utf8')
       assert.ok(baseline.includes(hash), 'docs/db/baseline-0000.sql carries the current 0000 hash')
@@ -242,7 +243,7 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
     })
 
     await suite.test('the rollback script restores the pre-migration state and allows a clean reapply', async () => {
-      await runScript(prod.name, 'docs/db/rollback-0001-0003.sql')
+      await runScript(prod.name, 'docs/db/rollback-0001-0005.sql')
       for (const table of NEW_TABLES) assert.equal((await prod.sql`select to_regclass(${'public.' + table}) as t`)[0].t, null, table)
       const ledger = await prod.sql`select created_at from drizzle.__drizzle_migrations`
       assert.deepEqual(ledger.map((row) => Number(row.created_at)), [BASELINE_CREATED_AT])

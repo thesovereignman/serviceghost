@@ -17,7 +17,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
   let closeApp: (() => Promise<void>) | undefined
   const originalFetch = globalThis.fetch
   try {
-    // Same guarded runner and chain (0000 baseline + 0001-0003) as production.
+    // Same guarded runner and chain (0000 baseline + 0001-0005) as production.
     await applyMigrations(db)
     process.env.DATABASE_URL = `postgres:///${databaseName}`
     process.env.PGHOST = socket

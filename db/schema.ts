@@ -517,3 +517,54 @@ export const assessmentPlans = pgTable('assessment_plans', {
 
 export type AssessmentCase = typeof assessmentCases.$inferSelect
 export type AssessmentOutbox = typeof assessmentOutbox.$inferSelect
+
+// ---------------------------------------------------------------------------
+// Email send log and brand-wide suppression list (docs/email/SES-RULES.md F7,
+// U6-U8). lib/email/guard.ts reserves a row before every guarded send and
+// records the SES MessageId; the SES event consumer writes hard bounces and
+// complaints, and unsubscribe links write unsubscribes, to email_suppressions.
+// Addresses are never stored: only SHA-256 hashes (lib/email/hash.ts).
+// ---------------------------------------------------------------------------
+
+export const emailSends = pgTable('email_sends', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  campaignId: text('campaign_id').notNull(),
+  stream: text('stream').notNull(),
+  messageKind: text('message_kind').notNull(),
+  /** Lead, case, outbox, user or prospect id the send is about. */
+  objectId: text('object_id').notNull(),
+  recipientHash: text('recipient_hash').notNull(),
+  domainHash: text('domain_hash').notNull(),
+  status: text('status').notNull().default('reserved'),
+  messageId: text('message_id').unique(),
+  error: text('error'),
+  sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
+  acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+  lastEvent: text('last_event'),
+  lastEventAt: timestamp('last_event_at', { withTimezone: true }),
+}, (t) => [
+  index('email_sends_sent_at_idx').on(t.sentAt),
+  index('email_sends_recipient_idx').on(t.recipientHash, t.sentAt),
+  index('email_sends_domain_idx').on(t.domainHash, t.sentAt),
+  index('email_sends_object_idx').on(t.campaignId, t.objectId, t.sentAt),
+  check('email_sends_stream_check', sql`${t.stream} in ('tx','news','internal')`),
+  check('email_sends_status_check', sql`${t.status} in ('reserved','accepted','failed','uncertain')`),
+  check('email_sends_accepted_check', sql`${t.status} <> 'accepted' or ${t.messageId} is not null`),
+]).enableRLS()
+
+export const emailSuppressions = pgTable('email_suppressions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  recipientHash: text('recipient_hash').notNull(),
+  reason: text('reason').notNull(),
+  source: text('source').notNull(),
+  campaignId: text('campaign_id'),
+  messageId: text('message_id'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  unique('email_suppressions_recipient_reason_key').on(t.recipientHash, t.reason),
+  check('email_suppressions_reason_check', sql`${t.reason} in ('bounce','complaint','unsubscribe','operator')`),
+  check('email_suppressions_source_check', sql`${t.source} in ('ses_event','unsubscribe_link','operator')`),
+]).enableRLS()
+
+export type EmailSend = typeof emailSends.$inferSelect
+export type EmailSuppression = typeof emailSuppressions.$inferSelect

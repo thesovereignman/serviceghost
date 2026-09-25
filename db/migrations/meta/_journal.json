@@ -36,6 +36,13 @@
       "when": 1790333591478,
       "tag": "0004_story_only_leaks",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790335973410,
+      "tag": "0005_email_guard",
+      "breakpoints": true
     }
   ]
 }

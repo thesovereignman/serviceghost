@@ -1,20 +1,26 @@
--- Roll back migrations 0001-0003 (operator identity, business assessment,
--- RLS lockdown) and delete every ledger row after the 0000 baseline, including
--- 0004's. Leaves every pre-existing table and row untouched, and keeps the
--- 0000 baseline ledger row.
+-- Roll back migrations 0001-0003 and 0005 (operator identity, business
+-- assessment, RLS lockdown, email guard) and delete every ledger row after the
+-- 0000 baseline, including 0004's. Leaves every pre-existing table and row
+-- untouched, and keeps the 0000 baseline ledger row.
 --
 -- 0004 (story_only_leaks) is deliberately NOT undone: it only makes the
 -- schema describe production's own state (RLS on, the 13 seeded story
 -- columns on prospect_scorecards, the 0000 constraint names). Dropping those
 -- columns would destroy seeded copy. A later reapply reruns 0004 as a no-op.
 --
--- DESTRUCTIVE for the 13 new tables: any operator accounts, assessment cases,
--- plans and outbox rows are deleted. Take a backup first (runbook step 1) and
--- only run this if 0001-0003 must be removed. No CASCADE: if anything
--- unexpected depends on these tables the transaction fails and nothing changes.
+-- DESTRUCTIVE for the 15 new tables: any operator accounts, assessment cases,
+-- plans and outbox rows, the email send log and the email suppression list
+-- are deleted. Export email_suppressions first if the rollback is followed by
+-- a reapply: those rows stop mail to people who bounced, complained or
+-- unsubscribed. Take a backup first (runbook step 1) and only run this if the
+-- new tables must be removed. No CASCADE: if anything unexpected depends on
+-- these tables the transaction fails and nothing changes.
 BEGIN;
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '60s';
+-- 0005: no foreign keys.
+DROP TABLE IF EXISTS public.email_suppressions;
+DROP TABLE IF EXISTS public.email_sends;
 -- Reverse foreign-key order: children first.
 DROP TABLE IF EXISTS public.assessment_events;
 DROP TABLE IF EXISTS public.assessment_jobs;
