@@ -1,5 +1,7 @@
 # AWS SES Integration — Service Ghost Scorecard Emails
 
+> **Superseded (2026-09-25).** This is the historical record of PR #50. The binding rules are [`docs/email/SES-RULES.md`](email/SES-RULES.md), and the code now sends through `lib/email/guard.ts` → `lib/email/ses.ts` with no Resend fallback (except exception K3-a for staff alerts). In particular, the line below calling Path A "transactional, not cold" is wrong; see SES-RULES §4 and §6 row 1. `SES_FROM_EMAIL` no longer exists.
+
 **PR**: [#50](https://github.com/thesovereignman/serviceghost/pull/50)  
 **Branch**: `cursor/ses-scorecard-email-69f5`  
 **Date**: 2026-09-21

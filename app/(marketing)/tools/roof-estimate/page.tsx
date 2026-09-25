@@ -5,6 +5,7 @@ import {
   ContractorInterestForm,
   RoofEstimateCalculator,
 } from '@/components/marketing/roof-estimate-calculator'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata: Metadata = {
   title: 'Roof replacement estimate calculator',
@@ -196,7 +197,7 @@ export default function RoofEstimatePage() {
         <span>
           Ideabrowser experiment ·{' '}
           <Link href="/assessment" className="sg-hide-hand">
-            Job Leak Scorecard
+            {OFFER.scorecard.publicName}
           </Link>{' '}
           stays the cold wedge
         </span>

@@ -4,6 +4,8 @@ import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
+import { AssessmentIntakeForm } from '@/components/assessment/intake-form'
+import { isAssessmentIntakeReady } from '@/lib/assessment/abuse'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -13,6 +15,7 @@ import {
   serviceSchema,
   websiteSchema,
 } from '@/lib/seo/jsonld'
+import { OFFER } from '@/lib/commerce/offer'
 
 /** Keep hero LCP on brand + headline — load the scan form after first paint. */
 const HeroScanForm = dynamic(
@@ -61,6 +64,10 @@ const homeJsonLd = graphSchema(
 )
 
 export default function HomePage() {
+  // B5: choose the intake at the page. Until every SG_ASSESSMENT_* gate passes,
+  // the homepage keeps main's live forms and copy (D3 keeps this homepage).
+  const intakeReady = isAssessmentIntakeReady()
+  const remindersEnabled = process.env.SG_ASSESSMENT_REMINDERS_ENABLED === 'true'
   return (
     <div className="sg-rail">
       <JsonLd data={homeJsonLd} />
@@ -107,7 +114,7 @@ export default function HomePage() {
             electrical owners stay on the tools.
           </p>
           <div className="sg-panel" style={{ padding: 24, textAlign: 'left', maxWidth: 760, margin: '0 auto' }}>
-            <HeroScanForm />
+            <HeroScanForm intakeReady={intakeReady} remindersEnabled={remindersEnabled} />
           </div>
         </section>
 
@@ -340,18 +347,30 @@ export default function HomePage() {
         >
           <div style={{ maxWidth: 760 }}>
             <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-              Free Job Leak Scorecard
+              Free {OFFER.scorecard.publicName}
             </div>
             <h2 style={{ fontSize: 'clamp(27px, 3.4vw, 38px)', margin: '0 0 18px' }}>
               See what to fix first.
             </h2>
-            <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
-              The ghost reads your site and sends a short, real teardown — mobile capture gaps, missed-call
-              paths, form friction, estimate follow-up holes — and the three highest-leverage fixes. A person
-              reads it before it goes. Back within a day.
-            </p>
+            {intakeReady ? (
+              <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
+                Start with what your website shows: a private scorecard of the checks we could verify, with the
+                evidence and any unknowns. Then book a free 30-minute {OFFER.scorecard.explanatoryName} for a
+                reviewed 30-day action plan.
+              </p>
+            ) : (
+              <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
+                The ghost reads your site and sends a short, real teardown — mobile capture gaps, missed-call
+                paths, form friction, estimate follow-up holes — and the three highest-leverage fixes. A person
+                reads it before it goes. Back within a day.
+              </p>
+            )}
             <div className="sg-panel" style={{ padding: 26 }}>
-              <AssessmentForm surface="landing" />
+              {intakeReady ? (
+                <AssessmentIntakeForm surface="landing" remindersEnabled={remindersEnabled} />
+              ) : (
+                <AssessmentForm surface="landing" />
+              )}
             </div>
           </div>
         </section>
@@ -426,7 +445,7 @@ export default function HomePage() {
           <div style={{ maxWidth: 560, margin: '0 auto 34px', textAlign: 'left' }}>
             {(
               [
-                'Free Job Leak Scorecard — or skip straight to a Launch Call.',
+                `Free ${OFFER.scorecard.publicName} — or skip straight to a Launch Call.`,
                 '15–20 min Launch Call → pick Job Capture, Website Launch, or Ghost Agent.',
                 '50% deposit → site live in ≤72 business hours. Four installs a week, max.',
               ] as const
@@ -471,7 +490,7 @@ export default function HomePage() {
               Book Launch Call
             </Link>
             <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
-              Get Job Leak Scorecard
+              Get {OFFER.scorecard.publicName}
             </a>
           </div>
           <p

@@ -4,11 +4,12 @@ import { GhostMark } from '@/components/marketing/ghost-mark'
 import { FooterLanding } from '@/components/marketing/footer'
 import { VslPlayer } from '@/components/marketing/vsl-player'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata: Metadata = pageMetadata({
   title: 'A film · Job Capture',
   description:
-    'Put $1 in. Take $2 out. Watch the Job Capture film, then run a free Job Leak Scorecard.',
+    `Put $1 in. Take $2 out. Watch the Job Capture film, then run a free ${OFFER.scorecard.publicName}.`,
   path: '/vsl',
 })
 

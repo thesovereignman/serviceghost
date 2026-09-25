@@ -11,6 +11,7 @@ import {
   graphSchema,
   organizationSchema,
 } from '@/lib/seo/jsonld'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'How it works',
@@ -23,7 +24,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Score the leak',
-    body: 'Start with a free Job Leak Scorecard. We map site and phone gaps in owner language — jobs and calls, not SEO scores.',
+    body: `Start with a free ${OFFER.scorecard.publicName}. We map site and phone gaps in owner language — jobs and calls, not SEO scores.`,
   },
   {
     n: '02',

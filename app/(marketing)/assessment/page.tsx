@@ -2,10 +2,15 @@ import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
+import { AssessmentIntakeForm } from '@/components/assessment/intake-form'
+import { ScorecardViewed } from '@/components/analytics/FunnelContext'
+import { ASSESSMENT_PILLARS, AssessmentSteps } from '@/components/marketing/assessment-content'
 import { FaqSection } from '@/components/marketing/faq-section'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { isAssessmentIntakeReady } from '@/lib/assessment/abuse'
+import { OFFER, ROUTES } from '@/lib/commerce/offer'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { ASSESSMENT_FAQS } from '@/lib/seo/faqs'
+import { ASSESSMENT_FAQS, GROWTH_ASSESSMENT_FAQS } from '@/lib/seo/faqs'
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -13,26 +18,126 @@ import {
   organizationSchema,
 } from '@/lib/seo/jsonld'
 
-export const metadata = pageMetadata({
-  title: 'Job Leak Scorecard',
-  description:
-    'Free Job Leak Scorecard — human-reviewed scan of your site, named findings, back within a day. No call, no pitch attached.',
-  path: '/assessment',
-})
+const SCORECARD = OFFER.scorecard.publicName
+const ASSESSMENT = OFFER.scorecard.explanatoryName
 
-const assessmentJsonLd = graphSchema(
+export function generateMetadata() {
+  return isAssessmentIntakeReady()
+    ? pageMetadata({
+        title: `Free ${SCORECARD}`,
+        description: `Get a free ${SCORECARD} for your home-service business. Review what your website shows, then book a free ${ASSESSMENT} for a reviewed 30-day action plan.`,
+        path: '/assessment',
+      })
+    : pageMetadata({
+        title: SCORECARD,
+        description: `Free ${SCORECARD} — human-reviewed scan of your site, named findings, back within a day. No call, no pitch attached.`,
+        path: '/assessment',
+      })
+}
+
+/**
+ * B5: the page, not the action, chooses the intake. Until every
+ * SG_ASSESSMENT_* gate passes it renders main's live form and copy, so leads,
+ * alerts and today's promise stay exactly as they are in production.
+ */
+export default function AssessmentPage() {
+  if (isAssessmentIntakeReady()) return <DurableAssessmentPage />
+  return <LegacyAssessmentPage />
+}
+
+function DurableAssessmentPage() {
+  const remindersEnabled = process.env.SG_ASSESSMENT_REMINDERS_ENABLED === 'true'
+  const jsonLd = graphSchema(
+    organizationSchema(),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: SCORECARD, path: '/assessment' },
+    ]),
+    faqPageSchema([...GROWTH_ASSESSMENT_FAQS])
+  )
+  return (
+    <div className="sg-rail sg-rail-wide">
+      <JsonLd data={jsonLd} />
+      <ScorecardViewed variant="assessment-page" />
+      <NavSite active="assessment" />
+      <section id="assessment" className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)', scrollMarginTop: 90 }}>
+        <div className="sg-pad" style={{ paddingTop: 72, paddingBottom: 72, borderRight: '1.5px solid var(--sg-ink)' }}>
+          <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>Free {SCORECARD}</div>
+          <h1 style={{ fontSize: 'clamp(38px, 5.5vw, 62px)', lineHeight: 1.04, letterSpacing: '-0.02em', margin: '0 0 24px', maxWidth: '15ch' }}>
+            Find the next thing worth fixing.
+          </h1>
+          <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '46ch' }}>
+            Start with what your website shows. Then put it in context with a free 30-minute {ASSESSMENT} and a
+            reviewed 30-day action plan.
+          </p>
+          <p style={{ fontSize: 15, lineHeight: 1.6, maxWidth: '48ch', marginTop: 26 }}>
+            For home-service business owners across the US. No payment details. No purchase required. The scorecard is
+            yours before you book.
+          </p>
+          <p style={{ fontSize: 14, marginTop: 18 }}>
+            <Link href={ROUTES.growthAssessment} style={{ color: 'var(--sg-madder)' }}>
+              Already have your scorecard? Book your free {ASSESSMENT} →
+            </Link>
+          </p>
+        </div>
+        <div className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, background: 'var(--sg-raised)' }}>
+          <AssessmentIntakeForm surface="page" remindersEnabled={remindersEnabled} />
+        </div>
+      </section>
+      <section className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <h2 style={{ fontSize: 34, margin: '0 0 28px' }}>A useful first look. A practical next step.</h2>
+        <AssessmentSteps />
+      </section>
+      <section className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <div className="sg-eyebrow" style={{ marginBottom: 16 }}>What the number means</div>
+        <h2 style={{ fontSize: 34, margin: '0 0 18px' }}>Public website checks, with the evidence.</h2>
+        <p style={{ fontSize: 16, lineHeight: 1.7, maxWidth: '66ch', color: 'var(--sg-muted)' }}>
+          Ten checks cover website access, mobile experience, speed, clarity, contact paths, identity, and visible
+          proof. Each check we can assess is worth up to ten points. The scorecard shows the points you earned on the
+          checks we could assess, and how many of the ten that was. A total out of 100 appears only when all ten are
+          assessed. A check we cannot assess is marked unknown, never counted as a failure.
+        </p>
+        <p style={{ fontSize: 16, lineHeight: 1.7, maxWidth: '66ch' }}>
+          Your website cannot prove your revenue, customer experience, or sales performance. We never turn a missing
+          measurement into a made-up leak.
+        </p>
+      </section>
+      <section className="sg-pad" style={{ paddingTop: 56, paddingBottom: 56, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <div className="sg-eyebrow" style={{ marginBottom: 16 }}>The full {ASSESSMENT}</div>
+        <h2 style={{ fontSize: 34, margin: '0 0 24px' }}>Look beyond the website.</h2>
+        {ASSESSMENT_PILLARS.map(([title, body]) => (
+          <div key={title} style={{ padding: '18px 0', borderTop: '1px solid var(--sg-rule)', maxWidth: 760 }}>
+            <h3 style={{ fontSize: 18, margin: '0 0 6px' }}>{title}</h3>
+            <p style={{ fontSize: 15, color: 'var(--sg-muted)', lineHeight: 1.6, margin: 0 }}>{body}</p>
+          </div>
+        ))}
+        <p style={{ maxWidth: '65ch', marginTop: 24, lineHeight: 1.7 }}>
+          We use your answers to choose up to three priorities for the next 30 days. Each priority has a reason, a
+          next step, and a way to check progress.
+        </p>
+      </section>
+      <FaqSection items={GROWTH_ASSESSMENT_FAQS} heading="Before you start" />
+      {/* The default tagline promises a human-reviewed report within a day; the
+          durable scorecard is automatic and the reviewed plan follows the call. */}
+      <FooterSite tagline={`Automatic ${SCORECARD}. Reviewed plan after your ${ASSESSMENT}.`} />
+    </div>
+  )
+}
+
+const legacyJsonLd = graphSchema(
   organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Job Leak Scorecard', path: '/assessment' },
+    { name: SCORECARD, path: '/assessment' },
   ]),
   faqPageSchema([...ASSESSMENT_FAQS])
 )
 
-export default function AssessmentPage() {
+/** Main's live /assessment page and form (legacy intake). */
+function LegacyAssessmentPage() {
   return (
     <div className="sg-rail sg-rail-wide">
-      <JsonLd data={assessmentJsonLd} />
+      <JsonLd data={legacyJsonLd} />
       <NavSite active="assessment" />
 
       <section
@@ -45,7 +150,7 @@ export default function AssessmentPage() {
           style={{ paddingTop: 72, paddingBottom: 72, borderRight: '1.5px solid var(--sg-ink)' }}
         >
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-            Free Job Leak Scorecard · no call required
+            Free {SCORECARD} · no call required
           </div>
           <h1
             style={{
@@ -59,7 +164,7 @@ export default function AssessmentPage() {
             See what to fix first.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '50ch', margin: '0 0 34px' }}>
-            Get your free Job Leak Scorecard. Send your website and see the gaps in how customers contact you,
+            Get your free {SCORECARD}. Send your website and see the gaps in how customers contact you,
             with the fixes to tackle first. A person reviews the findings before your report arrives within a day.
             For home-service businesses across the US. No call required.
           </p>
@@ -194,7 +299,7 @@ export default function AssessmentPage() {
           <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 14 }}>
             {(
               [
-                ['Job Leak Scorecard', '$0'],
+                [SCORECARD, '$0'],
                 ['Launch', '$4,997'],
                 ['Website', '$1,997'],
                 ['Ghost Agent', '$997 + $497/mo'],

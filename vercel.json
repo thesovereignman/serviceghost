@@ -6,6 +6,9 @@
     },
     "app/api/recover-stuck-jobs/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/assessment/sweep/route.ts": {
+      "maxDuration": 150
     }
   },
   "redirects": [
@@ -47,6 +50,10 @@
     {
       "path": "/api/signals/run",
       "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/assessment/sweep",
+      "schedule": "*/2 * * * *"
     }
   ]
 }

@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { breadcrumbSchema, graphSchema, organizationSchema } from '@/lib/seo/jsonld'
 import { TRADES, tradesByTier } from '@/lib/seo/pseo/trades'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Job Capture by trade',
@@ -86,7 +87,7 @@ export default function ForTradesHubPage() {
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
           Service Ghost builds Job Capture for owner-ops where missed and after-hours calls leak revenue —{' '}
           {TRADES.length} trade pages below. Same offer everywhere: live lead capture site + phone coverage, starting
-          with a free Job Leak Scorecard.
+          with a free {OFFER.scorecard.publicName}.
         </p>
       </section>
 

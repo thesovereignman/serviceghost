@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { DEFAULT_LEAD_NOTIFY_EMAIL, DEFAULT_RESEND_FROM } from '@/lib/email/staff'
 
 /**
  * Centralized environment-variable validation.
@@ -73,23 +74,26 @@ const Env = z.object({
   // --- Cron auth + health-check gate -----------------------------------
   CRON_SECRET: z.string().min(16, 'CRON_SECRET should be 16+ chars'),
 
-  // --- Lead notifications (all optional) --------------------------------
-  // AWS SES credentials (preferred when set). Requires a verified domain
-  // in SES. Account must be out of sandbox for production recipients, or
-  // recipient emails must be individually verified.
+  // --- Email (all optional) -------------------------------------------
+  // Every send goes through lib/email/guard.ts → lib/email/ses.ts (SES,
+  // us-west-2, tenant service-ghost); read docs/email/SES-RULES.md first.
+  // Those modules read their own variables from process.env (SES_SENDING_DISABLED,
+  // SES_FROM_LOCAL_PART, SES_REPLY_TO, SG_SENDER_POSTAL_ADDRESS, AWS_ROLE_ARN,
+  // SG_EMAIL_LINK_SECRET; lib/intake reads SG_INTAKE_HASH_SECRET)
+  // so a bad value refuses mail instead of crashing the app. AWS credentials:
+  // Vercel OIDC when AWS_ROLE_ARN is set, else the SDK default chain (these keys).
   AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
   AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
   AWS_REGION: z.string().min(1).default('us-west-2'),
-  SES_FROM_EMAIL: z.string().min(1).default('Service Ghost <scorecards@news.serviceghostmail.com>'),
-  // Resend fallback. When RESEND_API_KEY is unset and SES creds are also
-  // missing, lead-form submissions still land in the leads table; the
-  // email notification is skipped with a log line.
+  // Exception K3-a only: internal staff alerts may fall back to Resend for
+  // the LEAD_NOTIFY_EMAIL allowlist (lib/email/staff-fallback.ts). Nothing
+  // else uses Resend.
   RESEND_API_KEY: z.string().min(1).optional(),
-  // Inbox that receives new-lead notifications.
-  LEAD_NOTIFY_EMAIL: z.string().email().default('jason@coolestcompanyever.com'),
-  // Sender identity for Resend fallback. Resend's shared onboarding domain
-  // works without DNS setup; switch to a verified domain sender for deliverability.
-  RESEND_FROM: z.string().min(1).default('Service Ghost <onboarding@resend.dev>'),
+  // Inbox that receives new-lead notifications: the staff allowlist.
+  LEAD_NOTIFY_EMAIL: z.string().email().default(DEFAULT_LEAD_NOTIFY_EMAIL),
+  // Sender identity for the K3-a fallback. Never a *.serviceghostmail.com
+  // address (those belong to SES); the fallback refuses one.
+  RESEND_FROM: z.string().min(1).default(DEFAULT_RESEND_FROM),
 
   // --- Analytics (optional) ---------------------------------------------
   // Client-visible PostHog project key. When unset, analytics no-ops.

@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { sendScorecardReadyEmail } from '@/lib/leads/notify'
+import { isAuthenticated } from '@/lib/auth/password'
 
 const scorecardSchema = z.object({
   prospectId: z.string().uuid(),
@@ -43,9 +44,18 @@ const scorecardSchema = z.object({
   status: z.enum(['not_started', 'in_progress', 'completed', 'delivered']).optional(),
 })
 
+
 export type ScorecardInput = z.infer<typeof scorecardSchema>
 
+/** The statuses an operator may set; also validated server-side. */
+const scorecardStatus = z.enum(['not_started', 'in_progress', 'completed', 'delivered'])
+
 export async function upsertScorecard(input: ScorecardInput) {
+  // K5 / Next data-security guide: every server action is reachable by a
+  // direct POST, so each one checks the session itself, not only proxy.ts.
+  if (!(await isAuthenticated())) {
+    return { ok: false, error: 'Unauthorized' }
+  }
   const parsed = scorecardSchema.safeParse(input)
   if (!parsed.success) {
     return { ok: false, error: 'Invalid input', issues: parsed.error.issues }
@@ -102,6 +112,12 @@ export async function upsertScorecard(input: ScorecardInput) {
 }
 
 export async function updateScorecardStatus(prospectId: string, status: 'not_started' | 'in_progress' | 'completed' | 'delivered') {
+  if (!(await isAuthenticated())) {
+    return { ok: false, error: 'Unauthorized' }
+  }
+  if (!z.string().uuid().safeParse(prospectId).success || !scorecardStatus.safeParse(status).success) {
+    return { ok: false, error: 'Invalid input' }
+  }
   const [existing] = await db
     .select()
     .from(prospectScorecards)
@@ -127,9 +143,24 @@ export async function updateScorecardStatus(prospectId: string, status: 'not_sta
 
 /**
  * Email the private scorecard link to the prospect (Path A: operator-triggered).
- * Requires: prospect has an email on file and a completed scorecard exists.
+ * Requires: prospect has an email on file and a scorecard exists.
+ *
+ * FOUNDER DECISION 2026-09-25 (docs/email/SES-RULES.md §6 row 1): this button
+ * stays enabled and sends without a recorded owner request. See
+ * sendScorecardReadyEmail in lib/leads/notify.ts before changing anything here.
+ * This action checks the session itself (K5) instead of relying on proxy.ts.
+ * The founder's allowed resend cooldown is one send per prospect per 24 hours
+ * (enforced in sendScorecardReadyEmail); after that the link can be emailed
+ * again, as on main, whatever the scorecard status.
  */
 export async function emailScorecardLink(prospectId: string) {
+  if (!(await isAuthenticated())) {
+    return { ok: false, error: 'Unauthorized' }
+  }
+  if (!z.string().uuid().safeParse(prospectId).success) {
+    return { ok: false, error: 'Invalid prospect' }
+  }
+
   // Verify prospect exists and has email
   const [prospect] = await db
     .select()
@@ -156,7 +187,7 @@ export async function emailScorecardLink(prospectId: string) {
     return { ok: false, error: 'No scorecard found for this prospect' }
   }
 
-  // Send email via SES → Resend fallback
+  // SES only, through the transport (no Resend fallback, K3).
   const result = await sendScorecardReadyEmail({
     email: prospect.email,
     name: prospect.name,
@@ -167,16 +198,14 @@ export async function emailScorecardLink(prospectId: string) {
     return { ok: false, error: result.error || 'Email send failed' }
   }
 
-  // Optionally update scorecard status to 'delivered' on successful send
-  if (scorecard.status !== 'delivered') {
-    await db
-      .update(prospectScorecards)
-      .set({
-        status: 'delivered',
-        updatedAt: new Date(),
-      })
-      .where(eq(prospectScorecards.id, scorecard.id))
-  }
+  // Mark the scorecard delivered (the 24-hour cooldown stops an accidental second send).
+  await db
+    .update(prospectScorecards)
+    .set({
+      status: 'delivered',
+      updatedAt: new Date(),
+    })
+    .where(eq(prospectScorecards.id, scorecard.id))
 
   revalidatePath(`/dashboard/prospects/${prospectId}`)
   revalidatePath('/ops/triage')

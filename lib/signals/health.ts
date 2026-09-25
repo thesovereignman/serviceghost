@@ -105,10 +105,15 @@ async function hasOpenSignal(tenantId: string, signalType: string): Promise<bool
  * a duplicate insert.
  */
 export async function generateHealthSignals(): Promise<number> {
-  const activeTenants = await db
+  // The Service Ghost operator workspace (SG_OPERATOR_TENANT_ID, runbook
+  // section 8) is an access-control tenant, not a customer: it has no landing
+  // page or CRM sync, so the rules would flag it forever. It must stay
+  // 'active' because lib/platform/access.ts rejects archived workspaces.
+  const operatorTenantId = process.env.SG_OPERATOR_TENANT_ID
+  const activeTenants = (await db
     .select()
     .from(tenants)
-    .where(ne(tenants.status, 'archived'))
+    .where(ne(tenants.status, 'archived'))).filter((tenant) => tenant.id !== operatorTenantId)
 
   let written = 0
   for (const tenant of activeTenants) {

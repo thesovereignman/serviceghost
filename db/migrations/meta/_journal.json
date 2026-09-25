@@ -8,6 +8,55 @@
       "when": 1788417910130,
       "tag": "0000_flowery_ultragirl",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790330316571,
+      "tag": "0001_operator_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790330316934,
+      "tag": "0002_business_assessment",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790330358673,
+      "tag": "0003_rls_lockdown",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790333591478,
+      "tag": "0004_story_only_leaks",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790335973410,
+      "tag": "0005_email_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790343163628,
+      "tag": "0006_intake_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1790358732845,
+      "tag": "0007_intake_evidence_country",
+      "breakpoints": true
     }
   ]
 }

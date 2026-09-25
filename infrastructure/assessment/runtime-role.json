@@ -1,0 +1,218 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Service Ghost runtime identity for Vercel OIDC federation: the Vercel team issuer (oidc.vercel.com/coolcompany) and one IAM role that only the serviceghost project's production deployments can assume. The role may send email through SES as the service-ghost tenant, from the two Service Ghost sending domains and configuration sets, and drain the Service Ghost SES event queue. Nothing else.",
+  "Parameters": {
+    "ExistingOidcProviderArn": {
+      "Type": "String",
+      "Default": "",
+      "AllowedPattern": "^$|^arn:aws:iam::195458690489:oidc-provider/oidc\\.vercel\\.com/coolcompany$",
+      "Description": "Leave empty to create the Vercel OIDC provider. If the account already has a provider for https://oidc.vercel.com/coolcompany (IAM allows one per URL), paste its ARN here and it is reused instead."
+    },
+    "OidcThumbprints": {
+      "Type": "CommaDelimitedList",
+      "Default": "",
+      "Description": "Optional certificate thumbprints for the provider. Leave empty: IAM then retrieves the thumbprint of the provider's top intermediate CA itself."
+    },
+    "EventQueueArn": {
+      "Type": "String",
+      "Default": "arn:aws:sqs:us-west-2:195458690489:sg-assessment-events",
+      "AllowedPattern": "^arn:aws:sqs:us-west-2:195458690489:sg-assessment-events$",
+      "Description": "The Service Ghost SES event queue (email-events.json output QueueArn)."
+    },
+    "DeadLetterQueueArn": {
+      "Type": "String",
+      "Default": "arn:aws:sqs:us-west-2:195458690489:sg-assessment-events-dlq",
+      "AllowedPattern": "^arn:aws:sqs:us-west-2:195458690489:sg-assessment-events-dlq$",
+      "Description": "Its dead-letter queue (email-events.json output DeadLetterQueueArn)."
+    }
+  },
+  "Conditions": {
+    "CreateOidcProvider": {
+      "Fn::Equals": [
+        {
+          "Ref": "ExistingOidcProviderArn"
+        },
+        ""
+      ]
+    },
+    "HasThumbprints": {
+      "Fn::Not": [
+        {
+          "Fn::Equals": [
+            {
+              "Fn::Join": [
+                "",
+                {
+                  "Ref": "OidcThumbprints"
+                }
+              ]
+            },
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  "Resources": {
+    "VercelOidcProvider": {
+      "Type": "AWS::IAM::OIDCProvider",
+      "Condition": "CreateOidcProvider",
+      "Properties": {
+        "Url": "https://oidc.vercel.com/coolcompany",
+        "ClientIdList": [
+          "https://vercel.com/coolcompany"
+        ],
+        "ThumbprintList": {
+          "Fn::If": [
+            "HasThumbprints",
+            {
+              "Ref": "OidcThumbprints"
+            },
+            {
+              "Ref": "AWS::NoValue"
+            }
+          ]
+        },
+        "Tags": [
+          {
+            "Key": "brand",
+            "Value": "service-ghost"
+          }
+        ]
+      }
+    },
+    "RuntimeRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "sg-vercel-production-runtime",
+        "Description": "Assumed only by Vercel project serviceghost, environment production (team coolcompany), through OIDC. SES send as tenant service-ghost; drain the Service Ghost SES event queue.",
+        "MaxSessionDuration": 3600,
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "VercelServiceGhostProductionOnly",
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": {
+                  "Fn::If": [
+                    "CreateOidcProvider",
+                    {
+                      "Ref": "VercelOidcProvider"
+                    },
+                    {
+                      "Ref": "ExistingOidcProviderArn"
+                    }
+                  ]
+                }
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "oidc.vercel.com/coolcompany:aud": "https://vercel.com/coolcompany",
+                  "oidc.vercel.com/coolcompany:sub": "owner:coolcompany:project:serviceghost:environment:production"
+                }
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "service-ghost-ses-send",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "SendAsServiceGhostTenantOnly",
+                  "Effect": "Allow",
+                  "Action": "ses:SendEmail",
+                  "Resource": [
+                    "arn:aws:ses:us-west-2:195458690489:identity/tx.serviceghostmail.com",
+                    "arn:aws:ses:us-west-2:195458690489:identity/news.serviceghostmail.com",
+                    "arn:aws:ses:us-west-2:195458690489:configuration-set/sg-tx",
+                    "arn:aws:ses:us-west-2:195458690489:configuration-set/sg-news"
+                  ],
+                  "Condition": {
+                    "StringEquals": {
+                      "ses:TenantName": "service-ghost",
+                      "ses:ApiVersion": "2"
+                    },
+                    "StringLike": {
+                      "ses:FromAddress": [
+                        "*@tx.serviceghostmail.com",
+                        "*@news.serviceghostmail.com"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "PolicyName": "service-ghost-ses-events",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "DrainEventQueue",
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:ReceiveMessage",
+                    "sqs:DeleteMessage",
+                    "sqs:ChangeMessageVisibility"
+                  ],
+                  "Resource": {
+                    "Ref": "EventQueueArn"
+                  }
+                },
+                {
+                  "Sid": "ReadDeadLetterCounts",
+                  "Effect": "Allow",
+                  "Action": "sqs:GetQueueAttributes",
+                  "Resource": [
+                    {
+                      "Ref": "EventQueueArn"
+                    },
+                    {
+                      "Ref": "DeadLetterQueueArn"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "brand",
+            "Value": "service-ghost"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "RoleArn": {
+      "Description": "Set as AWS_ROLE_ARN in the Vercel project serviceghost, Production environment only.",
+      "Value": {
+        "Fn::GetAtt": [
+          "RuntimeRole",
+          "Arn"
+        ]
+      }
+    },
+    "OidcProviderArn": {
+      "Value": {
+        "Fn::If": [
+          "CreateOidcProvider",
+          {
+            "Ref": "VercelOidcProvider"
+          },
+          {
+            "Ref": "ExistingOidcProviderArn"
+          }
+        ]
+      }
+    }
+  }
+}

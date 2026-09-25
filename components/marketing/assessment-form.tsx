@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { IntakeVerification } from '@/components/assessment/intake-verification'
 import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
@@ -146,6 +147,8 @@ export function AssessmentForm({
           last
           onFocus={onStarted}
         />
+        {/* P6: Turnstile gates the owner confirmation; renders nothing until the site key is set. */}
+        <IntakeVerification resetAfterError={state?.status === 'error' ? state : null} />
         {state?.status === 'error' && !fe ? (
           <p role="alert" style={{ fontSize: 13.5, color: 'var(--sg-danger)', margin: '0 0 12px' }}>
             {state.error}
@@ -170,8 +173,8 @@ export function AssessmentForm({
         }}
       >
         {surface === 'landing'
-          ? "We don't spam you. One report, then silence unless you reply — or book a Launch Call when you want the fix installed."
-          : "We don't call. We don't sell your address. One report, then silence unless you reply."}
+          ? "We don't spam you. One report, then silence — or book a Launch Call when you want the fix installed."
+          : "We don't call. We don't sell your address. One report, then silence."}
       </div>
     </>
   )

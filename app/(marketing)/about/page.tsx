@@ -10,6 +10,7 @@ import {
   organizationSchema,
   personSchema,
 } from '@/lib/seo/jsonld'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'About',
@@ -171,7 +172,7 @@ export default function AboutPage() {
         <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)' }}>
           Ready?{' '}
           <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
-            Get a Job Leak Scorecard
+            Get a {OFFER.scorecard.publicName}
           </Link>{' '}
           or{' '}
           <Link href="/book" style={{ color: 'var(--sg-ink)' }}>

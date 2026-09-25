@@ -3,12 +3,31 @@
 import { useActionState, useEffect, useRef, useState, type FormEvent } from 'react'
 import { submitHeroAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { AssessmentIntakeForm } from '@/components/assessment/intake-form'
+import { IntakeVerification } from '@/components/assessment/intake-verification'
 import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
+import { OFFER } from '@/lib/commerce/offer'
 
 const initial: AssessmentState = null
 
+/**
+ * Hero capture. While the durable intake is not ready this is main's two-step
+ * URL → email form on the legacy action; once it is ready the hero renders the
+ * durable scorecard intake instead (B5 gates at the page, never in the action).
+ */
+export function HeroScanForm({
+  intakeReady = false,
+  remindersEnabled = false,
+}: {
+  intakeReady?: boolean
+  remindersEnabled?: boolean
+}) {
+  if (intakeReady) return <AssessmentIntakeForm surface="hero" remindersEnabled={remindersEnabled} />
+  return <LegacyHeroScanForm />
+}
+
 /** Hero capture — two-step URL → email (Aug Landing Page). */
-export function HeroScanForm() {
+function LegacyHeroScanForm() {
   const [step, setStep] = useState<'url' | 'email'>('url')
   const [domain, setDomain] = useState('')
   const [clientErr, setClientErr] = useState('')
@@ -112,6 +131,12 @@ export function HeroScanForm() {
                 onFocus={onStarted}
               />
             </label>
+            {/* P6: Turnstile gates the owner confirmation; nothing renders until the site key is set. */}
+            {process.env.NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY ? (
+              <div style={{ flexBasis: '100%', order: 1 }}>
+                <IntakeVerification resetAfterError={state?.status === 'error' ? state : null} />
+              </div>
+            ) : null}
           </>
         )}
         <button type="submit" disabled={pending} className="sg-btn sg-btn-primary" style={{ padding: '16px 22px', whiteSpace: 'nowrap' }}>
@@ -133,7 +158,7 @@ export function HeroScanForm() {
             marginTop: 14,
           }}
         >
-          Free Job Leak Scorecard. Send your website and see what to fix first — within a day.
+          Free {OFFER.scorecard.publicName}. Send your website and see what to fix first — within a day.
           Then book a Launch Call if you want the fix.
         </div>
       ) : null}
@@ -147,7 +172,7 @@ export function HeroScanForm() {
             marginTop: 14,
           }}
         >
-          Your Job Leak Scorecard is queued — {domain}. Real notes on your site and capture gaps, within a
+          Your {OFFER.scorecard.publicName} is queued — {domain}. Real notes on your site and capture gaps, within a
           day.
         </div>
       ) : null}

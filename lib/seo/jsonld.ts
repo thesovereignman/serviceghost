@@ -1,4 +1,5 @@
 import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/seo/site'
+import { OFFER } from '@/lib/commerce/offer'
 
 type FaqItem = { question: string; answer: string }
 type BreadcrumbItem = { name: string; path: string }
@@ -148,7 +149,7 @@ export function graphSchema(...nodes: Record<string, unknown>[]) {
 
 export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
-    name: 'Job Leak Scorecard',
+    name: OFFER.scorecard.publicName,
     description:
       'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
     price: '0',

@@ -15,6 +15,7 @@ import {
 } from '@/lib/seo/jsonld'
 import { MARKETS } from '@/lib/seo/pseo/markets'
 import { getTrade, TRADES, type Trade } from '@/lib/seo/pseo/trades'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const dynamicParams = false
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   if (!trade) return {}
   return pageMetadata({
     title: `Job Capture for ${trade.name}`,
-    description: `Stop missed after-hours calls for ${trade.headlineNoun}. Job Capture installs a mobile lead-capture website you own plus phone coverage — free Job Leak Scorecard to start.`,
+    description: `Stop missed after-hours calls for ${trade.headlineNoun}. Job Capture installs a mobile lead-capture website you own plus phone coverage — free ${OFFER.scorecard.publicName} to start.`,
     path: `/for/${trade.slug}`,
   })
 }
@@ -89,12 +90,12 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           Job Capture for {trade.headlineNoun} installs a mobile lead-capture website{' '}
           <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> and covers missed
-          and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free Job Leak
-          Scorecard — never a cold “audit.”
+          and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free{' '}
+          {OFFER.scorecard.publicName} — never a cold “audit.”
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
-            Get Job Leak Scorecard
+            Get {OFFER.scorecard.publicName}
           </Link>
           <Link href="/job-capture" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
             See Job Capture Launch
@@ -133,7 +134,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 20px' }}>
           Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live
           lead-capture site + Ghost on the phones + month 1, in 72 business hours. Website Launch ($1,997) if phones
-          are already covered. Free Job Leak Scorecard first.
+          are already covered. Free {OFFER.scorecard.publicName} first.
         </p>
         <p style={{ fontSize: 15, margin: 0 }}>
           <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>

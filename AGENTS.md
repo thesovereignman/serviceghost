@@ -17,9 +17,9 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 
 - **Product name:** Service Ghost (external). “Prospecting Hub” = internal tool name only.
 - **Flagship:** Job Capture Launch **$4,997**
-- **Free wedge:** Job Leak **Scorecard** (never say “audit” on cold)
+- **Free wedge:** Business Leak **Scorecard** (never say “audit” on cold) — the free automatic website teaser. The free 30-minute call + reviewed 30-day plan is the **Growth Assessment**. Render both names from `OFFER.scorecard` in `lib/commerce/offer.ts`; PostHog machine keys (`job-leak-scorecard`, `assessment_*` events) stay unchanged.
 - **Warm deep dive:** Assessment **$999**
-- **Public copy:** Say “Free Job Leak Scorecard”; describe account ownership and lead capture in plain language. Keep GHL/GoHighLevel as internal implementation terminology.
+- **Public copy:** Say “Free Business Leak Scorecard”; describe account ownership and lead capture in plain language. Keep GHL/GoHighLevel as internal implementation terminology.
 - **Client OS:** GoHighLevel (**client-owned** sub-accounts)
 - **SG sales CRM:** **GoHighLevel sales location** (not Attio) — see `docs/GHL-API.md` · `docs/GHL-DIAL-QUEUE.md`
 - **ICP:** Roofing / HVAC / plumbing / electrical — owner-operated home-service companies across the US
@@ -66,6 +66,16 @@ Marketing rebuilt from `brand/design_handoff/` (Job Capture). Fake SaaS claims r
 ## SEO / AEO
 
 Before launching any new public site or marketing surface, run [`docs/SEO-AEO-LAUNCH-GATE.md`](docs/SEO-AEO-LAUNCH-GATE.md).
+
+## Email
+
+Read [`docs/email/SES-RULES.md`](docs/email/SES-RULES.md) before changing **any** code that sends email. It is the binding rulebook: the use case AWS approved, the hard rules and the per-send guard.
+
+- **One path.** Every send goes through `lib/email/guard.ts` (campaign, recipient, consent, suppression, caps, content, record), which calls `lib/email/ses.ts`, the only module allowed to import `SendEmailCommand`. Register a new mail type in `lib/email/campaigns.ts` first. `lib/email/source-scan.test.ts` fails on any other SES or Resend call, and on any import of the transport outside the guard and Path A.
+- **Only people who asked.** Never send to anyone who did not request that mail from Service Ghost: no scraped, seeded, researched or bought addresses, and no cold outreach through SES in any form.
+- **No fallback provider**, except K3-a: internal staff alerts may fall back to Resend (`lib/email/staff-fallback.ts`) for the `LEAD_NOTIFY_EMAIL` allowlist only.
+- **Founder exception (2026-09-25):** Path A, the operator's "Email scorecard link" button (`app/(dashboard)/dashboard/prospects/[id]/scorecard-actions.ts` → `sendScorecardReadyEmail` in `lib/leads/notify.ts`), stays enabled and calls the transport directly without the guard's consent step. Do not disable it, gate it behind consent or change what it sends or to whom without asking the founder, and do not copy the pattern anywhere else.
+- **Tests never send.** Use a fake client, or the SES mailbox simulator addresses with a fake client. Never a real inbox, never a real network send.
 
 ## Next.js
 

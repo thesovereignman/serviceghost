@@ -1,11 +1,32 @@
 'use server'
 
-import { z } from 'zod'
-import { db } from '@/db'
-import { leads } from '@/db/schema'
-import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
+import { randomUUID } from 'node:crypto'
+import { z, ZodError } from 'zod'
+import { notifyNewLead } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
-import { syncMarketingLeadToGhl } from '@/lib/ghl'
+import { ATTRIBUTION_FIELDS, pickAttributionFromRecord } from '@/lib/analytics/attribution'
+import { OFFER } from '@/lib/commerce/offer'
+import {
+  isAssessmentIntakeReady,
+  isLocalAssessmentChallengeBypass,
+  verifyAssessmentChallenge,
+} from '@/lib/assessment/abuse'
+import { captureLegacyLead } from '@/lib/intake/legacy-capture'
+import { createAssessment } from '@/lib/assessment/repository'
+import { INTAKE_EMAIL_MESSAGES, intakeEmailProblem } from '@/lib/intake/address'
+import { IntakeLimitError } from '@/lib/intake/limits'
+import { requestIpHash } from '@/lib/intake/request-ip'
+import { errorSummary } from '@/lib/log/error-summary'
+
+// Two intake paths share this module:
+//
+// - Legacy (submitAssessment / submitHeroAssessment): main's live flow. It runs
+//   whenever the durable intake is not ready (every SG_ASSESSMENT_* switch is
+//   off by default), so leads, the internal alert, the owner confirmation and
+//   the sales-CRM sync keep working exactly as before. Once the intake is
+//   ready, both hand every call to submitScorecardIntake.
+// - Durable (submitScorecardIntake): the automatic scorecard funnel. Pages
+//   render its form only when isAssessmentIntakeReady() is true (B5).
 
 const assessmentSchema = z.object({
   website: z
@@ -23,11 +44,16 @@ const assessmentSchema = z.object({
     .string()
     .email("That email doesn't look complete — the ghost needs somewhere to send the scan.")
     .max(200)
-    .trim(),
+    .trim()
+    // P7 at collection: role addresses and disposable domains (MX is checked below).
+    .superRefine((value, context) => {
+      const problem = intakeEmailProblem(value)
+      if (problem && problem !== 'syntax') context.addIssue({ code: z.ZodIssueCode.custom, message: INTAKE_EMAIL_MESSAGES[problem] })
+    }),
 })
 
 export type AssessmentState =
-  | { status: 'success'; email: string; website: string }
+  | { status: 'success'; email: string; website: string; resultUrl?: string }
   | { status: 'error'; error: string; fieldErrors?: Record<string, string[]> }
   | null
 
@@ -38,6 +64,12 @@ export async function submitAssessment(
   if (formData.get('company_website')) {
     return { status: 'success', email: 'ok', website: 'ok' }
   }
+  // Pages stop rendering this form once the durable intake is ready, but the
+  // action ID stays public. A stale page or crafted post must then go through
+  // the durable path (Turnstile, intake caps, no legacy confirmation or
+  // tag-writing CRM sync). No loop: submitScorecardIntake calls back here
+  // only when the intake is not ready.
+  if (isAssessmentIntakeReady()) return submitScorecardIntake(_prev, formData)
 
   const parsed = assessmentSchema.safeParse({
     website: formData.get('website'),
@@ -54,51 +86,7 @@ export async function submitAssessment(
   }
 
   const { website, name, email } = parsed.data
-
-  try {
-    const [lead] = await db
-      .insert(leads)
-      .values({
-        name,
-        email,
-        websiteUrl: `https://${website}`,
-        notes: 'Job Leak Assessment request',
-        source: 'assessment',
-      })
-      .returning()
-
-    if (lead) {
-      // Notify Jason (internal notification)
-      await notifyNewLead(lead)
-      
-      // Send customer confirmation email
-      await sendScorecardConfirmation({
-        email,
-        name,
-        website,
-      })
-      
-      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
-      await syncMarketingLeadToGhl(lead)
-    }
-  } catch (err) {
-    console.error('[assessment] insert failed', err)
-    return {
-      status: 'error',
-      error: 'Something went wrong on our end — please try again in a minute.',
-    }
-  }
-
-  try {
-    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
-      website,
-      surface: 'assessment',
-    })
-  } catch (err) {
-    console.error('[assessment] posthog failed', err)
-  }
-
-  return { status: 'success', email, website }
+  return captureLegacyLead({ website, name, email, notes: `${OFFER.scorecard.publicName} request`, surface: 'assessment', challengeToken: formData.get('cf-turnstile-response') })
 }
 
 /** Hero two-step: URL then email (name optional / derived from email local). */
@@ -115,6 +103,9 @@ export async function submitHeroAssessment(
   if (formData.get('company_website')) {
     return { status: 'success', email: 'ok', website: 'ok' }
   }
+  // Same rule as submitAssessment: once the durable intake is ready, the
+  // legacy hero action never runs its own senders.
+  if (isAssessmentIntakeReady()) return submitScorecardIntake(_prev, formData)
 
   const parsed = heroSchema.safeParse({
     website: formData.get('website'),
@@ -132,49 +123,86 @@ export async function submitHeroAssessment(
 
   const { website, email, name } = parsed.data
   const displayName = name?.trim() || email.split('@')[0] || 'Owner'
+  return captureLegacyLead({ website, name: displayName, email, notes: `${OFFER.scorecard.publicName} request (hero)`, surface: 'hero', challengeToken: formData.get('cf-turnstile-response') })
+}
 
+/** The durable form's placement: page, landing or hero. */
+function formSurface(formData: FormData): 'page' | 'landing' | 'hero' {
+  const value = String(formData.get('surface') || 'page')
+  return value === 'hero' || value === 'landing' ? value : 'page'
+}
+
+/**
+ * Durable scorecard intake (1ae2369). Saves the lead, the case and its jobs in
+ * one transaction, then (after commit) alerts Jason and records the same
+ * PostHog event as the legacy form (B6). It never sends the legacy owner
+ * confirmation or the tag-writing CRM sync (B7): the owner email comes from
+ * the outbox, and the CRM job does a strict email-only upsert.
+ */
+export async function submitScorecardIntake(prev: AssessmentState, formData: FormData): Promise<AssessmentState> {
+  // A page rendered before the switches changed must still never drop a lead.
+  if (!isAssessmentIntakeReady()) return submitAssessment(prev, formData)
+  if (formData.get('company_website')) return { status: 'success', email: 'ok', website: 'ok', resultUrl: '/assessment' }
+  let result: Awaited<ReturnType<typeof createAssessment>>
   try {
-    const [lead] = await db
-      .insert(leads)
-      .values({
-        name: displayName,
-        email,
-        websiteUrl: `https://${website}`,
-        notes: 'Job Leak Assessment (hero)',
-        source: 'assessment',
-      })
-      .returning()
-
-    if (lead) {
-      // Notify Jason (internal notification)
-      await notifyNewLead(lead)
-      
-      // Send customer confirmation email
-      await sendScorecardConfirmation({
-        email,
-        name: displayName,
-        website,
-      })
-      
-      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
-      await syncMarketingLeadToGhl(lead)
+    if (!isLocalAssessmentChallengeBypass()) {
+      const challenge = await verifyAssessmentChallenge(formData.get('cf-turnstile-response'))
+      if (!challenge.ok) return { status: 'error', error: 'Please complete the verification and try again. If it has expired, refresh the verification first.' }
     }
-  } catch (err) {
-    console.error('[assessment-hero] insert failed', err)
+    const attribution = pickAttributionFromRecord(Object.fromEntries(ATTRIBUTION_FIELDS.map((key) => [key, formData.get(key)])))
+    // Phase 1 (D7): reminders are off, so a reminder request is ignored even
+    // if a crafted form sends one; no consent email can be queued.
+    const remindersEnabled = process.env.SG_ASSESSMENT_REMINDERS_ENABLED === 'true'
+    result = await createAssessment({
+      requestKey: formData.get('requestKey') || randomUUID(),
+      website: formData.get('website'),
+      name: formData.get('name'),
+      email: formData.get('email'),
+      businessName: formData.get('businessName') || undefined,
+      country: formData.get('country'),
+      reminderConsent: remindersEnabled && ['on', 'true'].includes(String(formData.get('reminderConsent'))),
+      attribution,
+    }, { ipHash: await requestIpHash(), form: `durable:${formSurface(formData)}` })
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return {
+        status: 'error',
+        error: 'Check the fields below.',
+        fieldErrors: Object.fromEntries(
+          Object.entries(error.flatten().fieldErrors).filter((entry): entry is [string, string[]] => Boolean(entry[1]))
+        ),
+      }
+    }
+    const message = error instanceof Error ? error.message : ''
     return {
       status: 'error',
-      error: 'Something went wrong on our end — please try again in a minute.',
+      error: error instanceof IntakeLimitError || message.startsWith('Please use') ? message : 'We could not queue your scorecard. Please check the website address and try again shortly.',
     }
   }
 
-  try {
-    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
-      website,
-      surface: 'hero',
-    })
-  } catch (err) {
-    console.error('[assessment-hero] posthog failed', err)
+  if (result.lead) {
+    try {
+      await notifyNewLead(result.lead)
+    } catch (err) {
+      console.error('[assessment-intake] lead alert failed', errorSummary(err))
+    }
+    try {
+      // Keep main's server-side surface values ('assessment' for /assessment
+      // and the homepage #scan form, 'hero' for the hero) so existing PostHog
+      // insights filtered on them keep counting (D1: machine keys stay). The
+      // finer form placement goes in its own property.
+      const surface = formSurface(formData)
+      await captureServerEvent(result.email, 'assessment_submitted', {
+        website: new URL(result.website).hostname,
+        surface: surface === 'hero' ? 'hero' : 'assessment',
+        form_surface: surface,
+        intake: 'durable',
+        offer: OFFER.scorecard.analyticsOffer,
+      })
+    } catch (err) {
+      console.error('[assessment-intake] posthog failed', errorSummary(err))
+    }
   }
 
-  return { status: 'success', email, website }
+  return { status: 'success', email: result.email, website: new URL(result.website).hostname, resultUrl: result.resultUrl }
 }
