@@ -19,7 +19,8 @@ import {
  *    main site. No DB access here — unknown slugs 404 in the page.
  *
  * 2. Single-user password gate with sliding session refresh for
- *    /dashboard and /api/jobs (production only):
+ *    /dashboard, /api/jobs and /ops (lead triage shows lead PII)
+ *    (production only):
  *      a. Verify the ph_session cookie HMAC + expiry. Invalid → /login.
  *      b. If valid AND older than SESSION_REFRESH_THRESHOLD, mint a
  *         fresh one — active users stay logged in indefinitely without
@@ -69,7 +70,10 @@ export function proxy(request: NextRequest) {
 
   // --- 2. Auth gate ------------------------------------------------------
   const needsAuth =
-    pathname.startsWith('/dashboard') || pathname.startsWith('/api/jobs')
+    pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/api/jobs') ||
+    pathname === '/ops' ||
+    pathname.startsWith('/ops/')
 
   if (!needsAuth || !isProduction) {
     return NextResponse.next()
