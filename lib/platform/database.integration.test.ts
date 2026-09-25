@@ -16,7 +16,7 @@ const NEW_TABLES = [
   'assessment_cases', 'assessment_jobs', 'assessment_outbox', 'assessment_events', 'assessment_plans',
   'email_sends', 'email_suppressions', 'email_marketing_opt_outs', 'intake_attempts',
 ]
-const NEW_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown', '0004_story_only_leaks', '0005_email_guard', '0006_intake_limits']
+const NEW_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown', '0004_story_only_leaks', '0005_email_guard', '0006_intake_limits', '0007_intake_evidence_country']
 /** The migrations that create new tables; 0004 only aligns existing tables with production. */
 const TABLE_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown', '0005_email_guard', '0006_intake_limits']
 const BASELINE_TABLES = ['scraper_jobs', 'prospects', 'prospect_scorecards', 'ai_outputs', 'leads', 'tenants', 'landing_pages',
@@ -65,10 +65,10 @@ async function migrationStatements(tag: string) {
   return (await readFile(`db/migrations/${tag}.sql`, 'utf8')).split('--> statement-breakpoint')
 }
 
-test('migration chain: baseline, 0001-0006, RLS lockdown and rollback', { skip: !socket }, async (suite) => {
+test('migration chain: baseline, 0001-0007, RLS lockdown and rollback', { skip: !socket }, async (suite) => {
   assert.match(socket!, /^\/private\/tmp\/sg-platform-pg\.[A-Za-z0-9]+$/)
 
-  await suite.test('generated migrations 0001-0006 contain no destructive statements', async () => {
+  await suite.test('generated migrations 0001-0007 contain no destructive statements', async () => {
     for (const tag of TABLE_MIGRATIONS) {
       const text = await readFile(`db/migrations/${tag}.sql`, 'utf8')
       assert.doesNotMatch(text, /\b(?:DROP|TRUNCATE)\b|\bDELETE\s+FROM\b|\bALTER\s+TABLE\s+"(?!platform_|tenant_memberships|assessment_|email_|intake_attempts")/i, tag)
@@ -82,6 +82,16 @@ test('migration chain: baseline, 0001-0006, RLS lockdown and rollback', { skip: 
         /^ALTER TABLE "prospect_scorecards" ADD COLUMN IF NOT EXISTS "[a-z0-9_]+" text;$/.test(statement) ||
         (/^DO \$\$/.test(statement) && /RENAME CONSTRAINT/.test(statement) && !/ALTER TABLE[^\n]*\b(?:ADD|DROP|ALTER COLUMN)\b/i.test(statement))
       assert.ok(allowed, `unexpected statement in 0004: ${statement.slice(0, 120)}`)
+    }
+    // 0007 may only add nullable columns and an index to, and swap widened
+    // checks on, the tables 0002 and 0006 create.
+    const evidence = (await migrationStatements('0007_intake_evidence_country')).map((statement) => statement.replace(/^\s*(?:--[^\n]*\n\s*)*/, '').trim()).filter(Boolean)
+    for (const statement of evidence) {
+      const allowed = /^ALTER TABLE "(?:intake_attempts|assessment_cases)" ADD COLUMN IF NOT EXISTS "[a-z_]+" text;$/.test(statement) ||
+        /^CREATE INDEX IF NOT EXISTS "[a-z_]+" ON "intake_attempts" USING btree \("[a-z_]+"\);$/.test(statement) ||
+        /^ALTER TABLE "(?:intake_attempts|assessment_cases)" DROP CONSTRAINT IF EXISTS "[a-z_]+_check";$/.test(statement) ||
+        /^ALTER TABLE "(?:intake_attempts|assessment_cases)" ADD CONSTRAINT "[a-z_]+_check" CHECK \(.+\);$/.test(statement)
+      assert.ok(allowed, `unexpected statement in 0007: ${statement.slice(0, 120)}`)
     }
     const journal = JSON.parse(await readFile('db/migrations/meta/_journal.json', 'utf8')) as { entries: { idx: number; tag: string; when: number }[] }
     assert.deepEqual(journal.entries.map((entry) => entry.tag), ['0000_flowery_ultragirl', ...NEW_MIGRATIONS])
@@ -111,7 +121,7 @@ test('migration chain: baseline, 0001-0006, RLS lockdown and rollback', { skip: 
         { lock_timeout: '5s', statement_timeout: '1min', problem: null })
     })
 
-    await suite.test('a fresh database migrates 0000-0006 once; a second run does nothing', async () => {
+    await suite.test('a fresh database migrates 0000-0007 once; a second run does nothing', async () => {
       const plan = await applyMigrations(fresh.sql)
       assert.deepEqual(plan.pending.map((m) => m.tag), ['0000_flowery_ultragirl', ...NEW_MIGRATIONS])
       assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 1 + NEW_MIGRATIONS.length)
@@ -151,7 +161,7 @@ test('migration chain: baseline, 0001-0006, RLS lockdown and rollback', { skip: 
       await fresh.sql.unsafe('drop table public.sg_future_probe')
     })
 
-    await suite.test('re-running the guarded 0001-0006 SQL by hand is a no-op, not an error', async () => {
+    await suite.test('re-running the guarded 0001-0007 SQL by hand is a no-op, not an error', async () => {
       for (const tag of NEW_MIGRATIONS) {
         await fresh.sql.begin(async (tx) => { for (const statement of await migrationStatements(tag)) await tx.unsafe(statement) })
       }
@@ -190,7 +200,7 @@ test('migration chain: baseline, 0001-0006, RLS lockdown and rollback', { skip: 
   // Production rehearsal: a database built without drizzle (db:push), holding
   // data, with production's known drift from 0000 (RLS on, the 13 seeded
   // story columns, default-named constraints, an unmodelled table), gets the
-  // baseline row and then only 0001-0006.
+  // baseline row and then only 0001-0007.
   const prod = await freshDatabase('sg_baseline_test')
   try {
     await simulateSupabaseRoles(prod.sql)
@@ -212,7 +222,7 @@ test('migration chain: baseline, 0001-0006, RLS lockdown and rollback', { skip: 
       assert.equal((await prod.sql`select to_regclass('public.platform_users') as t`)[0].t, null)
     })
 
-    await suite.test('the baseline row makes the migrator apply only 0001-0006, once', async () => {
+    await suite.test('the baseline row makes the migrator apply only 0001-0007, once', async () => {
       const hash = createHash('sha256').update(await readFile('db/migrations/0000_flowery_ultragirl.sql', 'utf8')).digest('hex')
       const baseline = await readFile('docs/db/baseline-0000.sql', 'utf8')
       assert.ok(baseline.includes(hash), 'docs/db/baseline-0000.sql carries the current 0000 hash')
@@ -243,7 +253,7 @@ test('migration chain: baseline, 0001-0006, RLS lockdown and rollback', { skip: 
     })
 
     await suite.test('the rollback script restores the pre-migration state and allows a clean reapply', async () => {
-      await runScript(prod.name, 'docs/db/rollback-0001-0006.sql')
+      await runScript(prod.name, 'docs/db/rollback-0001-0007.sql')
       for (const table of NEW_TABLES) assert.equal((await prod.sql`select to_regclass(${'public.' + table}) as t`)[0].t, null, table)
       const ledger = await prod.sql`select created_at from drizzle.__drizzle_migrations`
       assert.deepEqual(ledger.map((row) => Number(row.created_at)), [BASELINE_CREATED_AT])

@@ -1,7 +1,9 @@
--- Roll back migrations 0001-0003, 0005 and 0006 (operator identity, business
--- assessment, RLS lockdown, email guard, intake limits) and delete every ledger row after the
--- 0000 baseline, including 0004's. Leaves every pre-existing table and row
--- untouched, and keeps the 0000 baseline ledger row.
+-- Roll back migrations 0001-0003 and 0005-0007 (operator identity, business
+-- assessment, RLS lockdown, email guard, intake limits, intake evidence and
+-- country) and delete every ledger row after the 0000 baseline, including
+-- 0004's. 0007 only adds columns, an index and checks to intake_attempts and
+-- assessment_cases, which are dropped below. Leaves every pre-existing table
+-- and row untouched, and keeps the 0000 baseline ledger row.
 --
 -- 0004 (story_only_leaks) is deliberately NOT undone: it only makes the
 -- schema describe production's own state (RLS on, the 13 seeded story

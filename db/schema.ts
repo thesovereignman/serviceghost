@@ -397,6 +397,12 @@ export const assessmentCases = pgTable('assessment_cases', {
   reminderConfirmedAt: timestamp('reminder_confirmed_at', { withTimezone: true }),
   reminderStoppedAt: timestamp('reminder_stopped_at', { withTimezone: true }),
   consentVersion: text('consent_version').notNull().default('assessment-reminders-v1'),
+  /**
+   * Where the owner says the business is: 'US', 'CA' or 'other' (C10). Only
+   * 'US' may receive commercial mail (the teaser's booking CTA, reminders);
+   * null on cases created before the question existed.
+   */
+  country: text('country'),
   suppressedAt: timestamp('suppressed_at', { withTimezone: true }),
   suppressionReason: text('suppression_reason'),
   bookedAt: timestamp('booked_at', { withTimezone: true }),
@@ -430,6 +436,7 @@ export const assessmentCases = pgTable('assessment_cases', {
   check('assessment_cases_stage_check', sql`${t.stage} in ('requested','teaser_ready','booked','attended','qualified','assessment_complete','plan_released','proposal','won','delivered','retained','lost','not_fit')`),
   check('assessment_cases_cost_check', sql`${t.costCents} >= 0 and ${t.operatorMinutes} >= 0 and ${t.cashCollectedCents} >= 0 and ${t.fulfillmentCostCents} >= 0 and ${t.acquisitionCostCents} >= 0`),
   check('assessment_cases_consent_check', sql`${t.reminderConfirmedAt} is null or ${t.reminderRequested} = true`),
+  check('assessment_cases_country_check', sql`${t.country} is null or ${t.country} in ('US','CA','other')`),
 ]).enableRLS()
 
 export const assessmentJobs = pgTable('assessment_jobs', {
@@ -601,23 +608,38 @@ export const emailMarketingOptOuts = pgTable('email_marketing_opt_outs', {
  */
 export const intakeAttempts = pgTable('intake_attempts', {
   id: uuid('id').primaryKey().defaultRandom(),
-  /** 'legacy_form' (main's /assessment and hero forms) or 'assessment' (the durable intake). */
+  /**
+   * 'legacy_form' (main's /assessment and hero forms), 'assessment' (the
+   * durable intake), or one of the other public lead forms that alert staff.
+   */
   surface: text('surface').notNull(),
-  /** 'accepted' or 'duplicate' (same recipient on the same surface within 24 hours). */
+  /**
+   * 'accepted', 'duplicate' (same recipient on the same surface within 24
+   * hours) or 'refused_no_mx' (the domain cannot receive mail; still counts
+   * toward the per-IP cap).
+   */
   outcome: text('outcome').notNull(),
   /** null when the client IP did not come from a trusted platform header. */
   ipHash: text('ip_hash'),
   recipientHash: text('recipient_hash').notNull(),
   /** Hash of the recipient's registrable domain (example.co.uk for a@mail.example.co.uk). */
   recipientDomainHash: text('recipient_domain_hash').notNull(),
+  /**
+   * P4 consent evidence on the legacy form: the lead this submission created
+   * and the version of the request wording the person saw. Rows with an
+   * object id are kept with the lead; the others are pruned after two days.
+   */
+  objectId: text('object_id'),
+  wordingVersion: text('wording_version'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   index('intake_attempts_created_idx').on(t.createdAt),
   index('intake_attempts_ip_idx').on(t.ipHash, t.createdAt),
   index('intake_attempts_recipient_idx').on(t.recipientHash, t.createdAt),
   index('intake_attempts_domain_idx').on(t.recipientDomainHash, t.createdAt),
-  check('intake_attempts_surface_check', sql`${t.surface} in ('legacy_form','assessment')`),
-  check('intake_attempts_outcome_check', sql`${t.outcome} in ('accepted','duplicate')`),
+  index('intake_attempts_object_idx').on(t.objectId),
+  check('intake_attempts_surface_check', sql`${t.surface} in ('legacy_form','assessment','contact','waitlist','redesign','roof_estimate')`),
+  check('intake_attempts_outcome_check', sql`${t.outcome} in ('accepted','duplicate','refused_no_mx')`),
 ]).enableRLS()
 
 export type EmailMarketingOptOut = typeof emailMarketingOptOuts.$inferSelect
