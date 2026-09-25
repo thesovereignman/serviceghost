@@ -6,6 +6,7 @@
  *
  * - Uses a single session with lock_timeout=5s and statement_timeout=60s, set
  *   explicitly with SET and read back; refuses if they did not take effect.
+ * - Refuses a journal whose "when" values are not strictly increasing.
  * - Refuses the Supabase transaction pooler (port 6543).
  * - Refuses an application database without the 0000 baseline row, so 0000
  *   can never be replayed onto production.

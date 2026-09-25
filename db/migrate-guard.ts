@@ -57,6 +57,22 @@ async function journal(folder: string): Promise<JournalEntry[]> {
   return (JSON.parse(await readFile(`${folder}/meta/_journal.json`, 'utf8')) as { entries: JournalEntry[] }).entries
 }
 
+/**
+ * The drizzle migrator applies only files whose journal `when` is greater than
+ * the newest ledger `created_at`. A migration rebased or appended with an older
+ * `when` (for example one generated on another branch before 0003) would be
+ * skipped silently forever, so the journal must be strictly increasing.
+ */
+export function journalOrderProblem(entries: JournalEntry[]): string | null {
+  for (let i = 0; i < entries.length; i++) {
+    if (entries[i].idx !== i) return `Journal entry ${entries[i].tag} has idx ${entries[i].idx}, expected ${i}.`
+    if (i > 0 && !(entries[i].when > entries[i - 1].when)) {
+      return `Journal "when" must increase: ${entries[i].tag} (${entries[i].when}) is not after ${entries[i - 1].tag} (${entries[i - 1].when}). The migrator would skip it; regenerate it on top of the latest migration.`
+    }
+  }
+  return null
+}
+
 /** Read-only: what would run, and whether running it is allowed. */
 export async function planMigrations(sql: Sql, folder = MIGRATIONS_FOLDER): Promise<MigrationPlan> {
   const [{ ledger }] = await sql<{ ledger: string | null }[]>`select to_regclass('drizzle.__drizzle_migrations')::text as ledger`
@@ -74,10 +90,10 @@ export async function planMigrations(sql: Sql, folder = MIGRATIONS_FOLDER): Prom
     .map((file, index) => ({ tag: entries[index].tag, createdAt: file.folderMillis, hash: file.hash }))
     .filter((file) => lastCreatedAt === null || lastCreatedAt < file.createdAt)
   const appDatabase = Boolean(leads)
-  let refusal: string | null = null
-  if (appDatabase && lastCreatedAt === null) {
+  let refusal: string | null = journalOrderProblem(entries)
+  if (!refusal && appDatabase && lastCreatedAt === null) {
     refusal = 'This database already has application tables but no drizzle baseline row. Insert the 0000 baseline row first (docs/db/PRODUCTION-MIGRATION-RUNBOOK.md, section 5).'
-  } else if (appDatabase && lastCreatedAt !== null && lastCreatedAt < BASELINE_CREATED_AT) {
+  } else if (!refusal && appDatabase && lastCreatedAt !== null && lastCreatedAt < BASELINE_CREATED_AT) {
     refusal = 'The ledger predates the 0000_flowery_ultragirl baseline. Investigate before migrating.'
   }
   return { ledger: state, lastCreatedAt, appDatabase, pending, refusal }
