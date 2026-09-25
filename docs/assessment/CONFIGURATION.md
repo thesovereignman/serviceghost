@@ -23,7 +23,7 @@ Code lives on `feat/business-leak-funnel`: Codex's funnel (1ae2369) integrated o
 | `SG_OPERATOR_TENANT_ID` | Service Ghost operator workspace UUID (runbook section 8); requires an `sg_operator` membership and MFA |
 | `CRON_SECRET` | Authentication for the recurring worker endpoint |
 | `SG_ASSESSMENT_INTAKE_ENABLED` | Default off. Enable only after the live intake-to-email acceptance test passes |
-| `NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY` and `SG_ASSESSMENT_TURNSTILE_SECRET_KEY` | Public form abuse protection; server verifies action, hostname and one-time response before accepting intake |
+| `NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY` and `SG_ASSESSMENT_TURNSTILE_SECRET_KEY` | Public form abuse protection; server verifies action, hostname and one-time response before accepting intake. **Also needed by the live legacy `/assessment` and hero forms** (with `SG_ASSESSMENT_PUBLIC_ORIGIN`): their owner confirmation is sent only after a passed challenge (SES-RULES P6). Until both keys are set, those forms still save the lead, alert staff and sync the CRM, but send no owner confirmation |
 | `ASSESSMENT_CALENDAR_URL` | The dedicated 30-minute Growth Assessment calendar widget URL, `https://api.leadconnectorhq.com/widget/booking/<id>` (or the same `<id>` on `link.serviceghost.co`); never the Launch Call calendar |
 | `ASSESSMENT_CALENDAR_VERIFIED` | `true` only after confirming the calendar is 30 minutes and a real booking reaches this application |
 | `SG_ASSESSMENT_GHL_LOCATION_ID` | Service Ghost's sales location, never a customer-owned location |
