@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
+import { OFFER } from '@/lib/commerce/offer'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -25,7 +26,7 @@ export default function PrivacyPage() {
             marginBottom: 14,
           }}
         >
-          Last updated 31 July 2026
+          Last updated 25 September 2026
         </div>
         <h1
           style={{
@@ -47,7 +48,7 @@ export default function PrivacyPage() {
           [
             [
               '01 · What we collect',
-              'When you request a scorecard: the website address you enter, your name, and your email address. When you become a client: billing details held by our payment processor, and access to the marketing accounts you choose to connect. We do not use tracking pixels from advertising networks on this site. Analytics are first-party and record page views without cross-site ad identifiers.',
+              `When you request a scorecard: the website address you enter, your name, your email address and, if you give it, your business name. We also record which page or campaign link brought you, and keep a keyed hash of your IP address (never the address itself) to limit repeat requests. If you book a free ${OFFER.scorecard.explanatoryName}, the booking is held in our customer records, and we keep the answers you give us to prepare your plan. When you become a client: billing details held by our payment processor, and access to the marketing accounts you choose to connect. We do not use tracking pixels from advertising networks on this site. Analytics (PostHog) record page views and site events without cross-site ad identifiers, session recordings or heatmaps, and private result and email preference pages send no analytics.`,
             ],
             [
               '02 · Why we hold it',
@@ -55,11 +56,11 @@ export default function PrivacyPage() {
             ],
             [
               '03 · Who else sees it',
-              'Processors only — email delivery, Stripe for payments, Vercel for hosting, Anthropic for language models with no training on your data. Nobody else receives your information, and we have never sold a record.',
+              'Processors only: Vercel hosts this site; Supabase hosts our database; Amazon Web Services (Amazon SES) delivers our email; Resend delivers alerts about new requests to our own team; GoHighLevel holds our customer records and booking calendar; Cloudflare Turnstile checks that a scorecard request comes from a person; PostHog provides site analytics; Stripe handles payments; Anthropic provides language models, with no training on your data. Nobody else receives your information, and we have never sold a record.',
             ],
             [
               '04 · How long',
-              'Scorecard requests: 12 months, then deleted. Client records: 7 years, because tax law requires it. Ask us to delete a scorecard request earlier and we will, same day.',
+              'Scorecard requests: 12 months, then deleted. Client records: 7 years, because tax law requires it. Ask us to delete a scorecard request earlier and we will, same day. When we email you an automatic scorecard, its private results link stops opening 90 days after your request. Until then anyone who has the link can open it, so keep it to yourself. If you unsubscribe, or an email to you bounces or is reported as spam, we keep a hashed form of your address so we do not email it again.',
             ],
             [
               '05 · Your rights',
