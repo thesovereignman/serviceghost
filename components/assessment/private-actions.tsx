@@ -20,9 +20,9 @@ export function EmailPreferenceAction({ token, kind }: { token: string; kind: 'c
       setState(kind === 'consent' && data.confirmed === false ? 'stopped' : 'complete')
     } catch { setState('error') }
   }
-  if (state === 'complete') return <p role="status" style={{ fontSize: 18, lineHeight: 1.7 }}>{kind === 'consent' ? `Confirmed. You can receive up to two reminders to book your ${OFFER.scorecard.explanatoryName}.` : 'Your booking reminders have been stopped.'}</p>
+  if (state === 'complete') return <p role="status" style={{ fontSize: 18, lineHeight: 1.7 }}>{kind === 'consent' ? `Confirmed. You can receive up to two reminders to book your ${OFFER.scorecard.explanatoryName}.` : 'Done. Service Ghost will not email this address again.'}</p>
   if (state === 'stopped') return <p role="status" style={{ lineHeight: 1.7 }}>No reminders have been added. Booking, a reply, or a previous stop request has already ended this sequence.</p>
-  return <><button type="button" disabled={state === 'pending'} className="sg-btn sg-btn-primary" style={{ padding: '14px 20px', minHeight: 44 }} onClick={submit}>{state === 'pending' ? 'Saving…' : kind === 'consent' ? 'Confirm my two booking reminders' : 'Stop my booking reminders'}</button>{state === 'error' && <p role="alert" style={{ color: 'var(--sg-madder)', lineHeight: 1.7 }}>This link could not be processed. It may be unavailable or expired. Try again, or reply to your scorecard email for help.</p>}</>
+  return <><button type="button" disabled={state === 'pending'} className="sg-btn sg-btn-primary" style={{ padding: '14px 20px', minHeight: 44 }} onClick={submit}>{state === 'pending' ? 'Saving…' : kind === 'consent' ? 'Confirm my two booking reminders' : 'Stop all email from Service Ghost'}</button>{state === 'error' && <p role="alert" style={{ color: 'var(--sg-madder)', lineHeight: 1.7 }}>This link could not be processed. It may be unavailable or expired. Try again, or reply to your scorecard email for help.</p>}</>
 }
 
 const questions = [

@@ -215,6 +215,9 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       await repo.unsubscribeAssessment(access.assessmentToken(first.id,'unsubscribe'))
       assert.equal((await db`select * from assessment_cases where email=${email} and suppressed_at is not null`).length,2)
       assert.equal((await db`select * from assessment_outbox where case_id=${second.id} and state='queued'`).length,0)
+      // Brand-wide too: the email guard refuses this address on every campaign (U5, U8).
+      const { recipientHash } = await import('@/lib/email/hash')
+      assert.deepEqual((await db`select reason, source from email_suppressions where recipient_hash=${recipientHash(email)}`).map((r) => [r.reason, r.source]), [['unsubscribe','unsubscribe_link']])
       const third=await ready({ email })
       assert.equal((await workflow.runNextAssessmentEmail(async () => { throw new Error('Suppressed recipient must never send') }))?.state,'cancelled')
       assert.equal((await db`select state from assessment_outbox where case_id=${third.id}`)[0].state,'cancelled')

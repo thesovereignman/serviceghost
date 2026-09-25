@@ -6,6 +6,8 @@ import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox, as
 import { platformDb } from '@/lib/platform/database'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { OFFER } from '@/lib/commerce/offer'
+import { recipientHash } from '@/lib/email/hash'
+import { insertSuppression } from '@/lib/email/store'
 import { assessmentLinks, assessmentToken, tokenHash, withAssessmentOperator } from './access'
 import type { WebsiteAssessment } from './types'
 
@@ -168,9 +170,19 @@ export async function scheduleReminders(tx: Transaction, caseId: string) {
   }
 }
 
-async function suppressCase(tx: Transaction, caseId: string, reason: string) {
+const BRAND_SUPPRESSION = {
+  unsubscribe: { reason: 'unsubscribe', source: 'unsubscribe_link' },
+  bounce: { reason: 'bounce', source: 'ses_event' },
+  complaint: { reason: 'complaint', source: 'ses_event' },
+  operator_suppression: { reason: 'operator', source: 'operator' },
+} as const
+
+async function suppressCase(tx: Transaction, caseId: string, reason: keyof typeof BRAND_SUPPRESSION) {
   const [row] = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(eq(assessmentCases.id, caseId)).limit(1)
   await tx.update(assessmentCases).set({ suppressedAt: time, suppressionReason: reason, updatedAt: time }).where(eq(assessmentCases.email, row.email))
+  // Brand-wide: the guard refuses this address for every Service Ghost
+  // campaign, not only this funnel (docs/email/SES-RULES.md U5-U8).
+  await insertSuppression(tx, { recipientHash: recipientHash(row.email), ...BRAND_SUPPRESSION[reason], campaignId: 'sg-business-leak-v1' })
   await tx.update(assessmentOutbox).set({ state: 'cancelled', leaseToken: null, leaseExpiresAt: null, errorCode: reason })
     .where(and(inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))), eq(assessmentOutbox.state, 'queued')))
 }
@@ -253,7 +265,7 @@ export async function consumeVerifiedAssessmentEvent(event: VerifiedAssessmentEv
     } else if (event.type === 'reply') {
       await tx.update(assessmentCases).set({ repliedAt: new Date(event.occurredAt), updatedAt: time }).where(eq(assessmentCases.id, caseId))
     } else if (['unsubscribe', 'bounce', 'complaint'].includes(event.type)) {
-      await suppressCase(tx, caseId, event.type)
+      await suppressCase(tx, caseId, event.type as 'unsubscribe' | 'bounce' | 'complaint')
     } else if (event.type === 'delivery' && event.messageId) {
       const [delivered] = await tx.update(assessmentOutbox).set({ deliveredAt: new Date(event.occurredAt), state: 'delivered',
         acceptedAt: sql`coalesce(${assessmentOutbox.acceptedAt}, ${event.occurredAt}::timestamptz)`, leaseToken: null, leaseExpiresAt: null })
