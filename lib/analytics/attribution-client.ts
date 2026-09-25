@@ -20,6 +20,11 @@ function readJson(key: string, store: Storage): Attribution {
   }
 }
 
+// Every storage access can throw (for example SecurityError when the browser
+// blocks site data). AttributionCapture runs these on every page from the root
+// layout, so a throw would reach app/global-error and blank the whole site.
+// Attribution is best effort: on any storage failure return what we have.
+
 function id(store: Storage, key: string): string {
   const existing = store.getItem(key)
   if (existing) return existing
@@ -30,26 +35,34 @@ function id(store: Storage, key: string): string {
 
 export function getClientAttribution(): Attribution {
   if (typeof window === 'undefined') return {}
-  return readJson(ATTRIBUTION_STORAGE_KEY, window.localStorage)
+  try {
+    return readJson(ATTRIBUTION_STORAGE_KEY, window.localStorage)
+  } catch {
+    return {}
+  }
 }
 
 export function persistClientAttribution(patch: Attribution = {}): Attribution {
   if (typeof window === 'undefined') return patch
-  const visitor_id = id(window.localStorage, VISITOR_STORAGE_KEY)
-  const session_id = id(window.sessionStorage, SESSION_STORAGE_KEY)
-  const existing = readJson(ATTRIBUTION_STORAGE_KEY, window.localStorage)
-  const fromUrl = attributionFromSearchParams(new URLSearchParams(window.location.search), {
-    landingPage: `${window.location.pathname}${window.location.search}`,
-    referrer: document.referrer || undefined,
-  })
-  const merged = mergeAttribution(existing, {
-    visitor_id,
-    session_id,
-    ...fromUrl,
-    ...patch,
-  })
-  window.localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(merged))
-  return merged
+  try {
+    const visitor_id = id(window.localStorage, VISITOR_STORAGE_KEY)
+    const session_id = id(window.sessionStorage, SESSION_STORAGE_KEY)
+    const existing = readJson(ATTRIBUTION_STORAGE_KEY, window.localStorage)
+    const fromUrl = attributionFromSearchParams(new URLSearchParams(window.location.search), {
+      landingPage: `${window.location.pathname}${window.location.search}`,
+      referrer: document.referrer || undefined,
+    })
+    const merged = mergeAttribution(existing, {
+      visitor_id,
+      session_id,
+      ...fromUrl,
+      ...patch,
+    })
+    window.localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(merged))
+    return merged
+  } catch {
+    return patch
+  }
 }
 
 export function setFunnelContext(ctx: Pick<Attribution, 'trade' | 'geo' | 'problem' | 'scorecard_variant'>) {
