@@ -11,7 +11,9 @@ import { insertMarketingOptOut, insertSuppression } from '@/lib/email/store'
 import { checkIntakeEmail, INTAKE_EMAIL_MESSAGES, intakeEmailProblem, type IntakeEmailDeps } from '@/lib/intake/address'
 import { IntakeLimitError, reserveIntakeSlot } from '@/lib/intake/limits'
 import { assessmentLinks, assessmentToken, tokenHash, withAssessmentOperator } from './access'
-import type { WebsiteAssessment } from './types'
+import { ELIGIBILITY_UNKNOWN_LIMITATION } from './evidence'
+import { scoreAssessment } from './rubric'
+import type { AssessmentEvidence, WebsiteAssessment } from './types'
 
 type Transaction = Parameters<Parameters<ReturnType<typeof platformDb>['transaction']>[0]>[0]
 const time = sql`now()`
@@ -419,95 +421,131 @@ export const assessmentPlanSchema = z.object({
 }).strict()
 export type AssessmentPlan = z.infer<typeof assessmentPlanSchema>
 
-export async function operatorAssessmentAction(input: unknown) {
-  const data = z.object({ caseId: z.string().uuid(), action: z.enum(['stage','record_time','record_economics','save_plan','release_plan','hold','approve_result','link_contact','save_questionnaire','resolve_events','retry_collection','suppress']),
+export const operatorActionSchema = z.object({ caseId: z.string().uuid(), action: z.enum(['stage','record_time','record_economics','save_plan','release_plan','hold','approve_result','link_contact','save_questionnaire','resolve_events','retry_collection','suppress','set_eligibility']),
     stage: z.enum(stages).optional(), minutes: z.number().int().min(1).max(480).optional(),
     costCents: z.number().int().min(0).max(2147483647).optional(), cashCollectedCents: z.number().int().min(0).max(2147483647).optional(),
     fulfillmentCostCents: z.number().int().min(0).max(2147483647).optional(), acquisitionCostCents: z.number().int().min(0).max(2147483647).optional(),
     plan: assessmentPlanSchema.optional(), expectedVersion: z.number().int().positive().optional(), note: z.string().trim().max(2000).optional(),
     contactId: z.string().min(1).max(200).optional(), locationId: z.string().min(1).max(200).optional(), answers: questionnaireSchema.optional(),
-  }).strict().parse(input)
-  return withAssessmentOperator(async (tx, actor) => {
-    const [lookup] = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(eq(assessmentCases.id, data.caseId)).limit(1)
-    if (!lookup) throw new Error('Assessment unavailable')
-    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + lookup.email}, 0))`)
-    const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, data.caseId)).for('update').limit(1)
-    if (!row) throw new Error('Assessment unavailable')
-    if (data.action === 'save_questionnaire') {
-      if (!data.answers) throw new Error('Owner answers required')
-      await tx.update(assessmentCases).set({ questionnaire: data.answers, updatedAt: time }).where(eq(assessmentCases.id, row.id))
-    } else if (data.action === 'stage') {
-      if (!data.stage || data.stage === 'plan_released') throw new Error('Use the reviewed plan release action')
-      if (!data.note) throw new Error('Stage evidence note required')
-      if (data.stage === 'won' && row.cashCollectedCents === 0) throw new Error('Record actual cash collected before marking paid')
-      if (['delivered','retained'].includes(data.stage) && !row.paidAt) throw new Error('Record paid work before delivery or retention')
-      await tx.update(assessmentCases).set({ stage: data.stage,
-        ...(data.stage === 'booked' && !row.bookedAt ? { bookedAt: time } : {}),
-        ...(['attended','assessment_complete'].includes(data.stage) && !row.attendedAt ? { attendedAt: time } : {}),
-        ...(data.stage === 'proposal' && !row.proposalAt ? { proposalAt: time } : {}),
-        ...(data.stage === 'won' && !row.paidAt ? { paidAt: time } : {}),
-        ...(data.stage === 'delivered' && !row.deliveredAt ? { deliveredAt: time } : {}),
-        ...(data.stage === 'retained' && !row.retainedAt ? { retainedAt: time } : {}), updatedAt: time }).where(eq(assessmentCases.id, row.id))
-      if (!['requested','teaser_ready'].includes(data.stage)) {
-        await tx.update(assessmentCases).set({ reminderStoppedAt: time }).where(eq(assessmentCases.email, row.email))
-        await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'stage_changed' })
-          .where(and(inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))), eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent','reminder_2','reminder_5'])))
-      }
-    } else if (data.action === 'record_time') {
-      if (!data.minutes) throw new Error('Minutes required')
-      await tx.update(assessmentCases).set({ operatorMinutes: sql`${assessmentCases.operatorMinutes} + ${data.minutes}`, updatedAt: time }).where(eq(assessmentCases.id, row.id))
-    } else if (data.action === 'record_economics') {
-      if (!data.note || [data.costCents, data.cashCollectedCents, data.fulfillmentCostCents, data.acquisitionCostCents].every((value) => value === undefined)) throw new Error('Recorded totals and source note required')
-      await tx.update(assessmentCases).set({ costCents: data.costCents, cashCollectedCents: data.cashCollectedCents,
-        fulfillmentCostCents: data.fulfillmentCostCents, acquisitionCostCents: data.acquisitionCostCents, updatedAt: time }).where(eq(assessmentCases.id, row.id))
-    } else if (data.action === 'save_plan') {
-      if (!data.plan) throw new Error('Plan required')
-      const [previous] = await tx.select().from(assessmentPlans).where(eq(assessmentPlans.caseId, row.id)).orderBy(desc(assessmentPlans.version)).limit(1)
-      await tx.insert(assessmentPlans).values({ caseId: row.id, version: (previous?.version ?? 0) + 1, content: data.plan, createdBy: actor.userId })
-    } else if (data.action === 'release_plan') {
-      if (!data.expectedVersion || !data.note) throw new Error('Review version and note required')
-      if (!row.questionnaire) throw new Error('Owner questionnaire required before plan release')
-      const [plan] = await tx.select().from(assessmentPlans).where(eq(assessmentPlans.caseId, row.id)).orderBy(desc(assessmentPlans.version)).limit(1)
-      if (!plan || plan.version !== data.expectedVersion) throw new Error('Plan changed; review the latest version')
-      assessmentPlanSchema.parse(plan.content)
-      if (!plan.releasedAt) {
-        await tx.update(assessmentPlans).set({ reviewedBy: actor.userId, releasedAt: time }).where(eq(assessmentPlans.id, plan.id))
-        await tx.insert(assessmentOutbox).values({ caseId: row.id, kind: 'plan', planVersion: plan.version }).onConflictDoNothing(OUTBOX_PLAN_CONFLICT)
-        await tx.update(assessmentCases).set({ stage: 'plan_released', updatedAt: time }).where(eq(assessmentCases.id, row.id))
-      }
-    } else if (data.action === 'hold') {
-      if (!data.note) throw new Error('Review note required')
-      await tx.update(assessmentCases).set({ status: 'review', updatedAt: time }).where(eq(assessmentCases.id, row.id))
-      await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'operator_hold' }).where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.state, 'queued')))
-    } else if (data.action === 'suppress') {
-      if (!data.note) throw new Error('Suppression reason required')
-      await suppressCase(tx, row.id, 'operator_suppression')
-    } else if (data.action === 'retry_collection') {
-      if (!data.note || !['review','failed'].includes(row.status)) throw new Error('Only a reviewed exception can be retried, with a note')
-      const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.caseId, row.id), eq(assessmentJobs.kind, 'collect'))).for('update').limit(1)
-      if (!job || job.state === 'running') throw new Error('Collection is already running')
-      await tx.update(assessmentJobs).set({ state: 'queued', attempts: 0, availableAt: time, completedAt: null, errorCode: null }).where(eq(assessmentJobs.id, job.id))
-      await tx.update(assessmentCases).set({ status: 'queued', updatedAt: time }).where(eq(assessmentCases.id, row.id))
-    } else if (data.action === 'approve_result') {
-      if (!data.note || !row.publicResult) throw new Error('Existing result and review note required')
-      await tx.update(assessmentCases).set({ status: 'ready', updatedAt: time }).where(eq(assessmentCases.id, row.id))
-      await tx.insert(assessmentOutbox).values({ caseId: row.id, kind: 'teaser' }).onConflictDoNothing(OUTBOX_INTENT_CONFLICT)
-      await tx.update(assessmentOutbox).set({ state: 'queued', errorCode: null, availableAt: time }).where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.kind, 'teaser'), eq(assessmentOutbox.state, 'cancelled'), eq(assessmentOutbox.attempts, 0), eq(assessmentOutbox.errorCode, 'operator_hold')))
-    } else if (data.action === 'link_contact') {
-      if (!data.contactId || !data.locationId || data.locationId !== process.env.SG_ASSESSMENT_GHL_LOCATION_ID) throw new Error('Verified sales location required')
-      await tx.update(assessmentCases).set({ ghlContactId: data.contactId, ghlLocationId: data.locationId, updatedAt: time }).where(eq(assessmentCases.id, row.id))
-      await tx.update(assessmentJobs).set({ state: 'succeeded', leaseToken: null, leaseExpiresAt: null, completedAt: time, errorCode: 'operator_verified_mapping' }).where(and(eq(assessmentJobs.caseId, row.id), eq(assessmentJobs.kind, 'crm')))
-      await tx.update(assessmentEvents).set({ status: 'processed' }).where(and(eq(assessmentEvents.caseId, row.id), eq(assessmentEvents.provider, 'worker'), inArray(assessmentEvents.type, ['crm_uncertain','crm_failed'])))
-      await resolvePendingAssessmentBookings(tx, row.id)
-    } else if (data.action === 'resolve_events') {
-      await resolvePendingAssessmentBookings(tx, row.id)
+    eligibility: z.enum(['eligible', 'ineligible']).optional(),
+  }).strict()
+
+/** The operator's actions, run inside withAssessmentOperator (MFA-verified sg_operator membership). */
+export async function operatorAssessmentAction(input: unknown) {
+  const data = operatorActionSchema.parse(input)
+  return withAssessmentOperator((tx, actor) => applyOperatorAssessmentAction(tx, actor, data))
+}
+
+/**
+ * The body of operatorAssessmentAction, for a transaction whose actor was
+ * already verified. Exported for the integration tests; application code
+ * calls operatorAssessmentAction.
+ */
+export async function applyOperatorAssessmentAction(tx: Transaction, actor: { userId: string }, input: z.infer<typeof operatorActionSchema>) {
+  const data = operatorActionSchema.parse(input)
+  const [lookup] = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(eq(assessmentCases.id, data.caseId)).limit(1)
+  if (!lookup) throw new Error('Assessment unavailable')
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + lookup.email}, 0))`)
+  const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, data.caseId)).for('update').limit(1)
+  if (!row) throw new Error('Assessment unavailable')
+  let scored: { before: ReturnType<typeof summarizeScore>; after: ReturnType<typeof summarizeScore> } | null = null
+  if (data.action === 'save_questionnaire') {
+    if (!data.answers) throw new Error('Owner answers required')
+    await tx.update(assessmentCases).set({ questionnaire: data.answers, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+  } else if (data.action === 'stage') {
+    if (!data.stage || data.stage === 'plan_released') throw new Error('Use the reviewed plan release action')
+    if (!data.note) throw new Error('Stage evidence note required')
+    if (data.stage === 'won' && row.cashCollectedCents === 0) throw new Error('Record actual cash collected before marking paid')
+    if (['delivered','retained'].includes(data.stage) && !row.paidAt) throw new Error('Record paid work before delivery or retention')
+    await tx.update(assessmentCases).set({ stage: data.stage,
+      ...(data.stage === 'booked' && !row.bookedAt ? { bookedAt: time } : {}),
+      ...(['attended','assessment_complete'].includes(data.stage) && !row.attendedAt ? { attendedAt: time } : {}),
+      ...(data.stage === 'proposal' && !row.proposalAt ? { proposalAt: time } : {}),
+      ...(data.stage === 'won' && !row.paidAt ? { paidAt: time } : {}),
+      ...(data.stage === 'delivered' && !row.deliveredAt ? { deliveredAt: time } : {}),
+      ...(data.stage === 'retained' && !row.retainedAt ? { retainedAt: time } : {}), updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    if (!['requested','teaser_ready'].includes(data.stage)) {
+      await tx.update(assessmentCases).set({ reminderStoppedAt: time }).where(eq(assessmentCases.email, row.email))
+      await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'stage_changed' })
+        .where(and(inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))), eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent','reminder_2','reminder_5'])))
     }
-    await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'operator', providerEventId: randomUUID(),
-      type: data.action, actorId: actor.userId, occurredAt: time,
-      details: { note: data.note, stage: data.stage, minutes: data.minutes, version: data.expectedVersion,
-        contactId: data.contactId, locationId: data.locationId,
-        ...(data.action === 'record_economics' ? { before: { costCents: row.costCents, cashCollectedCents: row.cashCollectedCents, fulfillmentCostCents: row.fulfillmentCostCents, acquisitionCostCents: row.acquisitionCostCents },
-          after: { costCents: data.costCents ?? row.costCents, cashCollectedCents: data.cashCollectedCents ?? row.cashCollectedCents, fulfillmentCostCents: data.fulfillmentCostCents ?? row.fulfillmentCostCents, acquisitionCostCents: data.acquisitionCostCents ?? row.acquisitionCostCents } } : {}) } })
-    return { ok: true as const }
-  })
+  } else if (data.action === 'record_time') {
+    if (!data.minutes) throw new Error('Minutes required')
+    await tx.update(assessmentCases).set({ operatorMinutes: sql`${assessmentCases.operatorMinutes} + ${data.minutes}`, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+  } else if (data.action === 'record_economics') {
+    if (!data.note || [data.costCents, data.cashCollectedCents, data.fulfillmentCostCents, data.acquisitionCostCents].every((value) => value === undefined)) throw new Error('Recorded totals and source note required')
+    await tx.update(assessmentCases).set({ costCents: data.costCents, cashCollectedCents: data.cashCollectedCents,
+      fulfillmentCostCents: data.fulfillmentCostCents, acquisitionCostCents: data.acquisitionCostCents, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+  } else if (data.action === 'save_plan') {
+    if (!data.plan) throw new Error('Plan required')
+    const [previous] = await tx.select().from(assessmentPlans).where(eq(assessmentPlans.caseId, row.id)).orderBy(desc(assessmentPlans.version)).limit(1)
+    await tx.insert(assessmentPlans).values({ caseId: row.id, version: (previous?.version ?? 0) + 1, content: data.plan, createdBy: actor.userId })
+  } else if (data.action === 'release_plan') {
+    if (!data.expectedVersion || !data.note) throw new Error('Review version and note required')
+    if (!row.questionnaire) throw new Error('Owner questionnaire required before plan release')
+    const [plan] = await tx.select().from(assessmentPlans).where(eq(assessmentPlans.caseId, row.id)).orderBy(desc(assessmentPlans.version)).limit(1)
+    if (!plan || plan.version !== data.expectedVersion) throw new Error('Plan changed; review the latest version')
+    assessmentPlanSchema.parse(plan.content)
+    if (!plan.releasedAt) {
+      await tx.update(assessmentPlans).set({ reviewedBy: actor.userId, releasedAt: time }).where(eq(assessmentPlans.id, plan.id))
+      await tx.insert(assessmentOutbox).values({ caseId: row.id, kind: 'plan', planVersion: plan.version }).onConflictDoNothing(OUTBOX_PLAN_CONFLICT)
+      await tx.update(assessmentCases).set({ stage: 'plan_released', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    }
+  } else if (data.action === 'hold') {
+    if (!data.note) throw new Error('Review note required')
+    await tx.update(assessmentCases).set({ status: 'review', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'operator_hold' }).where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.state, 'queued')))
+  } else if (data.action === 'suppress') {
+    if (!data.note) throw new Error('Suppression reason required')
+    await suppressCase(tx, row.id, 'operator_suppression')
+  } else if (data.action === 'retry_collection') {
+    if (!data.note || !['review','failed'].includes(row.status)) throw new Error('Only a reviewed exception can be retried, with a note')
+    const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.caseId, row.id), eq(assessmentJobs.kind, 'collect'))).for('update').limit(1)
+    if (!job || job.state === 'running') throw new Error('Collection is already running')
+    await tx.update(assessmentJobs).set({ state: 'queued', attempts: 0, availableAt: time, completedAt: null, errorCode: null }).where(eq(assessmentJobs.id, job.id))
+    await tx.update(assessmentCases).set({ status: 'queued', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+  } else if (data.action === 'approve_result') {
+    if (!data.note || !row.publicResult) throw new Error('Existing result and review note required')
+    await tx.update(assessmentCases).set({ status: 'ready', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    await tx.insert(assessmentOutbox).values({ caseId: row.id, kind: 'teaser' }).onConflictDoNothing(OUTBOX_INTENT_CONFLICT)
+    await tx.update(assessmentOutbox).set({ state: 'queued', errorCode: null, availableAt: time }).where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.kind, 'teaser'), eq(assessmentOutbox.state, 'cancelled'), eq(assessmentOutbox.attempts, 0), eq(assessmentOutbox.errorCode, 'operator_hold')))
+  } else if (data.action === 'link_contact') {
+    if (!data.contactId || !data.locationId || data.locationId !== process.env.SG_ASSESSMENT_GHL_LOCATION_ID) throw new Error('Verified sales location required')
+    await tx.update(assessmentCases).set({ ghlContactId: data.contactId, ghlLocationId: data.locationId, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    await tx.update(assessmentJobs).set({ state: 'succeeded', leaseToken: null, leaseExpiresAt: null, completedAt: time, errorCode: 'operator_verified_mapping' }).where(and(eq(assessmentJobs.caseId, row.id), eq(assessmentJobs.kind, 'crm')))
+    await tx.update(assessmentEvents).set({ status: 'processed' }).where(and(eq(assessmentEvents.caseId, row.id), eq(assessmentEvents.provider, 'worker'), inArray(assessmentEvents.type, ['crm_uncertain','crm_failed'])))
+    await resolvePendingAssessmentBookings(tx, row.id)
+  } else if (data.action === 'resolve_events') {
+    await resolvePendingAssessmentBookings(tx, row.id)
+  } else if (data.action === 'set_eligibility') {
+    // P13: the operator decides whether the site is a supported local
+    // business, and the saved evidence is scored again. Nothing is sent: an
+    // eligible case in review still needs approve_result, and an ineligible
+    // one is held with its queued email cancelled.
+    if (!data.note || !data.eligibility) throw new Error('Eligibility decision and review note required')
+    if (!row.evidence) throw new Error('No collected evidence to score yet')
+    const saved = row.evidence as AssessmentEvidence
+    const evidence: AssessmentEvidence = { ...saved, eligibility: data.eligibility,
+      limitations: [...saved.limitations.filter((item) => item !== ELIGIBILITY_UNKNOWN_LIMITATION && item !== OPERATOR_ELIGIBILITY_LIMITATION), OPERATOR_ELIGIBILITY_LIMITATION] }
+    const result = scoreAssessment(evidence)
+    await tx.update(assessmentCases).set({ evidence, publicResult: result, flags: evidence.limitations,
+      ...(data.eligibility === 'ineligible' ? { status: 'review' } : {}), updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    if (data.eligibility === 'ineligible') await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'operator_ineligible' })
+      .where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.state, 'queued')))
+    scored = { before: summarizeScore(row.publicResult), after: summarizeScore(result) }
+  }
+  await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'operator', providerEventId: randomUUID(),
+    type: data.action, actorId: actor.userId, occurredAt: time,
+    details: { note: data.note, stage: data.stage, minutes: data.minutes, version: data.expectedVersion,
+      contactId: data.contactId, locationId: data.locationId, eligibility: data.eligibility, ...(scored ? { score: scored } : {}),
+      ...(data.action === 'record_economics' ? { before: { costCents: row.costCents, cashCollectedCents: row.cashCollectedCents, fulfillmentCostCents: row.fulfillmentCostCents, acquisitionCostCents: row.acquisitionCostCents },
+        after: { costCents: data.costCents ?? row.costCents, cashCollectedCents: data.cashCollectedCents ?? row.cashCollectedCents, fulfillmentCostCents: data.fulfillmentCostCents ?? row.fulfillmentCostCents, acquisitionCostCents: data.acquisitionCostCents ?? row.acquisitionCostCents } } : {}) } })
+  return { ok: true as const }
+}
+
+const OPERATOR_ELIGIBILITY_LIMITATION = 'Eligibility was set by an operator after review; the saved evidence was scored again.'
+
+function summarizeScore(result: unknown) {
+  const value = result as WebsiteAssessment | null
+  return value?.coverage ? { score: value.score, assessed: value.coverage.assessed } : null
 }

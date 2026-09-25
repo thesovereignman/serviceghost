@@ -391,6 +391,40 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       await assert.rejects(repo.operatorAssessmentAction({caseId:row.id,action:'approve_result',note:'untrusted caller'}),/operator access is not configured/)
     })
 
+    // Operator actions run in a transaction whose MFA-verified sg_operator actor
+    // withAssessmentOperator already established; the tests supply one directly.
+    const operator = async () => {
+      await db`insert into platform_users (id,name,email) values ('synthetic-operator','Synthetic operator','operator@example.test') on conflict do nothing`
+      return (input: Parameters<typeof repo.applyOperatorAssessmentAction>[2]) => platformDb().transaction((tx) => repo.applyOperatorAssessmentAction(tx, { userId: 'synthetic-operator' }, input))
+    }
+
+    await suite.test('P13: an operator sets eligibility and re-scores the saved evidence; nothing is sent until approval', async () => {
+      await isolate()
+      const act = await operator()
+      const row = await create(intake())
+      assert.equal((await workflow.runNextAssessmentCollection(async (url) => evidence(url, 'unknown')))?.state, 'review')
+      const [before] = await db`select public_result from assessment_cases where id=${row.id}`
+      assert.equal(before.public_result.coverage.assessed, 0, 'an unknown business is not scored')
+      await assert.rejects(act({ caseId: row.id, action: 'set_eligibility', eligibility: 'eligible' }), /note required/)
+      await act({ caseId: row.id, action: 'set_eligibility', eligibility: 'eligible', note: 'Services page lists roofing and gutters.' })
+      const [eligible] = await db`select status, evidence, public_result, flags from assessment_cases where id=${row.id}`
+      assert.equal(eligible.status, 'review', 'still held for approval')
+      assert.equal(eligible.evidence.eligibility, 'eligible')
+      assert.equal(eligible.public_result.coverage.assessed, 1)
+      assert.ok(!eligible.flags.some((flag: string) => flag.includes('was not established in the collected headings')))
+      assert.equal((await db`select * from assessment_outbox where case_id=${row.id}`).length, 0, 'nothing is queued by re-scoring')
+      const [audit] = await db`select details from assessment_events where case_id=${row.id} and type='set_eligibility'`
+      assert.deepEqual([audit.details.eligibility, audit.details.score.before.assessed, audit.details.score.after.assessed], ['eligible', 0, 1])
+
+      await act({ caseId: row.id, action: 'approve_result', note: 'Evidence checked.' })
+      assert.equal((await db`select state from assessment_outbox where case_id=${row.id} and kind='teaser'`)[0].state, 'queued')
+      await act({ caseId: row.id, action: 'set_eligibility', eligibility: 'ineligible', note: 'It is a directory, not a business.' })
+      const [ineligible] = await db`select status, public_result from assessment_cases where id=${row.id}`
+      assert.equal(ineligible.status, 'review')
+      assert.equal(ineligible.public_result.coverage.assessed, 0)
+      assert.deepEqual((await db`select state, error_code from assessment_outbox where case_id=${row.id}`).map((r) => [r.state, r.error_code]), [['cancelled', 'operator_ineligible']])
+    })
+
     await suite.test('a revised plan gets its own email intent; a repeated release does not (B4)', async () => {
       const { OUTBOX_PLAN_CONFLICT } = repo
       const { assessmentOutbox } = await import('@/db/schema')

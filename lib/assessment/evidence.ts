@@ -1,6 +1,41 @@
 import type { CheckObservation, CollectedPage } from './types'
 
-const SERVICE_WORDS = /\b(?:plumbing|plumber|roofing|roofer|hvac|heating|air conditioning|electrical|electrician|landscaping|landscaper|lawn care|cleaning|cleaner|pest control|painting|painter|remodeling|renovation|construction|garage door|tree service|pool service|handyman|carpet|flooring|moving|mover|auto repair|car repair|detailing|salon|barber|dental|dentist|veterinary|veterinarian|accounting|bookkeeping|photography|catering|locksmith|pressure washing|window washing|appliance repair|home inspection|junk removal)\b/i
+/**
+ * P13: the trades a heading must name for the site to be eligible, with
+ * plurals and the everyday forms owners use ("Roofers", "Electricians", "AC
+ * Repair", "Heating & Cooling"). Matched on h1-h3 headings only, which are
+ * short, so the alternation stays cheap. A site that names none goes to
+ * review; an operator can set eligibility and re-score it in /portal.
+ */
+const TRADES = [
+  // Plumbing and drains
+  'plumb(?:ing|ers?)', 'drain (?:cleaning|repairs?|services?)', 'sewer(?: lines?| repairs?| services?)?', 'septic(?: services?| tanks?)?', 'water heaters?', 'water treatment', 'water softeners?', 'leak detection', 'repiping',
+  // Roofing and exterior
+  'roof(?:ing|ers?)', 'roof (?:repairs?|replacements?|installations?|inspections?)', 'gutters?', 'siding', 'windows? (?:replacements?|installations?)', 'insulation', 'solar(?: panels?| installations?| installers?)?',
+  // HVAC
+  'hvac', 'heating', 'cooling', 'air[ -]conditioning', 'a/?c (?:repairs?|installations?|services?|replacements?|units?|tune-?ups?)', 'furnaces?', 'heat pumps?', 'boilers?', 'duct(?:work| cleaning)', 'mini[ -]splits?',
+  // Electrical
+  'electric(?:al|ians?)', 'electrical contractors?', 'generators?', 'ev chargers?', 'panel upgrades?', 'wiring',
+  // Building, remodeling and repair
+  'contractors?', 'construction', 'builders?', 'remodel(?:ing|ers?|s)?', 'renovations?', 'handym[ae]n', 'carpent(?:ry|ers?)', 'drywall', 'floor(?:ing|s)', 'tile', 'cabinets?', 'countertops?',
+  'concrete', 'masonry', 'paving', 'asphalt', 'decks?', 'fenc(?:ing|es)', 'foundation repairs?', 'waterproofing', 'garage doors?', 'paint(?:ing|ers?)', 'restoration', 'water damage', 'mold (?:remediation|removal)',
+  // Outdoor
+  'landscap(?:ing|ers?)', 'lawn (?:care|services?|mowing)', 'tree (?:services?|removal|trimming|care)', 'arborists?', 'irrigation', 'sprinklers?', 'pool (?:services?|cleaning|repairs?|builders?)',
+  // Cleaning, pests, moving
+  'clean(?:ing|ers)', 'maid services?', 'janitorial', 'carpets?', 'pest control', 'exterminat(?:ion|ors?)', 'termites?', 'mov(?:ing|ers)', 'junk removal', 'hauling',
+  'locksmiths?', 'pressure washing', 'power washing', 'window (?:washing|cleaning)', 'appliance repairs?', 'home inspections?', 'home inspectors?',
+  // Other local services already supported
+  'auto (?:repairs?|body|services?)', 'car repairs?', 'mechanics?', 'detailing', 'towing', 'salons?', 'barbers?(?:hops?)?', 'dent(?:al|ists?)', 'veterinar(?:y|ians?)',
+  'accounting', 'bookkeeping', 'photograph(?:y|ers?)', 'catering', 'chiropract(?:ic|ors?)',
+]
+const SERVICE_WORDS = new RegExp(`\\b(?:${TRADES.join('|')})\\b`, 'i')
+/** The collector's limitation for a site whose headings name no supported trade. */
+export const ELIGIBILITY_UNKNOWN_LIMITATION = 'A supported local-service offering was not established in the collected headings; this business needs review.'
+
+/** True when a heading names a supported local-service trade (P13). */
+export function namesSupportedTrade(heading: string): boolean {
+  return SERVICE_WORDS.test(heading)
+}
 const PARKED = /\b(?:this domain (?:is )?for sale|buy this domain|domain parked|parked domain|sedoparking|hugedomains\.com|afternic\.com)\b/i
 const MAX_TEXT = 50_000
 
@@ -88,9 +123,9 @@ export function extractPageEvidence(input: {
   }
   // Match a stated service in a heading, rather than infer the business from metadata or scripts.
   let offeringFound = false
-  for (const heading of cleanMarkup.matchAll(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/gi)) {
-    const headingText = htmlToText(heading[1])
-    if (SERVICE_WORDS.test(headingText) && headingText.length <= 250 && text.includes(headingText)) {
+  for (const heading of cleanMarkup.matchAll(/<h([1-3])\b[^>]*>([\s\S]*?)<\/h\1\s*>/gi)) {
+    const headingText = htmlToText(heading[2])
+    if (headingText.length <= 250 && namesSupportedTrade(headingText) && text.includes(headingText)) {
       offeringFound = true
       add('offering', headingText)
       break

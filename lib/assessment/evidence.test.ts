@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { extractPageEvidence, htmlToText } from './evidence'
+import { extractPageEvidence, htmlToText, namesSupportedTrade } from './evidence'
 
 const parse = (html: string) => extractPageEvidence({ requestedUrl: 'https://example.com/', url: 'https://example.com/', html, status: 200, collectedAt: '2026-09-25T00:00:00Z', index: 0 })
 
@@ -36,4 +36,21 @@ test('text extraction removes active markup, decodes entities and bounds evidenc
   assert.equal(result.page.text.length, 50_000)
   assert.equal(result.page.truncated, true)
   assert.equal(result.observations.length, 0)
+})
+
+test('P13: plurals and everyday trade names make a site eligible; other headings do not', () => {
+  const trades = ['Roofers You Can Trust', 'Roofing Contractors in Denver', 'Licensed Electricians', 'Electrical Services', 'Plumbers on Call 24/7',
+    'Plumbing & Drain Repair', 'HVAC Services', 'AC Repair & Installation', 'A/C repair', 'Heating and Cooling Experts', 'Air-Conditioning Service',
+    'Furnace and Heat Pump Repair', 'Water Heater Replacement', 'Garage Door Repair', 'General Contractors', 'Kitchen Remodeling', 'Landscapers',
+    'Tree Removal', 'House Cleaners', 'Pest Control', 'Movers', 'Handymen for hire', 'Gutters and Siding', 'Pool Cleaning']
+  for (const heading of trades) {
+    assert.equal(namesSupportedTrade(heading), true, heading)
+    assert.equal(parse(`<h2>${heading}</h2>`).offeringFound, true, heading)
+  }
+  for (const heading of ['Welcome to our website', 'About Us', 'Hello there', 'Overheating laptops', 'Our story', 'Get a quote today', 'Profile']) {
+    assert.equal(namesSupportedTrade(heading), false, heading)
+  }
+  // An h3 counts; a heading inside a script or template does not.
+  assert.equal(parse('<h1>Welcome</h1><h3>Roofers serving the metro</h3>').offeringFound, true)
+  assert.equal(parse('<template><h2>Plumbers</h2></template><h1>Welcome</h1>').offeringFound, false)
 })

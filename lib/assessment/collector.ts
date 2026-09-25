@@ -2,7 +2,7 @@ import { lookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
 import { request as httpRequest } from 'node:http'
 import { request as httpsRequest } from 'node:https'
-import { extractPageEvidence, isContactLink } from './evidence'
+import { ELIGIBILITY_UNKNOWN_LIMITATION, extractPageEvidence, isContactLink } from './evidence'
 import type { AssessmentEvidence, CollectedPage } from './types'
 
 export const COLLECTION_LIMITS = Object.freeze({ pages: 5, redirects: 3, bytesPerPage: 200_000, bytesTotal: 750_000, requestMs: 5_000, totalMs: 25_000 })
@@ -209,7 +209,7 @@ export async function collectAssessmentEvidence(websiteUrl: string, transport: {
         evidence.pages.push(failedPage(target, new Date().toISOString(), error))
       }
     }
-    if (evidence.eligibility === 'unknown') evidence.limitations.push('A supported local-service offering was not established in the collected headings; this business needs review.')
+    if (evidence.eligibility === 'unknown') evidence.limitations.push(ELIGIBILITY_UNKNOWN_LIMITATION)
     const names = evidence.pages.flatMap((page) => page.declaredBusinessNames ?? [])
     const normalizedNames = new Set(names.map((name) => name.toLowerCase().replace(/[^a-z0-9]/g, '')))
     const corroboratingPages = evidence.pages.filter((page) => page.status === 200 && !page.truncated && (page.declaredBusinessNames?.length ?? 0) > 0)
