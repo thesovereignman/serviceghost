@@ -2,6 +2,7 @@ import 'server-only'
 import { z } from 'zod'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { replyMailboxConfigured, senderPostalAddress } from '@/lib/email/footer'
+import { emailHashSecret } from '@/lib/email/hash'
 import { assessmentEventQueue } from './sweep-gate'
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
@@ -22,7 +23,7 @@ export function isAssessmentIntakeReady(env: NodeJS.ProcessEnv = process.env) {
     // One allowlist (ASSESSMENT_CALENDAR_HOSTS) and one verified-calendar rule.
     return origin.protocol === 'https:' && !origin.username && !origin.password &&
       getAssessmentCalendarUrl(env) !== null && env.SG_ASSESSMENT_EMAIL_ENABLED === 'true' &&
-      senderPostalAddress(env) !== null && replyMailboxConfigured(env) &&
+      senderPostalAddress(env) !== null && replyMailboxConfigured(env) && emailHashSecret(env) !== null &&
       Boolean(env.SG_ASSESSMENT_TOKEN_SECRET && env.SG_ASSESSMENT_TOKEN_SECRET.length >= 32 &&
         env.SG_ASSESSMENT_TURNSTILE_SECRET_KEY && env.NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY &&
         /^postgres(?:ql)?:\/\//.test(env.DATABASE_URL_POOLED || env.DATABASE_URL || '') &&

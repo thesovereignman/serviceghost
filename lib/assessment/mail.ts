@@ -24,7 +24,7 @@ export class AssessmentMailConfigError extends Error {}
 /** Guard refusals caused by configuration: fixing the configuration makes the same send possible. */
 const CONFIG_REFUSALS: readonly GuardRefusal[] = [
   'ses_sending_disabled', 'aws_credentials_unavailable', 'missing_reply_to', 'invalid_reply_to', 'postal_address_missing',
-  'invalid_from_local_part', 'campaign_not_active', 'guard_store_unavailable',
+  'invalid_from_local_part', 'campaign_not_active', 'guard_store_unavailable', 'email_hash_unavailable',
 ]
 
 /**

@@ -33,7 +33,7 @@ export function emailOptOutToken(address: string, env: NodeJS.ProcessEnv = proce
   const secret = emailLinkSecret(env)
   const normalized = normalizeEmailAddress(address)
   if (!secret || !normalized) return null
-  const hash = recipientHash(normalized)
+  const hash = recipientHash(normalized, env)
   return `${hash}.${signature(secret, hash)}`
 }
 

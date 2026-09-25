@@ -62,7 +62,7 @@ export type GuardRefusal =
   | 'not_guarded_campaign' | 'news_requires_double_opt_in' | 'unknown_message_kind' | 'invalid_object_id'
   | 'recipient_role_address' | 'recipient_disposable_domain' | 'recipient_no_mx' | 'recipient_mx_unverified'
   | 'subject_not_template' | 'shortened_link' | 'missing_privacy_terms' | 'postal_address_missing' | 'postal_address_not_in_body' | 'missing_opt_out'
-  | 'missing_reply_to' | 'no_consent' | 'recipient_country_not_us' | 'suppressed'
+  | 'missing_reply_to' | 'no_consent' | 'recipient_country_not_us' | 'suppressed' | 'email_hash_unavailable'
   | ReservationRefusal | 'guard_store_unavailable'
 
 export type GuardResult =
@@ -211,6 +211,17 @@ export async function sendGuardedEmail(message: GuardedMessage, deps: GuardDeps 
   const replyTo = replyToFor(campaign, message, env)
   if (!replyTo.ok) return refuse(replyTo.reason)
 
+  // The keyed recipient hashes (lib/email/hash.ts); production without
+  // SG_EMAIL_HASH_SECRET cannot check suppressions or record the send.
+  let hash: string
+  let domainHash: string
+  try {
+    hash = recipientHash(to, env)
+    domainHash = recipientDomainHash(to, env)
+  } catch {
+    return refuse('email_hash_unavailable')
+  }
+
   const external = campaign.stream !== 'internal'
   let sendId: string
   const store = deps.store ?? emailGuardStore()
@@ -237,12 +248,11 @@ export async function sendGuardedEmail(message: GuardedMessage, deps: GuardDeps 
     }
 
     // 5. Suppression (U6-U8).
-    const hash = recipientHash(to)
     if (await store.isSuppressed(hash, { ignoreUnsubscribe: campaign.ignoresUnsubscribe, marketing: campaign.stream === 'news' })) return refuse('suppressed')
 
     // 6. Caps (V1, P6), reserved atomically with the send log row (F7).
     const reservation = await store.reserve({
-      campaign, kind: message.kind, objectId: message.objectId, recipientHash: hash, domainHash: recipientDomainHash(to),
+      campaign, kind: message.kind, objectId: message.objectId, recipientHash: hash, domainHash,
       domainCapped: external && !SHARED_MAILBOX_DOMAINS.has(domain),
     })
     if (!reservation.ok) return refuse(reservation.reason, { retryable: RETRYABLE_RESERVATION.includes(reservation.reason) })

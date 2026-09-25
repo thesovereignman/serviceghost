@@ -1,8 +1,7 @@
 import 'server-only'
-import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import { emailDomain, normalizeEmailAddress, SHARED_MAILBOX_DOMAINS } from '@/lib/email/address'
-import { recipientHash } from '@/lib/email/hash'
+import { keyedHash, recipientHash } from '@/lib/email/hash'
 import { platformDb } from '@/lib/platform/database'
 import { registrableDomain } from './registrable-domain'
 
@@ -55,9 +54,10 @@ export class IntakeLimitError extends Error {
   }
 }
 
+/** Keyed like the recipient hashes (lib/email/hash.ts): not reversible without SG_EMAIL_HASH_SECRET. */
 export function intakeDomainHash(address: string): string {
   const domain = registrableDomain(emailDomain(normalizeEmailAddress(address) ?? address.trim().toLowerCase()))
-  return createHash('sha256').update(`sg-intake-domain:v1:${domain}`).digest('hex')
+  return keyedHash('sg-intake-domain:v1', domain)
 }
 
 async function reserveIn(tx: Executor, request: IntakeRequest): Promise<IntakeDecision> {

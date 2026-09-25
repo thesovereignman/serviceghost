@@ -59,7 +59,7 @@ const sesSchema = z.object({
 })
 
 function hashes(addresses: string[]): string[] {
-  return [...new Set(addresses.map((address) => normalizeEmailAddress(address)).filter((a): a is string => Boolean(a)).map(recipientHash))]
+  return [...new Set(addresses.map((address) => normalizeEmailAddress(address)).filter((a): a is string => Boolean(a)).map((address) => recipientHash(address)))]
 }
 
 function strictParse(payload: unknown, envelopeId: string): SesEmailEvent | null {

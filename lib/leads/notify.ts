@@ -118,16 +118,24 @@ export async function sendScorecardReadyEmail(params: {
   if (isBlockedRoleAddress(to)) return { success: false, error: 'Role addresses such as postmaster@ or abuse@ are never emailed.' }
   const campaign = CAMPAIGNS['sg-path-a-ready']
   const store = deps.store ?? emailGuardStore()
+  let hash: string
+  let domainHash: string
+  try {
+    hash = recipientHash(to, runtimeEnv)
+    domainHash = recipientDomainHash(to, runtimeEnv)
+  } catch {
+    return { success: false, error: 'Email is not configured (SG_EMAIL_HASH_SECRET), so nothing was sent.' }
+  }
   let sendId: string
   try {
     // marketing: true — a reminders-only or one-click opt-out blocks this
     // commercial email too; only mail the person asked for ignores those (R1).
-    if (await store.isSuppressed(recipientHash(to), { ignoreUnsubscribe: campaign.ignoresUnsubscribe, marketing: true })) {
+    if (await store.isSuppressed(hash, { ignoreUnsubscribe: campaign.ignoresUnsubscribe, marketing: true })) {
       return { success: false, error: 'This address bounced, complained or opted out, so it cannot be emailed.' }
     }
     const reservation = await store.reserve({
       campaign, kind: 'scorecard_ready', objectId: params.prospectId,
-      recipientHash: recipientHash(to), domainHash: recipientDomainHash(to), domainCapped: false,
+      recipientHash: hash, domainHash, domainCapped: false,
     })
     if (!reservation.ok) {
       return { success: false, error: reservation.reason === 'object_cooldown'

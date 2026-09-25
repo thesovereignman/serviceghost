@@ -61,7 +61,7 @@ test('the client IP is trusted only from Vercel\'s own headers, and IPv6 is keye
 test('the stored IP value is a keyed hash, never the IP', () => {
   const now = new Date('2026-09-25T12:00:00Z')
   const secret = envOf({ SG_INTAKE_HASH_SECRET: 'synthetic-intake-secret-0123456789abcdef' })
-  const keyed = hashIpKey('203.0.113.7', secret, now)
+  const keyed = hashIpKey('203.0.113.7', secret, now)!
   assert.match(keyed, /^[a-f0-9]{64}$/)
   assert.equal(hashIpKey('203.0.113.7', secret, new Date('2026-09-26T12:00:00Z')), keyed, 'with the secret, stable across days')
   assert.notEqual(hashIpKey('203.0.113.7', envOf({ SG_INTAKE_HASH_SECRET: 'another-intake-secret-0123456789abcdef' }), now), keyed)
@@ -70,4 +70,26 @@ test('the stored IP value is a keyed hash, never the IP', () => {
   assert.notEqual(hashIpKey('203.0.113.7', envOf(), new Date('2026-09-26T12:00:00Z')), salted, 'without it, salted per UTC day')
   assert.equal(intakeIpHash(new Headers({ 'x-real-ip': '203.0.113.7' }), envOf({ VERCEL: '1', SG_INTAKE_HASH_SECRET: 'synthetic-intake-secret-0123456789abcdef' }), now), keyed)
   assert.equal(intakeIpHash(new Headers({ 'x-real-ip': '203.0.113.7' }), envOf(), now), null)
+  // The email hash secret keys the IP hash when no intake-specific secret is set.
+  const emailKeyed = hashIpKey('203.0.113.7', envOf({ SG_EMAIL_HASH_SECRET: 'synthetic-email-hash-secret-0123456789' }), now)
+  assert.match(emailKeyed ?? '', /^[a-f0-9]{64}$/)
+  assert.equal(hashIpKey('203.0.113.7', envOf({ SG_EMAIL_HASH_SECRET: 'synthetic-email-hash-secret-0123456789' }), new Date('2026-09-26T12:00:00Z')), emailKeyed)
+  // Production never stores an unkeyed (reversible) IP hash: no secret, no IP hash, no per-IP cap.
+  assert.equal(hashIpKey('203.0.113.7', envOf({ NODE_ENV: 'production' }), now), null)
+  assert.equal(intakeIpHash(new Headers({ 'x-real-ip': '203.0.113.7' }), envOf({ VERCEL: '1', NODE_ENV: 'production' }), now), null)
+})
+
+test('recipient and domain hashes are keyed: production refuses to hash without SG_EMAIL_HASH_SECRET', async () => {
+  const { recipientHash, recipientDomainHash, keyedHash } = await import('@/lib/email/hash')
+  const production = envOf({ NODE_ENV: 'production' })
+  assert.throws(() => recipientHash('owner@example.com', production), { name: 'EmailHashUnavailableError' })
+  assert.throws(() => recipientHash('owner@example.com', envOf({ NODE_ENV: 'production', SG_EMAIL_HASH_SECRET: 'too-short' })), { name: 'EmailHashUnavailableError' })
+  const a = envOf({ NODE_ENV: 'production', SG_EMAIL_HASH_SECRET: 'synthetic-email-hash-secret-a-0123456789' })
+  const b = envOf({ NODE_ENV: 'production', SG_EMAIL_HASH_SECRET: 'synthetic-email-hash-secret-b-0123456789' })
+  assert.match(recipientHash(' Owner@Example.com ', a), /^[a-f0-9]{64}$/)
+  assert.equal(recipientHash(' Owner@Example.com ', a), recipientHash('owner@example.com', a), 'normalized first')
+  assert.notEqual(recipientHash('owner@example.com', a), recipientHash('owner@example.com', b), 'the secret changes every hash')
+  const { createHash } = await import('node:crypto')
+  assert.notEqual(recipientHash('owner@example.com', a), createHash('sha256').update('sg-email-recipient:v1:owner@example.com').digest('hex'), 'not the old unkeyed hash')
+  assert.notEqual(recipientDomainHash('owner@example.com', a), keyedHash('sg-email-recipient:v1', 'example.com', a), 'labels separate recipients and domains')
 })

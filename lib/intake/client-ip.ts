@@ -57,15 +57,17 @@ export function trustedClientIp(headers: Pick<Headers, 'get'>, env: NodeJS.Proce
 }
 
 /**
- * A keyed hash of the IP key. With SG_INTAKE_HASH_SECRET (32+ characters)
- * it is an HMAC that cannot be reversed without the secret. Without it, a
- * SHA-256 salted with the UTC day, so hashes do not link across days; an
- * IPv4 hash can still be brute-forced, which is why rows are pruned after
- * two days and the secret is recommended.
+ * A keyed hash of the IP key: an HMAC under SG_INTAKE_HASH_SECRET, or else
+ * SG_EMAIL_HASH_SECRET (32+ characters), which cannot be reversed without
+ * the secret. An IPv4 address has only 2^32 values, so an unkeyed hash is
+ * as good as the address: in production (NODE_ENV=production) no IP hash is
+ * made or stored without a secret (null, and the per-IP cap is skipped).
+ * Development only falls back to a SHA-256 salted with the UTC day.
  */
-export function hashIpKey(key: string, env: NodeJS.ProcessEnv = process.env, now = new Date()): string {
-  const secret = env.SG_INTAKE_HASH_SECRET
-  if (secret && secret.length >= 32) return createHmac('sha256', secret).update(`sg-intake-ip:v1:${key}`).digest('hex')
+export function hashIpKey(key: string, env: NodeJS.ProcessEnv = process.env, now = new Date()): string | null {
+  const secret = [env.SG_INTAKE_HASH_SECRET, env.SG_EMAIL_HASH_SECRET].find((value) => value && value.length >= 32)
+  if (secret) return createHmac('sha256', secret).update(`sg-intake-ip:v1:${key}`).digest('hex')
+  if (env.NODE_ENV === 'production') return null
   return createHash('sha256').update(`sg-intake-ip:v1:${now.toISOString().slice(0, 10)}:${key}`).digest('hex')
 }
 

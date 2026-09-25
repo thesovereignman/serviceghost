@@ -530,7 +530,7 @@ export type AssessmentOutbox = typeof assessmentOutbox.$inferSelect
 // U6-U8). lib/email/guard.ts reserves a row before every guarded send and
 // records the SES MessageId; the SES event consumer writes hard bounces and
 // complaints, and unsubscribe links write unsubscribes, to email_suppressions.
-// Addresses are never stored: only SHA-256 hashes (lib/email/hash.ts).
+// Addresses are never stored: only keyed HMAC-SHA256 hashes (lib/email/hash.ts, SG_EMAIL_HASH_SECRET).
 // ---------------------------------------------------------------------------
 
 export const emailSends = pgTable('email_sends', {

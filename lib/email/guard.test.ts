@@ -227,3 +227,15 @@ test('C10: commercial mail needs the recipient recorded as being in the US; unkn
   assert.equal(sent.length, 1)
   assert.equal(calls.country.length, 0)
 })
+
+test('production without SG_EMAIL_HASH_SECRET refuses every send before the store or SES (fail closed)', async () => {
+  const { store, calls } = fakeStore()
+  const { client, sent } = fakeSes()
+  const result = await sendGuardedEmail(confirmation(), deps(store, client, envOf({ NODE_ENV: 'production' })))
+  assert.deepEqual(result, { ok: false, reason: 'email_hash_unavailable', uncertain: false, retryable: false })
+  assert.equal(sent.length, 0)
+  assert.deepEqual([calls.consent.length, calls.suppressed.length, calls.reserve.length], [0, 0, 0])
+  const configured = await sendGuardedEmail(confirmation(), deps(store, client, envOf({ NODE_ENV: 'production', SG_EMAIL_HASH_SECRET: 'synthetic-email-hash-secret-0123456789' })))
+  assert.equal(configured.ok, true)
+  assert.notEqual(calls.reserve[0].recipientHash, recipientHash(SIMULATOR), 'the production secret, not the development key')
+})
