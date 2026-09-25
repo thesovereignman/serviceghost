@@ -22,13 +22,13 @@ const STORY_DATA = {
     storyLeak2Door: 'Site',
     storyLeak3Title: 'The promise says night; the door says 8–4',
     storyLeak3Observation: 'After-sales markets "day or night." The footer posts Mon–Fri 8am–4pm. Phone, form, sales@, and "your rep" split with no single after-hours owner.',
-    storyLeak3JobCost: 'Trust breaks. The next truck doesn't come back just because last year's review was five stars.',
+    storyLeak3JobCost: "Trust breaks. The next truck doesn't come back just because last year's review was five stars.",
     storyLeak3Door: 'Both',
   },
 
   // Mission Plumbing LLC — 2c54f035-5eb5-4a9d-9a4b-1945175e1bfc
   '2c54f035-5eb5-4a9d-9a4b-1945175e1bfc': {
-    primaryLeak: 'Phone and Housecall Pro work — but overnight emergencies and Google's eastside pack still go to 317 Plumber / Mr. Plumber.',
+    primaryLeak: "Phone and Housecall Pro work — but overnight emergencies and Google's eastside pack still go to 317 Plumber / Mr. Plumber.",
     fixOnCall: 'Clean the front door (site trust + overnight catch) so eastside demand that already wants a plumber lands with Mission.',
     storyLeak1Title: 'Phones hit a warning before they hit Call',
     storyLeak1Observation: 'On mobile, the site can show a security warning before "Click to Call" or Housecall Pro. Tripled headlines add a DIY smell on top.',
@@ -38,16 +38,16 @@ const STORY_DATA = {
     storyLeak2Observation: 'Hours run late, but overnight backups and burst pipes have no missed-call text and no triage. Housecall Pro helps planners, not flooded basements at 1am.',
     storyLeak2JobCost: 'One overnight miss ($800–$4k ticket) pays for months of coverage — and those calls already go to 24/7 brands.',
     storyLeak2Door: 'Ghost',
-    storyLeak3Title: 'Eastside Google pack isn't yours yet',
+    storyLeak3Title: "Eastside Google pack isn't yours yet",
     storyLeak3Observation: 'Strong area pages exist, but public eastside plumber results still surface Justin Dorsey, 317 Plumber, Hamm & Sons, Mr. Plumber. Address and review proof are split across directories.',
-    storyLeak3JobCost: 'Content without pack calls. High-intent "plumber near me" traffic feeds someone else's truck.',
+    storyLeak3JobCost: "Content without pack calls. High-intent \"plumber near me\" traffic feeds someone else's truck.",
     storyLeak3Door: 'Both',
   },
 
   // YourOwnBPO — 3dd7530b-e3b2-413f-9fd5-9505a1a8baf0
   '3dd7530b-e3b2-413f-9fd5-9505a1a8baf0': {
     primaryLeak: 'The founder-seat page takes ~26 seconds to show — ₱80k buyers bounce before Claim.',
-    fixOnCall: 'One fast Claim path and after-hours catch so founder intent doesn't die between clicks.',
+    fixOnCall: "One fast Claim path and after-hours catch so founder intent doesn't die between clicks.",
     storyLeak1Title: 'The seat page is too heavy to claim',
     storyLeak1Observation: 'On phone data the lander can take about half a minute to paint. Multi-megabyte images and video block the Claim button.',
     storyLeak1JobCost: 'Paid TikTok/live traffic pays for bounce. October 1-of-1 seats at ₱80,000 die before checkout.',
