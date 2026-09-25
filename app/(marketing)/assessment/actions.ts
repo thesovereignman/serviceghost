@@ -126,6 +126,12 @@ export async function submitHeroAssessment(
   return captureLegacyLead({ website, name: displayName, email, notes: `${OFFER.scorecard.publicName} request (hero)`, surface: 'hero', challengeToken: formData.get('cf-turnstile-response') })
 }
 
+/** The durable form's placement: page, landing or hero. */
+function formSurface(formData: FormData): 'page' | 'landing' | 'hero' {
+  const value = String(formData.get('surface') || 'page')
+  return value === 'hero' || value === 'landing' ? value : 'page'
+}
+
 /**
  * Durable scorecard intake (1ae2369). Saves the lead, the case and its jobs in
  * one transaction, then (after commit) alerts Jason and records the same
@@ -153,9 +159,10 @@ export async function submitScorecardIntake(prev: AssessmentState, formData: For
       name: formData.get('name'),
       email: formData.get('email'),
       businessName: formData.get('businessName') || undefined,
+      country: formData.get('country'),
       reminderConsent: remindersEnabled && ['on', 'true'].includes(String(formData.get('reminderConsent'))),
       attribution,
-    }, { ipHash: await requestIpHash() })
+    }, { ipHash: await requestIpHash(), form: `durable:${formSurface(formData)}` })
   } catch (error) {
     if (error instanceof ZodError) {
       return {
@@ -184,11 +191,11 @@ export async function submitScorecardIntake(prev: AssessmentState, formData: For
       // and the homepage #scan form, 'hero' for the hero) so existing PostHog
       // insights filtered on them keep counting (D1: machine keys stay). The
       // finer form placement goes in its own property.
-      const formSurface = String(formData.get('surface') || 'page')
+      const surface = formSurface(formData)
       await captureServerEvent(result.email, 'assessment_submitted', {
         website: new URL(result.website).hostname,
-        surface: formSurface === 'hero' ? 'hero' : 'assessment',
-        form_surface: formSurface,
+        surface: surface === 'hero' ? 'hero' : 'assessment',
+        form_surface: surface,
         intake: 'durable',
         offer: OFFER.scorecard.analyticsOffer,
       })

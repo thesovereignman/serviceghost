@@ -16,8 +16,10 @@ const initial: AssessmentState = null
 type Surface = 'page' | 'landing' | 'hero'
 
 /**
- * Durable scorecard intake form (1ae2369) — Website, Name, Email.
- * Rendered only when the intake is ready; otherwise pages keep main's form.
+ * Durable scorecard intake form (1ae2369) — Website, Name, Email and where the
+ * business is based (docs/email/SES-RULES.md C10: only a US business gets the
+ * scorecard email's booking CTA and reminders; anyone else gets the scorecard
+ * alone). Rendered only when the intake is ready; otherwise pages keep main's form.
  * Analytics keep main's event names (assessment_started / assessment_submitted)
  * and the stable offer key, so existing PostHog funnels keep counting.
  * The optional reminder request appears only when reminders are enabled (D7).
@@ -30,7 +32,7 @@ export function AssessmentIntakeForm({
   remindersEnabled?: boolean
 }) {
   const [state, action, pending] = useActionState(submitScorecardIntake, initial)
-  const [fields, setFields] = useState({ website: '', name: '', email: '' })
+  const [fields, setFields] = useState({ website: '', name: '', email: '', country: '' })
   const [reminderRequested, setReminderRequested] = useState(false)
   const started = useRef(false)
   const requestKey = useRef<string | null>(null)
@@ -115,7 +117,7 @@ export function AssessmentIntakeForm({
           marginBottom: surface === 'page' ? 24 : 22,
         }}
       >
-        Three fields. That&apos;s the whole form.
+        Four fields. That&apos;s the whole form.
       </div>
       <form
         action={action}
@@ -160,10 +162,28 @@ export function AssessmentIntakeForm({
           autoComplete="email"
           mono
           error={fe?.email?.[0]}
-          last
           onFocus={onStarted}
         />
-        {remindersEnabled && (
+        <label style={{ display: 'block', marginBottom: 24 }}>
+          <span style={LABEL_STYLE}>Where is your business based?</span>
+          <select
+            name="country"
+            className="sg-input sg-input-name"
+            required
+            value={fields.country}
+            aria-invalid={Boolean(fe?.country?.[0])}
+            aria-describedby={fe?.country?.[0] ? 'country-error' : undefined}
+            onFocus={onStarted}
+            onChange={(event) => setFields((current) => ({ ...current, country: event.target.value }))}
+          >
+            <option value="" disabled>Choose one</option>
+            <option value="US">United States</option>
+            <option value="CA">Canada</option>
+            <option value="other">Somewhere else</option>
+          </select>
+          {fe?.country?.[0] ? <div id="country-error" role="alert" style={ERROR_STYLE}>{fe.country[0]}</div> : null}
+        </label>
+        {remindersEnabled && fields.country === 'US' && (
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: 12, margin: '0 0 22px', fontSize: 13.5, lineHeight: 1.6 }}>
             <input type="checkbox" name="reminderConsent" value="true" checked={reminderRequested} onChange={(event) => setReminderRequested(event.target.checked)} style={{ marginTop: 5, accentColor: 'var(--sg-madder)' }} />
             <span>Optional: send me up to two reminders to book my free {OFFER.scorecard.explanatoryName}. I will confirm by email first, and can stop at any time.</span>
@@ -199,6 +219,24 @@ export function AssessmentIntakeForm({
   )
 }
 
+const LABEL_STYLE = {
+  display: 'block',
+  fontFamily: 'var(--sg-font-mono)',
+  fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+  color: 'var(--sg-muted)',
+  marginBottom: 7,
+} as const
+
+const ERROR_STYLE = {
+  fontFamily: 'var(--sg-font-mono)',
+  fontSize: 11.5,
+  lineHeight: 1.5,
+  color: 'var(--sg-madder)',
+  marginTop: 7,
+} as const
+
 function Field({
   label,
   name,
@@ -228,19 +266,7 @@ function Field({
 }) {
   return (
     <label style={{ display: 'block', marginBottom: last ? 24 : 18 }}>
-      <span
-        style={{
-          display: 'block',
-          fontFamily: 'var(--sg-font-mono)',
-          fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          color: 'var(--sg-muted)',
-          marginBottom: 7,
-        }}
-      >
-        {label}
-      </span>
+      <span style={LABEL_STYLE}>{label}</span>
       <input
         name={name}
         type={type}
@@ -257,17 +283,7 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
       />
       {error ? (
-        <div
-          id={`${name}-error`}
-          role="alert"
-          style={{
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 11.5,
-            lineHeight: 1.5,
-            color: 'var(--sg-madder)',
-            marginTop: 7,
-          }}
-        >
+        <div id={`${name}-error`} role="alert" style={ERROR_STYLE}>
           {error}
         </div>
       ) : null}

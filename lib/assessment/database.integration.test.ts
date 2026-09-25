@@ -39,7 +39,7 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
     closeApp = async () => { await platformDb().$client.end(); await emailDb().$client.end() }
     // Each synthetic owner gets its own registrable domain, so the shared
     // per-domain intake cap (lib/intake/limits.ts) never couples tests.
-    const intake = (overrides: Record<string, unknown> = {}) => ({ requestKey: randomUUID(), name: 'Synthetic owner', email: `owner@${randomUUID()}.test`, website: `https://${randomUUID()}.example.test`, ...overrides })
+    const intake = (overrides: Record<string, unknown> = {}) => ({ requestKey: randomUUID(), name: 'Synthetic owner', email: `owner@${randomUUID()}.test`, website: `https://${randomUUID()}.example.test`, country: 'US', ...overrides })
     // No DNS in tests: the MX lookup is a fake that says the domain accepts mail.
     const create = (input: unknown, options: Parameters<typeof repo.createAssessment>[1] = {}) => repo.createAssessment(input, { resolveMx: async () => true, ...options })
     const evidence = (url: string, eligible: AssessmentEvidence['eligibility'] = 'eligible'): AssessmentEvidence => ({ version: '1', websiteUrl: url, collectedAt: new Date().toISOString(), eligibility: eligible,
@@ -667,6 +667,27 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       const release = (planVersion: number) => platformDb().insert(assessmentOutbox).values({ caseId: row.id, kind: 'plan', planVersion }).onConflictDoNothing(OUTBOX_PLAN_CONFLICT)
       await release(1); await release(1); await release(2)
       assert.deepEqual((await db`select plan_version from assessment_outbox where case_id=${row.id} and kind='plan' order by plan_version`).map((r) => r.plan_version), [1, 2])
+    })
+
+    await suite.test('P4 and C10: each request stores its consent evidence and country; only a US business may ask for reminders', async () => {
+      await isolate()
+      await assert.rejects(create(intake({ country: undefined })), /Choose where your business is based/)
+      const ipHash = 'e'.repeat(64)
+      const us = await create(intake({ reminderConsent: true }), { ipHash, form: 'durable:hero' })
+      const ca = await create(intake({ reminderConsent: true, country: 'CA' }), { ipHash, form: 'durable:page' })
+      const rows = await db`select id, country, reminder_requested from assessment_cases where id in (${us.id}, ${ca.id})`
+      assert.deepEqual(Object.fromEntries(rows.map((r) => [r.id, [r.country, r.reminder_requested]])), { [us.id]: ['US', true], [ca.id]: ['CA', false] })
+      const [requested] = await db`select details, occurred_at from assessment_events where case_id=${us.id} and type='requested'`
+      assert.deepEqual({ ...requested.details, consentVersion: undefined }, { reminderRequested: true, consentVersion: undefined, country: 'US', form: 'durable:hero', wordingVersion: repo.SCORECARD_REQUEST_WORDING_VERSION, ipHash })
+      assert.ok(requested.occurred_at)
+      const [attempt] = await db`select surface, ip_hash, wording_version from intake_attempts where object_id=${us.id}`
+      assert.deepEqual({ ...attempt }, { surface: 'assessment', ip_hash: ipHash, wording_version: repo.SCORECARD_REQUEST_WORDING_VERSION })
+      // Collection queues the consent email for the US case only.
+      await workflow.runNextAssessmentCollection(async (url) => evidence(url))
+      await workflow.runNextAssessmentCollection(async (url) => evidence(url))
+      const kinds = await db`select case_id, kind from assessment_outbox where case_id in (${us.id}, ${ca.id}) order by kind`
+      assert.deepEqual(kinds.filter((r) => r.case_id === ca.id).map((r) => r.kind), ['teaser'])
+      assert.deepEqual(kinds.filter((r) => r.case_id === us.id).map((r) => r.kind), ['consent', 'teaser'])
     })
 
     await suite.test('the real guard sends from inside the email worker; two workers on one case never exhaust the platform pool', async () => {

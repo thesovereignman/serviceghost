@@ -9,7 +9,7 @@ import { OFFER } from '@/lib/commerce/offer'
 import { recipientHash } from '@/lib/email/hash'
 import { insertMarketingOptOut, insertSuppression } from '@/lib/email/store'
 import { checkIntakeEmail, INTAKE_EMAIL_MESSAGES, intakeEmailProblem, type IntakeEmailDeps } from '@/lib/intake/address'
-import { IntakeLimitError, reserveIntakeSlot } from '@/lib/intake/limits'
+import { IntakeLimitError, linkIntakeEvidence, reserveIntakeSlot } from '@/lib/intake/limits'
 import { assessmentLinks, assessmentToken, tokenHash, withAssessmentOperator } from './access'
 import { ELIGIBILITY_UNKNOWN_LIMITATION } from './evidence'
 import { scoreAssessment } from './rubric'
@@ -26,6 +26,9 @@ const time = sql`now()`
 export const OUTBOX_INTENT_CONFLICT = { target: [assessmentOutbox.caseId, assessmentOutbox.kind], where: sql`kind <> 'plan'` }
 export const OUTBOX_PLAN_CONFLICT = { target: [assessmentOutbox.caseId, assessmentOutbox.planVersion], where: sql`kind = 'plan'` }
 const stages = ['requested', 'teaser_ready', 'booked', 'attended', 'qualified', 'assessment_complete', 'plan_released', 'proposal', 'won', 'delivered', 'retained', 'lost', 'not_fit'] as const
+
+/** C10: the answers to "Where is your business based?". */
+export const ASSESSMENT_COUNTRIES = ['US', 'CA', 'other'] as const
 
 export const assessmentIntakeSchema = z.object({
   requestKey: z.string().uuid(),
@@ -48,6 +51,12 @@ export const assessmentIntakeSchema = z.object({
     if (problem) context.addIssue({ code: z.ZodIssueCode.custom, message: INTAKE_EMAIL_MESSAGES[problem] })
   }),
   businessName: z.string().trim().max(200).optional(),
+  /**
+   * C10: where the business is. Only 'US' may receive commercial mail (the
+   * teaser's booking CTA and the reminders); 'CA' and 'other' get the
+   * scorecard alone.
+   */
+  country: z.enum(ASSESSMENT_COUNTRIES, { errorMap: () => ({ message: 'Choose where your business is based.' }) }),
   reminderConsent: z.boolean().default(false),
   attribution: z.record(z.string().max(500)).optional(),
 })
@@ -55,7 +64,17 @@ export const assessmentIntakeSchema = z.object({
 export interface CreateAssessmentOptions extends IntakeEmailDeps {
   /** The keyed client-IP hash (lib/intake/client-ip.ts); null or absent skips the per-IP cap. */
   ipHash?: string | null
+  /** P4: which form the request came from (for example 'durable:hero'). */
+  form?: string
 }
+
+/**
+ * P4: the version of the request wording the durable form shows ("By
+ * requesting the scorecard, you ask Service Ghost to email your results and
+ * assessment logistics."). Recorded with every request; bump it whenever the
+ * form's promise about email changes.
+ */
+export const SCORECARD_REQUEST_WORDING_VERSION = 'scorecard-request-v1'
 
 /**
  * The durable intake. Besides its own budgets (100 a day, five per website
@@ -99,15 +118,23 @@ export async function createAssessment(input: unknown, options: CreateAssessment
     if (count >= 3) throw new Error('Please use your existing result or try again tomorrow')
     const slot = await reserveIntakeSlot({ surface: 'assessment', ipHash: options.ipHash ?? null, recipient: data.email, dedupeRecipient: false }, tx)
     if (slot.outcome === 'refused') throw new IntakeLimitError(slot.reason)
+    // C10: reminders are commercial, so only a US business may ask for them.
+    const reminderRequested = data.reminderConsent && data.country === 'US'
     const [lead] = await tx.insert(leads).values({ name: data.name, email: data.email, websiteUrl: data.website,
       businessName: data.businessName || null, source: 'assessment', notes: `${OFFER.scorecard.publicName} request` }).returning()
     const [created] = await tx.insert(assessmentCases).values({ id, requestKey: data.requestKey, leadId: lead.id,
       email: data.email, name: data.name, businessName: data.businessName || null, websiteUrl: data.website,
       resultTokenHash, previewTokenHash, consentTokenHash, unsubscribeTokenHash, tokenExpiresAt: sql`now() + interval '90 days'`,
-      reminderRequested: data.reminderConsent, attribution: data.attribution }).returning()
+      reminderRequested, country: data.country, attribution: data.attribution }).returning()
     await tx.insert(assessmentJobs).values([{ caseId: id }, { caseId: id, kind: 'crm' }])
+    // P4 consent evidence: source, time (occurredAt), form, request wording
+    // version and the keyed IP hash, with the intake attempt tied to the case.
+    await linkIntakeEvidence(tx, slot.attemptId, id, SCORECARD_REQUEST_WORDING_VERSION)
     await tx.insert(assessmentEvents).values({ caseId: id, provider: 'app', providerEventId: `intake:${data.requestKey}`,
-      type: 'requested', occurredAt: time, details: { reminderRequested: data.reminderConsent, consentVersion: created.consentVersion } })
+      type: 'requested', occurredAt: time, details: {
+        reminderRequested, consentVersion: created.consentVersion, country: data.country,
+        form: options.form ?? null, wordingVersion: SCORECARD_REQUEST_WORDING_VERSION, ipHash: options.ipHash ?? null,
+      } })
     if (address.mx === 'unverified') {
       // P7: review, not accept. runNextAssessmentCollection holds the case for an operator.
       await tx.insert(assessmentEvents).values({ caseId: id, provider: 'app', providerEventId: `email-unverified:${id}`,
