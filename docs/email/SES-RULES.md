@@ -297,6 +297,11 @@ Every outbound email passes through one server-only function. It **fails closed*
 9. **Send.** SESv2 in `us-west-2` with `maxAttempts: 1`. If the outcome is uncertain, do not retry; reconcile from events first. **No Resend or other fallback on any error** (K3).
 10. **Record.** Persist `message_id`, a hash of the recipient, `campaign_id`, `stream`, the object id and `sent_at`. Never log full addresses (F7).
 11. **Events.** A consumer on the SNS topics (bounce, complaint and delivery, subscribed through SQS) writes to the suppression table, matching events by `message_id` (U6, U7).
+    - The SNS subscriptions filter the message body on `mail.tags.brand = service-ghost`, so other brands' events never reach the queue (`infrastructure/assessment/email-events.json`).
+    - The consumer acknowledges and ignores anything that is not a Service Ghost event, so it never dead-letters: other brands, plain text, subscription notices. Only a malformed Service Ghost event stays for retry and the dead-letter queue (P6).
+    - Assessment mail is dispatched only after every Service Ghost event read in that sweep was applied, the queue read empty or the drain caught up to messages under two minutes old, and the dead-letter queue is empty (P7).
+    - The queue is drained only by production (`VERCEL_ENV=production`, P8).
+    - The runtime identity for SES and SQS is the OIDC role in `infrastructure/assessment/runtime-role.json` (K2).
 12. **CI gate.** A test fails if `SendEmailCommand` (or any SES client import) appears outside `lib/email/ses.ts`, or `api.resend.com` / the Resend SDK appears outside the K3-a fallback module `lib/email/staff-fallback.ts` (F8).
 
 ---
@@ -348,11 +353,13 @@ The table above describes production and the branch as they were audited. This b
 | 7, 9, 24 | Fixed for the confirmation and the assessment email: no reply wording, Privacy/Terms links on every email, no booking CTA in the plan. The confirmation carries its Launch Call CTA (one secondary link below the requested content) only when `SG_SENDER_POSTAL_ADDRESS` and `SG_EMAIL_LINK_SECRET` (the stop-all link) are both set, and then includes the postal address and the stop-all link; otherwise it is purely transactional. The Reply-To comes from `SES_REPLY_TO` only, and the private pages invite a reply only while it is set (P9). |
 | 10 | Fixed (see row 1). |
 | 15, 17, 18 | Fixed in code: commercial mail (teaser, reminders, the confirmation with its CTA) is refused as `postal_address_missing` without `SG_SENDER_POSTAL_ADDRESS`; assessment mail is refused without `SES_REPLY_TO`, and the production intake stays closed until both are set; the From local part is configurable and never noreply. The MX records for the sending domains remain founder items. |
-| 19 | Fixed: no submitted or collected free text, fixed rubric labels only; the score reads "X of Y checks assessed", with a /100 total only when every check was assessed (D6). An address whose MX lookup failed at intake is held for review. Confirming the address (a click) before the teaser is **not** added. |
+| 19 | Fixed: no submitted or collected free text, fixed rubric labels only; the score counts only the assessed checks ("70 of 80 points on the 8 of 10 checks assessed"), with a /100 total only when every check was assessed (D6). An address whose MX lookup failed at intake is held for review. Confirming the address (a click) before the teaser is **not** added. |
 | 20 | Fixed: checked at intake and again at send time (syntax, role, disposable, MX). |
 | 14 | Addressed differently: `sendScorecardConfirmation` stays for the legacy form but goes through the guard, the durable intake never calls it (B7), and `sendScorecardReadyEmail` stays under the founder decision. |
 | 16 | Fixed in code: both unsubscribe endpoints accept the one-click POST as multipart/form-data or x-www-form-urlencoded with no cookie, auth or Origin, answer 200 (never a redirect), and a GET changes nothing and opens the preference page. Scopes: one-click and "only stop reminders" stop marketing (news) only, so the requested teaser and plan still go (R1); "stop all" blocks everything but sign-in links; bounces and complaints block everything. The DKIM `h=` check on a delivered message (U3) remains a founder item before reminders. |
-| 11, 12, 21, 25 | Open: founder items or merge-time checks. |
+| 11 | Prepared, not deployed: `infrastructure/assessment/runtime-role.json` creates the Vercel OIDC provider and a role only project `serviceghost` in production can assume, limited to `ses:SendEmail` as tenant `service-ghost` from the two sending domains and configuration sets, plus the event queue (steps in `infrastructure/assessment/README.md`). The code already uses it when `AWS_ROLE_ARN` is set. The founder deploys it, sets `AWS_ROLE_ARN` on Production only, then retires the static keys. |
+| 21 | Prepared, not deployed: `infrastructure/assessment/email-events.json` creates the queue and dead-letter queue, subscribed to the 3 topics with a queue policy for those topic ARNs only and a `brand = service-ghost` filter policy. The consumer ignores other brands' and non-SES messages (P6), gates dispatch on Service Ghost events only (P7), and refuses the queue outside production (P8). |
+| 12, 25 | Open: founder items or merge-time checks. |
 
 ---
 
