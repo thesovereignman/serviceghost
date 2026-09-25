@@ -21,7 +21,8 @@ import { createAssessment } from '@/lib/assessment/repository'
 // - Legacy (submitAssessment / submitHeroAssessment): main's live flow. It runs
 //   whenever the durable intake is not ready (every SG_ASSESSMENT_* switch is
 //   off by default), so leads, the internal alert, the owner confirmation and
-//   the sales-CRM sync keep working exactly as before.
+//   the sales-CRM sync keep working exactly as before. Once the intake is
+//   ready, both hand every call to submitScorecardIntake.
 // - Durable (submitScorecardIntake): the automatic scorecard funnel. Pages
 //   render its form only when isAssessmentIntakeReady() is true (B5).
 
@@ -56,6 +57,12 @@ export async function submitAssessment(
   if (formData.get('company_website')) {
     return { status: 'success', email: 'ok', website: 'ok' }
   }
+  // Pages stop rendering this form once the durable intake is ready, but the
+  // action ID stays public. A stale page or crafted post must then go through
+  // the durable path (Turnstile, intake caps, no legacy confirmation or
+  // tag-writing CRM sync). No loop: submitScorecardIntake calls back here
+  // only when the intake is not ready.
+  if (isAssessmentIntakeReady()) return submitScorecardIntake(_prev, formData)
 
   const parsed = assessmentSchema.safeParse({
     website: formData.get('website'),
@@ -133,6 +140,9 @@ export async function submitHeroAssessment(
   if (formData.get('company_website')) {
     return { status: 'success', email: 'ok', website: 'ok' }
   }
+  // Same rule as submitAssessment: once the durable intake is ready, the
+  // legacy hero action never runs its own senders.
+  if (isAssessmentIntakeReady()) return submitScorecardIntake(_prev, formData)
 
   const parsed = heroSchema.safeParse({
     website: formData.get('website'),
