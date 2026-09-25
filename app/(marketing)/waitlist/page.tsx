@@ -3,6 +3,7 @@ import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { WaitlistForm } from '@/components/marketing/waitlist-form'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Capacity & Waitlist',
@@ -149,7 +150,7 @@ export default async function WaitlistPage({
                 href="/assessment"
                 style={{ color: isFull ? 'var(--sg-paper)' : 'var(--sg-madder)' }}
               >
-                Get the Job Leak Scorecard
+                Get the {OFFER.scorecard.publicName}
               </Link>
               .
             </p>

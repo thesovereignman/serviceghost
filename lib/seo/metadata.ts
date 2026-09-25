@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/seo/site'
+import { OFFER } from '@/lib/commerce/offer'
 
 /** File-based OG routes from app/opengraph-image.tsx + app/twitter-image.tsx */
 export const OG_IMAGE_PATH = '/opengraph-image'
@@ -10,7 +11,7 @@ export const defaultOgImages = [
     url: absoluteUrl(OG_IMAGE_PATH),
     width: 1200,
     height: 630,
-    alt: 'Where are your jobs leaking? Free Job Leak Scorecard — serviceghost.ai',
+    alt: `Where are your jobs leaking? Free ${OFFER.scorecard.publicName} — serviceghost.ai`,
     type: 'image/png',
   },
 ] as const

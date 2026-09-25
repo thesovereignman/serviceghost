@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { OFFER } from "@/lib/commerce/offer";
 
 /**
  * Outward Set.dc.html — OG card (2a)
@@ -8,8 +9,7 @@ import { ImageResponse } from "next/og";
  */
 export const ogSize = { width: 1200, height: 630 } as const;
 
-export const ogAlt =
-  "Where are your jobs leaking? Free Job Leak Assessment — serviceghost.ai";
+export const ogAlt = `Where are your jobs leaking? Free ${OFFER.scorecard.publicName} — serviceghost.ai`;
 
 export const ogContentType = "image/png";
 
@@ -171,7 +171,7 @@ export async function renderOutwardOgCard() {
                 color: MUTED,
               }}
             >
-              Job Leak Assessment
+              {OFFER.scorecard.publicName}
             </div>
             <div
               style={{

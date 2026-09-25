@@ -3,10 +3,11 @@ import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { ContactForm } from '@/components/marketing/contact-form'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Contact',
-  description: 'Reach Service Ghost — Launch Call or Job Leak Scorecard for money trades.',
+  description: `Reach Service Ghost — Launch Call or ${OFFER.scorecard.publicName} for money trades.`,
   path: '/contact',
 })
 

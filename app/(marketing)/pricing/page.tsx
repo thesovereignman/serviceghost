@@ -13,12 +13,12 @@ import {
   organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
-import { MONEY } from '@/lib/commerce/offer'
+import { MONEY, OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Pricing',
   description:
-    'Job Capture Launch $4,997 · Website Launch $1,997 · Ghost Agent $997 + $497/mo · Job Leak Scorecard free.',
+    `Job Capture Launch $4,997 · Website Launch $1,997 · Ghost Agent $997 + $497/mo · ${OFFER.scorecard.publicName} free.`,
   path: '/pricing',
 })
 
@@ -33,7 +33,7 @@ const pricingJsonLd = graphSchema(
   serviceSchema({
     name: 'Service Ghost offers',
     description:
-      'Job Capture, Website Launch, Ghost Agent, and free Job Leak Scorecard for money trades across the US.',
+      `Job Capture, Website Launch, Ghost Agent, and free ${OFFER.scorecard.publicName} for money trades across the US.`,
     url: '/pricing',
     offers: FLAGSHIP_OFFERS,
   }),
@@ -84,7 +84,7 @@ export default function PricingPage() {
               marginBottom: 14,
             }}
           >
-            Job Leak Scorecard
+            {OFFER.scorecard.publicName}
           </div>
           <div
             style={{

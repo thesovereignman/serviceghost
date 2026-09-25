@@ -1,4 +1,5 @@
 import { env } from '@/lib/env'
+import { OFFER } from '@/lib/commerce/offer'
 
 function escapeHtml(s: string): string {
   return s
@@ -18,7 +19,7 @@ export function generateScorecardConfirmationEmail(params: {
   const launchCallUrl = env.NEXT_PUBLIC_LAUNCH_CALL_URL || env.NEXT_PUBLIC_APP_URL + '/book'
   
   return {
-    subject: `Your Job Leak Scorecard is being prepared — ${params.website}`,
+    subject: `Your ${OFFER.scorecard.publicName} is being prepared — ${params.website}`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -34,7 +35,7 @@ export function generateScorecardConfirmationEmail(params: {
           <!-- Header -->
           <tr>
             <td style="padding:40px 40px 24px;text-align:center;border-bottom:1px solid #f0f0f0">
-              <h1 style="margin:0;font-size:28px;font-weight:600;color:#111">Job Leak Scorecard Queued</h1>
+              <h1 style="margin:0;font-size:28px;font-weight:600;color:#111">${escapeHtml(OFFER.scorecard.publicName)} Queued</h1>
             </td>
           </tr>
           
@@ -46,7 +47,7 @@ export function generateScorecardConfirmationEmail(params: {
               </p>
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
-                Thanks for requesting a Job Leak Scorecard for <strong>${escapeHtml(params.website)}</strong>.
+                Thanks for requesting a ${escapeHtml(OFFER.scorecard.publicName)} for <strong>${escapeHtml(params.website)}</strong>.
               </p>
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
@@ -214,7 +215,7 @@ export function generateLeadNotificationEmail(lead: {
     [
       'Source',
       lead.source === 'assessment' || lead.source === 'scorecard'
-        ? 'Job Leak Assessment'
+        ? OFFER.scorecard.publicName
         : lead.source === 'redesign'
           ? 'Redesign landing page ($199 offer)'
           : lead.source === 'contact'

@@ -12,7 +12,7 @@ import {
   organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
-import { MONEY } from '@/lib/commerce/offer'
+import { MONEY, OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Job Capture Launch',
@@ -88,7 +88,7 @@ export default function JobCapturePage() {
             Book Job Capture
           </Link>
           <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
-            Get Job Leak Scorecard
+            Get {OFFER.scorecard.publicName}
           </Link>
         </div>
       </section>

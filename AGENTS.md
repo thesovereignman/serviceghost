@@ -17,9 +17,9 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 
 - **Product name:** Service Ghost (external). “Prospecting Hub” = internal tool name only.
 - **Flagship:** Job Capture Launch **$4,997**
-- **Free wedge:** Job Leak **Scorecard** (never say “audit” on cold)
+- **Free wedge:** Business Leak **Scorecard** (never say “audit” on cold) — the free automatic website teaser. The free 30-minute call + reviewed 30-day plan is the **Growth Assessment**. Render both names from `OFFER.scorecard` in `lib/commerce/offer.ts`; PostHog machine keys (`job-leak-scorecard`, `assessment_*` events) stay unchanged.
 - **Warm deep dive:** Assessment **$999**
-- **Public copy:** Say “Free Job Leak Scorecard”; describe account ownership and lead capture in plain language. Keep GHL/GoHighLevel as internal implementation terminology.
+- **Public copy:** Say “Free Business Leak Scorecard”; describe account ownership and lead capture in plain language. Keep GHL/GoHighLevel as internal implementation terminology.
 - **Client OS:** GoHighLevel (**client-owned** sub-accounts)
 - **SG sales CRM:** **GoHighLevel sales location** (not Attio) — see `docs/GHL-API.md` · `docs/GHL-DIAL-QUEUE.md`
 - **ICP:** Roofing / HVAC / plumbing / electrical — owner-operated home-service companies across the US

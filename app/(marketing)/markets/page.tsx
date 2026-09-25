@@ -5,11 +5,12 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { breadcrumbSchema, graphSchema, organizationSchema } from '@/lib/seo/jsonld'
 import { MARKETS, marketsByState } from '@/lib/seo/pseo/markets'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = pageMetadata({
   title: 'Job Capture markets',
   description:
-    'Job Capture for home-service contractors across the US. Explore local market guides, get missed-call coverage, and start with a free Job Leak Scorecard.',
+    `Job Capture for home-service contractors across the US. Explore local market guides, get missed-call coverage, and start with a free ${OFFER.scorecard.publicName}.`,
   path: '/markets',
 })
 
@@ -54,7 +55,7 @@ export default function MarketsHubPage() {
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
           We serve home-service contractors across the US. These {MARKETS.length} local guides are a starting point,
           not a limit on coverage. Get a lead-capture website and phone coverage, wherever your business operates
-          in the US. Start with a free Job Leak Scorecard.
+          in the US. Start with a free {OFFER.scorecard.publicName}.
         </p>
       </section>
 

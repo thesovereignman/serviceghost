@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { updateLeadStatus } from '@/app/(dashboard)/dashboard/leads/actions'
 import type { Lead } from '@/db/schema'
+import { OFFER } from '@/lib/commerce/offer'
 
 const STATUSES = ['new', 'contacted', 'won', 'lost'] as const
 
@@ -94,7 +95,7 @@ export function LeadsTable({ initialLeads }: { initialLeads: Lead[] }) {
                 />
                 <div className="text-xs text-muted-foreground mt-1">
                   {lead.source === 'assessment' || lead.source === 'scorecard'
-                    ? 'Job Leak Assessment'
+                    ? OFFER.scorecard.publicName
                     : lead.source === 'redesign'
                       ? '$199 redesign'
                       : lead.source === 'contact'

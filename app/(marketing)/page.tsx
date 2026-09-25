@@ -347,7 +347,7 @@ export default function HomePage() {
         >
           <div style={{ maxWidth: 760 }}>
             <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-              Free Job Leak Scorecard
+              Free {OFFER.scorecard.publicName}
             </div>
             <h2 style={{ fontSize: 'clamp(27px, 3.4vw, 38px)', margin: '0 0 18px' }}>
               See what to fix first.
@@ -445,7 +445,7 @@ export default function HomePage() {
           <div style={{ maxWidth: 560, margin: '0 auto 34px', textAlign: 'left' }}>
             {(
               [
-                'Free Job Leak Scorecard — or skip straight to a Launch Call.',
+                `Free ${OFFER.scorecard.publicName} — or skip straight to a Launch Call.`,
                 '15–20 min Launch Call → pick Job Capture, Website Launch, or Ghost Agent.',
                 `${MONEY.deposit} deposit → site live in ≤72 business hours. Four installs a week, max.`,
               ] as const
@@ -490,7 +490,7 @@ export default function HomePage() {
               Book Launch Call
             </Link>
             <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
-              Get Job Leak Scorecard
+              Get {OFFER.scorecard.publicName}
             </a>
           </div>
           <p

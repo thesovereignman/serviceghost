@@ -5,6 +5,7 @@ import { submitHeroAssessment, type AssessmentState } from '@/app/(marketing)/as
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { AssessmentIntakeForm } from '@/components/assessment/intake-form'
 import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
+import { OFFER } from '@/lib/commerce/offer'
 
 const initial: AssessmentState = null
 
@@ -150,7 +151,7 @@ function LegacyHeroScanForm() {
             marginTop: 14,
           }}
         >
-          Free Job Leak Scorecard. Send your website and see what to fix first — within a day.
+          Free {OFFER.scorecard.publicName}. Send your website and see what to fix first — within a day.
           Then book a Launch Call if you want the fix.
         </div>
       ) : null}
@@ -164,7 +165,7 @@ function LegacyHeroScanForm() {
             marginTop: 14,
           }}
         >
-          Your Job Leak Scorecard is queued — {domain}. Real notes on your site and capture gaps, within a
+          Your {OFFER.scorecard.publicName} is queued — {domain}. Real notes on your site and capture gaps, within a
           day.
         </div>
       ) : null}

@@ -3,6 +3,7 @@
  * Seed metros from Census Vintage 2025 + boom corridors (TX, NC, TN, AL, OK, ID)
  * plus core Tampa / San Francisco.
  */
+import { OFFER } from '@/lib/commerce/offer'
 
 export type Market = {
   slug: string
@@ -389,7 +390,7 @@ export function marketFaqs(market: Market): { question: string; answer: string }
   return [
     {
       question: `Does Service Ghost serve contractors in ${market.name}?`,
-      answer: `Yes. Job Capture installs a mobile lead-capture website you own and covers missed and after-hours calls — the same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free Job Leak Scorecard.`,
+      answer: `Yes. Job Capture installs a mobile lead-capture website you own and covers missed and after-hours calls — the same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free ${OFFER.scorecard.publicName}.`,
     },
     {
       question: `What trades in ${market.region} fit Job Capture?`,
@@ -397,7 +398,7 @@ export function marketFaqs(market: Market): { question: string; answer: string }
     },
     {
       question: `How do I start in ${market.name}?`,
-      answer: `Get a free Job Leak Scorecard (human-reviewed, back within a day), then book a Launch Call. Job Capture Launch is $4,997 and goes live in 72 business hours of intake and access — or we work free until it is.`,
+      answer: `Get a free ${OFFER.scorecard.publicName} (human-reviewed, back within a day), then book a Launch Call. Job Capture Launch is $4,997 and goes live in 72 business hours of intake and access — or we work free until it is.`,
     },
   ]
 }

@@ -147,7 +147,7 @@ function LegacyAssessmentPage() {
           style={{ paddingTop: 72, paddingBottom: 72, borderRight: '1.5px solid var(--sg-ink)' }}
         >
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-            Free Job Leak Scorecard · no call required
+            Free {SCORECARD} · no call required
           </div>
           <h1
             style={{
@@ -161,7 +161,7 @@ function LegacyAssessmentPage() {
             See what to fix first.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '50ch', margin: '0 0 34px' }}>
-            Get your free Job Leak Scorecard. Send your website and see the gaps in how customers contact you,
+            Get your free {SCORECARD}. Send your website and see the gaps in how customers contact you,
             with the fixes to tackle first. A person reviews the findings before your report arrives within a day.
             For home-service businesses across the US. No call required.
           </p>
@@ -241,7 +241,7 @@ function LegacyAssessmentPage() {
           <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 14 }}>
             {(
               [
-                ['Job Leak Scorecard', '$0'],
+                [SCORECARD, '$0'],
                 ['Launch', '$4,997'],
                 ['Website', '$1,997'],
                 ['Ghost Agent', '$997 + $497/mo'],

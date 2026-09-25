@@ -12,7 +12,7 @@ export const PRICING_FAQS = [
       'Job Capture Launch is a $4,997 one-time install: a live lead-capture website you own plus Ghost phone coverage and month 1. Site goes live in 72 business hours of intake and access, or we work free until it is.',
   },
   {
-    question: 'What does the free Job Leak Scorecard include?',
+    question: `What does the free ${SCORECARD} include?`,
     answer:
       'A human-reviewed scan of your website with named findings and a ranked fix list, back within a day. No call required and no pitch attached. It is yours to keep whether or not you buy.',
   },
@@ -30,14 +30,14 @@ export const PRICING_FAQS = [
 
 export const ASSESSMENT_FAQS = [
   {
-    question: 'What is a Job Leak Scorecard?',
+    question: `What is a ${SCORECARD}?`,
     answer:
       'A free, human-reviewed teardown of your site that names mobile capture gaps, missed-call paths, form friction, and estimate follow-up holes — with the three highest-leverage fixes. Back within a day.',
   },
   {
     question: 'Is this an SEO audit?',
     answer:
-      'No. Your Job Leak Scorecard reviews how your website helps customers contact you and request work. You get named gaps and prioritized fixes, rather than a report focused on search rankings.',
+      `No. Your ${SCORECARD} reviews how your website helps customers contact you and request work. You get named gaps and prioritized fixes, rather than a report focused on search rankings.`,
   },
   {
     question: 'What happens after I submit my site?',

@@ -83,3 +83,26 @@ test('Grow Moringa is not on homepage, scorecard, nav, or footer', () => {
   }
   assert.deepEqual(hits, [], `off-ICP proof on conversion path:\n${hits.join('\n')}`)
 })
+
+test('the free wedge is named from OFFER.scorecard, never the old "Job Leak" name', () => {
+  // Founder decision D1: "Business Leak Scorecard" (teaser) and "Growth
+  // Assessment" (free call). Out of scope, on purpose: the operator-written
+  // prospect scorecards (/scorecard/*, /aptspeed-*) that Path A emails; they
+  // stay as they are until the founder decides otherwise.
+  const pathA = /\/app\/\(marketing\)\/(scorecard|aptspeed-[a-z]+)\//
+  const extra = [
+    join(ROOT, 'app/opengraph-image.alt.txt'),
+    join(ROOT, 'app/twitter-image.alt.txt'),
+    join(ROOT, 'public/llms.txt'),
+    join(ROOT, 'lib/og/outward-og-card.tsx'),
+    join(ROOT, 'lib/email/templates.ts'),
+  ]
+  const hits: string[] = []
+  for (const file of [...files().filter((f) => !pathA.test(f)), ...extra]) {
+    const text = readFileSync(file, 'utf8')
+      // The Path A "ready" email template is kept as-is (see above).
+      .replace(/export function generateScorecardReadyEmail[\s\S]*?\n}\n/, '')
+    if (/Job Leak (Scorecard|Assessment)/.test(text)) hits.push(file.replace(ROOT + '/', ''))
+  }
+  assert.deepEqual(hits, [], `old wedge name on public surfaces:\n${hits.join('\n')}`)
+})

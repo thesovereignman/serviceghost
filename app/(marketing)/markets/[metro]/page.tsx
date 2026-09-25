@@ -15,6 +15,7 @@ import {
 } from '@/lib/seo/jsonld'
 import { getMarket, MARKETS, marketFaqs, type Market } from '@/lib/seo/pseo/markets'
 import { getTrade, type Trade } from '@/lib/seo/pseo/trades'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const dynamicParams = false
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   if (!market) return {}
   return pageMetadata({
     title: `Job Capture in ${market.name}, ${market.stateCode}`,
-    description: `Missed-call and mobile job capture for home-service contractors in ${market.region}. Live website setup + after-hours coverage — free Job Leak Scorecard.`,
+    description: `Missed-call and mobile job capture for home-service contractors in ${market.region}. Live website setup + after-hours coverage — free ${OFFER.scorecard.publicName}.`,
     path: `/markets/${market.slug}`,
   })
 }
@@ -93,12 +94,12 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           In {market.region}, Job Capture installs a mobile lead-capture website you own and covers missed
-          and after-hours calls so booked jobs don’t die in voicemail. {market.growthAngle} Start with a free Job Leak
-          Scorecard.
+          and after-hours calls so booked jobs don’t die in voicemail. {market.growthAngle} Start with a free
+          {OFFER.scorecard.publicName}.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
-            Get Job Leak Scorecard
+            Get {OFFER.scorecard.publicName}
           </Link>
           <Link href="/book" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
             Book a Launch Call
