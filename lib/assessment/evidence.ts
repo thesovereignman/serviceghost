@@ -73,6 +73,52 @@ export function isContactLink(link: { href: string; text: string }): boolean {
   return /^https?:/i.test(link.href) && /\b(?:contact|book|booking|quote|estimate|schedule|appointment|enquiry|inquiry|request)\b/i.test(`${new URL(link.href).pathname.replace(/[-_/]/g, ' ')} ${link.text}`)
 }
 
+/**
+ * P14: the service-area check needs a place, not just a capitalized word
+ * after "Serving" ("Serving Residential and Commercial Customers" names no
+ * area). Within the clause after a service-area phrase, one of these must
+ * appear: "City, ST" with a US state code, a US state name, a named county,
+ * parish, borough, metro, area, valley or region ("Hillsborough County",
+ * "Tampa Bay Area"), or "Greater <Name>". A city alone ("Serving Tampa")
+ * cannot be told apart from other capitalized words without a gazetteer, so
+ * it stays unknown rather than passing.
+ */
+const US_STATE_CODES = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY'
+const US_STATE_NAMES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'District of Columbia', 'Florida', 'Georgia',
+  'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi',
+  'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon',
+  'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming']
+const AREA_PHRASE = /\b(?:(?:proudly\s+)?serving|we(?:\s+proudly)?\s+serve|service\s+areas?\s*:|areas?\s+(?:we\s+)?serve[ds]?\s*:?|based\s+in|located\s+in)\s+/gi
+const NAME = "[A-Z][A-Za-z.'-]+(?:\\s+[A-Z][A-Za-z.'-]+){0,3}"
+const PLACE_PATTERNS = [
+  new RegExp(`\\b(${NAME}),\\s*(?:${US_STATE_CODES})\\b`, 'g'),
+  new RegExp(`\\b(${NAME})\\s+(?:County|Counties|Parish|Parishes|Borough|Metroplex|Metro|Bay Area|Area|Valley|Region|Township)\\b`, 'g'),
+  new RegExp(`\\bGreater\\s+(${NAME})`, 'g'),
+  new RegExp(`\\b(${US_STATE_NAMES.join('|')})\\b`, 'g'),
+]
+/** Capitalized words that follow "Serving" but are not places. */
+const NOT_A_PLACE = /^(?:You|Your|Our|The|This|Customers|Clients|Homeowners|Home|Homes|Families|Businesses|All|Every|Each|Both|Many|Most|Local|Contact|Service|Services|Residential|Commercial|Industrial|Quality|Since|Over|More|Satisfied|Happy|Proudly)\b/
+/** The clause after the phrase: up to 120 characters, ending at a sentence break (not "St." or "Ft."). */
+const CLAUSE_END = /(?<!\b(?:St|Ft|Mt|Pt|Ste))[.!?;|](?=\s|$)/
+
+export function findServiceArea(text: string): { index: number; length: number } | null {
+  let phrases = 0
+  for (const phrase of text.matchAll(AREA_PHRASE)) {
+    if (++phrases > 20 || phrase.index === undefined) break
+    const start = phrase.index + phrase[0].length
+    let clause = text.slice(start, start + 120)
+    const end = clause.search(CLAUSE_END)
+    if (end >= 0) clause = clause.slice(0, end)
+    for (const pattern of PLACE_PATTERNS) {
+      for (const place of clause.matchAll(pattern)) {
+        if (place.index === undefined || NOT_A_PLACE.test(place[1])) continue
+        return { index: phrase.index, length: start - phrase.index + place.index + place[0].length }
+      }
+    }
+  }
+  return null
+}
+
 export function extractPageEvidence(input: {
   requestedUrl: string; url: string; status: number; html: string; collectedAt: string; index: number
 }): { page: CollectedPage; observations: CheckObservation[]; parked: boolean; offeringFound: boolean } {
@@ -132,10 +178,8 @@ export function extractPageEvidence(input: {
     }
   }
   // A properly named location is affirmative evidence. Unmatched wording remains unknown.
-  const location = text.match(/\b(?:[Ss]erving|[Ww]e serve|[Ss]ervice areas?\s*:|[Bb]ased in|[Ll]ocated in)\s+([A-Z][A-Za-z.'-]+(?:[, ]+[A-Z][A-Za-z.'-]+){0,4})/)
-  if (location?.index !== undefined && !/^(?:You|Your|Our|The|Customers|Clients|Homeowners|All|Every|Local|Contact|Service)\b/.test(location[1])) {
-    add('service_area', excerpt(text, location.index, location[0].length))
-  }
+  const area = findServiceArea(text)
+  if (area) add('service_area', excerpt(text, area.index, area.length))
   if (input.index === 0) {
     const contact = links.find((link) => isContactLink(link) && link.text.length > 0 && text.includes(link.text))
     if (contact) add('contact_action', contact.text, ['Link presence does not verify phone answering, email delivery, form submission, or follow-up.'])

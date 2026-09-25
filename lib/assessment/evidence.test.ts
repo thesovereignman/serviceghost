@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { extractPageEvidence, htmlToText, namesSupportedTrade } from './evidence'
+import { extractPageEvidence, findServiceArea, htmlToText, namesSupportedTrade } from './evidence'
 
 const parse = (html: string) => extractPageEvidence({ requestedUrl: 'https://example.com/', url: 'https://example.com/', html, status: 200, collectedAt: '2026-09-25T00:00:00Z', index: 0 })
 
@@ -53,4 +53,18 @@ test('P13: plurals and everyday trade names make a site eligible; other headings
   // An h3 counts; a heading inside a script or template does not.
   assert.equal(parse('<h1>Welcome</h1><h3>Roofers serving the metro</h3>').offeringFound, true)
   assert.equal(parse('<template><h2>Plumbers</h2></template><h1>Welcome</h1>').offeringFound, false)
+})
+
+test('P14: the service area needs a real place, not any capitalized word after "Serving"', () => {
+  const area = (text: string) => parse(`<h1>Plumbing</h1><p>${text}</p>`).observations.some((item) => item.checkId === 'service_area')
+  for (const text of ['Serving Tampa, FL', 'Serving Residential customers across Hillsborough County.', 'Proudly serving the Tampa Bay Area',
+    'Located in Florida', 'Serving Greater Boston', 'We serve all of Dallas, TX and nearby towns.', 'Service area: St. Petersburg, FL',
+    'Based in Springfield, IL.', 'Serving Our Service Area of Pinellas County']) {
+    assert.equal(area(text), true, text)
+  }
+  for (const text of ['Serving Residential and Commercial Customers', 'Serving Residential', 'We serve Your Family', 'Serving Customers Since 1998',
+    'Serving Tampa and Brandon', 'Serving Residential Areas', 'Serving Homeowners. Call us at our office in Tampa, FL', 'Serving Quality Service Area']) {
+    assert.equal(area(text), false, text)
+  }
+  assert.equal(findServiceArea('x'.repeat(200)), null)
 })
