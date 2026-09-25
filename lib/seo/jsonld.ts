@@ -131,7 +131,7 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
     name: OFFER.scorecard.publicName,
     description:
-      'Free scan of your site — named findings and ranked fixes, back within a day. Scorecard on cold; Assessment as explanation.',
+      'Free private website snapshot with evidence-backed observations. Includes a website score out of 100 when all checks are available and the option to book a free Growth Assessment.',
     price: '0',
     url: ROUTES.scorecard,
   },

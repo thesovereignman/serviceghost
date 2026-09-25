@@ -40,7 +40,7 @@ export function LaunchCallLink({
 }: LinkProps) {
   return (
     <Link
-      href={ROUTES.book}
+      href={CtaCopy.primary.href}
       className={className}
       style={style}
       onClick={() => captureEvent(FUNNEL_EVENTS.launch_call_cta_clicked, funnelProps(location))}
@@ -64,7 +64,7 @@ export function ScorecardLink({
       onClick={() =>
         captureEvent('scorecard_cta_clicked', {
           ...funnelProps(location),
-          offer: 'job-leak-scorecard',
+          offer: 'business-leak-scorecard',
           price: 0,
         })
       }

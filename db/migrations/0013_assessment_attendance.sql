@@ -1,0 +1,2 @@
+ALTER TABLE "assessment_cases" DROP CONSTRAINT "assessment_cases_stage_check";--> statement-breakpoint
+ALTER TABLE "assessment_cases" ADD CONSTRAINT "assessment_cases_stage_check" CHECK ("assessment_cases"."stage" in ('requested','teaser_ready','booked','attended','qualified','assessment_complete','plan_released','proposal','won','delivered','retained','lost','not_fit'));

@@ -1,0 +1,194 @@
+import 'server-only'
+import { randomUUID } from 'node:crypto'
+import { and, asc, eq, inArray, or, sql } from 'drizzle-orm'
+import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox } from '@/db/schema'
+import { platformDb } from '@/lib/platform/database'
+import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
+import { assessmentLinks } from './access'
+import { collectAssessmentEvidence } from './collector'
+import { scoreAssessment } from './rubric'
+import { sendAssessmentMail, type AssessmentMailInput, type AssessmentMailOutcome } from './mail'
+import { resolvePendingAssessmentBookings, scheduleReminders } from './repository'
+import { assessmentContactSyncEnabled, syncAssessmentContact } from './crm'
+import type { WebsiteAssessment } from './types'
+
+const time = sql`now()`
+
+/** Expired collection is safely replayable; send attempts are not. */
+export async function runNextAssessmentCollection(collect = collectAssessmentEvidence) {
+  const claimed = await platformDb().transaction(async (tx) => {
+    const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.kind, 'collect'), or(
+      and(eq(assessmentJobs.state, 'queued'), sql`${assessmentJobs.availableAt} <= now()`),
+      and(eq(assessmentJobs.state, 'running'), sql`${assessmentJobs.leaseExpiresAt} <= now()`),
+    ))).orderBy(asc(assessmentJobs.availableAt)).limit(1).for('update', { skipLocked: true })
+    if (!job) return null
+    if (job.attempts >= 3) {
+      await tx.update(assessmentJobs).set({ state: 'failed', leaseToken: null, leaseExpiresAt: null, completedAt: time, errorCode: 'attempts_exhausted' }).where(eq(assessmentJobs.id, job.id))
+      await tx.update(assessmentCases).set({ status: 'failed', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+      return null
+    }
+    const leaseToken = randomUUID()
+    await tx.update(assessmentJobs).set({ state: 'running', attempts: job.attempts + 1, leaseToken,
+      leaseExpiresAt: sql`now() + interval '5 minutes'`, errorCode: null }).where(eq(assessmentJobs.id, job.id))
+    const [assessment] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, job.caseId)).limit(1)
+    await tx.update(assessmentCases).set({ status: 'collecting', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+    return { job, assessment, leaseToken }
+  })
+  if (!claimed) return null
+  try {
+    const evidence = await collect(claimed.assessment.websiteUrl)
+    const result = scoreAssessment(evidence)
+    const homepage = evidence.pages[0]
+    const needsReview = evidence.eligibility !== 'eligible' || !homepage || homepage.status === null || homepage.status >= 400 || Boolean(homepage.error)
+    const completed = await platformDb().transaction(async (tx) => {
+      const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.id, claimed.job.id),
+        eq(assessmentJobs.state, 'running'), eq(assessmentJobs.leaseToken, claimed.leaseToken), sql`${assessmentJobs.leaseExpiresAt} > now()`)).for('update').limit(1)
+      if (!job) return false
+      await tx.update(assessmentCases).set({ publicResult: result, evidence, flags: evidence.limitations,
+        status: needsReview ? 'review' : 'ready', stage: 'teaser_ready', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+      await tx.update(assessmentJobs).set({ state: 'succeeded', leaseToken: null, leaseExpiresAt: null, completedAt: time }).where(eq(assessmentJobs.id, job.id))
+      await tx.insert(assessmentEvents).values({ caseId: job.caseId, provider: 'worker', providerEventId: `collected:${job.id}:${claimed.leaseToken}`,
+        type: needsReview ? 'review_required' : 'result_ready', occurredAt: time, details: { rubricVersion: result.rubricVersion, costCents: 0 } })
+      if (!needsReview) {
+        await tx.insert(assessmentOutbox).values({ caseId: job.caseId, kind: 'teaser' }).onConflictDoNothing()
+        if (claimed.assessment.reminderRequested) await tx.insert(assessmentOutbox).values({ caseId: job.caseId, kind: 'consent' }).onConflictDoNothing()
+      }
+      return true
+    })
+    return { jobId: claimed.job.id, state: completed ? (needsReview ? 'review' : 'ready') : 'superseded' }
+  } catch {
+    await platformDb().transaction(async (tx) => {
+      const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.id, claimed.job.id), eq(assessmentJobs.state, 'running'),
+        eq(assessmentJobs.leaseToken, claimed.leaseToken), sql`${assessmentJobs.leaseExpiresAt} > now()`)).for('update').limit(1)
+      if (!job) return
+      const failed = job.attempts >= 3
+      await tx.update(assessmentJobs).set({ state: failed ? 'failed' : 'queued', leaseToken: null, leaseExpiresAt: null,
+        errorCode: 'collection_failed', availableAt: sql`now() + interval '2 minutes'`, completedAt: failed ? time : null }).where(eq(assessmentJobs.id, job.id))
+      await tx.update(assessmentCases).set({ status: failed ? 'failed' : 'queued', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+    })
+    return { jobId: claimed.job.id, state: 'collection_failed' }
+  }
+}
+
+export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) => Promise<AssessmentMailOutcome> = sendAssessmentMail) {
+  if (process.env.SG_ASSESSMENT_EMAIL_ENABLED !== 'true') return null
+  const calendarUrl = getAssessmentCalendarUrl()
+  if (!calendarUrl) return null
+  const claimed = await platformDb().transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('assessment-delivery-budget-v1', 0))`)
+    const expired = await tx.update(assessmentOutbox).set({ state: 'uncertain', leaseToken: null, leaseExpiresAt: null, errorCode: 'send_lease_expired' })
+      .where(and(eq(assessmentOutbox.state, 'sending'), sql`${assessmentOutbox.leaseExpiresAt} <= now()`)).returning({ id: assessmentOutbox.id, caseId: assessmentOutbox.caseId })
+    for (const row of expired) await tx.insert(assessmentEvents).values({ caseId: row.caseId, provider: 'worker', providerEventId: `email-expired:${row.id}`,
+      type: 'email_uncertain', status: 'review', occurredAt: time, details: { outboxId: row.id, reason: 'send_lease_expired' } }).onConflictDoNothing()
+    const [{ reserved }] = await tx.select({ reserved: sql<number>`count(*)::integer` }).from(assessmentOutbox)
+      .where(and(sql`${assessmentOutbox.attemptedAt} >= date_trunc('day', now() at time zone 'UTC') at time zone 'UTC'`,
+        inArray(assessmentOutbox.state, ['sending','accepted','delivered','uncertain'])))
+    if (reserved >= 50) return null
+    const [intent] = await tx.select().from(assessmentOutbox).where(and(eq(assessmentOutbox.state, 'queued'),
+      sql`${assessmentOutbox.availableAt} <= now()`, ...(process.env.SG_ASSESSMENT_REMINDERS_ENABLED !== 'true'
+        ? [inArray(assessmentOutbox.kind, ['teaser','consent','plan'])] : [])))
+      .orderBy(asc(assessmentOutbox.availableAt)).limit(1).for('update', { skipLocked: true })
+    if (!intent) return null
+    if (intent.attempts >= 3) {
+      await tx.update(assessmentOutbox).set({ state: 'failed', errorCode: 'attempts_exhausted' }).where(eq(assessmentOutbox.id, intent.id))
+      return null
+    }
+    const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, intent.caseId)).limit(1)
+    const leaseToken = randomUUID()
+    await tx.update(assessmentOutbox).set({ state: 'sending', attempts: intent.attempts + 1, attemptedAt: time, leaseToken,
+      leaseExpiresAt: sql`now() + interval '2 minutes'`, errorCode: null }).where(eq(assessmentOutbox.id, intent.id))
+    return { intent, row, leaseToken }
+  })
+  if (!claimed) return null
+  // Commit the send reservation BEFORE the provider call, then hold the same
+  // recipient/case locks as suppression handlers for the bounded provider call.
+  // A process crash leaves a durable 'sending' row; recovery quarantines it.
+  return platformDb().transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + claimed.row.email}, 0))`)
+    const [current] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, claimed.row.id)).for('update').limit(1)
+    const [intent] = await tx.select().from(assessmentOutbox).where(and(eq(assessmentOutbox.id, claimed.intent.id),
+      eq(assessmentOutbox.state, 'sending'), eq(assessmentOutbox.leaseToken, claimed.leaseToken),
+      sql`${assessmentOutbox.leaseExpiresAt} > now()`)).for('update').limit(1)
+    if (!intent) return { outboxId: claimed.intent.id, state: 'superseded' }
+    const [{ expired }] = await tx.select({ expired: sql<boolean>`${assessmentCases.tokenExpiresAt} <= now()` }).from(assessmentCases).where(eq(assessmentCases.id, current.id))
+    const suppression = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(eq(assessmentCases.email, current.email),
+      sql`${assessmentCases.suppressedAt} is not null`, inArray(assessmentCases.suppressionReason, ['unsubscribe','bounce','complaint','operator_suppression']))).limit(1)
+    const reminderStopped = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(eq(assessmentCases.email, current.email),
+      sql`(${assessmentCases.reminderStoppedAt} is not null or ${assessmentCases.bookedAt} is not null or ${assessmentCases.repliedAt} is not null)`)).limit(1)
+    const reminder = intent.kind.startsWith('reminder_')
+    const blocked = current.suppressedAt || suppression.length || expired || current.status !== 'ready' ||
+      (reminder && (process.env.SG_ASSESSMENT_REMINDERS_ENABLED !== 'true' || !current.reminderConfirmedAt || reminderStopped.length || !current.ghlContactId || !current.ghlLocationId)) ||
+      (intent.kind === 'consent' && (current.reminderConfirmedAt || reminderStopped.length || !current.reminderRequested))
+    if (blocked || process.env.SG_ASSESSMENT_EMAIL_ENABLED !== 'true') {
+      await tx.update(assessmentOutbox).set({ state: 'cancelled', leaseToken: null, leaseExpiresAt: null, errorCode: 'eligibility_changed' }).where(eq(assessmentOutbox.id, intent.id))
+      return { outboxId: intent.id, state: 'cancelled' }
+    }
+    let outcome: AssessmentMailOutcome
+    try {
+      outcome = await send({ outboxId: intent.id, caseId: current.id, kind: intent.kind as AssessmentMailInput['kind'],
+        email: current.email, recipientName: current.name, ...assessmentLinks(current.id), calendarUrl,
+        report: current.publicResult as WebsiteAssessment | undefined,
+        reminderConsent: Boolean(current.reminderConfirmedAt) })
+    } catch { outcome = { status: 'uncertain', error: 'provider_outcome_unknown' } }
+    if (outcome.status === 'accepted') {
+      await tx.update(assessmentOutbox).set({ state: 'accepted', providerMessageId: outcome.messageId, acceptedAt: time,
+        leaseToken: null, leaseExpiresAt: null }).where(eq(assessmentOutbox.id, intent.id))
+      if (intent.kind === 'teaser') {
+        await tx.update(assessmentCases).set({ teaserAcceptedAt: time, updatedAt: time }).where(eq(assessmentCases.id, intent.caseId))
+        await scheduleReminders(tx, intent.caseId)
+      }
+    } else {
+      const state = outcome.status === 'retryable' ? (intent.attempts >= 3 ? 'failed' : 'queued') : outcome.status
+      await tx.update(assessmentOutbox).set({ state, errorCode: outcome.error.slice(0, 300), availableAt: sql`now() + interval '5 minutes'`,
+        leaseToken: null, leaseExpiresAt: null }).where(eq(assessmentOutbox.id, intent.id))
+      if (['failed','uncertain'].includes(state)) await tx.insert(assessmentEvents).values({ caseId: current.id, provider: 'worker', providerEventId: `email:${intent.id}:${claimed.leaseToken}`,
+        type: `email_${state}`, status: 'review', occurredAt: time, details: { outboxId: intent.id, reason: outcome.error.slice(0,300) } }).onConflictDoNothing()
+    }
+    return { outboxId: intent.id, state: outcome.status }
+  })
+}
+
+/** A committed provider-attempt boundary prevents an unknown upsert being retried. */
+export async function runNextAssessmentContactSync(sync = syncAssessmentContact) {
+  if (!assessmentContactSyncEnabled()) return null
+  const claimed = await platformDb().transaction(async (tx) => {
+    const expired = await tx.update(assessmentJobs).set({ state: 'uncertain', leaseToken: null, leaseExpiresAt: null, errorCode: 'crm_lease_expired' })
+      .where(and(eq(assessmentJobs.kind, 'crm'), eq(assessmentJobs.state, 'running'), sql`${assessmentJobs.leaseExpiresAt} <= now()`)).returning({ id: assessmentJobs.id, caseId: assessmentJobs.caseId })
+    for (const row of expired) await tx.insert(assessmentEvents).values({ caseId: row.caseId, provider: 'worker', providerEventId: `crm-expired:${row.id}`,
+      type: 'crm_uncertain', status: 'review', occurredAt: time, details: { jobId: row.id, reason: 'crm_lease_expired' } }).onConflictDoNothing()
+    const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.kind, 'crm'), eq(assessmentJobs.state, 'queued'),
+      sql`${assessmentJobs.availableAt} <= now()`)).orderBy(asc(assessmentJobs.availableAt)).limit(1).for('update', { skipLocked: true })
+    if (!job) return null
+    const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, job.caseId)).limit(1)
+    if (row.ghlContactId) {
+      await tx.update(assessmentJobs).set({ state: 'succeeded', completedAt: time }).where(eq(assessmentJobs.id, job.id))
+      return null
+    }
+    const leaseToken = randomUUID()
+    await tx.update(assessmentJobs).set({ state: 'running', attempts: job.attempts + 1, leaseToken,
+      leaseExpiresAt: sql`now() + interval '2 minutes'` }).where(eq(assessmentJobs.id, job.id))
+    return { job, row, leaseToken }
+  })
+  if (!claimed) return null
+  let outcome: Awaited<ReturnType<typeof syncAssessmentContact>>
+  try { outcome = await sync({ caseId: claimed.row.id, email: claimed.row.email, name: claimed.row.name }) }
+  catch { outcome = { status: 'uncertain', error: 'Contact sync acceptance unknown' } }
+  return platformDb().transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + claimed.row.email}, 0))`)
+    const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, claimed.row.id)).for('update').limit(1)
+    const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.id, claimed.job.id), eq(assessmentJobs.state, 'running'), eq(assessmentJobs.leaseToken, claimed.leaseToken))).for('update').limit(1)
+    if (!job) return { jobId: claimed.job.id, state: 'superseded' }
+    const matched = outcome.status === 'matched' && outcome.locationId === process.env.SG_ASSESSMENT_GHL_LOCATION_ID
+    if (matched && outcome.status === 'matched' && !row.ghlContactId) {
+      await tx.update(assessmentCases).set({ ghlContactId: outcome.contactId, ghlLocationId: outcome.locationId, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+      await resolvePendingAssessmentBookings(tx, row.id)
+    }
+    const state = matched ? 'succeeded' : outcome.status === 'unavailable' ? 'queued' : outcome.status === 'failed' ? 'failed' : 'uncertain'
+    await tx.update(assessmentJobs).set({ state, attempts: outcome.status === 'unavailable' ? job.attempts - 1 : job.attempts,
+      leaseToken: null, leaseExpiresAt: null, availableAt: sql`now() + interval '5 minutes'`, completedAt: state === 'queued' ? null : time,
+      errorCode: outcome.status === 'matched' ? (matched ? null : 'location_mismatch') : outcome.error.slice(0,300) }).where(eq(assessmentJobs.id, job.id))
+    await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'worker', providerEventId: `crm:${job.id}:${claimed.leaseToken}`,
+      type: `crm_${state}`, status: ['failed','uncertain'].includes(state) ? 'review' : 'processed', occurredAt: time, details: {} })
+    return { jobId: job.id, state }
+  })
+}

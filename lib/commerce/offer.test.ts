@@ -39,8 +39,8 @@ test('standalone Ghost setup is not part of Job Capture total', () => {
 
 test('primary CTA is Book Launch Call', () => {
   assert.equal(CTA.primary.label, 'Book Launch Call')
-  assert.equal(CTA.primary.href, '/book')
-  assert.equal(CTA.secondary.label, 'Get Job Leak Scorecard')
+  assert.equal(CTA.primary.href, '/book?intent=job-capture')
+  assert.equal(CTA.secondary.label, 'Get Business Leak Scorecard')
   assert.equal(CTA.secondary.href, '/assessment')
 })
 

@@ -1,0 +1,175 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Assessment event consumer alongside existing SES email alerts. No sender or DNS changes.",
+  "Resources": {
+    "DeadLetterQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "sg-assessment-events-dlq",
+        "MessageRetentionPeriod": 1209600,
+        "SqsManagedSseEnabled": true
+      }
+    },
+    "EventQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "sg-assessment-events",
+        "MessageRetentionPeriod": 1209600,
+        "VisibilityTimeout": 120,
+        "SqsManagedSseEnabled": true,
+        "RedrivePolicy": {
+          "deadLetterTargetArn": {
+            "Fn::GetAtt": [
+              "DeadLetterQueue",
+              "Arn"
+            ]
+          },
+          "maxReceiveCount": 5
+        }
+      }
+    },
+    "EventQueuePolicy": {
+      "Type": "AWS::SQS::QueuePolicy",
+      "Properties": {
+        "Queues": [
+          {
+            "Ref": "EventQueue"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "OnlyExistingSesTopics",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "sns.amazonaws.com"
+              },
+              "Action": "sqs:SendMessage",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "EventQueue",
+                  "Arn"
+                ]
+              },
+              "Condition": {
+                "StringEquals": {
+                  "aws:SourceAccount": "195458690489"
+                },
+                "ArnEquals": {
+                  "aws:SourceArn": [
+                    "arn:aws:sns:us-west-2:195458690489:ses-bounces",
+                    "arn:aws:sns:us-west-2:195458690489:ses-complaints",
+                    "arn:aws:sns:us-west-2:195458690489:ses-deliveries"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "QueueAlarm": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "sg-assessment-events-dlq",
+        "AlarmDescription": "Assessment events need operator attention",
+        "Namespace": "AWS/SQS",
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Dimensions": [
+          {
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "DeadLetterQueue",
+                "QueueName"
+              ]
+            }
+          }
+        ],
+        "Statistic": "Maximum",
+        "Period": 300,
+        "EvaluationPeriods": 1,
+        "Threshold": 0,
+        "ComparisonOperator": "GreaterThanThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [
+          "arn:aws:sns:us-west-2:195458690489:ses-reputation-alarms"
+        ]
+      }
+    },
+    "BounceSubscription": {
+      "Type": "AWS::SNS::Subscription",
+      "DependsOn": "EventQueuePolicy",
+      "Properties": {
+        "TopicArn": "arn:aws:sns:us-west-2:195458690489:ses-bounces",
+        "Protocol": "sqs",
+        "Endpoint": {
+          "Fn::GetAtt": [
+            "EventQueue",
+            "Arn"
+          ]
+        },
+        "RawMessageDelivery": false
+      }
+    },
+    "ComplaintSubscription": {
+      "Type": "AWS::SNS::Subscription",
+      "DependsOn": "EventQueuePolicy",
+      "Properties": {
+        "TopicArn": "arn:aws:sns:us-west-2:195458690489:ses-complaints",
+        "Protocol": "sqs",
+        "Endpoint": {
+          "Fn::GetAtt": [
+            "EventQueue",
+            "Arn"
+          ]
+        },
+        "RawMessageDelivery": false
+      }
+    },
+    "DeliverySubscription": {
+      "Type": "AWS::SNS::Subscription",
+      "DependsOn": "EventQueuePolicy",
+      "Properties": {
+        "TopicArn": "arn:aws:sns:us-west-2:195458690489:ses-deliveries",
+        "Protocol": "sqs",
+        "Endpoint": {
+          "Fn::GetAtt": [
+            "EventQueue",
+            "Arn"
+          ]
+        },
+        "RawMessageDelivery": false
+      }
+    }
+  },
+  "Outputs": {
+    "DeadLetterQueueUrl": {
+      "Value": {
+        "Ref": "DeadLetterQueue"
+      }
+    },
+    "DeadLetterQueueArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "DeadLetterQueue",
+          "Arn"
+        ]
+      }
+    },
+    "QueueUrl": {
+      "Value": {
+        "Ref": "EventQueue"
+      }
+    },
+    "QueueArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "EventQueue",
+          "Arn"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,286 @@
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { test } from 'node:test'
+import postgres from 'postgres'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import type { AssessmentEvidence } from './types'
+
+// Explicit disposable Unix-socket opt-in. Never load .env or a deployed DB URL.
+const socket = process.env.SG_TEST_PG_SOCKET
+test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, async (suite) => {
+  assert.match(socket!, /^\/private\/tmp\/sg-platform-pg\.[A-Za-z0-9]+$/)
+  const databaseName = `sg_assessment_test_${randomUUID().replaceAll('-', '')}`
+  const admin = postgres({ host: socket, port: 55439, database: 'postgres', max: 1 })
+  await admin`create database ${admin(databaseName)}`
+  await admin.end()
+  const db = postgres({ host: socket, port: 55439, database: databaseName, max: 4 })
+  let closeApp: (() => Promise<void>) | undefined
+  const originalFetch = globalThis.fetch
+  try {
+    await migrate(drizzle(db), { migrationsFolder: './db/migrations' })
+    process.env.DATABASE_URL = `postgres:///${databaseName}`
+    process.env.PGHOST = socket
+    process.env.PGPORT = '55439'
+    delete process.env.DATABASE_URL_POOLED
+    process.env.SG_ASSESSMENT_TOKEN_SECRET = `synthetic-test-${randomUUID()}`
+    process.env.SG_ASSESSMENT_PUBLIC_ORIGIN = 'http://localhost:3000'
+    process.env.ASSESSMENT_CALENDAR_URL = 'https://api.leadconnectorhq.com/widget/booking/synthetic-calendar'
+    process.env.ASSESSMENT_CALENDAR_VERIFIED = 'true'
+    process.env.SG_ASSESSMENT_EMAIL_ENABLED = 'true'
+    process.env.SG_ASSESSMENT_REMINDERS_ENABLED = 'false'
+    process.env.SG_ASSESSMENT_GHL_LOCATION_ID = 'synthetic-location'
+    process.env.SG_ASSESSMENT_GHL_CALENDAR_ID = 'synthetic-calendar'
+    globalThis.fetch = async () => { throw new Error('External network is forbidden in workflow tests') }
+    const repo = await import('./repository')
+    const workflow = await import('./workflow')
+    const access = await import('./access')
+    const { platformDb } = await import('@/lib/platform/database')
+    closeApp = () => platformDb().$client.end()
+    const intake = (overrides: Record<string, unknown> = {}) => ({ requestKey: randomUUID(), name: 'Synthetic owner', email: `${randomUUID()}@example.test`, website: `https://${randomUUID()}.example.test`, ...overrides })
+    const evidence = (url: string, eligible: AssessmentEvidence['eligibility'] = 'eligible'): AssessmentEvidence => ({ version: '1', websiteUrl: url, collectedAt: new Date().toISOString(), eligibility: eligible,
+      pages: [{ url, requestedUrl: url, status: 200, collectedAt: new Date().toISOString(), title: 'Synthetic business', text: 'Synthetic plumbing business', links: [], truncated: false }],
+      observations: [{ id: 'https', checkId: 'https', result: 'pass', sourceUrl: url, snippet: 'HTTPS response received', limitations: [], basis: 'http' }], limitations: ['Synthetic limited evidence'] })
+    const isolate = async () => {
+      await db`update assessment_jobs set state='failed', lease_token=null, lease_expires_at=null where state in ('queued','running')`
+      await db`update assessment_outbox set state='cancelled', lease_token=null, lease_expires_at=null where state in ('queued','sending')`
+    }
+    const ready = async (overrides: Record<string, unknown> = {}) => {
+      const row = await repo.createAssessment(intake(overrides))
+      await workflow.runNextAssessmentCollection(async (url) => evidence(url))
+      return row
+    }
+    const eventTime = () => new Date(Date.now() + 1000).toISOString()
+
+    await suite.test('concurrent request replay creates one lead, case and intent of each job kind', async () => {
+      const input = intake({ reminderConsent: true })
+      const [a,b] = await Promise.all([repo.createAssessment(input), repo.createAssessment(input)])
+      assert.equal(a.id, b.id)
+      assert.equal(a.resultUrl, b.resultUrl)
+      assert.equal(a.resultUrl.split('/').at(-1), access.assessmentToken(a.id,'preview'))
+      assert.notEqual(a.resultUrl.split('/').at(-1), access.assessmentToken(a.id,'result'))
+      assert.equal((await db`select * from assessment_cases`).length, 1)
+      assert.equal((await db`select * from leads`).length, 1)
+      assert.deepEqual((await db`select kind from assessment_jobs order by kind`).map((r) => r.kind), ['collect','crm'])
+      await assert.rejects(repo.createAssessment({ ...input, requestKey: randomUUID(), website: String(input.website).replace('https://','http://www.') }), /private result link/)
+      await assert.rejects(repo.createAssessment({ ...input, email: 'other@example.test' }), /already used/)
+      const [stored] = await db`select * from assessment_cases where id=${a.id}`
+      assert.notEqual(stored.result_token_hash, a.resultUrl.split('/').at(-1))
+      assert.equal(stored.reminder_confirmed_at, null)
+    })
+
+    await suite.test('private result reads are reusable and purpose-separated; draft plan never leaks', async () => {
+      const [row] = await db`select * from assessment_cases limit 1`
+      const token = access.assessmentToken(row.id, 'result')
+      const before = (await db`select count(*)::int as count from assessment_events`)[0].count
+      for (let i = 0; i < 3; i++) assert.equal((await repo.getAssessmentByToken(token))?.id, row.id)
+      assert.equal((await db`select count(*)::int as count from assessment_events`)[0].count, before)
+      assert.equal(await repo.getAssessmentByToken(access.assessmentToken(row.id, 'consent')), null)
+      assert.equal(await repo.getAssessmentByToken('bad'), null)
+      await db`insert into platform_users (id,name,email) values ('synthetic-operator','Synthetic operator','operator@example.test')`
+      await db`insert into assessment_plans(case_id,version,content,created_by) values(${row.id},1,'{"summary":"private draft"}','synthetic-operator')`
+      assert.equal((await repo.getAssessmentByToken(token))?.actionPlan, null)
+      await assert.rejects(db`update assessment_plans set released_at=now() where case_id=${row.id}`, { code:'23514' })
+      await db`update assessment_plans set reviewed_by='synthetic-operator', released_at=now() where case_id=${row.id}`
+      assert.deepEqual((await repo.getAssessmentByToken(token))?.actionPlan, { summary:'private draft' })
+      await db`update assessment_cases set questionnaire='{"priority":"private owner answer"}',booked_at=now(),stage='proposal' where id=${row.id}`
+      const previewToken=access.assessmentToken(row.id,'preview')
+      const preview=await repo.getAssessmentByToken(previewToken)
+      assert.equal(preview?.ownerAccess,false)
+      assert.equal(preview?.questionnaire,null); assert.equal(preview?.actionPlan,null); assert.equal(preview?.releasedAt,null)
+      assert.equal(preview?.bookedAt,null); assert.equal(preview?.reminderRequested,false); assert.equal(preview?.stage,'requested')
+      await assert.rejects(repo.saveAssessmentQuestionnaire(previewToken,{priority:'attack',inquirySource:'',inquiryVolume:'',responseProcess:'',constraint:'',decisionMaker:''}),/Link unavailable/)
+      assert.equal((await repo.getAssessmentByToken(token))?.questionnaire?.priority,'private owner answer')
+      await db`update assessment_cases set booked_at=null,stage='requested' where id=${row.id}`
+      await db`update assessment_cases set token_expires_at=now()-interval '1 second' where id=${row.id}`
+      assert.equal(await repo.getAssessmentByToken(token), null)
+      await db`update assessment_cases set token_expires_at=now()+interval '1 day' where id=${row.id}`
+    })
+
+    await suite.test('two collectors claim one job once and enqueue unique teaser and consent', async () => {
+      let calls = 0
+      await Promise.all([1,2].map(() => workflow.runNextAssessmentCollection(async (url) => { calls++; return evidence(url) })))
+      assert.equal(calls, 1)
+      assert.deepEqual((await db`select kind from assessment_outbox order by kind`).map((r) => r.kind), ['consent','teaser'])
+      const [row] = await db`select * from assessment_cases limit 1`
+      assert.equal(row.status, 'ready')
+      assert.equal(row.public_result.score, null, 'Unknown measurements are not invented to manufacture /100')
+      assert.equal(await workflow.runNextAssessmentCollection(async (url) => evidence(url)), null)
+    })
+
+    await suite.test('email sends carry actual teaser and are exclusive; confirmation schedules only two reminders', async () => {
+      await db`update assessment_outbox set available_at=now()+interval '1 day' where kind='consent'`
+      let sends = 0
+      const results = await Promise.all([1,2].map(() => workflow.runNextAssessmentEmail(async (mail) => {
+        sends++; assert.equal(mail.kind, 'teaser'); assert.equal(mail.report?.score, null)
+        assert.equal(mail.resultUrl.split('/').at(-1),access.assessmentToken(mail.caseId,'result'))
+        assert.equal(mail.report?.coverage.assessed, 1)
+        return { status:'accepted' as const, messageId:'synthetic-teaser-message' }
+      })))
+      assert.equal(sends, 1)
+      assert.equal(results.filter(Boolean).length, 1)
+      assert.equal((await db`select * from assessment_outbox where kind like 'reminder_%'`).length, 0)
+      const [row] = await db`select id from assessment_cases limit 1`
+      await Promise.all([1,2].map(() => repo.confirmAssessmentReminders(access.assessmentToken(row.id, 'consent'))))
+      const reminders = await db`select kind, available_at > now()+interval '1 day' as future from assessment_outbox where kind like 'reminder_%'`
+      assert.equal(reminders.length, 2)
+      assert.ok(reminders.every((r) => r.future))
+      assert.equal((await db`select * from assessment_events where type='reminders_confirmed'`).length, 1)
+      await db`update assessment_outbox set available_at=now() where kind like 'reminder_%'`
+      assert.equal(await workflow.runNextAssessmentEmail(async () => { throw new Error('Disabled reminders must never send') }), null)
+    })
+
+    await suite.test('signed booking waits for exact contact mapping, then resolves and stops reminders', async () => {
+      const [row] = await db`select * from assessment_cases limit 1`
+      const event = { provider:'ghl' as const, eventId:'synthetic-booking', type:'booking' as const, occurredAt:eventTime(), locationId:'synthetic-location', calendarId:'synthetic-calendar', contactId:'synthetic-contact', appointmentId:'synthetic-appointment' }
+      assert.equal((await repo.consumeVerifiedAssessmentEvent(event)).status, 'review')
+      assert.equal((await repo.consumeVerifiedAssessmentEvent(event)).status, 'review', 'An unresolved verified event must remain visible on retry')
+      process.env.SG_ASSESSMENT_GHL_SYNC_ENABLED = 'true'
+      process.env.SG_ASSESSMENT_GHL_EMAIL_DEDUP_VERIFIED = 'true'
+      process.env.SG_ASSESSMENT_GHL_EMAIL_WORKFLOWS_DISABLED = 'true'
+      process.env.GHL_LOCATION_ID = 'synthetic-location'
+      process.env.GHL_PIT_TOKEN = 'synthetic-not-used'
+      assert.equal((await workflow.runNextAssessmentContactSync(async () => ({ status:'matched', contactId:'synthetic-contact', locationId:'synthetic-location' })))?.state, 'succeeded')
+      const [updated] = await db`select * from assessment_cases where id=${row.id}`
+      assert.equal(updated.stage,'booked'); assert.ok(updated.booked_at); assert.ok(updated.reminder_stopped_at)
+      assert.equal((await db`select * from assessment_outbox where case_id=${row.id} and kind like 'reminder_%' and state='queued'`).length, 0)
+      assert.equal((await db`select status from assessment_events where provider_event_id='synthetic-booking'`)[0].status,'processed')
+      assert.equal((await repo.consumeVerifiedAssessmentEvent(event)).status,'duplicate')
+    })
+
+    await suite.test('collection exception holds automatic delivery; expired safe collection retries', async () => {
+      await isolate()
+      const row = await repo.createAssessment(intake())
+      await db`update assessment_jobs set state='running', attempts=1, lease_token=${randomUUID()}, lease_expires_at=now()-interval '1 second' where case_id=${row.id} and kind='collect'`
+      assert.equal((await workflow.runNextAssessmentCollection(async (url) => evidence(url,'unknown')))?.state,'review')
+      assert.equal((await db`select * from assessment_outbox where case_id=${row.id}`).length,0)
+      assert.equal((await repo.getAssessmentByToken(access.assessmentToken(row.id,'result')))?.publicResult,null)
+    })
+
+    await suite.test('unknown CRM acceptance is quarantined and never upserted twice', async () => {
+      await isolate()
+      const row = await repo.createAssessment(intake())
+      let calls=0
+      assert.equal((await workflow.runNextAssessmentContactSync(async () => { calls++; return { status:'uncertain',error:'Synthetic timeout' } }))?.state,'uncertain')
+      assert.equal(await workflow.runNextAssessmentContactSync(async () => { calls++; throw new Error('No retry') }),null)
+      assert.equal(calls,1)
+      assert.equal((await db`select status from assessment_events where case_id=${row.id} and type='crm_uncertain'`)[0].status,'review')
+    })
+
+    await suite.test('ambiguous verified booking stops every mapped recipient while attribution stays under review', async () => {
+      await isolate()
+      const first=await ready({reminderConsent:true}), second=await ready({reminderConsent:true})
+      await db`update assessment_cases set ghl_contact_id='ambiguous-contact',ghl_location_id='synthetic-location',reminder_confirmed_at=now() where id in (${first.id},${second.id})`
+      await db`insert into assessment_outbox(case_id,kind) values(${first.id},'reminder_2'),(${second.id},'reminder_2')`
+      assert.equal((await repo.consumeVerifiedAssessmentEvent({provider:'ghl',eventId:'ambiguous-booking',type:'booking',occurredAt:eventTime(),locationId:'synthetic-location',calendarId:'synthetic-calendar',contactId:'ambiguous-contact'})).status,'review')
+      assert.equal((await db`select * from assessment_cases where id in (${first.id},${second.id}) and reminder_stopped_at is not null`).length,2)
+      assert.equal((await db`select * from assessment_cases where id in (${first.id},${second.id}) and booked_at is not null`).length,0)
+      assert.equal((await db`select * from assessment_outbox where case_id in (${first.id},${second.id}) and kind='reminder_2' and state='queued'`).length,0)
+    })
+
+    await suite.test('unknown email acceptance is never blindly retried and signed delivery reconciles it', async () => {
+      await isolate()
+      const row = await ready()
+      let calls=0
+      const sent = await workflow.runNextAssessmentEmail(async () => { calls++; return { status:'uncertain', error:'Synthetic timeout' } })
+      assert.equal(sent?.state,'uncertain')
+      assert.equal(await workflow.runNextAssessmentEmail(async () => { calls++; throw new Error('No retry') }),null)
+      assert.equal(calls,1)
+      assert.equal((await repo.consumeVerifiedAssessmentEvent({ provider:'ses',eventId:'synthetic-delivery',type:'delivery',occurredAt:eventTime(),caseId:row.id,outboxId:sent!.outboxId,messageId:'synthetic-late-delivery' })).status,'processed')
+      const [intent] = await db`select * from assessment_outbox where id=${sent!.outboxId}`
+      assert.equal(intent.state,'delivered'); assert.ok(intent.accepted_at); assert.ok(intent.delivered_at)
+      assert.equal((await repo.consumeVerifiedAssessmentEvent({ provider:'ses',eventId:'synthetic-wrong-message',type:'delivery',occurredAt:eventTime(),caseId:row.id,outboxId:sent!.outboxId,messageId:'different-message' })).status,'review')
+    })
+
+    await suite.test('event arriving before send acknowledgement is preserved; stale sending is quarantined', async () => {
+      await isolate()
+      const row = await ready()
+      const [intent] = await db`update assessment_outbox set state='sending',attempts=1,attempted_at=now(),lease_token=${randomUUID()},lease_expires_at=now()+interval '1 minute' where case_id=${row.id} returning id`
+      await repo.consumeVerifiedAssessmentEvent({ provider:'ses',eventId:'synthetic-fast-delivery',type:'delivery',occurredAt:eventTime(),caseId:row.id,outboxId:intent.id,messageId:'synthetic-fast-message' })
+      assert.equal((await db`select state from assessment_outbox where id=${intent.id}`)[0].state,'delivered')
+      const other = await ready()
+      await db`update assessment_outbox set state='sending',attempts=1,attempted_at=now(),lease_token=${randomUUID()},lease_expires_at=now()-interval '1 second' where case_id=${other.id}`
+      assert.equal(await workflow.runNextAssessmentEmail(async () => { throw new Error('Stale sends cannot replay') }),null)
+      assert.equal((await db`select state from assessment_outbox where case_id=${other.id}`)[0].state,'uncertain')
+    })
+
+    await suite.test('unsubscribe stops all cases for recipient and future cases cannot bypass it', async () => {
+      await isolate()
+      const email = `${randomUUID()}@example.test`
+      const first=await ready({ email }), second=await ready({ email })
+      await repo.unsubscribeAssessment(access.assessmentToken(first.id,'unsubscribe'))
+      assert.equal((await db`select * from assessment_cases where email=${email} and suppressed_at is not null`).length,2)
+      assert.equal((await db`select * from assessment_outbox where case_id=${second.id} and state='queued'`).length,0)
+      const third=await ready({ email })
+      assert.equal((await workflow.runNextAssessmentEmail(async () => { throw new Error('Suppressed recipient must never send') }))?.state,'cancelled')
+      assert.equal((await db`select state from assessment_outbox where case_id=${third.id}`)[0].state,'cancelled')
+    })
+
+    await suite.test('booking/reply lock orders serialize sends and suppression without deadlock', async () => {
+      await isolate()
+      const row=await ready({ reminderConsent:true })
+      await db`update assessment_cases set reminder_confirmed_at=now(),ghl_contact_id='race-contact',ghl_location_id='synthetic-location' where id=${row.id}`
+      let resolveSend!: () => void
+      let entered!: () => void
+      const inside = new Promise<void>((resolve) => { entered=resolve })
+      const release = new Promise<void>((resolve) => { resolveSend=resolve })
+      const sending=workflow.runNextAssessmentEmail(async () => { entered(); await release; return { status:'accepted',messageId:'race-message' } })
+      await inside
+      const booking=repo.consumeVerifiedAssessmentEvent({ provider:'ghl',eventId:'race-booking',type:'booking',occurredAt:eventTime(),locationId:'synthetic-location',calendarId:'synthetic-calendar',contactId:'race-contact' })
+      resolveSend()
+      await Promise.all([sending,booking])
+      assert.equal((await db`select * from assessment_outbox where case_id=${row.id} and kind like 'reminder_%' and state='queued'`).length,0)
+      assert.ok((await db`select booked_at from assessment_cases where id=${row.id}`)[0].booked_at)
+    })
+
+    await suite.test('global 50/day delivery cap is atomic across simultaneous workers', async () => {
+      await isolate()
+      await db`update assessment_outbox set attempted_at=now()-interval '2 days'`
+      for (let i=0;i<10;i++) {
+        const row=await repo.createAssessment(intake())
+        for (const kind of ['teaser','consent','reminder_2','reminder_5','plan'].slice(0,i===9?4:5)) await db`insert into assessment_outbox(case_id,kind,state,attempts,attempted_at,accepted_at,provider_message_id) values(${row.id},${kind},'accepted',1,now(),now(),${randomUUID()})`
+      }
+      await isolate()
+      await ready(); await ready()
+      let calls=0
+      await Promise.all([1,2,3,4].map(() => workflow.runNextAssessmentEmail(async () => { calls++; return { status:'accepted',messageId:randomUUID() } })))
+      assert.equal(calls,1)
+      assert.equal((await db`select count(*)::int as total from assessment_outbox where attempted_at>=date_trunc('day',now() at time zone 'UTC') at time zone 'UTC' and state in ('sending','accepted','delivered','uncertain')`)[0].total,50)
+    })
+
+    await suite.test('domain intake budget is atomic and does not trust forwarded IP headers', async () => {
+      const domain=`${randomUUID()}.example.test`
+      const results=await Promise.allSettled(Array.from({length:7},(_,i)=>repo.createAssessment(intake({ website:`${i%2?'http://www.':'https://'}${domain}` }))))
+      assert.equal(results.filter((r)=>r.status==='fulfilled').length,5)
+    })
+
+    await suite.test('public POST boundaries reject wrong origins; one-click unsubscribe is the sole originless mutation', async () => {
+      const { POST: consent }=await import('@/app/api/assessment/consent/route')
+      const { POST: unsubscribe }=await import('@/app/api/assessment/unsubscribe/route')
+      const { GET: sweep }=await import('@/app/api/assessment/sweep/route')
+      assert.equal((await consent(new Request('http://localhost:3000/api/assessment/consent',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://attacker.example'},body:'{}'}))).status,403)
+      delete process.env.CRON_SECRET
+      assert.equal((await sweep(new Request('http://localhost:3000/api/assessment/sweep'))).status,401)
+      const row=await repo.createAssessment(intake())
+      const token=access.assessmentToken(row.id,'unsubscribe')
+      assert.equal((await unsubscribe(new Request(`http://localhost:3000/api/assessment/unsubscribe?token=${token}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'List-Unsubscribe=One-Click'}))).status,200)
+      assert.ok((await db`select suppressed_at from assessment_cases where id=${row.id}`)[0].suppressed_at)
+      delete process.env.SG_OPERATOR_TENANT_ID
+      await assert.rejects(repo.operatorAssessmentAction({caseId:row.id,action:'approve_result',note:'untrusted caller'}),/operator access is not configured/)
+    })
+
+    await suite.test('invalid money, consent, leases and plan effort are rejected', async () => {
+      const [row]=await db`select id from assessment_cases limit 1`
+      await assert.rejects(db`update assessment_cases set cash_collected_cents=-1 where id=${row.id}`,{code:'23514'})
+      await assert.rejects(db`update assessment_jobs set state='running' where case_id=${row.id} and kind='collect'`,{code:'23514'})
+      assert.equal(repo.assessmentPlanSchema.safeParse({summary:'Plan',actions:[{title:'Fix',owner:'Owner',dueDay:5,successMeasure:'Measure',evidence:'Observation',tradeoff:'Constraint'}],assumptions:[]}).success,false)
+      assert.equal(repo.assessmentIntakeSchema.safeParse(intake({website:'not-a-domain'})).success,false)
+    })
+  } finally {
+    globalThis.fetch=originalFetch
+    if (closeApp) await closeApp()
+    await db.end()
+    const cleanup=postgres({host:socket,port:55439,database:'postgres',max:1})
+    try { await cleanup`drop database ${cleanup(databaseName)}` } finally { await cleanup.end() }
+  }
+})

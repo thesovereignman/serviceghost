@@ -36,7 +36,7 @@ export default function ClientDeskPage() {
           Spec: <code>brand/design_handoff/designs/Client Desk.dc.html</code>. Clients approve drafts and see
           Monday rhythm in their own GHL; this route is the future SG-branded shell.
         </p>
-        <Link className="sg-btn sg-btn-primary" href="/book">
+        <Link className="sg-btn sg-btn-primary" href="/book?intent=job-capture">
           Book Launch Call
         </Link>
       </section>

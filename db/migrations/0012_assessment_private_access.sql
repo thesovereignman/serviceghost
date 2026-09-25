@@ -1,0 +1,2 @@
+ALTER TABLE "assessment_cases" ADD COLUMN "preview_token_hash" text;--> statement-breakpoint
+ALTER TABLE "assessment_cases" ADD CONSTRAINT "assessment_cases_preview_token_hash_unique" UNIQUE("preview_token_hash");

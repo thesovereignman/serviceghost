@@ -8,9 +8,9 @@ export const PRICING_FAQS = [
     answer: `Job Capture Launch is a ${MONEY.jobCapture} install: a live lead-capture site in your GoHighLevel plus Ghost phone coverage and month 1. ${COPY.depositLine} Site target: ${OFFER.jobCapture.launchWindowBusinessHours} business hours after intake and access, or we work free until it is.`,
   },
   {
-    question: 'What does the free Job Leak Scorecard include?',
+    question: 'What does the free Business Leak Scorecard include?',
     answer:
-      'A scan of your website with named findings and a ranked fix list, back within a day. No call required. It is yours to keep whether or not you buy. On cold outreach we call it a Scorecard — not an SEO audit.',
+      'A private website snapshot with up to three supported observations and a website score out of 100 when all ten checks are available. Unknowns stay explicit. You can book a free Growth Assessment for a reviewed 30-day action plan, with no purchase required.',
   },
   {
     question: 'Do I own the GoHighLevel account?',
@@ -27,21 +27,12 @@ export const PRICING_FAQS = [
 ] as const
 
 export const ASSESSMENT_FAQS = [
-  {
-    question: 'What is a Job Leak Scorecard?',
-    answer:
-      'A free teardown of your site that names mobile capture gaps, missed-call paths, form friction, and estimate follow-up holes — with the highest-leverage fixes. Back within a day. Assessment is the explanatory name; Scorecard is the cold name. Never an SEO audit.',
-  },
-  {
-    question: 'Is this an SEO audit?',
-    answer:
-      'No. It is about jobs dying on the phone and on a site that does not convert, not rankings.',
-  },
-  {
-    question: 'What happens after I submit my site?',
-    answer:
-      'The scan runs, a person reads the results and cuts anything that is not true, and the report lands in your inbox within a day. Book a Launch Call only if you want the fix installed.',
-  },
+  { question: 'What does the free scorecard include?', answer: 'A private website snapshot with up to three supported observations, strengths, and the evidence behind them. When all ten checks are available, it includes a public website score out of 100. Higher is stronger.' },
+  { question: 'Does the score tell me how my whole business is performing?', answer: 'No. Public pages cannot tell us your revenue, lead quality, response times, or how your team works. The free Growth Assessment adds your answers before we recommend priorities.' },
+  { question: 'What if you cannot check part of my website?', answer: 'We show what we could establish and mark the rest as unknown. We withhold the total score when a check is missing. A blocked or inaccessible page is not proof that your business has a problem.' },
+  { question: 'What happens on the Growth Assessment?', answer: 'In a free 30-minute conversation, we review your goals, acquisition, sales follow-up, capacity, and repeat business. You receive a reviewed 30-day action plan with up to three priorities. There is no purchase required.' },
+  { question: 'Will you sell me a service?', answer: 'If we find an implementation project that fits, we can propose a separate paid Growth Installation with a defined scope, price, and acceptance criteria. You can also take the plan and act on it yourself.' },
+  { question: 'Will I receive follow-up emails?', answer: 'We email your requested scorecard and assessment logistics. Two optional booking reminders require a separate email confirmation. You can stop them at any time.' },
 ] as const
 
 export const HOW_IT_WORKS_FAQS = [

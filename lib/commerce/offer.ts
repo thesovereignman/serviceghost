@@ -24,8 +24,8 @@ export const OFFER = {
     billing: 'month-to-month' as const,
   },
   scorecard: {
-    publicName: 'Job Leak Scorecard',
-    explanatoryName: 'Job Leak Assessment',
+    publicName: 'Business Leak Scorecard',
+    explanatoryName: 'Growth Assessment',
     price: 0,
   },
   warmAssessment: {
@@ -37,10 +37,10 @@ export const OFFER = {
 export const CTA = {
   primary: {
     label: 'Book Launch Call',
-    href: '/book',
+    href: '/book?intent=job-capture',
   },
   secondary: {
-    label: 'Get Job Leak Scorecard',
+    label: 'Get Business Leak Scorecard',
     href: '/assessment',
   },
 } as const

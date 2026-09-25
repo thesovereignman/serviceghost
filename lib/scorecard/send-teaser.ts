@@ -9,44 +9,15 @@ function escapeHtml(s: string): string {
     .replaceAll('"', '&quot;')
 }
 
-/**
- * Send prospect teaser via Resend. Never throws — caller handles status.
- */
+/** Legacy runs are retained for history. All prospect delivery now requires the
+ * assessment outbox, consent and suppression checks, and SES tracking. */
 export async function sendScorecardTeaser(
-  lead: Lead,
-  teaserHtml: string,
-  overallScore: number
+  _lead: Lead,
+  _teaserHtml: string,
+  _overallScore: number
 ): Promise<{ ok: boolean; error?: string }> {
-  if (!env.RESEND_API_KEY) {
-    return { ok: false, error: 'RESEND_API_KEY unset' }
-  }
-
-  const domain = lead.websiteUrl?.replace(/^https?:\/\//, '').split('/')[0] ?? 'your site'
-  const subject = `Your Job Leak Scorecard — ${domain} (${overallScore}/100)`
-
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: env.RESEND_FROM,
-        to: [lead.email],
-        reply_to: env.LEAD_NOTIFY_EMAIL,
-        subject,
-        html: teaserHtml,
-      }),
-    })
-    if (!res.ok) {
-      const text = await res.text()
-      return { ok: false, error: `Resend ${res.status}: ${text}` }
-    }
-    return { ok: true }
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'send failed' }
-  }
+  void [_lead, _teaserHtml, _overallScore]
+  return { ok: false, error: 'Legacy prospect delivery disabled. Use the assessment workspace and SES outbox.' }
 }
 
 /**

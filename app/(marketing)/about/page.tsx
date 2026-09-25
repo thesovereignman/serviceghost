@@ -167,7 +167,7 @@ export default function AboutPage() {
             Get a Job Leak Scorecard
           </Link>{' '}
           or{' '}
-          <Link href="/book" style={{ color: 'var(--sg-ink)' }}>
+          <Link href="/book?intent=job-capture" style={{ color: 'var(--sg-ink)' }}>
             book a Launch Call
           </Link>
           .

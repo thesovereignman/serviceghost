@@ -1,0 +1,122 @@
+[
+  {
+    "page": "home",
+    "viewport": "desktop",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Before you spend more, find what needs fixing."
+    ],
+    "errors": []
+  },
+  {
+    "page": "assessment",
+    "viewport": "desktop",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Find the next thing worth fixing."
+    ],
+    "errors": []
+  },
+  {
+    "page": "book",
+    "viewport": "desktop",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Put your scorecard in context."
+    ],
+    "errors": []
+  },
+  {
+    "page": "invalid-result",
+    "viewport": "desktop",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "This private link is unavailable."
+    ],
+    "errors": []
+  },
+  {
+    "page": "confirm",
+    "viewport": "desktop",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Want a reminder to book?"
+    ],
+    "errors": []
+  },
+  {
+    "page": "team-offer",
+    "viewport": "desktop",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Growth Installation"
+    ],
+    "errors": []
+  },
+  {
+    "page": "home",
+    "viewport": "mobile",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Before you spend more, find what needs fixing."
+    ],
+    "errors": []
+  },
+  {
+    "page": "assessment",
+    "viewport": "mobile",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Find the next thing worth fixing."
+    ],
+    "errors": []
+  },
+  {
+    "page": "book",
+    "viewport": "mobile",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Put your scorecard in context."
+    ],
+    "errors": []
+  },
+  {
+    "page": "invalid-result",
+    "viewport": "mobile",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "This private link is unavailable."
+    ],
+    "errors": []
+  },
+  {
+    "page": "confirm",
+    "viewport": "mobile",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Want a reminder to book?"
+    ],
+    "errors": []
+  },
+  {
+    "page": "team-offer",
+    "viewport": "mobile",
+    "status": 200,
+    "horizontalOverflow": false,
+    "h1": [
+      "Growth Installation"
+    ],
+    "errors": []
+  }
+]

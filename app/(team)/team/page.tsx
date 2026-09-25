@@ -56,6 +56,8 @@ export default function TeamIndexPage() {
         in 72 hours — so missed calls become booked jobs while the owner stays on the tools.
       </div>
 
+      <p style={{ marginBottom: 28 }}><Link href="/team/growth-installation">Growth Installation · proposed pilot offer →</Link></p>
+
       <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {HANDOUTS.map((h) => (
           <li

@@ -71,6 +71,34 @@
       "when": 1789710779328,
       "tag": "0009_decision_evidence_snapshot",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1790320399079,
+      "tag": "0010_business_assessment",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1790321508738,
+      "tag": "0011_assessment_delivery_controls",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1790321900069,
+      "tag": "0012_assessment_private_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1790322007079,
+      "tag": "0013_assessment_attendance",
+      "breakpoints": true
     }
   ]
 }

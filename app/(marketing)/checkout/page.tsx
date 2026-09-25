@@ -72,7 +72,7 @@ export default function CheckoutPage() {
                 marginTop: 14,
               }}
             >
-              Prefer to talk first? <Link href="/book">Book a Launch Call</Link>.
+              Prefer to talk first? <Link href="/book?intent=job-capture">Book a Launch Call</Link>.
             </p>
           </div>
           <div style={{ padding: 34 }}>

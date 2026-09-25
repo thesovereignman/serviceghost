@@ -1,0 +1,92 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Restricted read-only Service Ghost agent identity. No password or access keys managed by this stack.",
+  "Resources": {
+    "AgentUser": {
+      "Type": "AWS::IAM::User",
+      "Properties": {
+        "UserName": "serviceghost-agent",
+        "ManagedPolicyArns": [
+          "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess",
+          "arn:aws:iam::aws:policy/IAMUserChangePassword"
+        ],
+        "Policies": [
+          {
+            "PolicyName": "ServiceGhostReadinessReadOnly",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "ReadServiceGhostEmailReadiness",
+                  "Effect": "Allow",
+                  "Action": [
+                    "ses:GetAccount",
+                    "ses:GetEmailIdentity",
+                    "ses:GetConfigurationSet",
+                    "ses:GetConfigurationSetEventDestinations",
+                    "ses:GetTenant",
+                    "ses:ListTenantResources",
+                    "ses:ListEmailIdentities",
+                    "ses:ListConfigurationSets",
+                    "ses:ListTenants"
+                  ],
+                  "Resource": "*",
+                  "Condition": {
+                    "StringEquals": {
+                      "aws:RequestedRegion": "us-west-2"
+                    }
+                  }
+                },
+                {
+                  "Sid": "ReadEventRouting",
+                  "Effect": "Allow",
+                  "Action": [
+                    "sns:GetTopicAttributes",
+                    "sns:ListSubscriptionsByTopic"
+                  ],
+                  "Resource": [
+                    "arn:aws:sns:us-west-2:195458690489:ses-bounces",
+                    "arn:aws:sns:us-west-2:195458690489:ses-complaints",
+                    "arn:aws:sns:us-west-2:195458690489:ses-deliveries"
+                  ]
+                },
+                {
+                  "Sid": "InspectAssessmentQueue",
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:GetQueueAttributes",
+                    "sqs:GetQueueUrl"
+                  ],
+                  "Resource": [
+                    "arn:aws:sqs:us-west-2:195458690489:sg-assessment-events",
+                    "arn:aws:sqs:us-west-2:195458690489:sg-assessment-events-dlq"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "serviceghost-assessment"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "agent-readiness-read-only"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "UserArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "AgentUser",
+          "Arn"
+        ]
+      }
+    }
+  }
+}

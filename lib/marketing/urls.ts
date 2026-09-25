@@ -37,3 +37,13 @@ export function launchCallEmbedUrl(base = LAUNCH_CALL_URL, extraQuery = ''): str
     return `${base}${join}embed=true${extraQuery ? `&${extraQuery}` : ''}`
   }
 }
+
+/** Enable only after the 30-minute sales calendar and its booking feed are verified. */
+export function getAssessmentCalendarUrl(): string | null {
+  if (process.env.ASSESSMENT_CALENDAR_VERIFIED !== 'true' || !process.env.ASSESSMENT_CALENDAR_URL) return null
+  try {
+    const url = new URL(process.env.ASSESSMENT_CALENDAR_URL)
+    if (url.protocol !== 'https:' || !['api.leadconnectorhq.com', 'link.serviceghost.ai'].includes(url.hostname) || url.username || url.password) return null
+    return url.toString()
+  } catch { return null }
+}

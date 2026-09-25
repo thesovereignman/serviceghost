@@ -1,9 +1,11 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { useActionState, useEffect, useRef, useState } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
+import { IntakeVerification } from '@/components/assessment/intake-verification'
 import { GhostMark } from '@/components/marketing/ghost-mark'
-import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
+import { captureEvent } from '@/lib/analytics/posthog'
 import { ATTRIBUTION_FIELDS, type Attribution } from '@/lib/analytics/attribution'
 import { persistClientAttribution } from '@/lib/analytics/attribution-client'
 import { FUNNEL_EVENTS } from '@/lib/analytics/funnel'
@@ -17,7 +19,10 @@ export function AssessmentForm({
   surface?: 'page' | 'landing'
 }) {
   const [state, action, pending] = useActionState(submitAssessment, initial)
+  const [fields, setFields] = useState({ website: '', name: '', email: '' })
+  const [reminderRequested, setReminderRequested] = useState(false)
   const started = useRef(false)
+  const requestKey = useRef<string | null>(null)
 
   function currentAttrs(): Attribution {
     return persistClientAttribution({
@@ -30,10 +35,8 @@ export function AssessmentForm({
     const attrs = persistClientAttribution({
       scorecard_variant: surface === 'landing' ? 'homepage-wedge' : 'assessment-page',
     })
-    identifyEmail(state.email, { website: state.website })
     captureEvent(FUNNEL_EVENTS.scorecard_submitted, {
       surface,
-      website: state.website,
       trade: attrs.trade,
       geo: attrs.geo,
       problem: attrs.problem,
@@ -41,7 +44,7 @@ export function AssessmentForm({
       campaign: attrs.latest_touch_campaign || attrs.first_touch_campaign,
       lead_source: attrs.latest_touch_source || attrs.first_touch_source,
       scorecard_variant: attrs.scorecard_variant,
-      offer: 'job-leak-scorecard',
+      offer: 'business-leak-scorecard',
       price: 0,
     })
   }, [state, surface])
@@ -61,6 +64,9 @@ export function AssessmentForm({
 
   function fillAttribution(form: HTMLFormElement) {
     const attrs = currentAttrs()
+    requestKey.current ??= crypto.randomUUID()
+    const keyInput = form.elements.namedItem('requestKey')
+    if (keyInput instanceof HTMLInputElement) keyInput.value = requestKey.current
     for (const name of ATTRIBUTION_FIELDS) {
       const input = form.elements.namedItem(name)
       if (input instanceof HTMLInputElement) input.value = attrs[name] ?? ''
@@ -68,72 +74,14 @@ export function AssessmentForm({
   }
 
   if (state?.status === 'success') {
-    if (surface === 'landing') {
-      return (
-        <div style={{ textAlign: 'center', padding: '14px 0' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
-            <GhostMark size={28} />
-          </div>
-          <div
-            style={{
-              fontFamily: 'var(--sg-font-serif)',
-              fontSize: 28,
-              lineHeight: 1.12,
-              marginBottom: 8,
-            }}
-          >
-            The ghost is on it.
-          </div>
-          <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
-            Your scan lands within a day, sent to {state.email}.
-          </p>
-        </div>
-      )
-    }
-
-    return (
-      <div
-        style={{
-          border: '1.5px solid var(--sg-ink)',
-          background: 'var(--sg-paper)',
-          padding: '34px 30px',
-        }}
-      >
-        <div
-          className="sg-eyebrow"
-          style={{ color: 'var(--sg-madder)', marginBottom: 16, letterSpacing: '0.1em' }}
-        >
-          Scan queued
-        </div>
-        <div
-          style={{
-            fontFamily: 'var(--sg-font-serif)',
-            fontSize: 30,
-            lineHeight: 1.12,
-            letterSpacing: '-0.01em',
-            marginBottom: 14,
-          }}
-        >
-          The ghost is reading {state.website} now.
-        </div>
-        <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 20px' }}>
-          A person reads it before it leaves. The report lands at{' '}
-          <strong style={{ fontWeight: 500, color: 'var(--sg-ink)' }}>{state.email}</strong> within a day.
-        </p>
-        <div
-          style={{
-            borderTop: '1px solid var(--sg-rule)',
-            paddingTop: 16,
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 11,
-            lineHeight: 1.7,
-            color: 'var(--sg-muted)',
-          }}
-        >
-          Nothing else to do. We don&apos;t call.
-        </div>
-      </div>
-    )
+    return <div role="status" style={{ border: '1.5px solid var(--sg-ink)', background: 'var(--sg-paper)', padding: 30 }}>
+      <GhostMark size={28} />
+      <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', margin: '20px 0 14px' }}>Request received</div>
+      <h2 style={{ fontSize: 30, lineHeight: 1.12, margin: '0 0 16px' }}>Your scorecard is in progress.</h2>
+      <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--sg-muted)' }}>We will email your private result when it is ready. If a check needs more evidence, we will make that clear.</p>
+      {state.resultUrl && <Link href={state.resultUrl} prefetch={false} className="sg-btn sg-btn-primary" style={{ marginTop: 16, padding: '14px 20px', minHeight: 44 }}>View my scorecard status →</Link>}
+      <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--sg-muted)', marginTop: 20 }}>Requested booking reminders? Check your inbox for a separate confirmation. No reminders start until you confirm.</p>
+    </div>
   }
 
   const fe = state?.status === 'error' ? state.fieldErrors : undefined
@@ -159,6 +107,7 @@ export function AssessmentForm({
         noValidate
         onSubmit={(e) => fillAttribution(e.currentTarget)}
       >
+        <input type="hidden" name="requestKey" defaultValue="" />
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden style={{ display: 'none' }} />
         {ATTRIBUTION_FIELDS.map((name) => (
           <input key={name} type="hidden" name={name} defaultValue="" />
@@ -166,7 +115,9 @@ export function AssessmentForm({
         <Field
           label="Website"
           name="website"
-          placeholder="marinosplumbing.com"
+          value={fields.website}
+          onChange={(value) => setFields((current) => ({ ...current, website: value }))}
+          placeholder="yourbusiness.com"
           inputMode="url"
           autoComplete="url"
           mono
@@ -176,7 +127,9 @@ export function AssessmentForm({
         <Field
           label="Your name"
           name="name"
-          placeholder="Mike Rivera"
+          value={fields.name}
+          onChange={(value) => setFields((current) => ({ ...current, name: value }))}
+          placeholder="Your name"
           autoComplete="name"
           error={fe?.name?.[0]}
           onFocus={onStarted}
@@ -184,15 +137,22 @@ export function AssessmentForm({
         <Field
           label="Where to send it"
           name="email"
+          value={fields.email}
+          onChange={(value) => setFields((current) => ({ ...current, email: value }))}
           type="email"
-          placeholder="marlene@bayridgehvac.com"
+          placeholder="you@yourbusiness.com"
           autoComplete="email"
           mono
           error={fe?.email?.[0]}
           last
           onFocus={onStarted}
         />
-        {state?.status === 'error' && !fe ? (
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: 12, margin: '0 0 22px', fontSize: 13.5, lineHeight: 1.6 }}>
+          <input type="checkbox" name="reminderConsent" value="true" checked={reminderRequested} onChange={(event) => setReminderRequested(event.target.checked)} style={{ marginTop: 5, accentColor: 'var(--sg-madder)' }} />
+          <span>Optional: send me up to two reminders to book my free Growth Assessment. I will confirm by email first, and can stop at any time.</span>
+        </label>
+        <IntakeVerification resetAfterError={state?.status === 'error' ? state : null} />
+        {state?.status === 'error' ? (
           <p role="alert" style={{ fontSize: 13.5, color: 'var(--sg-danger)', margin: '0 0 12px' }}>
             {state.error}
           </p>
@@ -203,7 +163,7 @@ export function AssessmentForm({
           className="sg-btn sg-btn-primary"
           style={{ width: '100%', padding: 17, marginTop: 6 }}
         >
-          {pending ? 'Reading your site…' : 'Send me the Scorecard'}
+          {pending ? 'Saving your request…' : 'Get my free scorecard'}
         </button>
       </form>
       <div
@@ -215,9 +175,7 @@ export function AssessmentForm({
           marginTop: 16,
         }}
       >
-        {surface === 'landing'
-          ? "We don't spam you. One report, then silence unless you reply — or book a Launch Call when you want the fix installed."
-          : "We don't call. We don't sell your address. One report, then silence unless you reply."}
+        By requesting the scorecard, you ask Service Ghost to email your results and assessment logistics. We do not sell your address. <Link href="/privacy">Privacy policy</Link>.
       </div>
     </>
   )
@@ -234,6 +192,8 @@ function Field({
   error,
   last,
   onFocus,
+  value,
+  onChange,
 }: {
   label: string
   name: string
@@ -245,6 +205,8 @@ function Field({
   error?: string
   last?: boolean
   onFocus?: () => void
+  value: string
+  onChange: (value: string) => void
 }) {
   return (
     <label style={{ display: 'block', marginBottom: last ? 24 : 18 }}>
@@ -269,10 +231,17 @@ function Field({
         inputMode={inputMode}
         className={mono ? 'sg-input' : 'sg-input sg-input-name'}
         required
+        maxLength={name === 'website' ? 253 : name === 'email' ? 200 : 120}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${name}-error` : undefined}
         onFocus={onFocus}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
       />
       {error ? (
         <div
+          id={`${name}-error`}
+          role="alert"
           style={{
             fontFamily: 'var(--sg-font-mono)',
             fontSize: 11.5,

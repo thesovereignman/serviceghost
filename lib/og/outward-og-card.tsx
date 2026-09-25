@@ -9,7 +9,7 @@ import { ImageResponse } from "next/og";
 export const ogSize = { width: 1200, height: 630 } as const;
 
 export const ogAlt =
-  "Where are your jobs leaking? Free Job Leak Assessment — serviceghost.ai";
+  "Find what needs fixing. Free Business Leak Scorecard — serviceghost.ai";
 
 export const ogContentType = "image/png";
 
@@ -135,7 +135,7 @@ export async function renderOutwardOgCard() {
                 maxWidth: 960,
               }}
             >
-              Where are your jobs leaking?
+              Find what needs fixing.
             </div>
             <div
               style={{
@@ -147,7 +147,7 @@ export async function renderOutwardOgCard() {
                 maxWidth: 840,
               }}
             >
-              A free assessment of your online presence, back within a day.
+              Start with your website. Leave with a clear next step.
             </div>
           </div>
 
@@ -171,7 +171,7 @@ export async function renderOutwardOgCard() {
                 color: MUTED,
               }}
             >
-              Job Leak Assessment
+              Business Leak Scorecard
             </div>
             <div
               style={{

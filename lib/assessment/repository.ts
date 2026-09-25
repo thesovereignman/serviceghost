@@ -1,0 +1,428 @@
+import 'server-only'
+import { randomUUID } from 'node:crypto'
+import { and, desc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
+import { z } from 'zod'
+import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox, assessmentPlans, leads } from '@/db/schema'
+import { platformDb } from '@/lib/platform/database'
+import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
+import { assessmentLinks, assessmentToken, tokenHash, withAssessmentOperator } from './access'
+import type { WebsiteAssessment } from './types'
+
+type Transaction = Parameters<Parameters<ReturnType<typeof platformDb>['transaction']>[0]>[0]
+const time = sql`now()`
+const stages = ['requested', 'teaser_ready', 'booked', 'attended', 'qualified', 'assessment_complete', 'plan_released', 'proposal', 'won', 'delivered', 'retained', 'lost', 'not_fit'] as const
+
+export const assessmentIntakeSchema = z.object({
+  requestKey: z.string().uuid(),
+  website: z.string().trim().min(3).max(300).transform((value, context) => {
+    let url: URL
+    try { url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`) } catch {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: 'Enter a public business website' }); return z.NEVER
+    }
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port ||
+      !/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i.test(url.hostname) || url.hostname.includes('..')) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: 'Enter a public business website' }); return z.NEVER
+    }
+    return `${url.protocol}//${url.hostname.toLowerCase()}`
+  }),
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(200).transform((value) => value.toLowerCase()),
+  businessName: z.string().trim().max(200).optional(),
+  reminderConsent: z.boolean().default(false),
+  attribution: z.record(z.string().max(500)).optional(),
+})
+
+export async function createAssessment(input: unknown) {
+  const data = assessmentIntakeSchema.parse(input)
+  const domain = new URL(data.website).hostname.replace(/^www\./, '')
+  const id = randomUUID()
+  const resultTokenHash = tokenHash(assessmentToken(id, 'result'))!
+  const previewTokenHash = tokenHash(assessmentToken(id, 'preview'))!
+  const consentTokenHash = tokenHash(assessmentToken(id, 'consent'))!
+  const unsubscribeTokenHash = tokenHash(assessmentToken(id, 'unsubscribe'))!
+  const row = await platformDb().transaction(async (tx) => {
+    // The global lock makes all domain/recipient/global budget checks atomic.
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('assessment-intake-v1', 0))`)
+    const [existing] = await tx.select().from(assessmentCases).where(eq(assessmentCases.requestKey, data.requestKey)).limit(1)
+    if (existing) {
+      if (existing.email !== data.email || existing.websiteUrl !== data.website) throw new Error('Request already used')
+      return existing
+    }
+    const [duplicate] = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(
+      eq(assessmentCases.email, data.email), sql`regexp_replace(${assessmentCases.websiteUrl}, '^https?://(www[.])?', '') = ${domain}`,
+      sql`${assessmentCases.createdAt} > now() - interval '1 day'`)).limit(1)
+    // Never disclose an earlier private token based solely on public email/domain knowledge.
+    if (duplicate) throw new Error('Please use the private result link already issued for this website')
+    const [{ total }] = await tx.select({ total: sql<number>`count(*)::integer` }).from(assessmentCases)
+      .where(sql`${assessmentCases.createdAt} > now() - interval '1 day'`)
+    const [{ domainTotal }] = await tx.select({ domainTotal: sql<number>`count(*)::integer` }).from(assessmentCases)
+      .where(and(sql`regexp_replace(${assessmentCases.websiteUrl}, '^https?://(www[.])?', '') = ${domain}`, sql`${assessmentCases.createdAt} > now() - interval '1 day'`))
+    if (total >= 100 || domainTotal >= 5) throw new Error('Please use your existing result or try again tomorrow')
+    const [{ count }] = await tx.select({ count: sql<number>`count(*)::integer` }).from(assessmentCases)
+      .where(and(eq(assessmentCases.email, data.email), sql`${assessmentCases.createdAt} > now() - interval '1 day'`))
+    if (count >= 3) throw new Error('Please use your existing result or try again tomorrow')
+    const [lead] = await tx.insert(leads).values({ name: data.name, email: data.email, websiteUrl: data.website,
+      businessName: data.businessName || null, source: 'business-assessment', notes: 'Business Leak Scorecard request' }).returning({ id: leads.id })
+    const [created] = await tx.insert(assessmentCases).values({ id, requestKey: data.requestKey, leadId: lead.id,
+      email: data.email, name: data.name, businessName: data.businessName || null, websiteUrl: data.website,
+      resultTokenHash, previewTokenHash, consentTokenHash, unsubscribeTokenHash, tokenExpiresAt: sql`now() + interval '90 days'`,
+      reminderRequested: data.reminderConsent, attribution: data.attribution }).returning()
+    await tx.insert(assessmentJobs).values([{ caseId: id }, { caseId: id, kind: 'crm' }])
+    await tx.insert(assessmentEvents).values({ caseId: id, provider: 'app', providerEventId: `intake:${data.requestKey}`,
+      type: 'requested', occurredAt: time, details: { reminderRequested: data.reminderConsent, consentVersion: created.consentVersion } })
+    return created
+  })
+  return { id: row.id, email: row.email, website: row.websiteUrl, resultUrl: assessmentLinks(row.id).previewUrl }
+}
+
+export async function getAssessmentByToken(token: string) {
+  const hash = tokenHash(token)
+  if (!hash) return null
+  const [row] = await platformDb().select().from(assessmentCases).where(and(or(eq(assessmentCases.resultTokenHash, hash), eq(assessmentCases.previewTokenHash, hash)),
+    sql`${assessmentCases.tokenExpiresAt} > now()`)).limit(1)
+  if (!row) return null
+  const ownerAccess = row.resultTokenHash === hash
+  const [plan] = await platformDb().select().from(assessmentPlans).where(and(eq(assessmentPlans.caseId, row.id),
+    isNotNull(assessmentPlans.releasedAt))).orderBy(desc(assessmentPlans.version)).limit(1)
+  // Deliberately return neither evidence, contact email, token hashes nor unreleased plans.
+  return { id: row.id, ownerAccess, websiteUrl: row.websiteUrl, businessName: row.businessName, status: row.status,
+    publicResult: row.status === 'ready' ? row.publicResult as WebsiteAssessment | null : null,
+    questionnaire: ownerAccess ? row.questionnaire : null, actionPlan: ownerAccess ? plan?.content ?? null : null, releasedAt: ownerAccess ? plan?.releasedAt ?? null : null,
+    calendarUrl: getAssessmentCalendarUrl(), reminderConsent: ownerAccess && Boolean(row.reminderConfirmedAt && !row.suppressedAt),
+    reminderRequested: ownerAccess && row.reminderRequested, bookedAt: ownerAccess ? row.bookedAt : null, stage: ownerAccess ? row.stage : row.status === 'ready' ? 'teaser_ready' : 'requested' }
+}
+
+export const questionnaireSchema = z.object({
+  priority: z.string().trim().min(1).max(2000), inquirySource: z.string().trim().max(2000),
+  inquiryVolume: z.string().trim().max(2000), responseProcess: z.string().trim().max(2000),
+  constraint: z.string().trim().max(2000), decisionMaker: z.string().trim().max(2000),
+}).strict()
+
+export async function saveAssessmentQuestionnaire(token: string, answers: unknown) {
+  const parsed = questionnaireSchema.parse(answers)
+  const hash = tokenHash(token)
+  if (!hash) throw new Error('Link unavailable')
+  return platformDb().transaction(async (tx) => {
+    const [row] = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(eq(assessmentCases.resultTokenHash, hash),
+      sql`${assessmentCases.tokenExpiresAt} > now()`)).for('update').limit(1)
+    if (!row) throw new Error('Link unavailable')
+    await tx.update(assessmentCases).set({ questionnaire: parsed, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'app', providerEventId: randomUUID(),
+      type: 'questionnaire_saved', occurredAt: time, details: {} })
+  })
+}
+
+export async function confirmAssessmentReminders(token: string) {
+  const hash = tokenHash(token)
+  if (!hash) throw new Error('Link unavailable')
+  return platformDb().transaction(async (tx) => {
+    const [row] = await tx.select().from(assessmentCases).where(and(eq(assessmentCases.consentTokenHash, hash),
+      sql`${assessmentCases.tokenExpiresAt} > now()`)).for('update').limit(1)
+    if (!row || !row.reminderRequested) throw new Error('Link unavailable')
+    if (row.suppressedAt || row.bookedAt || row.repliedAt || row.reminderStoppedAt) return { confirmed: false }
+    if (!row.reminderConfirmedAt) {
+      await tx.update(assessmentCases).set({ reminderConfirmedAt: time, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+      await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'app', providerEventId: `consent:${row.id}`,
+        type: 'reminders_confirmed', occurredAt: time, details: { consentVersion: row.consentVersion } }).onConflictDoNothing()
+    }
+    await scheduleReminders(tx, row.id)
+    return { confirmed: true }
+  })
+}
+
+export async function unsubscribeAssessment(token: string) {
+  const hash = tokenHash(token)
+  if (!hash) throw new Error('Link unavailable')
+  return platformDb().transaction(async (tx) => {
+    const [lookup] = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(eq(assessmentCases.unsubscribeTokenHash, hash)).limit(1)
+    if (!lookup) throw new Error('Link unavailable')
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + lookup.email}, 0))`)
+    const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.unsubscribeTokenHash, hash)).for('update').limit(1)
+    if (!row) throw new Error('Link unavailable')
+    await suppressCase(tx, row.id, 'unsubscribe')
+    await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'app', providerEventId: `unsubscribe:${row.id}`,
+      type: 'unsubscribe', occurredAt: time, details: {} }).onConflictDoNothing()
+  })
+}
+
+export async function scheduleReminders(tx: Transaction, caseId: string) {
+  const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, caseId)).limit(1)
+  if (!row?.reminderConfirmedAt || !row.teaserAcceptedAt || row.suppressedAt || row.bookedAt || row.repliedAt || row.reminderStoppedAt) return
+  for (const [kind, days] of [['reminder_2', 2], ['reminder_5', 5]] as const) {
+    // Missed deadlines are not caught up in a burst after late confirmation.
+    await tx.execute(sql`insert into assessment_outbox (case_id, kind, available_at)
+      select ${caseId}::uuid, ${kind}, teaser_accepted_at + make_interval(days => ${days}) from assessment_cases
+      where id = ${caseId}::uuid and teaser_accepted_at + make_interval(days => ${days}) > now()
+      on conflict (case_id, kind) do nothing`)
+  }
+}
+
+async function suppressCase(tx: Transaction, caseId: string, reason: string) {
+  const [row] = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(eq(assessmentCases.id, caseId)).limit(1)
+  await tx.update(assessmentCases).set({ suppressedAt: time, suppressionReason: reason, updatedAt: time }).where(eq(assessmentCases.email, row.email))
+  await tx.update(assessmentOutbox).set({ state: 'cancelled', leaseToken: null, leaseExpiresAt: null, errorCode: reason })
+    .where(and(inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))), eq(assessmentOutbox.state, 'queued')))
+}
+
+export type VerifiedAssessmentEvent = {
+  provider: 'ghl' | 'ses' | 'reply'; eventId: string;
+  type: 'booking' | 'booking_cancelled' | 'reply' | 'unsubscribe' | 'bounce' | 'complaint' | 'delivery';
+  occurredAt: string; locationId?: string; calendarId?: string; contactId?: string;
+  caseId?: string; outboxId?: string; messageId?: string; appointmentId?: string; metadata?: Record<string, unknown>;
+}
+
+/** Internal boundary: ONLY a provider signature-verified adapter may invoke this function. */
+export async function consumeVerifiedAssessmentEvent(event: VerifiedAssessmentEvent) {
+  if (!event.eventId || !Number.isFinite(Date.parse(event.occurredAt))) throw new Error('Invalid event')
+  return platformDb().transaction(async (tx) => {
+    let [log] = await tx.insert(assessmentEvents).values({ provider: event.provider, providerEventId: event.eventId,
+      type: event.type, occurredAt: new Date(event.occurredAt), status: 'review', details: {
+        ...(event.metadata ?? {}), messageId: event.messageId, locationId: event.locationId, contactId: event.contactId,
+        calendarId: event.calendarId, appointmentId: event.appointmentId, outboxId: event.outboxId, caseId: event.caseId,
+      } }).onConflictDoNothing().returning({ id: assessmentEvents.id, status: assessmentEvents.status })
+    if (!log) {
+      [log] = await tx.select({ id: assessmentEvents.id, status: assessmentEvents.status }).from(assessmentEvents)
+        .where(and(eq(assessmentEvents.provider, event.provider), eq(assessmentEvents.providerEventId, event.eventId))).limit(1)
+      if (!log || log.status !== 'review') return { status: 'duplicate' as const }
+      // Retry correlation only. Unresolved verified events must not be silently
+      // acknowledged by the queue merely because their ID was seen previously.
+    }
+    let matches: { id: string }[] = []
+    if (event.provider === 'ghl') {
+      if (event.locationId && event.contactId && event.locationId === process.env.SG_ASSESSMENT_GHL_LOCATION_ID &&
+        (!event.type.startsWith('booking') || (event.calendarId && event.calendarId === process.env.SG_ASSESSMENT_GHL_CALENDAR_ID))) {
+        matches = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(
+          eq(assessmentCases.ghlLocationId, event.locationId), eq(assessmentCases.ghlContactId, event.contactId),
+          ...(event.caseId ? [eq(assessmentCases.id, event.caseId)] : [])))
+      }
+    } else if (event.provider === 'ses' && event.outboxId && event.messageId) {
+      matches = await tx.select({ id: assessmentOutbox.caseId }).from(assessmentOutbox)
+        .where(and(eq(assessmentOutbox.id, event.outboxId), ...(event.caseId ? [eq(assessmentOutbox.caseId, event.caseId)] : [])))
+    } else if (event.messageId) {
+      matches = await tx.select({ id: assessmentOutbox.caseId }).from(assessmentOutbox)
+        .where(and(eq(assessmentOutbox.providerMessageId, event.messageId), ...(event.caseId ? [eq(assessmentOutbox.caseId, event.caseId)] : [])))
+    } else if (event.provider === 'reply' && event.caseId) {
+      // The reply adapter verifies the signed recipient token before supplying a case ID.
+      matches = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.id, event.caseId))
+    }
+    if (matches.length !== 1) {
+      // Attribution can be ambiguous without making another reminder appropriate.
+      // A verified GHL appointment stops reminders for all already mapped recipients.
+      if (matches.length > 1 && event.provider === 'ghl' && event.type.startsWith('booking')) {
+        const recipients = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(and(
+          inArray(assessmentCases.id, matches.map((match) => match.id)), sql`${assessmentCases.createdAt} <= ${event.occurredAt}::timestamptz`))
+        for (const email of [...new Set(recipients.map((r) => r.email))].sort()) {
+          await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + email}, 0))`)
+          await tx.update(assessmentCases).set({ reminderStoppedAt: time, updatedAt: time }).where(eq(assessmentCases.email, email))
+          await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'ambiguous_booking' }).where(and(
+            inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, email))),
+            eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent','reminder_2','reminder_5'])))
+        }
+      }
+      return { status: 'review' as const }
+    }
+    const caseId = matches[0].id
+    const [lookup] = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(eq(assessmentCases.id, caseId)).limit(1)
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + lookup.email}, 0))`)
+    const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, caseId)).for('update').limit(1)
+    const [latestEvent] = await tx.select({ status: assessmentEvents.status }).from(assessmentEvents).where(eq(assessmentEvents.id, log.id)).limit(1)
+    if (latestEvent.status !== 'review') return { status: 'duplicate' as const }
+    if (new Date(event.occurredAt) < row.createdAt) {
+      await tx.update(assessmentEvents).set({ caseId, status: 'ignored' }).where(eq(assessmentEvents.id, log.id))
+      return { status: 'ignored' as const }
+    }
+    if (event.provider === 'ses' && event.outboxId && event.messageId) {
+      const [intent] = await tx.select().from(assessmentOutbox).where(eq(assessmentOutbox.id, event.outboxId)).for('update').limit(1)
+      if (intent.providerMessageId && intent.providerMessageId !== event.messageId) return { status: 'review' as const }
+      if (!intent.providerMessageId) await tx.update(assessmentOutbox).set({ providerMessageId: event.messageId }).where(eq(assessmentOutbox.id, intent.id))
+    }
+    if (event.type === 'booking') {
+      await tx.update(assessmentCases).set({ bookedAt: new Date(event.occurredAt), appointmentId: event.appointmentId,
+        stage: inArrayStageAfterBooking(row.stage) ? row.stage : 'booked', updatedAt: time }).where(eq(assessmentCases.id, caseId))
+    } else if (event.type === 'reply') {
+      await tx.update(assessmentCases).set({ repliedAt: new Date(event.occurredAt), updatedAt: time }).where(eq(assessmentCases.id, caseId))
+    } else if (['unsubscribe', 'bounce', 'complaint'].includes(event.type)) {
+      await suppressCase(tx, caseId, event.type)
+    } else if (event.type === 'delivery' && event.messageId) {
+      const [delivered] = await tx.update(assessmentOutbox).set({ deliveredAt: new Date(event.occurredAt), state: 'delivered',
+        acceptedAt: sql`coalesce(${assessmentOutbox.acceptedAt}, ${event.occurredAt}::timestamptz)`, leaseToken: null, leaseExpiresAt: null })
+        .where(and(eq(assessmentOutbox.providerMessageId, event.messageId), inArray(assessmentOutbox.state, ['sending','accepted', 'uncertain', 'delivered']))).returning()
+      if (delivered?.kind === 'teaser' && !row.teaserAcceptedAt) {
+        await tx.update(assessmentCases).set({ teaserAcceptedAt: new Date(event.occurredAt), updatedAt: time }).where(eq(assessmentCases.id, caseId))
+        await scheduleReminders(tx, caseId)
+      }
+      if (delivered) await tx.update(assessmentEvents).set({ status: 'processed' }).where(and(eq(assessmentEvents.caseId, caseId),
+        eq(assessmentEvents.provider, 'worker'), eq(assessmentEvents.status, 'review'),
+        sql`${assessmentEvents.details}->>'outboxId' = ${delivered.id}`))
+    }
+    if (event.type === 'booking' || event.type === 'reply' || event.type === 'booking_cancelled') {
+      await tx.update(assessmentCases).set({ reminderStoppedAt: time, updatedAt: time }).where(eq(assessmentCases.email, row.email))
+      await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: event.type })
+        .where(and(inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))), eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['reminder_2', 'reminder_5', 'consent'])))
+    }
+    await tx.update(assessmentEvents).set({ caseId, status: 'processed' }).where(eq(assessmentEvents.id, log.id))
+    return { status: 'processed' as const, caseId }
+  })
+}
+
+function inArrayStageAfterBooking(stage: string) {
+  return ['attended','qualified','assessment_complete','plan_released','proposal','won','delivered','retained','lost','not_fit'].includes(stage)
+}
+
+export async function listOperatorAssessments() {
+  return withAssessmentOperator(async (tx) => tx.select().from(assessmentCases).orderBy(desc(assessmentCases.createdAt)).limit(200))
+}
+
+export async function listOperatorAssessmentEventReviews() {
+  return withAssessmentOperator(async (tx) => tx.select().from(assessmentEvents).where(eq(assessmentEvents.status, 'review')).orderBy(desc(assessmentEvents.receivedAt)).limit(100))
+}
+
+/** Called only after durable CRM matching, under the recipient/case lock. */
+export async function resolvePendingAssessmentBookings(tx: Transaction, caseId: string) {
+  const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, caseId)).limit(1)
+  if (!row?.ghlContactId || row.ghlLocationId !== process.env.SG_ASSESSMENT_GHL_LOCATION_ID) return 0
+  const matches = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(eq(assessmentCases.ghlContactId, row.ghlContactId), eq(assessmentCases.ghlLocationId, row.ghlLocationId)))
+  const pending = await tx.select().from(assessmentEvents).where(and(eq(assessmentEvents.provider, 'ghl'), eq(assessmentEvents.status, 'review'),
+    sql`${assessmentEvents.details}->>'contactId' = ${row.ghlContactId}`, sql`${assessmentEvents.details}->>'locationId' = ${row.ghlLocationId}`)).for('update')
+  let resolved = 0
+  for (const event of pending) {
+    if (!['booking','booking_cancelled'].includes(event.type) || event.details.calendarId !== process.env.SG_ASSESSMENT_GHL_CALENDAR_ID || (event.details.caseId && event.details.caseId !== row.id)) continue
+    if (event.occurredAt < row.createdAt) {
+      await tx.update(assessmentEvents).set({ caseId, status: 'ignored' }).where(eq(assessmentEvents.id, event.id))
+      continue
+    }
+    if (matches.length !== 1) {
+      await tx.update(assessmentCases).set({ reminderStoppedAt: time, updatedAt: time }).where(eq(assessmentCases.email, row.email))
+      await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'ambiguous_booking' }).where(and(
+        inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))),
+        eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent','reminder_2','reminder_5'])))
+      continue
+    }
+    if (event.type === 'booking') await tx.update(assessmentCases).set({ bookedAt: event.occurredAt,
+      appointmentId: typeof event.details.appointmentId === 'string' ? event.details.appointmentId : null,
+      stage: inArrayStageAfterBooking(row.stage) ? row.stage : 'booked', updatedAt: time }).where(eq(assessmentCases.id, caseId))
+    await tx.update(assessmentCases).set({ reminderStoppedAt: time, updatedAt: time }).where(eq(assessmentCases.email, row.email))
+    await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: event.type }).where(and(
+      inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))),
+      eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent','reminder_2','reminder_5'])))
+    await tx.update(assessmentEvents).set({ caseId, status: 'processed' }).where(eq(assessmentEvents.id, event.id))
+    resolved++
+  }
+  return resolved
+}
+
+export async function getOperatorAssessment(id: string) {
+  z.string().uuid().parse(id)
+  return withAssessmentOperator(async (tx) => {
+    const [assessment] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, id)).limit(1)
+    if (!assessment) return null
+    const events = await tx.select().from(assessmentEvents).where(eq(assessmentEvents.caseId, id)).orderBy(desc(assessmentEvents.receivedAt)).limit(100)
+    const jobs = await tx.select().from(assessmentJobs).where(eq(assessmentJobs.caseId, id))
+    const outbox = await tx.select().from(assessmentOutbox).where(eq(assessmentOutbox.caseId, id))
+    const plans = await tx.select().from(assessmentPlans).where(eq(assessmentPlans.caseId, id)).orderBy(desc(assessmentPlans.version))
+    return { case: assessment, events, jobs, outbox, plans }
+  })
+}
+
+export const assessmentPlanSchema = z.object({
+  summary: z.string().trim().min(1).max(3000),
+  actions: z.array(z.object({ title: z.string().trim().min(1).max(300), owner: z.string().trim().min(1).max(200),
+    effortEstimate: z.string().trim().min(1).max(500),
+    dueDay: z.number().int().min(1).max(30), successMeasure: z.string().trim().min(1).max(1000),
+    evidence: z.string().trim().min(1).max(2000), tradeoff: z.string().trim().min(1).max(1000) }).strict()).min(1).max(3),
+  assumptions: z.array(z.string().trim().max(500)).max(10),
+}).strict()
+export type AssessmentPlan = z.infer<typeof assessmentPlanSchema>
+
+export async function operatorAssessmentAction(input: unknown) {
+  const data = z.object({ caseId: z.string().uuid(), action: z.enum(['stage','record_time','record_economics','save_plan','release_plan','hold','approve_result','link_contact','save_questionnaire','resolve_events','retry_collection','suppress']),
+    stage: z.enum(stages).optional(), minutes: z.number().int().min(1).max(480).optional(),
+    costCents: z.number().int().min(0).max(2147483647).optional(), cashCollectedCents: z.number().int().min(0).max(2147483647).optional(),
+    fulfillmentCostCents: z.number().int().min(0).max(2147483647).optional(), acquisitionCostCents: z.number().int().min(0).max(2147483647).optional(),
+    plan: assessmentPlanSchema.optional(), expectedVersion: z.number().int().positive().optional(), note: z.string().trim().max(2000).optional(),
+    contactId: z.string().min(1).max(200).optional(), locationId: z.string().min(1).max(200).optional(), answers: questionnaireSchema.optional(),
+  }).strict().parse(input)
+  return withAssessmentOperator(async (tx, actor) => {
+    const [lookup] = await tx.select({ email: assessmentCases.email }).from(assessmentCases).where(eq(assessmentCases.id, data.caseId)).limit(1)
+    if (!lookup) throw new Error('Assessment unavailable')
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + lookup.email}, 0))`)
+    const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, data.caseId)).for('update').limit(1)
+    if (!row) throw new Error('Assessment unavailable')
+    if (data.action === 'save_questionnaire') {
+      if (!data.answers) throw new Error('Owner answers required')
+      await tx.update(assessmentCases).set({ questionnaire: data.answers, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    } else if (data.action === 'stage') {
+      if (!data.stage || data.stage === 'plan_released') throw new Error('Use the reviewed plan release action')
+      if (!data.note) throw new Error('Stage evidence note required')
+      if (data.stage === 'won' && row.cashCollectedCents === 0) throw new Error('Record actual cash collected before marking paid')
+      if (['delivered','retained'].includes(data.stage) && !row.paidAt) throw new Error('Record paid work before delivery or retention')
+      await tx.update(assessmentCases).set({ stage: data.stage,
+        ...(data.stage === 'booked' && !row.bookedAt ? { bookedAt: time } : {}),
+        ...(['attended','assessment_complete'].includes(data.stage) && !row.attendedAt ? { attendedAt: time } : {}),
+        ...(data.stage === 'proposal' && !row.proposalAt ? { proposalAt: time } : {}),
+        ...(data.stage === 'won' && !row.paidAt ? { paidAt: time } : {}),
+        ...(data.stage === 'delivered' && !row.deliveredAt ? { deliveredAt: time } : {}),
+        ...(data.stage === 'retained' && !row.retainedAt ? { retainedAt: time } : {}), updatedAt: time }).where(eq(assessmentCases.id, row.id))
+      if (!['requested','teaser_ready'].includes(data.stage)) {
+        await tx.update(assessmentCases).set({ reminderStoppedAt: time }).where(eq(assessmentCases.email, row.email))
+        await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'stage_changed' })
+          .where(and(inArray(assessmentOutbox.caseId, tx.select({ id: assessmentCases.id }).from(assessmentCases).where(eq(assessmentCases.email, row.email))), eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent','reminder_2','reminder_5'])))
+      }
+    } else if (data.action === 'record_time') {
+      if (!data.minutes) throw new Error('Minutes required')
+      await tx.update(assessmentCases).set({ operatorMinutes: sql`${assessmentCases.operatorMinutes} + ${data.minutes}`, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    } else if (data.action === 'record_economics') {
+      if (!data.note || [data.costCents, data.cashCollectedCents, data.fulfillmentCostCents, data.acquisitionCostCents].every((value) => value === undefined)) throw new Error('Recorded totals and source note required')
+      await tx.update(assessmentCases).set({ costCents: data.costCents, cashCollectedCents: data.cashCollectedCents,
+        fulfillmentCostCents: data.fulfillmentCostCents, acquisitionCostCents: data.acquisitionCostCents, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    } else if (data.action === 'save_plan') {
+      if (!data.plan) throw new Error('Plan required')
+      const [previous] = await tx.select().from(assessmentPlans).where(eq(assessmentPlans.caseId, row.id)).orderBy(desc(assessmentPlans.version)).limit(1)
+      await tx.insert(assessmentPlans).values({ caseId: row.id, version: (previous?.version ?? 0) + 1, content: data.plan, createdBy: actor.userId })
+    } else if (data.action === 'release_plan') {
+      if (!data.expectedVersion || !data.note) throw new Error('Review version and note required')
+      if (!row.questionnaire) throw new Error('Owner questionnaire required before plan release')
+      const [plan] = await tx.select().from(assessmentPlans).where(eq(assessmentPlans.caseId, row.id)).orderBy(desc(assessmentPlans.version)).limit(1)
+      if (!plan || plan.version !== data.expectedVersion) throw new Error('Plan changed; review the latest version')
+      assessmentPlanSchema.parse(plan.content)
+      if (!plan.releasedAt) {
+        await tx.update(assessmentPlans).set({ reviewedBy: actor.userId, releasedAt: time }).where(eq(assessmentPlans.id, plan.id))
+        await tx.insert(assessmentOutbox).values({ caseId: row.id, kind: 'plan', planVersion: plan.version }).onConflictDoNothing()
+        await tx.update(assessmentCases).set({ stage: 'plan_released', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+      }
+    } else if (data.action === 'hold') {
+      if (!data.note) throw new Error('Review note required')
+      await tx.update(assessmentCases).set({ status: 'review', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+      await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'operator_hold' }).where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.state, 'queued')))
+    } else if (data.action === 'suppress') {
+      if (!data.note) throw new Error('Suppression reason required')
+      await suppressCase(tx, row.id, 'operator_suppression')
+    } else if (data.action === 'retry_collection') {
+      if (!data.note || !['review','failed'].includes(row.status)) throw new Error('Only a reviewed exception can be retried, with a note')
+      const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.caseId, row.id), eq(assessmentJobs.kind, 'collect'))).for('update').limit(1)
+      if (!job || job.state === 'running') throw new Error('Collection is already running')
+      await tx.update(assessmentJobs).set({ state: 'queued', attempts: 0, availableAt: time, completedAt: null, errorCode: null }).where(eq(assessmentJobs.id, job.id))
+      await tx.update(assessmentCases).set({ status: 'queued', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    } else if (data.action === 'approve_result') {
+      if (!data.note || !row.publicResult) throw new Error('Existing result and review note required')
+      await tx.update(assessmentCases).set({ status: 'ready', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+      await tx.insert(assessmentOutbox).values({ caseId: row.id, kind: 'teaser' }).onConflictDoNothing()
+      await tx.update(assessmentOutbox).set({ state: 'queued', errorCode: null, availableAt: time }).where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.kind, 'teaser'), eq(assessmentOutbox.state, 'cancelled'), eq(assessmentOutbox.attempts, 0), eq(assessmentOutbox.errorCode, 'operator_hold')))
+    } else if (data.action === 'link_contact') {
+      if (!data.contactId || !data.locationId || data.locationId !== process.env.SG_ASSESSMENT_GHL_LOCATION_ID) throw new Error('Verified sales location required')
+      await tx.update(assessmentCases).set({ ghlContactId: data.contactId, ghlLocationId: data.locationId, updatedAt: time }).where(eq(assessmentCases.id, row.id))
+      await tx.update(assessmentJobs).set({ state: 'succeeded', leaseToken: null, leaseExpiresAt: null, completedAt: time, errorCode: 'operator_verified_mapping' }).where(and(eq(assessmentJobs.caseId, row.id), eq(assessmentJobs.kind, 'crm')))
+      await tx.update(assessmentEvents).set({ status: 'processed' }).where(and(eq(assessmentEvents.caseId, row.id), eq(assessmentEvents.provider, 'worker'), inArray(assessmentEvents.type, ['crm_uncertain','crm_failed'])))
+      await resolvePendingAssessmentBookings(tx, row.id)
+    } else if (data.action === 'resolve_events') {
+      await resolvePendingAssessmentBookings(tx, row.id)
+    }
+    await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'operator', providerEventId: randomUUID(),
+      type: data.action, actorId: actor.userId, occurredAt: time,
+      details: { note: data.note, stage: data.stage, minutes: data.minutes, version: data.expectedVersion,
+        contactId: data.contactId, locationId: data.locationId,
+        ...(data.action === 'record_economics' ? { before: { costCents: row.costCents, cashCollectedCents: row.cashCollectedCents, fulfillmentCostCents: row.fulfillmentCostCents, acquisitionCostCents: row.acquisitionCostCents },
+          after: { costCents: data.costCents ?? row.costCents, cashCollectedCents: data.cashCollectedCents ?? row.cashCollectedCents, fulfillmentCostCents: data.fulfillmentCostCents ?? row.fulfillmentCostCents, acquisitionCostCents: data.acquisitionCostCents ?? row.acquisitionCostCents } } : {}) } })
+    return { ok: true as const }
+  })
+}
