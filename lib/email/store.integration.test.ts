@@ -109,6 +109,13 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
 
     await suite.test('consent: the recipient\'s own fresh lead, own case, or active membership', async () => {
       const [lead] = await db`insert into leads (name, email, source) values ('Synthetic', 'Owner@Six.example', 'assessment') returning id`
+      assert.equal(await store.hasConsent({ consent: 'lead_form', recipient: 'owner@six.example', objectId: lead.id, doubleOptIn: false }), false,
+        'no consent evidence (P4): no intake attempt linked to the lead')
+      await db`insert into intake_attempts (surface, outcome, recipient_hash, recipient_domain_hash, object_id)
+        values ('legacy_form', 'accepted', ${recipientHash('owner@six.example')}, 'synthetic-domain-hash', ${lead.id})`
+      assert.equal(await store.hasConsent({ consent: 'lead_form', recipient: 'owner@six.example', objectId: lead.id, doubleOptIn: false }), false,
+        'the evidence must name the request wording version')
+      await db`update intake_attempts set wording_version = 'legacy-assessment-form-v1' where object_id = ${lead.id}`
       assert.equal(await store.hasConsent({ consent: 'lead_form', recipient: 'owner@six.example', objectId: lead.id, doubleOptIn: false }), true)
       assert.equal(await store.hasConsent({ consent: 'lead_form', recipient: 'someone@six.example', objectId: lead.id, doubleOptIn: false }), false)
       assert.equal(await store.hasConsent({ consent: 'lead_form', recipient: 'owner@six.example', objectId: randomUUID(), doubleOptIn: false }), false)
@@ -210,13 +217,18 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
       const sent: string[] = []
       const env = {} as NodeJS.ProcessEnv
       const deps = { env, resolveMx: async () => true, transport: (message: Parameters<typeof sendEmail>[0]) => sendEmail(message, { env, client: { async send() { sent.push('x'); return { MessageId: `synthetic-${sent.length}` } } } }) }
+      // The legacy form's consent evidence (P4), as lib/intake/legacy-capture.ts records it.
+      const evidence = (leadId: string, email: string) => db`insert into intake_attempts (surface, outcome, recipient_hash, recipient_domain_hash, object_id, wording_version)
+        values ('legacy_form', 'accepted', ${recipientHash(email)}, 'synthetic-domain-hash', ${leadId}, 'legacy-assessment-form-v1')`
       const [fresh] = await db`insert into leads (name, email, source) values ('Synthetic', 'success@simulator.amazonses.com', 'assessment') returning id`
+      await evidence(fresh.id, 'success@simulator.amazonses.com')
       const ok = await sendGuardedEmail({ campaignId: 'sg-lead-confirmation', to: 'success@simulator.amazonses.com', objectId: fresh.id, ...content }, deps)
       assert.equal(ok.ok, true)
       const [row] = await db`select campaign_id, stream, object_id, status, message_id from email_sends`
       assert.deepEqual({ ...row }, { campaign_id: 'sg-lead-confirmation', stream: 'tx', object_id: fresh.id, status: 'accepted', message_id: 'synthetic-1' })
       await store.insertSuppression(platformDb(), { recipientHash: recipientHash('bounce@simulator.amazonses.com'), reason: 'bounce', source: 'ses_event' })
       const [bounced] = await db`insert into leads (name, email, source) values ('Synthetic', 'bounce@simulator.amazonses.com', 'assessment') returning id`
+      await evidence(bounced.id, 'bounce@simulator.amazonses.com')
       const refused = await sendGuardedEmail({ campaignId: 'sg-lead-confirmation', to: 'bounce@simulator.amazonses.com', objectId: bounced.id, ...content }, deps)
       assert.equal(refused.ok ? 'sent' : refused.reason, 'suppressed')
       assert.equal(sent.length, 1)

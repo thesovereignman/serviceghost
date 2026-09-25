@@ -373,8 +373,90 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       for (let i = 0; i < INTAKE_IP_DAILY_CAP; i++) assert.equal((await slot(`owner@${randomUUID()}.test`, ipHash)).outcome, 'accepted')
       assert.deepEqual(await slot(`owner@${randomUUID()}.test`, ipHash), { outcome: 'refused', reason: 'ip_daily_cap' })
       await db`update intake_attempts set created_at = now() - interval '3 days'`
+      const evidence = await db`select id from intake_attempts limit 1`
+      await db`update intake_attempts set object_id = ${randomUUID()}, wording_version = 'legacy-assessment-form-v1' where id = ${evidence[0].id}`
       await slot(`owner@${randomUUID()}.test`, ipHash)
-      assert.equal((await db`select count(*)::int as n from intake_attempts`)[0].n, 1, 'rows older than two days are pruned')
+      assert.equal((await db`select count(*)::int as n from intake_attempts`)[0].n, 2, 'rows older than two days are pruned, except consent evidence (P4)')
+    })
+
+    await suite.test('the legacy capture: one transaction, never a lost lead, and an owner email only for an accepted, verified, challenged request', async () => {
+      await isolate()
+      process.env.SKIP_ENV_VALIDATION = '1'
+      const { captureLegacyLead, LEGACY_REQUEST_WORDING } = await import('@/lib/intake/legacy-capture')
+      const { INTAKE_IP_DAILY_CAP } = await import('@/lib/intake/limits')
+      const calls = { mx: 0, notify: 0, confirm: 0, sync: 0 }
+      const deps = (overrides: Record<string, unknown> = {}) => ({
+        ipHash: null as string | null,
+        resolveMx: async () => { calls.mx++; return true },
+        verifyChallenge: async () => ({ ok: true as const }),
+        notify: async () => { calls.notify++ },
+        confirm: async () => { calls.confirm++ },
+        syncCrm: async () => { calls.sync++ },
+        capture: async () => {},
+        ...overrides,
+      })
+      const reset = () => Object.assign(calls, { mx: 0, notify: 0, confirm: 0, sync: 0 })
+      const request = (email: string, name = 'Synthetic owner') => ({ website: 'example.test', name, email, notes: 'Scorecard request', surface: 'assessment' as const, challengeToken: 'synthetic' })
+      const leadNotes = async (email: string) => (await db`select notes from leads where email = ${email} order by created_at`).map((row) => row.notes as string)
+
+      // Accepted: the lead, its consent evidence, the alert, the confirmation and the CRM sync.
+      const accepted = `owner@${randomUUID()}.test`
+      assert.equal((await captureLegacyLead(request(accepted), deps())).status, 'success')
+      const [lead] = await db`select id from leads where email = ${accepted}`
+      const [attempt] = await db`select outcome, object_id, wording_version from intake_attempts where object_id = ${lead.id}`
+      assert.deepEqual({ ...attempt }, { outcome: 'accepted', object_id: lead.id, wording_version: LEGACY_REQUEST_WORDING.assessment })
+      assert.deepEqual(calls, { mx: 1, notify: 1, confirm: 1, sync: 1 })
+
+      // A repeat within 24 hours: the lead is kept, nothing is sent or synced.
+      reset()
+      assert.equal((await captureLegacyLead(request(accepted), deps())).status, 'success')
+      assert.deepEqual([calls.notify, calls.confirm, calls.sync], [0, 0, 0])
+      assert.match((await leadNotes(accepted))[1], /repeat request within 24 hours/)
+
+      // The insert fails: nothing is committed, so the retry is a fresh request, not a duplicate.
+      reset()
+      const retried = `owner@${randomUUID()}.test`
+      await db.unsafe(`alter table leads add constraint sg_test_reject_insert check (name <> 'Reject me')`)
+      try {
+        assert.equal((await captureLegacyLead(request(retried, 'Reject me'), deps())).status, 'error')
+      } finally {
+        await db.unsafe('alter table leads drop constraint sg_test_reject_insert')
+      }
+      assert.equal((await db`select count(*)::int as n from intake_attempts where object_id is null and outcome = 'accepted'`)[0].n, 0, 'no orphan attempt')
+      assert.equal((await captureLegacyLead(request(retried, 'Reject me'), deps())).status, 'success')
+      assert.deepEqual([calls.notify, calls.confirm, calls.sync], [1, 1, 1], 'the retry alerts, confirms and syncs')
+      assert.equal((await leadNotes(retried)).length, 1)
+
+      // A failed challenge or an unverified MX: the lead, the alert and the CRM sync, but no owner email.
+      reset()
+      const unchallenged = `owner@${randomUUID()}.test`
+      await captureLegacyLead(request(unchallenged), deps({ verifyChallenge: async () => ({ ok: false as const, reason: 'invalid' }) }))
+      assert.deepEqual([calls.notify, calls.confirm, calls.sync], [1, 0, 1])
+      assert.match((await leadNotes(unchallenged))[0], /verification invalid/)
+
+      // No MX: refused, and counted toward the IP cap.
+      reset()
+      const ipHash = 'd'.repeat(64)
+      const noMx = await captureLegacyLead(request(`owner@${randomUUID()}.test`), deps({ ipHash, resolveMx: async () => false }))
+      assert.equal(noMx.status, 'error')
+      assert.equal((await db`select outcome from intake_attempts where ip_hash = ${ipHash}`)[0].outcome, 'refused_no_mx')
+
+      // Over the IP cap: no DNS lookup, the lead is saved with a note, nothing is sent or synced.
+      for (let i = 1; i < INTAKE_IP_DAILY_CAP; i++) await captureLegacyLead(request(`owner@${randomUUID()}.test`), deps({ ipHash }))
+      reset()
+      const capped = `owner@${randomUUID()}.test`
+      assert.equal((await captureLegacyLead(request(capped), deps({ ipHash }))).status, 'success')
+      assert.deepEqual(calls, { mx: 0, notify: 0, confirm: 0, sync: 0 })
+      assert.match((await leadNotes(capped))[0], /over intake cap \(ip_daily_cap\)/)
+
+      // Over the per-domain cap: the same, from inside the transaction.
+      reset()
+      const domain = `${randomUUID()}.test`
+      for (let i = 0; i < 5; i++) await captureLegacyLead(request(`owner${i}@${domain}`), deps())
+      reset()
+      assert.equal((await captureLegacyLead(request(`owner5@${domain}`), deps())).status, 'success')
+      assert.deepEqual([calls.notify, calls.confirm, calls.sync], [0, 0, 0])
+      assert.match((await leadNotes(`owner5@${domain}`))[0], /over intake cap \(recipient_domain_daily_cap\)/)
     })
 
     await suite.test('public POST boundaries reject wrong origins; one-click unsubscribe is the sole originless mutation', async () => {

@@ -119,14 +119,19 @@ test('the legacy forms refuse role and disposable addresses before any database,
   }
 })
 
-test('the legacy capture keeps the lead but sends no owner email on a failed MX lookup, a duplicate or missing counters', async () => {
+test('the legacy actions hand every submission, with its Turnstile token, to the tested capture (P4, P6)', async () => {
+  // Behaviour (one transaction, over-cap and duplicate leads kept, owner email
+  // only for an accepted, MX-verified, challenged request) is covered against
+  // PostgreSQL in lib/assessment/database.integration.test.ts.
   const { readFile } = await import('node:fs/promises')
-  const source = await readFile('app/(marketing)/assessment/actions.ts', 'utf8')
-  const capture = source.slice(source.indexOf('async function captureLegacyLead'), source.indexOf('export async function submitAssessment'))
-  assert.match(capture, /checkIntakeEmail\(params\.email\)/, 'MX is checked at collection')
-  assert.match(capture, /reserveIntakeSlot\(\{ surface: 'legacy_form', ipHash: await requestIpHash\(\), recipient: email, dedupeRecipient: true \}\)/)
-  assert.match(capture, /if \(slot\.outcome === 'refused'\) return/, 'a cap refuses the submission')
-  assert.match(capture, /const review = address\.mx === 'unverified' \|\| slot\.outcome === 'unavailable'/)
-  assert.match(capture, /if \(lead && !duplicate\) \{/, 'no second alert, confirmation or CRM sync for a repeat')
-  assert.match(capture, /if \(!review\) await sendScorecardConfirmation/, 'review, not accept')
+  const actions = await readFile('app/(marketing)/assessment/actions.ts', 'utf8')
+  assert.equal(actions.match(/captureLegacyLead\(\{[^\n]*challengeToken: formData\.get\('cf-turnstile-response'\) \}\)/g)?.length, 2)
+  assert.doesNotMatch(actions, /sendScorecardConfirmation|syncMarketingLeadToGhl/, 'only the capture module sends or syncs')
+  const capture = await readFile('lib/intake/legacy-capture.ts', 'utf8')
+  assert.match(capture, /intakeIpOverCap\(ipHash\)[\s\S]*checkIntakeEmail\(/, 'the IP cap is checked before any DNS lookup')
+  assert.match(capture, /platformDb\(\)\.transaction\(async \(tx\) => \{\s*const decision = await reserveIntakeSlot\([^)]*\}, tx\)\s*const \[row\] = await tx\.insert\(leads\)/, 'slot and lead commit together')
+  assert.match(capture, /if \(slot\.outcome === 'accepted' && address\.mx === 'verified' && challenge\.ok\) await confirm\(/)
+  for (const form of ['components/marketing/assessment-form.tsx', 'components/marketing/hero-scan-form.tsx']) {
+    assert.match(await readFile(form, 'utf8'), /<IntakeVerification /, `${form} renders Turnstile`)
+  }
 })

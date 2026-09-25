@@ -1,13 +1,9 @@
 'use server'
 
 import { randomUUID } from 'node:crypto'
-import { headers } from 'next/headers'
 import { z, ZodError } from 'zod'
-import { db } from '@/db'
-import { leads } from '@/db/schema'
-import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
+import { notifyNewLead } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
-import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { ATTRIBUTION_FIELDS, pickAttributionFromRecord } from '@/lib/analytics/attribution'
 import { OFFER } from '@/lib/commerce/offer'
 import {
@@ -15,10 +11,12 @@ import {
   isLocalAssessmentChallengeBypass,
   verifyAssessmentChallenge,
 } from '@/lib/assessment/abuse'
+import { captureLegacyLead } from '@/lib/intake/legacy-capture'
 import { createAssessment } from '@/lib/assessment/repository'
-import { checkIntakeEmail, INTAKE_EMAIL_MESSAGES, intakeEmailProblem } from '@/lib/intake/address'
-import { intakeIpHash } from '@/lib/intake/client-ip'
-import { IntakeLimitError, reserveIntakeSlot, type IntakeDecision } from '@/lib/intake/limits'
+import { INTAKE_EMAIL_MESSAGES, intakeEmailProblem } from '@/lib/intake/address'
+import { IntakeLimitError } from '@/lib/intake/limits'
+import { requestIpHash } from '@/lib/intake/request-ip'
+import { errorSummary } from '@/lib/log/error-summary'
 
 // Two intake paths share this module:
 //
@@ -59,98 +57,6 @@ export type AssessmentState =
   | { status: 'error'; error: string; fieldErrors?: Record<string, string[]> }
   | null
 
-/** The keyed client-IP hash for the per-IP intake cap; null outside a request or off Vercel. */
-async function requestIpHash(): Promise<string | null> {
-  try {
-    return intakeIpHash(await headers())
-  } catch {
-    return null
-  }
-}
-
-/**
- * main's live legacy capture (lead, staff alert, owner confirmation, sales-CRM
- * sync) with the public-form rules of docs/email/SES-RULES.md P6, P7 and P19:
- *
- * - the address domain must publish MX; a failed lookup keeps the lead and
- *   alerts staff but sends no owner email (review, not accept);
- * - per-IP and per-recipient-domain daily caps refuse the submission;
- * - a repeat from the same address within 24 hours keeps the lead but sends
- *   no second alert, confirmation or CRM sync;
- * - if the intake counters are unavailable (for example migration 0006 not
- *   applied), the lead is still saved and staff are alerted, but no owner
- *   email is sent.
- */
-async function captureLegacyLead(params: { website: string; name: string; email: string; notes: string; surface: 'assessment' | 'hero' }): Promise<AssessmentState> {
-  const log = params.surface === 'hero' ? '[assessment-hero]' : '[assessment]'
-  const address = await checkIntakeEmail(params.email)
-  if (!address.ok) {
-    // The hero form shows only the top-line error; the page form shows field errors.
-    return { status: 'error', error: params.surface === 'hero' ? address.message : 'A couple of fields need attention.', fieldErrors: { email: [address.message] } }
-  }
-  const email = address.email
-  let slot: IntakeDecision | { outcome: 'unavailable' }
-  try {
-    slot = await reserveIntakeSlot({ surface: 'legacy_form', ipHash: await requestIpHash(), recipient: email, dedupeRecipient: true })
-  } catch (err) {
-    console.error(`${log} intake limits unavailable`, err instanceof Error ? err.name : 'error')
-    slot = { outcome: 'unavailable' }
-  }
-  if (slot.outcome === 'refused') return { status: 'error', error: new IntakeLimitError(slot.reason).message }
-  const duplicate = slot.outcome === 'duplicate'
-  const review = address.mx === 'unverified' || slot.outcome === 'unavailable'
-  const notes = duplicate
-    ? `${params.notes}; repeat request within 24 hours, no alert or owner email sent`
-    : review
-      ? `${params.notes}; email not verified (${address.mx === 'unverified' ? 'MX lookup failed' : 'intake limits unavailable'}), owner confirmation not sent`
-      : params.notes
-
-  try {
-    const [lead] = await db
-      .insert(leads)
-      .values({
-        name: params.name,
-        email,
-        websiteUrl: `https://${params.website}`,
-        notes,
-        source: 'assessment',
-      })
-      .returning()
-
-    if (lead && !duplicate) {
-      // Notify Jason (internal notification)
-      await notifyNewLead(lead)
-
-      // Confirm to the person who submitted the form (SES guard, tx). The
-      // template takes no submitted text (docs/email/SES-RULES.md P6). An
-      // unverified address gets nothing until someone has reviewed it (P7).
-      if (!review) await sendScorecardConfirmation({ leadId: lead.id, email })
-
-      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
-      await syncMarketingLeadToGhl(lead)
-    }
-  } catch (err) {
-    console.error(`${log} insert failed`, err)
-    return {
-      status: 'error',
-      error: 'Something went wrong on our end — please try again in a minute.',
-    }
-  }
-
-  if (!duplicate) {
-    try {
-      await captureServerEvent(email, 'assessment_submitted', {
-        website: params.website,
-        surface: params.surface,
-      })
-    } catch (err) {
-      console.error(`${log} posthog failed`, err)
-    }
-  }
-
-  return { status: 'success', email, website: params.website }
-}
-
 export async function submitAssessment(
   _prev: AssessmentState,
   formData: FormData
@@ -180,7 +86,7 @@ export async function submitAssessment(
   }
 
   const { website, name, email } = parsed.data
-  return captureLegacyLead({ website, name, email, notes: `${OFFER.scorecard.publicName} request`, surface: 'assessment' })
+  return captureLegacyLead({ website, name, email, notes: `${OFFER.scorecard.publicName} request`, surface: 'assessment', challengeToken: formData.get('cf-turnstile-response') })
 }
 
 /** Hero two-step: URL then email (name optional / derived from email local). */
@@ -217,7 +123,7 @@ export async function submitHeroAssessment(
 
   const { website, email, name } = parsed.data
   const displayName = name?.trim() || email.split('@')[0] || 'Owner'
-  return captureLegacyLead({ website, name: displayName, email, notes: `${OFFER.scorecard.publicName} request (hero)`, surface: 'hero' })
+  return captureLegacyLead({ website, name: displayName, email, notes: `${OFFER.scorecard.publicName} request (hero)`, surface: 'hero', challengeToken: formData.get('cf-turnstile-response') })
 }
 
 /**
@@ -271,7 +177,7 @@ export async function submitScorecardIntake(prev: AssessmentState, formData: For
     try {
       await notifyNewLead(result.lead)
     } catch (err) {
-      console.error('[assessment-intake] lead alert failed', err)
+      console.error('[assessment-intake] lead alert failed', errorSummary(err))
     }
     try {
       // Keep main's server-side surface values ('assessment' for /assessment
@@ -287,7 +193,7 @@ export async function submitScorecardIntake(prev: AssessmentState, formData: For
         offer: OFFER.scorecard.analyticsOffer,
       })
     } catch (err) {
-      console.error('[assessment-intake] posthog failed', err)
+      console.error('[assessment-intake] posthog failed', errorSummary(err))
     }
   }
 

@@ -29,10 +29,13 @@ async function exists(query: ReturnType<typeof sql>): Promise<boolean> {
 export async function hasConsent({ consent, recipient, objectId, doubleOptIn }: ConsentQuery): Promise<boolean> {
   switch (consent) {
     case 'lead_form':
-      // The recipient submitted this lead through a site form in the last day.
+      // The recipient submitted this lead through a site form in the last day,
+      // and the consent evidence for it exists (P4): the intake attempt with
+      // the request wording version, the IP hash and the time.
       if (!UUID.test(objectId)) return false
-      return exists(sql`select 1 from leads where id = ${objectId}::uuid and lower(email) = ${recipient}
-        and source = 'assessment' and created_at > now() - interval '1 day' limit 1`)
+      return exists(sql`select 1 from leads l join intake_attempts a on a.object_id = l.id::text
+        where l.id = ${objectId}::uuid and lower(l.email) = ${recipient} and l.source = 'assessment'
+        and l.created_at > now() - interval '1 day' and a.surface = 'legacy_form' and a.wording_version is not null limit 1`)
     case 'assessment_case':
       // The recipient created the case this outbox row belongs to; news also
       // needs the confirmed double opt-in (P5).

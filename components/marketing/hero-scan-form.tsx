@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState, type FormEvent } from 'rea
 import { submitHeroAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { AssessmentIntakeForm } from '@/components/assessment/intake-form'
+import { IntakeVerification } from '@/components/assessment/intake-verification'
 import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 import { OFFER } from '@/lib/commerce/offer'
 
@@ -130,6 +131,12 @@ function LegacyHeroScanForm() {
                 onFocus={onStarted}
               />
             </label>
+            {/* P6: Turnstile gates the owner confirmation; nothing renders until the site key is set. */}
+            {process.env.NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY ? (
+              <div style={{ flexBasis: '100%', order: 1 }}>
+                <IntakeVerification resetAfterError={state?.status === 'error' ? state : null} />
+              </div>
+            ) : null}
           </>
         )}
         <button type="submit" disabled={pending} className="sg-btn sg-btn-primary" style={{ padding: '16px 22px', whiteSpace: 'nowrap' }}>
