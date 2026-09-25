@@ -179,6 +179,7 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
 
 test('private platform magic-link identity', { skip: !socket }, async (suite) => {
   const { name, sql } = await freshDatabase('sg_platform_test')
+  const originalFetch = globalThis.fetch
   let closePlatform: (() => Promise<void>) | undefined
   try {
     await applyMigrations(sql)
@@ -203,6 +204,11 @@ test('private platform magic-link identity', { skip: !socket }, async (suite) =>
     signInMail.send = async (message) => {
       sentURL = message.text.match(/https?:\/\/\S+/)?.[0]
       sendCount++
+    }
+    // Any other outbound request (better-auth, a future auth.ts change) fails
+    // the suite instead of leaving the process silently.
+    globalThis.fetch = async (input) => {
+      throw new Error(`No external calls during identity tests: ${String(input instanceof Request ? input.url : input)}`)
     }
     const auth = platformAuth()
     const { POST, GET } = await import('../../app/api/platform-auth/[...all]/route')
@@ -264,6 +270,7 @@ test('private platform magic-link identity', { skip: !socket }, async (suite) =>
       assert.equal(sendCount, count)
     })
   } finally {
+    globalThis.fetch = originalFetch
     if (closePlatform) await closePlatform()
     await sql.end()
     await dropDatabase(name)

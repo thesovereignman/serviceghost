@@ -17,6 +17,7 @@
     "test:assessment:ui": "node --import tsx scripts/assessment-ui-smoke.ts",
     "test:assessment:intake-ui": "node --import tsx scripts/assessment-intake-ui-smoke.ts",
     "test:platform:integration": "node --conditions=react-server --import tsx --test lib/platform/database.integration.test.ts",
+    "test:all": "npm run typecheck && npm test && npm run test:assessment",
     "db:migrate:guarded": "node --import tsx scripts/db-migrate.ts",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",

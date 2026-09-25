@@ -7,6 +7,12 @@ import { collectAssessmentEvidence } from './collector'
 import { scoreAssessment } from './rubric'
 
 const browserAvailable = existsSync(process.env.SG_ASSESSMENT_CHROMIUM_PATH || chromium.executablePath())
+// Locally a missing browser skips the three rendering tests. In CI (or with
+// SG_REQUIRE_BROWSER=1) a missing browser is a failure, never a silent pass:
+// install it with `npx playwright install --with-deps chromium`.
+if (!browserAvailable && (process.env.CI || process.env.SG_REQUIRE_BROWSER === '1')) {
+  throw new Error('Chromium is not installed; run `npx playwright install --with-deps chromium`')
+}
 const page = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-size:16px;margin:16px}a{display:inline-block;padding:16px}</style></head><body><h1>Acme Plumbing</h1><p>Serving Tampa, FL</p><a href="/contact">Contact us</a><blockquote>Helpful team.<cite>Jane Smith</cite></blockquote><script type="application/ld+json">{"@type":"LocalBusiness","name":"Acme Plumbing"}</script></body></html>'
 
 test('real Chromium rendering can complete mobile checks without any website network access', { skip: !browserAvailable }, async () => {

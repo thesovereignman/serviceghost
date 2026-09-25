@@ -52,3 +52,29 @@ test('the sweep is dormant, with no SQS or database work, while every switch is 
     process.env = saved
   }
 })
+
+test('the durable intake never runs the legacy senders and ignores reminder requests while reminders are off (B7, P22)', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const source = await readFile('app/(marketing)/assessment/actions.ts', 'utf8')
+  const start = source.indexOf('export async function submitScorecardIntake')
+  assert.ok(start > 0, 'submitScorecardIntake exists')
+  const durable = source.slice(start)
+  const fallback = 'if (!isAssessmentIntakeReady()) return submitAssessment(prev, formData)'
+  assert.ok(durable.includes(fallback), 'falls back to the legacy capture while the intake is not ready (B5)')
+  const body = durable.replace(fallback, '')
+  assert.doesNotMatch(body, /sendScorecardConfirmation|syncMarketingLeadToGhl/, 'no legacy owner confirmation or tag-writing CRM sync (B7)')
+  assert.match(body, /notifyNewLead\(result\.lead\)/, 'still alerts Jason after commit (B6)')
+  assert.match(body, /reminderConsent: remindersEnabled && /, 'reminder consent is forced off while reminders are disabled (P22)')
+})
+
+test('/ and /assessment choose the intake at the page from isAssessmentIntakeReady() (B5)', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const home = await readFile('app/(marketing)/page.tsx', 'utf8')
+  assert.match(home, /import \{ isAssessmentIntakeReady \} from '@\/lib\/assessment\/abuse'/)
+  assert.match(home, /const intakeReady = isAssessmentIntakeReady\(\)/)
+  assert.match(home, /<HeroScanForm intakeReady=\{intakeReady\}/)
+  assert.match(home, /intakeReady \? \(\s*<AssessmentIntakeForm surface="landing"/)
+  const assessment = await readFile('app/(marketing)/assessment/page.tsx', 'utf8')
+  assert.match(assessment, /import \{ isAssessmentIntakeReady \} from '@\/lib\/assessment\/abuse'/)
+  assert.match(assessment, /if \(isAssessmentIntakeReady\(\)\) return <DurableAssessmentPage \/>\s*return <LegacyAssessmentPage \/>/)
+})
