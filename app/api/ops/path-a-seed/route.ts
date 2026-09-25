@@ -300,7 +300,7 @@ export async function POST(request: NextRequest) {
     await ensureTableExists()
 
     // 2. Upsert prospects and scorecards
-    const results: Array<{ name: string; scorecardId: string; url: string }> = []
+    const results: Array<{ name: string; prospectId: string; scorecardId: string; url: string }> = []
 
     for (const fill of fills) {
       // Find or create prospect (match on website_url or name+city)
@@ -443,8 +443,9 @@ export async function POST(request: NextRequest) {
 
       results.push({
         name: fill.prospect.name,
+        prospectId,
         scorecardId,
-        url: `https://serviceghost.ai/scorecard/${scorecardId}`,
+        url: `https://serviceghost.ai/scorecard/${prospectId}`,
       })
     }
 
