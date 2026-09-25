@@ -40,7 +40,7 @@ function deps(store: GuardStore, client: SesSender, env = envOf(), mx = true): G
 
 function confirmation(overrides: Partial<GuardedMessage> = {}): GuardedMessage {
   const content = generateScorecardConfirmationEmail({ origin: ORIGIN })
-  return { campaignId: 'sg-lead-confirmation', kind: 'scorecard_request', to: SIMULATOR, objectId: LEAD_ID, ...content, ...overrides }
+  return { campaignId: 'sg-lead-confirmation', to: SIMULATOR, objectId: LEAD_ID, ...content, ...overrides }
 }
 
 /** A teaser-shaped commercial message: it carries the Growth Assessment booking CTA. */
@@ -129,11 +129,11 @@ test('commercial mail needs the founder postal address and a working opt-out', a
   const assessmentEnv = { SES_REPLY_TO: 'replies@simulator.amazonses.com' }
   // No SG_SENDER_POSTAL_ADDRESS: the teaser (Growth Assessment CTA) is refused.
   let result = await sendGuardedEmail(teaser(null), deps(fakeStore().store, fakeSes().client, envOf(assessmentEnv)))
-  assert.equal(result.ok ? 'sent' : result.reason, 'missing_postal_address')
+  assert.equal(result.ok ? 'sent' : result.reason, 'postal_address_missing')
   const env = envOf({ ...assessmentEnv, SG_SENDER_POSTAL_ADDRESS: POSTAL })
   // Configured but missing from the rendered body: still refused.
   result = await sendGuardedEmail(teaser('Somewhere else entirely, 12345'), deps(fakeStore().store, fakeSes().client, env))
-  assert.equal(result.ok ? 'sent' : result.reason, 'missing_postal_address')
+  assert.equal(result.ok ? 'sent' : result.reason, 'postal_address_not_in_body')
   result = await sendGuardedEmail({ ...teaser(POSTAL), optOutUrl: undefined }, deps(fakeStore().store, fakeSes().client, env))
   assert.equal(result.ok ? 'sent' : result.reason, 'missing_opt_out')
   const { client, sent } = fakeSes()

@@ -32,6 +32,19 @@ export function isCommercialAssessmentMail(kind: AssessmentMailKind) {
   return kind === 'teaser' || kind.startsWith('reminder_')
 }
 
+/**
+ * D6: the teaser counts the checks that were actually assessed ("X of Y
+ * checks assessed"). A /100 total appears only when every check was assessed
+ * (rubric.ts issues a score only then); otherwise there is no total and no
+ * "score pending" promise.
+ */
+export function teaserScoreLine(report: Pick<WebsiteAssessment, 'score' | 'coverage'>) {
+  const { assessed, total } = report.coverage
+  return report.score !== null && assessed === total
+    ? `Website score: ${report.score}/100, with ${assessed} of ${total} checks assessed.`
+    : `${assessed} of ${total} website checks assessed.`
+}
+
 export function renderAssessmentMail(input: AssessmentMailInput, footerOptions: AssessmentMailFooter) {
   const reminder = input.kind.startsWith('reminder_')
   const commercial = isCommercialAssessmentMail(input.kind)
@@ -53,9 +66,7 @@ export function renderAssessmentMail(input: AssessmentMailInput, footerOptions: 
   const needsAttention = Boolean(report?.findings.length)
   const labels = report ? (needsAttention ? report.findings : report.strengths).slice(0, 3).map((f) => f.title) : []
   const heading = needsAttention ? 'Checks that need attention:' : 'What is working:'
-  const scoreLine = report ? (report.score === null
-    ? `${report.coverage.assessed} of ${report.coverage.total} website checks have supporting evidence so far. The full score needs every check.`
-    : `Public website score: ${report.score}/100. Higher is stronger.`) : ''
+  const scoreLine = report ? teaserScoreLine(report) : ''
   const reportText = report ? `\n\n${scoreLine}${labels.length ? `\n\n${heading}\n${labels.map((label) => `- ${label}`).join('\n')}` : ''}` : ''
   const reportHtml = report ? `<p><strong>${escape(scoreLine)}</strong></p>${labels.length ? `<p>${escape(heading)}</p><ul>${labels.map((label) => `<li>${escape(label)}</li>`).join('')}</ul>` : ''}` : ''
   const footer = emailFooter({

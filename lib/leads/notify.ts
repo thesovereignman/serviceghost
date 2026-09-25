@@ -3,13 +3,14 @@ import { env } from '@/lib/env'
 import type { Lead } from '@/db/schema'
 import { isBlockedRoleAddress, normalizeEmailAddress } from '@/lib/email/address'
 import { CAMPAIGNS } from '@/lib/email/campaigns'
-import { sesReplyTo, siteOrigin } from '@/lib/email/footer'
+import { senderPostalAddress, sesReplyTo, siteOrigin } from '@/lib/email/footer'
 import { sendGuardedEmail, type GuardDeps, type GuardStore } from '@/lib/email/guard'
 import { recipientDomainHash, recipientHash } from '@/lib/email/hash'
 import { sendEmail, sesSendingDisabled, type SesSender } from '@/lib/email/ses'
 import { sendStaffAlert, type StaffAlertDeps } from '@/lib/email/staff-alert'
+import { emailOptOutUrl } from '@/lib/email/opt-out'
 import { emailGuardStore } from '@/lib/email/store'
-import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail } from '@/lib/email/templates'
+import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail, type ConfirmationCta } from '@/lib/email/templates'
 
 /**
  * main's three senders, each on its SES path (docs/email/SES-RULES.md):
@@ -34,14 +35,35 @@ export async function notifyNewLead(lead: Lead, deps: StaffAlertDeps = {}): Prom
 }
 
 /**
+ * The Launch Call CTA may ride on the legacy confirmation only with the
+ * founder's postal address (C1), a working stop-all link (U4, needs
+ * SG_EMAIL_LINK_SECRET) and an https booking link. Missing any of them, the
+ * confirmation goes out purely transactional (docs/email/SES-RULES.md S7).
+ */
+export function confirmationCta(email: string, env: NodeJS.ProcessEnv = process.env): ConfirmationCta | null {
+  const postalAddress = senderPostalAddress(env)
+  const optOutUrl = emailOptOutUrl(email, env)
+  let launchCallUrl: string | null = null
+  try {
+    const url = new URL(env.NEXT_PUBLIC_LAUNCH_CALL_URL || `${siteOrigin(env)}/book`)
+    if (url.protocol === 'https:' && !url.username && !url.password) launchCallUrl = url.toString()
+  } catch {
+    launchCallUrl = null
+  }
+  return postalAddress && optOutUrl && launchCallUrl ? { postalAddress, optOutUrl, launchCallUrl } : null
+}
+
+/**
  * Confirm a legacy /assessment or hero form submission to the person who
  * submitted it. Consent is the leads row they just created (the guard checks
  * the id, the address and the time). Never throws; the lead is already saved.
  */
 export async function sendScorecardConfirmation(params: { leadId: string; email: string }, deps: GuardDeps = {}): Promise<void> {
-  const { subject, text, html } = generateScorecardConfirmationEmail({ origin: siteOrigin() })
+  const runtimeEnv = deps.env ?? process.env
+  const content = generateScorecardConfirmationEmail({ origin: siteOrigin(runtimeEnv), cta: confirmationCta(params.email, runtimeEnv) })
   const result = await sendGuardedEmail({
-    campaignId: 'sg-lead-confirmation', kind: 'scorecard_request', to: params.email, subject, text, html, objectId: params.leadId,
+    campaignId: 'sg-lead-confirmation', kind: content.kind, to: params.email, subject: content.subject, text: content.text, html: content.html,
+    objectId: params.leadId, ...(content.optOutUrl ? { optOutUrl: content.optOutUrl } : {}),
   }, deps)
   if (!result.ok) console.error(`[leads] scorecard confirmation not sent for lead ${params.leadId}: ${result.reason}`)
 }

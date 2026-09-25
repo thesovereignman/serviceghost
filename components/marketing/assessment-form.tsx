@@ -170,8 +170,8 @@ export function AssessmentForm({
         }}
       >
         {surface === 'landing'
-          ? "We don't spam you. One report, then silence unless you reply — or book a Launch Call when you want the fix installed."
-          : "We don't call. We don't sell your address. One report, then silence unless you reply."}
+          ? "We don't spam you. One report, then silence — or book a Launch Call when you want the fix installed."
+          : "We don't call. We don't sell your address. One report, then silence."}
       </div>
     </>
   )

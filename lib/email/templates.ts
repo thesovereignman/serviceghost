@@ -8,25 +8,58 @@ import { emailFooter, escapeHtml } from './footer'
  */
 
 /**
+ * What the legacy confirmation needs to carry the Launch Call CTA. It is
+ * commercial content (S5, S7), so it rides only with the founder's postal
+ * address (C1) and a working "stop all" link (U4); without either, the
+ * confirmation is purely transactional.
+ */
+export interface ConfirmationCta {
+  postalAddress: string
+  optOutUrl: string
+  launchCallUrl: string
+}
+
+/**
  * Legacy /assessment and hero form confirmation (campaign sg-lead-confirmation,
  * tx, SES-RULES §3 row 1). It takes no submitter text at all (P6, violation
- * #3): no name, no website, a fixed subject. It carries no sales CTA, so it
- * stays transactional (S5, S7, violation #9) and needs no postal address; the
- * Launch Call button can return only with the postal address and a working
- * opt-out. No "just reply" line until a Reply-To mailbox receives mail (F4).
+ * #3): no name, no website, a fixed subject that names the deliverable (C3).
+ *
+ * - Without `cta` (no SG_SENDER_POSTAL_ADDRESS or no opt-out link): kind
+ *   'scorecard_request', purely transactional, no sales CTA, so the live
+ *   lead confirmation keeps working while the address is unset.
+ * - With `cta`: kind 'scorecard_request_cta'. The requested content comes
+ *   first; one secondary Launch Call link sits below it (S4); the footer adds
+ *   the postal address and the stop-all link. The guard refuses it if
+ *   either is missing.
+ *
+ * No "just reply" line until a Reply-To mailbox receives mail (F4).
  */
-export function generateScorecardConfirmationEmail(params: { origin: string }): { subject: string; text: string; html: string } {
+export function generateScorecardConfirmationEmail(params: { origin: string; cta?: ConfirmationCta | null }): {
+  subject: string; text: string; html: string; kind: 'scorecard_request' | 'scorecard_request_cta'; optOutUrl?: string
+} {
   const name = OFFER.scorecard.publicName
-  const footer = emailFooter({ origin: params.origin })
+  const cta = params.cta ?? null
+  const kind = cta ? 'scorecard_request_cta' as const : 'scorecard_request' as const
+  const footer = emailFooter({ origin: params.origin, ...(cta ? { postalAddress: cta.postalAddress, optOutUrl: cta.optOutUrl } : {}) })
   const paragraphs = [
     'Hi,',
     `Thanks for requesting a ${name}.`,
     `We're analyzing your site right now to see where leads are slipping through the cracks. You'll get your personalized scorecard in the next 24-48 hours.`,
-    'If you did not request this, you can ignore this email.',
   ]
+  const ctaLine = 'In the meantime, want to fast-track this? Book a Launch Call and we\'ll walk through your biggest lead-capture opportunities together.'
+  const notRequested = cta
+    ? 'If you did not request this, you can ignore this email, or use the link at the bottom to stop all email from Service Ghost.'
+    : 'If you did not request this, you can ignore this email.'
+  const p = (text: string) => `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">${escapeHtml(text)}</p>`
   return {
-    subject: campaignSubject('sg-lead-confirmation', 'scorecard_request'),
-    text: `${paragraphs.join('\n\n')}\n\nService Ghost · Job Capture for Home Service Companies${footer.text}`,
+    subject: campaignSubject('sg-lead-confirmation', kind),
+    kind,
+    ...(cta ? { optOutUrl: cta.optOutUrl } : {}),
+    text: [
+      ...paragraphs,
+      ...(cta ? [`${ctaLine}\nBook your Launch Call: ${cta.launchCallUrl}`] : []),
+      notRequested,
+    ].join('\n\n') + `\n\nService Ghost · Job Capture for Home Service Companies${footer.text}`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -46,7 +79,10 @@ export function generateScorecardConfirmationEmail(params: { origin: string }): 
           </tr>
           <tr>
             <td style="padding:32px 40px">
-              ${paragraphs.map((p) => `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">${escapeHtml(p)}</p>`).join('\n              ')}
+              ${paragraphs.map(p).join('\n              ')}
+              ${cta ? `${p(ctaLine)}
+              <p style="margin:0 0 24px"><a href="${escapeHtml(cta.launchCallUrl)}" style="display:inline-block;padding:12px 24px;background:#fff;color:#111;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;border:1.5px solid #e0e0e0">Book your Launch Call</a></p>` : ''}
+              ${p(notRequested)}
             </td>
           </tr>
           <tr>

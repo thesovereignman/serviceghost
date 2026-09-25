@@ -90,7 +90,13 @@ export const CAMPAIGNS = {
   },
   'sg-lead-confirmation': {
     id: 'sg-lead-confirmation', stream: 'tx', status: 'active', consent: 'lead_form', doubleOptIn: false, guarded: true,
-    objectTag: 'lead_id', kinds: { scorecard_request: { subject: `Your ${SCORECARD} is being prepared`, commercial: false } },
+    objectTag: 'lead_id',
+    kinds: {
+      // Purely transactional: sent while SG_SENDER_POSTAL_ADDRESS (or the opt-out secret) is unset.
+      scorecard_request: { subject: `Your ${SCORECARD} is being prepared`, commercial: false },
+      // The same confirmation with the secondary Launch Call CTA (S4, S7): postal address and stop-all link required.
+      scorecard_request_cta: { subject: `Your ${SCORECARD} is being prepared`, commercial: true },
+    },
     replyTo: 'optional', ignoresUnsubscribe: false, dailyBudget: 20, perRecipientPerDay: 1, perObjectPerDay: 1,
     description: 'Legacy /assessment and hero form confirmation to the person who submitted it (§3 row 1).',
   },

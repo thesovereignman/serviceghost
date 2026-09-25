@@ -185,13 +185,13 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
       const env = {} as NodeJS.ProcessEnv
       const deps = { env, resolveMx: async () => true, transport: (message: Parameters<typeof sendEmail>[0]) => sendEmail(message, { env, client: { async send() { sent.push('x'); return { MessageId: `synthetic-${sent.length}` } } } }) }
       const [fresh] = await db`insert into leads (name, email, source) values ('Synthetic', 'success@simulator.amazonses.com', 'assessment') returning id`
-      const ok = await sendGuardedEmail({ campaignId: 'sg-lead-confirmation', kind: 'scorecard_request', to: 'success@simulator.amazonses.com', objectId: fresh.id, ...content }, deps)
+      const ok = await sendGuardedEmail({ campaignId: 'sg-lead-confirmation', to: 'success@simulator.amazonses.com', objectId: fresh.id, ...content }, deps)
       assert.equal(ok.ok, true)
       const [row] = await db`select campaign_id, stream, object_id, status, message_id from email_sends`
       assert.deepEqual({ ...row }, { campaign_id: 'sg-lead-confirmation', stream: 'tx', object_id: fresh.id, status: 'accepted', message_id: 'synthetic-1' })
       await store.insertSuppression(platformDb(), { recipientHash: recipientHash('bounce@simulator.amazonses.com'), reason: 'bounce', source: 'ses_event' })
       const [bounced] = await db`insert into leads (name, email, source) values ('Synthetic', 'bounce@simulator.amazonses.com', 'assessment') returning id`
-      const refused = await sendGuardedEmail({ campaignId: 'sg-lead-confirmation', kind: 'scorecard_request', to: 'bounce@simulator.amazonses.com', objectId: bounced.id, ...content }, deps)
+      const refused = await sendGuardedEmail({ campaignId: 'sg-lead-confirmation', to: 'bounce@simulator.amazonses.com', objectId: bounced.id, ...content }, deps)
       assert.equal(refused.ok ? 'sent' : refused.reason, 'suppressed')
       assert.equal(sent.length, 1)
     })

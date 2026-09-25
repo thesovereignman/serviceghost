@@ -59,7 +59,7 @@ export type GuardRefusal =
   | TransportRefusal
   | 'not_guarded_campaign' | 'news_requires_double_opt_in' | 'unknown_message_kind' | 'invalid_object_id'
   | 'recipient_role_address' | 'recipient_disposable_domain' | 'recipient_no_mx' | 'recipient_mx_unverified'
-  | 'subject_not_template' | 'shortened_link' | 'missing_privacy_terms' | 'missing_postal_address' | 'missing_opt_out'
+  | 'subject_not_template' | 'shortened_link' | 'missing_privacy_terms' | 'postal_address_missing' | 'postal_address_not_in_body' | 'missing_opt_out'
   | 'missing_reply_to' | 'no_consent' | 'suppressed'
   | ReservationRefusal | 'guard_store_unavailable'
 
@@ -151,8 +151,11 @@ export function contentRefusal(campaign: Campaign, kind: CampaignMessageKind, me
   if (bodies.some(hasShortenedLink)) return 'shortened_link'
   if (!bodies.every((body) => PRIVACY_LINK.test(body) && TERMS_LINK.test(body))) return 'missing_privacy_terms'
   if (kind.commercial) {
+    // C1: never invented. Unset SG_SENDER_POSTAL_ADDRESS refuses every
+    // commercial message (teaser, reminders, the confirmation with its CTA).
     const address = senderPostalAddress(env)
-    if (!address || !includesIn(message, address)) return 'missing_postal_address'
+    if (!address) return 'postal_address_missing'
+    if (!includesIn(message, address)) return 'postal_address_not_in_body'
   }
   if (kind.commercial || campaign.stream === 'news') {
     let url: URL | null = null

@@ -1,13 +1,17 @@
 import 'server-only'
 import { z } from 'zod'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
+import { replyMailboxConfigured, senderPostalAddress } from '@/lib/email/footer'
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 const validationSchema = z.object({ success: z.literal(true), hostname: z.string(), action: z.literal('assessment'), challenge_ts: z.string().datetime() })
 type Verification = { ok: true } | { ok: false; reason: 'unavailable' | 'invalid' }
 
 /** Configuration readiness only, not proof of provider connectivity. Public
- * production intake cannot promise the owner email while delivery is disabled. */
+ * production intake cannot promise the owner email while delivery is disabled,
+ * nor while the guard would refuse the teaser: it carries the Growth
+ * Assessment CTA, so it needs SG_SENDER_POSTAL_ADDRESS (C1), and assessment
+ * mail needs a Reply-To mailbox (SES_REPLY_TO, F4). */
 export function isAssessmentIntakeReady(env: NodeJS.ProcessEnv = process.env) {
   if (env.SG_ASSESSMENT_INTAKE_ENABLED !== 'true') return false
   if (env.NODE_ENV !== 'production') return true
@@ -16,6 +20,7 @@ export function isAssessmentIntakeReady(env: NodeJS.ProcessEnv = process.env) {
     // One allowlist (ASSESSMENT_CALENDAR_HOSTS) and one verified-calendar rule.
     return origin.protocol === 'https:' && !origin.username && !origin.password &&
       getAssessmentCalendarUrl(env) !== null && env.SG_ASSESSMENT_EMAIL_ENABLED === 'true' &&
+      senderPostalAddress(env) !== null && replyMailboxConfigured(env) &&
       Boolean(env.SG_ASSESSMENT_TOKEN_SECRET && env.SG_ASSESSMENT_TOKEN_SECRET.length >= 32 &&
         env.SG_ASSESSMENT_TURNSTILE_SECRET_KEY && env.NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY &&
         /^postgres(?:ql)?:\/\//.test(env.DATABASE_URL_POOLED || env.DATABASE_URL || '') &&

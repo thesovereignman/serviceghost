@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { assessmentMailOutcome, buildAssessmentMessage, sendAssessmentMail } from './mail'
-import { renderAssessmentMail, type AssessmentMailInput } from './templates'
+import { assessmentCampaignId, renderAssessmentMail, teaserScoreLine, type AssessmentMailInput } from './templates'
+import { campaignSubject } from '@/lib/email/campaigns'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { sendEmail, type SesSender } from '@/lib/email/ses'
 import type { GuardStore } from '@/lib/email/guard'
@@ -86,4 +87,54 @@ test('an assessment send goes through the guard to SES with the tenant, sg-tx an
   assert.deepEqual([tags.campaign_id, tags.outbox_id, tags.case_id, tags.message_kind], ['sg-business-leak-v1', OUTBOX, CASE, 'teaser'])
   // Switched off (Phase 1 default): nothing is attempted.
   assert.equal((await sendAssessmentMail(input, { env: noEnv, store })).status, 'retryable')
+})
+
+test('D6: the teaser counts assessed checks; /100 only when every check was assessed; never "score pending"', () => {
+  const partial = { score: null, coverage: { assessed: 3, total: 10, unknown: 7 }, strengths: [], findings: [] } as unknown as NonNullable<AssessmentMailInput['report']>
+  const full = { score: 87, coverage: { assessed: 10, total: 10, unknown: 0 }, strengths: [], findings: [] } as unknown as NonNullable<AssessmentMailInput['report']>
+  assert.equal(teaserScoreLine(partial), '3 of 10 website checks assessed.')
+  assert.equal(teaserScoreLine(full), 'Website score: 87/100, with 10 of 10 checks assessed.')
+  // A total with unknown checks is never shown, even if one were supplied.
+  assert.equal(teaserScoreLine({ ...partial, score: 40 }), '3 of 10 website checks assessed.')
+  for (const report of [partial, full]) {
+    const mail = renderAssessmentMail({ ...input, report }, footer)
+    for (const body of [mail.text, mail.html]) {
+      assert.doesNotMatch(body, /pending|withheld/i)
+      assert.equal(/\/100/.test(body), report === full)
+      assert.match(body, /\d+ of 10 (website )?checks assessed/)
+    }
+  }
+})
+
+test('every assessment email: template subject, Privacy/Terms, no reply wording; commercial kinds add the postal address and the stop-all link (C1, C3, C5, F4, U4)', () => {
+  const kinds = ['teaser', 'consent', 'plan', 'reminder_2', 'reminder_5'] as const
+  for (const kind of kinds) {
+    const mail = renderAssessmentMail({ ...input, kind, reminderConsent: true, consentUrl: 'https://serviceghost.ai/assessment/confirm/test', calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/growth' }, footer)
+    const commercial = kind === 'teaser' || kind.startsWith('reminder_')
+    assert.equal(mail.commercial, commercial, kind)
+    assert.equal(mail.subject, campaignSubject(assessmentCampaignId(kind), kind), kind)
+    assert.doesNotMatch(mail.subject, /example|serviceghost\.ai|@/, `${kind}: no submitted or site text in the subject`)
+    for (const body of [mail.text, mail.html]) {
+      assert.match(body, /https:\/\/serviceghost\.ai\/privacy/, kind)
+      assert.match(body, /https:\/\/serviceghost\.ai\/terms/, kind)
+      assert.doesNotMatch(body, /reply/i, `${kind}: no reply wording until a Reply-To mailbox receives mail`)
+      assert.equal(body.includes(POSTAL), commercial, `${kind}: postal address`)
+      assert.equal(/Stop all email from Service Ghost/.test(body), commercial, `${kind}: stop-all link`)
+      assert.equal(body.includes(input.unsubscribeUrl), commercial, `${kind}: opt-out URL`)
+    }
+    assert.doesNotMatch(mail.text, /Book your free Growth Assessment/, `${kind}: the old plan CTA is gone (#24)`)
+    if (kind === 'plan') assert.doesNotMatch(mail.text, /Book/, 'the plan has no booking CTA (#24)')
+  }
+})
+
+test('without SG_SENDER_POSTAL_ADDRESS the guard refuses the teaser as postal_address_missing; the plan still sends', async () => {
+  const client: SesSender = { async send() { return { MessageId: 'synthetic' } } }
+  const store: GuardStore = { hasConsent: async () => true, isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
+  const env = { SG_ASSESSMENT_EMAIL_ENABLED: 'true', SES_REPLY_TO: 'replies@simulator.amazonses.com' } as unknown as NodeJS.ProcessEnv
+  const deps = { env, store, resolveMx: async () => true, transport: (message: Parameters<typeof sendEmail>[0]) => sendEmail(message, { client, env }) }
+  assert.deepEqual(await sendAssessmentMail(input, deps), { status: 'failed', error: 'Not sent: postal_address_missing' })
+  assert.deepEqual(await sendAssessmentMail({ ...input, kind: 'plan' }, deps), { status: 'accepted', messageId: 'synthetic' })
+  // No Reply-To mailbox: assessment mail is refused outright (F4).
+  const noReply = { ...env, SES_REPLY_TO: '', SG_SENDER_POSTAL_ADDRESS: POSTAL } as unknown as NodeJS.ProcessEnv
+  assert.deepEqual(await sendAssessmentMail({ ...input, kind: 'plan' }, { ...deps, env: noReply }), { status: 'failed', error: 'Not sent: missing_reply_to' })
 })
