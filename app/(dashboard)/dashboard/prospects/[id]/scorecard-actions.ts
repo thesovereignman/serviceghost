@@ -44,9 +44,18 @@ const scorecardSchema = z.object({
   status: z.enum(['not_started', 'in_progress', 'completed', 'delivered']).optional(),
 })
 
+
 export type ScorecardInput = z.infer<typeof scorecardSchema>
 
+/** The statuses an operator may set; also validated server-side. */
+const scorecardStatus = z.enum(['not_started', 'in_progress', 'completed', 'delivered'])
+
 export async function upsertScorecard(input: ScorecardInput) {
+  // K5 / Next data-security guide: every server action is reachable by a
+  // direct POST, so each one checks the session itself, not only proxy.ts.
+  if (!(await isAuthenticated())) {
+    return { ok: false, error: 'Unauthorized' }
+  }
   const parsed = scorecardSchema.safeParse(input)
   if (!parsed.success) {
     return { ok: false, error: 'Invalid input', issues: parsed.error.issues }
@@ -103,6 +112,12 @@ export async function upsertScorecard(input: ScorecardInput) {
 }
 
 export async function updateScorecardStatus(prospectId: string, status: 'not_started' | 'in_progress' | 'completed' | 'delivered') {
+  if (!(await isAuthenticated())) {
+    return { ok: false, error: 'Unauthorized' }
+  }
+  if (!z.string().uuid().safeParse(prospectId).success || !scorecardStatus.safeParse(status).success) {
+    return { ok: false, error: 'Invalid input' }
+  }
   const [existing] = await db
     .select()
     .from(prospectScorecards)
