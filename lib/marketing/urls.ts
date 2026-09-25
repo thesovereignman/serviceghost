@@ -34,3 +34,38 @@ export function launchCallEmbedUrl(base = LAUNCH_CALL_URL, extraQuery = ''): str
     return `${base}${join}embed=true${extraQuery ? `&${extraQuery}` : ''}`
   }
 }
+
+/**
+ * Hosts allowed to serve the free 30-minute Growth Assessment calendar:
+ * GHL's widget host and the branded GHL booking domain. Imported by the
+ * intake readiness gate so the list is defined once.
+ */
+export const ASSESSMENT_CALENDAR_HOSTS: readonly string[] = ['api.leadconnectorhq.com', 'link.serviceghost.co']
+
+function sameCalendar(a: URL, b: string): boolean {
+  try {
+    const other = new URL(b)
+    const id = (url: URL) => url.pathname.replace(/\/+$/, '').split('/').pop() || ''
+    return a.hostname === other.hostname && id(a) === id(other)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * The dedicated Growth Assessment calendar (founder decision D4), or null.
+ * Enabled only after ASSESSMENT_CALENDAR_VERIFIED=true, only on an allowed
+ * HTTPS host, and never when it points at the Launch Call calendar. Returns
+ * the normalized URL, which every caller compares against (never the raw env).
+ */
+export function getAssessmentCalendarUrl(env: NodeJS.ProcessEnv = process.env): string | null {
+  if (env.ASSESSMENT_CALENDAR_VERIFIED !== 'true' || !env.ASSESSMENT_CALENDAR_URL) return null
+  try {
+    const url = new URL(env.ASSESSMENT_CALENDAR_URL)
+    if (url.protocol !== 'https:' || !ASSESSMENT_CALENDAR_HOSTS.includes(url.hostname) || url.username || url.password) return null
+    if (sameCalendar(url, LAUNCH_CALL_URL)) return null
+    return url.toString()
+  } catch {
+    return null
+  }
+}

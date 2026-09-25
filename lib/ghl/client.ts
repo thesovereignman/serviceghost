@@ -96,6 +96,31 @@ export async function upsertContact(
   return data as GhlContact
 }
 
+/**
+ * Strict email-only upsert transport for callers that must classify the raw
+ * provider response themselves (the assessment CRM job). Sends only the
+ * location and the email address: never tags, names, phones or custom fields,
+ * so it cannot overwrite a contact or trigger tag-based workflows. Does not
+ * follow redirects and does not throw on HTTP errors; the caller reads status.
+ */
+export function postStrictContactUpsert(
+  body: { locationId: string; email: string },
+  options: { token: string; request?: typeof fetch; timeoutMs?: number },
+): Promise<Response> {
+  return (options.request ?? fetch)(`${GHL_API_BASE}/contacts/upsert`, {
+    method: 'POST',
+    redirect: 'error',
+    signal: AbortSignal.timeout(options.timeoutMs ?? 10_000),
+    headers: {
+      Authorization: `Bearer ${options.token}`,
+      Version: 'v3',
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ locationId: body.locationId, email: body.email }),
+  })
+}
+
 export async function addTags(contactId: string, tags: string[]): Promise<void> {
   if (!tags.length) return
   await ghlFetch(`/contacts/${encodeURIComponent(contactId)}/tags`, {

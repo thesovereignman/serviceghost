@@ -1,5 +1,6 @@
-import { SESv2Client, SendEmailCommand, type SendEmailCommandInput } from '@aws-sdk/client-sesv2'
+import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2'
 import { env } from '@/lib/env'
+import { sesStreamIdentity } from './streams'
 
 let sesClient: SESv2Client | null = null
 
@@ -121,23 +122,7 @@ export function isSESConfigured(): boolean {
 // unchanged here; moving it onto a stream is a separate hardening pass.
 // ---------------------------------------------------------------------------
 
-export type SesStream = 'tx' | 'news'
-
-export const SES_TENANT_NAME = 'service-ghost'
-
-export const SES_STREAMS = {
-  tx: { from: 'Service Ghost <noreply@tx.serviceghostmail.com>', configurationSet: 'sg-tx' },
-  news: { from: 'Service Ghost <noreply@news.serviceghostmail.com>', configurationSet: 'sg-news' },
-} as const satisfies Record<SesStream, { from: string; configurationSet: string }>
-
-/** Sender identity, tenant and configuration set for a stream. */
-export function sesStreamIdentity(stream: SesStream) {
-  return {
-    FromEmailAddress: SES_STREAMS[stream].from,
-    ConfigurationSetName: SES_STREAMS[stream].configurationSet,
-    TenantName: SES_TENANT_NAME,
-  } satisfies Partial<SendEmailCommandInput>
-}
+export { SES_STREAMS, SES_TENANT_NAME, sesStreamIdentity, type SesStream } from './streams'
 
 const streamClients = new Map<number, SESv2Client>()
 

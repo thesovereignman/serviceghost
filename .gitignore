@@ -58,3 +58,8 @@ research/content/reel-outlier-research/runs/
 
 # Firecrawl local scrape cache
 .firecrawl/
+
+# Disposable browser verification artifacts and auth state
+/test-results/
+/playwright-report/
+/playwright/.auth/
