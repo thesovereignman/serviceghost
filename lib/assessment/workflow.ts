@@ -1,6 +1,6 @@
 import 'server-only'
 import { randomUUID } from 'node:crypto'
-import { and, asc, eq, inArray, or, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, or, sql } from 'drizzle-orm'
 import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox } from '@/db/schema'
 import { platformDb } from '@/lib/platform/database'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
@@ -25,14 +25,15 @@ export async function runNextAssessmentCollection(collect = collectAssessmentEvi
     if (!job) return null
     if (job.attempts >= 3) {
       await tx.update(assessmentJobs).set({ state: 'failed', leaseToken: null, leaseExpiresAt: null, completedAt: time, errorCode: 'attempts_exhausted' }).where(eq(assessmentJobs.id, job.id))
-      await tx.update(assessmentCases).set({ status: 'failed', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+      await tx.update(assessmentCases).set({ status: 'failed', updatedAt: time }).where(and(eq(assessmentCases.id, job.caseId), NOT_IN_REVIEW))
       return null
     }
     const leaseToken = randomUUID()
     await tx.update(assessmentJobs).set({ state: 'running', attempts: job.attempts + 1, leaseToken,
       leaseExpiresAt: sql`now() + interval '5 minutes'`, errorCode: null }).where(eq(assessmentJobs.id, job.id))
     const [assessment] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, job.caseId)).limit(1)
-    await tx.update(assessmentCases).set({ status: 'collecting', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+    // P17: a case in review (an operator hold, placed while the job waited) stays in review.
+    await tx.update(assessmentCases).set({ status: 'collecting', updatedAt: time }).where(and(eq(assessmentCases.id, job.caseId), NOT_IN_REVIEW))
     return { job, assessment, leaseToken }
   })
   if (!claimed) return null
@@ -42,26 +43,38 @@ export async function runNextAssessmentCollection(collect = collectAssessmentEvi
     const homepage = evidence.pages[0]
     const evidenceReview = evidence.eligibility !== 'eligible' || !homepage || homepage.status === null || homepage.status >= 400 || Boolean(homepage.error)
     let needsReview = evidenceReview
+    let held = false
     const completed = await platformDb().transaction(async (tx) => {
+      // Same lock order as the operator actions: recipient, then case, then job.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${'assessment-recipient:' + claimed.assessment.email}, 0))`)
+      const [current] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, claimed.job.caseId)).for('update').limit(1)
       const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.id, claimed.job.id),
         eq(assessmentJobs.state, 'running'), eq(assessmentJobs.leaseToken, claimed.leaseToken), sql`${assessmentJobs.leaseExpiresAt} > now()`)).for('update').limit(1)
-      if (!job) return false
+      if (!job || !current) return false
       // P7: an address whose MX lookup failed at intake is reviewed before any automatic email.
       const [unverified] = await tx.select({ id: assessmentEvents.id }).from(assessmentEvents)
         .where(and(eq(assessmentEvents.caseId, job.caseId), eq(assessmentEvents.type, EMAIL_UNVERIFIED_EVENT))).limit(1)
       needsReview = evidenceReview || Boolean(unverified)
+      // P17: completing the collection never lifts an operator hold, never
+      // moves a booked (or later) case back to teaser_ready, and never queues
+      // email automatically for either. The result is saved for the operator.
+      held = await operatorHoldActive(tx, job.caseId)
+      const booked = Boolean(current.bookedAt) || !PRE_BOOKING_STAGES.includes(current.stage)
+      const status = held || needsReview ? 'review' : 'ready'
       await tx.update(assessmentCases).set({ publicResult: result, evidence, flags: evidence.limitations,
-        status: needsReview ? 'review' : 'ready', stage: 'teaser_ready', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+        status, stage: current.stage === 'requested' ? 'teaser_ready' : current.stage, updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
       await tx.update(assessmentJobs).set({ state: 'succeeded', leaseToken: null, leaseExpiresAt: null, completedAt: time }).where(eq(assessmentJobs.id, job.id))
+      const autoSend = status === 'ready' && !booked
       await tx.insert(assessmentEvents).values({ caseId: job.caseId, provider: 'worker', providerEventId: `collected:${job.id}:${claimed.leaseToken}`,
-        type: needsReview ? 'review_required' : 'result_ready', occurredAt: time, details: { rubricVersion: result.rubricVersion, costCents: 0 } })
-      if (!needsReview) {
+        type: status === 'review' ? 'review_required' : 'result_ready', occurredAt: time,
+        details: { rubricVersion: result.rubricVersion, costCents: 0, ...(held ? { reason: 'operator_hold' } : {}), ...(status === 'ready' && booked ? { autoSend: false, reason: 'already_booked' } : {}) } })
+      if (autoSend) {
         await tx.insert(assessmentOutbox).values({ caseId: job.caseId, kind: 'teaser' }).onConflictDoNothing(OUTBOX_INTENT_CONFLICT)
         if (claimed.assessment.reminderRequested) await tx.insert(assessmentOutbox).values({ caseId: job.caseId, kind: 'consent' }).onConflictDoNothing(OUTBOX_INTENT_CONFLICT)
       }
       return true
     })
-    return { jobId: claimed.job.id, state: completed ? (needsReview ? 'review' : 'ready') : 'superseded' }
+    return { jobId: claimed.job.id, state: completed ? (needsReview || held ? 'review' : 'ready') : 'superseded' }
   } catch {
     await platformDb().transaction(async (tx) => {
       const [job] = await tx.select().from(assessmentJobs).where(and(eq(assessmentJobs.id, claimed.job.id), eq(assessmentJobs.state, 'running'),
@@ -70,7 +83,7 @@ export async function runNextAssessmentCollection(collect = collectAssessmentEvi
       const failed = job.attempts >= 3
       await tx.update(assessmentJobs).set({ state: failed ? 'failed' : 'queued', leaseToken: null, leaseExpiresAt: null,
         errorCode: 'collection_failed', availableAt: sql`now() + interval '2 minutes'`, completedAt: failed ? time : null }).where(eq(assessmentJobs.id, job.id))
-      await tx.update(assessmentCases).set({ status: failed ? 'failed' : 'queued', updatedAt: time }).where(eq(assessmentCases.id, job.caseId))
+      await tx.update(assessmentCases).set({ status: failed ? 'failed' : 'queued', updatedAt: time }).where(and(eq(assessmentCases.id, job.caseId), NOT_IN_REVIEW))
     })
     return { jobId: claimed.job.id, state: 'collection_failed' }
   }
@@ -130,7 +143,9 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
     const reminderStopped = await tx.select({ id: assessmentCases.id }).from(assessmentCases).where(and(eq(assessmentCases.email, current.email),
       sql`(${assessmentCases.reminderStoppedAt} is not null or ${assessmentCases.bookedAt} is not null or ${assessmentCases.repliedAt} is not null)`)).limit(1)
     const reminder = intent.kind.startsWith('reminder_')
-    const blocked = current.suppressedAt || suppression.length || expired || current.status !== 'ready' ||
+    // P16: the reviewed plan is an explicit operator release; the case status
+    // (for example 'review' after a later hold) does not block it.
+    const blocked = current.suppressedAt || suppression.length || expired || (intent.kind !== 'plan' && current.status !== 'ready') ||
       (reminder && (process.env.SG_ASSESSMENT_REMINDERS_ENABLED !== 'true' || !current.reminderConfirmedAt || reminderStopped.length || !current.ghlContactId || !current.ghlLocationId)) ||
       (intent.kind === 'consent' && (current.reminderConfirmedAt || reminderStopped.length || !current.reminderRequested))
     if (blocked || process.env.SG_ASSESSMENT_EMAIL_ENABLED !== 'true') {
@@ -173,6 +188,22 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
     }
     return { outboxId: intent.id, state: outcome.status }
   })
+}
+
+/** Stages before a booking; anything later means the owner has already moved on (P17). */
+export const PRE_BOOKING_STAGES: readonly string[] = ['requested', 'teaser_ready']
+const NOT_IN_REVIEW = sql`${assessmentCases.status} <> 'review'`
+
+/**
+ * P17: an operator hold is active from a 'hold' (or a "not eligible"
+ * decision) until the next 'approve_result'. Retrying collection does not
+ * lift it.
+ */
+export async function operatorHoldActive(tx: Transaction, caseId: string): Promise<boolean> {
+  const [latest] = await tx.select({ type: assessmentEvents.type }).from(assessmentEvents).where(and(eq(assessmentEvents.caseId, caseId), eq(assessmentEvents.provider, 'operator'),
+    or(inArray(assessmentEvents.type, ['hold', 'approve_result']), and(eq(assessmentEvents.type, 'set_eligibility'), sql`${assessmentEvents.details}->>'eligibility' = 'ineligible'`))))
+    .orderBy(desc(assessmentEvents.receivedAt), desc(assessmentEvents.id)).limit(1)
+  return Boolean(latest && latest.type !== 'approve_result')
 }
 
 /**

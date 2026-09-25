@@ -492,6 +492,63 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.equal((await teaser(held.id)).state, 'queued')
     })
 
+    await suite.test('P17: collection completion keeps an operator hold and a booked stage, and queues no email for either', async () => {
+      await isolate(); await freshDailyBudget()
+      const act = await operator()
+      const held = await create(intake({ reminderConsent: true }))
+      await act({ caseId: held.id, action: 'hold', note: 'Checking the site by hand first.' })
+      assert.equal((await workflow.runNextAssessmentCollection(async (url) => evidence(url)))?.state, 'review')
+      const heldRow = (await db`select status, stage, public_result from assessment_cases where id=${held.id}`)[0]
+      assert.deepEqual([heldRow.status, heldRow.stage], ['review', 'teaser_ready'])
+      assert.ok(heldRow.public_result, 'the result is saved for the operator')
+      assert.equal((await db`select * from assessment_outbox where case_id=${held.id}`).length, 0)
+      // Retrying the collection does not lift the hold either.
+      await act({ caseId: held.id, action: 'retry_collection', note: 'The site was down.' })
+      assert.equal((await workflow.runNextAssessmentCollection(async (url) => evidence(url)))?.state, 'review')
+      assert.equal((await db`select status from assessment_cases where id=${held.id}`)[0].status, 'review')
+      assert.equal((await db`select * from assessment_outbox where case_id=${held.id}`).length, 0)
+      // Approval lifts it.
+      await act({ caseId: held.id, action: 'approve_result', note: 'Evidence checked.' })
+      assert.equal((await db`select status from assessment_cases where id=${held.id}`)[0].status, 'ready')
+      assert.deepEqual((await db`select kind, state from assessment_outbox where case_id=${held.id}`).map((r) => [r.kind, r.state]), [['teaser', 'queued']])
+
+      await isolate()
+      const booked = await create(intake())
+      await db`update assessment_cases set stage='booked', booked_at=now() where id=${booked.id}`
+      assert.equal((await workflow.runNextAssessmentCollection(async (url) => evidence(url)))?.state, 'ready')
+      const bookedRow = (await db`select status, stage from assessment_cases where id=${booked.id}`)[0]
+      assert.deepEqual([bookedRow.status, bookedRow.stage], ['ready', 'booked'], 'booked is never moved back to teaser_ready')
+      assert.equal((await db`select * from assessment_outbox where case_id=${booked.id}`).length, 0, 'no automatic teaser after a booking')
+      assert.equal((await db`select details from assessment_events where case_id=${booked.id} and type='result_ready'`)[0].details.reason, 'already_booked')
+    })
+
+    await suite.test('P16: approval restores what a hold paused and keeps the stage; the plan email is not blocked by the case status', async () => {
+      await isolate(); await freshDailyBudget()
+      const act = await operator()
+      const row = await ready()
+      const sent: string[] = []
+      const send = async (mail: { kind: string }) => { sent.push(mail.kind); return { status: 'accepted' as const, messageId: randomUUID() } }
+      await workflow.runNextAssessmentEmail(send)
+      assert.deepEqual(sent, ['teaser'])
+      await act({ caseId: row.id, action: 'save_questionnaire', answers: { priority: 'More booked jobs', inquirySource: '', inquiryVolume: '', responseProcess: '', constraint: '', decisionMaker: '' }, note: 'Call notes.' })
+      await act({ caseId: row.id, action: 'save_plan', plan: { summary: 'Synthetic plan', assumptions: [], actions: [{ title: 'Answer every enquiry', owner: 'Owner', effortEstimate: 'Two hours', dueDay: 7, successMeasure: 'Reply time', evidence: 'Owner answer', tradeoff: 'Time' }] } })
+      await act({ caseId: row.id, action: 'release_plan', expectedVersion: 1, note: 'Reviewed against the call notes.' })
+      assert.equal((await db`select stage from assessment_cases where id=${row.id}`)[0].stage, 'plan_released')
+
+      await act({ caseId: row.id, action: 'hold', note: 'Owner asked to change a priority.' })
+      assert.deepEqual((await db`select state, error_code from assessment_outbox where case_id=${row.id} and kind='plan'`).map((r) => [r.state, r.error_code]), [['cancelled', 'operator_hold']])
+      await act({ caseId: row.id, action: 'approve_result', note: 'Priority confirmed with the owner.' })
+      const approved = (await db`select status, stage from assessment_cases where id=${row.id}`)[0]
+      assert.deepEqual([approved.status, approved.stage], ['ready', 'plan_released'], 'approval restores the status and keeps the later stage')
+      assert.equal((await db`select state from assessment_outbox where case_id=${row.id} and kind='plan'`)[0].state, 'queued')
+      assert.equal((await db`select state from assessment_outbox where case_id=${row.id} and kind='teaser'`)[0].state, 'accepted', 'the sent teaser is not requeued')
+
+      // The plan goes out even if the case is back in review for another reason.
+      await db`update assessment_cases set status='review' where id=${row.id}`
+      await workflow.runNextAssessmentEmail(send)
+      assert.deepEqual(sent, ['teaser', 'plan'])
+    })
+
     await suite.test('a revised plan gets its own email intent; a repeated release does not (B4)', async () => {
       const { OUTBOX_PLAN_CONFLICT } = repo
       const { assessmentOutbox } = await import('@/db/schema')

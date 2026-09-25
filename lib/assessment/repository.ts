@@ -506,10 +506,16 @@ export async function applyOperatorAssessmentAction(tx: Transaction, actor: { us
     await tx.update(assessmentJobs).set({ state: 'queued', attempts: 0, availableAt: time, completedAt: null, errorCode: null }).where(eq(assessmentJobs.id, job.id))
     await tx.update(assessmentCases).set({ status: 'queued', updatedAt: time }).where(eq(assessmentCases.id, row.id))
   } else if (data.action === 'approve_result') {
+    // P16: approval lifts the hold and restores what it paused: the status,
+    // the stage (only a case still at 'requested' moves on to 'teaser_ready';
+    // a booked or later stage is kept) and every email the hold or a "not
+    // eligible" decision cancelled (teaser, reminder confirmation, plan). The
+    // send-time checks still decide whether each one goes out.
     if (!data.note || !row.publicResult) throw new Error('Existing result and review note required')
-    await tx.update(assessmentCases).set({ status: 'ready', updatedAt: time }).where(eq(assessmentCases.id, row.id))
+    await tx.update(assessmentCases).set({ status: 'ready', ...(row.stage === 'requested' ? { stage: 'teaser_ready' } : {}), updatedAt: time }).where(eq(assessmentCases.id, row.id))
     await tx.insert(assessmentOutbox).values({ caseId: row.id, kind: 'teaser' }).onConflictDoNothing(OUTBOX_INTENT_CONFLICT)
-    await tx.update(assessmentOutbox).set({ state: 'queued', errorCode: null, availableAt: time }).where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.kind, 'teaser'), eq(assessmentOutbox.state, 'cancelled'), eq(assessmentOutbox.attempts, 0), eq(assessmentOutbox.errorCode, 'operator_hold')))
+    await tx.update(assessmentOutbox).set({ state: 'queued', errorCode: null, availableAt: time, leaseToken: null, leaseExpiresAt: null })
+      .where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.state, 'cancelled'), inArray(assessmentOutbox.errorCode, ['operator_hold', 'operator_ineligible'])))
   } else if (data.action === 'link_contact') {
     if (!data.contactId || !data.locationId || data.locationId !== process.env.SG_ASSESSMENT_GHL_LOCATION_ID) throw new Error('Verified sales location required')
     await tx.update(assessmentCases).set({ ghlContactId: data.contactId, ghlLocationId: data.locationId, updatedAt: time }).where(eq(assessmentCases.id, row.id))
