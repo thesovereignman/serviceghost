@@ -4,7 +4,6 @@ import Script from 'next/script'
 import { useEffect, useRef, useState } from 'react'
 
 type TurnstileApi = {
-  ready: (callback: () => void) => void
   render: (container: HTMLElement, options: {
     sitekey: string; action: 'assessment'; theme: 'light'; size: 'flexible'; 'response-field': false
     callback: (token: string) => void
@@ -31,9 +30,15 @@ export function IntakeVerification({ resetAfterError }: { resetAfterError?: obje
     const api = turnstile()
     if (!sitekey || !loaded || !api) return
     let active = true
-    api.ready(() => {
-      if (!active || !container.current || widgetId.current !== null) return
-      const clear = () => { if (response.current) response.current.value = '' }
+    // Render directly. next/script injects api.js as an async script, and
+    // Cloudflare's turnstile.ready() throws on an async script ("Remove
+    // async/defer … before using turnstile.ready()"). The throw escaped this
+    // effect and replaced / and /assessment with the root error page. onReady
+    // (which sets `loaded`) only fires after api.js has loaded, so the API is
+    // ready here.
+    if (!container.current || widgetId.current !== null) return
+    const clear = () => { if (response.current) response.current.value = '' }
+    try {
       widgetId.current = api.render(container.current, {
         sitekey, action: 'assessment', theme: 'light', size: 'flexible', 'response-field': false,
         callback: (token) => { if (active && response.current) { response.current.value = token; setFailed(false) } },
@@ -41,7 +46,11 @@ export function IntakeVerification({ resetAfterError }: { resetAfterError?: obje
         'expired-callback': clear,
         'timeout-callback': clear,
       }) ?? null
-    })
+    } catch {
+      // A widget failure must never take the page down; the form shows the
+      // retry message and the server still rejects a missing token.
+      queueMicrotask(() => { if (active) setFailed(true) })
+    }
     return () => {
       active = false
       if (widgetId.current !== null) api.remove(widgetId.current)
