@@ -1,7 +1,7 @@
 import 'server-only'
 import { and, eq, sql } from 'drizzle-orm'
 import { emailMarketingOptOuts, emailSends, emailSuppressions } from '@/db/schema'
-import { platformDb } from '@/lib/platform/database'
+import { emailDb, platformDb } from '@/lib/platform/database'
 import { BRAND_DAILY_CAP, RECIPIENT_DOMAIN_DAILY_CAP } from './campaigns'
 import type { ConsentQuery, GuardStore, ReservationRequest, SendCompletion } from './guard'
 
@@ -10,6 +10,10 @@ import type { ConsentQuery, GuardStore, ReservationRequest, SendCompletion } fro
  * suppression list and the email_sends log (migration 0005). Addresses are
  * compared in the source tables and never written to the email tables; only
  * the hashes from lib/email/hash.ts are.
+ *
+ * The guard's four calls (hasConsent, isSuppressed, reserve, complete) use
+ * their own pool, emailDb(): senders such as the assessment email worker call
+ * the guard from inside a platformDb() transaction (lib/platform/database.ts).
  */
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -18,7 +22,7 @@ const COUNTED = sql`status in ('reserved', 'accepted', 'uncertain')`
 const UTC_DAY_START = sql`date_trunc('day', now() at time zone 'UTC') at time zone 'UTC'`
 
 async function exists(query: ReturnType<typeof sql>): Promise<boolean> {
-  const rows = await platformDb().execute(query)
+  const rows = await emailDb().execute(query)
   return rows.length > 0
 }
 
@@ -66,7 +70,7 @@ export async function isSuppressed(recipientHash: string, { ignoreUnsubscribe, m
  */
 export async function reserve(request: ReservationRequest) {
   const { campaign } = request
-  return platformDb().transaction(async (tx) => {
+  return emailDb().transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('sg-email-guard-v1', 0))`)
     const [counts] = await tx.execute<{ brand: number; campaign: number; recipient: number; domain: number; object: number }>(sql`
       select
@@ -92,7 +96,7 @@ export async function reserve(request: ReservationRequest) {
 }
 
 export async function complete(sendId: string, completion: SendCompletion): Promise<void> {
-  await platformDb().update(emailSends).set(completion.status === 'accepted'
+  await emailDb().update(emailSends).set(completion.status === 'accepted'
     ? { status: 'accepted', messageId: completion.messageId, acceptedAt: sql`now()`, error: null }
     : { status: completion.status, error: completion.error.slice(0, 200) })
     .where(and(eq(emailSends.id, sendId), eq(emailSends.status, 'reserved')))

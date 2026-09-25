@@ -16,3 +16,16 @@ function createDatabase() {
 export function platformDb() {
   return database ??= createDatabase()
 }
+
+/**
+ * A separate small pool for the email guard store (lib/email/store.ts). The
+ * assessment email worker calls the guard while it holds a platformDb()
+ * transaction and the recipient lock; if the guard's queries needed a
+ * platformDb() connection too, two overlapping sweeps could hold both
+ * connections and wait on each other forever (PostgreSQL cannot see that
+ * cycle). The guard's own queries never wait on a platform transaction.
+ */
+let emailDatabase: ReturnType<typeof createDatabase> | undefined
+export function emailDb() {
+  return emailDatabase ??= createDatabase()
+}

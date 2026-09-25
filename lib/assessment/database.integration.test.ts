@@ -35,8 +35,8 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
     const repo = await import('./repository')
     const workflow = await import('./workflow')
     const access = await import('./access')
-    const { platformDb } = await import('@/lib/platform/database')
-    closeApp = () => platformDb().$client.end()
+    const { platformDb, emailDb } = await import('@/lib/platform/database')
+    closeApp = async () => { await platformDb().$client.end(); await emailDb().$client.end() }
     // Each synthetic owner gets its own registrable domain, so the shared
     // per-domain intake cap (lib/intake/limits.ts) never couples tests.
     const intake = (overrides: Record<string, unknown> = {}) => ({ requestKey: randomUUID(), name: 'Synthetic owner', email: `owner@${randomUUID()}.test`, website: `https://${randomUUID()}.example.test`, ...overrides })
@@ -585,6 +585,40 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       const release = (planVersion: number) => platformDb().insert(assessmentOutbox).values({ caseId: row.id, kind: 'plan', planVersion }).onConflictDoNothing(OUTBOX_PLAN_CONFLICT)
       await release(1); await release(1); await release(2)
       assert.deepEqual((await db`select plan_version from assessment_outbox where case_id=${row.id} and kind='plan' order by plan_version`).map((r) => r.plan_version), [1, 2])
+    })
+
+    await suite.test('the real guard sends from inside the email worker; two workers on one case never exhaust the platform pool', async () => {
+      // runNextAssessmentEmail holds a platform connection and the recipient
+      // lock around the send; the guard store must not need another platform
+      // connection (max 2), or two overlapping sweeps wait on each other forever.
+      await isolate()
+      const { sendAssessmentMail } = await import('./mail')
+      const origin = process.env.SG_ASSESSMENT_PUBLIC_ORIGIN
+      process.env.SG_ASSESSMENT_PUBLIC_ORIGIN = 'https://serviceghost.test'
+      let timer: NodeJS.Timeout | undefined
+      try {
+        const row = await ready({ reminderConsent: true })
+        await db`update assessment_outbox set available_at=now() where case_id=${row.id}`
+        assert.deepEqual((await db`select kind from assessment_outbox where case_id=${row.id} and state='queued' order by kind`).map((r) => r.kind), ['consent', 'teaser'])
+        const env = { ...process.env, SG_SENDER_POSTAL_ADDRESS: 'Synthetic postal address, Suite 0', SES_REPLY_TO: 'reply@simulator.amazonses.com' }
+        const transported: string[] = []
+        // A fake SES transport: nothing leaves the process. It takes a moment,
+        // so both workers are inside their send transactions at once.
+        const send = (mail: Parameters<typeof sendAssessmentMail>[0]) => sendAssessmentMail(mail, {
+          env, resolveMx: async () => true,
+          transport: async (message) => { transported.push(message.tags.message_kind); await new Promise((r) => setTimeout(r, 100)); return { ok: true, messageId: randomUUID() } },
+        })
+        const deadlock = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('email workers did not finish: the pool is exhausted')), 20_000) })
+        const results = await Promise.race([Promise.all([workflow.runNextAssessmentEmail(send), workflow.runNextAssessmentEmail(send)]), deadlock])
+        assert.deepEqual(results.map((r) => r?.state).sort(), ['accepted', 'accepted'])
+        assert.deepEqual(transported.sort(), ['consent', 'teaser'])
+        assert.deepEqual((await db`select state from assessment_outbox where case_id=${row.id} and kind in ('teaser','consent')`).map((r) => r.state), ['accepted', 'accepted'])
+        const sends = await db`select s.status from email_sends s join assessment_outbox o on o.id::text = s.object_id where o.case_id=${row.id}`
+        assert.deepEqual(sends.map((r) => r.status), ['accepted', 'accepted'], 'both sends recorded by the real store')
+      } finally {
+        clearTimeout(timer)
+        process.env.SG_ASSESSMENT_PUBLIC_ORIGIN = origin
+      }
     })
 
     await suite.test('invalid money, consent, leases and plan effort are rejected', async () => {

@@ -29,8 +29,8 @@ test('email guard store on disposable PostgreSQL', { skip: !socket }, async (sui
     const { recipientHash, recipientDomainHash } = await import('./hash')
     const { generateScorecardConfirmationEmail } = await import('./templates')
     const { sendEmail } = await import('./ses')
-    const { platformDb } = await import('@/lib/platform/database')
-    closeApp = () => platformDb().$client.end()
+    const { platformDb, emailDb } = await import('@/lib/platform/database')
+    closeApp = async () => { await platformDb().$client.end(); await emailDb().$client.end() }
     const reset = () => db`delete from email_sends`
     const request = (campaignId: keyof typeof CAMPAIGNS, recipient: string, objectId = randomUUID()) => ({
       campaign: CAMPAIGNS[campaignId], kind: Object.keys(CAMPAIGNS[campaignId].kinds)[0], objectId,
