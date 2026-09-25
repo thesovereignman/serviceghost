@@ -12,6 +12,7 @@ import { EMAIL_UNVERIFIED_EVENT, OUTBOX_INTENT_CONFLICT, resolvePendingAssessmen
 import { assessmentContactSyncEnabled, syncAssessmentContact } from './crm'
 import type { WebsiteAssessment } from './types'
 
+type Transaction = Parameters<Parameters<ReturnType<typeof platformDb>['transaction']>[0]>[0]
 const time = sql`now()`
 
 /** Expired collection is safely replayable; send attempts are not. */
@@ -81,10 +82,18 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
   if (!calendarUrl) return null
   const claimed = await platformDb().transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('assessment-delivery-budget-v1', 0))`)
-    const expired = await tx.update(assessmentOutbox).set({ state: 'uncertain', leaseToken: null, leaseExpiresAt: null, errorCode: 'send_lease_expired' })
-      .where(and(eq(assessmentOutbox.state, 'sending'), sql`${assessmentOutbox.leaseExpiresAt} <= now()`)).returning({ id: assessmentOutbox.id, caseId: assessmentOutbox.caseId })
-    for (const row of expired) await tx.insert(assessmentEvents).values({ caseId: row.caseId, provider: 'worker', providerEventId: `email-expired:${row.id}`,
-      type: 'email_uncertain', status: 'review', occurredAt: time, details: { outboxId: row.id, reason: 'send_lease_expired' } }).onConflictDoNothing()
+    // A crashed send: uncertain only if the guard reserved an email_sends row
+    // for it (SES may have been called); otherwise nothing was sent: failed (P15).
+    const expired = await tx.select({ id: assessmentOutbox.id, caseId: assessmentOutbox.caseId }).from(assessmentOutbox)
+      .where(and(eq(assessmentOutbox.state, 'sending'), sql`${assessmentOutbox.leaseExpiresAt} <= now()`)).for('update', { skipLocked: true })
+    for (const row of expired) {
+      const attempted = await providerAttempted(tx, row.id)
+      const state = attempted ? 'uncertain' : 'failed'
+      const reason = attempted ? 'send_lease_expired' : 'send_lease_expired_before_provider'
+      await tx.update(assessmentOutbox).set({ state, leaseToken: null, leaseExpiresAt: null, errorCode: reason }).where(eq(assessmentOutbox.id, row.id))
+      await tx.insert(assessmentEvents).values({ caseId: row.caseId, provider: 'worker', providerEventId: `email-expired:${row.id}`,
+        type: `email_${state}`, status: 'review', occurredAt: time, details: { outboxId: row.id, reason } }).onConflictDoNothing()
+    }
     const [{ reserved }] = await tx.select({ reserved: sql<number>`count(*)::integer` }).from(assessmentOutbox)
       .where(and(sql`${assessmentOutbox.attemptedAt} >= date_trunc('day', now() at time zone 'UTC') at time zone 'UTC'`,
         inArray(assessmentOutbox.state, ['sending','accepted','delivered','uncertain'])))
@@ -134,7 +143,12 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
         email: current.email, ...assessmentLinks(current.id), calendarUrl,
         report: current.publicResult as WebsiteAssessment | undefined,
         reminderConsent: Boolean(current.reminderConfirmedAt) })
-    } catch { outcome = { status: 'uncertain', error: 'provider_outcome_unknown' } }
+    } catch {
+      // Uncertain only if the send reached the provider boundary (P15).
+      outcome = await providerAttempted(tx, intent.id)
+        ? { status: 'uncertain', error: 'provider_outcome_unknown' }
+        : { status: 'failed', error: 'Not sent: the send failed before the provider was called' }
+    }
     if (outcome.status === 'accepted') {
       await tx.update(assessmentOutbox).set({ state: 'accepted', providerMessageId: outcome.messageId, acceptedAt: time,
         leaseToken: null, leaseExpiresAt: null }).where(eq(assessmentOutbox.id, intent.id))
@@ -142,6 +156,14 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
         await tx.update(assessmentCases).set({ teaserAcceptedAt: time, updatedAt: time }).where(eq(assessmentCases.id, intent.caseId))
         await scheduleReminders(tx, intent.caseId)
       }
+    } else if (outcome.status === 'blocked') {
+      // Configuration, not this message (P15): queue it again without using an
+      // attempt, so it goes out once the configuration is fixed. One review
+      // event tells the operator what to fix.
+      await tx.update(assessmentOutbox).set({ state: 'queued', attempts: Math.max(0, intent.attempts - 1), errorCode: outcome.error.slice(0, 300),
+        availableAt: sql`now() + interval '15 minutes'`, leaseToken: null, leaseExpiresAt: null }).where(eq(assessmentOutbox.id, intent.id))
+      await tx.insert(assessmentEvents).values({ caseId: current.id, provider: 'worker', providerEventId: `email-blocked:${intent.id}`,
+        type: 'email_blocked', status: 'review', occurredAt: time, details: { outboxId: intent.id, reason: outcome.error.slice(0, 300) } }).onConflictDoNothing()
     } else {
       const state = outcome.status === 'retryable' ? (intent.attempts >= 3 ? 'failed' : 'queued') : outcome.status
       await tx.update(assessmentOutbox).set({ state, errorCode: outcome.error.slice(0, 300), availableAt: sql`now() + interval '5 minutes'`,
@@ -151,6 +173,19 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
     }
     return { outboxId: intent.id, state: outcome.status }
   })
+}
+
+/**
+ * P15: did this outbox row's current attempt reach the provider boundary?
+ * The guard commits an email_sends 'reserved' row before it calls SES
+ * (lib/email/guard.ts step 6), so without one, SES was never called and the
+ * attempt is failed, not uncertain.
+ */
+async function providerAttempted(tx: Transaction, outboxId: string): Promise<boolean> {
+  const rows = await tx.execute(sql`select 1 from email_sends s join assessment_outbox o on o.id = ${outboxId}::uuid
+    where s.object_id = o.id::text and s.campaign_id in ('sg-business-leak-v1', 'sg-business-leak-reminders-v1')
+      and s.status in ('reserved', 'accepted', 'uncertain') and s.sent_at >= coalesce(o.attempted_at, '-infinity'::timestamptz) limit 1`)
+  return rows.length > 0
 }
 
 /** A committed provider-attempt boundary prevents an unknown upsert being retried. */

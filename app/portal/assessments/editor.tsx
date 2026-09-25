@@ -88,3 +88,11 @@ export function AssessmentEconomics({ caseId, costCents, cashCollectedCents, ful
   return <details className="sg-room-section"><summary>Record cash and costs</summary><p>Enter cumulative totals in US dollars. These replace the previous totals; do not enter only the latest payment. Use collected cash, not proposal value. Assessment labor is tracked separately in minutes.</p><form action={(form) => run({ action: 'record_economics', ...Object.fromEntries(totals.map(([key]) => [key, Math.round(Number(form.get(key)) * 100)])), note: form.get('note') }, 'Cumulative economics saved.')}>
     <div className="sg-room-grid">{totals.map(([key, label, cents]) => <label key={key}>{label} (USD)<input name={key} type="number" min={0} step="0.01" defaultValue={(cents / 100).toFixed(2)} required /></label>)}</div><label>Source and reason for this update<textarea name="note" maxLength={2000} required placeholder="Payment reference, cost record, allocation method, and period." /></label><button disabled={pending}>Save cumulative totals</button>{feedback}</form></details>
 }
+
+/** P15: put an uncertain, failed or cancelled email back in the queue, with an audit note. */
+export function OutboxRequeue({ caseId, outboxId, state }: { caseId: string; outboxId: string; state: string }) {
+  const { pending, run, feedback } = useOperatorAction(caseId)
+  return <form action={(form) => run({ action: 'requeue_email', outboxId, note: form.get('note') }, 'Email queued again. The next sweep checks it and sends it if it is still allowed.')}>
+    {state === 'uncertain' && <p className="sg-room-error">SES may already have accepted this email. Requeue only after the SES events and the send log show it was not accepted; otherwise the owner gets it twice.</p>}
+    <label>Why is it safe to send again?<textarea name="note" maxLength={2000} required /></label><button disabled={pending}>Requeue this email</button>{feedback}</form>
+}

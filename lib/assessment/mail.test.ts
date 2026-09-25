@@ -73,6 +73,22 @@ test('guard outcomes map onto outbox states: a lost response stays uncertain and
   assert.equal(assessmentMailOutcome({ ok: false, reason: 'no_consent', uncertain: false, retryable: false }).status, 'failed')
 })
 
+test('P15: configuration refusals are blocked (retried after the fix, no attempt used); only a lost SES response is uncertain', async () => {
+  for (const reason of ['ses_sending_disabled', 'aws_credentials_unavailable', 'missing_reply_to', 'postal_address_missing', 'guard_store_unavailable'] as const) {
+    assert.equal(assessmentMailOutcome({ ok: false, reason, uncertain: false, retryable: reason !== 'missing_reply_to' && reason !== 'postal_address_missing' }).status, 'blocked', reason)
+  }
+  for (const reason of ['suppressed', 'recipient_no_mx', 'ses_rejected'] as const) {
+    assert.equal(assessmentMailOutcome({ ok: false, reason, uncertain: false, retryable: false }).status, 'failed', reason)
+  }
+  const env = { SG_ASSESSMENT_EMAIL_ENABLED: 'true', SG_ASSESSMENT_PUBLIC_ORIGIN: 'https://serviceghost.ai' } as unknown as NodeJS.ProcessEnv
+  const store: GuardStore = { hasConsent: async () => assert.fail('never reached'), isSuppressed: async () => false, reserve: async () => assert.fail('never reached'), complete: async () => {} }
+  // A link on another origin is configuration (SG_ASSESSMENT_PUBLIC_ORIGIN vs the app URL); a bad identity is input.
+  assert.equal((await sendAssessmentMail({ ...input, resultUrl: 'https://preview.example/assessment/result/test' }, { env, store })).status, 'blocked')
+  assert.equal((await sendAssessmentMail({ ...input, calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/unset' }, { env, store })).status, 'blocked')
+  assert.deepEqual(await sendAssessmentMail({ ...input, outboxId: 'not valid!' }, { env, store }), { status: 'failed', error: 'Not sent: the message input is invalid' })
+  assert.deepEqual(await sendAssessmentMail({ ...input, kind: 'reminder_2' }, { env: { ...env, SG_ASSESSMENT_REMINDERS_ENABLED: 'true' }, store }), { status: 'failed', error: 'Not sent: the message input is invalid' })
+})
+
 test('an assessment send goes through the guard to SES with the tenant, sg-tx and a tx From', async () => {
   const sent: NonNullable<Parameters<SesSender['send']>[0]['input']>[] = []
   const client: SesSender = { async send(command) { sent.push(command.input); return { MessageId: 'synthetic' } } }
@@ -86,7 +102,7 @@ test('an assessment send goes through the guard to SES with the tenant, sg-tx an
   const tags = Object.fromEntries((sent[0].EmailTags ?? []).map((t) => [t.Name, t.Value]))
   assert.deepEqual([tags.campaign_id, tags.outbox_id, tags.case_id, tags.message_kind], ['sg-business-leak-v1', OUTBOX, CASE, 'teaser'])
   // Switched off (Phase 1 default): nothing is attempted.
-  assert.equal((await sendAssessmentMail(input, { env: noEnv, store })).status, 'retryable')
+  assert.equal((await sendAssessmentMail(input, { env: noEnv, store })).status, 'blocked')
 })
 
 test('D6: the teaser scores the assessed checks; /100 only when every check was assessed; never "score pending"', () => {
@@ -131,14 +147,14 @@ test('every assessment email: template subject, Privacy/Terms, no reply wording;
   }
 })
 
-test('without SG_SENDER_POSTAL_ADDRESS the guard refuses the teaser as postal_address_missing; the plan still sends', async () => {
+test('without SG_SENDER_POSTAL_ADDRESS the guard refuses the teaser as postal_address_missing (blocked, P15); the plan still sends', async () => {
   const client: SesSender = { async send() { return { MessageId: 'synthetic' } } }
   const store: GuardStore = { hasConsent: async () => true, isSuppressed: async () => false, reserve: async () => ({ ok: true, sendId: 'send-1' }), complete: async () => {} }
   const env = { SG_ASSESSMENT_EMAIL_ENABLED: 'true', SES_REPLY_TO: 'replies@simulator.amazonses.com' } as unknown as NodeJS.ProcessEnv
   const deps = { env, store, resolveMx: async () => true, transport: (message: Parameters<typeof sendEmail>[0]) => sendEmail(message, { client, env }) }
-  assert.deepEqual(await sendAssessmentMail(input, deps), { status: 'failed', error: 'Not sent: postal_address_missing' })
+  assert.deepEqual(await sendAssessmentMail(input, deps), { status: 'blocked', error: 'Not sent (configuration): postal_address_missing' })
   assert.deepEqual(await sendAssessmentMail({ ...input, kind: 'plan' }, deps), { status: 'accepted', messageId: 'synthetic' })
   // No Reply-To mailbox: assessment mail is refused outright (F4).
   const noReply = { ...env, SES_REPLY_TO: '', SG_SENDER_POSTAL_ADDRESS: POSTAL } as unknown as NodeJS.ProcessEnv
-  assert.deepEqual(await sendAssessmentMail({ ...input, kind: 'plan' }, { ...deps, env: noReply }), { status: 'failed', error: 'Not sent: missing_reply_to' })
+  assert.deepEqual(await sendAssessmentMail({ ...input, kind: 'plan' }, { ...deps, env: noReply }), { status: 'blocked', error: 'Not sent (configuration): missing_reply_to' })
 })

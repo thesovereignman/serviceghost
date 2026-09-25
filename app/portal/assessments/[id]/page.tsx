@@ -3,10 +3,10 @@ import { notFound, redirect } from 'next/navigation'
 import { z } from 'zod'
 import { platformIdentity } from '@/lib/platform/access'
 import { PlatformError } from '@/lib/platform/errors'
-import { assessmentPlanSchema, getOperatorAssessment } from '@/lib/assessment/repository'
+import { assessmentPlanSchema, getOperatorAssessment, REQUEUEABLE_STATES } from '@/lib/assessment/repository'
 import type { AssessmentEvidence, WebsiteAssessment } from '@/lib/assessment/types'
 import { WebsiteResult, ReviewedPlan } from '@/components/assessment/result-display'
-import { AssessmentContactLink, AssessmentEconomics, AssessmentOperations, AssessmentPlanEditor, OperatorQuestionnaire } from '../editor'
+import { AssessmentContactLink, AssessmentEconomics, AssessmentOperations, AssessmentPlanEditor, OperatorQuestionnaire, OutboxRequeue } from '../editor'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +34,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
     <OperatorQuestionnaire caseId={row.id} initial={row.questionnaire} />
     <AssessmentPlanEditor key={latest?.version ?? 0} caseId={row.id} initial={plan.success ? plan.data : null} version={latest?.version ?? 0} released={Boolean(latest?.releasedAt)} hasQuestionnaire={Boolean(row.questionnaire)} />
     {plan.success && <section className="sg-room-section"><div className="sg-room-status">Saved version {latest.version} · {latest.releasedAt ? `Released ${date(latest.releasedAt)}` : 'Private draft'}</div><ReviewedPlan plan={plan.data} /></section>}
-    <section className="sg-room-section"><h2>Delivery and processing</h2><p>Accepted means the email provider took the message. Delivered requires a separate delivery event. An uncertain send needs reconciliation before any retry.</p><div className="sg-room-grid">{data.outbox.map((message) => <article className="sg-room-card" key={message.id}><h3>{message.kind.replaceAll('_', ' ')}</h3><p className="sg-room-status">{message.state}</p><p>Accepted: {date(message.acceptedAt)}</p><p>Delivered: {date(message.deliveredAt)}</p>{message.errorCode && <p className="sg-room-error">{message.errorCode.replaceAll('_', ' ')}</p>}</article>)}</div>{data.outbox.length === 0 && <p>No assessment emails have been queued.</p>}{data.jobs.map((job) => <p key={job.id}>Website collection: {job.state} · {job.attempts} attempts{job.errorCode ? ` · ${job.errorCode.replaceAll('_', ' ')}` : ''}</p>)}</section>
+    <section className="sg-room-section"><h2>Delivery and processing</h2><p>Accepted means the email provider took the message. Delivered requires a separate delivery event. An uncertain send needs reconciliation before any retry. Failed means nothing was sent. A send blocked by configuration stays queued and goes out once the configuration is fixed.</p><div className="sg-room-grid">{data.outbox.map((message) => <article className="sg-room-card" key={message.id}><h3>{message.kind.replaceAll('_', ' ')}</h3><p className="sg-room-status">{message.state}</p><p>Accepted: {date(message.acceptedAt)}</p><p>Delivered: {date(message.deliveredAt)}</p>{message.errorCode && <p className="sg-room-error">{message.errorCode.replaceAll('_', ' ')}</p>}{REQUEUEABLE_STATES.includes(message.state) && <OutboxRequeue caseId={row.id} outboxId={message.id} state={message.state} />}</article>)}</div>{data.outbox.length === 0 && <p>No assessment emails have been queued.</p>}{data.jobs.map((job) => <p key={job.id}>Website collection: {job.state} · {job.attempts} attempts{job.errorCode ? ` · ${job.errorCode.replaceAll('_', ' ')}` : ''}</p>)}</section>
     <details className="sg-room-section"><summary>Activity history</summary>{data.events.map((event) => <div key={event.id} style={{ padding: '14px 0', borderBottom: '1px solid #24211d35' }}><strong>{event.type.replaceAll('_', ' ')}</strong><p><small>{date(event.occurredAt)} · {event.status}</small></p>{typeof event.details.note === 'string' && <p>{event.details.note}</p>}</div>)}</details>
   </>
 }

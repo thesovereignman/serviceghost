@@ -2,7 +2,7 @@ import 'server-only'
 import { randomUUID } from 'node:crypto'
 import { and, desc, eq, inArray, isNotNull, or, sql } from 'drizzle-orm'
 import { z, ZodError } from 'zod'
-import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox, assessmentPlans, leads, type Lead } from '@/db/schema'
+import { assessmentCases, assessmentEvents, assessmentJobs, assessmentOutbox, assessmentPlans, emailSends, leads, type Lead } from '@/db/schema'
 import { platformDb } from '@/lib/platform/database'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { OFFER } from '@/lib/commerce/offer'
@@ -421,13 +421,13 @@ export const assessmentPlanSchema = z.object({
 }).strict()
 export type AssessmentPlan = z.infer<typeof assessmentPlanSchema>
 
-export const operatorActionSchema = z.object({ caseId: z.string().uuid(), action: z.enum(['stage','record_time','record_economics','save_plan','release_plan','hold','approve_result','link_contact','save_questionnaire','resolve_events','retry_collection','suppress','set_eligibility']),
+export const operatorActionSchema = z.object({ caseId: z.string().uuid(), action: z.enum(['stage','record_time','record_economics','save_plan','release_plan','hold','approve_result','link_contact','save_questionnaire','resolve_events','retry_collection','suppress','set_eligibility','requeue_email']),
     stage: z.enum(stages).optional(), minutes: z.number().int().min(1).max(480).optional(),
     costCents: z.number().int().min(0).max(2147483647).optional(), cashCollectedCents: z.number().int().min(0).max(2147483647).optional(),
     fulfillmentCostCents: z.number().int().min(0).max(2147483647).optional(), acquisitionCostCents: z.number().int().min(0).max(2147483647).optional(),
     plan: assessmentPlanSchema.optional(), expectedVersion: z.number().int().positive().optional(), note: z.string().trim().max(2000).optional(),
     contactId: z.string().min(1).max(200).optional(), locationId: z.string().min(1).max(200).optional(), answers: questionnaireSchema.optional(),
-    eligibility: z.enum(['eligible', 'ineligible']).optional(),
+    eligibility: z.enum(['eligible', 'ineligible']).optional(), outboxId: z.string().uuid().optional(),
   }).strict()
 
 /** The operator's actions, run inside withAssessmentOperator (MFA-verified sg_operator membership). */
@@ -449,6 +449,7 @@ export async function applyOperatorAssessmentAction(tx: Transaction, actor: { us
   const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, data.caseId)).for('update').limit(1)
   if (!row) throw new Error('Assessment unavailable')
   let scored: { before: ReturnType<typeof summarizeScore>; after: ReturnType<typeof summarizeScore> } | null = null
+  let requeued: Record<string, unknown> | null = null
   if (data.action === 'save_questionnaire') {
     if (!data.answers) throw new Error('Owner answers required')
     await tx.update(assessmentCases).set({ questionnaire: data.answers, updatedAt: time }).where(eq(assessmentCases.id, row.id))
@@ -533,16 +534,34 @@ export async function applyOperatorAssessmentAction(tx: Transaction, actor: { us
     if (data.eligibility === 'ineligible') await tx.update(assessmentOutbox).set({ state: 'cancelled', errorCode: 'operator_ineligible' })
       .where(and(eq(assessmentOutbox.caseId, row.id), eq(assessmentOutbox.state, 'queued')))
     scored = { before: summarizeScore(row.publicResult), after: summarizeScore(result) }
+  } else if (data.action === 'requeue_email') {
+    // P15: an uncertain, failed or cancelled email goes back to the queue with
+    // fresh attempts. The send-time checks (suppression, eligibility, caps,
+    // guard) still apply. An email SES is known to have accepted is never requeued.
+    if (!data.note || !data.outboxId) throw new Error('Email and review note required')
+    const [intent] = await tx.select().from(assessmentOutbox).where(and(eq(assessmentOutbox.id, data.outboxId), eq(assessmentOutbox.caseId, row.id))).for('update').limit(1)
+    if (!intent) throw new Error('Email unavailable')
+    if (!REQUEUEABLE_STATES.includes(intent.state)) throw new Error('Only an uncertain, failed or cancelled email can be requeued')
+    if (row.suppressedAt) throw new Error('This address stopped email, bounced or complained; the email cannot be requeued')
+    const [accepted] = await tx.select({ id: emailSends.id }).from(emailSends).where(and(eq(emailSends.objectId, intent.id), eq(emailSends.status, 'accepted'))).limit(1)
+    if (intent.providerMessageId || accepted) throw new Error('SES accepted this email, so it was sent; it is not requeued')
+    await tx.update(assessmentOutbox).set({ state: 'queued', attempts: 0, availableAt: time, errorCode: null, leaseToken: null, leaseExpiresAt: null })
+      .where(eq(assessmentOutbox.id, intent.id))
+    await tx.update(assessmentEvents).set({ status: 'processed' }).where(and(eq(assessmentEvents.caseId, row.id), eq(assessmentEvents.provider, 'worker'),
+      eq(assessmentEvents.status, 'review'), sql`${assessmentEvents.details}->>'outboxId' = ${intent.id}`))
+    requeued = { outboxId: intent.id, kind: intent.kind, previousState: intent.state, previousError: intent.errorCode, previousAttempts: intent.attempts }
   }
   await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'operator', providerEventId: randomUUID(),
     type: data.action, actorId: actor.userId, occurredAt: time,
     details: { note: data.note, stage: data.stage, minutes: data.minutes, version: data.expectedVersion,
-      contactId: data.contactId, locationId: data.locationId, eligibility: data.eligibility, ...(scored ? { score: scored } : {}),
+      contactId: data.contactId, locationId: data.locationId, eligibility: data.eligibility, ...(scored ? { score: scored } : {}), ...(requeued ? { requeued } : {}),
       ...(data.action === 'record_economics' ? { before: { costCents: row.costCents, cashCollectedCents: row.cashCollectedCents, fulfillmentCostCents: row.fulfillmentCostCents, acquisitionCostCents: row.acquisitionCostCents },
         after: { costCents: data.costCents ?? row.costCents, cashCollectedCents: data.cashCollectedCents ?? row.cashCollectedCents, fulfillmentCostCents: data.fulfillmentCostCents ?? row.fulfillmentCostCents, acquisitionCostCents: data.acquisitionCostCents ?? row.acquisitionCostCents } } : {}) } })
   return { ok: true as const }
 }
 
+/** Outbox states an operator may requeue (P15). */
+export const REQUEUEABLE_STATES: readonly string[] = ['uncertain', 'failed', 'cancelled']
 const OPERATOR_ELIGIBILITY_LIMITATION = 'Eligibility was set by an operator after review; the saved evidence was scored again.'
 
 function summarizeScore(result: unknown) {

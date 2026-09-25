@@ -207,10 +207,16 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       const [intent] = await db`update assessment_outbox set state='sending',attempts=1,attempted_at=now(),lease_token=${randomUUID()},lease_expires_at=now()+interval '1 minute' where case_id=${row.id} returning id`
       await repo.consumeVerifiedAssessmentEvent({ provider:'ses',eventId:'synthetic-fast-delivery',type:'delivery',occurredAt:eventTime(),caseId:row.id,outboxId:intent.id,messageId:'synthetic-fast-message' })
       assert.equal((await db`select state from assessment_outbox where id=${intent.id}`)[0].state,'delivered')
+      // A crashed send is uncertain only when the guard reserved an email_sends row for it (P15).
       const other = await ready()
-      await db`update assessment_outbox set state='sending',attempts=1,attempted_at=now(),lease_token=${randomUUID()},lease_expires_at=now()-interval '1 second' where case_id=${other.id}`
+      const [reservedIntent] = await db`update assessment_outbox set state='sending',attempts=1,attempted_at=now(),lease_token=${randomUUID()},lease_expires_at=now()-interval '1 second' where case_id=${other.id} returning id`
+      await db`insert into email_sends(campaign_id,stream,message_kind,object_id,recipient_hash,domain_hash,status) values('sg-business-leak-v1','tx','teaser',${reservedIntent.id},'synthetic-hash','synthetic-domain','reserved')`
+      const neverSent = await ready()
+      await db`update assessment_outbox set state='sending',attempts=1,attempted_at=now(),lease_token=${randomUUID()},lease_expires_at=now()-interval '1 second' where case_id=${neverSent.id}`
       assert.equal(await workflow.runNextAssessmentEmail(async () => { throw new Error('Stale sends cannot replay') }),null)
       assert.equal((await db`select state from assessment_outbox where case_id=${other.id}`)[0].state,'uncertain')
+      assert.deepEqual({ ...(await db`select state, error_code from assessment_outbox where case_id=${neverSent.id}`)[0] }, { state: 'failed', error_code: 'send_lease_expired_before_provider' })
+      assert.equal((await db`select type from assessment_events where case_id=${neverSent.id} and type='email_failed' and status='review'`).length, 1)
     })
 
     await suite.test('unsubscribe stops all cases for recipient and future cases cannot bypass it', async () => {
@@ -423,6 +429,67 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.equal(ineligible.status, 'review')
       assert.equal(ineligible.public_result.coverage.assessed, 0)
       assert.deepEqual((await db`select state, error_code from assessment_outbox where case_id=${row.id}`).map((r) => [r.state, r.error_code]), [['cancelled', 'operator_ineligible']])
+    })
+
+    // The 50/day test above leaves 50 of today's sends in place; later email tests start a fresh day.
+    const freshDailyBudget = () => db`update assessment_outbox set attempted_at = attempted_at - interval '2 days' where attempted_at > now() - interval '2 days'`
+
+    await suite.test('P15: failures before SES are failed, configuration is blocked without using attempts, and an operator requeues with an audit event', async () => {
+      await isolate(); await freshDailyBudget()
+      const act = await operator()
+      const teaser = async (caseId: string) => (await db`select id, state, attempts, error_code, available_at > now() as later from assessment_outbox where case_id=${caseId} and kind='teaser'`)[0]
+
+      // Thrown before the guard reserved anything: nothing reached SES, so failed, not uncertain.
+      const crashed = await ready()
+      assert.equal((await workflow.runNextAssessmentEmail(async () => { throw new Error('crashed before the guard') }))?.state, 'failed')
+      const failed = await teaser(crashed.id)
+      assert.equal(failed.state, 'failed')
+      assert.equal((await db`select * from assessment_events where case_id=${crashed.id} and type='email_failed' and status='review'`).length, 1)
+
+      // Thrown after the reservation: SES may have been called, so uncertain.
+      const lost = await ready()
+      assert.equal((await workflow.runNextAssessmentEmail(async (mail) => {
+        await db`insert into email_sends(campaign_id,stream,message_kind,object_id,recipient_hash,domain_hash,status) values('sg-business-leak-v1','tx','teaser',${mail.outboxId},'synthetic-hash','synthetic-domain','reserved')`
+        throw new Error('response lost')
+      }))?.state, 'uncertain')
+
+      // Configuration: queued again later, no attempt used, one review event; it sends after the fix.
+      const misconfigured = await ready()
+      for (let i = 0; i < 2; i++) {
+        await db`update assessment_outbox set available_at=now() where case_id=${misconfigured.id}`
+        assert.equal((await workflow.runNextAssessmentEmail(async () => ({ status: 'blocked' as const, error: 'Not sent (configuration): missing_reply_to' })))?.state, 'blocked')
+      }
+      const blocked = await teaser(misconfigured.id)
+      assert.deepEqual([blocked.state, blocked.attempts, blocked.later], ['queued', 0, true])
+      assert.equal((await db`select * from assessment_events where case_id=${misconfigured.id} and type='email_blocked' and status='review'`).length, 1)
+      await db`update assessment_outbox set available_at=now() where case_id=${misconfigured.id}`
+      assert.equal((await workflow.runNextAssessmentEmail(async () => ({ status: 'accepted' as const, messageId: randomUUID() })))?.state, 'accepted')
+
+      // Requeue: a failed email goes back with fresh attempts; its review events are resolved; the audit says why.
+      await assert.rejects(act({ caseId: crashed.id, action: 'requeue_email', outboxId: failed.id }), /note required/)
+      await act({ caseId: crashed.id, action: 'requeue_email', outboxId: failed.id, note: 'Worker crash fixed; nothing was sent.' })
+      const requeued = await teaser(crashed.id)
+      assert.deepEqual([requeued.state, requeued.attempts, requeued.error_code], ['queued', 0, null])
+      assert.equal((await db`select * from assessment_events where case_id=${crashed.id} and provider='worker' and status='review'`).length, 0)
+      const [audit] = await db`select actor_id, details from assessment_events where case_id=${crashed.id} and type='requeue_email'`
+      assert.equal(audit.actor_id, 'synthetic-operator')
+      assert.deepEqual([audit.details.note, audit.details.requeued.previousState, audit.details.requeued.kind], ['Worker crash fixed; nothing was sent.', 'failed', 'teaser'])
+      assert.equal((await workflow.runNextAssessmentEmail(async () => ({ status: 'accepted' as const, messageId: randomUUID() })))?.state, 'accepted')
+
+      // Never requeued: an accepted email, an uncertain one SES accepted, or a suppressed recipient.
+      await assert.rejects(act({ caseId: crashed.id, action: 'requeue_email', outboxId: failed.id, note: 'again' }), /Only an uncertain, failed or cancelled/)
+      const uncertain = await teaser(lost.id)
+      await db`update email_sends set status='accepted', message_id=${randomUUID()}, accepted_at=now() where object_id=${uncertain.id}`
+      await assert.rejects(act({ caseId: lost.id, action: 'requeue_email', outboxId: uncertain.id, note: 'Checked' }), /SES accepted this email/)
+      const cancelled = await ready()
+      await act({ caseId: cancelled.id, action: 'suppress', note: 'Owner asked by phone to stop email.' })
+      await assert.rejects(act({ caseId: cancelled.id, action: 'requeue_email', outboxId: (await teaser(cancelled.id)).id, note: 'Checked' }), /cannot be requeued/)
+      // A cancelled email for a reachable owner can be requeued.
+      const held = await ready()
+      await act({ caseId: held.id, action: 'hold', note: 'Checking the site first.' })
+      assert.equal((await teaser(held.id)).state, 'cancelled')
+      await act({ caseId: held.id, action: 'requeue_email', outboxId: (await teaser(held.id)).id, note: 'Checked.' })
+      assert.equal((await teaser(held.id)).state, 'queued')
     })
 
     await suite.test('a revised plan gets its own email intent; a repeated release does not (B4)', async () => {
