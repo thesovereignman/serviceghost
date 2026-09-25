@@ -33,3 +33,22 @@ test('once the durable intake is ready, the legacy actions go through its Turnst
     process.env = saved
   }
 })
+
+test('the sweep is dormant, with no SQS or database work, while every switch is off', async () => {
+  const { assessmentSweepDormant } = await import('./sweep-gate')
+  assert.equal(assessmentSweepDormant({ NODE_ENV: 'production' }), true)
+  assert.equal(assessmentSweepDormant({ NODE_ENV: 'production', SG_ASSESSMENT_REMINDERS_ENABLED: 'true' }), true)
+  assert.equal(assessmentSweepDormant({ NODE_ENV: 'production', SG_ASSESSMENT_INTAKE_ENABLED: 'true' }), false)
+  assert.equal(assessmentSweepDormant({ NODE_ENV: 'production', SG_ASSESSMENT_EMAIL_ENABLED: 'true' }), false)
+  const route = await import('../../app/api/assessment/sweep/route')
+  const saved = { ...process.env }
+  try {
+    for (const key of Object.keys(process.env)) if (key.startsWith('SG_ASSESSMENT_')) delete process.env[key]
+    process.env.CRON_SECRET = 'synthetic-cron-secret-0123456789'
+    const response = await route.GET(new Request('http://localhost/api/assessment/sweep', { headers: { Authorization: 'Bearer synthetic-cron-secret-0123456789' } }))
+    assert.equal(response.status, 200)
+    assert.deepEqual(await response.json(), { ok: true, skipped: 'assessment_disabled' })
+  } finally {
+    process.env = saved
+  }
+})

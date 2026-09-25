@@ -39,7 +39,7 @@ Production also holds 7 tables that `db/schema.ts` does not model (`scorecard_ru
    Keep it off the repository and out of chat.
 2. **Connection.** Use the **direct** connection (`db.veiaffbeobrgpzrnggbq.supabase.co:5432`) or the **session** pooler (port 5432), as role `postgres`. The runner refuses the transaction pooler (port 6543). Pass the URL only through `MIGRATION_DATABASE_URL` in your own shell; never commit it or paste it into chat.
 3. **Quiet window.** Low form traffic. Nothing else migrating.
-4. **Order.** Migrate first, then deploy the branch. The deployed app keeps every `SG_ASSESSMENT_*` switch and `SG_PLATFORM_ENABLED` off, so the legacy pages never read the new tables. Only the new `/api/assessment/sweep` cron would fail (harmlessly, every 2 minutes) if the app were deployed before the tables existed.
+4. **Order.** Migrate first, then merge and deploy the branch (merging to main deploys production). The deployed app keeps every `SG_ASSESSMENT_*` switch and `SG_PLATFORM_ENABLED` off, so the legacy pages never read the new tables, and the `/api/assessment/sweep` cron returns `skipped: assessment_disabled` without opening a database connection. The private `/assessment/result/…` and `/portal` pages do read the new tables, so a deploy before the migration would return errors there; never switch anything on before the migration.
 
 ## 3. Read-only pre-flight (production)
 
