@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { GuardedMessage, GuardResult } from './guard'
-import { sendStaffAlert } from './staff-alert'
+import { fallbackSubject, sendStaffAlert } from './staff-alert'
 import { RESEND_ENDPOINT, sendStaffAlertFallback } from './staff-fallback'
 
 // Exception K3-a: the Resend fallback exists for staff alerts only. fetch is a
@@ -41,6 +41,20 @@ test('K3-a: when SES or the guard refuses, the alert falls back to Resend for th
   assert.deepEqual(requests[0].body.to, [STAFF], 'never the lead')
   assert.equal(requests[0].body.from, 'Service Ghost <onboarding@resend.dev>')
   assert.equal(requests[0].body.reply_to, LEAD)
+  assert.equal(requests[0].body.subject, `[SES refused: ses_rejected] ${alert.subject}`, 'a masked SES outage shows in the staff inbox')
+  assert.equal(fallbackSubject('brand_daily_cap', 'New lead'), '[SES refused: brand_daily_cap] New lead')
+})
+
+test('K3: no fallback copy when SES may already have the alert, or the lead was alerted within 24 hours', async () => {
+  for (const guard of [
+    { ok: false, reason: 'ses_outcome_unknown', uncertain: true, retryable: false },
+    { ok: false, reason: 'object_cooldown', uncertain: false, retryable: false },
+  ] as GuardResult[]) {
+    const { fetch, requests } = fakeFetch()
+    const outcomes = await sendStaffAlert(alert, { env, fetch, send: async () => guard })
+    assert.equal(requests.length, 0, JSON.stringify(guard))
+    assert.deepEqual(outcomes.map((o) => [o.via, o.fallback]), [['none', undefined]])
+  }
 })
 
 test('the fallback refuses anyone outside the staff allowlist, and any serviceghostmail.com sender', async () => {
