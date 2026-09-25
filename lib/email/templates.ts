@@ -116,9 +116,13 @@ export function generateScorecardReadyEmail(params: {
 }): { subject: string; text: string; html: string } {
   const scorecardUrl = `${params.appUrl}/scorecard/${params.prospectId}`
   const launchCallUrl = params.launchCallUrl
+  // One line, at most 150 characters of the name, so the subject stays within
+  // the transport's 200-character, no-CR/LF rule. Names that worked before
+  // come out unchanged.
+  const subjectName = params.name.replace(/\s+/g, ' ').trim().slice(0, 150)
 
   return {
-    subject: `Your Job Leak Scorecard is ready — ${params.name}`,
+    subject: `Your Job Leak Scorecard is ready — ${subjectName}`,
     text: [
       `Hi ${params.name},`,
       `We've finished analyzing your site to see where leads are slipping through the cracks. Your personalized Job Leak Scorecard is ready to view.`,

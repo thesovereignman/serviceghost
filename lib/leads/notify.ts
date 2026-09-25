@@ -90,11 +90,21 @@ export interface PathADeps {
  * what it sends or to whom without asking the founder, and never copy this
  * pattern anywhere else.
  *
- * What it still does: honor the SES kill switch, refuse addresses that
- * bounced, complained or unsubscribed (U5-U7) and the AWS-forbidden role
- * addresses (P7), count toward the 50/day brand cap (V1), allow one send per
- * prospect per 24 hours, record the send in email_sends (F7), and never fall
- * back to Resend (K3).
+ * Within the founder's allowance: the transport fields, no Resend fallback
+ * (K3), the session check in the action (K5), and a resend cooldown of one
+ * send per prospect per 24 hours. It also records the send in email_sends
+ * (F7) and honors the SES kill switch.
+ *
+ * AWAITING THE FOUNDER'S RULING (SES-RULES §6 row 1): three refusals go
+ * beyond that allowance and are kept because the law or AWS requires them,
+ * until the founder rules: addresses that bounced, complained or opted out
+ * of Service Ghost mail in any way, including a reminders-only or one-click
+ * opt-out (this email is commercial, and CAN-SPAM 15 USC 7704(a)(4) forbids
+ * commercial mail after any opt-out; U5-U7); the AWS-forbidden role
+ * addresses postmaster@, abuse@ and noc@ plus SG's hostmaster@, webmaster@
+ * and security@ (P7); and the 50/day brand cap (V1). If the founder says no,
+ * remove the isBlockedRoleAddress and isSuppressed checks below and exempt
+ * sg-path-a-ready from the brand cap (brandCapped: false in campaigns.ts).
  */
 export async function sendScorecardReadyEmail(params: {
   email: string
@@ -110,8 +120,10 @@ export async function sendScorecardReadyEmail(params: {
   const store = deps.store ?? emailGuardStore()
   let sendId: string
   try {
-    if (await store.isSuppressed(recipientHash(to), { ignoreUnsubscribe: campaign.ignoresUnsubscribe, marketing: false })) {
-      return { success: false, error: 'This address bounced, complained or unsubscribed, so it cannot be emailed.' }
+    // marketing: true — a reminders-only or one-click opt-out blocks this
+    // commercial email too; only mail the person asked for ignores those (R1).
+    if (await store.isSuppressed(recipientHash(to), { ignoreUnsubscribe: campaign.ignoresUnsubscribe, marketing: true })) {
+      return { success: false, error: 'This address bounced, complained or opted out, so it cannot be emailed.' }
     }
     const reservation = await store.reserve({
       campaign, kind: 'scorecard_ready', objectId: params.prospectId,

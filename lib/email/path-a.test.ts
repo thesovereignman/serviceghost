@@ -20,12 +20,13 @@ async function loadNotify() {
   return import('@/lib/leads/notify')
 }
 
-function fakeStore(options: { suppressed?: boolean; reserve?: ReservationRefusal } = {}) {
-  const calls = { consent: 0, reserve: [] as ReservationRequest[], complete: [] as [string, SendCompletion][] }
+function fakeStore(options: { suppressed?: boolean; marketingOptOut?: boolean; reserve?: ReservationRefusal } = {}) {
+  const calls = { consent: 0, suppressed: [] as { ignoreUnsubscribe: boolean; marketing: boolean }[], reserve: [] as ReservationRequest[], complete: [] as [string, SendCompletion][] }
   const store: GuardStore = {
     async hasConsent() { calls.consent++; return false },
     async recipientCountry() { calls.consent++; return null },
-    async isSuppressed() { return options.suppressed ?? false },
+    // A marketing-only opt-out (reminders-only or RFC 8058 one-click) shows only when marketing is asked for.
+    async isSuppressed(_hash, query) { calls.suppressed.push(query); return (options.suppressed ?? false) || (query.marketing && (options.marketingOptOut ?? false)) },
     async reserve(request) { calls.reserve.push(request); return options.reserve ? { ok: false, reason: options.reserve } : { ok: true, sendId: 'send-path-a' } },
     async complete(sendId, completion) { calls.complete.push([sendId, completion]) },
   }
@@ -70,7 +71,9 @@ test('Path A refuses a resend within 24 hours, suppressed addresses, role addres
   const { sendScorecardReadyEmail } = await loadNotify()
   const cases: [Parameters<typeof fakeStore>[0], string, NodeJS.ProcessEnv, RegExp][] = [
     [{ reserve: 'object_cooldown' }, SIMULATOR, envOf(), /last 24 hours/],
-    [{ suppressed: true }, SIMULATOR, envOf(), /bounced, complained or unsubscribed/],
+    [{ suppressed: true }, SIMULATOR, envOf(), /bounced, complained or opted out/],
+    // Path A is commercial: a reminders-only or one-click opt-out blocks it too (CAN-SPAM 7704(a)(4), U5).
+    [{ marketingOptOut: true }, SIMULATOR, envOf(), /bounced, complained or opted out/],
     [{}, 'postmaster@simulator.amazonses.com', envOf(), /Role addresses/],
     [{}, SIMULATOR, envOf({ SES_SENDING_DISABLED: 'true' }), /switched off/],
     [{ reserve: 'brand_daily_cap' }, SIMULATOR, envOf(), /daily email limit/],
@@ -84,11 +87,29 @@ test('Path A refuses a resend within 24 hours, suppressed addresses, role addres
   }
 })
 
-test('the Path A action checks the session in the handler and refuses a delivered scorecard (K5)', async () => {
+test('every scorecard action checks the session in the handler (K5); Path A relies on the 24-hour cooldown, not the status', async () => {
   const source = await readFile('app/(dashboard)/dashboard/prospects/[id]/scorecard-actions.ts', 'utf8')
+  for (const action of ['upsertScorecard', 'updateScorecardStatus', 'emailScorecardLink']) {
+    const start = source.indexOf(`export async function ${action}`)
+    assert.ok(start > 0, action)
+    const next = source.indexOf('export async function', start + 1)
+    const body = source.slice(start, next > 0 ? next : undefined)
+    assert.ok(body.indexOf('await isAuthenticated()') > 0 && body.indexOf('await isAuthenticated()') < body.indexOf('await db'), `${action}: auth before any query`)
+  }
   const body = source.slice(source.indexOf('export async function emailScorecardLink'))
-  assert.ok(body.indexOf('await isAuthenticated()') > 0 && body.indexOf('await isAuthenticated()') < body.indexOf('await db'), 'auth before any query')
   assert.ok(body.indexOf("z.string().uuid()") > 0 && body.indexOf("z.string().uuid()") < body.indexOf('await db'), 'id validated before any query')
-  assert.ok(body.indexOf("scorecard.status === 'delivered'") < body.indexOf('sendScorecardReadyEmail('), 'delivered is refused before sending')
+  assert.doesNotMatch(body, /status === 'delivered'/, 'a delivered scorecard can be emailed again after the cooldown, as on main')
   assert.match(source, /FOUNDER DECISION 2026-09-25/)
+})
+
+test('Path A keeps working for a long or multi-line prospect name: the subject is one line of at most 150 name characters', async () => {
+  const { sendScorecardReadyEmail } = await loadNotify()
+  const { client, sent } = fakeSes()
+  const name = `Synthetic\r\nRoofing ${'x'.repeat(220)}`
+  const result = await sendScorecardReadyEmail({ email: SIMULATOR, name, prospectId: PROSPECT_ID }, { store: fakeStore().store, client, env: envOf() })
+  assert.deepEqual(result, { success: true })
+  const subject = sent[0].Content?.Simple?.Subject?.Data ?? ''
+  assert.doesNotMatch(subject, /[\r\n]/)
+  assert.ok(subject.length <= 200, String(subject.length))
+  assert.ok(subject.startsWith('Your Job Leak Scorecard is ready — Synthetic Roofing xxx'))
 })

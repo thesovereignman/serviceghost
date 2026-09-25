@@ -148,9 +148,10 @@ export async function updateScorecardStatus(prospectId: string, status: 'not_sta
  * FOUNDER DECISION 2026-09-25 (docs/email/SES-RULES.md §6 row 1): this button
  * stays enabled and sends without a recorded owner request. See
  * sendScorecardReadyEmail in lib/leads/notify.ts before changing anything here.
- * This action checks the session itself (K5) instead of relying on proxy.ts,
- * and refuses a second send once the scorecard is 'delivered' (set it back to
- * 'completed' to resend) or within 24 hours of the last send.
+ * This action checks the session itself (K5) instead of relying on proxy.ts.
+ * The founder's allowed resend cooldown is one send per prospect per 24 hours
+ * (enforced in sendScorecardReadyEmail); after that the link can be emailed
+ * again, as on main, whatever the scorecard status.
  */
 export async function emailScorecardLink(prospectId: string) {
   if (!(await isAuthenticated())) {
@@ -186,10 +187,6 @@ export async function emailScorecardLink(prospectId: string) {
     return { ok: false, error: 'No scorecard found for this prospect' }
   }
 
-  if (scorecard.status === 'delivered') {
-    return { ok: false, error: 'The scorecard link was already emailed (status is delivered). Set the status back to completed to send it again.' }
-  }
-
   // SES only, through the transport (no Resend fallback, K3).
   const result = await sendScorecardReadyEmail({
     email: prospect.email,
@@ -201,7 +198,7 @@ export async function emailScorecardLink(prospectId: string) {
     return { ok: false, error: result.error || 'Email send failed' }
   }
 
-  // Mark the scorecard delivered, which also blocks an accidental second send.
+  // Mark the scorecard delivered (the 24-hour cooldown stops an accidental second send).
   await db
     .update(prospectScorecards)
     .set({

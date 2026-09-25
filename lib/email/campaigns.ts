@@ -155,7 +155,10 @@ export const CAMPAIGNS = {
     // directly and is the only external send without the guard's consent step.
     id: 'sg-path-a-ready', stream: 'tx', status: 'active', consent: 'founder_path_a', doubleOptIn: false, guarded: false,
     objectTag: 'prospect_id', kinds: { scorecard_ready: { subject: null, commercial: true } },
-    // The only limit the founder allowed: one send per prospect per 24 hours.
+    // The founder allowed a resend cooldown: one send per prospect per 24
+    // hours (perObjectPerDay). The suppression, role-address and brand-cap
+    // refusals in sendScorecardReadyEmail await the founder's ruling
+    // (SES-RULES §6 row 1); brandCapped: false would lift the brand cap.
     replyTo: 'optional', ignoresUnsubscribe: false, brandCapped: true, dailyBudget: null, perRecipientPerDay: null, recipientCooldownSeconds: null, perObjectPerDay: 1,
     description: 'Path A: operator-triggered private scorecard link to a prospect (§3 row 3, founder exception).',
   },
