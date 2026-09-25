@@ -4,7 +4,8 @@
  *   MIGRATION_DATABASE_URL='postgres://…:5432/postgres?sslmode=require' npx tsx scripts/db-migrate.ts --dry-run
  *   MIGRATION_DATABASE_URL='postgres://…:5432/postgres?sslmode=require' npx tsx scripts/db-migrate.ts --apply
  *
- * - Uses a single session with lock_timeout=5s and statement_timeout=60s.
+ * - Uses a single session with lock_timeout=5s and statement_timeout=60s, set
+ *   explicitly with SET and read back; refuses if they did not take effect.
  * - Refuses the Supabase transaction pooler (port 6543).
  * - Refuses an application database without the 0000 baseline row, so 0000
  *   can never be replayed onto production.
@@ -14,7 +15,7 @@
  * See docs/db/PRODUCTION-MIGRATION-RUNBOOK.md.
  */
 import postgres from 'postgres'
-import { MIGRATION_SESSION, applyMigrations, planMigrations } from '../db/migrate-guard'
+import { MIGRATION_SESSION, applyMigrations, enforceSessionLimits, planMigrations } from '../db/migrate-guard'
 
 async function main() {
   const mode = process.argv.includes('--apply') ? 'apply' : process.argv.includes('--dry-run') ? 'dry-run' : null
@@ -25,9 +26,11 @@ async function main() {
   const sql = postgres(url, { max: 1, prepare: false, connection: MIGRATION_SESSION, onnotice: () => {} })
   try {
     const [{ database, role }] = await sql<{ database: string; role: string }[]>`select current_database() as database, current_user as role`
+    const sessionLimits = await enforceSessionLimits(sql)
     const plan = await planMigrations(sql)
-    console.log(JSON.stringify({ database, role, ...plan, mode }, null, 2))
+    console.log(JSON.stringify({ database, role, sessionLimits, ...plan, mode }, null, 2))
     if (plan.refusal) throw new Error(plan.refusal)
+    if (sessionLimits.problem) throw new Error(sessionLimits.problem)
     if (mode === 'dry-run') return
     await applyMigrations(sql)
     const after = await sql`select id, hash, created_at from drizzle.__drizzle_migrations order by created_at`

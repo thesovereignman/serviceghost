@@ -18,6 +18,30 @@ export const BASELINE_CREATED_AT = 1788417910130
 /** Session limits for every migration connection (runbook): milliseconds. */
 export const MIGRATION_SESSION = { lock_timeout: 5_000, statement_timeout: 60_000, application_name: 'sg-migrate' }
 
+/** How PostgreSQL reports MIGRATION_SESSION through current_setting(). */
+export const EXPECTED_SESSION_LIMITS = { lock_timeout: '5s', statement_timeout: '1min' } as const
+
+/**
+ * Sets the limits explicitly on the session and reads them back. Startup
+ * parameters alone are not enough: a pooler (for example Supavisor's session
+ * mode) may drop them silently, and then adding the foreign key to `leads`
+ * could wait behind a long transaction while every lead insert queues behind
+ * it. Use a single-connection client (max: 1) so the SETs apply to the
+ * session that migrates.
+ */
+export async function enforceSessionLimits(sql: Sql) {
+  await sql.unsafe(`SET lock_timeout = '${MIGRATION_SESSION.lock_timeout}ms'`)
+  await sql.unsafe(`SET statement_timeout = '${MIGRATION_SESSION.statement_timeout}ms'`)
+  const [limits] = await sql<{ lock_timeout: string; statement_timeout: string }[]>`
+    select current_setting('lock_timeout') as lock_timeout, current_setting('statement_timeout') as statement_timeout`
+  const ok = limits.lock_timeout === EXPECTED_SESSION_LIMITS.lock_timeout && limits.statement_timeout === EXPECTED_SESSION_LIMITS.statement_timeout
+  return {
+    lock_timeout: limits.lock_timeout,
+    statement_timeout: limits.statement_timeout,
+    problem: ok ? null : `Session limits did not take effect (lock_timeout=${limits.lock_timeout}, statement_timeout=${limits.statement_timeout}; expected ${EXPECTED_SESSION_LIMITS.lock_timeout} and ${EXPECTED_SESSION_LIMITS.statement_timeout}). Use the direct connection.`,
+  }
+}
+
 export type MigrationPlan = {
   ledger: 'missing' | 'empty' | 'present'
   lastCreatedAt: number | null
