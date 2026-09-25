@@ -549,6 +549,35 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.deepEqual(sent, ['teaser', 'plan'])
     })
 
+    await suite.test('R4: overdue reminders are cancelled at send time, and requested mail goes before reminders', async () => {
+      await isolate(); await freshDailyBudget()
+      const previous = process.env.SG_ASSESSMENT_REMINDERS_ENABLED
+      process.env.SG_ASSESSMENT_REMINDERS_ENABLED = 'true'
+      try {
+        const eligibleForReminders = async (acceptedAgo: string) => {
+          const row = await ready({ reminderConsent: true })
+          await db`update assessment_outbox set state='accepted', attempts=1, attempted_at=now()-interval '10 days', accepted_at=now(), provider_message_id=${randomUUID()} where case_id=${row.id} and kind='teaser'`
+          await db`update assessment_outbox set state='cancelled' where case_id=${row.id} and kind='consent'`
+          await db`update assessment_cases set teaser_accepted_at=now()-${acceptedAgo}::interval, reminder_confirmed_at=now(), ghl_contact_id=${randomUUID()}, ghl_location_id='synthetic-location' where id=${row.id}`
+          await db`insert into assessment_outbox(case_id,kind,available_at) values(${row.id},'reminder_2',now()-interval '1 minute')`
+          return row
+        }
+        const stale = await eligibleForReminders('10 days')
+        const due = await eligibleForReminders('2 days 1 hour')
+        // A teaser queued after both reminders still goes first.
+        const fresh = await ready()
+        await db`update assessment_outbox set available_at=now() where case_id=${fresh.id}`
+        const sent: string[] = []
+        const send = async (mail: { kind: string; caseId: string }) => { sent.push(`${mail.kind}:${mail.caseId}`); return { status: 'accepted' as const, messageId: randomUUID() } }
+        for (let i = 0; i < 4; i++) await workflow.runNextAssessmentEmail(send)
+        assert.equal(sent[0], `teaser:${fresh.id}`, 'requested mail before reminders')
+        assert.deepEqual(sent.slice(1), [`reminder_2:${due.id}`], 'only the reminder within a day of its slot goes out')
+        assert.deepEqual({ ...(await db`select state, error_code from assessment_outbox where case_id=${stale.id} and kind='reminder_2'`)[0] }, { state: 'cancelled', error_code: 'stale_reminder' })
+      } finally {
+        process.env.SG_ASSESSMENT_REMINDERS_ENABLED = previous
+      }
+    })
+
     await suite.test('a revised plan gets its own email intent; a repeated release does not (B4)', async () => {
       const { OUTBOX_PLAN_CONFLICT } = repo
       const { assessmentOutbox } = await import('@/db/schema')

@@ -8,7 +8,7 @@ import { assessmentLinks } from './access'
 import { collectAssessmentEvidence } from './collector'
 import { scoreAssessment } from './rubric'
 import { sendAssessmentMail, type AssessmentMailInput, type AssessmentMailOutcome } from './mail'
-import { EMAIL_UNVERIFIED_EVENT, OUTBOX_INTENT_CONFLICT, resolvePendingAssessmentBookings, scheduleReminders } from './repository'
+import { EMAIL_UNVERIFIED_EVENT, OUTBOX_INTENT_CONFLICT, REMINDER_SCHEDULE_DAYS, resolvePendingAssessmentBookings, scheduleReminders } from './repository'
 import { assessmentContactSyncEnabled, syncAssessmentContact } from './crm'
 import type { WebsiteAssessment } from './types'
 
@@ -114,7 +114,8 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
     const [intent] = await tx.select().from(assessmentOutbox).where(and(eq(assessmentOutbox.state, 'queued'),
       sql`${assessmentOutbox.availableAt} <= now()`, ...(process.env.SG_ASSESSMENT_REMINDERS_ENABLED !== 'true'
         ? [inArray(assessmentOutbox.kind, ['teaser','consent','plan'])] : [])))
-      .orderBy(asc(assessmentOutbox.availableAt)).limit(1).for('update', { skipLocked: true })
+      // R4: requested mail (teaser, confirmation, plan) before reminders, however overdue they are.
+      .orderBy(sql`${assessmentOutbox.kind} like 'reminder_%'`, asc(assessmentOutbox.availableAt)).limit(1).for('update', { skipLocked: true })
     if (!intent) return null
     if (intent.attempts >= 3) {
       await tx.update(assessmentOutbox).set({ state: 'failed', errorCode: 'attempts_exhausted' }).where(eq(assessmentOutbox.id, intent.id))
@@ -150,6 +151,13 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
       (intent.kind === 'consent' && (current.reminderConfirmedAt || reminderStopped.length || !current.reminderRequested))
     if (blocked || process.env.SG_ASSESSMENT_EMAIL_ENABLED !== 'true') {
       await tx.update(assessmentOutbox).set({ state: 'cancelled', leaseToken: null, leaseExpiresAt: null, errorCode: 'eligibility_changed' }).where(eq(assessmentOutbox.id, intent.id))
+      return { outboxId: intent.id, state: 'cancelled' }
+    }
+    // R4: a reminder more than a day past its slot (two or five days after the
+    // teaser was accepted) is cancelled, not sent late: no burst after an
+    // outage, a paused switch or a requeue.
+    if (reminder && await reminderStale(tx, current.id, intent.kind)) {
+      await tx.update(assessmentOutbox).set({ state: 'cancelled', leaseToken: null, leaseExpiresAt: null, errorCode: 'stale_reminder' }).where(eq(assessmentOutbox.id, intent.id))
       return { outboxId: intent.id, state: 'cancelled' }
     }
     let outcome: AssessmentMailOutcome
@@ -188,6 +196,17 @@ export async function runNextAssessmentEmail(send: (input: AssessmentMailInput) 
     }
     return { outboxId: intent.id, state: outcome.status }
   })
+}
+
+/** R4: how long after its slot a reminder may still go out. */
+export const REMINDER_STALE_AFTER_HOURS = 24
+
+async function reminderStale(tx: Transaction, caseId: string, kind: string): Promise<boolean> {
+  const days = REMINDER_SCHEDULE_DAYS[kind as keyof typeof REMINDER_SCHEDULE_DAYS]
+  if (days === undefined) return true
+  const [row] = await tx.select({ stale: sql<boolean>`${assessmentCases.teaserAcceptedAt} is null or ${assessmentCases.teaserAcceptedAt} + make_interval(days => ${days}, hours => ${REMINDER_STALE_AFTER_HOURS}) < now()` })
+    .from(assessmentCases).where(eq(assessmentCases.id, caseId)).limit(1)
+  return row?.stale !== false
 }
 
 /** Stages before a booking; anything later means the owner has already moved on (P17). */

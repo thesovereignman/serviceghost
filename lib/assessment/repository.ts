@@ -222,10 +222,13 @@ async function stopReminders(tx: Transaction, email: string, reason: string) {
       eq(assessmentOutbox.state, 'queued'), inArray(assessmentOutbox.kind, ['consent', 'reminder_2', 'reminder_5'])))
 }
 
+/** Reminders go out this many days after the teaser was accepted. */
+export const REMINDER_SCHEDULE_DAYS = { reminder_2: 2, reminder_5: 5 } as const
+
 export async function scheduleReminders(tx: Transaction, caseId: string) {
   const [row] = await tx.select().from(assessmentCases).where(eq(assessmentCases.id, caseId)).limit(1)
   if (!row?.reminderConfirmedAt || !row.teaserAcceptedAt || row.suppressedAt || row.bookedAt || row.repliedAt || row.reminderStoppedAt) return
-  for (const [kind, days] of [['reminder_2', 2], ['reminder_5', 5]] as const) {
+  for (const [kind, days] of Object.entries(REMINDER_SCHEDULE_DAYS)) {
     // Missed deadlines are not caught up in a burst after late confirmation.
     await tx.execute(sql`insert into assessment_outbox (case_id, kind, available_at)
       select ${caseId}::uuid, ${kind}, teaser_accepted_at + make_interval(days => ${days}) from assessment_cases
