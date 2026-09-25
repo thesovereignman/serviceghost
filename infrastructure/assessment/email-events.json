@@ -1,6 +1,6 @@
 {
   "AWSTemplateFormatVersion": "2010-09-09",
-  "Description": "Assessment event consumer alongside existing SES email alerts. No sender or DNS changes.",
+  "Description": "Service Ghost SES event consumer: an SQS queue and dead-letter queue subscribed to the three shared SES topics, filtered to Service Ghost events (mail.tags.brand). Adds subscriptions only; existing email subscriptions, senders and DNS are untouched.",
   "Resources": {
     "DeadLetterQueue": {
       "Type": "AWS::SQS::Queue",
@@ -110,7 +110,17 @@
             "Arn"
           ]
         },
-        "RawMessageDelivery": false
+        "RawMessageDelivery": false,
+        "FilterPolicyScope": "MessageBody",
+        "FilterPolicy": {
+          "mail": {
+            "tags": {
+              "brand": [
+                "service-ghost"
+              ]
+            }
+          }
+        }
       }
     },
     "ComplaintSubscription": {
@@ -125,7 +135,17 @@
             "Arn"
           ]
         },
-        "RawMessageDelivery": false
+        "RawMessageDelivery": false,
+        "FilterPolicyScope": "MessageBody",
+        "FilterPolicy": {
+          "mail": {
+            "tags": {
+              "brand": [
+                "service-ghost"
+              ]
+            }
+          }
+        }
       }
     },
     "DeliverySubscription": {
@@ -140,7 +160,17 @@
             "Arn"
           ]
         },
-        "RawMessageDelivery": false
+        "RawMessageDelivery": false,
+        "FilterPolicyScope": "MessageBody",
+        "FilterPolicy": {
+          "mail": {
+            "tags": {
+              "brand": [
+                "service-ghost"
+              ]
+            }
+          }
+        }
       }
     }
   },
