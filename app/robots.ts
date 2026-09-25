@@ -3,10 +3,14 @@ import { SITE_URL } from '@/lib/seo/site'
 
 /**
  * One private list for every crawler group. A named group (GPTBot, …) replaces
- * the `*` group for that crawler, so each group must repeat the disallows.
+ * the `*` group for that crawler, so each group must repeat the disallows;
+ * otherwise the answer-engine crawlers could fetch the private funnel pages.
+ * `/scorecard/` holds the operator-written prospect scorecards (business names
+ * and scores), which have no noindex of their own (plan step 3).
  */
 const PRIVATE_PATHS = [
   '/api/',
+  '/scorecard/',
   '/portal',
   '/portal/',
   '/assessment/result/',
