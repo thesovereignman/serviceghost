@@ -169,4 +169,6 @@ VALUES ('<tenant id from above>', '<platform user id>', 'sg_operator');
 COMMIT;
 ```
 
+The operator tenant must stay `active` (`lib/platform/access.ts` rejects archived workspaces). The account-health cron skips the tenant named by `SG_OPERATOR_TENANT_ID`, so it raises no `landing_page_unpublished` or `sync_stale` signals once that variable is set.
+
 Then set `SG_OPERATOR_TENANT_ID`, `SG_PLATFORM_URL`, `SG_AUTH_SECRET` (32+ random characters) and `SG_PLATFORM_ENABLED=true` on Production, sign in at `/portal/sign-in` with a magic link and enroll an authenticator at `/portal/security`.
