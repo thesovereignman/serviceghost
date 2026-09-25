@@ -16,6 +16,7 @@ const PRIVATE_PATHS = [
   '/assessment/result/',
   '/assessment/confirm/',
   '/assessment/unsubscribe/',
+  '/email/unsubscribe/',
   '/dashboard/',
   '/login',
   '/ops',

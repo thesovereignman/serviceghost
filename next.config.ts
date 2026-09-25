@@ -11,6 +11,11 @@ const PRIVATE_HEADER_SOURCES = [
   '/assessment/confirm/:path*',
   '/assessment/unsubscribe/:path*',
   '/api/assessment/:path*',
+  // The brand-wide "stop all" link (lib/email/opt-out.ts) and its API.
+  '/email/unsubscribe/:path*',
+  '/api/email/:path*',
+  // Path A's private scorecard links (and the demo beside them).
+  '/scorecard/:path*',
   '/portal',
   '/portal/:path*',
 ]

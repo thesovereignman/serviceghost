@@ -47,8 +47,17 @@ test('reply bridge requires fresh signed receipts',()=>{
   assert.equal(verifyReplySignature(raw+' ',timestamp,signature,secret,now),false)
 })
 test('private result, consent and API paths are excluded from analytics',()=>{
-  for (const path of ['/assessment/result/token','/assessment/confirm/token','/assessment/unsubscribe/token','/api/assessment/events/ghl']) assert.equal(isPrivatePlatformPath(path),true)
-  assert.equal(isPrivatePlatformPath('/assessment'),false)
+  for (const path of ['/assessment/result/token','/assessment/confirm/token','/assessment/unsubscribe/token','/api/assessment/events/ghl',
+    '/email/unsubscribe/token','/email/unsubscribe','/api/email/unsubscribe','/scorecard/0e5c2f1a-6b1d-4b8e-9d7c-3f2a1b0c9d8e']) assert.equal(isPrivatePlatformPath(path),true,path)
+  for (const path of ['/assessment','/scorecard/demo','/emailing','/api/emails']) assert.equal(isPrivatePlatformPath(path),false,path)
+})
+test('private pages are disallowed for crawlers and get the private headers', async()=>{
+  const { default: robots } = await import('../../app/robots')
+  const rules = robots().rules as { disallow?: string[] }[]
+  for (const rule of rules) for (const path of ['/email/unsubscribe/','/api/','/scorecard/']) assert.ok(rule.disallow?.includes(path), path)
+  const { default: config } = await import('../../next.config')
+  const sources = (await config.headers!()).map((entry) => entry.source)
+  for (const source of ['/email/unsubscribe/:path*','/api/email/:path*','/scorecard/:path*']) assert.ok(sources.includes(source), source)
 })
 test('webhook payload limit applies without Content-Length', async()=>{
   await assert.rejects(limitedRequestText(new Request('https://example.com',{method:'POST',body:'x'.repeat(100)}),50))
