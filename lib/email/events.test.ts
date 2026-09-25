@@ -52,10 +52,32 @@ test('a service-ghost event from an unknown campaign still suppresses, when well
   assert.equal(parseSesNotification(sesEvent('Bounce', { campaign_id: ['smoke-service-ghost'], brand: ['service-ghost'] })), null)
 })
 
-test('malformed events for our own campaigns and foreign topics are kept for review', () => {
+test('malformed Service Ghost events, including ones from a foreign topic, are kept for review', () => {
   assert.throws(() => parseSesNotification(sesEvent('Bounce', leadTags)), /Malformed SES bounce/)
   assert.throws(() => parseSesNotification(sesEvent('Bounce', { ...leadTags, brand: ['other'] }, { bounce: { bounceType: 'Permanent' } })), /campaign tags/)
   assert.throws(() => parseSesNotification(sesEvent('Invented', leadTags)), /Unsupported/)
-  assert.throws(() => parseSesNotification(sesEvent('Bounce', leadTags).replace('195458690489', '111111111111')), /Unapproved SES topic/)
-  assert.throws(() => parseSesNotification(notification({ notificationType: 'Bounce' })), /without mail/)
+  assert.throws(() => parseSesNotification(sesEvent('Bounce', leadTags).replace('195458690489', '111111111111')), /unapproved SES topic/)
+  assert.throws(() => parseSesNotification(notification({ notificationType: 'Bounce', note: 'service-ghost' })), /without mail/)
+  assert.throws(() => parseSesNotification(notification({ mail: { messageId: 'm', timestamp: 't', tags: { brand: 'service-ghost' } } })), /unreadable tags/)
+  // Truncated or corrupted, but recognisably ours: never dropped as harmless.
+  assert.throws(() => parseSesNotification(sesEvent('Bounce', leadTags).slice(0, -20)), /body is not JSON/)
+  assert.throws(() => parseSesNotification(JSON.stringify({ Type: 'Notification', MessageId: 'x', TopicArn: TOPIC, Message: '{"mail": {"tags": {"brand": ["service-ghost"' })), /message is not JSON/)
+})
+
+test('P6: anything on the shared topics that is not a Service Ghost event is ignored, never thrown', () => {
+  const foreign = [
+    '',
+    'not json at all',
+    '[]',
+    'null',
+    JSON.stringify({ Type: 'SubscriptionConfirmation', MessageId: 'c1', TopicArn: TOPIC, Message: 'You have chosen to subscribe', SubscribeURL: 'https://sns.example' }),
+    JSON.stringify({ Type: 'Notification', MessageId: 'n1', TopicArn: 'arn:aws:sns:us-east-1:111111111111:someone-else', Message: '{}' }),
+    notification({ hello: 'world' }).replace(/"Message":"[^]*"}$/, '"Message":"Plain text published by another app"}'),
+    notification({ notificationType: 'Bounce' }),
+    notification({ mail: { messageId: 'm', timestamp: 't', tags: { brand: 'creator-nomad' } } }),
+    notification({ eventType: 'Bounce', mail: { messageId: 'm2', timestamp: '2026-09-25T00:00:00Z' }, bounce: { bounceType: 'Permanent' } }),
+    notification({ eventType: 'Complaint', mail: { messageId: 'm3', timestamp: '2026-09-25T00:00:00Z', tags: { brand: ['company-arc'], campaign_id: ['arc-weekly'] } } }),
+    JSON.stringify({ Type: 'Notification', MessageId: 'n2', TopicArn: TOPIC, Message: 42 }),
+  ]
+  for (const raw of foreign) assert.equal(parseSesNotification(raw), null, raw.slice(0, 80))
 })

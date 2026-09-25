@@ -38,8 +38,10 @@ export function toAssessmentEvent(event: SesEmailEvent | null): VerifiedAssessme
   return { provider: 'ses', eventId: event.eventId, type: event.type, occurredAt: event.occurredAt, caseId, outboxId, messageId: event.messageId, metadata: { outboxId, messageKind: event.tags.message_kind?.[0] } }
 }
 /** Call only on the dedicated SQS queue protected by its exact SNS-topic policy.
- * No public route accepts an unsigned SNS body. Unknown/malformed events remain
- * in the queue for retry and eventually the dead-letter queue. */
+ * No public route accepts an unsigned SNS body. Messages that are not Service
+ * Ghost events are null (acknowledged and ignored, P6); malformed Service
+ * Ghost events throw and remain in the queue for retry and eventually the
+ * dead-letter queue. */
 export function parseSesQueueMessage(raw: string): VerifiedAssessmentEvent | null {
   return toAssessmentEvent(parseSesNotification(raw))
 }

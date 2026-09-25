@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { normalizeEmailAddress } from './address'
-import { isCampaignId } from './campaigns'
+import { CAMPAIGNS, isCampaignId } from './campaigns'
 import { recipientHash } from './hash'
 
 /**
@@ -9,15 +9,24 @@ import { recipientHash } from './hash'
  *
  * Messages come from the dedicated SQS queue subscribed to the three shared
  * SES topics (bounces, complaints, deliveries). Those topics also carry the
- * other brands in this account, so:
- *  - an event without the service-ghost brand tag and without a Service Ghost
- *    campaign id is not ours: null (acknowledged, ignored);
+ * other brands in this account, and whatever else someone publishes to them,
+ * so parsing is defensive (P6):
+ *  - anything that is not a Service Ghost event is not ours: null (the
+ *    consumer acknowledges and ignores it). That covers non-JSON bodies, SNS
+ *    messages that are not notifications, messages from other topics, plain
+ *    text published to a topic, SES events without mail, and events of other
+ *    brands. None of them may throw: a throw leaves the message in the queue,
+ *    sends it to the dead-letter queue and closes the email dispatch gate;
  *  - an event tagged with a known Service Ghost campaign is validated strictly;
  *    malformed ones throw and stay in the queue for review (never silently
- *    dropped as if harmless);
+ *    dropped as if harmless), and so does a message that cannot be parsed but
+ *    carries a Service Ghost marker (serviceGhostMarked);
  *  - an event tagged service-ghost with a campaign this app does not know
  *    (for example the founder's smoke campaign) still suppresses bounced or
  *    complaining recipients when it is well formed, and is otherwise ignored.
+ *
+ * The SNS subscriptions in infrastructure/assessment/email-events.json also
+ * filter on mail.tags.brand, so other brands' events should never arrive.
  */
 
 export type SesEmailEventType = 'bounce' | 'complaint' | 'delivery'
@@ -84,18 +93,56 @@ function strictParse(payload: unknown, envelopeId: string): SesEmailEvent | null
   }
 }
 
-/** Parse one SQS body. null = not a Service Ghost event (or one that changes nothing). */
-export function parseSesNotification(raw: string): SesEmailEvent | null {
-  const envelope = snsEnvelope.parse(JSON.parse(raw))
-  if (!SES_EVENT_TOPICS.includes(envelope.TopicArn)) throw new Error('Unapproved SES topic')
-  const payload: unknown = JSON.parse(envelope.Message)
-  // SNS confirms a new subscription with a notification that is not an SES event.
-  const probe = z.object({ notificationType: z.string().optional(), mail: z.object({ tags: z.record(z.array(z.string())).optional() }).optional() }).parse(payload)
-  if (!probe.mail) {
-    if (probe.notificationType === 'AmazonSnsSubscriptionSucceeded') return null
-    throw new Error('SES notification without mail')
+/** Campaign ids are [a-z0-9-] only, so they need no escaping in a pattern. */
+const SG_MARKER = new RegExp(['service-ghost', 'serviceghostmail\\.com', '\\bsg-(?:tx|news)\\b', ...Object.keys(CAMPAIGNS)].join('|'))
+
+/** True when an unparseable body still looks like a Service Ghost event, so it must not be dropped. */
+export function serviceGhostMarked(raw: string): boolean {
+  return SG_MARKER.test(raw)
+}
+
+function parseJson(raw: string): { ok: true; value: unknown } | { ok: false } {
+  try { return { ok: true, value: JSON.parse(raw) } } catch { return { ok: false } }
+}
+
+/** A tag map of string arrays, or null when the shape is anything else. */
+function readTags(value: unknown): Record<string, string[]> | null {
+  if (value === undefined) return {}
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const tags: Record<string, string[]> = {}
+  for (const [name, values] of Object.entries(value)) {
+    if (!Array.isArray(values) || !values.every((item) => typeof item === 'string')) return null
+    tags[name] = values
   }
-  const tags = probe.mail.tags || {}
+  return tags
+}
+
+/** Not ours, or unreadable: ignore it, unless it carries a Service Ghost marker. */
+function notOurs(raw: string, reason: string): null {
+  if (serviceGhostMarked(raw)) throw new Error(`Malformed Service Ghost event: ${reason}`)
+  return null
+}
+
+/**
+ * Parse one SQS body. null = not a Service Ghost event (or one that changes
+ * nothing): acknowledge and ignore it. Throws only for a Service Ghost event
+ * that is malformed, which then stays in the queue for retry and review.
+ */
+export function parseSesNotification(raw: string): SesEmailEvent | null {
+  const body = parseJson(raw)
+  if (!body.ok) return notOurs(raw, 'body is not JSON')
+  const envelope = snsEnvelope.safeParse(body.value)
+  if (!envelope.success) return notOurs(raw, 'not an SNS notification')
+  if (!SES_EVENT_TOPICS.includes(envelope.data.TopicArn)) return notOurs(raw, 'unapproved SES topic')
+  const message = parseJson(envelope.data.Message)
+  if (!message.ok) return notOurs(envelope.data.Message, 'message is not JSON')
+  const payload = message.value
+  const record = payload && typeof payload === 'object' && !Array.isArray(payload) ? payload as Record<string, unknown> : null
+  const mail = record?.mail && typeof record.mail === 'object' && !Array.isArray(record.mail) ? record.mail as Record<string, unknown> : null
+  // SNS confirms a new subscription with a notification that is not an SES event.
+  if (!mail) return record?.notificationType === 'AmazonSnsSubscriptionSucceeded' ? null : notOurs(envelope.data.Message, 'SES notification without mail')
+  const tags = readTags(mail.tags)
+  if (!tags) return notOurs(envelope.data.Message, 'unreadable tags')
   const campaigns = tags.campaign_id ?? []
   const ours = campaigns.some(isCampaignId)
   const branded = tags.brand?.includes('service-ghost') ?? false
@@ -103,8 +150,8 @@ export function parseSesNotification(raw: string): SesEmailEvent | null {
   if (ours) {
     // Our own campaign: the tags must be exactly what the transport writes.
     if (campaigns.length !== 1 || tags.brand?.length !== 1 || tags.brand[0] !== 'service-ghost') throw new Error('Malformed Service Ghost campaign tags')
-    return strictParse(payload, envelope.MessageId)
+    return strictParse(payload, envelope.data.MessageId)
   }
   // Branded, unknown campaign: use it only when it is well formed.
-  try { return strictParse(payload, envelope.MessageId) } catch { return null }
+  try { return strictParse(payload, envelope.data.MessageId) } catch { return null }
 }
