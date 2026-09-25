@@ -75,15 +75,56 @@ export function scoreAssessment(evidence: AssessmentEvidence): WebsiteAssessment
     else if (check.id !== 'mobile_performance' || check.points! >= 8) strengths.push(item)
   }
   const score = assessed === WEBSITE_CHECK_IDS.length ? checks.reduce((sum, check) => sum + (check.points ?? 0), 0) : null
+  const partial = scoreSummary({ score, coverage: { assessed, total: WEBSITE_CHECK_IDS.length, unknown: WEBSITE_CHECK_IDS.length - assessed }, checks })
   const summary = !eligible
     ? 'This website needs review before a website-readiness score can be issued.'
-    : score === null
-      ? `${assessed} of ${WEBSITE_CHECK_IDS.length} website checks have supporting evidence. The total is withheld until every check is assessed.`
-      : `Website readiness: ${score}/100 across ten equally weighted checks. This describes the website checklist, not business health or lost revenue.`
+    : score !== null
+      ? `Website readiness: ${score}/100 across ten equally weighted checks. This describes the website checklist, not business health or lost revenue.`
+      : assessed === 0
+        ? 'None of the ten website checks could be assessed from the evidence collected, so there is no score yet.'
+        : `Scored on the ${assessed} of ${WEBSITE_CHECK_IDS.length} checks that could be assessed: ${partial.points} of ${partial.possible} points. A total out of 100 appears only when all ten checks are assessed. This describes the website checklist, not business health or lost revenue.`
   return {
     rubricVersion: 'website-readiness-v1', collectedAt: evidence.collectedAt, score, checks,
     findings: findings.slice(0, 3), strengths: strengths.slice(0, 3),
     coverage: { assessed, total: WEBSITE_CHECK_IDS.length, unknown: WEBSITE_CHECK_IDS.length - assessed },
     summary, pillars: ASSESSMENT_PILLARS.map((pillar) => ({ ...pillar })),
   }
+}
+
+/**
+ * D6: how a result is scored for display. Only the checks that were
+ * assessed count: `points` of `possible` (ten per assessed check), with
+ * `assessed` of `total` checks. A total out of 100 (`complete`) exists only
+ * when every check was assessed; the rubric never issues one otherwise, and
+ * a /100 headline is never shown for a partial result. Missing checks are
+ * unknown, never zero-filled or treated as failures.
+ */
+export interface ScoreSummary {
+  complete: boolean
+  /** The /100 total, only when complete. */
+  score: number | null
+  assessed: number
+  total: number
+  /** Points earned on the assessed checks. */
+  points: number
+  /** Points available on the assessed checks. 0 when none was assessed, or for a stored result without per-check points. */
+  possible: number
+}
+
+export function scoreSummary(result: Pick<WebsiteAssessment, 'score' | 'coverage'> & Partial<Pick<WebsiteAssessment, 'checks'>>): ScoreSummary {
+  const { assessed, total } = result.coverage
+  const scored = (result.checks ?? []).filter((check) => check.status !== 'unknown' && check.points !== null)
+  const complete = result.score !== null && assessed === total && total > 0
+  return {
+    complete, score: complete ? result.score : null, assessed, total,
+    points: scored.reduce((sum, check) => sum + (check.points ?? 0), 0),
+    possible: scored.reduce((sum, check) => sum + check.maxPoints, 0),
+  }
+}
+
+/** The headline number: "87/100" when complete, "34 of 40 points" for a partial result, null when nothing was scored. */
+export function scoreHeadline(summary: ScoreSummary): { value: string; unit: string } | null {
+  if (summary.complete) return { value: String(summary.score), unit: '/100' }
+  if (summary.possible > 0) return { value: String(summary.points), unit: ` of ${summary.possible} points` }
+  return null
 }

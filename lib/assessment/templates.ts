@@ -1,6 +1,7 @@
 import { OFFER } from '@/lib/commerce/offer'
 import { campaignSubject } from '@/lib/email/campaigns'
 import { emailFooter, escapeHtml as escape } from '@/lib/email/footer'
+import { scoreSummary } from './rubric'
 import type { WebsiteAssessment } from './types'
 
 const SCORECARD = OFFER.scorecard.publicName
@@ -15,7 +16,8 @@ export type AssessmentMailInput = {
   outboxId: string; caseId: string; kind: AssessmentMailKind; email: string
   resultUrl: string; calendarUrl: string
   reminderConsent: boolean; consentUrl?: string; unsubscribeUrl: string
-  report?: Pick<WebsiteAssessment, 'score' | 'findings' | 'strengths' | 'coverage'>
+  /** checks carries the per-check points for the partial score (D6); stored results always have it. */
+  report?: Pick<WebsiteAssessment, 'score' | 'findings' | 'strengths' | 'coverage'> & Partial<Pick<WebsiteAssessment, 'checks'>>
 }
 export type AssessmentMailFooter = { origin: string; postalAddress: string | null }
 
@@ -33,16 +35,16 @@ export function isCommercialAssessmentMail(kind: AssessmentMailKind) {
 }
 
 /**
- * D6: the teaser counts the checks that were actually assessed ("X of Y
- * checks assessed"). A /100 total appears only when every check was assessed
- * (rubric.ts issues a score only then); otherwise there is no total and no
- * "score pending" promise.
+ * D6: the teaser scores only the checks that were actually assessed ("X of
+ * Y points on the N of 10 checks assessed"). A /100 total appears only when
+ * every check was assessed (rubric.ts issues a score only then); otherwise
+ * there is no total and no "score pending" promise.
  */
-export function teaserScoreLine(report: Pick<WebsiteAssessment, 'score' | 'coverage'>) {
-  const { assessed, total } = report.coverage
-  return report.score !== null && assessed === total
-    ? `Website score: ${report.score}/100, with ${assessed} of ${total} checks assessed.`
-    : `${assessed} of ${total} website checks assessed.`
+export function teaserScoreLine(report: NonNullable<AssessmentMailInput['report']>) {
+  const summary = scoreSummary(report)
+  if (summary.complete) return `Website score: ${summary.score}/100, with ${summary.assessed} of ${summary.total} checks assessed.`
+  if (summary.possible > 0) return `Website checks: ${summary.points} of ${summary.possible} points on the ${summary.assessed} of ${summary.total} checks assessed.`
+  return `${summary.assessed} of ${summary.total} website checks assessed.`
 }
 
 export function renderAssessmentMail(input: AssessmentMailInput, footerOptions: AssessmentMailFooter) {

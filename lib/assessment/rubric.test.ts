@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { scoreAssessment } from './rubric'
+import { scoreAssessment, scoreHeadline, scoreSummary } from './rubric'
 import { WEBSITE_CHECK_IDS } from './types'
 import type { AssessmentEvidence, CheckObservation } from './types'
 
@@ -81,4 +81,29 @@ test('absence in static HTML never establishes a missing business process', () =
   const result = scoreAssessment(evidence)
   assert.equal(result.checks.find((item) => item.id === 'offering')?.status, 'unknown')
   assert.equal(result.findings.length, 0)
+})
+
+test('D6: a partial result is scored over the assessed checks, never as a /100 total', () => {
+  const evidence = healthy()
+  // PageSpeed on, no renderer (the Phase 1 setup): the two rendered checks stay unknown.
+  evidence.observations = evidence.observations.filter((item) => !['mobile_layout', 'first_screen_action'].includes(item.checkId))
+  evidence.observations.find((item) => item.checkId === 'https')!.result = 'fail'
+  const result = scoreAssessment(evidence)
+  assert.equal(result.score, null)
+  const summary = scoreSummary(result)
+  assert.deepEqual(summary, { complete: false, score: null, assessed: 8, total: 10, points: 70, possible: 80 })
+  assert.deepEqual(scoreHeadline(summary), { value: '70', unit: ' of 80 points' })
+  assert.match(result.summary, /^Scored on the 8 of 10 checks that could be assessed: 70 of 80 points\. A total out of 100 appears only when all ten checks are assessed\./)
+  assert.doesNotMatch(result.summary, /\/100/)
+
+  const complete = scoreSummary(scoreAssessment(healthy()))
+  assert.deepEqual(scoreHeadline(complete), { value: '100', unit: '/100' })
+  // A supplied total with unknown checks is never displayed as /100.
+  assert.equal(scoreSummary({ ...result, score: 70 }).complete, false)
+
+  const none = healthy()
+  none.observations = []
+  const empty = scoreAssessment(none)
+  assert.equal(scoreHeadline(scoreSummary(empty)), null)
+  assert.match(empty.summary, /no score yet/)
 })

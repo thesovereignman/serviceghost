@@ -93,8 +93,9 @@ function DurableAssessmentPage() {
         <h2 style={{ fontSize: 34, margin: '0 0 18px' }}>Public website checks, with the evidence.</h2>
         <p style={{ fontSize: 16, lineHeight: 1.7, maxWidth: '66ch', color: 'var(--sg-muted)' }}>
           Ten checks cover website access, mobile experience, speed, clarity, contact paths, identity, and visible
-          proof. Each contributes up to ten points, so a complete scorecard is out of 100. If a check is unavailable,
-          we show the observations and withhold the total.
+          proof. Each check we can assess is worth up to ten points. The scorecard shows the points you earned on the
+          checks we could assess, and how many of the ten that was. A total out of 100 appears only when all ten are
+          assessed. A check we cannot assess is marked unknown, never counted as a failure.
         </p>
         <p style={{ fontSize: 16, lineHeight: 1.7, maxWidth: '66ch' }}>
           Your website cannot prove your revenue, customer experience, or sales performance. We never turn a missing

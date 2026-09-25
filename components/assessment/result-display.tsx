@@ -1,3 +1,4 @@
+import { scoreHeadline, scoreSummary } from '@/lib/assessment/rubric'
 import type { WebsiteAssessment, AssessmentFinding } from '@/lib/assessment/types'
 import type { AssessmentPlan } from '@/lib/assessment/repository'
 
@@ -16,15 +17,18 @@ function Observation({ item }: { item: AssessmentFinding }) {
 }
 
 export function WebsiteResult({ result }: { result: WebsiteAssessment }) {
+  // D6: points over the assessed checks; /100 only when all ten were assessed.
+  const summary = scoreSummary(result)
+  const headline = scoreHeadline(summary)
   const collected = result.collectedAt ? new Date(result.collectedAt) : null
   const snapshotDate = collected && Number.isFinite(collected.getTime()) ? collected.toLocaleString('en-US', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' }) : null
   return <>
     <section style={{ border: '1.5px solid var(--sg-ink, #24211d)', padding: 'clamp(22px, 4vw, 34px)', margin: '28px 0' }}>
       <div className="sg-eyebrow">Public website score · Higher is stronger</div>
       {snapshotDate && <p style={{ fontSize: 12, color: 'var(--sg-muted, #625d54)', margin: '10px 0' }}>Website snapshot: {snapshotDate} UTC</p>}
-      <div style={{ fontFamily: 'var(--sg-font-serif, var(--font-instrument-serif))', fontSize: result.score === null ? 36 : 70, lineHeight: 1.2, margin: '16px 0' }}>{result.score === null ? 'Score incomplete' : <>{result.score}<span style={{ fontSize: 28 }}>/100</span></>}</div>
+      <div style={{ fontFamily: 'var(--sg-font-serif, var(--font-instrument-serif))', fontSize: headline ? 70 : 36, lineHeight: 1.2, margin: '16px 0' }}>{headline ? <>{headline.value}<span style={{ fontSize: 28 }}>{headline.unit}</span></> : 'Not scored yet'}</div>
       <p style={{ lineHeight: 1.7, margin: '0 0 12px' }}>{result.summary}</p>
-      <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--sg-muted, #625d54)', margin: 0 }}>{result.coverage.assessed} of {result.coverage.total} checks assessed. {result.score === null ? 'We withhold the total while evidence is missing. Unknown does not mean failed.' : 'This measures the public website, not the health or revenue of your business.'}</p>
+      <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--sg-muted, #625d54)', margin: 0 }}>{summary.assessed} of {summary.total} checks assessed. {summary.complete ? 'This measures the public website, not the health or revenue of your business.' : 'Points count only the checks we could assess. A total out of 100 appears only when all ten are assessed. Unknown does not mean failed.'}</p>
     </section>
     <section>
       <h2 style={{ fontSize: 32, margin: '36px 0 18px' }}>What we found</h2>

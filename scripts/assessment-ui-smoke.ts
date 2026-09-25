@@ -102,7 +102,8 @@ async function main() {
     const partialEvidence = fixture(); partialEvidence.observations=partialEvidence.observations.filter(item=>item.checkId!=='mobile_layout')
     const partial = scoreAssessment(partialEvidence)
     await sql`update assessment_cases set public_result=${JSON.stringify(partial)} where id=${caseId}`
-    await page.reload(); await expect(page.getByText('Score incomplete',{exact:true})).toBeVisible()
+    // D6: a partial result is scored over the assessed checks, never shown as /100.
+    await page.reload(); await expect(page.getByText('90 of 90 points',{exact:true})).toBeVisible(); await expect(page.getByText('100/100',{exact:true})).toHaveCount(0)
     await page.setViewportSize({width:390,height:844}); await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({path:`${dir}/partial-result-mobile.png`,fullPage:true})
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false)
     await sql`update assessment_cases set public_result=${JSON.stringify(result)} where id=${caseId}`

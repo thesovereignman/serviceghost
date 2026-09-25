@@ -89,13 +89,17 @@ test('an assessment send goes through the guard to SES with the tenant, sg-tx an
   assert.equal((await sendAssessmentMail(input, { env: noEnv, store })).status, 'retryable')
 })
 
-test('D6: the teaser counts assessed checks; /100 only when every check was assessed; never "score pending"', () => {
-  const partial = { score: null, coverage: { assessed: 3, total: 10, unknown: 7 }, strengths: [], findings: [] } as unknown as NonNullable<AssessmentMailInput['report']>
+test('D6: the teaser scores the assessed checks; /100 only when every check was assessed; never "score pending"', () => {
+  const check = (points: number | null) => ({ status: points === null ? 'unknown' : points >= 5 ? 'pass' : 'fail', points, maxPoints: 10 })
+  const partial = { score: null, coverage: { assessed: 3, total: 10, unknown: 7 }, strengths: [], findings: [],
+    checks: [check(10), check(10), check(0), ...Array.from({ length: 7 }, () => check(null))] } as unknown as NonNullable<AssessmentMailInput['report']>
   const full = { score: 87, coverage: { assessed: 10, total: 10, unknown: 0 }, strengths: [], findings: [] } as unknown as NonNullable<AssessmentMailInput['report']>
-  assert.equal(teaserScoreLine(partial), '3 of 10 website checks assessed.')
+  assert.equal(teaserScoreLine(partial), 'Website checks: 20 of 30 points on the 3 of 10 checks assessed.')
   assert.equal(teaserScoreLine(full), 'Website score: 87/100, with 10 of 10 checks assessed.')
+  // Without per-check points (an older stored result) only the count is shown.
+  assert.equal(teaserScoreLine({ ...partial, checks: undefined }), '3 of 10 website checks assessed.')
   // A total with unknown checks is never shown, even if one were supplied.
-  assert.equal(teaserScoreLine({ ...partial, score: 40 }), '3 of 10 website checks assessed.')
+  assert.equal(teaserScoreLine({ ...partial, score: 40 }), 'Website checks: 20 of 30 points on the 3 of 10 checks assessed.')
   for (const report of [partial, full]) {
     const mail = renderAssessmentMail({ ...input, report }, footer)
     for (const body of [mail.text, mail.html]) {
