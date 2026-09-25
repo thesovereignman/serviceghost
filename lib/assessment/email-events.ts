@@ -4,16 +4,19 @@ import { appAwsCredentials, AWS_APP_REGION } from '@/lib/aws/credentials'
 import { recordSesEmailEvent } from '@/lib/email/store'
 import { drainAssessmentEvents, processSesQueueMessage, QUEUE_BACKLOG_ATTRIBUTES, queueHasNoReportedBacklog } from './event-drain'
 import { consumeVerifiedAssessmentEvent } from './repository'
+import { assessmentEventQueue } from './sweep-gate'
 
 /** A failed Service Ghost event becomes visible again before the next sweep (every 2 minutes). */
 const FAILED_EVENT_VISIBILITY_SECONDS = 30
 
 export async function consumeAssessmentEmailEvents() {
-  const queueUrl = process.env.SG_ASSESSMENT_SES_QUEUE_URL
-  const deadLetterQueueUrl = process.env.SG_ASSESSMENT_SES_DLQ_URL
-  if (!queueUrl || !deadLetterQueueUrl) return { configured: false, consumed: 0, ignored: 0, failures: 0, drained: false }
-  if (!/^https:\/\/sqs\.us-west-2\.amazonaws\.com\/195458690489\/sg-assessment-events$/.test(queueUrl)) throw new Error('Unapproved assessment event queue')
-  if (!/^https:\/\/sqs\.us-west-2\.amazonaws\.com\/195458690489\/sg-assessment-events-dlq$/.test(deadLetterQueueUrl)) throw new Error('Unapproved assessment dead-letter queue')
+  const queue = assessmentEventQueue()
+  // P8: outside production the queue is refused, which keeps assessment mail blocked there too.
+  if (queue.status !== 'ready') {
+    if (queue.status === 'unapproved') throw new Error('Unapproved assessment event queue')
+    return { configured: false, ...(queue.status === 'non_production' ? { refused: 'non_production' as const } : {}), consumed: 0, ignored: 0, failures: 0, drained: false }
+  }
+  const { queueUrl, deadLetterQueueUrl } = queue
   // Same credentials as the SES transport: Vercel OIDC role when AWS_ROLE_ARN is set (K2).
   const credentials = appAwsCredentials()
   const client = new SQSClient({ region: AWS_APP_REGION, maxAttempts: 2, ...(credentials ? { credentials } : {}) })

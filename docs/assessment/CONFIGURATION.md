@@ -40,8 +40,9 @@ Code lives on `feat/business-leak-funnel`: Codex's funnel (1ae2369) integrated o
 | `SES_FROM_LOCAL_PART` | Optional From local part on `tx.`/`news.serviceghostmail.com` (default `hello`; `noreply` forms are refused) |
 | `AWS_ROLE_ARN` | IAM role for Vercel OIDC federation (K2). When set, the SES and SQS clients use short-lived role credentials instead of static keys |
 | `SG_ASSESSMENT_REPLY_WEBHOOK_SECRET` | Shared only with the monitored-mailbox receipt bridge; at least 32 random characters |
-| `SG_ASSESSMENT_SES_QUEUE_URL` | Output from `infrastructure/assessment/email-events.json` |
-| `SG_ASSESSMENT_SES_DLQ_URL` | Dead-letter queue URL from the same stack; unread events pause sending |
+| `SG_ASSESSMENT_SES_QUEUE_URL` | Output from `infrastructure/assessment/email-events.json`. **Production scope only** (P8): outside `VERCEL_ENV=production` the app refuses it, does not drain the queue and keeps assessment mail blocked, and the production intake stays closed. One queue serves production; a preview that drained it would take production's bounces and complaints |
+| `SG_ASSESSMENT_SES_DLQ_URL` | Dead-letter queue URL from the same stack, Production scope only; any dead-lettered event pauses sending |
+| `SG_ASSESSMENT_ALLOW_NONPROD_QUEUE` | Leave unset. `true` lets a non-production deployment use the queue URLs, only for a supervised test against a queue nobody else drains |
 | `SG_ASSESSMENT_EMAIL_ENABLED` | Default off. Enable only after end-to-end delivery, suppression, and private-link checks |
 | `SG_ASSESSMENT_REMINDERS_ENABLED` | Separate default-off switch. Requires double opt-in, booking mapping, reply receipt feed and unsubscribe verification |
 | `SG_ASSESSMENT_RENDER_ENABLED` | Opt-in rendered mobile checks. Playwright is a dev/test dependency only (D6), so this stays off on Vercel and those checks stay unknown |

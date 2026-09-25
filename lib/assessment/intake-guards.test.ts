@@ -48,9 +48,31 @@ test('the sweep is dormant, with no SQS or database work, while every switch is 
     const response = await route.GET(new Request('http://localhost/api/assessment/sweep', { headers: { Authorization: 'Bearer synthetic-cron-secret-0123456789' } }))
     assert.equal(response.status, 200)
     assert.deepEqual(await response.json(), { ok: true, skipped: 'assessment_disabled' })
+    // P8: queue URLs on a preview deployment are refused, and the sweep says so without touching SQS.
+    process.env.SG_ASSESSMENT_SES_QUEUE_URL = 'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events'
+    process.env.SG_ASSESSMENT_SES_DLQ_URL = 'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events-dlq'
+    process.env.VERCEL_ENV = 'preview'
+    const preview = await route.GET(new Request('http://localhost/api/assessment/sweep', { headers: { Authorization: 'Bearer synthetic-cron-secret-0123456789' } }))
+    assert.deepEqual(await preview.json(), { ok: true, skipped: 'assessment_disabled', events: { configured: false, refused: 'non_production' } })
   } finally {
     process.env = saved
   }
+})
+
+test('P8: the SES event queue is refused outside VERCEL_ENV=production unless explicitly allowed', async () => {
+  const { assessmentEventQueue, sesEventQueueConfigured, ASSESSMENT_EVENT_QUEUE_URL, ASSESSMENT_EVENT_DLQ_URL } = await import('./sweep-gate')
+  const e = (vars: Record<string, string>) => vars as NodeJS.ProcessEnv
+  const urls = { SG_ASSESSMENT_SES_QUEUE_URL: ASSESSMENT_EVENT_QUEUE_URL, SG_ASSESSMENT_SES_DLQ_URL: ASSESSMENT_EVENT_DLQ_URL }
+  assert.deepEqual(assessmentEventQueue(e({ VERCEL_ENV: 'production' })), { status: 'unset' })
+  assert.deepEqual(assessmentEventQueue(e({ ...urls, VERCEL_ENV: 'production' })), { status: 'ready', queueUrl: ASSESSMENT_EVENT_QUEUE_URL, deadLetterQueueUrl: ASSESSMENT_EVENT_DLQ_URL })
+  for (const env of [{ VERCEL_ENV: 'preview' }, { VERCEL_ENV: 'development' }, {}, { NODE_ENV: 'production' }, { VERCEL_ENV: 'preview', SG_ASSESSMENT_ALLOW_NONPROD_QUEUE: '1' }] as Record<string, string>[]) {
+    assert.deepEqual(assessmentEventQueue(e({ ...urls, ...env })), { status: 'non_production' }, JSON.stringify(env))
+    assert.equal(sesEventQueueConfigured(e({ ...urls, ...env })), false)
+  }
+  assert.equal(assessmentEventQueue(e({ ...urls, VERCEL_ENV: 'preview', SG_ASSESSMENT_ALLOW_NONPROD_QUEUE: 'true' })).status, 'ready')
+  // A wrong URL is not silently skipped: the drain throws and the sweep reports a failure.
+  assert.deepEqual(assessmentEventQueue(e({ ...urls, SG_ASSESSMENT_SES_QUEUE_URL: `${ASSESSMENT_EVENT_QUEUE_URL}-other`, VERCEL_ENV: 'production' })), { status: 'unapproved' })
+  assert.equal(sesEventQueueConfigured(e({ ...urls, SG_ASSESSMENT_SES_QUEUE_URL: `${ASSESSMENT_EVENT_QUEUE_URL}-other`, VERCEL_ENV: 'production' })), true)
 })
 
 test('the durable intake never runs the legacy senders and ignores reminder requests while reminders are off (B7, P22)', async () => {

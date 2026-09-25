@@ -2,6 +2,7 @@ import 'server-only'
 import { z } from 'zod'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { replyMailboxConfigured, senderPostalAddress } from '@/lib/email/footer'
+import { assessmentEventQueue } from './sweep-gate'
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 const validationSchema = z.object({ success: z.literal(true), hostname: z.string(), action: z.literal('assessment'), challenge_ts: z.string().datetime() })
@@ -11,7 +12,8 @@ type Verification = { ok: true } | { ok: false; reason: 'unavailable' | 'invalid
  * production intake cannot promise the owner email while delivery is disabled,
  * nor while the guard would refuse the teaser: it carries the Growth
  * Assessment CTA, so it needs SG_SENDER_POSTAL_ADDRESS (C1), and assessment
- * mail needs a Reply-To mailbox (SES_REPLY_TO, F4). */
+ * mail needs a Reply-To mailbox (SES_REPLY_TO, F4). Nor on a deployment that
+ * may not drain the SES event queue (P8): mail is never dispatched there. */
 export function isAssessmentIntakeReady(env: NodeJS.ProcessEnv = process.env) {
   if (env.SG_ASSESSMENT_INTAKE_ENABLED !== 'true') return false
   if (env.NODE_ENV !== 'production') return true
@@ -24,8 +26,8 @@ export function isAssessmentIntakeReady(env: NodeJS.ProcessEnv = process.env) {
       Boolean(env.SG_ASSESSMENT_TOKEN_SECRET && env.SG_ASSESSMENT_TOKEN_SECRET.length >= 32 &&
         env.SG_ASSESSMENT_TURNSTILE_SECRET_KEY && env.NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY &&
         /^postgres(?:ql)?:\/\//.test(env.DATABASE_URL_POOLED || env.DATABASE_URL || '') &&
-        env.SG_ASSESSMENT_SES_QUEUE_URL === 'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events' &&
-        env.SG_ASSESSMENT_SES_DLQ_URL === 'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events-dlq')
+        // The queue must be usable here (P8: production, or the explicit test override).
+        assessmentEventQueue(env).status === 'ready')
   } catch { return false }
 }
 

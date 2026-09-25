@@ -48,8 +48,11 @@ test('production intake needs explicit enablement and complete transactional dep
   const ready:NodeJS.ProcessEnv={...env,SG_ASSESSMENT_INTAKE_ENABLED:'true',SG_ASSESSMENT_EMAIL_ENABLED:'true',ASSESSMENT_CALENDAR_VERIFIED:'true',ASSESSMENT_CALENDAR_URL:'https://api.leadconnectorhq.com/widget/booking/test',SG_ASSESSMENT_GHL_CALENDAR_ID:'test',
     SG_ASSESSMENT_TOKEN_SECRET:'x'.repeat(32),NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY:'synthetic-site',DATABASE_URL:'postgres:///synthetic',
     SG_ASSESSMENT_SES_QUEUE_URL:'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events',SG_ASSESSMENT_SES_DLQ_URL:'https://sqs.us-west-2.amazonaws.com/195458690489/sg-assessment-events-dlq',
-    SG_SENDER_POSTAL_ADDRESS:'100 Synthetic Street, Springfield, ST 00000',SES_REPLY_TO:'replies@simulator.amazonses.com'}
+    SG_SENDER_POSTAL_ADDRESS:'100 Synthetic Street, Springfield, ST 00000',SES_REPLY_TO:'replies@simulator.amazonses.com',VERCEL_ENV:'production'}
   assert.equal(isAssessmentIntakeReady(ready),true)
+  // P8: a preview build with the queue URLs cannot drain the queue, so it cannot promise the email.
+  assert.equal(isAssessmentIntakeReady({...ready,VERCEL_ENV:'preview'}),false)
+  assert.equal(isAssessmentIntakeReady({...ready,VERCEL_ENV:'preview',SG_ASSESSMENT_ALLOW_NONPROD_QUEUE:'true'}),true)
   // The teaser is refused without the postal address (C1) and assessment mail without a Reply-To (F4).
   for (const key of ['SG_ASSESSMENT_INTAKE_ENABLED','SG_ASSESSMENT_EMAIL_ENABLED','ASSESSMENT_CALENDAR_URL','ASSESSMENT_CALENDAR_VERIFIED','SG_ASSESSMENT_GHL_CALENDAR_ID','SG_ASSESSMENT_TOKEN_SECRET','NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY','SG_ASSESSMENT_TURNSTILE_SECRET_KEY','DATABASE_URL','SG_ASSESSMENT_SES_QUEUE_URL','SG_ASSESSMENT_SES_DLQ_URL','SG_SENDER_POSTAL_ADDRESS','SES_REPLY_TO']) {
     assert.equal(isAssessmentIntakeReady({...ready,[key]:''}),false,key)
