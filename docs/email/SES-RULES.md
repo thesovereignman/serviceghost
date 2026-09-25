@@ -332,6 +332,26 @@ Severity: Critical = can trigger AWS review or pause, or breaks the approved use
 | 24 | branch | `lib/assessment/templates.ts:24` | S4 | Low | No | The plan email still says "Book your free Growth Assessment" after the assessment has happened. Remove it. |
 | 25 | both | Vercel env `SCORECARD_AUTO_SEND` | P1 | Low | No: nothing on main reads it, but the branch `lib/scorecard/run.ts` does | Confirm the value is `false` before merging. |
 
+
+### Status in code on `feat/business-leak-funnel` (not merged, not deployed)
+
+The table above describes production and the branch as they were audited. This branch changes the code as follows; production is unchanged until it merges. Founder-only items (live AWS, Vercel, DNS and GHL settings) are untouched.
+
+| # | Status in this branch |
+|---|---|
+| 1 | **Founder decision kept.** The button stays enabled and sends to the same prospects with the same content. It now uses the transport (tenant, `sg-tx`, tx From, tags `campaign_id=sg-path-a-ready`, `prospect_id`), with no Resend fallback, an in-handler session check, one send per prospect per 24 hours, a refusal once the scorecard is `delivered`, and a record in `email_sends`. It also refuses suppressed and role addresses and counts toward the brand cap. The postal address, opt-out and Privacy/Terms links (C1, C5, U4) and the "just reply" line (F4) are still missing, because changing the content needs the founder. |
+| 2 | Code part fixed: every send passes `ConfigurationSetName`. The identity defaults and the feedback mailbox remain founder items (§7 rows 1, 2). |
+| 3 | Subject fixed (no submitted text anywhere in the email). The guard adds an MX check, per-recipient (1 per 24 hours), per-domain and daily campaign caps. Turnstile and per-IP limits on the legacy form are **not** added. |
+| 4, 5, 8, 13, 22, 23 | Fixed. |
+| 6 | Fixed: `SES_FROM_EMAIL` is gone; the legacy confirmation goes from the tx identity. |
+| 7, 9, 24 | Fixed for the confirmation and the assessment email: no reply wording, no sales CTA in the confirmation or the plan, Privacy/Terms links added. The Reply-To comes from `SES_REPLY_TO` only. |
+| 10 | Fixed (see row 1). |
+| 15, 17, 18 | Fixed in code: commercial mail is refused without `SG_SENDER_POSTAL_ADDRESS`; assessment mail is refused without `SES_REPLY_TO`; the From local part is configurable and never noreply. The MX records for the sending domains remain founder items. |
+| 19 | Fixed: no submitted or collected free text, fixed rubric labels only. Confirming the address before the teaser is **not** added. |
+| 20 | Checked at send time (syntax, role, disposable, MX), not at intake. |
+| 14 | Addressed differently: `sendScorecardConfirmation` stays for the legacy form but goes through the guard, the durable intake never calls it (B7), and `sendScorecardReadyEmail` stays under the founder decision. |
+| 11, 12, 16, 21, 25 | Open. 16 (multipart one-click unsubscribe) is a reminder-phase item; the others are founder items or merge-time checks. |
+
 ---
 
 ## 7. Live configuration gaps
