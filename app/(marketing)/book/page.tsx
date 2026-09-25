@@ -3,6 +3,7 @@ import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { LaunchCallEmbed } from '@/components/marketing/launch-call-embed'
 import { OFFER, ROUTES } from '@/lib/commerce/offer'
+import { bookingIntent } from '@/lib/marketing/booking'
 import { getAssessmentCalendarUrl } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 
@@ -16,7 +17,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 type BookPageProps = { searchParams: Promise<{ intent?: string | string[] }> }
 
 async function isAssessmentIntent(searchParams: BookPageProps['searchParams']) {
-  return (await searchParams).intent === 'assessment'
+  return bookingIntent((await searchParams).intent) === 'assessment'
 }
 
 export async function generateMetadata({ searchParams }: BookPageProps) {

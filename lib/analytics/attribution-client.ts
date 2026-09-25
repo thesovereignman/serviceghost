@@ -89,6 +89,7 @@ export function utmQueryFromAttribution(attrs: Attribution): string {
   if (attrs.trade) params.set('trade', attrs.trade)
   if (attrs.geo) params.set('geo', attrs.geo)
   if (attrs.problem) params.set('problem', attrs.problem)
-  if (attrs.visitor_id) params.set('client_reference_id', attrs.visitor_id)
+  // No visitor id: this query goes to the third-party GHL booking widget, and
+  // client_reference_id is a Stripe parameter name GHL does not use.
   return params.toString()
 }

@@ -7,7 +7,8 @@
  * renders `/` and `/assessment` and asserts that every durable form gets a
  * Turnstile token and that no page error fires (the root error page replaced
  * both pages when the widget called turnstile.ready() on the async script).
- * Needs network access to challenges.cloudflare.com.
+ * It also checks that /book loads the Launch Call widget once, with UTMs and
+ * without a visitor id. Needs network access to challenges.cloudflare.com.
  */
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -64,8 +65,25 @@ async function main() {
       assert.equal(results[path].forms, expected, `${path}: durable intake forms`)
       assert.equal(results[path].tokens, expected, `${path}: forms holding a Turnstile token`)
     }
+    // /book is the Launch Call whatever the switches say (D3). Its GHL widget
+    // must load exactly once, carry UTMs when present, and never a visitor id.
+    const bookings: Record<string, string[]> = {}
+    for (const path of ['/book', '/book?intent=job-capture&utm_source=smoke&utm_campaign=intake-ui']) {
+      const requests: string[] = []
+      const listener = (request: { url(): string }) => { if (request.url().includes('/widget/booking/')) requests.push(request.url()) }
+      page.on('request', listener)
+      await page.goto(path, { waitUntil: 'load', timeout: 120_000 })
+      await page.locator('iframe[title="Launch Call calendar"]').scrollIntoViewIfNeeded()
+      await page.waitForTimeout(3000)
+      page.off('request', listener)
+      bookings[path] = requests
+      assert.equal(requests.length, 1, `${path}: Launch Call widget requests ${JSON.stringify(requests)}`)
+      assert.match(requests[0], /\/widget\/booking\/eoNaOAb4piFQtpRhoXsi\?embed=true/)
+      assert.doesNotMatch(requests[0], /client_reference_id/)
+      if (path.includes('utm_source')) assert.match(requests[0], /utm_source=smoke/)
+    }
     assert.deepEqual(errors, [])
-    console.log(JSON.stringify({ intakeEnabled: true, results, browserErrors: errors }, null, 2))
+    console.log(JSON.stringify({ intakeEnabled: true, results, bookings, browserErrors: errors }, null, 2))
   } finally {
     await browser?.close()
     if (child.exitCode === null) {

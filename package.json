@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test lib/commerce/offer.test.ts lib/commerce/copy-invariants.test.ts lib/roof-estimate/pricing.test.ts lib/marketing/urls.test.ts",
+    "test": "node --import tsx --test lib/commerce/offer.test.ts lib/commerce/copy-invariants.test.ts lib/roof-estimate/pricing.test.ts lib/marketing/urls.test.ts lib/marketing/booking.test.ts",
     "test:assessment": "node --conditions=react-server --import tsx --test lib/assessment/abuse.test.ts lib/assessment/collector.test.ts lib/assessment/evidence.test.ts lib/assessment/rubric.test.ts lib/assessment/render.test.ts lib/assessment/mail.test.ts lib/assessment/events.test.ts lib/assessment/crm.test.ts lib/assessment/event-drain.test.ts lib/assessment/intake-guards.test.ts",
     "test:assessment:integration": "node --conditions=react-server --import tsx --test lib/assessment/database.integration.test.ts",
     "test:assessment:ui": "node --import tsx scripts/assessment-ui-smoke.ts",
