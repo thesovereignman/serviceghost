@@ -1,4 +1,4 @@
-import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2'
+import { SESv2Client, SendEmailCommand, type SendEmailCommandInput } from '@aws-sdk/client-sesv2'
 import { env } from '@/lib/env'
 
 let sesClient: SESv2Client | null = null
@@ -76,8 +76,8 @@ export async function sendEmailViaSES(
       success: true,
       messageId: response.MessageId,
     }
-  } catch (err: any) {
-    const errorMsg = err?.message || String(err)
+  } catch (err) {
+    const errorMsg = (err instanceof Error && err.message) || String(err)
     
     // Detect sandbox rejections clearly
     if (
@@ -110,4 +110,89 @@ export async function sendEmailViaSES(
  */
 export function isSESConfigured(): boolean {
   return !!(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY)
+}
+
+// ---------------------------------------------------------------------------
+// Stream-aware transport (transactional vs promotional)
+//
+// New senders (platform sign-in links, the assessment outbox) use these
+// helpers so every message carries the Service Ghost SES tenant and the
+// configuration set of its stream. The legacy sendEmailViaSES above is
+// unchanged here; moving it onto a stream is a separate hardening pass.
+// ---------------------------------------------------------------------------
+
+export type SesStream = 'tx' | 'news'
+
+export const SES_TENANT_NAME = 'service-ghost'
+
+export const SES_STREAMS = {
+  tx: { from: 'Service Ghost <noreply@tx.serviceghostmail.com>', configurationSet: 'sg-tx' },
+  news: { from: 'Service Ghost <noreply@news.serviceghostmail.com>', configurationSet: 'sg-news' },
+} as const satisfies Record<SesStream, { from: string; configurationSet: string }>
+
+/** Sender identity, tenant and configuration set for a stream. */
+export function sesStreamIdentity(stream: SesStream) {
+  return {
+    FromEmailAddress: SES_STREAMS[stream].from,
+    ConfigurationSetName: SES_STREAMS[stream].configurationSet,
+    TenantName: SES_TENANT_NAME,
+  } satisfies Partial<SendEmailCommandInput>
+}
+
+const streamClients = new Map<number, SESv2Client>()
+
+/**
+ * Shared SES client for stream senders. Static keys are used when both are
+ * configured; otherwise the SDK default credential chain applies (for example
+ * a workload identity), and a missing credential fails the send closed.
+ * `maxAttempts: 1` is for senders that must never resend automatically,
+ * because SES has no idempotency key.
+ */
+export function getStreamSesClient({ maxAttempts = 3 }: { maxAttempts?: number } = {}): SESv2Client {
+  let client = streamClients.get(maxAttempts)
+  if (!client) {
+    client = new SESv2Client({
+      region: env.AWS_REGION,
+      maxAttempts,
+      ...(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY
+        ? { credentials: { accessKeyId: env.AWS_ACCESS_KEY_ID, secretAccessKey: env.AWS_SECRET_ACCESS_KEY } }
+        : {}),
+    })
+    streamClients.set(maxAttempts, client)
+  }
+  return client
+}
+
+/**
+ * Send one transactional message (text, optional HTML) on the tx stream.
+ * Throws on failure so the caller decides what the user sees; never logs the
+ * recipient, body or any link it contains.
+ */
+export async function sendTransactionalEmail(params: {
+  to: string
+  subject: string
+  text: string
+  html?: string
+  tags?: Record<string, string>
+  timeoutMs?: number
+}): Promise<{ messageId: string | undefined }> {
+  const result = await getStreamSesClient().send(
+    new SendEmailCommand({
+      ...sesStreamIdentity('tx'),
+      Destination: { ToAddresses: [params.to] },
+      EmailTags: Object.entries({ brand: 'service-ghost', stream: 'tx', ...(params.tags ?? {}) })
+        .map(([Name, Value]) => ({ Name, Value })),
+      Content: {
+        Simple: {
+          Subject: { Data: params.subject, Charset: 'UTF-8' },
+          Body: {
+            Text: { Data: params.text, Charset: 'UTF-8' },
+            ...(params.html ? { Html: { Data: params.html, Charset: 'UTF-8' } } : {}),
+          },
+        },
+      },
+    }),
+    { abortSignal: AbortSignal.timeout(params.timeoutMs ?? 10_000) },
+  )
+  return { messageId: result.MessageId }
 }

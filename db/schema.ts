@@ -7,8 +7,13 @@ import {
   integer,
   boolean,
   jsonb,
+  index,
+  unique,
+  check,
+  bigint,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
+import type { TenantRole } from '@/lib/platform/errors'
 
 export const scraperJobs = pgTable('scraper_jobs', {
   id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
@@ -248,3 +253,95 @@ export type LandingPageSection = typeof landingPageSections.$inferSelect
 export type AccountSignal = typeof accountSignals.$inferSelect
 export type NewAccountSignal = typeof accountSignals.$inferInsert
 export type WebhookDelivery = typeof webhookDeliveries.$inferSelect
+
+// Private platform identity is separate from the legacy shared staff password.
+// Better Auth adapter maps these exports explicitly; no public self-signup.
+export const platformUsers = pgTable('platform_users', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  emailVerified: boolean('email_verified').notNull().default(false),
+  image: text('image'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false),
+})
+
+export const platformSessions = pgTable('platform_sessions', {
+  id: text('id').primaryKey(),
+  token: text('token').notNull().unique(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  ipAddress: text('ip_address'),
+  userAgent: text('user_agent'),
+  userId: text('user_id').notNull().references(() => platformUsers.id, { onDelete: 'cascade' }),
+}, (table) => [index('platform_sessions_user_idx').on(table.userId)])
+
+export const platformAccounts = pgTable('platform_accounts', {
+  id: text('id').primaryKey(),
+  accountId: text('account_id').notNull(),
+  providerId: text('provider_id').notNull(),
+  userId: text('user_id').notNull().references(() => platformUsers.id, { onDelete: 'cascade' }),
+  accessToken: text('access_token'),
+  refreshToken: text('refresh_token'),
+  idToken: text('id_token'),
+  accessTokenExpiresAt: timestamp('access_token_expires_at', { withTimezone: true }),
+  refreshTokenExpiresAt: timestamp('refresh_token_expires_at', { withTimezone: true }),
+  scope: text('scope'),
+  password: text('password'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index('platform_accounts_user_idx').on(table.userId), unique('platform_accounts_provider_key').on(table.providerId, table.accountId)])
+
+export const platformVerifications = pgTable('platform_verifications', {
+  id: text('id').primaryKey(),
+  identifier: text('identifier').notNull(),
+  value: text('value').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [index('platform_verifications_identifier_idx').on(table.identifier)])
+
+export const platformTwoFactors = pgTable('platform_two_factors', {
+  id: text('id').primaryKey(),
+  secret: text('secret').notNull(),
+  backupCodes: text('backup_codes').notNull(),
+  userId: text('user_id').notNull().unique().references(() => platformUsers.id, { onDelete: 'cascade' }),
+  verified: boolean('verified').notNull().default(true),
+  failedVerificationCount: integer('failed_verification_count').notNull().default(0),
+  lockedUntil: timestamp('locked_until', { withTimezone: true }),
+})
+
+export const platformRateLimits = pgTable('platform_rate_limits', {
+  id: text('id').primaryKey(),
+  key: text('key').notNull().unique(),
+  count: integer('count').notNull(),
+  lastRequest: bigint('last_request', { mode: 'number' }).notNull(),
+})
+
+// A configured authenticator is not session assurance. Grants expire and are
+// destroyed when either the session or enrolled factor is removed/replaced.
+export const platformMfaGrants = pgTable('platform_mfa_grants', {
+  sessionId: text('session_id').primaryKey().references(() => platformSessions.id, { onDelete: 'cascade' }),
+  userId: text('user_id').notNull().references(() => platformUsers.id, { onDelete: 'cascade' }),
+  factorId: text('factor_id').notNull().references(() => platformTwoFactors.id, { onDelete: 'cascade' }),
+  verifiedAt: timestamp('verified_at', { withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+}, (table) => [index('platform_mfa_grants_user_idx').on(table.userId)])
+
+export const tenantMemberships = pgTable('tenant_memberships', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  tenantId: uuid('tenant_id').notNull().references(() => tenants.id),
+  userId: text('user_id').notNull().references(() => platformUsers.id),
+  role: text('role').$type<TenantRole>().notNull(),
+  revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (table) => [
+  unique('tenant_memberships_tenant_user_key').on(table.tenantId, table.userId),
+  index('tenant_memberships_user_idx').on(table.userId),
+  check('tenant_memberships_role_check', sql`${table.role} in ('owner', 'member', 'sg_operator')`),
+])
+
+export type PlatformUser = typeof platformUsers.$inferSelect
+export type TenantMembership = typeof tenantMemberships.$inferSelect
