@@ -11,6 +11,9 @@ export type SesStream = 'tx' | 'news'
 
 export const SES_TENANT_NAME = 'service-ghost'
 
+/** The tenant, both sending domains and both configuration sets live here only. */
+export const SES_REGION = 'us-west-2'
+
 export const SES_STREAMS = {
   tx: { from: 'Service Ghost <noreply@tx.serviceghostmail.com>', configurationSet: 'sg-tx' },
   news: { from: 'Service Ghost <noreply@news.serviceghostmail.com>', configurationSet: 'sg-news' },

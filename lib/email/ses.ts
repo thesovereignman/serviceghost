@@ -1,6 +1,6 @@
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2'
 import { env } from '@/lib/env'
-import { sesStreamIdentity } from './streams'
+import { SES_REGION, sesStreamIdentity } from './streams'
 
 let sesClient: SESv2Client | null = null
 
@@ -122,7 +122,7 @@ export function isSESConfigured(): boolean {
 // unchanged here; moving it onto a stream is a separate hardening pass.
 // ---------------------------------------------------------------------------
 
-export { SES_STREAMS, SES_TENANT_NAME, sesStreamIdentity, type SesStream } from './streams'
+export { SES_REGION, SES_STREAMS, SES_TENANT_NAME, sesStreamIdentity, type SesStream } from './streams'
 
 const streamClients = new Map<number, SESv2Client>()
 
@@ -137,7 +137,9 @@ export function getStreamSesClient({ maxAttempts = 3 }: { maxAttempts?: number }
   let client = streamClients.get(maxAttempts)
   if (!client) {
     client = new SESv2Client({
-      region: env.AWS_REGION,
+      // Pinned: the stream identities exist only in this region, whatever
+      // AWS_REGION the legacy sender uses.
+      region: SES_REGION,
       maxAttempts,
       ...(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY
         ? { credentials: { accessKeyId: env.AWS_ACCESS_KEY_ID, secretAccessKey: env.AWS_SECRET_ACCESS_KEY } }
