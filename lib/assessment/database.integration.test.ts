@@ -558,9 +558,22 @@ test('assessment durable workflow on disposable PostgreSQL', { skip: !socket }, 
       assert.deepEqual([audit.details.note, audit.details.requeued.previousState, audit.details.requeued.kind], ['Worker crash fixed; nothing was sent.', 'failed', 'teaser'])
       assert.equal((await workflow.runNextAssessmentEmail(async () => ({ status: 'accepted' as const, messageId: randomUUID() })))?.state, 'accepted')
 
+      // An uncertain email whose attempt may have reached SES holds the guard's
+      // one-send-per-row cooldown: it is queued for when that ends, not for now
+      // (where the guard would only refuse it as object_cooldown).
+      const uncertain = await teaser(lost.id)
+      assert.equal(uncertain.state, 'uncertain')
+      await db`update email_sends set sent_at = now() - interval '1 hour' where object_id = ${uncertain.id}`
+      await act({ caseId: lost.id, action: 'requeue_email', outboxId: uncertain.id, note: 'SES events show no acceptance.' })
+      const [waiting] = await db`select state, available_at, (available_at - now()) > interval '22 hours' and (available_at - now()) < interval '24 hours' as after_cooldown from assessment_outbox where id=${uncertain.id}`
+      assert.deepEqual([waiting.state, waiting.after_cooldown], ['queued', true])
+      const [waitAudit] = await db`select details from assessment_events where case_id=${lost.id} and type='requeue_email'`
+      assert.equal(new Date(waitAudit.details.requeued.waitsForCooldownUntil).getTime(), new Date(waiting.available_at).getTime())
+      assert.equal(await workflow.runNextAssessmentEmail(async () => assert.fail('not before the cooldown ends')), null)
+      await db`update assessment_outbox set state='uncertain', available_at=now() where id=${uncertain.id}`
+
       // Never requeued: an accepted email, an uncertain one SES accepted, or a suppressed recipient.
       await assert.rejects(act({ caseId: crashed.id, action: 'requeue_email', outboxId: failed.id, note: 'again' }), /Only an uncertain, failed or cancelled/)
-      const uncertain = await teaser(lost.id)
       await db`update email_sends set status='accepted', message_id=${randomUUID()}, accepted_at=now() where object_id=${uncertain.id}`
       await assert.rejects(act({ caseId: lost.id, action: 'requeue_email', outboxId: uncertain.id, note: 'Checked' }), /SES accepted this email/)
       const cancelled = await ready()

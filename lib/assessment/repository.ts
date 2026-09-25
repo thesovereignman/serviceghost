@@ -581,11 +581,19 @@ export async function applyOperatorAssessmentAction(tx: Transaction, actor: { us
     if (row.suppressedAt) throw new Error('This address stopped email, bounced or complained; the email cannot be requeued')
     const [accepted] = await tx.select({ id: emailSends.id }).from(emailSends).where(and(eq(emailSends.objectId, intent.id), eq(emailSends.status, 'accepted'))).limit(1)
     if (intent.providerMessageId || accepted) throw new Error('SES accepted this email, so it was sent; it is not requeued')
-    await tx.update(assessmentOutbox).set({ state: 'queued', attempts: 0, availableAt: time, errorCode: null, leaseToken: null, leaseExpiresAt: null })
+    // An attempt that may have reached SES (a 'reserved' or 'uncertain' send in
+    // the last 24 hours) holds the guard's one-send-per-outbox-row cooldown.
+    // Requeuing it for now would only fail again as object_cooldown, so it is
+    // queued for when that cooldown ends: SES may already have sent it.
+    const [cooldown] = await tx.select({ until: sql<Date | null>`max(${emailSends.sentAt}) + interval '24 hours'` }).from(emailSends)
+      .where(and(eq(emailSends.objectId, intent.id), inArray(emailSends.status, ['reserved', 'uncertain']), sql`${emailSends.sentAt} > now() - interval '24 hours'`))
+    const waitUntil = cooldown?.until ? new Date(cooldown.until) : null
+    await tx.update(assessmentOutbox).set({ state: 'queued', attempts: 0, availableAt: waitUntil ?? time, errorCode: null, leaseToken: null, leaseExpiresAt: null })
       .where(eq(assessmentOutbox.id, intent.id))
     await tx.update(assessmentEvents).set({ status: 'processed' }).where(and(eq(assessmentEvents.caseId, row.id), eq(assessmentEvents.provider, 'worker'),
       eq(assessmentEvents.status, 'review'), sql`${assessmentEvents.details}->>'outboxId' = ${intent.id}`))
-    requeued = { outboxId: intent.id, kind: intent.kind, previousState: intent.state, previousError: intent.errorCode, previousAttempts: intent.attempts }
+    requeued = { outboxId: intent.id, kind: intent.kind, previousState: intent.state, previousError: intent.errorCode, previousAttempts: intent.attempts,
+      ...(waitUntil ? { waitsForCooldownUntil: waitUntil.toISOString() } : {}) }
   }
   await tx.insert(assessmentEvents).values({ caseId: row.id, provider: 'operator', providerEventId: randomUUID(),
     type: data.action, actorId: actor.userId, occurredAt: time,

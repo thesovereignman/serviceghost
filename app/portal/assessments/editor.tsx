@@ -93,6 +93,6 @@ export function AssessmentEconomics({ caseId, costCents, cashCollectedCents, ful
 export function OutboxRequeue({ caseId, outboxId, state }: { caseId: string; outboxId: string; state: string }) {
   const { pending, run, feedback } = useOperatorAction(caseId)
   return <form action={(form) => run({ action: 'requeue_email', outboxId, note: form.get('note') }, 'Email queued again. The next sweep checks it and sends it if it is still allowed.')}>
-    {state === 'uncertain' && <p className="sg-room-error">SES may already have accepted this email. Requeue only after the SES events and the send log show it was not accepted; otherwise the owner gets it twice.</p>}
+    {state === 'uncertain' && <p className="sg-room-error">SES may already have accepted this email. Requeue only after the SES events and the send log show it was not accepted; otherwise the owner gets it twice. The guard sends one email per message a day, so a requeued email waits until 24 hours after the uncertain attempt.</p>}
     <label>Why is it safe to send again?<textarea name="note" maxLength={2000} required /></label><button disabled={pending}>Requeue this email</button>{feedback}</form>
 }
