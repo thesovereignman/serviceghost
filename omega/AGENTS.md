@@ -8,7 +8,7 @@ When working on Service Ghost:
 4. **SG sales CRM:** **GoHighLevel sales location** (pipeline / Launch Calls / Gold·Silver dial queues). Attio deprecated. Client installs = client GHL sub-accounts.  
 5. Optimize for **Launch Calls + deposits**, not homepage redesign vanity.  
 6. Never invent proof, SOC 2, or “600+ SMBs.”  
-7. Free wedge language: **Job Leak Scorecard / Assessment** — never “audit” to clients.  
+7. Free wedge language: **Business Leak Scorecard** (free automatic teaser) / **Growth Assessment** (free 30-minute call + reviewed plan) — never “audit” to clients. Code renders both from `OFFER.scorecard` in `lib/commerce/offer.ts`.  
 8. Read order: `00_Vision/SERVICE-GHOST-HANDOFF.md` → `05_Plans/PRODUCT-BUILD-PLAN.md` → `01_Leads/sdr-pack/`.  
 9. Hot code: **this repo** (`serviceghost`) → Vercel → serviceghost.ai (see `HOT-CODE.md`).  
 10. Ghost Growth (creators) = [`thesovereignman/ghostgrowth`](https://github.com/thesovereignman/ghostgrowth) — fence from Job Capture GTM.  

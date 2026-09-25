@@ -1,6 +1,7 @@
 import { ProspectDetail } from '@/components/prospects/ProspectDetail'
 import { demoProspect, demoScorecard } from '@/lib/seed/scorecard-demo'
 import type { Prospect, AiOutput, ProspectScorecard } from '@/db/schema'
+import { OFFER } from '@/lib/commerce/offer'
 
 export const metadata = {
   title: 'Demo Prospect — Service Ghost',
@@ -27,7 +28,7 @@ export default function DemoProspectPage() {
     model: 'claude-sonnet-4.0',
     coldSubject: 'Your Tampa roof is leaking jobs — not water',
     coldMessage:
-      'Richard — Your work is solid (4.6 / 47 reviews). But your site takes 12 seconds to load on a phone, and after-hours calls vanish. Homeowners calling at 8pm book your competitors instead. Free Job Leak Scorecard at the link — shows exactly where the jobs are going.',
+      `Richard — Your work is solid (4.6 / 47 reviews). But your site takes 12 seconds to load on a phone, and after-hours calls vanish. Homeowners calling at 8pm book your competitors instead. Free ${OFFER.scorecard.publicName} at the link — shows exactly where the jobs are going.`,
     followUp1:
       'Richard — Arry\'s Roofing has 847 reviews in Tampa. You have 47. They\'re not doing better roof work. They\'re catching the leads you\'re missing. Want to see the 3 leaks?',
     followUp2:

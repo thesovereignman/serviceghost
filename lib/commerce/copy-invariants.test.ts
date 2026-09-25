@@ -11,6 +11,10 @@ const SCAN_DIRS = [
   join(ROOT, 'lib/seo'),
   join(ROOT, 'lib/commerce'),
   join(ROOT, 'app/layout.tsx'),
+  // The durable funnel's public surfaces: intake form, result display and
+  // private actions, and the owner teaser / plan email copy.
+  join(ROOT, 'components/assessment'),
+  join(ROOT, 'lib/assessment/templates.ts'),
 ]
 
 const EXCLUDE_RE =
@@ -110,6 +114,8 @@ test('the free wedge is named from OFFER.scorecard, never the old "Job Leak" nam
     join(ROOT, 'public/llms.txt'),
     join(ROOT, 'lib/og/outward-og-card.tsx'),
     join(ROOT, 'lib/email/templates.ts'),
+    join(ROOT, 'app/(dashboard)/dashboard/prospects/demo/page.tsx'),
+    ...readdirSync(join(ROOT, 'public/brand')).filter((name) => name.endsWith('.svg')).map((name) => join(ROOT, 'public/brand', name)),
   ]
   const hits: string[] = []
   for (const file of [...files().filter((f) => !pathA.test(f)), ...extra]) {
