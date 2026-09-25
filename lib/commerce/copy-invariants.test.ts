@@ -41,6 +41,24 @@ function files(): string[] {
   return out
 }
 
+test('OFFER / MONEY names in JSX text keep their surrounding spaces', () => {
+  // JSX drops whitespace that contains a newline between text and an
+  // expression: "Start with a free\n{OFFER.scorecard.publicName}" renders as
+  // "Start with a freeBusiness Leak Scorecard". Keep the space explicitly with
+  // {' '} or put the expression on the same line as the text.
+  const hits: string[] = []
+  for (const file of files()) {
+    if (!file.endsWith('.tsx')) continue
+    const text = readFileSync(file, 'utf8')
+    for (const re of [/[A-Za-z,;:]\n\s*\{(?:OFFER|MONEY)\./g, /\{(?:OFFER|MONEY)\.[\w.]+\}\n\s*[A-Za-z]/g]) {
+      for (const match of text.matchAll(re)) {
+        hits.push(`${file.replace(ROOT + '/', '')}:${text.slice(0, match.index).split('\n').length}`)
+      }
+    }
+  }
+  assert.deepEqual(hits, [], `JSX text joined to an OFFER/MONEY expression without a space:\n${hits.join('\n')}`)
+})
+
 test('no Tampa / San Francisco on core commercial surfaces', () => {
   const hits: string[] = []
   for (const file of files()) {

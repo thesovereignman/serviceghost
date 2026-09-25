@@ -90,7 +90,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           Job Capture for {trade.headlineNoun} installs a mobile lead-capture website{' '}
           <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> and covers missed
-          and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free
+          and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free{' '}
           {OFFER.scorecard.publicName} — never a cold “audit.”
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
