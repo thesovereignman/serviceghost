@@ -7,9 +7,15 @@
  *   exchanged for role credentials with STS AssumeRoleWithWebIdentity. This
  *   is what `awsCredentialsProvider` in @vercel/functions/oidc does; that
  *   package is not installed here, so the same two steps are inlined.
- * - AWS_ROLE_ARN unset: `undefined`, so the SDK uses its default provider
- *   chain (for example the static AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
- *   that production has today).
+ * - AWS_ROLE_ARN unset: the static AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
+ *   pair that production has today, passed explicitly and nothing else, the
+ *   way main's SES client did. AWS_SESSION_TOKEN is ignored on purpose: Vercel
+ *   documents AWS_* names as reserved variables that "may appear in your
+ *   Vercel Functions even if you don't set them" and are not usable as
+ *   credentials. The SDK default chain would sign with such a token next to
+ *   the static key, and SES would reject every send as an invalid token.
+ * - Neither: `undefined`, so the SDK uses its default provider chain (local
+ *   development with a profile, for example).
  *
  * Either way a missing credential fails the call closed; nothing is logged.
  */
@@ -38,12 +44,16 @@ export function vercelOidcToken(env: NodeJS.ProcessEnv = process.env): string | 
 }
 
 /**
- * Credentials for an AWS client in this app. Returns undefined to use the
- * SDK's default chain when no role is configured.
+ * Credentials for an AWS client in this app: the OIDC role, else the static
+ * key pair (never a session token), else undefined for the SDK default chain.
  */
 export function appAwsCredentials(env: NodeJS.ProcessEnv = process.env): AwsCredentialsProvider | undefined {
   const roleArn = env.AWS_ROLE_ARN
-  if (!roleArn) return undefined
+  if (!roleArn) {
+    const accessKeyId = env.AWS_ACCESS_KEY_ID
+    const secretAccessKey = env.AWS_SECRET_ACCESS_KEY
+    return accessKeyId && secretAccessKey ? async () => ({ accessKeyId, secretAccessKey }) : undefined
+  }
   if (!ROLE_ARN.test(roleArn)) return async () => { throw credentialsError('AWS_ROLE_ARN is not an IAM role ARN') }
   return async () => {
     const token = vercelOidcToken(env)

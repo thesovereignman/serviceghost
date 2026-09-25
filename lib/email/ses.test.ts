@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { sendEmail, sesFromAddress, type SesSender, type TransportMessage } from './ses'
-import { vercelOidcToken } from '@/lib/aws/credentials'
+import { appAwsCredentials, vercelOidcToken } from '@/lib/aws/credentials'
 
 // No test here reaches AWS: every send uses a fake client, and the one real
 // client below fails on credentials before any request. Recipients are the SES
@@ -106,6 +106,34 @@ test('a role ARN without a Vercel OIDC token fails closed before any request', a
   assert.deepEqual(result, { ok: false, reason: 'aws_credentials_unavailable', uncertain: false, retryable: true })
   const malformed = await sendEmail(message(), { env: envOf({ AWS_ROLE_ARN: 'not-an-arn' }) })
   assert.equal(malformed.ok ? 'sent' : malformed.reason, 'aws_credentials_unavailable')
+})
+
+test('the real client makes exactly one attempt in us-west-2 (no retry after a lost response)', async () => {
+  const { createSesClient, SES_CLIENT_CONFIG } = await import('./ses')
+  assert.deepEqual(SES_CLIENT_CONFIG, { region: 'us-west-2', maxAttempts: 1 })
+  // No request is made: only the resolved configuration is read.
+  const client = createSesClient(envOf({ AWS_ACCESS_KEY_ID: 'AKIASYNTHETIC0000000', AWS_SECRET_ACCESS_KEY: 'synthetic-secret-key' }))
+  assert.equal(await client.config.maxAttempts(), 1)
+  assert.equal(await client.config.region(), 'us-west-2')
+})
+
+test('without a role, the static key pair is used as main did, and a stray AWS_SESSION_TOKEN is never sent', async () => {
+  const keys = { AWS_ACCESS_KEY_ID: 'AKIASYNTHETIC0000000', AWS_SECRET_ACCESS_KEY: 'synthetic-secret-key' }
+  // Vercel may inject reserved AWS_* variables that are not usable as credentials.
+  const provider = appAwsCredentials(envOf({ ...keys, AWS_SESSION_TOKEN: 'reserved-vercel-token' }))
+  assert.ok(provider)
+  assert.deepEqual(await provider(), { accessKeyId: keys.AWS_ACCESS_KEY_ID, secretAccessKey: keys.AWS_SECRET_ACCESS_KEY })
+  const { createSesClient } = await import('./ses')
+  const identity = await createSesClient(envOf({ ...keys, AWS_SESSION_TOKEN: 'reserved-vercel-token' })).config.credentials()
+  assert.equal(identity.accessKeyId, keys.AWS_ACCESS_KEY_ID)
+  assert.equal(identity.sessionToken, undefined, 'no X-Amz-Security-Token on the request')
+  // Half a pair, or none: the SDK default chain (local development).
+  assert.equal(appAwsCredentials(envOf({ AWS_ACCESS_KEY_ID: keys.AWS_ACCESS_KEY_ID })), undefined)
+  assert.equal(appAwsCredentials(env), undefined)
+  // A role takes precedence over static keys (K2).
+  const role = appAwsCredentials(envOf({ ...keys, AWS_ROLE_ARN: 'arn:aws:iam::195458690489:role/sg-ses-send' }))
+  assert.ok(role)
+  await assert.rejects(role(), { name: 'CredentialsProviderError' }, 'the role path needs an OIDC token and never falls back to the keys')
 })
 
 test('the OIDC token comes from the Vercel request context, then VERCEL_OIDC_TOKEN', () => {

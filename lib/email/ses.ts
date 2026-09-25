@@ -168,19 +168,25 @@ export function buildSendEmailInput(message: TransportMessage, env: NodeJS.Proce
   }
 }
 
+/**
+ * The fixed client settings: us-west-2, where the tenant, both sending
+ * domains and both configuration sets live, and exactly one SDK attempt. SES
+ * has no idempotency key, so an automatic retry after a lost response could
+ * deliver the message twice. lib/email/ses.test.ts pins both on a real client.
+ */
+export const SES_CLIENT_CONFIG = { region: SES_REGION, maxAttempts: 1 } as const
+
+/** A real SESv2 client with this app's credentials (lib/aws/credentials.ts). */
+export function createSesClient(env: NodeJS.ProcessEnv = process.env): SESv2Client {
+  const credentials = appAwsCredentials(env)
+  return new SESv2Client({ ...SES_CLIENT_CONFIG, ...(credentials ? { credentials } : {}) })
+}
+
 let cachedClient: { key: string; client: SESv2Client } | undefined
 
 function sesClient(env: NodeJS.ProcessEnv): SESv2Client {
-  const key = env.AWS_ROLE_ARN || ''
-  if (cachedClient?.key !== key) {
-    const credentials = appAwsCredentials(env)
-    cachedClient = {
-      key,
-      // One SDK attempt: SES has no idempotency key, so an automatic retry
-      // after a lost response could deliver the message twice.
-      client: new SESv2Client({ region: SES_REGION, maxAttempts: 1, ...(credentials ? { credentials } : {}) }),
-    }
-  }
+  const key = `${env.AWS_ROLE_ARN || ''}|${env.AWS_ACCESS_KEY_ID || ''}`
+  if (cachedClient?.key !== key) cachedClient = { key, client: createSesClient(env) }
   return cachedClient.client
 }
 
