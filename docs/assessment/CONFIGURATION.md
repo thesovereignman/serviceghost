@@ -1,19 +1,29 @@
 # Assessment configuration and activation
 
-Code lives on `codex/business-leak-scorecard`. This document does not mean it is deployed or sending.
+Code lives on `feat/business-leak-funnel`: Codex's funnel (1ae2369) integrated onto origin/main with the founder decisions below. This document does not mean it is deployed or sending.
+
+## Phase 1 as integrated (founder decisions)
+
+- **Names (D1):** the free automatic teaser is the **Business Leak Scorecard**; the free 30-minute call and reviewed plan is the **Growth Assessment**. Both render from `OFFER.scorecard` in `lib/commerce/offer.ts`. PostHog keys stay `assessment_started` / `assessment_submitted` and offer `job-leak-scorecard`.
+- **Homepage and `/book` (D3):** main's Job Capture homepage stays. The scorecard form lives in the homepage `#scan` section (and hero) and on `/assessment`. `/book` and `/book?intent=job-capture` are the 15-minute Launch Call; `/book?intent=assessment` is the free 30-minute Growth Assessment panel.
+- **Page-level gate (B5):** until `isAssessmentIntakeReady()` passes, those pages render main's live form and action (lead, internal alert, owner confirmation, sales-CRM sync). Once ready, they render the durable intake, which alerts Jason after commit and never sends the legacy confirmation or the tag-writing CRM sync.
+- **Calendar (D4):** a dedicated 30-minute GHL calendar, never the Launch Call calendar (`getAssessmentCalendarUrl()` refuses it). Allowed hosts are defined once in `ASSESSMENT_CALENDAR_HOSTS`: `api.leadconnectorhq.com`, `link.serviceghost.co`.
+- **Scope (D7):** Phase 1 only. Every `SG_ASSESSMENT_*` switch defaults off; reminders stay off and the reminder checkbox is hidden while they are.
+- **Database:** migrations `0001_operator_identity`, `0002_business_assessment` and `0003_rls_lockdown` on top of main's `0000_flowery_ultragirl`. Apply them only through `docs/db/PRODUCTION-MIGRATION-RUNBOOK.md`.
 
 ## Required application settings
 
 | Setting | Purpose |
 |---|---|
-| `DATABASE_URL_POOLED` or `DATABASE_URL` | Existing application Postgres, after additive migration 0010 and any later assessment migrations |
+| `DATABASE_URL_POOLED` or `DATABASE_URL` | Existing application Postgres, after migrations 0001–0003 are applied with the production runbook (0002 depends on 0001's `platform_users`) |
 | `SG_ASSESSMENT_TOKEN_SECRET` | At least 32 random characters, generated in the deployment secret manager; never commit or paste into chat |
 | `SG_ASSESSMENT_PUBLIC_ORIGIN` | `https://serviceghost.ai`; all private email links are restricted to this origin |
-| `SG_OPERATOR_TENANT_ID` | Existing Service Ghost operator workspace UUID; requires invited operator membership and MFA |
+| `SG_PLATFORM_ENABLED`, `SG_PLATFORM_URL`, `SG_AUTH_SECRET` | Private operator portal (`/portal`): invite-only magic link on the SES transactional stream, then authenticator MFA |
+| `SG_OPERATOR_TENANT_ID` | Service Ghost operator workspace UUID (runbook section 8); requires an `sg_operator` membership and MFA |
 | `CRON_SECRET` | Authentication for the recurring worker endpoint |
 | `SG_ASSESSMENT_INTAKE_ENABLED` | Default off. Enable only after the live intake-to-email acceptance test passes |
-| `NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY` and `SG_ASSESSMENT_TURNSTILE_SECRET` | Public form abuse protection; server verifies action, hostname and one-time response before accepting intake |
-| `ASSESSMENT_CALENDAR_URL` | The confirmed GHL sales-calendar URL for this free assessment |
+| `NEXT_PUBLIC_ASSESSMENT_TURNSTILE_SITE_KEY` and `SG_ASSESSMENT_TURNSTILE_SECRET_KEY` | Public form abuse protection; server verifies action, hostname and one-time response before accepting intake |
+| `ASSESSMENT_CALENDAR_URL` | The dedicated 30-minute Growth Assessment calendar widget URL (`api.leadconnectorhq.com` or `link.serviceghost.co`); never the Launch Call calendar |
 | `ASSESSMENT_CALENDAR_VERIFIED` | `true` only after confirming the calendar is 30 minutes and a real booking reaches this application |
 | `SG_ASSESSMENT_GHL_LOCATION_ID` | Service Ghost's sales location, never a customer-owned location |
 | `SG_ASSESSMENT_GHL_CALENDAR_ID` | The selected free Growth Assessment calendar |
@@ -27,22 +37,22 @@ Code lives on `codex/business-leak-scorecard`. This document does not mean it is
 | `SG_ASSESSMENT_SES_DLQ_URL` | Dead-letter queue URL from the same stack; unread events pause sending |
 | `SG_ASSESSMENT_EMAIL_ENABLED` | Default off. Enable only after end-to-end delivery, suppression, and private-link checks |
 | `SG_ASSESSMENT_REMINDERS_ENABLED` | Separate default-off switch. Requires double opt-in, booking mapping, reply receipt feed and unsubscribe verification |
-| `SG_ASSESSMENT_RENDER_ENABLED` | Opt-in rendered mobile checks; requires a deployable Playwright browser runtime and bounded network interception |
+| `SG_ASSESSMENT_RENDER_ENABLED` | Opt-in rendered mobile checks. Playwright is a dev/test dependency only (D6), so this stays off on Vercel and those checks stay unknown |
 | `SG_ASSESSMENT_PAGESPEED_ENABLED` and `PAGESPEED_API_KEY` | Optional single mobile performance measurement; absence stays unknown |
 
 AWS sender credentials must come from a restricted runtime identity. The developer Toolkit's read-only user is intentionally unable to send. Do not copy the root browser session or long-lived keys into this app.
 
-Mail contract is fixed to us-west-2, tenant `service-ghost`, transactional stream `sg-tx` / `tx.serviceghostmail.com`, promotional reminder stream `sg-news` / `news.serviceghostmail.com`, with `campaign_id=sg-business-leak-v1`, brand, stream, case, outbox, and message-kind tags. No GHL email-sending API exists in this workflow. Resend remains available for unrelated internal notifications; the legacy prospect Resend sender is disabled.
+Mail goes through the shared single-attempt SES client in `lib/email/ses.ts`; stream identities live in `lib/email/streams.ts`. The contract is fixed to us-west-2, tenant `service-ghost`, transactional stream `sg-tx` / `tx.serviceghostmail.com`, promotional reminder stream `sg-news` / `news.serviceghostmail.com`, with `campaign_id=sg-business-leak-v1`, brand, stream, case, outbox, and message-kind tags. No GHL email-sending API exists in this workflow. The CRM job uses the strict email-only upsert in `lib/ghl/client.ts` (no tags, names or phones). Main's other senders (internal lead alert, legacy owner confirmation, Path A) are unchanged in this branch.
 
 ## External connections still need a real acceptance test
 
-1. Deploy the additive database migration to a staging database first. Back up production and review migration SQL before production application.
+1. Apply migrations 0001–0003 with `docs/db/PRODUCTION-MIGRATION-RUNBOOK.md` (backup, read-only pre-flight, rehearsal on a schema-only restore, baseline row, guarded apply). Never `db:push` production.
 2. Deploy the application to a private preview with email switches off. Configure existing invitation-based operator access and MFA.
 3. Deploy `email-events.json` in us-west-2. This adds SQS subscriptions to the existing bounce/complaint/delivery topics, preserves email-alert subscriptions, and adds a dead-letter alarm to the existing reputation topic. It does not alter DNS or send mail.
 4. Give the runtime identity scoped `ses:SendEmail` access to the Service Ghost tenant, sending identities/configuration sets, `sqs:ReceiveMessage` and `sqs:DeleteMessage` on the assessment queue, and `sqs:GetQueueAttributes` on both the assessment and dead-letter queues. Validate the exact runtime trust policy against the selected host before deploying a role. Use federation/short-lived credentials supported by that host.
 5. Configure verified GHL `AppointmentCreate`, `AppointmentUpdate`, and `AppointmentDelete` callbacks to `/api/assessment/events/ghl`. The adapter verifies raw-body `X-GHL-Signature` using Ed25519 and checks location/calendar. Old RSA signatures are not accepted. Bind the correct contact ID to the assessment; ambiguous mappings go to review.
 6. Verify the existing Reply-To inbox actually receives replies. Connect a mailbox receipt bridge to `/api/assessment/events/reply`. It sends only event ID, occurred-at timestamp, and the original SES message ID derived from reply headers. Sign the raw body as HMAC-SHA256 of `<Unix milliseconds>.<raw body>`, with `x-sg-timestamp` and `x-sg-signature`. The bridge must verify its own mailbox webhook, ignore auto-replies as appropriate, and never guess a case from an email address alone. This repository supplies the receipt endpoint, not an installed mailbox-provider connector. No website MX changes are necessary.
-7. Schedule the authenticated assessment sweep after a successful deployment. Do not depend on an in-request background callback for eventual processing. The endpoint requests a 150-second runtime; verify the hosting plan supports it and the intended schedule. No live schedule has been registered by this build.
+7. The authenticated sweep is registered in `vercel.json` every 2 minutes with a 150-second `maxDuration`; Vercel sends `Authorization: Bearer $CRON_SECRET`. Verify the hosting plan allows that schedule and duration. With every switch off it finds no work.
 8. Test SES mailbox simulator outcomes and one explicitly authorized real inbox end-to-end. No test email has been sent by this build. Verify private report, calendar duration, booking, reply, consent, and unsubscribe behavior before enabling reminders.
 
 ## Operating rules

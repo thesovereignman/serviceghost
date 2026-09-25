@@ -1,5 +1,7 @@
 # Assessment UI verification
 
+> **Integration note (feat/business-leak-funnel).** The record below is from Codex's branch (1ae2369), including its own homepage, `/book` default and Growth Installation page. None of those three came over: this branch keeps main's homepage, keeps `/book` as the Launch Call (the free assessment is `/book?intent=assessment`), and does not publish the Growth Installation page. The screenshots stay on `origin/codex/business-leak-scorecard`. Rerun `npm run test:assessment:ui` on a disposable database; captures go to the gitignored `test-results/assessment-ui/`.
+
 Local preview verification, 2026-09-25. This is not production deployment or live email/calendar proof.
 
 ## Verified
@@ -8,7 +10,7 @@ Local preview verification, 2026-09-25. This is not production deployment or liv
 - No browser exceptions or horizontal overflow were observed on those pages.
 - Visually inspected assessment desktop/mobile and homepage mobile; existing paper, ink, madder, and type system retained.
 - Booking shows an honest unavailable state until the dedicated 30-minute calendar is explicitly verified.
-- Existing paid-service Launch Call CTAs use `/book?intent=job-capture`, keeping their existing calendar journey separate from the free Growth Assessment.
+- (Codex branch) Existing paid-service Launch Call CTAs used `/book?intent=job-capture`. Superseded here by D3: plain `/book` stays the Launch Call.
 - Reminder checkbox starts unchecked. Form retries preserve one request key and retain visible input values.
 - Opening a reminder confirmation page does not POST consent. Clicking its button with an invalid token gives a recoverable error.
 - Invalid website input gives an error without accepting a request. No real assessment email was sent by these checks.
