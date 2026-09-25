@@ -29,6 +29,13 @@
       "when": 1790330358673,
       "tag": "0003_rls_lockdown",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790333591478,
+      "tag": "0004_story_only_leaks",
+      "breakpoints": true
     }
   ]
 }

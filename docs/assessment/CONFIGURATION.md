@@ -10,13 +10,13 @@ Code lives on `feat/business-leak-funnel`: Codex's funnel (1ae2369) integrated o
 - **Calendar (D4):** a dedicated 30-minute GHL calendar, never the Launch Call calendar. `getAssessmentCalendarUrl()` accepts only an HTTPS `/widget/booking/<id>` URL on a host in `ASSESSMENT_CALENDAR_HOSTS` (`api.leadconnectorhq.com`, `link.serviceghost.co`), requires `<id>` to equal `SG_ASSESSMENT_GHL_CALENDAR_ID`, and refuses the Launch Call ID (`eoNaOAb4piFQtpRhoXsi`, or the ID in `NEXT_PUBLIC_LAUNCH_CALL_URL`) on every host, since GHL serves the same ID on both. The `/widget/bookings/<slug>` form is refused because it carries no checkable ID. Covered by `lib/marketing/urls.test.ts`.
 - **Switch changes need a redeploy.** `/` and `/assessment` are statically rendered, so the page-level gate is evaluated at build time. After changing any `SG_ASSESSMENT_*`, calendar or Turnstile variable, redeploy. The durable action re-checks readiness at runtime and falls back to the legacy capture if the switches were turned off under an old page, so no lead is lost in between.
 - **Scope (D7):** Phase 1 only. Every `SG_ASSESSMENT_*` switch defaults off; reminders stay off and the reminder checkbox is hidden while they are.
-- **Database:** migrations `0001_operator_identity`, `0002_business_assessment` and `0003_rls_lockdown` on top of main's `0000_flowery_ultragirl`. Apply them only through `docs/db/PRODUCTION-MIGRATION-RUNBOOK.md`.
+- **Database:** migrations `0001_operator_identity`, `0002_business_assessment`, `0003_rls_lockdown` and `0004_story_only_leaks` (production's known drift: RLS, the seeded story columns, constraint names) on top of main's `0000_flowery_ultragirl`. Apply them only through `docs/db/PRODUCTION-MIGRATION-RUNBOOK.md` with `npm run db:migrate` (the guarded runner); `drizzle-kit push`/`migrate` refuse non-local hosts.
 
 ## Required application settings
 
 | Setting | Purpose |
 |---|---|
-| `DATABASE_URL_POOLED` or `DATABASE_URL` | Existing application Postgres, after migrations 0001–0003 are applied with the production runbook (0002 depends on 0001's `platform_users`) |
+| `DATABASE_URL_POOLED` or `DATABASE_URL` | Existing application Postgres, after migrations 0001–0004 are applied with the production runbook (0002 depends on 0001's `platform_users`) |
 | `SG_ASSESSMENT_TOKEN_SECRET` | At least 32 random characters, generated in the deployment secret manager; never commit or paste into chat |
 | `SG_ASSESSMENT_PUBLIC_ORIGIN` | `https://serviceghost.ai`; all private email links are restricted to this origin |
 | `SG_PLATFORM_ENABLED`, `SG_PLATFORM_URL`, `SG_AUTH_SECRET` | Private operator portal (`/portal`): invite-only magic link on the SES transactional stream, then authenticator MFA |
@@ -50,7 +50,7 @@ Mail goes through the shared single-attempt SES client in `lib/email/ses.ts`; st
 Nothing runs these automatically: the repository has no CI workflow and Vercel only runs `next build`. Run them by hand and paste the results into the PR.
 
 1. `npm run test:all`: typecheck, `npm test` (offer, copy invariants, calendar and `/book` rules) and `npm run test:assessment`. Install Chromium first (`npx playwright install --with-deps chromium`); with `CI` or `SG_REQUIRE_BROWSER=1` set, a missing browser fails instead of skipping 3 rendering tests.
-2. On a disposable cluster (`eval "$(scripts/platform-test-db.sh)"`): `npm run test:platform:integration`, `npm run test:assessment:integration` and `npm run test:assessment:ui`, then `scripts/platform-test-db.sh stop "$SG_TEST_PG_SOCKET"`.
+2. On a disposable cluster (`eval "$(PGBIN=<PostgreSQL 17 bin> scripts/platform-test-db.sh)"`; with only PostgreSQL 16 installed, `SG_TEST_ALLOW_OLD_PG=1` runs the suites on 16): `npm run test:platform:integration`, `npm run test:assessment:integration` and `npm run test:assessment:ui`, then `scripts/platform-test-db.sh stop "$SG_TEST_PG_SOCKET"` (removes only that cluster).
 3. `npm run test:assessment:intake-ui`: the durable forms with the intake on (Cloudflare Turnstile test keys) and the single-load `/book` widget. Needs network access to Cloudflare and GHL.
 4. `npm run build`.
 
@@ -71,7 +71,7 @@ With the intake on, the scorecard is sent automatically; a person reviews only e
 
 ## External connections still need a real acceptance test
 
-1. Apply migrations 0001–0003 with `docs/db/PRODUCTION-MIGRATION-RUNBOOK.md` (backup, read-only pre-flight, rehearsal on a schema-only restore, baseline row, guarded apply). Never `db:push` production.
+1. Apply migrations 0001–0004 with `docs/db/PRODUCTION-MIGRATION-RUNBOOK.md` (backup, read-only pre-flight, rehearsal on a schema-only restore, baseline row, guarded apply). Never `db:push` production.
 2. Deploy the application to a private preview with email switches off. Configure existing invitation-based operator access and MFA.
 3. Deploy `email-events.json` in us-west-2. This adds SQS subscriptions to the existing bounce/complaint/delivery topics, preserves email-alert subscriptions, and adds a dead-letter alarm to the existing reputation topic. It does not alter DNS or send mail.
 4. Give the runtime identity scoped `ses:SendEmail` access to the Service Ghost tenant, sending identities/configuration sets, `sqs:ReceiveMessage` and `sqs:DeleteMessage` on the assessment queue, and `sqs:GetQueueAttributes` on both the assessment and dead-letter queues. Validate the exact runtime trust policy against the selected host before deploying a role. Use federation/short-lived credentials supported by that host.

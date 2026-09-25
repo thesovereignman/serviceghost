@@ -1,6 +1,12 @@
 -- Roll back migrations 0001-0003 (operator identity, business assessment,
--- RLS lockdown) and their ledger rows. Leaves every pre-existing table and
--- row untouched, and keeps the 0000 baseline ledger row.
+-- RLS lockdown) and delete every ledger row after the 0000 baseline, including
+-- 0004's. Leaves every pre-existing table and row untouched, and keeps the
+-- 0000 baseline ledger row.
+--
+-- 0004 (story_only_leaks) is deliberately NOT undone: it only makes the
+-- schema describe production's own state (RLS on, the 13 seeded story
+-- columns on prospect_scorecards, the 0000 constraint names). Dropping those
+-- columns would destroy seeded copy. A later reapply reruns 0004 as a no-op.
 --
 -- DESTRUCTIVE for the 13 new tables: any operator accounts, assessment cases,
 -- plans and outbox rows are deleted. Take a backup first (runbook step 1) and

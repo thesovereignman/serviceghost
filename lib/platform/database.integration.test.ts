@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import postgres from 'postgres'
-import { BASELINE_CREATED_AT, MIGRATION_SESSION, applyMigrations, planMigrations } from '../../db/migrate-guard'
+import { BASELINE_CREATED_AT, MIGRATION_SESSION, applyMigrations, enforceSessionLimits, journalOrderProblem, planMigrations } from '../../db/migrate-guard'
 
 // Explicitly opt in to an isolated disposable Unix-socket database. Never read
 // DATABASE_URL from .env.local and never run against a customer database.
@@ -15,7 +15,21 @@ const NEW_TABLES = [
   'platform_rate_limits', 'platform_mfa_grants', 'tenant_memberships',
   'assessment_cases', 'assessment_jobs', 'assessment_outbox', 'assessment_events', 'assessment_plans',
 ]
-const NEW_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown']
+const NEW_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown', '0004_story_only_leaks']
+/** The migrations that create new tables; 0004 only aligns existing tables with production. */
+const TABLE_MIGRATIONS = ['0001_operator_identity', '0002_business_assessment', '0003_rls_lockdown']
+const BASELINE_TABLES = ['scraper_jobs', 'prospects', 'prospect_scorecards', 'ai_outputs', 'leads', 'tenants', 'landing_pages',
+  'landing_page_sections', 'account_signals', 'webhook_deliveries']
+const STORY_COLUMNS = ['fix_on_call', ...[1, 2, 3].flatMap((n) => ['title', 'observation', 'job_cost', 'door'].map((field) => `story_leak_${n}_${field}`))]
+/** Production's default constraint names (db:push / Supabase) and the 0000 names 0004 renames them to. */
+const PRODUCTION_CONSTRAINTS: [table: string, production: string, drizzle: string][] = [
+  ['account_signals', 'account_signals_tenant_id_fkey', 'account_signals_tenant_id_tenants_id_fk'],
+  ['landing_pages', 'landing_pages_tenant_id_fkey', 'landing_pages_tenant_id_tenants_id_fk'],
+  ['landing_page_sections', 'landing_page_sections_landing_page_id_fkey', 'landing_page_sections_landing_page_id_landing_pages_id_fk'],
+  ['webhook_deliveries', 'webhook_deliveries_tenant_id_fkey', 'webhook_deliveries_tenant_id_tenants_id_fk'],
+  ['tenants', 'tenants_slug_key', 'tenants_slug_unique'],
+  ['tenants', 'tenants_crm_account_id_key', 'tenants_crm_account_id_unique'],
+]
 
 async function freshDatabase(prefix: string) {
   const name = `${prefix}_${randomUUID().replaceAll('-', '')}`
@@ -53,26 +67,67 @@ async function migrationStatements(tag: string) {
 test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: !socket }, async (suite) => {
   assert.match(socket!, /^\/private\/tmp\/sg-platform-pg\.[A-Za-z0-9]+$/)
 
-  await suite.test('generated migrations 0001-0003 contain no destructive statements', async () => {
-    for (const tag of NEW_MIGRATIONS) {
+  await suite.test('generated migrations 0001-0004 contain no destructive statements', async () => {
+    for (const tag of TABLE_MIGRATIONS) {
       const text = await readFile(`db/migrations/${tag}.sql`, 'utf8')
       assert.doesNotMatch(text, /\b(?:DROP|TRUNCATE)\b|\bDELETE\s+FROM\b|\bALTER\s+TABLE\s+"(?!platform_|tenant_memberships|assessment_)/i, tag)
     }
-    const journal = JSON.parse(await readFile('db/migrations/meta/_journal.json', 'utf8')) as { entries: { tag: string; when: number }[] }
+    // 0004 may only enable RLS, add the nullable story columns if missing, and
+    // rename production's default-named constraints.
+    const alignment = (await migrationStatements('0004_story_only_leaks')).map((statement) => statement.replace(/^\s*(?:--[^\n]*\n\s*)*/, '').trim()).filter(Boolean)
+    assert.doesNotMatch(alignment.join('\n'), /\b(?:DROP|TRUNCATE)\b|\bDELETE\s+FROM\b|\bUPDATE\s|\bINSERT\s/i)
+    for (const statement of alignment) {
+      const allowed = /^ALTER TABLE "[a-z_]+" ENABLE ROW LEVEL SECURITY;$/.test(statement) ||
+        /^ALTER TABLE "prospect_scorecards" ADD COLUMN IF NOT EXISTS "[a-z0-9_]+" text;$/.test(statement) ||
+        (/^DO \$\$/.test(statement) && /RENAME CONSTRAINT/.test(statement) && !/ALTER TABLE[^\n]*\b(?:ADD|DROP|ALTER COLUMN)\b/i.test(statement))
+      assert.ok(allowed, `unexpected statement in 0004: ${statement.slice(0, 120)}`)
+    }
+    const journal = JSON.parse(await readFile('db/migrations/meta/_journal.json', 'utf8')) as { entries: { idx: number; tag: string; when: number }[] }
     assert.deepEqual(journal.entries.map((entry) => entry.tag), ['0000_flowery_ultragirl', ...NEW_MIGRATIONS])
     assert.equal(journal.entries[0].when, BASELINE_CREATED_AT)
+    // The migrator skips any file whose "when" is not after the newest ledger row.
+    assert.equal(journalOrderProblem(journal.entries), null)
+    for (let i = 1; i < journal.entries.length; i++) assert.ok(journal.entries[i].when > journal.entries[i - 1].when, journal.entries[i].tag)
+  })
+
+  await suite.test('a journal whose "when" goes backwards is refused before anything runs', async () => {
+    const entries = [
+      { idx: 0, tag: '0000_flowery_ultragirl', when: BASELINE_CREATED_AT },
+      { idx: 1, tag: '0003_rls_lockdown', when: 1790330358673 },
+      { idx: 2, tag: '0004_rebased_from_an_old_branch', when: 1789716183702 },
+    ]
+    assert.match(journalOrderProblem(entries) ?? '', /must increase/)
+    assert.match(journalOrderProblem([entries[0], { ...entries[1], idx: 5 }]) ?? '', /idx/)
+    assert.equal(journalOrderProblem(entries.slice(0, 2)), null)
   })
 
   const fresh = await freshDatabase('sg_chain_test')
   try {
     await simulateSupabaseRoles(fresh.sql)
-    await suite.test('a fresh database migrates 0000-0003 once; a second run does nothing', async () => {
+    await suite.test('migration sessions verify their lock and statement timeouts', async () => {
+      const limits = await enforceSessionLimits(fresh.sql)
+      assert.deepEqual({ lock_timeout: limits.lock_timeout, statement_timeout: limits.statement_timeout, problem: limits.problem },
+        { lock_timeout: '5s', statement_timeout: '1min', problem: null })
+    })
+
+    await suite.test('a fresh database migrates 0000-0004 once; a second run does nothing', async () => {
       const plan = await applyMigrations(fresh.sql)
       assert.deepEqual(plan.pending.map((m) => m.tag), ['0000_flowery_ultragirl', ...NEW_MIGRATIONS])
-      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 4)
+      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 5)
       const again = await applyMigrations(fresh.sql)
       assert.equal(again.pending.length, 0)
-      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 4)
+      assert.equal((await fresh.sql`select count(*)::int as n from drizzle.__drizzle_migrations`)[0].n, 5)
+    })
+
+    await suite.test('a fresh database matches production: RLS on the baseline tables and the story columns', async () => {
+      const rls = await fresh.sql`select relname, relrowsecurity from pg_class where relnamespace='public'::regnamespace and relname in ${fresh.sql(BASELINE_TABLES)}`
+      assert.equal(rls.length, BASELINE_TABLES.length)
+      assert.ok(rls.every((row) => row.relrowsecurity), JSON.stringify(rls))
+      const columns = await fresh.sql`select column_name, data_type, is_nullable from information_schema.columns
+        where table_schema='public' and table_name='prospect_scorecards' and column_name in ${fresh.sql(STORY_COLUMNS)}`
+      assert.equal(columns.length, 13)
+      assert.ok(columns.every((column) => column.data_type === 'text' && column.is_nullable === 'YES'))
+      assert.equal((await fresh.sql`select count(*)::int as n from information_schema.columns where table_schema='public' and table_name='prospect_scorecards'`)[0].n, 46)
     })
 
     await suite.test('every new table has RLS on and no anon/authenticated privilege', async () => {
@@ -95,7 +150,7 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
       await fresh.sql.unsafe('drop table public.sg_future_probe')
     })
 
-    await suite.test('re-running the guarded 0001-0003 SQL by hand is a no-op, not an error', async () => {
+    await suite.test('re-running the guarded 0001-0004 SQL by hand is a no-op, not an error', async () => {
       for (const tag of NEW_MIGRATIONS) {
         await fresh.sql.begin(async (tx) => { for (const statement of await migrationStatements(tag)) await tx.unsafe(statement) })
       }
@@ -132,12 +187,21 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
   }
 
   // Production rehearsal: a database built without drizzle (db:push), holding
-  // data, gets the baseline row and then only 0001-0003.
+  // data, with production's known drift from 0000 (RLS on, the 13 seeded
+  // story columns, default-named constraints, an unmodelled table), gets the
+  // baseline row and then only 0001-0004.
   const prod = await freshDatabase('sg_baseline_test')
   try {
     await simulateSupabaseRoles(prod.sql)
     for (const statement of await migrationStatements('0000_flowery_ultragirl')) await prod.sql.unsafe(statement)
     await prod.sql`insert into leads (name, email, source) values ('Existing lead', 'existing@example.test', 'assessment')`
+    for (const table of BASELINE_TABLES) await prod.sql.unsafe(`alter table public.${table} enable row level security`)
+    for (const column of STORY_COLUMNS) await prod.sql.unsafe(`alter table public.prospect_scorecards add column ${column} text`)
+    for (const [table, production, drizzleName] of PRODUCTION_CONSTRAINTS) await prod.sql.unsafe(`alter table public.${table} rename constraint ${drizzleName} to ${production}`)
+    await prod.sql.unsafe('create table public.scorecard_runs (id uuid primary key default gen_random_uuid(), note text)')
+    await prod.sql.unsafe(`insert into public.scorecard_runs (note) values ('unmodelled production row')`)
+    const [prospect] = await prod.sql`insert into prospects (name, niche, city) values ('Seeded prospect', 'roofing', 'Nowhere') returning id`
+    await prod.sql`insert into prospect_scorecards (prospect_id, story_leak_1_title, fix_on_call) values (${prospect.id}, 'Seeded story leak', 'Seeded fix')`
 
     await suite.test('an application database without the baseline row is refused', async () => {
       const plan = await planMigrations(prod.sql)
@@ -163,12 +227,28 @@ test('migration chain: baseline, 0001-0003, RLS lockdown and rollback', { skip: 
       assert.equal(allowed, true, 'grants on pre-existing tables are left alone')
     })
 
+    await suite.test('0004 keeps the seeded story columns and the unmodelled table, keeps RLS on and renames the drifted constraints', async () => {
+      const [card] = await prod.sql`select story_leak_1_title, fix_on_call from prospect_scorecards`
+      assert.deepEqual({ ...card }, { story_leak_1_title: 'Seeded story leak', fix_on_call: 'Seeded fix' })
+      assert.equal((await prod.sql`select count(*)::int as n from scorecard_runs`)[0].n, 1)
+      const rls = await prod.sql`select relname from pg_class where relnamespace='public'::regnamespace and relname in ${prod.sql(BASELINE_TABLES)} and relrowsecurity`
+      assert.equal(rls.length, BASELINE_TABLES.length)
+      for (const [table, production, drizzleName] of PRODUCTION_CONSTRAINTS) {
+        const names = (await prod.sql`select conname from pg_constraint where conrelid = ${'public.' + table}::regclass`).map((row) => row.conname)
+        assert.ok(names.includes(drizzleName) && !names.includes(production), `${table}: ${names.join(', ')}`)
+      }
+      // The constraints still do their job after the rename.
+      await assert.rejects(prod.sql`insert into tenants (name, slug) values ('A', 'dup'), ('B', 'dup')`, { code: '23505' })
+    })
+
     await suite.test('the rollback script restores the pre-migration state and allows a clean reapply', async () => {
       await runScript(prod.name, 'docs/db/rollback-0001-0003.sql')
       for (const table of NEW_TABLES) assert.equal((await prod.sql`select to_regclass(${'public.' + table}) as t`)[0].t, null, table)
       const ledger = await prod.sql`select created_at from drizzle.__drizzle_migrations`
       assert.deepEqual(ledger.map((row) => Number(row.created_at)), [BASELINE_CREATED_AT])
       assert.equal((await prod.sql`select count(*)::int as n from leads`)[0].n, 1)
+      // 0004's effects describe production's own state and are deliberately kept.
+      assert.equal((await prod.sql`select story_leak_1_title from prospect_scorecards`)[0].story_leak_1_title, 'Seeded story leak')
       assert.deepEqual((await applyMigrations(prod.sql)).pending.map((m) => m.tag), NEW_MIGRATIONS)
     })
   } finally {

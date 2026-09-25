@@ -29,3 +29,25 @@ WHERE n.nspname = 'public' OR d.defaclnamespace = 0;
 
 -- 6. Supabase-managed migration history (context only; drizzle never reads it).
 SELECT version, name FROM supabase_migrations.schema_migrations ORDER BY version;
+
+-- 7. Known drift that 0004 covers (runbook section 3). Expected on production:
+--    46 columns on prospect_scorecards, including the 13 story columns below
+--    (they hold seeded copy: record the non-null count and compare it after
+--    the apply; NEVER drop these columns) ...
+SELECT count(*) AS prospect_scorecards_columns FROM information_schema.columns
+WHERE table_schema = 'public' AND table_name = 'prospect_scorecards';
+SELECT column_name, data_type, is_nullable FROM information_schema.columns
+WHERE table_schema = 'public' AND table_name = 'prospect_scorecards'
+  AND (column_name = 'fix_on_call' OR column_name LIKE 'story\_leak\_%') ORDER BY column_name;
+SELECT count(*) FILTER (WHERE story_leak_1_title IS NOT NULL) AS seeded_story_rows,
+       count(*) FILTER (WHERE fix_on_call IS NOT NULL) AS seeded_fix_rows
+FROM public.prospect_scorecards;
+-- ... and the 6 default-named constraints that 0004 renames to the 0000 names.
+SELECT conrelid::regclass AS table_name, conname FROM pg_constraint
+WHERE connamespace = 'public'::regnamespace AND conname IN (
+  'account_signals_tenant_id_fkey', 'landing_pages_tenant_id_fkey', 'landing_page_sections_landing_page_id_fkey',
+  'webhook_deliveries_tenant_id_fkey', 'tenants_slug_key', 'tenants_crm_account_id_key',
+  'account_signals_tenant_id_tenants_id_fk', 'landing_pages_tenant_id_tenants_id_fk',
+  'landing_page_sections_landing_page_id_landing_pages_id_fk', 'webhook_deliveries_tenant_id_tenants_id_fk',
+  'tenants_slug_unique', 'tenants_crm_account_id_unique')
+ORDER BY 1, 2;
