@@ -78,7 +78,8 @@ const Env = z.object({
   // Every send goes through lib/email/guard.ts → lib/email/ses.ts (SES,
   // us-west-2, tenant service-ghost); read docs/email/SES-RULES.md first.
   // Those modules read their own variables from process.env (SES_SENDING_DISABLED,
-  // SES_FROM_LOCAL_PART, SES_REPLY_TO, SG_SENDER_POSTAL_ADDRESS, AWS_ROLE_ARN)
+  // SES_FROM_LOCAL_PART, SES_REPLY_TO, SG_SENDER_POSTAL_ADDRESS, AWS_ROLE_ARN,
+  // SG_EMAIL_LINK_SECRET; lib/intake reads SG_INTAKE_HASH_SECRET)
   // so a bad value refuses mail instead of crashing the app. AWS credentials:
   // Vercel OIDC when AWS_ROLE_ARN is set, else the SDK default chain (these keys).
   AWS_ACCESS_KEY_ID: z.string().min(1).optional(),

@@ -257,24 +257,25 @@ Every outbound email passes through one server-only function. It **fails closed*
    - Not a disposable domain.
    - The domain had MX when collected.
 
-   (F6, P7)
+   (F6, P7) The public forms run the same checks when they collect the address (`lib/intake/address.ts`): no MX is refused on the form, and a failed MX lookup sends the request to review instead of mailing it.
 4. **Consent** (P1, P2, P5, S6), by stream:
    - `internal`: the recipient is in the staff allowlist (`LEAD_NOTIFY_EMAIL`).
    - `tx`: a request record exists that the recipient created (leads row, assessment case, or owner-requested prospect with `email_source` of `owner_provided` or `assessment_form`).
    - `news`: `doi_confirmed_at` is set.
    - A prospect row with no request record is always refused.
-5. **Suppression.** The app suppression table (bounce, complaint, unsubscribe, plus synced SES entries) has no row for this address (U6–U8).
+5. **Suppression.** The app suppression table (bounce, complaint, "stop all" unsubscribe, operator, plus synced SES entries) has no row for this address (U6–U8). News mail also checks the marketing-only opt-outs (`email_marketing_opt_outs`): "only stop reminders" and RFC 8058 one-click never block mail the person asked for (the scorecard, the plan, a sign-in link).
 6. **Caps.**
    - Brand total for today is under 50 (V1).
    - The per-form budget is not exhausted.
    - Per-recipient dedupe: at most one form confirmation per email per 24h.
    - Per-recipient-domain daily cap (P6).
+   - At collection, before any of this: per-IP, per-registrable-domain and 24-hour per-recipient limits on the public forms (`lib/intake/limits.ts`, P6, P19).
 7. **Content.**
    - Only template-owned subjects; no submitter free text (C3, P6).
    - No shortened links (C6).
    - No attachments, or only allowed types (C7).
    - Privacy/Terms links present (C5).
-   - Commercial or dual-purpose mail: postal address and opt-out present (C1, U4, S7).
+   - Commercial or dual-purpose mail: postal address and opt-out present (C1, U4, S7). Unset `SG_SENDER_POSTAL_ADDRESS` refuses it as `postal_address_missing`.
    - news: body unsubscribe link, plus both RFC 8058 headers with an opaque token (U1).
 8. **Build.** Exactly this shape (F1–F6):
    ```ts
@@ -341,16 +342,17 @@ The table above describes production and the branch as they were audited. This b
 |---|---|
 | 1 | **Founder decision kept.** The button stays enabled and sends to the same prospects with the same content. It now uses the transport (tenant, `sg-tx`, tx From, tags `campaign_id=sg-path-a-ready`, `prospect_id`), with no Resend fallback, an in-handler session check, one send per prospect per 24 hours, a refusal once the scorecard is `delivered`, and a record in `email_sends`. It also refuses suppressed and role addresses and counts toward the brand cap. The postal address, opt-out and Privacy/Terms links (C1, C5, U4) and the "just reply" line (F4) are still missing, because changing the content needs the founder. |
 | 2 | Code part fixed: every send passes `ConfigurationSetName`. The identity defaults and the feedback mailbox remain founder items (§7 rows 1, 2). |
-| 3 | Subject fixed (no submitted text anywhere in the email). The guard adds an MX check, per-recipient (1 per 24 hours), per-domain and daily campaign caps. Turnstile and per-IP limits on the legacy form are **not** added. |
+| 3 | Subject fixed (no submitted text anywhere in the email). The guard adds an MX check, per-recipient (1 per 24 hours), per-domain and daily campaign caps. At collection, both public forms now check syntax, role addresses, disposable domains and MX, and apply a per-IP cap (IP trusted only from Vercel's headers, stored as a keyed hash), a per-registrable-domain cap and, on the legacy form, a 24-hour per-recipient dedupe (`lib/intake`, migration 0006). A recommended Vercel WAF rule is documented in `docs/assessment/CONFIGURATION.md`, not configured. Turnstile on the legacy form is **not** added. |
 | 4, 5, 8, 13, 22, 23 | Fixed. |
 | 6 | Fixed: `SES_FROM_EMAIL` is gone; the legacy confirmation goes from the tx identity. |
-| 7, 9, 24 | Fixed for the confirmation and the assessment email: no reply wording, no sales CTA in the confirmation or the plan, Privacy/Terms links added. The Reply-To comes from `SES_REPLY_TO` only. |
+| 7, 9, 24 | Fixed for the confirmation and the assessment email: no reply wording, Privacy/Terms links on every email, no booking CTA in the plan. The confirmation carries its Launch Call CTA (one secondary link below the requested content) only when `SG_SENDER_POSTAL_ADDRESS` and `SG_EMAIL_LINK_SECRET` (the stop-all link) are both set, and then includes the postal address and the stop-all link; otherwise it is purely transactional. The Reply-To comes from `SES_REPLY_TO` only, and the private pages invite a reply only while it is set (P9). |
 | 10 | Fixed (see row 1). |
-| 15, 17, 18 | Fixed in code: commercial mail is refused without `SG_SENDER_POSTAL_ADDRESS`; assessment mail is refused without `SES_REPLY_TO`; the From local part is configurable and never noreply. The MX records for the sending domains remain founder items. |
-| 19 | Fixed: no submitted or collected free text, fixed rubric labels only. Confirming the address before the teaser is **not** added. |
-| 20 | Checked at send time (syntax, role, disposable, MX), not at intake. |
+| 15, 17, 18 | Fixed in code: commercial mail (teaser, reminders, the confirmation with its CTA) is refused as `postal_address_missing` without `SG_SENDER_POSTAL_ADDRESS`; assessment mail is refused without `SES_REPLY_TO`, and the production intake stays closed until both are set; the From local part is configurable and never noreply. The MX records for the sending domains remain founder items. |
+| 19 | Fixed: no submitted or collected free text, fixed rubric labels only; the score reads "X of Y checks assessed", with a /100 total only when every check was assessed (D6). An address whose MX lookup failed at intake is held for review. Confirming the address (a click) before the teaser is **not** added. |
+| 20 | Fixed: checked at intake and again at send time (syntax, role, disposable, MX). |
 | 14 | Addressed differently: `sendScorecardConfirmation` stays for the legacy form but goes through the guard, the durable intake never calls it (B7), and `sendScorecardReadyEmail` stays under the founder decision. |
-| 11, 12, 16, 21, 25 | Open. 16 (multipart one-click unsubscribe) is a reminder-phase item; the others are founder items or merge-time checks. |
+| 16 | Fixed in code: both unsubscribe endpoints accept the one-click POST as multipart/form-data or x-www-form-urlencoded with no cookie, auth or Origin, answer 200 (never a redirect), and a GET changes nothing and opens the preference page. Scopes: one-click and "only stop reminders" stop marketing (news) only, so the requested teaser and plan still go (R1); "stop all" blocks everything but sign-in links; bounces and complaints block everything. The DKIM `h=` check on a delivered message (U3) remains a founder item before reminders. |
+| 11, 12, 21, 25 | Open: founder items or merge-time checks. |
 
 ---
 
