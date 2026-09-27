@@ -61,10 +61,28 @@ const STORY_DATA = {
     storyLeak3JobCost: 'Seats and talent applications fall through the cracks between systems.',
     storyLeak3Door: 'Both',
   },
+
+  // Immaculate Finish LLC — f088ee99-a2f7-4a16-b579-a68c791d4d5b
+  'f088ee99-a2f7-4a16-b579-a68c791d4d5b': {
+    primaryLeak: "After 5pm, the emergency promise becomes a cell or voicemail — kitchens that need you tonight call whoever answers.",
+    fixOnCall: "Make after-hours emergency real — catch the miss, qualify the kitchen, book the clean — so Arkansas's IKECA shop that already owns the reviews also owns the night.",
+    storyLeak1Title: 'After 5pm, emergency hood calls go to hope',
+    storyLeak1Observation: 'The office runs 8 to 5 in Conway. Weekends show Closed. The site still says you are available anytime for emergencies. When a kitchen fails an inspection at 6:40 or a grease fan locks up Saturday night, that call hits a cell — or voicemail.',
+    storyLeak1JobCost: 'One missed after-hours emergency or failed-inspection clean is a multi-hundred to multi-thousand dollar ticket — and the recurring contract that follows. Hood Heros in your market already claims 24/7 by text.',
+    storyLeak1Door: 'Ghost',
+    storyLeak2Title: 'The quote door is "email us," not same-hour capture',
+    storyLeak2Observation: 'The big button says Get A Quote. Email Us Today. Managers land on a contact form or Gmail with a soft "as soon as we can" promise. No text-back, chat, or calendar for a same-day NFPA frequency quote.',
+    storyLeak2JobCost: 'Warm GMs comparing IKECA vs franchise quotes cool overnight. One lost quarterly hood account pays for months of coverage.',
+    storyLeak2Door: 'Site',
+    storyLeak3Title: 'Statewide claim, thin city doors — Central AR pack is crowded',
+    storyLeak3Observation: 'You list the whole state on one Areas page. Public Conway hood-cleaning results also show HOODZ, Hood Heros, and State Systems. Reviews are excellent; the city doors are thin.',
+    storyLeak3JobCost: "High-intent \"hood cleaning near me\" traffic still feeds whoever answers first. Content without pack capture is brochure, not jobs.",
+    storyLeak3Door: 'Both',
+  },
 }
 
 async function seedStoryLeaks() {
-  console.log('🌱 Seeding story-only leak copy for 3 live prospects...')
+  console.log('🌱 Seeding story-only leak copy for 4 live prospects...')
 
   for (const [prospectId, data] of Object.entries(STORY_DATA)) {
     try {

@@ -62,23 +62,34 @@ export default async function ScorecardSharePage({
     return (
       <div className="story-page">
         <style>{CSS}</style>
-        <nav className="story-nav">
-          <Link href="/" className="story-brand">
-            Service Ghost
-          </Link>
-          <span className="story-tag">Private</span>
-        </nav>
-        <section className="story-section" style={{ paddingTop: 120, paddingBottom: 120, textAlign: 'center' }}>
-          <h1 style={{ fontSize: 'clamp(28px, 4vw, 38px)', marginBottom: 16 }}>
-            Scorecard not ready yet
-          </h1>
-          <p style={{ color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 480, margin: '0 auto 28px' }}>
-            Your Job Leak Scorecard is being prepared. We'll send you the link when it's ready — typically within 24 hours.
-          </p>
-          <Link className="story-cta" href="/book">
-            Book a Launch Call anyway
-          </Link>
-        </section>
+        <div className="page">
+          <header className="mast">
+            <Link href="/" className="brand">
+              Service Ghost
+            </Link>
+            <span className="tag">Private</span>
+          </header>
+          <section style={{ paddingTop: 120, paddingBottom: 120, textAlign: 'center' }}>
+            <h1 style={{ fontSize: 'clamp(28px, 4vw, 38px)', marginBottom: 16, fontFamily: 'var(--serif)' }}>
+              Scorecard not ready yet
+            </h1>
+            <p style={{ color: 'var(--muted)', marginBottom: 28, maxWidth: 480, marginLeft: 'auto', marginRight: 'auto' }}>
+              Your Job Leak Scorecard is being prepared. We'll send you the link when it's ready — typically within 24 hours.
+            </p>
+            <Link 
+              className="stamp" 
+              href="/book"
+              style={{ 
+                display: 'inline-flex',
+                width: 'auto',
+                minWidth: 240,
+                marginTop: 12
+              }}
+            >
+              Book a Launch Call anyway
+            </Link>
+          </section>
+        </div>
       </div>
     )
   }
@@ -576,6 +587,10 @@ const CSS = `
   line-height: 1.35;
   text-decoration: none;
 }
+.stamp:hover {
+  color: var(--paper);
+  background: color-mix(in srgb, var(--madder) 90%, #000);
+}
 .path {
   font-family: var(--mono);
   font-size: 12px;
@@ -692,6 +707,10 @@ const CSS = `
   font-weight: 500;
   text-transform: uppercase;
   text-decoration: none;
+}
+.sticky .cta:hover {
+  color: var(--paper);
+  background: color-mix(in srgb, var(--madder) 90%, #000);
 }
 .sticky .hint {
   font-family: var(--mono);
