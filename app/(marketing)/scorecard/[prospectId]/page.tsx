@@ -171,7 +171,7 @@ export default async function ScorecardSharePage({
           <span className="tag">Private scorecard</span>
         </header>
         
-        <p className="lede">APT Speed</p>
+        <p className="lede">{prospect.name || 'Your shop'}</p>
 
         {/* Status section with rings */}
         <section className="block-status" aria-label="Status">
