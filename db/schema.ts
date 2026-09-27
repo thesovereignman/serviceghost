@@ -122,6 +122,20 @@ export const prospectScorecards = pgTable('prospect_scorecards', {
   storyLeak3JobCost: text('story_leak_3_job_cost'),
   storyLeak3Door: text('story_leak_3_door'),
 
+  // Where jobs leave — site-measured timer chips (Path A)
+  // Each timer has name (e.g. "Website"), num (e.g. "14s"), hint (e.g. "to paint")
+  // When all nine are non-null/non-empty → render chips from DB
+  // When ANY is null/empty → hide entire timer row (never fall back to mock placeholders)
+  timer1Name: text('timer_1_name'),
+  timer1Num: text('timer_1_num'),
+  timer1Hint: text('timer_1_hint'),
+  timer2Name: text('timer_2_name'),
+  timer2Num: text('timer_2_num'),
+  timer2Hint: text('timer_2_hint'),
+  timer3Name: text('timer_3_name'),
+  timer3Num: text('timer_3_num'),
+  timer3Hint: text('timer_3_hint'),
+
   // Scorecard lifecycle
   // 'not_started' | 'in_progress' | 'completed' | 'delivered'
   status: text('status').notNull().default('not_started'),
