@@ -100,6 +100,28 @@ export const prospectScorecards = pgTable('prospect_scorecards', {
   ldReviewVolumeVsMarket: integer('ld_review_volume_vs_market'), // 0-6
   ldReviewEvidence: text('ld_review_evidence'),
 
+  // Story-only prospect-facing fields (Path A)
+  // These are what the owner reads — not operator evidence
+  fixOnCall: text('fix_on_call'), // "What we fix on the call"
+  
+  // Leak 1 (story)
+  storyLeak1Title: text('story_leak_1_title'),
+  storyLeak1Observation: text('story_leak_1_observation'),
+  storyLeak1JobCost: text('story_leak_1_job_cost'),
+  storyLeak1Door: text('story_leak_1_door'), // 'Site' | 'Ghost' | 'Both'
+  
+  // Leak 2 (story)
+  storyLeak2Title: text('story_leak_2_title'),
+  storyLeak2Observation: text('story_leak_2_observation'),
+  storyLeak2JobCost: text('story_leak_2_job_cost'),
+  storyLeak2Door: text('story_leak_2_door'),
+  
+  // Leak 3 (story)
+  storyLeak3Title: text('story_leak_3_title'),
+  storyLeak3Observation: text('story_leak_3_observation'),
+  storyLeak3JobCost: text('story_leak_3_job_cost'),
+  storyLeak3Door: text('story_leak_3_door'),
+
   // Scorecard lifecycle
   // 'not_started' | 'in_progress' | 'completed' | 'delivered'
   status: text('status').notNull().default('not_started'),
