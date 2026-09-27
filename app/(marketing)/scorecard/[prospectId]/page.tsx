@@ -125,13 +125,12 @@ export default async function ScorecardSharePage({
   // Verdict - use primaryLeak or default
   const verdict = scorecard.primaryLeak || 'Jobs are getting away from this shop.'
 
-  // Timer leaks - approximate from evidence or use placeholders
-  const timerWebsite = '15s'
-  const timerWebsiteHint = 'to paint'
-  const timerPhones = '5–9'
-  const timerPhonesHint = 'pm dead'
-  const timerMaps = '14th'
-  const timerMapsHint = 'on Maps'
+  // Timer chips - read from DB, hide row if any field is missing
+  const hasTimerData = !!(
+    scorecard.timer1Name && scorecard.timer1Num && scorecard.timer1Hint &&
+    scorecard.timer2Name && scorecard.timer2Num && scorecard.timer2Hint &&
+    scorecard.timer3Name && scorecard.timer3Num && scorecard.timer3Hint
+  )
 
   // Job Leak rooms (Phone & website)
   const jobLeakRooms = [
@@ -250,23 +249,25 @@ export default async function ScorecardSharePage({
         <section className="block-map" aria-label="Where jobs leave">
           <span className="sec-label">Where jobs leave</span>
 
-          <div className="timers" role="group" aria-label="Leak timers">
-            <div className="timer">
-              <span className="t-name">Website</span>
-              <span className="t-num">{timerWebsite}</span>
-              <span className="t-hint">{timerWebsiteHint}</span>
+          {hasTimerData && (
+            <div className="timers" role="group" aria-label="Leak timers">
+              <div className="timer">
+                <span className="t-name">{scorecard.timer1Name}</span>
+                <span className="t-num">{scorecard.timer1Num}</span>
+                <span className="t-hint">{scorecard.timer1Hint}</span>
+              </div>
+              <div className="timer">
+                <span className="t-name">{scorecard.timer2Name}</span>
+                <span className="t-num">{scorecard.timer2Num}</span>
+                <span className="t-hint">{scorecard.timer2Hint}</span>
+              </div>
+              <div className="timer">
+                <span className="t-name">{scorecard.timer3Name}</span>
+                <span className="t-num">{scorecard.timer3Num}</span>
+                <span className="t-hint">{scorecard.timer3Hint}</span>
+              </div>
             </div>
-            <div className="timer">
-              <span className="t-name">Phones</span>
-              <span className="t-num">{timerPhones}</span>
-              <span className="t-hint">{timerPhonesHint}</span>
-            </div>
-            <div className="timer">
-              <span className="t-name">Website+phones+Google</span>
-              <span className="t-num">{timerMaps}</span>
-              <span className="t-hint">{timerMapsHint}</span>
-            </div>
-          </div>
+          )}
 
           {/* Phone & website cluster */}
           <div className="cluster">
