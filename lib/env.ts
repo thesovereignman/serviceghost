@@ -81,6 +81,8 @@ const Env = z.object({
   AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
   AWS_REGION: z.string().min(1).default('us-west-2'),
   SES_FROM_EMAIL: z.string().min(1).default('Service Ghost <scorecards@news.serviceghostmail.com>'),
+  // Reply-To address for transactional emails (prospect replies land here).
+  SES_REPLY_TO_EMAIL: z.string().email().default('hello@serviceghost.co'),
   // Resend fallback. When RESEND_API_KEY is unset and SES creds are also
   // missing, lead-form submissions still land in the leads table; the
   // email notification is skipped with a log line.

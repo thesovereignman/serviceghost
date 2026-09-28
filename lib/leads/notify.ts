@@ -109,6 +109,7 @@ export async function sendScorecardConfirmation(params: {
     to: [params.email],
     subject,
     html,
+    replyTo: env.SES_REPLY_TO_EMAIL,
   })
 
   if (!success) {
@@ -145,6 +146,7 @@ export async function sendScorecardReadyEmail(params: {
     to: [params.email],
     subject,
     html,
+    replyTo: env.SES_REPLY_TO_EMAIL,
   })
 
   if (!success) {
