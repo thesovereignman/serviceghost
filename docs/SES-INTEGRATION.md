@@ -47,8 +47,19 @@ Operator-triggered from `/dashboard/prospects/[id]` after filling scorecard:
 Both emails use:
 - **From**: `Service Ghost <scorecards@news.serviceghostmail.com>` (SES)
 - **From**: Resend default or RESEND_FROM (Resend fallback)
+- **Reply-To**: `hello@serviceghost.co` (prospect replies land in this inbox)
 
 ## Configuration
+
+### Reply-To Header
+
+**Address**: `hello@serviceghost.co`  
+**Purpose**: Prospect replies to transactional emails land in this inbox  
+**Scope**: Path A scorecard-ready emails + assessment confirmation emails
+
+The Reply-To header ensures that when prospects reply to scorecard or assessment emails, their responses go to the monitored inbox (hello@serviceghost.co) rather than the transactional sending address (scorecards@news.serviceghostmail.com). This keeps the customer conversation in a single inbox without requiring inbound MX receiving on the SES domain.
+
+Set via `SES_REPLY_TO_EMAIL` environment variable (defaults to `hello@serviceghost.co`).
 
 ### Required Environment Variables (SES)
 
@@ -62,6 +73,9 @@ AWS_REGION=us-west-2
 
 # Sender email (must be from verified SES domain)
 SES_FROM_EMAIL=Service Ghost <scorecards@news.serviceghostmail.com>
+
+# Reply-To address for transactional emails (prospect replies land here)
+SES_REPLY_TO_EMAIL=hello@serviceghost.co
 
 # Jason's notification inbox (should be SES-verified for sandbox)
 LEAD_NOTIFY_EMAIL=jason@coolestcompanyever.com
@@ -120,6 +134,7 @@ While production access removes sandbox restrictions, still recommended:
    AWS_SECRET_ACCESS_KEY=<test-secret>
    AWS_REGION=us-west-2
    SES_FROM_EMAIL=Service Ghost <scorecards@news.serviceghostmail.com>
+   SES_REPLY_TO_EMAIL=hello@serviceghost.co
    LEAD_NOTIFY_EMAIL=<your-verified-email>
    NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi
    ```
@@ -177,6 +192,7 @@ AWS_ACCESS_KEY_ID=<prod-access-key>
 AWS_SECRET_ACCESS_KEY=<prod-secret-key>
 AWS_REGION=us-west-2
 SES_FROM_EMAIL=Service Ghost <scorecards@news.serviceghostmail.com>
+SES_REPLY_TO_EMAIL=hello@serviceghost.co
 LEAD_NOTIFY_EMAIL=jason@coolestcompanyever.com
 NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi
 
