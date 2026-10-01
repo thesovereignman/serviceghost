@@ -80,6 +80,9 @@ export default function RootLayout({
       lang="en"
       className={`h-full antialiased ${instrumentSerif.variable} ${geistSans.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script async src="https://elu.dev/v1/elu_pk_live_JySz07751T7Qr7eyla4QlubIss.js"></script>
+      </head>
       <body className="min-h-full flex flex-col">
         <JsonLd data={rootJsonLd} />
         <AnalyticsProviders>{children}</AnalyticsProviders>
