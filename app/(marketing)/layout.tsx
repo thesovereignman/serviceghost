@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="marketing">
+      {/* ELU Analytics — marketing routes only. React 19 hoists async scripts into <head>. */}
+      <script async src="https://elu.dev/v1/elu_pk_live_JySz07751T7Qr7eyla4QlubIss.js"></script>
       <div className="sg-wool" aria-hidden="true" />
       {children}
     </div>
