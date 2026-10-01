@@ -75,5 +75,39 @@ export const demoScorecard: Partial<ProspectScorecard> = {
   ldReviewEvidence:
     'Precision has 47 Google reviews at 4.6. Top 3 competitors in Tampa: Arry\'s Roofing (847 reviews, 4.9), Quality Roofing Solutions (312 reviews, 4.8), Authentic Roofing (201 reviews, 4.7). Review velocity is ~1 per month vs competitors at 8–12/month.',
 
+  // Social presence (7/20) — companion rating, not part of /100
+  smFacebookScore: 2,
+  smFacebookUrl: 'https://www.facebook.com/precisionrooftampa',
+  smFacebookEvidence:
+    'Facebook page exists. About tab has the phone. No click-to-call, no estimate form, no messenger greeting. Last post is a stock roof photo from March. Reviews tab is empty — the 47 Google reviews never made it here.',
+  smInstagramScore: 2,
+  smInstagramUrl: 'https://www.instagram.com/precisionrooftampa',
+  smInstagramEvidence:
+    'Instagram is a business account with 41 posts. Last post 11 months ago. Bio is the company name only — no city, no “Free estimate,” no link. Highlights are empty. Competitors post storm-damage carousels the week a storm hits.',
+  smYoutubeScore: 1,
+  smYoutubeUrl: null,
+  smYoutubeEvidence:
+    'No YouTube channel under the company name. Homeowners searching “roof leak Tampa” and “hurricane roof repair” get competitor job videos. Precision has job photos on a phone, not a channel.',
+  smTiktokScore: 2,
+  smTiktokUrl: 'https://www.tiktok.com/@precisionrooftampa',
+  smTiktokEvidence:
+    'TikTok exists (handle matches). Four videos, last one 7 months ago. No booking link in bio. Storm-search traffic has nowhere to go.',
+  smOverallScore: 7,
+  smGap1Title: 'Facebook has no estimate door',
+  smGap1Evidence:
+    'A homeowner who finds Precision on Facebook can like a post. They cannot tap to call, start an estimate, or get a night-time reply. The page is a brochure, not a job-capture door.',
+  smGap1Fix:
+    'Put tap-to-call + estimate on the page. Turn on missed-message reply. Move the Google reviews onto the page so the proof is where people already are.',
+  smGap2Title: 'Instagram went dark 11 months ago',
+  smGap2Evidence:
+    '41 posts, then silence. Bio has no city and no offer. After a storm, neighbors scroll Instagram for a roofer who looks alive. Precision looks closed.',
+  smGap2Fix:
+    'One city + offer in the bio. Link to the owned booking path. Post the next completed job the day it is done — not a content calendar, a proof door.',
+  smGap3Title: 'No job video where homeowners look',
+  smGap3Evidence:
+    'No YouTube. TikTok is four old clips with no booking link. Storm and leak searches go to competitors who show the tear-off.',
+  smGap3Fix:
+    'One owned booking link in every bio. Phone-shot job clips beat a dead channel. The site still has to catch the handoff.',
+
   status: 'completed',
 }

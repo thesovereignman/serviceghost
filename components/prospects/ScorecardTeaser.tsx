@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { FileText, Loader2, ExternalLink, Copy, Check } from 'lucide-react'
 import { upsertScorecard, updateScorecardStatus, type ScorecardInput } from '@/app/(dashboard)/dashboard/prospects/[id]/scorecard-actions'
 import type { ProspectScorecard } from '@/db/schema'
+import { SOCIAL_OVERALL_MAX, SOCIAL_PROFILES, socialGaps, socialTotal } from '@/lib/scorecard/social'
 
 export function ScorecardTeaser({
   prospectId,
@@ -51,6 +52,28 @@ export function ScorecardTeaser({
         ldServiceGeoEvidence: scorecard.ldServiceGeoEvidence,
         ldReviewVolumeVsMarket: scorecard.ldReviewVolumeVsMarket,
         ldReviewEvidence: scorecard.ldReviewEvidence,
+        smFacebookScore: scorecard.smFacebookScore,
+        smFacebookUrl: scorecard.smFacebookUrl,
+        smFacebookEvidence: scorecard.smFacebookEvidence,
+        smInstagramScore: scorecard.smInstagramScore,
+        smInstagramUrl: scorecard.smInstagramUrl,
+        smInstagramEvidence: scorecard.smInstagramEvidence,
+        smYoutubeScore: scorecard.smYoutubeScore,
+        smYoutubeUrl: scorecard.smYoutubeUrl,
+        smYoutubeEvidence: scorecard.smYoutubeEvidence,
+        smTiktokScore: scorecard.smTiktokScore,
+        smTiktokUrl: scorecard.smTiktokUrl,
+        smTiktokEvidence: scorecard.smTiktokEvidence,
+        smOverallScore: scorecard.smOverallScore,
+        smGap1Title: scorecard.smGap1Title,
+        smGap1Evidence: scorecard.smGap1Evidence,
+        smGap1Fix: scorecard.smGap1Fix,
+        smGap2Title: scorecard.smGap2Title,
+        smGap2Evidence: scorecard.smGap2Evidence,
+        smGap2Fix: scorecard.smGap2Fix,
+        smGap3Title: scorecard.smGap3Title,
+        smGap3Evidence: scorecard.smGap3Evidence,
+        smGap3Fix: scorecard.smGap3Fix,
         status: scorecard.status as 'not_started' | 'in_progress' | 'completed' | 'delivered',
       }
     }
@@ -75,6 +98,7 @@ export function ScorecardTeaser({
     (formData.ldReviewVolumeVsMarket || 0)
 
   const overall = jobLeakTotal + localTotal
+  const socialScore = socialTotal(formData)
 
   function handleSave() {
     startTransition(async () => {
@@ -82,6 +106,7 @@ export function ScorecardTeaser({
         ...formData,
         prospectId,
         overallScore: overall,
+        smOverallScore: socialScore,
       })
       setIsEditing(false)
       router.refresh()
@@ -117,7 +142,7 @@ export function ScorecardTeaser({
           <h3 className="font-semibold">Job Leak Scorecard</h3>
         </div>
         <p className="text-sm text-muted-foreground">
-          No scorecard yet. Click "Start scorecard" to fill the 7 Job Leak + 5 Local Dominance dimensions.
+          No scorecard yet. Click "Start scorecard" to fill Job Leak, Local Dominance, and social profiles.
         </p>
         <button
           type="button"
@@ -139,7 +164,7 @@ export function ScorecardTeaser({
           <div>
             <h3 className="font-semibold">Job Leak Scorecard</h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              7 Job Leak + 5 Local Dominance dimensions
+              7 Job Leak + 5 Local Dominance + social profiles
             </p>
           </div>
         </div>
@@ -186,6 +211,16 @@ export function ScorecardTeaser({
             <div
               className="h-full bg-blue-500"
               style={{ width: `${(localTotal / 30) * 100}%` }}
+            />
+          </div>
+          <div className="flex items-center justify-between text-sm">
+            <span>Social profiles</span>
+            <span className="tabular-nums font-medium">{socialScore} / {SOCIAL_OVERALL_MAX}</span>
+          </div>
+          <div className="h-2 bg-muted rounded-full overflow-hidden">
+            <div
+              className="h-full bg-muted-foreground"
+              style={{ width: `${(socialScore / SOCIAL_OVERALL_MAX) * 100}%` }}
             />
           </div>
         </div>
@@ -302,6 +337,92 @@ export function ScorecardTeaser({
                 ))}
               </div>
             </div>
+
+            {/* Social profiles */}
+            <div>
+              <h4 className="font-medium mb-1">Social profiles (4 checks, max {SOCIAL_OVERALL_MAX})</h4>
+              <p className="text-xs text-muted-foreground mb-3">
+                Companion rating — not part of /100. Maps / GBP stays under Local Dominance.
+              </p>
+              <div className="space-y-4">
+                {SOCIAL_PROFILES.map((profile) => (
+                  <div key={profile.id} className="space-y-1.5">
+                    <div className="flex items-baseline gap-2">
+                      <label className="text-sm font-medium">{profile.label}</label>
+                      <input
+                        type="number"
+                        min="0"
+                        max={profile.max}
+                        value={formData[profile.scoreKey] || 0}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            [profile.scoreKey]: parseInt(e.target.value) || 0,
+                          })
+                        }
+                        className="w-16 rounded-md border border-input bg-background px-2 py-1 text-sm tabular-nums"
+                      />
+                      <span className="text-xs text-muted-foreground">/ {profile.max}</span>
+                    </div>
+                    <input
+                      type="url"
+                      value={formData[profile.urlKey] || ''}
+                      onChange={(e) => setFormData({ ...formData, [profile.urlKey]: e.target.value })}
+                      placeholder={`${profile.label} URL`}
+                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    />
+                    <textarea
+                      value={formData[profile.evidenceKey] || ''}
+                      onChange={(e) => setFormData({ ...formData, [profile.evidenceKey]: e.target.value })}
+                      placeholder="What a homeowner finds — last post, booking door, missing page…"
+                      rows={2}
+                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm resize-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Named social gaps */}
+            <div>
+              <h4 className="font-medium mb-1">Three social gaps</h4>
+              <p className="text-xs text-muted-foreground mb-3">
+                Named gaps the owner can act on. If blank, the share page uses the three weakest profiles.
+              </p>
+              <div className="space-y-4">
+                {([1, 2, 3] as const).map((n) => {
+                  const titleKey = `smGap${n}Title` as const
+                  const evidenceKey = `smGap${n}Evidence` as const
+                  const fixKey = `smGap${n}Fix` as const
+                  return (
+                    <div key={n} className="space-y-1.5">
+                      <label className="text-sm font-medium">Gap {n}</label>
+                      <input
+                        type="text"
+                        value={formData[titleKey] || ''}
+                        onChange={(e) => setFormData({ ...formData, [titleKey]: e.target.value })}
+                        placeholder="Facebook page has no estimate door"
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      />
+                      <textarea
+                        value={formData[evidenceKey] || ''}
+                        onChange={(e) => setFormData({ ...formData, [evidenceKey]: e.target.value })}
+                        placeholder="Evidence…"
+                        rows={2}
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm resize-none"
+                      />
+                      <textarea
+                        value={formData[fixKey] || ''}
+                        onChange={(e) => setFormData({ ...formData, [fixKey]: e.target.value })}
+                        placeholder="What to fix first…"
+                        rows={2}
+                        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm resize-none"
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Edit Actions */}
@@ -389,6 +510,40 @@ export function ScorecardTeaser({
                   <span className="w-10 text-right tabular-nums">{dim.score}/{dim.max}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="space-y-2 pt-2">
+              <div className="text-xs font-medium text-muted-foreground mb-2">
+                Social profiles (not part of /100)
+              </div>
+              {SOCIAL_PROFILES.map((profile) => {
+                const score = formData[profile.scoreKey] || 0
+                return (
+                  <div key={profile.id} className="flex items-center gap-2 text-xs">
+                    <span className="w-40 text-muted-foreground truncate">{profile.label}</span>
+                    <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-muted-foreground"
+                        style={{ width: `${(score / profile.max) * 100}%` }}
+                      />
+                    </div>
+                    <span className="w-10 text-right tabular-nums">{score}/{profile.max}</span>
+                  </div>
+                )
+              })}
+              {socialGaps(formData).length > 0 && (
+                <div className="pt-2 space-y-1.5">
+                  <div className="text-xs font-medium text-muted-foreground">Gaps to improve</div>
+                  {socialGaps(formData).map((gap) => (
+                    <div key={gap.n} className="text-xs">
+                      <span className="font-medium">{gap.n} · {gap.title}</span>
+                      {gap.evidence && (
+                        <p className="text-muted-foreground mt-0.5">{gap.evidence}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 

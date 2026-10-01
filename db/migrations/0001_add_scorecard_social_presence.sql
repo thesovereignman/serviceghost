@@ -1,0 +1,22 @@
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_facebook_score" integer;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_facebook_url" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_facebook_evidence" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_instagram_score" integer;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_instagram_url" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_instagram_evidence" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_youtube_score" integer;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_youtube_url" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_youtube_evidence" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_tiktok_score" integer;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_tiktok_url" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_tiktok_evidence" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_overall_score" integer;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_1_title" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_1_evidence" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_1_fix" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_2_title" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_2_evidence" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_2_fix" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_3_title" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_3_evidence" text;--> statement-breakpoint
+ALTER TABLE "prospect_scorecards" ADD COLUMN "sm_gap_3_fix" text;

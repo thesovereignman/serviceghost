@@ -100,6 +100,32 @@ export const prospectScorecards = pgTable('prospect_scorecards', {
   ldReviewVolumeVsMarket: integer('ld_review_volume_vs_market'), // 0-6
   ldReviewEvidence: text('ld_review_evidence'),
 
+  // Social presence (companion rating, not part of overall 0-100).
+  // Four home-service profiles, 0-5 each, plus three named gaps to improve.
+  // Maps/GBP stays on Local Dominance — do not double-count it here.
+  smFacebookScore: integer('sm_facebook_score'), // 0-5
+  smFacebookUrl: text('sm_facebook_url'),
+  smFacebookEvidence: text('sm_facebook_evidence'),
+  smInstagramScore: integer('sm_instagram_score'), // 0-5
+  smInstagramUrl: text('sm_instagram_url'),
+  smInstagramEvidence: text('sm_instagram_evidence'),
+  smYoutubeScore: integer('sm_youtube_score'), // 0-5
+  smYoutubeUrl: text('sm_youtube_url'),
+  smYoutubeEvidence: text('sm_youtube_evidence'),
+  smTiktokScore: integer('sm_tiktok_score'), // 0-5
+  smTiktokUrl: text('sm_tiktok_url'),
+  smTiktokEvidence: text('sm_tiktok_evidence'),
+  smOverallScore: integer('sm_overall_score'), // 0-20 (sum of four profile scores)
+  smGap1Title: text('sm_gap_1_title'),
+  smGap1Evidence: text('sm_gap_1_evidence'),
+  smGap1Fix: text('sm_gap_1_fix'),
+  smGap2Title: text('sm_gap_2_title'),
+  smGap2Evidence: text('sm_gap_2_evidence'),
+  smGap2Fix: text('sm_gap_2_fix'),
+  smGap3Title: text('sm_gap_3_title'),
+  smGap3Evidence: text('sm_gap_3_evidence'),
+  smGap3Fix: text('sm_gap_3_fix'),
+
   // Scorecard lifecycle
   // 'not_started' | 'in_progress' | 'completed' | 'delivered'
   status: text('status').notNull().default('not_started'),

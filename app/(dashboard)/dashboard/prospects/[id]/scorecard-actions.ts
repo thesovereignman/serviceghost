@@ -5,6 +5,7 @@ import { prospectScorecards, prospects } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
+import { socialTotal } from '@/lib/scorecard/social'
 
 const scorecardSchema = z.object({
   prospectId: z.string().uuid(),
@@ -39,6 +40,29 @@ const scorecardSchema = z.object({
   ldReviewVolumeVsMarket: z.number().int().min(0).max(6).optional().nullable(),
   ldReviewEvidence: z.string().optional().nullable(),
 
+  smFacebookScore: z.number().int().min(0).max(5).optional().nullable(),
+  smFacebookUrl: z.string().optional().nullable(),
+  smFacebookEvidence: z.string().optional().nullable(),
+  smInstagramScore: z.number().int().min(0).max(5).optional().nullable(),
+  smInstagramUrl: z.string().optional().nullable(),
+  smInstagramEvidence: z.string().optional().nullable(),
+  smYoutubeScore: z.number().int().min(0).max(5).optional().nullable(),
+  smYoutubeUrl: z.string().optional().nullable(),
+  smYoutubeEvidence: z.string().optional().nullable(),
+  smTiktokScore: z.number().int().min(0).max(5).optional().nullable(),
+  smTiktokUrl: z.string().optional().nullable(),
+  smTiktokEvidence: z.string().optional().nullable(),
+  smOverallScore: z.number().int().min(0).max(20).optional().nullable(),
+  smGap1Title: z.string().optional().nullable(),
+  smGap1Evidence: z.string().optional().nullable(),
+  smGap1Fix: z.string().optional().nullable(),
+  smGap2Title: z.string().optional().nullable(),
+  smGap2Evidence: z.string().optional().nullable(),
+  smGap2Fix: z.string().optional().nullable(),
+  smGap3Title: z.string().optional().nullable(),
+  smGap3Evidence: z.string().optional().nullable(),
+  smGap3Fix: z.string().optional().nullable(),
+
   status: z.enum(['not_started', 'in_progress', 'completed', 'delivered']).optional(),
 })
 
@@ -50,7 +74,10 @@ export async function upsertScorecard(input: ScorecardInput) {
     return { ok: false, error: 'Invalid input', issues: parsed.error.issues }
   }
 
-  const data = parsed.data
+  const data = {
+    ...parsed.data,
+    smOverallScore: socialTotal(parsed.data),
+  }
 
   // Check if prospect exists and is gold/silver
   const [prospect] = await db
