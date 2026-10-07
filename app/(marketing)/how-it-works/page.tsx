@@ -15,7 +15,7 @@ import {
 export const metadata = pageMetadata({
   title: 'How it works',
   description:
-    'Score the leak, pick the path, go live in 72 business hours, then cover phones — Job Capture for roofing, HVAC, plumbing, and electrical.',
+    'Score the leak, pick the path, go live in 72 business hours, then cover phones — Job Capture for high-ticket trades and home services.',
   path: '/how-it-works',
 })
 

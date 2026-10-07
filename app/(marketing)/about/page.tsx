@@ -69,7 +69,7 @@ export default function AboutPage() {
             .
           </p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
-            Serving roofing, HVAC, plumbing, and electrical owners across the US who lose jobs
+            Serving owners of high-ticket trades and home services across the US who lose jobs
             to missed calls and weak mobile capture.
           </p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0, maxWidth: '56ch' }}>

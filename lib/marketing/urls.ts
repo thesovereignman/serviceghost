@@ -18,19 +18,23 @@ export const STRIPE_ASSESSMENT_URL =
   'https://buy.stripe.com/5kQ9AUg2O624aKq1wE33W01'
 
 /**
- * Public support/call number. Set NEXT_PUBLIC_SUPPORT_PHONE to e.g. "+15551234567".
- * Empty by default: call CTAs render only when a number is configured, so we
- * never ship a fake or placeholder number.
+ * Public business line. Env override wins; default is the founder's
+ * published business number so call CTAs work without extra config.
  */
-export const SUPPORT_PHONE_RAW = process.env.NEXT_PUBLIC_SUPPORT_PHONE || ''
+export const SUPPORT_PHONE_RAW = process.env.NEXT_PUBLIC_SUPPORT_PHONE || '+17744467821'
 
 /** tel: href derived from SUPPORT_PHONE_RAW (digits + leading + only). */
 export const SUPPORT_PHONE_HREF = SUPPORT_PHONE_RAW
   ? `tel:${SUPPORT_PHONE_RAW.replace(/[^+\d]/g, '')}`
   : ''
 
-/** Human-readable display form of the support number. */
-export const SUPPORT_PHONE_DISPLAY = SUPPORT_PHONE_RAW
+/** Human-readable display form, e.g. (774) 446-7821. Falls back to raw. */
+export const SUPPORT_PHONE_DISPLAY = formatPhoneDisplay(SUPPORT_PHONE_RAW)
+
+function formatPhoneDisplay(raw: string): string {
+  const m = raw.replace(/\D/g, '').match(/^1(\d{3})(\d{3})(\d{4})$/)
+  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : raw
+}
 
 /** Calendar embed src. GHL and Cal.com both tolerate the embed query flag. */
 export function launchCallEmbedUrl(base = LAUNCH_CALL_URL): string {
