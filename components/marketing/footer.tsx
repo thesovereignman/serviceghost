@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { GhostMark } from './ghost-mark'
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 
 const FOOTER_LINKS = [
   { href: '/how-it-works', label: 'How it works' },
@@ -9,6 +10,7 @@ const FOOTER_LINKS = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/assessment', label: 'Scorecard' },
   { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
 ] as const
@@ -39,7 +41,14 @@ export function FooterLanding() {
           </Link>
         ))}
       </nav>
-      <span>Service Ghost</span>
+      <span style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
+        <span>Service Ghost</span>
+        {SUPPORT_PHONE_HREF && (
+          <a href={SUPPORT_PHONE_HREF} style={{ color: 'inherit', opacity: 0.85 }}>
+            Call {SUPPORT_PHONE_DISPLAY}
+          </a>
+        )}
+      </span>
     </footer>
   )
 }

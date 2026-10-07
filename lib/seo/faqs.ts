@@ -21,6 +21,11 @@ export const PRICING_FAQS = [
     answer:
       'Yes. Ghost Agent is $997 setup then $497 per month, cancel any month. Job Capture Launch and Website Launch are one-off installs.',
   },
+  {
+    question: 'Do you fix our Google Business Profile?',
+    answer:
+      'Yes. Job Capture includes GBP cleanup — categories, services, photos, and review path — so the calls your listing already earns stop leaking to competitors.',
+  },
 ] as const
 
 export const ASSESSMENT_FAQS = [
