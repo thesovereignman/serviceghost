@@ -152,7 +152,10 @@ export default function PreviewPage() {
             }}
           >
             Roofing · HVAC · Plumbing · Electrical ·{' '}
-            <Link href="/for" style={{ color: 'var(--sg-ink)', textDecoration: 'underline' }}>
+            <Link
+              href="/for"
+              style={{ color: 'var(--sg-ink)', textDecoration: 'underline', whiteSpace: 'nowrap' }}
+            >
               + 19 more trades
             </Link>
           </p>

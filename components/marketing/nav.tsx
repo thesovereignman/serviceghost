@@ -10,10 +10,19 @@ export function NavLanding() {
         <GhostMark size={22} />
         <span className="sg-wordmark">Service Ghost</span>
       </Link>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div className="sg-header-ctas" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         {SUPPORT_PHONE_HREF && (
-          <a href={SUPPORT_PHONE_HREF} className="sg-btn sg-btn-ghost sg-btn-nav">
-            Call {SUPPORT_PHONE_DISPLAY}
+          <a
+            href={SUPPORT_PHONE_HREF}
+            className="sg-btn sg-btn-ghost sg-btn-nav"
+            aria-label={`Call ${SUPPORT_PHONE_DISPLAY}`}
+          >
+            <span className="sg-call-full" aria-hidden="true">
+              Call {SUPPORT_PHONE_DISPLAY}
+            </span>
+            <span className="sg-call-short" aria-hidden="true">
+              Call
+            </span>
           </a>
         )}
         <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">

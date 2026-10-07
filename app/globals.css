@@ -335,6 +335,46 @@
   font-size: 12px;
 }
 
+/* Call-button label swap: full number on desktop, short "Call" on small screens */
+.marketing .sg-call-short {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .marketing .sg-header {
+    padding: 12px 14px;
+  }
+  .marketing .sg-btn-nav {
+    min-height: 42px;
+    padding: 0 14px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .marketing .sg-call-full {
+    display: none;
+  }
+  .marketing .sg-call-short {
+    display: inline;
+  }
+  .marketing .sg-wordmark {
+    font-size: 17px;
+  }
+  .marketing .sg-header-ctas {
+    gap: 8px;
+  }
+  /* Hero scan form: full-width submit for easy tapping */
+  .marketing .sg-scan-submit {
+    width: 100%;
+  }
+}
+
+/* Very narrow screens: icon-only lockup so both CTAs fit */
+@media (max-width: 420px) {
+  .marketing .sg-header .sg-wordmark {
+    display: none;
+  }
+}
+
 .marketing a:focus-visible,
 .marketing button:focus-visible,
 .marketing input:focus-visible,
