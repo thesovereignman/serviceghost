@@ -4,6 +4,7 @@ import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -206,6 +207,11 @@ export default function HomePage() {
                   'You own the account',
                   "Your account, your customer data. Setup + support + accountability — not software seats you can't leave.",
                   'Yours',
+                ],
+                [
+                  'Google Business Profile, fixed',
+                  'Categories, services, photos, and review path cleaned up — so the calls your listing already earns stop leaking to the competitor next door.',
+                  'Fixed',
                 ],
               ] as const
             ).map(([title, body, tag], i, arr) => (
@@ -474,6 +480,14 @@ export default function HomePage() {
               Get Job Leak Scorecard
             </a>
           </div>
+          {SUPPORT_PHONE_HREF && (
+            <p style={{ margin: '18px 0 0', fontSize: 14, color: 'var(--sg-muted)' }}>
+              Prefer to talk?{' '}
+              <a href={SUPPORT_PHONE_HREF} style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>
+                Call {SUPPORT_PHONE_DISPLAY}
+              </a>
+            </p>
+          )}
           <p
             style={{
               margin: '22px 0 0',

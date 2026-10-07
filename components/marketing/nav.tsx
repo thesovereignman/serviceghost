@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { GhostMark } from './ghost-mark'
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 
-/** Landing header — mark + wordmark + madder Book CTA only (Aug Landing Page). */
+/** Landing header — mark + wordmark + call (when configured) + madder Book CTA. */
 export function NavLanding() {
   return (
     <header className="sg-header sg-header-sticky">
@@ -9,9 +10,16 @@ export function NavLanding() {
         <GhostMark size={22} />
         <span className="sg-wordmark">Service Ghost</span>
       </Link>
-      <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">
-        Book Launch Call
-      </Link>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        {SUPPORT_PHONE_HREF && (
+          <a href={SUPPORT_PHONE_HREF} className="sg-btn sg-btn-ghost sg-btn-nav">
+            Call {SUPPORT_PHONE_DISPLAY}
+          </a>
+        )}
+        <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">
+          Book Launch Call
+        </Link>
+      </div>
     </header>
   )
 }

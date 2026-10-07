@@ -25,6 +25,7 @@ const INCLUDED = [
   'Mobile-first forms → CRM · calendar-ready',
   'Missed-call / after-hours path',
   'Estimate follow-up that books',
+  'Google Business Profile cleanup',
   'Month 1 Ghost Agent included',
 ] as const
 
