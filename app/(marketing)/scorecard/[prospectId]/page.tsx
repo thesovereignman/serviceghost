@@ -134,22 +134,82 @@ export default async function ScorecardSharePage({
 
   // Job Leak rooms (Phone & website)
   const jobLeakRooms = [
-    { label: 'Speed & first impression', score: scorecard.jlSpeedFirstImpression || 0, max: 10 },
-    { label: 'Phone / tap-to-call', score: scorecard.jlPhoneTapToCall || 0, max: 10 },
-    { label: 'Booking / form capture', score: scorecard.jlBookingFormCapture || 0, max: 10 },
-    { label: 'After-hours / missed', score: scorecard.jlAfterHoursMissed || 0, max: 10 },
-    { label: 'Offer & CTA', score: scorecard.jlOfferCta || 0, max: 10 },
-    { label: 'On-site trust', score: scorecard.jlOnSiteTrust || 0, max: 10 },
-    { label: 'Follow-up / tracking', score: scorecard.jlFollowUpTracking || 0, max: 10 },
+    { 
+      label: 'Speed & first impression', 
+      score: scorecard.jlSpeedFirstImpression || 0, 
+      max: 10,
+      explanation: 'How fast your website loads and how clear it is what you do when someone lands on your page. Slow sites or confusing pages make people hit the back button before they even call you.'
+    },
+    { 
+      label: 'Phone / tap-to-call', 
+      score: scorecard.jlPhoneTapToCall || 0, 
+      max: 10,
+      explanation: 'How easy it is for someone on a phone to call you with one tap. If your number is hard to find or not clickable on mobile, you lose jobs to shops where calling is instant.'
+    },
+    { 
+      label: 'Booking / form capture', 
+      score: scorecard.jlBookingFormCapture || 0, 
+      max: 10,
+      explanation: 'How well your site captures contact info from people who want service but aren\'t ready to call yet. No form or a broken form means those leads go to your competitor instead.'
+    },
+    { 
+      label: 'After-hours / missed', 
+      score: scorecard.jlAfterHoursMissed || 0, 
+      max: 10,
+      explanation: 'What happens when someone calls outside business hours or you miss a call. No voicemail, no text-back, no way to book online means that urgent job goes to the shop that answers 24/7.'
+    },
+    { 
+      label: 'Offer & CTA', 
+      score: scorecard.jlOfferCta || 0, 
+      max: 10,
+      explanation: 'Call to Action: the button or message that tells people what to do next. A weak or missing offer means visitors leave without booking, even when they need your service right now.'
+    },
+    { 
+      label: 'On-site trust', 
+      score: scorecard.jlOnSiteTrust || 0, 
+      max: 10,
+      explanation: 'Whether your website shows you\'re licensed, insured, reviewed, and real. People won\'t hand over their credit card or let you into their home if your site looks sketchy or empty.'
+    },
+    { 
+      label: 'Follow-up / tracking', 
+      score: scorecard.jlFollowUpTracking || 0, 
+      max: 10,
+      explanation: 'How well you track and follow up with leads that don\'t book on the first call. No system means you forget half your leads, and they book with whoever calls them back first.'
+    },
   ]
 
   // Local Dominance rooms (Being found nearby)
   const localRooms = [
-    { label: 'Maps / GBP', score: scorecard.ldMapsGbp || 0, max: 6 },
-    { label: 'Local pack / keywords', score: scorecard.ldLocalPackKeywords || 0, max: 6 },
-    { label: 'NAP consistency', score: scorecard.ldNapConsistency || 0, max: 6 },
-    { label: 'Service & geo pages', score: scorecard.ldServiceGeoPages || 0, max: 6 },
-    { label: 'Review volume', score: scorecard.ldReviewVolumeVsMarket || 0, max: 6 },
+    { 
+      label: 'Maps / Google Business Profile', 
+      score: scorecard.ldMapsGbp || 0, 
+      max: 6,
+      explanation: 'Your Google Business Profile is the listing that shows up on Google Maps and in the map pack when people search for services near them. If it\'s missing, wrong, or not verified, you don\'t show up when neighbors are looking for help.'
+    },
+    { 
+      label: 'Local pack / keywords', 
+      score: scorecard.ldLocalPackKeywords || 0, 
+      max: 6,
+      explanation: 'The local pack is the top 3 businesses Google shows on a map for searches like "roofer near me." If you\'re not in it for the words people actually search, those jobs go to the shops that are.'
+    },
+    { 
+      label: 'Name, Address, Phone consistency', 
+      score: scorecard.ldNapConsistency || 0, 
+      max: 6,
+      explanation: 'Your Name, Address, and Phone need to match exactly everywhere online: your website, Google, Yelp, Facebook, every directory. Mismatches confuse Google, so it won\'t show your business when people nearby are searching for what you do.'
+    },
+    { 
+      label: 'Service & geo pages', 
+      score: scorecard.ldServiceGeoPages || 0, 
+      max: 6,
+      explanation: 'Pages on your site for each service and each area you cover, like "roof repair in [your town]." Without them, Google doesn\'t know you serve that area or do that work, so you don\'t show up in search.'
+    },
+    { 
+      label: 'Review volume', 
+      score: scorecard.ldReviewVolumeVsMarket || 0, 
+      max: 6,
+      explanation: 'How many Google reviews you have compared to competitors in your market. More recent reviews mean you rank higher in search and more people trust you enough to call.'
+    },
   ]
 
   return (
@@ -251,21 +311,45 @@ export default async function ScorecardSharePage({
 
           {hasTimerData && (
             <div className="timers" role="group" aria-label="Leak timers">
-              <div className="timer">
-                <span className="t-name">{scorecard.timer1Name}</span>
-                <span className="t-num">{scorecard.timer1Num}</span>
-                <span className="t-hint">{scorecard.timer1Hint}</span>
-              </div>
-              <div className="timer">
-                <span className="t-name">{scorecard.timer2Name}</span>
-                <span className="t-num">{scorecard.timer2Num}</span>
-                <span className="t-hint">{scorecard.timer2Hint}</span>
-              </div>
-              <div className="timer">
-                <span className="t-name">{scorecard.timer3Name}</span>
-                <span className="t-num">{scorecard.timer3Num}</span>
-                <span className="t-hint">{scorecard.timer3Hint}</span>
-              </div>
+              <details className="timer">
+                <summary>
+                  <span className="t-name">{scorecard.timer1Name}</span>
+                  <span className="t-num">{scorecard.timer1Num}</span>
+                  <span className="t-hint">{scorecard.timer1Hint}</span>
+                  <span className="t-chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div className="t-explain">
+                  {scorecard.timer1Name === 'Maps' && 'Your Google Business Profile listing. When it\'s not set up or verified, you don\'t show up when people nearby search for your services on Google or Maps.'}
+                  {scorecard.timer1Name === 'Phone' && 'How easy it is to call you from your website or listing. If your number isn\'t clickable on mobile or hard to find, people call the next shop instead.'}
+                  {scorecard.timer1Name === 'Hours' && 'What happens when someone needs service outside business hours. No after-hours option means emergency jobs go to competitors who answer 24/7.'}
+                </div>
+              </details>
+              <details className="timer">
+                <summary>
+                  <span className="t-name">{scorecard.timer2Name}</span>
+                  <span className="t-num">{scorecard.timer2Num}</span>
+                  <span className="t-hint">{scorecard.timer2Hint}</span>
+                  <span className="t-chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div className="t-explain">
+                  {scorecard.timer2Name === 'Maps' && 'Your Google Business Profile listing. When it\'s not set up or verified, you don\'t show up when people nearby search for your services on Google or Maps.'}
+                  {scorecard.timer2Name === 'Phone' && 'How easy it is to call you from your website or listing. If your number isn\'t clickable on mobile or hard to find, people call the next shop instead.'}
+                  {scorecard.timer2Name === 'Hours' && 'What happens when someone needs service outside business hours. No after-hours option means emergency jobs go to competitors who answer 24/7.'}
+                </div>
+              </details>
+              <details className="timer">
+                <summary>
+                  <span className="t-name">{scorecard.timer3Name}</span>
+                  <span className="t-num">{scorecard.timer3Num}</span>
+                  <span className="t-hint">{scorecard.timer3Hint}</span>
+                  <span className="t-chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div className="t-explain">
+                  {scorecard.timer3Name === 'Maps' && 'Your Google Business Profile listing. When it\'s not set up or verified, you don\'t show up when people nearby search for your services on Google or Maps.'}
+                  {scorecard.timer3Name === 'Phone' && 'How easy it is to call you from your website or listing. If your number isn\'t clickable on mobile or hard to find, people call the next shop instead.'}
+                  {scorecard.timer3Name === 'Hours' && 'What happens when someone needs service outside business hours. No after-hours option means emergency jobs go to competitors who answer 24/7.'}
+                </div>
+              </details>
             </div>
           )}
 
@@ -277,13 +361,17 @@ export default async function ScorecardSharePage({
             </div>
             <div className="nodes">
               {jobLeakRooms.map((room, idx) => (
-                <div key={idx} className="node" role="img" aria-label={`${room.label} ${room.score} of ${room.max}, open`}>
-                  <span className="mark" aria-hidden="true"></span>
-                  <div className="meta">
-                    <span className="n-label">{room.label}</span>
-                    <span className="n-score">{room.score} / {room.max}</span>
-                  </div>
-                </div>
+                <details key={idx} className="node">
+                  <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
+                    <span className="mark" aria-hidden="true"></span>
+                    <div className="meta">
+                      <span className="n-label">{room.label}</span>
+                      <span className="n-score">{room.score} / {room.max}</span>
+                    </div>
+                    <span className="n-chevron" aria-hidden="true">▼</span>
+                  </summary>
+                  <div className="n-explain">{room.explanation}</div>
+                </details>
               ))}
             </div>
           </div>
@@ -296,13 +384,17 @@ export default async function ScorecardSharePage({
             </div>
             <div className="nodes">
               {localRooms.map((room, idx) => (
-                <div key={idx} className="node" role="img" aria-label={`${room.label} ${room.score} of ${room.max}, open`}>
-                  <span className="mark" aria-hidden="true"></span>
-                  <div className="meta">
-                    <span className="n-label">{room.label}</span>
-                    <span className="n-score">{room.score} / {room.max}</span>
-                  </div>
-                </div>
+                <details key={idx} className="node">
+                  <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
+                    <span className="mark" aria-hidden="true"></span>
+                    <div className="meta">
+                      <span className="n-label">{room.label}</span>
+                      <span className="n-score">{room.score} / {room.max}</span>
+                    </div>
+                    <span className="n-chevron" aria-hidden="true">▼</span>
+                  </summary>
+                  <div className="n-explain">{room.explanation}</div>
+                </details>
               ))}
             </div>
           </div>
@@ -568,14 +660,22 @@ const CSS = `
   margin-bottom: 22px;
 }
 .timer {
-  padding: 12px 6px 14px;
   border-right: var(--hair);
   display: flex;
   flex-direction: column;
-  gap: 2px;
   text-align: center;
 }
 .timer:last-child { border-right: 0; }
+.timer summary {
+  padding: 12px 6px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+.timer summary::-webkit-details-marker { display: none; }
 .timer .t-name {
   font-family: var(--mono);
   font-size: 10px;
@@ -604,6 +704,26 @@ const CSS = `
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 2px;
+}
+.timer .t-chevron {
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 4px;
+  transition: transform 0.2s ease;
+}
+.timer[open] .t-chevron {
+  transform: rotate(180deg);
+}
+.timer .t-explain {
+  padding: 0 12px 14px;
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  text-align: left;
+  border-top: var(--hair);
+  padding-top: 12px;
+  margin-top: 4px;
 }
 
 .cluster {
@@ -642,13 +762,19 @@ const CSS = `
   gap: 5px;
 }
 .node {
+  border: 1.5px solid var(--madder);
+  background: var(--paper);
+}
+.node summary {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 12px 12px;
-  border: 1.5px solid var(--madder);
-  background: var(--paper);
+  list-style: none;
+  cursor: pointer;
+  position: relative;
 }
+.node summary::-webkit-details-marker { display: none; }
 .node .mark {
   width: 8px;
   height: 8px;
@@ -677,6 +803,26 @@ const CSS = `
   letter-spacing: 0.04em;
   color: var(--muted);
   flex-shrink: 0;
+}
+.node .n-chevron {
+  font-size: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  margin-left: auto;
+}
+.node[open] .n-chevron {
+  transform: rotate(180deg);
+}
+.node .n-explain {
+  padding: 0 12px 14px 30px;
+  font-family: var(--ui);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  border-top: var(--hair);
+  padding-top: 12px;
+  margin: 0 12px;
 }
 
 /* ——— Sticky Book CTA ——— */
@@ -802,7 +948,7 @@ const CSS = `
   .timers {
     grid-template-columns: repeat(3, 1fr);
   }
-  .timer {
+  .timer summary {
     padding: 28px 24px 30px;
     background: var(--raised);
     gap: 6px;
@@ -815,6 +961,16 @@ const CSS = `
   }
   .timer .t-hint {
     margin-top: 4px;
+  }
+  .timer .t-chevron {
+    font-size: 10px;
+    margin-top: 6px;
+  }
+  .timer .t-explain {
+    padding: 0 24px 24px;
+    font-size: 13px;
+    padding-top: 16px;
+    margin-top: 8px;
   }
   .cluster {
     margin-bottom: 40px;
@@ -832,13 +988,22 @@ const CSS = `
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .node {
+  .node summary {
     gap: 14px;
     padding: 16px 18px;
     min-height: 52px;
   }
   .node .meta {
     gap: 16px;
+  }
+  .node .n-chevron {
+    font-size: 11px;
+  }
+  .node .n-explain {
+    padding: 0 18px 18px 46px;
+    font-size: 14px;
+    padding-top: 14px;
+    margin: 0 18px;
   }
   .sticky-book {
     position: relative;
