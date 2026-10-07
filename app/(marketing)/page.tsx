@@ -4,18 +4,90 @@ import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
+import { LeadLoop } from '@/components/marketing/lead-loop'
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
-  FLAGSHIP_OFFERS,
+  faqPageSchema,
   graphSchema,
   organizationSchema,
   serviceSchema,
   websiteSchema,
 } from '@/lib/seo/jsonld'
 
-/** Keep hero LCP on brand + headline — load the scan form after first paint. */
+export const metadata = pageMetadata({
+  title: 'Ghost System for high-ticket trades',
+  description:
+    'The done-for-you AI marketing system for high-ticket trades: lead-capture website, voice agent, and Google Business Profile management. Live in 72 hours.',
+  path: '/',
+})
+
+const HOME_OFFERS = [
+  {
+    name: 'Ghost System',
+    description:
+      'Capture site + voice agent + GBP cleanup. Live in 72 business hours or we work free until it is. 50% deposit reserves one of four weekly install slots. Deposits are non-refundable.',
+    price: '4997',
+    url: '/book',
+  },
+  {
+    name: 'Ghost Managed',
+    description:
+      'Voice agent + GBP management + ongoing leak monitoring. Monthly leak report. Cancel any month.',
+    price: '497',
+    url: '/book',
+  },
+  {
+    name: 'Job Leak Scorecard',
+    description:
+      'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
+    price: '0',
+    url: '/#scan',
+  },
+]
+
+const HOME_FAQS = [
+  {
+    question: 'AI chatbots suck.',
+    answer:
+      "This isn't a widget toy. Missed-call text-back, after-hours coverage, and estimate follow-up that books into your calendar — wired to the same CRM as the site. Voice stack is chosen for the niche, not forced one-size.",
+  },
+  {
+    question: "I've been burned by agencies.",
+    answer:
+      "We're not a 90-day rebrand. Ghost System is a 72-hour install of your website, voice agent, and GBP cleanup — then managed monthly. Written timeline: live in 72 business hours or we work free until it is.",
+  },
+  {
+    question: "Isn't this another platform I'd have to manage?",
+    answer:
+      "That's exactly what this replaces. Ghost System isn't software you run — it's a done-for-you system we run. You own the accounts and the data; we do the work, you get the jobs.",
+  },
+  {
+    question: 'Too expensive.',
+    answer:
+      'One recovered job ticket often covers the install. Then Ghost Managed keeps the system running for less than a part-time hire.',
+  },
+  {
+    question: 'I already have a guy / agency.',
+    answer:
+      'Keep them for brand if you want. We fix the leak: calls answered, site converting, GBP working — while your crew stays on the tools.',
+  },
+]
+
+const homeJsonLd = graphSchema(
+  organizationSchema(),
+  websiteSchema(),
+  serviceSchema({
+    name: 'Ghost System',
+    description:
+      'Missed calls become booked jobs. Done-for-you AI marketing system for high-ticket trades and home services: lead-capture website you own, voice agent on the phones, and managed Google Business Profile — across the US.',
+    url: '/',
+    offers: HOME_OFFERS,
+  }),
+  faqPageSchema(HOME_FAQS)
+)
+
 const HeroScanForm = dynamic(
   () =>
     import('@/components/marketing/hero-scan-form').then((m) => m.HeroScanForm),
@@ -40,26 +112,27 @@ const HeroScanForm = dynamic(
   }
 )
 
-export const metadata = pageMetadata({
-  title: 'Job Capture for money trades',
-  description:
-    'Missed calls become booked jobs. Live lead-capture site in 72 business hours for high-ticket trades and home services.',
-  path: '/',
-})
+const eyebrow = {
+  fontFamily: 'var(--sg-font-mono)',
+  fontSize: 12,
+  letterSpacing: '0.12em',
+  textTransform: 'uppercase',
+  color: 'var(--sg-muted)',
+  marginBottom: 20,
+} as const
 
-const BOOK = '/book'
+const h2 = {
+  fontSize: 'clamp(27px, 3.4vw, 38px)',
+  lineHeight: 1.08,
+  letterSpacing: '-0.015em',
+  margin: '0 0 18px',
+} as const
 
-const homeJsonLd = graphSchema(
-  organizationSchema(),
-  websiteSchema(),
-  serviceSchema({
-    name: 'Job Capture for money trades',
-    description:
-      'Missed calls become booked jobs. Live lead-capture website you own plus Ghost phone coverage for high-ticket trades and home services — across the US.',
-    url: '/',
-    offers: FLAGSHIP_OFFERS,
-  })
-)
+const sectionPad = {
+  paddingTop: 72,
+  paddingBottom: 72,
+  borderBottom: '1.5px solid var(--sg-ink)',
+} as const
 
 export default function HomePage() {
   return (
@@ -81,7 +154,7 @@ export default function HomePage() {
             <GhostMark size={28} />
           </div>
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-            Job capture for money trades · Across the US
+            The AI marketing system for high-ticket home services · Across the US
           </div>
           <h1
             style={{
@@ -100,12 +173,13 @@ export default function HomePage() {
               fontSize: 17,
               lineHeight: 1.6,
               color: 'var(--sg-muted)',
-              maxWidth: '48ch',
+              maxWidth: '52ch',
               margin: '0 auto 34px',
             }}
           >
-            A lead-capture website plus a Ghost on the phones — so owners of high-ticket trades
-            and home services stay on the tools.
+            A lead-capture website, a voice agent on the phones, and a fixed Google Business
+            Profile — one system, so owners of high-ticket trades and home services stay on
+            the tools.
           </p>
           <div className="sg-panel" style={{ padding: 24, textAlign: 'left', maxWidth: 760, margin: '0 auto' }}>
             <HeroScanForm />
@@ -121,38 +195,32 @@ export default function HomePage() {
             }}
           >
             Roofing · HVAC · Plumbing · Electrical ·{' '}
-            <Link href="/for" style={{ color: 'var(--sg-ink)', textDecoration: 'underline' }}>
+            <Link
+              href="/for"
+              style={{ color: 'var(--sg-ink)', textDecoration: 'underline', whiteSpace: 'nowrap' }}
+            >
               + 19 more trades
             </Link>
           </p>
         </section>
 
-        {/* The leak */}
-        <section className="sg-pad" style={{ paddingTop: 72, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
-          <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20, letterSpacing: '0.12em' }}>
-            The leak
-          </div>
-          <h2
-            style={{
-              fontSize: 'clamp(27px, 3.4vw, 38px)',
-              lineHeight: 1.08,
-              letterSpacing: '-0.015em',
-              margin: '0 0 18px',
-              maxWidth: '24ch',
-            }}
-          >
-            Jobs die on the phone and on a site that never converts.
-          </h2>
+        {/* The leak — expanded */}
+        <section className="sg-pad" style={sectionPad}>
+          <div style={eyebrow}>The leak</div>
+          <h2 style={{ ...h2, maxWidth: '24ch' }}>Jobs die across five leaks, not one.</h2>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 34px' }}>
-            You&apos;re on a roof, in an attic, or under a sink when the money call comes in. Voicemail fills
-            up. The website still looks like 2018. Estimates sit cold in the inbox.
+            You&apos;re on a roof, in an attic, or under a sink when the money call comes in.
+            Voicemail fills up. The website still looks like 2018. Your Google listing sends
+            callers to the competitor next door. Estimates sit cold. Nobody asks for the review.
           </p>
           <div style={{ maxWidth: 640 }}>
             {[
               'Missed and after-hours calls.',
               'Dead or mobile-broken capture site.',
+              'Invisible Google Business Profile.',
               'Estimates that never get a follow-up.',
-            ].map((t, i) => (
+              'Reviews nobody asks for.',
+            ].map((t, i, arr) => (
               <div
                 key={t}
                 style={{
@@ -161,7 +229,7 @@ export default function HomePage() {
                   gap: 16,
                   padding: '14px 0',
                   borderTop: '1px solid var(--sg-rule)',
-                  borderBottom: i === 2 ? '1px solid var(--sg-rule)' : undefined,
+                  borderBottom: i === arr.length - 1 ? '1px solid var(--sg-rule)' : undefined,
                 }}
               >
                 <span
@@ -180,12 +248,22 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* The system */}
+        <section className="sg-pad" style={sectionPad}>
+          <div style={eyebrow}>The system</div>
+          <h2 style={{ ...h2, maxWidth: '26ch' }}>One leak. One fix. Ghost System.</h2>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 34px' }}>
+            Not three products. Not software you have to run. One done-for-you system — website,
+            voice agent, and GBP management working as a single loop — installed in 72 business
+            hours, then kept fixed every month.
+          </p>
+          <LeadLoop />
+        </section>
+
         {/* The mechanism */}
-        <section className="sg-pad" style={{ paddingTop: 72, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
-          <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-            The mechanism
-          </div>
-          <h2 style={{ fontSize: 'clamp(27px, 3.4vw, 38px)', margin: '0 0 30px' }}>Job Capture Launch.</h2>
+        <section className="sg-pad" style={sectionPad}>
+          <div style={eyebrow}>The mechanism</div>
+          <h2 style={{ ...h2 }}>What gets installed.</h2>
           <div className="sg-panel" style={{ maxWidth: 760 }}>
             <div
               style={{
@@ -197,7 +275,7 @@ export default function HomePage() {
                 padding: '13px 22px',
                 borderBottom: '1px solid var(--sg-rule)',
                 fontFamily: 'var(--sg-font-mono)',
-                fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+                fontSize: 12,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 color: 'var(--sg-muted)',
@@ -209,24 +287,24 @@ export default function HomePage() {
             {(
               [
                 [
-                  'Live capture site',
-                  'Built for your business — mobile-first, forms to CRM, calendar-ready — within 72 business hours.',
+                  'Capture site',
+                  'SEO/AEO-optimized, mobile-first lead-capture website you own — forms to CRM, calendar-ready — live within 72 business hours.',
                   'Live',
                 ],
                 [
-                  'Ghost on the phones',
-                  'Missed calls, after-hours, and estimate follow-up route to a booking agent — best-fit voice stack per niche, not a one-size chatbot toy.',
+                  'Voice agent',
+                  'Missed calls, after-hours, and estimate follow-up route to a booking agent. The phones are covered, day and night.',
                   'Covered',
+                ],
+                [
+                  'GBP management',
+                  'Categories, services, photos, and review path cleaned up and maintained — the listing stops leaking calls.',
+                  'Fixed',
                 ],
                 [
                   'You own the account',
                   "Your account, your customer data. Setup + support + accountability — not software seats you can't leave.",
                   'Yours',
-                ],
-                [
-                  'Google Business Profile, fixed',
-                  'Categories, services, photos, and review path cleaned up — so the calls your listing already earns stop leaking to the competitor next door.',
-                  'Fixed',
                 ],
               ] as const
             ).map(([title, body, tag], i, arr) => (
@@ -248,7 +326,7 @@ export default function HomePage() {
                 <span
                   style={{
                     fontFamily: 'var(--sg-font-mono)',
-                    fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+                    fontSize: 12,
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
                     color: 'var(--sg-muted)',
@@ -264,87 +342,40 @@ export default function HomePage() {
           <div
             style={{
               fontFamily: 'var(--sg-font-mono)',
-              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
+              fontSize: 12,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
               color: 'var(--sg-muted)',
               marginTop: 16,
+              maxWidth: 760,
             }}
           >
             Site live ≤72 business hours of intake + access — or we work free until it is.
+            Then Ghost Managed keeps every leak fixed, monthly.
           </div>
         </section>
 
-        {/* Outcomes */}
-        <section className="sg-pad" style={{ paddingTop: 72, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
-          <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-            The outcomes · when true
-          </div>
-          <h2 style={{ fontSize: 'clamp(27px, 3.4vw, 38px)', margin: '0 0 30px' }}>What recovery looks like.</h2>
-          <div className="sg-seam-grid sg-outcomes">
-            {(
-              [
-                ['Hours to live', '≤72', 'Business hours'],
-                ['Installs / week', '4', 'Real capacity'],
-                ['Deposit to start', '50%', 'Balance on live'],
-                ['Grand Slam', '$4,997', 'Job Capture'],
-              ] as const
-            ).map(([a, b, c]) => (
-              <div key={a} className="sg-seam-cell">
-                <div
-                  style={{
-                    fontFamily: 'var(--sg-font-mono)',
-                    fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    color: 'var(--sg-muted)',
-                  }}
-                >
-                  {a}
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--sg-font-mono)',
-                    fontVariantNumeric: 'tabular-nums',
-                    fontSize: 30,
-                    lineHeight: 1,
-                    margin: '10px 0 6px',
-                  }}
-                >
-                  {b}
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--sg-font-mono)',
-                    fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: 'var(--sg-muted)',
-                  }}
-                >
-                  {c}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div
-            className="sg-split-2"
-            style={{ gap: 16, marginTop: 16 }}
-          >
-            <SamplePath />
-            <SampleWho />
-          </div>
-          <div
-            style={{
-              fontFamily: 'var(--sg-font-mono)',
-              fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: 'var(--sg-muted)',
-              marginTop: 16,
-            }}
-          >
-            Process targets — not invented customer metrics. Real proof ships when installs earn it.
+        {/* Install journal */}
+        <section className="sg-pad" style={sectionPad}>
+          <div style={eyebrow}>Proof · install journal</div>
+          <h2 style={{ ...h2, maxWidth: '26ch' }}>Watch it get built.</h2>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
+            No invented metrics. No stock-photo testimonials. When the first install ships, the
+            entry lands here — trade, market, and what got fixed, logged as it happens.
+          </p>
+          <div className="sg-panel" style={{ maxWidth: 760, padding: '20px 22px' }}>
+            <p
+              style={{
+                margin: 0,
+                fontFamily: 'var(--sg-font-mono)',
+                fontSize: 12,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: 'var(--sg-muted)',
+              }}
+            >
+              The journal opens with the first live install.
+            </p>
           </div>
         </section>
 
@@ -352,24 +383,15 @@ export default function HomePage() {
         <section
           id="scan"
           className="sg-pad"
-          style={{
-            paddingTop: 72,
-            paddingBottom: 72,
-            borderBottom: '1.5px solid var(--sg-ink)',
-            scrollMarginTop: 84,
-          }}
+          style={{ ...sectionPad, scrollMarginTop: 84 }}
         >
           <div style={{ maxWidth: 760 }}>
-            <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-              Free Job Leak Scorecard
-            </div>
-            <h2 style={{ fontSize: 'clamp(27px, 3.4vw, 38px)', margin: '0 0 18px' }}>
-              See what to fix first.
-            </h2>
+            <div style={eyebrow}>Free Job Leak Scorecard</div>
+            <h2 style={h2}>See what to fix first.</h2>
             <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
-              The ghost reads your site and sends a short, real teardown — mobile capture gaps, missed-call
-              paths, form friction, estimate follow-up holes — and the three highest-leverage fixes. A person
-              reads it before it goes. Back within a day.
+              The ghost reads your site and sends a short, real teardown — mobile capture gaps,
+              missed-call paths, GBP holes, form friction, estimate follow-up gaps — and the three
+              highest-leverage fixes. A person reads it before it goes. Back within a day.
             </p>
             <div className="sg-panel" style={{ padding: 26 }}>
               <AssessmentForm surface="landing" />
@@ -378,12 +400,10 @@ export default function HomePage() {
         </section>
 
         {/* Objections */}
-        <section className="sg-pad" style={{ paddingTop: 72, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <section className="sg-pad" style={sectionPad}>
           <div style={{ maxWidth: 760 }}>
-            <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-              Honest answers
-            </div>
-            <h2 style={{ fontSize: 'clamp(27px, 3.4vw, 38px)', margin: '0 0 30px' }}>Asked, answered.</h2>
+            <div style={eyebrow}>Honest answers</div>
+            <h2 style={{ ...h2, marginBottom: 30 }}>Asked, answered.</h2>
             {(
               [
                 [
@@ -392,15 +412,19 @@ export default function HomePage() {
                 ],
                 [
                   '“I\'ve been burned by agencies.”',
-                  "We're not a 90-day rebrand. Job Capture is a 72-hour lead-capture setup for your business plus a booking agent path. Written timeline: live in 72 business hours or we work free until it is.",
+                  "We're not a 90-day rebrand. Ghost System is a 72-hour install of your website, voice agent, and GBP cleanup — then managed monthly. Written timeline: live in 72 business hours or we work free until it is.",
+                ],
+                [
+                  '“Isn\'t this another platform I\'d have to manage?”',
+                  "That's exactly what this replaces. Ghost System isn't software you run — it's a done-for-you system we run. You own the accounts and the data; we do the work, you get the jobs.",
                 ],
                 [
                   '“Too expensive.”',
-                  'Job Capture Launch is often covered by one recovered job ticket. Website Launch at $1,997 is the low-regret site-only path. Ghost Agent is month to month after setup.',
+                  'One recovered job ticket often covers the install. Then Ghost Managed keeps the system running for less than a part-time hire.',
                 ],
                 [
                   '“I already have a guy / agency.”',
-                  'Keep them for brand if you want. We fix the leak: mobile capture + phones covered so jobs stop dying while crews are on tools.',
+                  'Keep them for brand if you want. We fix the leak: calls answered, site converting, GBP working — while your crew stays on the tools.',
                 ],
               ] as const
             ).map(([q, a], i, arr) => (
@@ -421,6 +445,53 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Offer */}
+        <section className="sg-pad" style={sectionPad}>
+          <div style={eyebrow}>The offer</div>
+          <h2 style={{ ...h2, maxWidth: '26ch' }}>One system. Two ways to buy it.</h2>
+          <div style={{ display: 'grid', gap: 16, maxWidth: 760, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+            <div className="sg-panel" style={{ padding: 26 }}>
+              <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>Flagship install</div>
+              <div style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>Ghost System</div>
+              <div
+                style={{
+                  fontFamily: 'var(--sg-font-mono)',
+                  fontVariantNumeric: 'tabular-nums',
+                  fontSize: 30,
+                  margin: '0 0 12px',
+                }}
+              >
+                $4,997
+              </div>
+              <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px' }}>
+                Capture site + voice agent + GBP cleanup. Live in 72 business hours or we work
+                free until it is. 50% deposit reserves one of four weekly install slots.
+              </p>
+              <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
+                Deposits are non-refundable — your slot is reserved and work starts immediately.
+              </p>
+            </div>
+            <div className="sg-panel" style={{ padding: 26 }}>
+              <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>Managed monthly</div>
+              <div style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>Ghost Managed</div>
+              <div
+                style={{
+                  fontFamily: 'var(--sg-font-mono)',
+                  fontVariantNumeric: 'tabular-nums',
+                  fontSize: 30,
+                  margin: '0 0 12px',
+                }}
+              >
+                $497<span style={{ fontSize: 16 }}>/mo</span>
+              </div>
+              <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
+                Voice agent + GBP management + ongoing leak monitoring. The system stays fixed;
+                you get a monthly leak report. Cancel any month.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Close */}
         <section
           className="sg-pad"
@@ -431,9 +502,7 @@ export default function HomePage() {
             textAlign: 'center',
           }}
         >
-          <div className="sg-eyebrow" style={{ color: 'var(--sg-muted)', marginBottom: 20 }}>
-            What happens next
-          </div>
+          <div style={{ ...eyebrow, textAlign: 'center' }}>What happens next</div>
           <h2
             style={{
               fontSize: 'clamp(32px, 4.6vw, 52px)',
@@ -442,16 +511,16 @@ export default function HomePage() {
               margin: '0 0 34px',
             }}
           >
-            Book the Launch Call.
+            Get the Ghost System.
           </h2>
           <div style={{ maxWidth: 560, margin: '0 auto 34px', textAlign: 'left' }}>
             {(
               [
                 'Free Job Leak Scorecard — or skip straight to a Launch Call.',
-                '15–20 min Launch Call → pick Job Capture, Website Launch, or Ghost Agent.',
-                '50% deposit → site live in ≤72 business hours. Four installs a week, max.',
+                '15–20 min Launch Call → Ghost System install or Ghost Managed.',
+                '50% deposit → live in ≤72 business hours. Four installs a week, max.',
               ] as const
-            ).map((t, i) => (
+            ).map((t, i, arr) => (
               <div
                 key={t}
                 style={{
@@ -460,7 +529,7 @@ export default function HomePage() {
                   gap: 16,
                   padding: '14px 0',
                   borderTop: '1px solid var(--sg-rule)',
-                  borderBottom: i === 2 ? '1px solid var(--sg-rule)' : undefined,
+                  borderBottom: i === arr.length - 1 ? '1px solid var(--sg-rule)' : undefined,
                 }}
               >
                 <span
@@ -479,7 +548,6 @@ export default function HomePage() {
             ))}
           </div>
           <div
-            id="book"
             style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -488,7 +556,7 @@ export default function HomePage() {
               scrollMarginTop: 84,
             }}
           >
-            <Link href={BOOK} className="sg-btn sg-btn-primary" style={{ padding: '16px 26px' }}>
+            <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '16px 26px' }}>
               Book Launch Call
             </Link>
             <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
@@ -496,161 +564,16 @@ export default function HomePage() {
             </a>
           </div>
           {SUPPORT_PHONE_HREF && (
-            <p style={{ margin: '18px 0 0', fontSize: 14, color: 'var(--sg-muted)' }}>
+            <p style={{ margin: '18px 0 0', fontSize: 14, color: 'var(--sg-muted)', textAlign: 'center' }}>
               Prefer to talk?{' '}
               <a href={SUPPORT_PHONE_HREF} style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>
                 Call {SUPPORT_PHONE_DISPLAY}
               </a>
             </p>
           )}
-          <p
-            style={{
-              margin: '22px 0 0',
-              fontSize: 14,
-              color: 'var(--sg-muted)',
-              textAlign: 'center',
-            }}
-          >
-            <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>
-              How it works
-            </Link>
-            {' · '}
-            <Link href="/job-capture" style={{ color: 'var(--sg-ink)' }}>
-              Job Capture Launch
-            </Link>
-            {' · '}
-            <Link href="/pricing" style={{ color: 'var(--sg-ink)' }}>
-              Pricing
-            </Link>
-          </p>
         </section>
       </main>
       <FooterLanding />
     </div>
-  )
-}
-
-function SamplePath() {
-  return (
-    <div style={{ background: 'var(--sg-raised)', border: '1.5px solid var(--sg-rule)' }}>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '12px 20px',
-          borderBottom: '1px solid var(--sg-rule)',
-          fontFamily: 'var(--sg-font-mono)',
-          fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          color: 'var(--sg-muted)',
-        }}
-      >
-        <span>Path</span>
-        <span>Sample</span>
-      </div>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 12,
-          padding: '15px 20px',
-          borderBottom: '1px solid var(--sg-rule)',
-        }}
-      >
-        <span style={{ fontSize: 14, fontWeight: 600 }}>Job Capture Launch</span>
-        <span style={{ fontSize: 13, color: 'var(--sg-muted)', flex: 1 }}>Site + Ghost · $4,997</span>
-        <StatusDot color="var(--sg-ok)" label="Running" />
-      </div>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 12,
-          padding: '15px 20px',
-        }}
-      >
-        <span style={{ fontSize: 14, fontWeight: 600 }}>Website Launch</span>
-        <span style={{ fontSize: 13, color: 'var(--sg-muted)', flex: 1 }}>Site only · $1,997</span>
-        <StatusDot color="var(--sg-warn)" label="Queued" />
-      </div>
-    </div>
-  )
-}
-
-function SampleWho() {
-  return (
-    <div style={{ background: 'var(--sg-raised)', border: '1.5px solid var(--sg-rule)' }}>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '12px 20px',
-          borderBottom: '1px solid var(--sg-rule)',
-          fontFamily: 'var(--sg-font-mono)',
-          fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          color: 'var(--sg-muted)',
-        }}
-      >
-        <span>Who it&apos;s for</span>
-        <span>Sample</span>
-      </div>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 12,
-          padding: '15px 20px',
-          borderBottom: '1px solid var(--sg-rule)',
-        }}
-      >
-        <span style={{ fontSize: 14, fontWeight: 600 }}>Roofing · HVAC · Plumbing · Electrical</span>
-        <span style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 11.5, color: 'var(--sg-muted)' }}>09:41</span>
-      </div>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 12,
-          padding: '15px 20px',
-        }}
-      >
-        <span style={{ fontSize: 14, fontWeight: 600 }}>Across the US · owner-ops</span>
-        <span style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 11.5, color: 'var(--sg-muted)' }}>08:17</span>
-      </div>
-    </div>
-  )
-}
-
-function StatusDot({ color, label }: { color: string; label: string }) {
-  return (
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 8,
-        fontFamily: 'var(--sg-font-mono)',
-        fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-        letterSpacing: '0.08em',
-        textTransform: 'uppercase',
-        color: 'var(--sg-muted)',
-        whiteSpace: 'nowrap',
-      }}
-    >
-      <span style={{ width: 7, height: 7, borderRadius: '50%', background: color }} />
-      {label}
-    </span>
   )
 }
