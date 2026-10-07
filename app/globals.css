@@ -340,6 +340,25 @@
   display: none;
 }
 
+/* Homepage hero spacing — desktop defaults */
+.marketing .sg-hero {
+  padding-top: 84px;
+}
+.marketing .sg-hero-mark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.marketing .sg-hero-eyebrow {
+  margin-bottom: 20px;
+}
+.marketing .sg-hero-h1 {
+  margin: 0 auto 20px;
+}
+.marketing .sg-hero-sub {
+  margin: 0 auto 34px;
+}
+
 @media (max-width: 680px) {
   .marketing .sg-header {
     padding: 12px 14px;
@@ -365,6 +384,23 @@
   /* Hero scan form: full-width submit for easy tapping */
   .marketing .sg-scan-submit {
     width: 100%;
+  }
+  /* Homepage hero: hook + subhead + form all above the fold */
+  .marketing .sg-hero {
+    padding-top: 32px;
+  }
+  .marketing .sg-hero-mark {
+    display: none;
+  }
+  .marketing .sg-hero-eyebrow {
+    margin-bottom: 12px;
+  }
+  .marketing .sg-hero-h1 {
+    margin: 0 auto 12px;
+  }
+  .marketing .sg-hero-sub {
+    margin: 0 auto 18px;
+    font-size: 16px;
   }
 }
 

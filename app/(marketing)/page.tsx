@@ -142,26 +142,25 @@ export default function HomePage() {
       <main id="content">
         {/* Hero */}
         <section
-          className="sg-pad"
+          className="sg-pad sg-hero"
           style={{
-            paddingTop: 84,
             paddingBottom: 'clamp(20px, 4.5vw, 76px)',
             borderBottom: '1.5px solid var(--sg-ink)',
             textAlign: 'center',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
+          <div className="sg-hero-mark">
             <GhostMark size={28} />
           </div>
-          <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
+          <div className="sg-eyebrow sg-hero-eyebrow" style={{ color: 'var(--sg-madder)' }}>
             The AI marketing system for high-ticket home services · Across the US
           </div>
           <h1
+            className="sg-hero-h1"
             style={{
               fontSize: 'clamp(38px, 5.7vw, 64px)',
               lineHeight: 1.03,
               letterSpacing: '-0.02em',
-              margin: '0 auto 20px',
               maxWidth: '20ch',
               textWrap: 'balance',
             }}
@@ -169,12 +168,12 @@ export default function HomePage() {
             Missed calls become booked jobs. Live in 72 hours.
           </h1>
           <p
+            className="sg-hero-sub"
             style={{
               fontSize: 17,
               lineHeight: 1.6,
               color: 'var(--sg-muted)',
               maxWidth: '52ch',
-              margin: '0 auto 34px',
             }}
           >
             A lead-capture website, a voice agent on the phones, and a fixed Google Business
