@@ -114,7 +114,7 @@ export function HeroScanForm() {
             </label>
           </>
         )}
-        <button type="submit" disabled={pending} className="sg-btn sg-btn-primary" style={{ padding: '16px 22px', whiteSpace: 'nowrap' }}>
+        <button type="submit" disabled={pending} className="sg-btn sg-btn-primary sg-scan-submit" style={{ padding: '16px 22px', whiteSpace: 'nowrap' }}>
           {pending ? 'Reading your site…' : 'Scan my business'}
         </button>
       </form>
