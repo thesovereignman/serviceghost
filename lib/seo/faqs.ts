@@ -60,7 +60,7 @@ export const HOW_IT_WORKS_FAQS = [
   {
     question: 'Who is this for?',
     answer:
-      'Roofing, HVAC, plumbing, and electrical owners across the US who lose jobs to missed calls and weak mobile capture — not SEO SaaS and not a growth agency retainer.',
+      'Owners of high-ticket trades and home services across the US who lose jobs to missed calls and weak mobile capture — not SEO SaaS and not a growth agency retainer.',
   },
 ] as const
 

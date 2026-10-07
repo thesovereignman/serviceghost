@@ -43,7 +43,7 @@ const HeroScanForm = dynamic(
 export const metadata = pageMetadata({
   title: 'Job Capture for money trades',
   description:
-    'Missed calls become booked jobs. Live lead-capture site in 72 business hours for roofing, HVAC, plumbing, and electrical.',
+    'Missed calls become booked jobs. Live lead-capture site in 72 business hours for high-ticket trades and home services.',
   path: '/',
 })
 
@@ -55,7 +55,7 @@ const homeJsonLd = graphSchema(
   serviceSchema({
     name: 'Job Capture for money trades',
     description:
-      'Missed calls become booked jobs. Live lead-capture website you own plus Ghost phone coverage for roofing, HVAC, plumbing, and electrical — across the US.',
+      'Missed calls become booked jobs. Live lead-capture website you own plus Ghost phone coverage for high-ticket trades and home services — across the US.',
     url: '/',
     offers: FLAGSHIP_OFFERS,
   })
@@ -104,12 +104,27 @@ export default function HomePage() {
               margin: '0 auto 34px',
             }}
           >
-            A lead-capture website plus a Ghost on the phones — so roofing, HVAC, plumbing, and
-            electrical owners stay on the tools.
+            A lead-capture website plus a Ghost on the phones — so owners of high-ticket trades
+            and home services stay on the tools.
           </p>
           <div className="sg-panel" style={{ padding: 24, textAlign: 'left', maxWidth: 760, margin: '0 auto' }}>
             <HeroScanForm />
           </div>
+          <p
+            style={{
+              margin: '20px auto 0',
+              fontFamily: 'var(--sg-font-mono)',
+              fontSize: 12,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              color: 'var(--sg-muted)',
+            }}
+          >
+            Roofing · HVAC · Plumbing · Electrical ·{' '}
+            <Link href="/for" style={{ color: 'var(--sg-ink)', textDecoration: 'underline' }}>
+              + 19 more trades
+            </Link>
+          </p>
         </section>
 
         {/* The leak */}

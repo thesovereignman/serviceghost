@@ -16,7 +16,7 @@ import {
 export const metadata = pageMetadata({
   title: 'Job Capture Launch',
   description:
-    'Job Capture Launch $4,997 — live lead-capture website you own plus Ghost on the phones in 72 business hours for roofing, HVAC, plumbing, and electrical.',
+    'Job Capture Launch $4,997 — live lead-capture website you own plus Ghost on the phones in 72 business hours for high-ticket trades and home services.',
   path: '/job-capture',
 })
 
@@ -38,7 +38,7 @@ const jsonLd = graphSchema(
   serviceSchema({
     name: 'Job Capture Launch',
     description:
-      'Live lead-capture website you own plus Ghost phone coverage and month 1 — for roofing, HVAC, plumbing, and electrical.',
+      'Live lead-capture website you own plus Ghost phone coverage and month 1 — for high-ticket trades and home services.',
     url: '/job-capture',
     offers: [
       {
@@ -107,8 +107,8 @@ export default function JobCapturePage() {
         <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
           <h2 style={{ fontSize: 28, lineHeight: 1.12, margin: '0 0 20px' }}>Who it&apos;s for</h2>
           <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px' }}>
-            Roofing, HVAC, plumbing, and electrical — across the US — when the leak is a weak capture
-            site <em>and</em> uncovered phones.
+            High-ticket trades and home services — roofing, HVAC, plumbing, electrical, and 19 more —
+            across the US — when the leak is a weak capture site <em>and</em> uncovered phones.
           </p>
           <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
             Not an SEO agency, not a seat-fee SaaS, not a chatbot widget. You own the account and data; we install capture and

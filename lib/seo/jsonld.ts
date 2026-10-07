@@ -127,7 +127,7 @@ export function personSchema() {
     jobTitle: 'Founder',
     worksFor: { '@id': `${SITE_URL}/#organization` },
     description:
-      'Founder of Service Ghost. Builds job-capture installs for roofing, HVAC, plumbing, and electrical — across the US.',
+      'Founder of Service Ghost. Builds job-capture installs for high-ticket trades and home services — across the US.',
     sameAs: [
       'https://jasonrashidnia.com',
       'https://www.linkedin.com/in/jasonrashidnia',
