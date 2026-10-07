@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { aptProspect, aptScorecard } from '@/lib/seed/scorecard-advanced-prop-tech'
@@ -19,6 +20,11 @@ function ringArc(score: number, max: number, radius: number) {
 }
 
 export default function AdvancedPropTechScorecardPage() {
+  // Preview-only: return 404 in production
+  if (process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV === 'production') {
+    notFound()
+  }
+
   const prospect = aptProspect
   const scorecard = aptScorecard
 
