@@ -480,6 +480,9 @@ const CSS = `
   position: relative;
   display: grid;
   place-items: center;
+  background: none;
+  border: none;
+  box-shadow: none;
 }
 .ring svg {
   display: block;
@@ -537,6 +540,9 @@ const CSS = `
   width: 190px;
   height: 190px;
   margin-bottom: 28px;
+  background: none;
+  border: none;
+  box-shadow: none;
 }
 .hero-wrap .num { font-size: 72px; }
 .hero-wrap .denom { font-size: 15px; margin-top: 4px; }
@@ -548,6 +554,9 @@ const CSS = `
   align-items: flex-start;
   justify-content: center;
   margin-bottom: 28px;
+  background: none;
+  border: none;
+  box-shadow: none;
 }
 .sat-block {
   display: flex;
@@ -555,6 +564,9 @@ const CSS = `
   align-items: center;
   gap: 10px;
   width: 110px;
+  background: none;
+  border: none;
+  box-shadow: none;
 }
 .sat-block .ring {
   width: 88px;
