@@ -1,17 +1,18 @@
 import { notFound } from 'next/navigation'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
-import { aptProspect, aptScorecard } from '@/lib/seed/scorecard-advanced-prop-tech'
+import { runAdvancedPropTechScorecard } from '@/lib/scorecard/pipeline-real'
 
 export const metadata = pageMetadata({
-  title: 'Job Leak Scorecard — Advanced Prop Tech',
-  description: 'Real measured scorecard for Advanced Prop Tech, LLC',
+  title: 'Digital Presence Scorecard — Advanced Prop Tech',
+  description: 'Complete measured analysis: AI visibility, Google Business Profile, competitors, reviews, and more',
   path: '/scorecard/advanced-prop-tech',
   noIndex: true,
 })
 
 // Compute ring arc parameters (12 o'clock start, clockwise)
-function ringArc(score: number, max: number, radius: number) {
+function ringArc(score: number | null, max: number, radius: number) {
+  if (score === null) return { dasharray: '0 999' }
   const circumference = 2 * Math.PI * radius
   const progress = score / max
   const arcLength = circumference * progress
@@ -19,138 +20,61 @@ function ringArc(score: number, max: number, radius: number) {
   return { dasharray: `${arcLength.toFixed(3)} ${gapLength.toFixed(3)}` }
 }
 
-export default function AdvancedPropTechScorecardPage() {
+export default async function AdvancedPropTechUltimateScorecard() {
   // Preview-only: return 404 in production
   if (process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV === 'production') {
     notFound()
   }
 
-  const prospect = aptProspect
-  const scorecard = aptScorecard
+  // Run the real pipeline
+  const result = await runAdvancedPropTechScorecard()
+  const { findings, scores } = result
 
-  // Calculate scores from scorecard fields
-  const overallScore = scorecard.overallScore || 0
+  // Extract competitor data
+  const competitors = findings.competitors.slice(0, 3)
+
+  // AI visibility competitors
+  const aiCompetitors = findings.aiVisibility.value.mentions
+    .filter(m => m.mentioned && m.competitors)
+    .flatMap(m => m.competitors || [])
+    .slice(0, 5)
+
+  // Directory status
+  const directories = findings.citations.value
+  const hasDirectories = directories.found.length > 0
+
+  // Total score
+  const overallScore = scores.total
   const overallMax = 100
-
-  // Phone & website: sum of 7 Job Leak dimensions (max 70)
-  const phoneWebScore = (
-    (scorecard.jlSpeedFirstImpression || 0) +
-    (scorecard.jlPhoneTapToCall || 0) +
-    (scorecard.jlBookingFormCapture || 0) +
-    (scorecard.jlAfterHoursMissed || 0) +
-    (scorecard.jlOfferCta || 0) +
-    (scorecard.jlOnSiteTrust || 0) +
-    (scorecard.jlFollowUpTracking || 0)
-  )
-  const phoneWebMax = 70
-
-  // Being found nearby: sum of 5 Local Dominance dimensions (max 30)
-  const localScore = (
-    (scorecard.ldMapsGbp || 0) +
-    (scorecard.ldLocalPackKeywords || 0) +
-    (scorecard.ldNapConsistency || 0) +
-    (scorecard.ldServiceGeoPages || 0) +
-    (scorecard.ldReviewVolumeVsMarket || 0)
-  )
-  const localMax = 30
-
-  // Check if scorecard is closed (all rings at max)
   const isClosed = overallScore === overallMax
 
   // Compute ring arcs
   const heroArc = ringArc(overallScore, overallMax, 134)
-  const phoneWebArc = ringArc(phoneWebScore, phoneWebMax, 60)
-  const localArc = ringArc(localScore, localMax, 60)
 
-  // Verdict - use primaryLeak or default
-  const verdict = scorecard.primaryLeak || 'Jobs are getting away from this shop.'
-
-  // Timer chips - read from DB, hide row if any field is missing
-  const hasTimerData = !!(
-    scorecard.timer1Name && scorecard.timer1Num && scorecard.timer1Hint &&
-    scorecard.timer2Name && scorecard.timer2Num && scorecard.timer2Hint &&
-    scorecard.timer3Name && scorecard.timer3Num && scorecard.timer3Hint
-  )
-
-  // Job Leak rooms (Phone & website)
-  const jobLeakRooms = [
-    { 
-      label: 'Speed & first impression', 
-      score: scorecard.jlSpeedFirstImpression || 0, 
-      max: 10,
-      explanation: 'How fast your website loads and how clear it is what you do when someone lands on your page. Slow sites or confusing pages make people hit the back button before they even call you.'
-    },
-    { 
-      label: 'Phone / tap-to-call', 
-      score: scorecard.jlPhoneTapToCall || 0, 
-      max: 10,
-      explanation: 'How easy it is for someone on a phone to call you with one tap. If your number is hard to find or not clickable on mobile, you lose jobs to shops where calling is instant.'
-    },
-    { 
-      label: 'Booking / form capture', 
-      score: scorecard.jlBookingFormCapture || 0, 
-      max: 10,
-      explanation: 'How well your site captures contact info from people who want service but aren\'t ready to call yet. No form or a broken form means those leads go to your competitor instead.'
-    },
-    { 
-      label: 'After-hours / missed', 
-      score: scorecard.jlAfterHoursMissed || 0, 
-      max: 10,
-      explanation: 'What happens when someone calls outside business hours or you miss a call. No voicemail, no text-back, no way to book online means that urgent job goes to the shop that answers 24/7.'
-    },
-    { 
-      label: 'Offer & CTA', 
-      score: scorecard.jlOfferCta || 0, 
-      max: 10,
-      explanation: 'Call to Action: the button or message that tells people what to do next. A weak or missing offer means visitors leave without booking, even when they need your service right now.'
-    },
-    { 
-      label: 'On-site trust', 
-      score: scorecard.jlOnSiteTrust || 0, 
-      max: 10,
-      explanation: 'Whether your website shows you\'re licensed, insured, reviewed, and real. People won\'t hand over their credit card or let you into their home if your site looks sketchy or empty.'
-    },
-    { 
-      label: 'Follow-up / tracking', 
-      score: scorecard.jlFollowUpTracking || 0, 
-      max: 10,
-      explanation: 'How well you track and follow up with leads that don\'t book on the first call. No system means you forget half your leads, and they book with whoever calls them back first.'
-    },
+  // Category scores for satellite rings
+  const categoryScores = [
+    { label: 'AI Visibility', score: scores.aiVisibility, max: 18, key: 'aiVisibility' },
+    { label: 'Job Capture', score: scores.jobCapture, max: 25, key: 'jobCapture' },
+    { label: 'Google Business Profile', score: scores.googleBusinessProfile, max: 12, key: 'googleBusinessProfile' },
+    { label: 'Website Quality', score: scores.websiteQuality, max: 13, key: 'websiteQuality' },
+    { label: 'Reviews', score: scores.reviews, max: 10, key: 'reviews' },
+    { label: 'Local Visibility', score: scores.localVisibility, max: 11, key: 'localVisibility' },
+    { label: 'Online Footprint', score: scores.onlineFootprint, max: 7, key: 'onlineFootprint' },
+    { label: 'Marketing', score: scores.marketingSignals, max: 4, key: 'marketingSignals' },
   ]
 
-  // Local Dominance rooms (Being found nearby)
-  const localRooms = [
-    { 
-      label: 'Maps / Google Business Profile', 
-      score: scorecard.ldMapsGbp || 0, 
-      max: 6,
-      explanation: 'Your Google Business Profile is the listing that shows up on Google Maps and in the map pack when people search for services near them. If it\'s missing, wrong, or not verified, you don\'t show up when neighbors are looking for help.'
-    },
-    { 
-      label: 'Local pack / keywords', 
-      score: scorecard.ldLocalPackKeywords || 0, 
-      max: 6,
-      explanation: 'The local pack is the top 3 businesses Google shows on a map for searches like "roofer near me." If you\'re not in it for the words people actually search, those jobs go to the shops that are.'
-    },
-    { 
-      label: 'Name, Address, Phone consistency', 
-      score: scorecard.ldNapConsistency || 0, 
-      max: 6,
-      explanation: 'Your Name, Address, and Phone need to match exactly everywhere online: your website, Google, Yelp, Facebook, every directory. Mismatches confuse Google, so it won\'t show your business when people nearby are searching for what you do.'
-    },
-    { 
-      label: 'Service & geo pages', 
-      score: scorecard.ldServiceGeoPages || 0, 
-      max: 6,
-      explanation: 'Pages on your site for each service and each area you cover, like "roof repair in [your town]." Without them, Google doesn\'t know you serve that area or do that work, so you don\'t show up in search.'
-    },
-    { 
-      label: 'Review volume', 
-      score: scorecard.ldReviewVolumeVsMarket || 0, 
-      max: 6,
-      explanation: 'How many Google reviews you have compared to competitors in your market. More recent reviews mean you rank higher in search and more people trust you enough to call.'
-    },
-  ]
+  // Primary leak based on worst category
+  const worstCategory = categoryScores
+    .filter(c => c.score !== null)
+    .sort((a, b) => (a.score! / a.max) - (b.score! / b.max))[0]
+  
+  const primaryLeak = worstCategory?.key === 'aiVisibility' 
+    ? "Not showing up when people ask ChatGPT or Google AI for shops like yours"
+    : worstCategory?.key === 'jobCapture'
+    ? "Website visitors leave without calling or booking"
+    : worstCategory?.key === 'googleBusinessProfile'
+    ? "Google Business Profile exists but nobody has claimed it"
+    : "Jobs are getting away from this shop"
 
   return (
     <div className="scorecard-page grain">
@@ -171,7 +95,7 @@ export default function AdvancedPropTechScorecardPage() {
           <span className="tag">Private scorecard</span>
         </header>
         
-        <p className="lede">{prospect.name || 'Your shop'}</p>
+        <p className="lede">Advanced Prop Tech, LLC</p>
 
         {/* Status section with rings */}
         <section className="block-status" aria-label="Status">
@@ -197,165 +121,210 @@ export default function AdvancedPropTechScorecardPage() {
             </div>
           </div>
 
-          {/* Satellite rings */}
-          <div className="sats">
-            <div className="sat-block">
-              <div className="ring" role="img" aria-label={`Phone and website ${phoneWebScore} out of ${phoneWebMax}`}>
-                <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
-                  <circle className="track" cx="64" cy="64" r="60" strokeWidth="8" />
-                  <circle 
-                    className={`arc ${isClosed ? 'is-closed' : ''}`}
-                    cx="64" 
-                    cy="64" 
-                    r="60" 
-                    strokeWidth="8"
-                    strokeDasharray={phoneWebArc.dasharray}
-                  />
-                </svg>
-                <div className="core">
-                  <span className="num">{phoneWebScore}</span>
-                  <span className="denom">/{phoneWebMax}</span>
-                </div>
-              </div>
-              <span className="label">Phone &amp; website</span>
-            </div>
-
-            <div className="sat-block">
-              <div className="ring" role="img" aria-label={`Being found nearby ${localScore} out of ${localMax}`}>
-                <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
-                  <circle className="track" cx="64" cy="64" r="60" strokeWidth="8" />
-                  <circle 
-                    className={`arc ${isClosed ? 'is-closed' : ''}`}
-                    cx="64" 
-                    cy="64" 
-                    r="60" 
-                    strokeWidth="8"
-                    strokeDasharray={localArc.dasharray}
-                  />
-                </svg>
-                <div className="core">
-                  <span className="num">{localScore}</span>
-                  <span className="denom">/{localMax}</span>
-                </div>
-              </div>
-              <span className="label">Being found nearby</span>
-            </div>
-          </div>
-
-          <p className="verdict">{verdict}</p>
+          <p className="verdict">{primaryLeak}</p>
         </section>
 
-        {/* Where jobs leave */}
-        <section className="block-map" aria-label="Where jobs leave">
-          <span className="sec-label">Where jobs leave</span>
+        {/* AI Visibility Hero Section */}
+        <section className="block-hero" aria-label="AI Visibility">
+          <span className="sec-label">🚨 Primary Leak</span>
+          <h2 className="hero-title">Not recommended by AI</h2>
+          <p className="hero-explain">
+            When potential customers ask ChatGPT or Google's AI for security companies in Atlanta, 
+            they're shown your competitors instead. This is where jobs leak before people even search Google.
+          </p>
 
-          {hasTimerData && (
-            <div className="timers" role="group" aria-label="Leak timers">
-              <details className="timer">
-                <summary>
-                  <span className="t-name">{scorecard.timer1Name}</span>
-                  <span className="t-num">{scorecard.timer1Num}</span>
-                  <span className="t-hint">{scorecard.timer1Hint}</span>
-                  <span className="t-chevron" aria-hidden="true">▼</span>
-                </summary>
-                <div className="t-explain">
-                  {scorecard.timer1Name === 'Maps' && 'Your Google Business Profile listing. When it\'s not set up or verified, you don\'t show up when people nearby search for your services on Google or Maps.'}
-                  {scorecard.timer1Name === 'Phone' && 'How easy it is to call you from your website or listing. If your number isn\'t clickable on mobile or hard to find, people call the next shop instead.'}
-                  {scorecard.timer1Name === 'Hours' && 'What happens when someone needs service outside business hours. No after-hours option means emergency jobs go to competitors who answer 24/7.'}
-                </div>
-              </details>
-              <details className="timer">
-                <summary>
-                  <span className="t-name">{scorecard.timer2Name}</span>
-                  <span className="t-num">{scorecard.timer2Num}</span>
-                  <span className="t-hint">{scorecard.timer2Hint}</span>
-                  <span className="t-chevron" aria-hidden="true">▼</span>
-                </summary>
-                <div className="t-explain">
-                  {scorecard.timer2Name === 'Maps' && 'Your Google Business Profile listing. When it\'s not set up or verified, you don\'t show up when people nearby search for your services on Google or Maps.'}
-                  {scorecard.timer2Name === 'Phone' && 'How easy it is to call you from your website or listing. If your number isn\'t clickable on mobile or hard to find, people call the next shop instead.'}
-                  {scorecard.timer2Name === 'Hours' && 'What happens when someone needs service outside business hours. No after-hours option means emergency jobs go to competitors who answer 24/7.'}
-                </div>
-              </details>
-              <details className="timer">
-                <summary>
-                  <span className="t-name">{scorecard.timer3Name}</span>
-                  <span className="t-num">{scorecard.timer3Num}</span>
-                  <span className="t-hint">{scorecard.timer3Hint}</span>
-                  <span className="t-chevron" aria-hidden="true">▼</span>
-                </summary>
-                <div className="t-explain">
-                  {scorecard.timer3Name === 'Maps' && 'Your Google Business Profile listing. When it\'s not set up or verified, you don\'t show up when people nearby search for your services on Google or Maps.'}
-                  {scorecard.timer3Name === 'Phone' && 'How easy it is to call you from your website or listing. If your number isn\'t clickable on mobile or hard to find, people call the next shop instead.'}
-                  {scorecard.timer3Name === 'Reviews' && 'How many Google reviews you have. More reviews mean higher rankings and more trust from people searching for your services.'}
-                </div>
-              </details>
+          {aiCompetitors.length > 0 && (
+            <div className="ai-recs">
+              <p className="ai-label">Who AI recommends instead:</p>
+              <ul className="ai-list">
+                {aiCompetitors.map((comp, idx) => (
+                  <li key={idx}>{comp}</li>
+                ))}
+              </ul>
             </div>
           )}
+        </section>
 
-          {/* Phone & website cluster */}
-          <div className="cluster">
-            <div className="cluster-head">
-              <span className="title">Phone &amp; website · {jobLeakRooms.length} rooms</span>
-              <span className="sum">{phoneWebScore} / {phoneWebMax}</span>
-            </div>
-            <div className="nodes">
-              {jobLeakRooms.map((room, idx) => (
-                <details key={idx} className="node">
-                  <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
-                    <span className="mark" aria-hidden="true"></span>
-                    <div className="meta">
-                      <span className="n-label">{room.label}</span>
-                      <span className="n-score">{room.score} / {room.max}</span>
+        {/* Competitor side-by-side */}
+        {competitors.length > 0 && (
+          <section className="block-competitors" aria-label="Your competition">
+            <span className="sec-label">Who holds the top 3 spots</span>
+            <p className="comp-explain">
+              These are the businesses that show up first when people search Google Maps for security services in your area. 
+              They're capturing the jobs you could be getting.
+            </p>
+
+            <div className="comp-grid">
+              {competitors.map((comp, idx) => (
+                <div key={idx} className="comp-card">
+                  <div className="comp-rank">#{idx + 1}</div>
+                  <h3 className="comp-name">{comp.title}</h3>
+                  <div className="comp-stats">
+                    <div className="comp-stat">
+                      <span className="stat-label">Rating</span>
+                      <span className="stat-value">{comp.rating ? `⭐ ${comp.rating}` : 'No rating'}</span>
                     </div>
-                    <span className="n-chevron" aria-hidden="true">▼</span>
-                  </summary>
-                  <div className="n-explain">{room.explanation}</div>
-                </details>
+                    <div className="comp-stat">
+                      <span className="stat-label">Reviews</span>
+                      <span className="stat-value">{comp.reviewCount || 0} reviews</span>
+                    </div>
+                    <div className="comp-stat">
+                      <span className="stat-label">New (90d)</span>
+                      <span className="stat-value">{comp.reviewVelocity90d || 0}</span>
+                    </div>
+                    <div className="comp-stat">
+                      <span className="stat-label">Reply rate</span>
+                      <span className="stat-value">{comp.ownerResponseRate ? `${Math.round(comp.ownerResponseRate * 100)}%` : '0%'}</span>
+                    </div>
+                  </div>
+                  {idx === 1 && comp.reviewCount === 1 && (
+                    <p className="comp-note">⚠️ Holding this spot with just 1 review from 2021</p>
+                  )}
+                </div>
               ))}
             </div>
-          </div>
 
-          {/* Being found nearby cluster */}
-          <div className="cluster">
-            <div className="cluster-head">
-              <span className="title">Being found nearby · {localRooms.length}</span>
-              <span className="sum">{localScore} / {localMax}</span>
+            <div className="comp-you">
+              <p className="you-label">Your stats:</p>
+              <p className="you-stats">0 reviews · 0% reply rate · Google Business Profile exists but nobody has claimed it</p>
             </div>
-            <div className="nodes">
-              {localRooms.map((room, idx) => (
-                <details key={idx} className="node">
-                  <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
-                    <span className="mark" aria-hidden="true"></span>
-                    <div className="meta">
-                      <span className="n-label">{room.label}</span>
-                      <span className="n-score">{room.score} / {room.max}</span>
+          </section>
+        )}
+
+        {/* Categories */}
+        <section className="block-categories" aria-label="Score breakdown">
+          <span className="sec-label">Where you stand</span>
+
+          {categoryScores.map((cat) => {
+            const details = scores.details[cat.key]
+            const isUnmeasured = cat.score === null
+
+            return (
+              <details key={cat.key} className="category">
+                <summary>
+                  <span className="cat-label">{cat.label}</span>
+                  <span className="cat-score">
+                    {isUnmeasured ? 'Not checked yet' : `${cat.score}/${cat.max}`}
+                  </span>
+                  <span className="cat-chevron" aria-hidden="true">▼</span>
+                </summary>
+                <div className="cat-content">
+                  <div className="cat-explain">
+                    {cat.key === 'aiVisibility' && (
+                      <p>Whether ChatGPT, Google's AI Overviews, and other AI tools recommend your business when people ask for services like yours. 
+                      This is becoming the #1 way people discover businesses — before they even open Google Maps or a traditional search.</p>
+                    )}
+                    {cat.key === 'jobCapture' && (
+                      <p>How well your website turns visitors into booked jobs. Includes tap-to-call buttons, booking forms, chat widgets, and clear offers. 
+                      If people can't easily call or book when they land on your site, they'll call the next shop instead.</p>
+                    )}
+                    {cat.key === 'googleBusinessProfile' && (
+                      <p>Your Google Business Profile (also called "GBP" or "Google My Business") is your listing on Google Maps and in Google search results. 
+                      It shows your hours, photos, reviews, and services. If it's not claimed or set up correctly, you're invisible when neighbors search for help.</p>
+                    )}
+                    {cat.key === 'websiteQuality' && (
+                      <p>How fast your site loads, whether it works on phones, and if it has basic security (HTTPS). 
+                      Slow or broken sites make people hit the back button before they even see what you do.</p>
+                    )}
+                    {cat.key === 'reviews' && (
+                      <p>How many Google reviews you have, your average star rating, how many new reviews you get each month, and whether you reply to reviewers. 
+                      More recent reviews mean higher rankings and more trust from people searching for your services.</p>
+                    )}
+                    {cat.key === 'localVisibility' && (
+                      <p>Whether you show up in the top 3 on Google Maps (the "map pack") when people nearby search for your services. 
+                      Also checks if your Name, Address, and Phone number (NAP) match everywhere online, and if you have pages for each service and area you cover.</p>
+                    )}
+                    {cat.key === 'onlineFootprint' && (
+                      <p>Your presence across online directories like Yelp, BBB, Angi, Nextdoor, Facebook, and Apple Maps. 
+                      More listings mean more ways for people to find you, and they help Google trust that you're a real business.</p>
+                    )}
+                    {cat.key === 'marketingSignals' && (
+                      <p>Technical marketing setup: email authentication (SPF, DKIM, DMARC) so your emails don't land in spam, 
+                      analytics tracking (Google Analytics, Tag Manager) to measure what's working, and whether you're running paid ads.</p>
+                    )}
+                  </div>
+
+                  {!isUnmeasured && details && (
+                    <div className="checks">
+                      {details.checks.map((check, idx) => (
+                        <div key={idx} className={`check check-${check.status}`}>
+                          <span className="check-mark" aria-hidden="true">
+                            {check.status === 'pass' && '✓'}
+                            {check.status === 'warn' && '⚠'}
+                            {check.status === 'fail' && '✗'}
+                            {check.status === 'n/a' && '—'}
+                          </span>
+                          <span className="check-name">{check.name}</span>
+                          <span className="check-score">{check.points}/{check.max}</span>
+                        </div>
+                      ))}
                     </div>
-                    <span className="n-chevron" aria-hidden="true">▼</span>
-                  </summary>
-                  <div className="n-explain">{room.explanation}</div>
-                </details>
-              ))}
+                  )}
+                </div>
+              </details>
+            )
+          })}
+        </section>
+
+        {/* Directory Citations */}
+        <section className="block-directories" aria-label="Directory listings">
+          <span className="sec-label">Online directories</span>
+          <details className="directory-details">
+            <summary>
+              <span className="dir-label">Found in {directories.found.length} of 6 major directories</span>
+              <span className="dir-chevron" aria-hidden="true">▼</span>
+            </summary>
+            <div className="dir-content">
+              <p className="dir-explain">
+                Online directories like Yelp, BBB (Better Business Bureau), Angi (formerly Angie's List), Nextdoor, Facebook, and Apple Maps 
+                are places where people look for local services. Being listed helps people find you and signals to Google that you're a real, established business.
+              </p>
+              <ul className="dir-list">
+                <li className={directories.found.includes('Yelp') ? 'dir-found' : 'dir-missing'}>
+                  <span className="dir-mark">{directories.found.includes('Yelp') ? '✓' : '✗'}</span>
+                  <span>Yelp</span>
+                </li>
+                <li className={directories.found.includes('BBB') ? 'dir-found' : 'dir-missing'}>
+                  <span className="dir-mark">{directories.found.includes('BBB') ? '✓' : '✗'}</span>
+                  <span>BBB (Better Business Bureau)</span>
+                </li>
+                <li className={directories.found.includes('Angi') ? 'dir-found' : 'dir-missing'}>
+                  <span className="dir-mark">{directories.found.includes('Angi') ? '✓' : '✗'}</span>
+                  <span>Angi</span>
+                </li>
+                <li className={directories.found.includes('Nextdoor') ? 'dir-found' : 'dir-missing'}>
+                  <span className="dir-mark">{directories.found.includes('Nextdoor') ? '✓' : '✗'}</span>
+                  <span>Nextdoor</span>
+                </li>
+                <li className={directories.found.includes('Facebook') ? 'dir-found' : 'dir-missing'}>
+                  <span className="dir-mark">{directories.found.includes('Facebook') ? '✓' : '✗'}</span>
+                  <span>Facebook</span>
+                </li>
+                <li className={directories.found.includes('Apple Maps') ? 'dir-found' : 'dir-missing'}>
+                  <span className="dir-mark">{directories.found.includes('Apple Maps') ? '✓' : '✗'}</span>
+                  <span>Apple Maps</span>
+                </li>
+              </ul>
             </div>
-          </div>
+          </details>
         </section>
       </div>
 
       {/* Sticky CTA - only show if not closed */}
       {!isClosed && (
         <div className="sticky-book" role="complementary" aria-label="Book a call">
-          <a className="cta-bar" href={LAUNCH_CALL_URL}>Fix my leaks — book a call</a>
-          <p className="quiet">We walk through your leaks · 15–20 min</p>
+          <a className="cta-bar" href={LAUNCH_CALL_URL}>Fix these leaks — book a call</a>
+          <p className="quiet">We walk through your scorecard · 15–20 min</p>
         </div>
       )}
     </div>
   )
 }
 
-// Ring scorecard CSS — cream paper with circular progress rings
+// Ultimate Scorecard CSS
 const CSS = `
-/* Service Ghost — Ring scorecard (Path A)
-   Cream paper tokens. Radius 0. Ring geometry. Madder = leak accent. */
+/* Service Ghost — Ultimate Scorecard v2
+   Cream paper tokens. Radius 0. Expandable sections. Plain English. */
 
 :root {
   --paper: #F5F0E3;
@@ -548,43 +517,6 @@ const CSS = `
 .hero-wrap .denom { font-size: 15px; margin-top: 4px; }
 .hero-wrap .eyebrow { font-size: 11px; margin-top: 10px; }
 
-.sats {
-  display: flex;
-  gap: 36px;
-  align-items: flex-start;
-  justify-content: center;
-  margin-bottom: 28px;
-  background: none;
-  border: none;
-  box-shadow: none;
-}
-.sat-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: 110px;
-  background: none;
-  border: none;
-  box-shadow: none;
-}
-.sat-block .ring {
-  width: 88px;
-  height: 88px;
-}
-.sat-block .num { font-size: 30px; }
-.sat-block .denom { font-size: 12px; margin-top: 2px; }
-.sat-block .label {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.35;
-}
-
 .verdict {
   font-family: var(--serif);
   font-weight: 400;
@@ -596,185 +528,338 @@ const CSS = `
   max-width: 18ch;
 }
 
-/* ——— Where jobs leave section ——— */
-.block-map {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 32px;
+/* ——— AI Visibility Hero ——— */
+.block-hero {
+  padding: 24px 0 28px;
+  border-bottom: var(--hair);
+  margin-bottom: 28px;
 }
-.block-map > .sec-label { margin-bottom: 14px; }
-
-.timers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
+.hero-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--madder);
+  margin-bottom: 14px;
+}
+.hero-explain {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.ai-recs {
+  background: var(--sunk);
+  padding: 16px 18px;
   border: var(--hair);
-  margin-bottom: 22px;
 }
-.timer {
-  border-right: var(--hair);
-  display: flex;
-  flex-direction: column;
-  text-align: center;
+.ai-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
 }
-.timer:last-child { border-right: 0; }
-.timer summary {
-  padding: 12px 6px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.ai-list {
   list-style: none;
-  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ai-list li {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  padding-left: 14px;
   position: relative;
 }
-.timer summary::-webkit-details-marker { display: none; }
-.timer .t-name {
+.ai-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--madder);
+}
+
+/* ——— Competitors ——— */
+.block-competitors {
+  padding: 24px 0 28px;
+  border-bottom: var(--hair);
+  margin-bottom: 28px;
+}
+.comp-explain {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.comp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.comp-card {
+  border: 1.5px solid var(--madder);
+  background: var(--raised);
+  padding: 14px 16px;
+  position: relative;
+}
+.comp-rank {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--madder);
+}
+.comp-name {
+  font-family: var(--ui);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 12px;
+  padding-right: 36px;
+}
+.comp-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+}
+.comp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.stat-label {
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--madder);
-  line-height: 1.3;
-  min-height: 2.6em;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  color: var(--muted);
 }
-.timer .t-num {
-  font-family: var(--ui);
-  font-weight: 600;
-  font-size: 32px;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  color: var(--madder);
+.stat-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
 }
-.timer .t-hint {
+.comp-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--madder);
+  font-weight: 500;
+}
+.comp-you {
+  padding: 14px 16px;
+  background: var(--sunk);
+  border: var(--hair);
+}
+.you-label {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-top: 2px;
+  margin-bottom: 8px;
 }
-.timer .t-chevron {
-  font-size: 8px;
-  color: var(--muted);
-  margin-top: 4px;
-  transition: transform 0.2s ease;
-}
-.timer[open] .t-chevron {
-  transform: rotate(180deg);
-}
-.timer .t-explain {
-  padding: 0 12px 14px;
-  font-family: var(--ui);
-  font-size: 12px;
+.you-stats {
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink);
-  text-align: left;
-  border-top: var(--hair);
-  padding-top: 12px;
-  margin-top: 4px;
 }
 
-.cluster {
+/* ——— Categories ——— */
+.block-categories {
+  padding: 24px 0 32px;
   display: flex;
   flex-direction: column;
-  margin-bottom: 18px;
+  gap: 10px;
 }
-.cluster:last-child { margin-bottom: 0; }
-.cluster-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-bottom: 8px;
-  border-bottom: var(--hair);
-  margin-bottom: 8px;
-  gap: 8px;
-}
-.cluster-head .title {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-.cluster-head .sum {
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  flex-shrink: 0;
-}
-.nodes {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.node {
-  border: 1.5px solid var(--madder);
+.category {
+  border: 1.5px solid var(--ink);
   background: var(--paper);
 }
-.node summary {
+.category summary {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 12px;
+  gap: 12px;
+  padding: 14px 16px;
   list-style: none;
   cursor: pointer;
   position: relative;
 }
-.node summary::-webkit-details-marker { display: none; }
-.node .mark {
-  width: 8px;
-  height: 8px;
-  flex-shrink: 0;
-  background: var(--madder);
-}
-.node .meta {
+.category summary::-webkit-details-marker { display: none; }
+.cat-label {
   flex: 1;
-  min-width: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-.node .n-label {
   font-family: var(--ui);
   font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
   color: var(--ink);
-  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
-.node .n-score {
+.cat-score {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--muted);
   flex-shrink: 0;
 }
-.node .n-chevron {
+.cat-chevron {
   font-size: 10px;
   color: var(--muted);
   flex-shrink: 0;
   transition: transform 0.2s ease;
-  margin-left: auto;
 }
-.node[open] .n-chevron {
+.category[open] .cat-chevron {
   transform: rotate(180deg);
 }
-.node .n-explain {
-  padding: 0 12px 14px 30px;
-  font-family: var(--ui);
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--ink);
+.cat-content {
+  padding: 0 16px 16px;
   border-top: var(--hair);
-  padding-top: 12px;
-  margin: 0 12px;
+  padding-top: 14px;
+  margin: 0 16px 0;
+}
+.cat-explain {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--raised);
+  border: var(--hair);
+}
+.check-pass { border-color: var(--signal); }
+.check-warn { border-color: var(--madder); opacity: 0.7; }
+.check-fail { border-color: var(--madder); }
+.check-n\/a { opacity: 0.4; }
+.check-mark {
+  font-size: 14px;
+  font-weight: 600;
+  width: 16px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.check-pass .check-mark { color: var(--signal); filter: brightness(0.5); }
+.check-warn .check-mark { color: var(--madder); }
+.check-fail .check-mark { color: var(--madder); }
+.check-n\/a .check-mark { color: var(--muted); }
+.check-name {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.check-score {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ——— Directories ——— */
+.block-directories {
+  padding: 24px 0 32px;
+  border-top: var(--hair);
+}
+.directory-details {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+.directory-details summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+.directory-details summary::-webkit-details-marker { display: none; }
+.dir-label {
+  flex: 1;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.dir-chevron {
+  font-size: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.directory-details[open] .dir-chevron {
+  transform: rotate(180deg);
+}
+.dir-content {
+  padding: 0 16px 16px;
+  border-top: var(--hair);
+  padding-top: 14px;
+  margin: 0 16px 0;
+}
+.dir-explain {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.dir-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dir-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--raised);
+  border: var(--hair);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.dir-found {
+  border-color: var(--signal);
+  filter: brightness(0.9);
+}
+.dir-missing {
+  border-color: var(--madder);
+  opacity: 0.6;
+}
+.dir-mark {
+  font-weight: 600;
+  width: 16px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.dir-found .dir-mark {
+  color: var(--signal);
+  filter: brightness(0.5);
+}
+.dir-missing .dir-mark {
+  color: var(--madder);
 }
 
 /* ——— Sticky Book CTA ——— */
@@ -842,8 +927,7 @@ const CSS = `
   }
   .block-status {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr auto;
     gap: 0 56px;
     align-items: start;
     padding: 48px 0 52px;
@@ -863,25 +947,6 @@ const CSS = `
   .block-status .hero-wrap .num { font-size: 100px; }
   .block-status .hero-wrap .denom { font-size: 17px; margin-top: 4px; }
   .block-status .hero-wrap .eyebrow { font-size: 11px; margin-top: 14px; }
-  .block-status .sats {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    flex-direction: column;
-    gap: 36px;
-    justify-self: start;
-    align-self: center;
-    margin-bottom: 0;
-    padding-top: 4px;
-  }
-  .sat-block {
-    width: 140px;
-    gap: 12px;
-  }
-  .sat-block .ring {
-    width: 128px;
-    height: 128px;
-  }
-  .sat-block .num { font-size: 36px; }
   .block-status .verdict {
     grid-column: 1;
     align-self: start;
@@ -891,71 +956,41 @@ const CSS = `
     letter-spacing: -0.018em;
     max-width: 34ch;
   }
-  .block-map {
-    padding-bottom: 48px;
+  .block-hero {
+    padding: 36px 0 40px;
   }
-  .block-map > .sec-label {
-    margin-bottom: 20px;
+  .hero-title {
+    font-size: 48px;
   }
-  .timers {
-    grid-template-columns: repeat(3, 1fr);
+  .hero-explain {
+    font-size: 16px;
+    max-width: 68ch;
   }
-  .timer summary {
-    padding: 28px 24px 30px;
-    background: var(--raised);
-    gap: 6px;
-  }
-  .timer .t-name {
-    font-size: 12px;
-  }
-  .timer .t-num {
-    font-size: 52px;
-  }
-  .timer .t-hint {
-    margin-top: 4px;
-  }
-  .timer .t-chevron {
-    font-size: 10px;
-    margin-top: 6px;
-  }
-  .timer .t-explain {
-    padding: 0 24px 24px;
-    font-size: 13px;
-    padding-top: 16px;
-    margin-top: 8px;
-  }
-  .cluster {
-    margin-bottom: 40px;
-  }
-  .cluster-head {
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    gap: 12px;
-  }
-  .cluster-head .title {
-    font-size: 13px;
-  }
-  .nodes {
+  .comp-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .node summary {
-    gap: 14px;
-    padding: 16px 18px;
-    min-height: 52px;
-  }
-  .node .meta {
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
-  .node .n-chevron {
-    font-size: 11px;
+  .block-categories {
+    padding: 36px 0 48px;
+    gap: 12px;
   }
-  .node .n-explain {
-    padding: 0 18px 18px 46px;
+  .category summary {
+    padding: 18px 20px;
+  }
+  .cat-content {
+    padding: 0 20px 20px;
+    padding-top: 18px;
+    margin: 0 20px 0;
+  }
+  .cat-explain {
+    font-size: 15px;
+  }
+  .check {
+    padding: 12px 14px;
+  }
+  .check-name {
     font-size: 14px;
-    padding-top: 14px;
-    margin: 0 18px;
   }
   .sticky-book {
     position: relative;
