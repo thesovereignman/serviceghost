@@ -359,20 +359,37 @@ export default async function ScorecardSharePage({
               <span className="title">Phone &amp; website · {jobLeakRooms.length} rooms</span>
               <span className="sum">{phoneWebScore} / {phoneWebMax}</span>
             </div>
-            <div className="nodes">
-              {jobLeakRooms.map((room, idx) => (
-                <details key={idx} className="node">
-                  <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
-                    <span className="mark" aria-hidden="true"></span>
-                    <div className="meta">
-                      <span className="n-label">{room.label}</span>
-                      <span className="n-score">{room.score} / {room.max}</span>
-                    </div>
-                    <span className="n-chevron" aria-hidden="true">▼</span>
-                  </summary>
-                  <div className="n-explain">{room.explanation}</div>
-                </details>
-              ))}
+            <div className="nodes-grid">
+              <div className="nodes-col">
+                {jobLeakRooms.filter((_, idx) => idx % 2 === 0).map((room, idx) => (
+                  <details key={idx * 2} className="node">
+                    <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
+                      <span className="mark" aria-hidden="true"></span>
+                      <div className="meta">
+                        <span className="n-label">{room.label}</span>
+                        <span className="n-score">{room.score} / {room.max}</span>
+                      </div>
+                      <span className="n-chevron" aria-hidden="true">▼</span>
+                    </summary>
+                    <div className="n-explain">{room.explanation}</div>
+                  </details>
+                ))}
+              </div>
+              <div className="nodes-col">
+                {jobLeakRooms.filter((_, idx) => idx % 2 === 1).map((room, idx) => (
+                  <details key={idx * 2 + 1} className="node">
+                    <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
+                      <span className="mark" aria-hidden="true"></span>
+                      <div className="meta">
+                        <span className="n-label">{room.label}</span>
+                        <span className="n-score">{room.score} / {room.max}</span>
+                      </div>
+                      <span className="n-chevron" aria-hidden="true">▼</span>
+                    </summary>
+                    <div className="n-explain">{room.explanation}</div>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -382,20 +399,37 @@ export default async function ScorecardSharePage({
               <span className="title">Being found nearby · {localRooms.length}</span>
               <span className="sum">{localScore} / {localMax}</span>
             </div>
-            <div className="nodes">
-              {localRooms.map((room, idx) => (
-                <details key={idx} className="node">
-                  <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
-                    <span className="mark" aria-hidden="true"></span>
-                    <div className="meta">
-                      <span className="n-label">{room.label}</span>
-                      <span className="n-score">{room.score} / {room.max}</span>
-                    </div>
-                    <span className="n-chevron" aria-hidden="true">▼</span>
-                  </summary>
-                  <div className="n-explain">{room.explanation}</div>
-                </details>
-              ))}
+            <div className="nodes-grid">
+              <div className="nodes-col">
+                {localRooms.filter((_, idx) => idx % 2 === 0).map((room, idx) => (
+                  <details key={idx * 2} className="node">
+                    <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
+                      <span className="mark" aria-hidden="true"></span>
+                      <div className="meta">
+                        <span className="n-label">{room.label}</span>
+                        <span className="n-score">{room.score} / {room.max}</span>
+                      </div>
+                      <span className="n-chevron" aria-hidden="true">▼</span>
+                    </summary>
+                    <div className="n-explain">{room.explanation}</div>
+                  </details>
+                ))}
+              </div>
+              <div className="nodes-col">
+                {localRooms.filter((_, idx) => idx % 2 === 1).map((room, idx) => (
+                  <details key={idx * 2 + 1} className="node">
+                    <summary aria-label={`${room.label} ${room.score} of ${room.max}`}>
+                      <span className="mark" aria-hidden="true"></span>
+                      <div className="meta">
+                        <span className="n-label">{room.label}</span>
+                        <span className="n-score">{room.score} / {room.max}</span>
+                      </div>
+                      <span className="n-chevron" aria-hidden="true">▼</span>
+                    </summary>
+                    <div className="n-explain">{room.explanation}</div>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -768,7 +802,12 @@ const CSS = `
   color: var(--muted);
   flex-shrink: 0;
 }
-.nodes {
+.nodes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nodes-col {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -995,9 +1034,14 @@ const CSS = `
   .cluster-head .title {
     font-size: 13px;
   }
-  .nodes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .nodes-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .nodes-col {
+    flex: 1;
     gap: 10px;
   }
   .node summary {

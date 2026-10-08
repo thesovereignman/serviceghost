@@ -195,20 +195,23 @@ export default async function AdvancedPropTechUltimateScorecard() {
         <section className="block-categories" aria-label="Score breakdown">
           <span className="sec-label">Where you stand</span>
 
-          {categoryScores.map((cat) => {
-            const details = scores.details[cat.key]
-            const isUnmeasured = cat.score === null
+          <div className="categories-grid">
+            {/* Left column - even indices (0, 2, 4, 6) */}
+            <div className="categories-col">
+              {categoryScores.filter((_, idx) => idx % 2 === 0).map((cat) => {
+                const details = scores.details[cat.key]
+                const isUnmeasured = cat.score === null
 
-            return (
-              <details key={cat.key} className="category">
-                <summary>
-                  <span className="cat-label">{cat.label}</span>
-                  <span className="cat-score">
-                    {isUnmeasured ? 'Not checked yet' : `${cat.score}/${cat.max}`}
-                  </span>
-                  <span className="cat-chevron" aria-hidden="true">▼</span>
-                </summary>
-                <div className="cat-content">
+                return (
+                  <details key={cat.key} className="category">
+                    <summary>
+                      <span className="cat-label">{cat.label}</span>
+                      <span className="cat-score">
+                        {isUnmeasured ? 'Not checked yet' : `${cat.score}/${cat.max}`}
+                      </span>
+                      <span className="cat-chevron" aria-hidden="true">▼</span>
+                    </summary>
+                    <div className="cat-content">
                   <div className="cat-explain">
                     {cat.key === 'aiVisibility' && (
                       <p>Whether ChatGPT, Google's AI Overviews, and other AI tools recommend your business when people ask for services like yours. 
@@ -259,11 +262,86 @@ export default async function AdvancedPropTechUltimateScorecard() {
                         </div>
                       ))}
                     </div>
-                  )}
-                </div>
-              </details>
-            )
-          })}
+                      )}
+                    </div>
+                  </details>
+                )
+              })}
+            </div>
+
+            {/* Right column - odd indices (1, 3, 5, 7) */}
+            <div className="categories-col">
+              {categoryScores.filter((_, idx) => idx % 2 === 1).map((cat) => {
+                const details = scores.details[cat.key]
+                const isUnmeasured = cat.score === null
+
+                return (
+                  <details key={cat.key} className="category">
+                    <summary>
+                      <span className="cat-label">{cat.label}</span>
+                      <span className="cat-score">
+                        {isUnmeasured ? 'Not checked yet' : `${cat.score}/${cat.max}`}
+                      </span>
+                      <span className="cat-chevron" aria-hidden="true">▼</span>
+                    </summary>
+                    <div className="cat-content">
+                      <div className="cat-explain">
+                        {cat.key === 'aiVisibility' && (
+                          <p>Whether ChatGPT, Google's AI Overviews, and other AI tools recommend your business when people ask for services like yours. 
+                          This is becoming the #1 way people discover businesses — before they even open Google Maps or a traditional search.</p>
+                        )}
+                        {cat.key === 'jobCapture' && (
+                          <p>How well your website turns visitors into booked jobs. Includes tap-to-call buttons, booking forms, chat widgets, and clear offers. 
+                          If people can't easily call or book when they land on your site, they'll call the next shop instead.</p>
+                        )}
+                        {cat.key === 'googleBusinessProfile' && (
+                          <p>Your Google Business Profile (also called "GBP" or "Google My Business") is your listing on Google Maps and in Google search results. 
+                          It shows your hours, photos, reviews, and services. If it's not claimed or set up correctly, you're invisible when neighbors search for help.</p>
+                        )}
+                        {cat.key === 'websiteQuality' && (
+                          <p>How fast your site loads, whether it works on phones, and if it has basic security (HTTPS). 
+                          Slow or broken sites make people hit the back button before they even see what you do.</p>
+                        )}
+                        {cat.key === 'reviews' && (
+                          <p>How many Google reviews you have, your average star rating, how many new reviews you get each month, and whether you reply to reviewers. 
+                          More recent reviews mean higher rankings and more trust from people searching for your services.</p>
+                        )}
+                        {cat.key === 'localVisibility' && (
+                          <p>Whether you show up in the top 3 on Google Maps (the "map pack") when people nearby search for your services. 
+                          Also checks if your Name, Address, and Phone number (NAP) match everywhere online, and if you have pages for each service and area you cover.</p>
+                        )}
+                        {cat.key === 'onlineFootprint' && (
+                          <p>Your presence across online directories like Yelp, BBB, Angi, Nextdoor, Facebook, and Apple Maps. 
+                          More listings mean more ways for people to find you, and they help Google trust that you're a real business.</p>
+                        )}
+                        {cat.key === 'marketingSignals' && (
+                          <p>Technical marketing setup: email authentication (SPF, DKIM, DMARC) so your emails don't land in spam, 
+                          analytics tracking (Google Analytics, Tag Manager) to measure what's working, and whether you're running paid ads.</p>
+                        )}
+                      </div>
+
+                      {!isUnmeasured && details && (
+                        <div className="checks">
+                          {details.checks.map((check, idx) => (
+                            <div key={idx} className={`check check-${check.status}`}>
+                              <span className="check-mark" aria-hidden="true">
+                                {check.status === 'pass' && '✓'}
+                                {check.status === 'warn' && '⚠'}
+                                {check.status === 'fail' && '✗'}
+                                {check.status === 'n/a' && '—'}
+                              </span>
+                              <span className="check-name">{check.name}</span>
+                              <span className="check-score">{check.points}/{check.max}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </details>
+                )
+              })}
+            </div>
+          </div>
         </section>
 
         {/* Directory Citations */}
@@ -679,6 +757,13 @@ const CSS = `
 /* ——— Categories ——— */
 .block-categories {
   padding: 24px 0 32px;
+}
+.categories-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.categories-col {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -973,6 +1058,15 @@ const CSS = `
   }
   .block-categories {
     padding: 36px 0 48px;
+  }
+  .categories-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .categories-col {
+    flex: 1;
     gap: 12px;
   }
   .category summary {
