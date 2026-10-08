@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const market = getMarket(slug)
   if (!market) return {}
   return pageMetadata({
-    title: `Job Capture in ${market.name}, ${market.stateCode}`,
-    description: `Missed-call and mobile job capture for home-service contractors in ${market.region}. Live website setup + after-hours coverage — free Job Leak Scorecard.`,
+    title: `Ghost System in ${market.name}, ${market.stateCode}`,
+    description: `Missed-call and mobile lead capture for home-service contractors in ${market.region}. Ghost System: $4,997 setup + $500/month. Lead-capture website, voice agent, GBP management. Free Job Leak Score.`,
     path: `/markets/${market.slug}`,
   })
 }
@@ -59,8 +59,8 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
       { name: `${market.name}, ${market.stateCode}`, path },
     ]),
     serviceSchema({
-      name: `Job Capture — ${market.name}`,
-      description: `DFY job capture for money trades in ${market.region}: lead-capture site plus missed-call and after-hours booking.`,
+      name: `Ghost System — ${market.name}`,
+      description: `DFY AI marketing system for money trades in ${market.region}: lead-capture website you own, voice agent on the phones, and GBP management. Setup $4,997 + monthly service $500.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed,
@@ -92,16 +92,16 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
           How do {market.name} contractors stop missed after-hours jobs?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          In {market.region}, Job Capture installs a mobile lead-capture website you own and covers missed
-          and after-hours calls so booked jobs don’t die in voicemail. {market.growthAngle} Start with a free Job Leak
-          Scorecard.
+          In {market.region}, Ghost System installs a lead-capture website you own, voice agent on the phones 
+          (missed calls, after-hours, estimate follow-up), and GBP management. {market.growthAngle} $4,997 setup + $500/month. 
+          Start with a free Job Leak Score.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
-            Get Job Leak Scorecard
+          <Link href="/#scan" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
+            Get Job Leak Score
           </Link>
           <Link href="/book" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
-            Book a Launch Call
+            Book Launch Call
           </Link>
         </div>
       </section>
@@ -142,8 +142,9 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
           ))}
         </div>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live in
-          72 business hours. You own your account and data; we install capture and phone coverage.
+          Ghost System is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997 setup + $500/month</strong>. 
+          Setup: lead-capture website you own, voice agent on the phones, GBP cleanup — live in 72 business hours. 
+          Monthly: voice agent stays live, GBP management, leak monitoring, monthly report. Start with a free Job Leak Score.
         </p>
         <p style={{ fontSize: 15, margin: '20px 0 0' }}>
           <Link href="/for" style={{ color: 'var(--sg-ink)' }}>
@@ -154,8 +155,8 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
             All markets →
           </Link>
           {' · '}
-          <Link href="/job-capture" style={{ color: 'var(--sg-ink)' }}>
-            Job Capture →
+          <Link href="/pricing" style={{ color: 'var(--sg-ink)' }}>
+            Pricing →
           </Link>
         </p>
       </section>

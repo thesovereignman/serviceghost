@@ -55,7 +55,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
     ]),
     serviceSchema({
       name: `Ghost System for ${trade.name}`,
-      description: `DFY job capture for ${trade.headlineNoun}: live lead-capture site plus missed-call and after-hours booking so jobs don’t die in voicemail.`,
+      description: `Done-for-you AI marketing system for ${trade.headlineNoun}: lead-capture website you own, voice agent on the phones, and GBP management. Setup $4,997 + monthly service $500. Live in 72 hours.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed: ['United States'],
@@ -87,10 +87,10 @@ export default async function TradePage({ params }: { params: Promise<Params> })
           How do {trade.headlineNoun} stop leaking jobs after hours?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          Job Capture for {trade.headlineNoun} installs a mobile lead-capture website{' '}
-          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> voice agent on the phones (missed calls, after-hours, estimate follow-up), and GBP management.
-          and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free Job Leak
-          Scorecard — never a cold “audit.”
+          Ghost System for {trade.headlineNoun}: a lead-capture website{' '}
+          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong>, voice agent on the phones 
+          (missed calls, after-hours, estimate follow-up), and GBP management. {trade.urgency} $4,997 setup + $500/month. 
+          Start with a free Job Leak Score.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <Link href="/#scan" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
