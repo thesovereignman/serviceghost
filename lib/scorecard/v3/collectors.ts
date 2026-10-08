@@ -37,6 +37,24 @@ const PLATFORM_PATTERNS: Array<[RegExp, string]> = [
   [/leadconnector|gohighlevel/i, 'LeadConnector'],
 ]
 
+const CHAT_VENDOR_PATTERNS: Array<[RegExp, string]> = [
+  [/leadconnector|gohighlevel|highlevel/i, 'LeadConnector'],
+  [/intercom/i, 'Intercom'],
+  [/drift/i, 'Drift'],
+  [/tidio/i, 'Tidio'],
+  [/crisp/i, 'Crisp'],
+  [/tawk/i, 'Tawk'],
+]
+
+/** Public-facing chat vendor. Never leak “GoHighLevel” onto a scorecard. */
+export function publicChatVendor(raw: string | null | undefined): string {
+  if (!raw?.trim()) return 'Chat widget'
+  const mapped = CHAT_VENDOR_PATTERNS.find(([re]) => re.test(raw))?.[1]
+  if (mapped) return mapped
+  const cleaned = raw.replace(/\s*\([^)]*\)/g, '').replace(/\s*chat widget$/i, '').trim()
+  return cleaned || 'Chat widget'
+}
+
 export function collectTracking(facts: CrawlFacts | undefined, homeHtml?: string): TrackingDetections {
   const pixels = facts?.analytics_pixels?.value ?? {}
   const html = homeHtml ?? ''
@@ -65,7 +83,9 @@ export function collectTracking(facts: CrawlFacts | undefined, homeHtml?: string
     gtm: gtm || null,
     metaPixel,
     adsConversion: adsConversion || null,
-    chatVendor: facts?.live_chat_widget?.present ? (facts.live_chat_widget.vendor ?? 'Chat widget') : null,
+    chatVendor: facts?.live_chat_widget?.present
+      ? publicChatVendor(facts.live_chat_widget.vendor)
+      : null,
     smsWidget: Boolean(facts?.sms_text_us?.present) || /href=["']sms:/i.test(html),
     platform,
     server,

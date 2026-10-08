@@ -138,7 +138,7 @@ export const V3_CHECKS: V3CheckDef[] = [
   { id: 66, key: 'mkt.meta_pixel', name: 'Meta Pixel', category: 'marketingSignals', points: 1, kind: 'scored', collection: 'live' },
   { id: 67, key: 'mkt.ads_conversion', name: 'Google Ads conversion tag', category: 'marketingSignals', points: 1, kind: 'scored', collection: 'live' },
   { id: 68, key: 'mkt.ads_running', name: 'Google Ads campaigns running', category: 'marketingSignals', points: 1, kind: 'scored', collection: 'stub', blockedReason: 'Needs DataForSEO Ads Transparency (~$0.002). Not called this run.' },
-  { id: 69, key: 'mkt.meta_ads', name: 'Meta ads running', category: 'marketingSignals', points: 0, kind: 'display', collection: 'blocked', blockedReason: 'Optional. Meta Ad Library via Apify is gated; HighLevel does not check this.' },
+  { id: 69, key: 'mkt.meta_ads', name: 'Meta ads running', category: 'marketingSignals', points: 0, kind: 'display', collection: 'blocked', blockedReason: 'Optional. Meta Ad Library via Apify is gated. Not checked this run.' },
 
   // Report-level
   { id: 70, key: 'report.brand', name: 'Prospect branding', category: 'report', points: 0, kind: 'display', collection: 'live' },

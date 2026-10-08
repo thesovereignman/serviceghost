@@ -26,6 +26,14 @@ describe('v3 from v2 (APT)', () => {
     expect(v3!.topFindings.length).toBeGreaterThanOrEqual(3)
     expect(v3!.topFindings.length).toBeLessThanOrEqual(5)
     expect(v3!.internalLeadPriority).toBeGreaterThan(0)
+    expect(JSON.stringify({
+      working: v3!.working,
+      cover: v3!.cover,
+      topFindings: v3!.topFindings,
+      chatVendor: v3!.website.chatVendor,
+      chatNote: v3!.checks.find(c => c.key === 'capture.chat')?.note,
+    })).not.toMatch(/GoHighLevel|HighLevel/i)
+    expect(v3!.working).toBe('A chat widget does load on every page.')
   })
 
   it('does not count after-hours, Facebook, or feed-only dirs against the score', () => {

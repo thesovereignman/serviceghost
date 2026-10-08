@@ -282,6 +282,11 @@ export const SCORECARD_V3_CSS = `
   .sc3 .cover-lede { order: 3; }
   .sc3 .cover-dek { font-size: 16px; }
   .sc3 .cover-score { text-align: left; order: 4; }
+  .sc3 .cover-score b { font-size: 22px; }
+  .sc3 .cert { min-height: 0; padding: 20px 14px 18px; }
+  .sc3 .cert h3 { font-size: 20px; }
+  .sc3 .cert p { font-size: 13px; }
+  .sc3 .co { width: auto !important; right: 12px; }
   .sc3 .signed { padding: 0 16px 16px; }
   .sc3 .chead, .sc3 .cbody { padding-left: 16px; padding-right: 16px; }
   .sc3 .cdesc { padding-left: 16px; padding-right: 16px; }

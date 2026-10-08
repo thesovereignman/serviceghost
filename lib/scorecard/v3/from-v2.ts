@@ -16,6 +16,7 @@ import {
   collectTracking,
   contrastText,
   daysBetween,
+  publicChatVendor,
   volumeBadge,
   type CrawlFacts,
 } from './collectors'
@@ -220,7 +221,7 @@ export function buildV3FromV2(v2: V2ScorecardRecord, extras: V3BuildExtras = {})
   const chat = f.chatWidget.value
   checks.push(defResult('capture.chat', chat ? 2 : 0, chat == null ? 'n/a' : chat ? 'pass' : 'fail',
     tracking.chatVendor
-      ? `Chat widget present (${tracking.chatVendor}).`
+      ? `Chat widget present (${publicChatVendor(tracking.chatVendor)}).`
       : note(v2, 'jobCapture', 'Chat/text widget', chat ? 'Chat widget present.' : 'No chat widget.'),
     rec(f.chatWidget.source)))
   checks.push(defResult('capture.text_enabled', 0, 'n/a',
@@ -488,11 +489,9 @@ export function buildV3FromV2(v2: V2ScorecardRecord, extras: V3BuildExtras = {})
     scores,
     checks,
     topFindings,
-    working: chat && tracking.chatVendor
-      ? `A ${tracking.chatVendor} chat widget does load on every page.`
-      : chat
-        ? 'A chat widget does load on the site.'
-        : null,
+    working: chat
+      ? 'A chat widget does load on every page.'
+      : null,
     plan: [
       { title: 'Fix the certificate so the site opens', detail: 'Renew SSL so visitors are not stopped by a “not private” warning.' },
       { title: 'Claim the Google profile and match the phone', detail: 'One number, one address (including the suite), hours and a category.' },

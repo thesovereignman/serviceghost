@@ -189,7 +189,7 @@
             "earned": 2,
             "status": "pass",
             "collection": "live",
-            "note": "Chat widget present (LeadConnector (GoHighLevel) chat widget).",
+            "note": "Chat widget present (LeadConnector).",
             "receipt": {
               "source": "playwright:cro.json",
               "fetchedAt": "2026-10-08"
@@ -1078,7 +1078,7 @@
             "earned": 0,
             "status": "blocked",
             "collection": "blocked",
-            "note": "Optional. Meta Ad Library via Apify is gated; HighLevel does not check this."
+            "note": "Optional. Meta Ad Library via Apify is gated. Not checked this run."
           }
         ]
       }
@@ -1229,7 +1229,7 @@
       "earned": 2,
       "status": "pass",
       "collection": "live",
-      "note": "Chat widget present (LeadConnector (GoHighLevel) chat widget).",
+      "note": "Chat widget present (LeadConnector).",
       "receipt": {
         "source": "playwright:cro.json",
         "fetchedAt": "2026-10-08"
@@ -2070,7 +2070,7 @@
       "earned": 0,
       "status": "blocked",
       "collection": "blocked",
-      "note": "Optional. Meta Ad Library via Apify is gated; HighLevel does not check this."
+      "note": "Optional. Meta Ad Library via Apify is gated. Not checked this run."
     },
     {
       "id": 70,
@@ -2151,7 +2151,7 @@
       "captureKey": null
     }
   ],
-  "working": "A LeadConnector (GoHighLevel) chat widget chat widget does load on every page.",
+  "working": "A chat widget does load on every page.",
   "plan": [
     {
       "title": "Fix the certificate so the site opens",
@@ -3167,7 +3167,7 @@
     "hosting": null,
     "sslExpiredOn": "2026-08-31",
     "sslDaysExpired": 38,
-    "chatVendor": "LeadConnector (GoHighLevel) chat widget",
+    "chatVendor": "LeadConnector",
     "tracking": {
       "ga4": "G-J5LKH87TEV",
       "gtm": null,
@@ -3478,7 +3478,7 @@
     {
       "key": "mkt.meta_ads",
       "name": "Meta ads running",
-      "reason": "Optional. Meta Ad Library via Apify is gated; HighLevel does not check this."
+      "reason": "Optional. Meta Ad Library via Apify is gated. Not checked this run."
     }
   ]
 }
