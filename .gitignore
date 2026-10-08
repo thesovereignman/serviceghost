@@ -58,3 +58,7 @@ research/content/reel-outlier-research/runs/
 
 # Firecrawl local scrape cache
 .firecrawl/
+
+# Local capture dumps (do not ship)
+.playwright-mcp/
+screenshots-final/

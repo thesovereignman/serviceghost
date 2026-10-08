@@ -43,6 +43,7 @@
     "node_modules",
     "omega-staging",
     "docs",
+    "scripts",
     "**/*.canvas.tsx",
     "**/page 2.tsx",
     "**/primitives 2.tsx"

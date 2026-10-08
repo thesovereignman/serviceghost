@@ -1,0 +1,6 @@
+subject=CN=advancedproptech.com
+issuer=C=US, ST=Arizona, L=Scottsdale, O=GoDaddy.com, Inc., OU=http://certs.godaddy.com/repository/, CN=Go Daddy Secure Certificate Authority - G2
+notBefore=Jul 30 16:12:49 2025 GMT
+notAfter=Aug 31 16:12:49 2026 GMT
+X509v3 Subject Alternative Name: 
+    DNS:pgeng.net, DNS:advancedproptech.com, DNS:www.advancedproptech.com
