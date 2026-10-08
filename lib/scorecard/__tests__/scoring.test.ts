@@ -192,6 +192,20 @@ describe('scoreUltimate', () => {
     expect(result.aiVisibility).toBe(0)
   })
   
+  it('should calculate competitor median correctly (APT real fixtures)', () => {
+    // Real fixture data: APT 0 reviews, competitors [13, 1, 93] → median 13
+    const findings = createMockFindings({
+      reviewCount: { value: { count: 0, competitorMedian: 13 }, source: 'test', fetchedAt: '2026-10-08', confidence: 'high' },
+    })
+    
+    const result = scoreUltimate(findings)
+    
+    // 0 < 13, so should fail the check (0 points)
+    const countCheck = result.details.reviews.checks.find(c => c.name === 'Review count vs market')
+    expect(countCheck?.points).toBe(0)
+    expect(countCheck?.status).toBe('fail')
+  })
+  
   // ACCEPTANCE TESTS: PR #65 scoring fixes
   describe('Acceptance: Only measured checks count', () => {
     it('should exclude unmeasured checks from category scoring (partial category)', () => {
