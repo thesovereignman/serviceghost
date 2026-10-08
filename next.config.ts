@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  outputFileTracingIncludes: {
+    '/scorecard/[prospectId]/v3': ['./content/scorecard-v3/proceed-access.html'],
+  },
 }
 
 export default nextConfig
