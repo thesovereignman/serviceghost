@@ -133,7 +133,7 @@ function scoreAIVisibility(f: ScorecardFindings): CategoryScore {
       googleNamed >= 2 ? 9 : googleNamed === 1 ? 5 : 0,
       googleNamed >= 2 ? 'pass' : googleNamed === 1 ? 'warn' : 'fail',
       `Named in ${googleNamed} of ${plural(googleShown.length, 'AI answer')}` +
-        (noAnswer > 0 ? ` (${plural(noAnswer, 'other search')} showed no AI answer)` : '')))
+        (noAnswer > 0 ? ` (${noAnswer} other ${noAnswer === 1 ? 'search' : 'searches'} showed no AI answer)` : '')))
   }
 
   const chat = mentions.filter(m => m.source === 'openai' || m.source === 'perplexity')

@@ -52,7 +52,7 @@ function main() {
   console.log('Top 3 competitors:')
   for (const c of result.competitors) {
     const reply = c.ownerResponseRate === null ? 'no reviews' : `${Math.round(c.ownerResponseRate * 100)}% (${c.repliesFound} of ${c.reviewsSampled})`
-    console.log(`  #${c.rank} ${c.name} · ${c.rating ?? 'no rating'} · ${c.reviewCount} reviews · reply ${reply}`)
+    console.log(`  #${c.rank} ${c.name} · ${c.rating ?? 'no rating'} · ${c.reviewCount === 1 ? '1 review' : `${c.reviewCount} reviews`} · reply ${reply}`)
   }
 }
 
