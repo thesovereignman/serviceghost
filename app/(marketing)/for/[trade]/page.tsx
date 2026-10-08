@@ -54,7 +54,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
       { name: trade.name, path },
     ]),
     serviceSchema({
-      name: `Job Capture for ${trade.name}`,
+      name: `Ghost System for ${trade.name}`,
       description: `DFY job capture for ${trade.headlineNoun}: live lead-capture site plus missed-call and after-hours booking so jobs don’t die in voicemail.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
@@ -88,16 +88,16 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           Job Capture for {trade.headlineNoun} installs a mobile lead-capture website{' '}
-          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> and covers missed
+          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> voice agent on the phones (missed calls, after-hours, estimate follow-up), and GBP management.
           and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free Job Leak
           Scorecard — never a cold “audit.”
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
-            Get Job Leak Scorecard
+          <Link href="/#scan" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
+            Get Job Leak Score
           </Link>
-          <Link href="/job-capture" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
-            See Job Capture Launch
+          <Link href="/book" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
+            Book Launch Call
           </Link>
         </div>
       </section>
