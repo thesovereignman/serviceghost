@@ -14,9 +14,9 @@ import {
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Job Leak Scorecard',
+  title: 'Job Leak Score — Free',
   description:
-    'Free Job Leak Scorecard — human-reviewed scan of your site, named findings, back within a day. No call, no pitch attached.',
+    'Free Job Leak Score — Maps rank vs competitors, AI assistant recommendations, review health, after-hours coverage. Human-reviewed, back within a day.',
   path: '/assessment',
 })
 
@@ -24,7 +24,7 @@ const assessmentJsonLd = graphSchema(
   organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Job Leak Scorecard', path: '/assessment' },
+    { name: 'Job Leak Score', path: '/assessment' },
   ]),
   faqPageSchema([...ASSESSMENT_FAQS])
 )
@@ -45,7 +45,7 @@ export default function AssessmentPage() {
           style={{ paddingTop: 72, paddingBottom: 72, borderRight: '1.5px solid var(--sg-ink)' }}
         >
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-            Free Job Leak Scorecard · no call required
+            Free Job Leak Score — no call required
           </div>
           <h1
             style={{
@@ -56,12 +56,12 @@ export default function AssessmentPage() {
               maxWidth: '16ch',
             }}
           >
-            See what to fix first.
+            Find your biggest job leak in 5 minutes.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '50ch', margin: '0 0 34px' }}>
-            Get your free Job Leak Scorecard. Send your website and see the gaps in how customers contact you,
-            with the fixes to tackle first. A person reviews the findings before your report arrives within a day.
-            For home-service businesses across the US. No call required.
+            Get your free Job Leak Score. Enter your business name and city, get a scan showing your Maps rank vs top 3 competitors, 
+            whether AI assistants (ChatGPT, Gemini, Perplexity) recommend you, review health, and after-hours coverage. 
+            Human-reviewed, back within a day. No call required.
           </p>
 
           <div
@@ -74,9 +74,9 @@ export default function AssessmentPage() {
           >
             {(
               [
-                ['Step one', 'We review your website and the paths customers use to contact you.'],
-                ['Step two', "Jason reads it and cuts anything that isn't true."],
-                ['Within a day', 'The report lands in your inbox, signed.'],
+                ['Step one', 'We scan your Maps rank, AI recommendations, reviews, and after-hours coverage.'],
+                ['Step two', 'A person reviews the results and prioritizes the fixes.'],
+                ['Within a day', 'The report lands in your inbox with your leak map.'],
               ] as const
             ).map(([label, body]) => (
               <div
@@ -194,10 +194,9 @@ export default function AssessmentPage() {
           <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 14 }}>
             {(
               [
-                ['Job Leak Scorecard', '$0'],
-                ['Launch', '$4,997'],
-                ['Website', '$1,997'],
-                ['Ghost Agent', '$997 + $497/mo'],
+                ['Job Leak Score', '$0'],
+                ['Ghost System Setup', '$4,997'],
+                ['Ghost Managed', '$500/mo'],
               ] as const
             ).map(([a, b], i, arr) => (
               <div
@@ -217,7 +216,7 @@ export default function AssessmentPage() {
         </div>
       </section>
 
-      <FaqSection items={ASSESSMENT_FAQS} heading="Scorecard questions" />
+      <FaqSection items={ASSESSMENT_FAQS} heading="Job Leak Score questions" />
 
       <FooterSite />
     </div>
