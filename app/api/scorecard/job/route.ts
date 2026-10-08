@@ -32,6 +32,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Missing leadId' }, { status: 400 })
   }
 
-  const result = await runScorecardJob(body.leadId)
+  const result = await runScorecardJob(body.leadId, { manual: true })
   return NextResponse.json(result, { status: result.success ? 200 : 500 })
 }

@@ -1,4 +1,5 @@
 import type { ScorecardFindings, ScorecardScores, UltimateScorecardResult } from '../types'
+import type { PullCache } from './pulls'
 
 export type AutoflowJobStatus = 'queued' | 'running' | 'ready' | 'failed'
 
@@ -69,6 +70,8 @@ export interface CostLogEntry {
   skipped?: boolean
   note?: string
 }
+
+export type { PullCache }
 
 export interface V3Degradation {
   item: string
@@ -145,6 +148,7 @@ export interface V3ReportPayload {
   }
   costUsd: number
   costLog: CostLogEntry[]
+  pulls?: PullCache
   notCheckedYet: string[]
   degradations: V3Degradation[]
   brandColor: string

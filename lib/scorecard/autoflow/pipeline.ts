@@ -22,6 +22,7 @@ import { isPerplexityEnabled } from './enabled'
 import { emptyFindings, finding, rescoreDetails, setCheckNa } from './findings'
 import { inspectSite } from './inspect-site'
 import { locationName, pickKeywords } from './keywords'
+import type { PullCache } from './pulls'
 import type {
   AiCard,
   DirectoryRow,
@@ -41,6 +42,8 @@ export interface PipelineInput {
   /** Test-only. Production reads DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD. */
   login?: string
   password?: string
+  pulls?: PullCache
+  onPullsUpdate?: (pulls: PullCache) => void | Promise<void>
 }
 
 export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPayload> {
@@ -51,6 +54,8 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     costCapUsd: input.costCapUsd,
     login: input.login,
     password: input.password,
+    pulls: input.pulls,
+    onPullsUpdate: input.onPullsUpdate,
   })
   const degradations: V3Degradation[] = [
     {
@@ -70,20 +75,21 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
   const websiteUrl = input.website.startsWith('http') ? input.website : `https://${input.website}`
   const websiteLabel = websiteUrl.replace(/^https?:\/\//i, '').replace(/\/.*$/, '')
 
-  let site: SiteInspection | null = null
-  try {
-    site = await inspectSite(websiteUrl, fetchImpl)
-  } catch (err) {
+  const [siteResult, emailResult] = await Promise.allSettled([
+    inspectSite(websiteUrl, fetchImpl),
+    checkEmailAuth(websiteLabel),
+  ])
+  const site: SiteInspection | null = siteResult.status === 'fulfilled' ? siteResult.value : null
+  if (siteResult.status === 'rejected') {
     degradations.push({
       item: 'Homepage fetch',
-      reason: err instanceof Error ? err.message : 'Homepage fetch failed',
+      reason: siteResult.reason instanceof Error ? siteResult.reason.message : 'Homepage fetch failed',
     })
   }
-
   let emailAuth = { spf: false, dkim: false, dmarc: false }
-  try {
-    emailAuth = await checkEmailAuth(websiteLabel)
-  } catch {
+  if (emailResult.status === 'fulfilled') {
+    emailAuth = emailResult.value
+  } else {
     degradations.push({ item: 'Email auth DNS', reason: 'DNS lookup failed' })
   }
 
@@ -128,18 +134,109 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
 
   applyGbpFindings(findings, gbp, now)
 
-  const mapsByKeyword: Array<{ keyword: string; parsed: ParsedMapsResult }> = []
-  for (const kw of keywords.maps.slice(0, 3)) {
-    const raw = await client.post('serp/google/maps/live/advanced', [
-      { keyword: kw, location_name: loc, language_code: 'en', depth: 20, device: 'desktop', os: 'windows' },
-    ])
-    if (!raw) continue
-    try {
-      mapsByKeyword.push({ keyword: kw, parsed: parseMapsResponse(raw) })
-    } catch {
-      /* empty */
+  const mapsKeywords = keywords.maps.slice(0, 3)
+  const organicKeywords = keywords.google.slice(0, 3)
+  const brandSearch = `${businessName}${city && !sampleArea ? ` ${city}` : ''}`
+  const chatgptPrompts: Array<{ q: string; kind: 'buyer' | 'brand' }> = [
+    ...keywords.buyerQuestions.slice(0, 4).map((q) => ({ q, kind: 'buyer' as const })),
+    { q: keywords.brandQuestion, kind: 'brand' },
+  ]
+  const geminiPrompts = chatgptPrompts
+
+  const mapsP = Promise.all(
+    mapsKeywords.map(async (kw) => {
+      const raw = await client.post('serp/google/maps/live/advanced', [
+        { keyword: kw, location_name: loc, language_code: 'en', depth: 20, device: 'desktop', os: 'windows' },
+      ])
+      if (!raw) return null
+      try {
+        return { keyword: kw, parsed: parseMapsResponse(raw) }
+      } catch {
+        return null
+      }
+    })
+  )
+
+  const organicP = Promise.all(
+    organicKeywords.map(async (kw) => {
+      const raw = await client.post('serp/google/organic/live/advanced', [
+        {
+          keyword: kw,
+          location_name: loc,
+          language_code: 'en',
+          depth: 20,
+          device: 'desktop',
+          load_async_ai_overview: true,
+        },
+      ])
+      if (!raw) {
+        return { card: uncheckedCard('google_ai_overview', kw, 'buyer'), rank: null, hadRaw: false }
+      }
+      const aio = parseAIOverviewFromSERP(raw, websiteLabel)
+      const mentioned = aio.mentioned || mentionsName(JSON.stringify(raw), businessName)
+      return {
+        card: {
+          engine: 'google_ai_overview' as const,
+          prompt: kw,
+          kind: 'buyer' as const,
+          answered: true,
+          mentioned,
+          namedInstead: aio.businessesNamed.filter((n) => !namesMatch(n, businessName)),
+          text: mentioned
+            ? `Named ${businessName} in the AI Overview.`
+            : aio.businessesNamed.slice(0, 4).join(', ') || null,
+          fetchedAt: now,
+          checked: true,
+        },
+        rank: organicRankForDomain(raw, websiteLabel),
+        hadRaw: true,
+      }
+    })
+  )
+
+  const brandP = client.post('serp/google/organic/live/advanced', [
+    {
+      keyword: brandSearch,
+      location_name: loc,
+      language_code: 'en',
+      depth: 10,
+      load_async_ai_overview: true,
+    },
+  ])
+
+  const chatgptP = Promise.all(
+    chatgptPrompts.map(({ q, kind }) => llmCard(client, 'chatgpt', q, kind, loc, businessName, websiteLabel, now))
+  )
+  const geminiP = Promise.all(
+    geminiPrompts.map(({ q, kind }) => llmCard(client, 'gemini', q, kind, loc, businessName, websiteLabel, now))
+  )
+  const directoriesP = checkDirectories(client, businessName, city, loc, gbp.exists)
+  const speedP = pullSpeed(websiteUrl, fetchImpl, client, now, findings)
+  const gridP = pullGrid(client, keywords.maps[0] ?? keywords.trade, lat, lng, businessName, websiteLabel)
+
+  const reviewsP = (async () => {
+    let placeId = gbp.placeId
+    if (!placeId || !gbp.exists) {
+      const mapsHits = await mapsP
+      const mapsReady = mapsHits.filter((x): x is { keyword: string; parsed: ParsedMapsResult } => x != null)
+      const primary = mapsReady[0]?.parsed
+      const mapsSelf = primary
+        ? (findBusinessInMaps(primary, businessName) ?? findByDomain(primary, websiteLabel))
+        : null
+      placeId = gbp.placeId || mapsSelf?.item.placeId || null
     }
-  }
+    if (!placeId) return null
+    const reviewsRaw = await client.post('business_data/google/reviews/live', [
+      { place_id: placeId, depth: 50, sort_by: 'newest' },
+    ])
+    if (!reviewsRaw) return null
+    return parseReviewsResponse(reviewsRaw)
+  })()
+
+  const [mapsHits, organicParts, brandSerp, chatgptCards, geminiCards, directories, speed, mapsGrid, reviewsHit] =
+    await Promise.all([mapsP, organicP, brandP, chatgptP, geminiP, directoriesP, speedP, gridP, reviewsP])
+
+  const mapsByKeyword = mapsHits.filter((x): x is { keyword: string; parsed: ParsedMapsResult } => x != null)
 
   const primaryMaps = mapsByKeyword[0]?.parsed
   const self = primaryMaps ? findBusinessInMaps(primaryMaps, businessName) ?? findByDomain(primaryMaps, websiteLabel) : null
@@ -177,65 +274,30 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     applyMapsAsGbp(findings, self.item, now)
   }
 
-  if (gbp.exists || self) {
-    const placeId = gbp.placeId || self?.item.placeId
-    if (placeId) {
-      const reviewsRaw = await client.post('business_data/google/reviews/live', [
-        { place_id: placeId, depth: 50, sort_by: 'newest' },
-      ])
-      if (reviewsRaw) {
-        const parsed = parseReviewsResponse(reviewsRaw)
-        const competitorMedian =
-          competitors.length > 0
-            ? median(competitors.map((c) => c.reviewCount))
-            : parsed.totalReviews
-        findings.reviewCount = finding(
-          { count: parsed.totalReviews, competitorMedian },
-          'dataforseo:reviews',
-          now
-        )
-        findings.starRating = finding(parsed.rating ?? 0, 'dataforseo:reviews', now)
-        findings.reviewVelocity = finding(
-          { last90Days: parsed.reviewsLast90Days, competitorMedian: 0 },
-          'dataforseo:reviews',
-          now
-        )
-        findings.ownerResponseRate = finding(parsed.ownerReplyRate, 'dataforseo:reviews', now)
-      }
-    }
+  if (reviewsHit) {
+    const competitorMedian =
+      competitors.length > 0
+        ? median(competitors.map((c) => c.reviewCount))
+        : reviewsHit.totalReviews
+    findings.reviewCount = finding(
+      { count: reviewsHit.totalReviews, competitorMedian },
+      'dataforseo:reviews',
+      now
+    )
+    findings.starRating = finding(reviewsHit.rating ?? 0, 'dataforseo:reviews', now)
+    findings.reviewVelocity = finding(
+      { last90Days: reviewsHit.reviewsLast90Days, competitorMedian: 0 },
+      'dataforseo:reviews',
+      now
+    )
+    findings.ownerResponseRate = finding(reviewsHit.ownerReplyRate, 'dataforseo:reviews', now)
   }
 
   const aiCards: AiCard[] = []
   const organicRanks: Array<{ keyword: string; rank: number | null }> = []
-  for (const kw of keywords.google.slice(0, 3)) {
-    const raw = await client.post('serp/google/organic/live/advanced', [
-      {
-        keyword: kw,
-        location_name: loc,
-        language_code: 'en',
-        depth: 20,
-        device: 'desktop',
-        load_async_ai_overview: true,
-      },
-    ])
-    if (!raw) {
-      aiCards.push(uncheckedCard('google_ai_overview', kw, 'buyer'))
-      continue
-    }
-    const aio = parseAIOverviewFromSERP(raw, websiteLabel)
-    const mentioned = aio.mentioned || mentionsName(JSON.stringify(raw), businessName)
-    aiCards.push({
-      engine: 'google_ai_overview',
-      prompt: kw,
-      kind: 'buyer',
-      answered: true,
-      mentioned,
-      namedInstead: aio.businessesNamed.filter((n) => !namesMatch(n, businessName)),
-      text: mentioned ? `Named ${businessName} in the AI Overview.` : aio.businessesNamed.slice(0, 4).join(', ') || null,
-      fetchedAt: now,
-      checked: true,
-    })
-    organicRanks.push({ keyword: kw, rank: organicRankForDomain(raw, websiteLabel) })
+  for (const part of organicParts) {
+    aiCards.push(part.card)
+    if (part.hadRaw) organicRanks.push({ keyword: part.card.prompt, rank: part.rank })
   }
 
   findings.organicRank = finding(
@@ -248,16 +310,6 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     now
   )
 
-  const brandSearch = `${businessName}${city && !sampleArea ? ` ${city}` : ''}`
-  const brandSerp = await client.post('serp/google/organic/live/advanced', [
-    {
-      keyword: brandSearch,
-      location_name: loc,
-      language_code: 'en',
-      depth: 10,
-      load_async_ai_overview: true,
-    },
-  ])
   if (brandSerp) {
     const aio = parseAIOverviewFromSERP(brandSerp, websiteLabel)
     aiCards.push({
@@ -273,19 +325,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     })
   }
 
-  for (const q of keywords.buyerQuestions.slice(0, 4)) {
-    aiCards.push(await llmCard(client, 'chatgpt', q, 'buyer', loc, businessName, websiteLabel, now))
-  }
-  aiCards.push(
-    await llmCard(client, 'chatgpt', keywords.brandQuestion, 'brand', loc, businessName, websiteLabel, now)
-  )
-
-  for (const q of keywords.buyerQuestions.slice(0, 4)) {
-    aiCards.push(await llmCard(client, 'gemini', q, 'buyer', loc, businessName, websiteLabel, now))
-  }
-  aiCards.push(
-    await llmCard(client, 'gemini', keywords.brandQuestion, 'brand', loc, businessName, websiteLabel, now)
-  )
+  aiCards.push(...chatgptCards, ...geminiCards)
 
   if (isPerplexityEnabled()) {
     degradations.push({
@@ -323,7 +363,6 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     now
   )
 
-  const directories = await checkDirectories(client, businessName, city, loc, gbp.exists)
   const foundNames = directories.filter((d) => d.status === 'found').map((d) => d.name)
   findings.citations = finding(
     { found: foundNames, total: foundNames.length },
@@ -360,29 +399,18 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
   }
   findings.napConsistency = finding({ sources: napSources, mismatches }, 'site+gbp', now)
 
-  const backlinks = await client.post('backlinks/summary/live', [{ target: websiteLabel, include_subdomains: true }])
-  if (backlinks) {
-    const referring = readPath(backlinks, ['tasks', '0', 'result', '0', 'referring_domains']) as number | undefined
-    findings.domainAuthority = finding(
-      { domains: referring ?? 0, competitorMedian: null },
-      'dataforseo:backlinks',
-      now
-    )
-  }
-
-  const ranked = await client.post('dataforseo_labs/google/ranked_keywords/live', [
-    { target: websiteLabel, language_code: 'en', limit: 10 },
-  ])
-  if (ranked) {
-    const items = (readPath(ranked, ['tasks', '0', 'result', '0', 'items']) as unknown[]) ?? []
-    if (findings.organicRank.value.keywords.length === 0 && items.length) {
-      findings.servicePages = finding(Math.min(items.length, 10), 'dataforseo:labs', now)
+  // Backlinks summary is unused: competitorMedian stays null so Domain authority is n/a.
+  if (findings.organicRank.value.keywords.length === 0) {
+    const ranked = await client.post('dataforseo_labs/google/ranked_keywords/live', [
+      { target: websiteLabel, language_code: 'en', limit: 10 },
+    ])
+    if (ranked) {
+      const items = (readPath(ranked, ['tasks', '0', 'result', '0', 'items']) as unknown[]) ?? []
+      if (items.length) {
+        findings.servicePages = finding(Math.min(items.length, 10), 'dataforseo:labs', now)
+      }
     }
   }
-
-  const speed = await pullSpeed(websiteUrl, fetchImpl, client, now, findings)
-
-  const mapsGrid = await pullGrid(client, keywords.maps[0] ?? keywords.trade, lat, lng, businessName, websiteLabel)
 
   if (site) {
     const hrefs = (site as SiteInspection).finalUrl
@@ -472,6 +500,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     speed,
     costUsd: client.totalCost,
     costLog: client.log,
+    pulls: client.getPulls(),
     notCheckedYet: collectNotChecked(scores.details, aiCards, directories, degradations),
     degradations,
     brandColor: site?.themeColor && /^#?[0-9a-f]{3,8}$/i.test(site.themeColor) ? site.themeColor : '#1F6A96',
@@ -703,70 +732,74 @@ async function checkDirectories(
   loc: string,
   gbpExists: boolean
 ): Promise<DirectoryRow[]> {
-  const rows: DirectoryRow[] = []
-  for (const dir of DIRECTORY_ROWS) {
-    if (dir.check === 'gbp') {
-      rows.push({
+  const rows = await Promise.all(
+    DIRECTORY_ROWS.map(async (dir): Promise<DirectoryRow | null> => {
+      if (dir.check === 'gbp') {
+        return {
+          key: dir.key,
+          name: dir.name,
+          major: dir.major,
+          status: gbpExists ? 'found' : 'not_found',
+          note: gbpExists
+            ? 'Google Business Profile found'
+            : 'No Google Business Profile found (DataForSEO business lookup + Maps search)',
+        }
+      }
+      if (dir.check === 'skip-treg') {
+        return {
+          key: dir.key,
+          name: dir.name,
+          major: dir.major,
+          status: 'not_checked',
+          note: "Not checked yet. The live 3.0 used Treg for Bing Maps; that pull is skipped here.",
+        }
+      }
+      if (dir.check === 'feed') {
+        return {
+          key: dir.key,
+          name: dir.name,
+          major: dir.major,
+          status: 'cant_check',
+          note: "Can't check without a listings feed",
+        }
+      }
+      if (!dir.domain) return null
+      const q = `site:${dir.domain} "${businessName}"${city ? ` ${city}` : ''}`
+      const raw = await client.post('serp/google/organic/live/advanced', [
+        { keyword: q, location_name: loc, language_code: 'en', depth: 10 },
+      ])
+      if (!raw) {
+        return {
+          key: dir.key,
+          name: dir.name,
+          major: dir.major,
+          status: 'not_checked',
+          note: 'Not checked yet (cost cap or API error)',
+        }
+      }
+      const items =
+        (readPath(raw, ['tasks', '0', 'result', '0', 'items']) as Array<{
+          url?: string
+          title?: string
+          type?: string
+        }>) ?? []
+      const organic = items.filter((i) => i.type === 'organic' || i.url)
+      const hit = organic.find(
+        (i) => i.url?.includes(dir.domain!) && mentionsName(JSON.stringify(i), businessName)
+      )
+      return {
         key: dir.key,
         name: dir.name,
         major: dir.major,
-        status: gbpExists ? 'found' : 'not_found',
-        note: gbpExists
-          ? 'Google Business Profile found'
-          : 'No Google Business Profile found (DataForSEO business lookup + Maps search)',
-      })
-      continue
-    }
-    if (dir.check === 'skip-treg') {
-      rows.push({
-        key: dir.key,
-        name: dir.name,
-        major: dir.major,
-        status: 'not_checked',
-        note: "Not checked yet. The live 3.0 used Treg for Bing Maps; that pull is skipped here.",
-      })
-      continue
-    }
-    if (dir.check === 'feed') {
-      rows.push({
-        key: dir.key,
-        name: dir.name,
-        major: dir.major,
-        status: 'cant_check',
-        note: "Can't check without a listings feed",
-      })
-      continue
-    }
-    if (!dir.domain) continue
-    const q = `site:${dir.domain} "${businessName}"${city ? ` ${city}` : ''}`
-    const raw = await client.post('serp/google/organic/live/advanced', [
-      { keyword: q, location_name: loc, language_code: 'en', depth: 10 },
-    ])
-    if (!raw) {
-      rows.push({
-        key: dir.key,
-        name: dir.name,
-        major: dir.major,
-        status: 'not_checked',
-        note: 'Not checked yet (cost cap or API error)',
-      })
-      continue
-    }
-    const items = (readPath(raw, ['tasks', '0', 'result', '0', 'items']) as Array<{ url?: string; title?: string; type?: string }>) ?? []
-    const organic = items.filter((i) => i.type === 'organic' || i.url)
-    const hit = organic.find((i) => i.url?.includes(dir.domain!) && mentionsName(JSON.stringify(i), businessName))
-    rows.push({
-      key: dir.key,
-      name: dir.name,
-      major: dir.major,
-      status: hit ? 'found' : 'not_found',
-      note: hit
-        ? `Found on ${dir.domain}`
-        : `Google search of ${dir.domain} for "${businessName}" found no listing`,
-      listingName: hit?.title ?? null,
+        status: hit ? 'found' : 'not_found',
+        note: hit
+          ? `Found on ${dir.domain}`
+          : `Google search of ${dir.domain} for "${businessName}" found no listing`,
+        listingName: hit?.title ?? null,
+      }
     })
-  }
-  return rows
+  )
+  return rows.filter((row): row is DirectoryRow => row != null)
 }
 
 async function pullGrid(
@@ -799,21 +832,28 @@ async function pullGrid(
   let foundPoints = 0
 
   const batchSize = 5
+  const batches: Array<typeof points> = []
   for (let i = 0; i < points.length; i += batchSize) {
-    const batch = points.slice(i, i + batchSize)
-    if (!client.canAfford('serp/google/maps/live/advanced', batch.length)) break
-    const raw = await client.post(
-      'serp/google/maps/live/advanced',
-      batch.map((p) => ({
-        keyword,
-        location_coordinate: `${p.la.toFixed(6)},${p.ln.toFixed(6)},13z`,
-        language_code: 'en',
-        depth: 20,
-        device: 'desktop',
-        os: 'windows',
-      }))
+    batches.push(points.slice(i, i + batchSize))
+  }
+  const raws = await Promise.all(
+    batches.map((batch) =>
+      client.post(
+        'serp/google/maps/live/advanced',
+        batch.map((p) => ({
+          keyword,
+          location_coordinate: `${p.la.toFixed(6)},${p.ln.toFixed(6)},13z`,
+          language_code: 'en',
+          depth: 20,
+          device: 'desktop',
+          os: 'windows',
+        }))
+      )
     )
-    if (!raw) break
+  )
+  raws.forEach((raw, batchIdx) => {
+    const batch = batches[batchIdx]
+    if (!raw || !batch) return
     const tasks = (readPath(raw, ['tasks']) as unknown[]) ?? []
     tasks.forEach((task, idx) => {
       const point = batch[idx]
@@ -829,7 +869,7 @@ async function pullGrid(
         grid[point.r]![point.c] = null
       }
     })
-  }
+  })
 
   let leader: string | null = null
   let leaderPoints = 0
