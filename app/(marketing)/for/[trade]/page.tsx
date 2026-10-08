@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const trade = getTrade(slug)
   if (!trade) return {}
   return pageMetadata({
-    title: `Job Capture for ${trade.name}`,
-    description: `Stop missed after-hours calls for ${trade.headlineNoun}. Job Capture installs a mobile lead-capture website you own plus phone coverage — free Job Leak Scorecard to start.`,
+    title: `Ghost System for ${trade.name}`,
+    description: `Stop missed after-hours calls for ${trade.headlineNoun}. Ghost System: $4,997 setup + $500/month. Lead-capture website you own, voice agent on the phones, GBP management. Free Job Leak Score to start.`,
     path: `/for/${trade.slug}`,
   })
 }
@@ -73,7 +73,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
       >
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          {trade.name} · Job Capture
+          {trade.name} · Ghost System
         </div>
         <h1
           style={{
@@ -131,9 +131,10 @@ export default async function TradePage({ params }: { params: Promise<Params> })
       <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>The offer</h2>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 20px' }}>
-          Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live
-          lead-capture site + Ghost on the phones + month 1, in 72 business hours. Website Launch ($1,997) if phones
-          are already covered. Free Job Leak Scorecard first.
+          Ghost System is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997 setup + $500/month</strong>. 
+          Setup: lead-capture website you own, voice agent on the phones, GBP cleanup — live in 72 business hours. 
+          Monthly: voice agent stays live, GBP management, leak monitoring, monthly report. Cancel the monthly anytime. 
+          Start with a free Job Leak Score.
         </p>
         <p style={{ fontSize: 15, margin: 0 }}>
           <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>
