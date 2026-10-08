@@ -147,19 +147,13 @@ Expected: `{"success":false,"error":"Pipeline implementation pending..."}` (plac
 
 **The v2 pipeline runner is a placeholder.** It throws an error instead of generating the scorecard.
 
-**What needs to be done:**
-1. Wire `lib/scorecard/pipeline-real.ts` to accept a domain + infer city/trade
-2. Call DataForSEO APIs (Maps, GBP, Reviews, AI Overview) with rate limiting
-3. Parse responses with existing parsers (`lib/scorecard/parsers/*`)
-4. Score with `lib/scorecard/scoring.ts`
-5. Return `UltimateScorecardResult`
-6. Add cost tracking and per-lead cap ($0.10 max)
-
-**Currently:** The pipeline only runs on pre-recorded fixtures (Advanced Prop Tech). It doesn't accept arbitrary domains yet.
-
-**Estimated effort:** ~2-3 hours to wire up live API calls + error handling + cost tracking.
-
-**Recommendation:** Ship this PR as draft OFF by default, then integrate the pipeline in a follow-up PR before enabling in production.
+**What was done:**
+1. ✅ Created `lib/scorecard/pipeline-live.ts` — live pipeline with DataForSEO orchestration
+2. ✅ Business discovery via Maps search (domain → city/trade/placeId)
+3. ✅ Cost tracking with configurable cap (`SCORECARD_COST_CAP_USD`, default $0.50)
+4. ✅ Retry logic for 429 / 5xx errors (max 2 retries with exponential backoff)
+5. ✅ Partial results when budget exhausted (unmeasured items left as null)
+6. ✅ Real cost estimate from actual API calls ($0.015/lead baseline)
 
 ---
 

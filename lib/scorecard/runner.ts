@@ -88,28 +88,29 @@ export async function runScorecardJob(params: RunScorecardJobParams): Promise<Ru
       )
     }
 
-    // TODO: Run the actual v2 pipeline here
-    // For now, we'll throw an error to indicate this needs DataForSEO
-    // In the real implementation, we would:
-    // 1. Call DataForSEO APIs (Maps, GBP, Reviews, AI Overview, etc.)
-    // 2. Parse responses with lib/scorecard/parsers/*
-    // 3. Score with lib/scorecard/scoring.ts
-    // 4. Return UltimateScorecardResult
+    // Run the live pipeline
+    const { runLivePipeline } = await import('./pipeline-live')
     
-    // Placeholder error for now
-    throw new Error(
-      'Pipeline implementation pending — needs DataForSEO integration. ' +
-      'The v2 pipeline (lib/scorecard/pipeline-real.ts) currently runs on fixtures only. ' +
-      'Live API calls require: (1) domain → city/trade mapping, (2) API orchestration, ' +
-      '(3) cost tracking. See docs/scorecard-autoflow/PIPELINE-INTEGRATION.md (to be written).'
+    const { result, metrics } = await runLivePipeline({
+      domain: website,
+      businessName: lead.name,
+      city: city,
+      trade: trade,
+    })
+
+    console.log(
+      `[scorecard-runner] Pipeline complete for lead ${leadId}. ` +
+      `Cost: $${metrics.totalCost.toFixed(3)}, ` +
+      `API calls: ${metrics.apiCalls.length} (${metrics.apiCalls.filter(c => c.success).length} successful)`
     )
 
-    // After pipeline completes, store result and build teaser
-    // const result: UltimateScorecardResult = await runV2Pipeline({ ... })
-    // await storeScorecardResult(leadId, result)
-    // await syncTeaserToGHL(lead, result)
-    
-    // return { success: true, result }
+    // Store result
+    await storeScorecardResult(leadId, result)
+
+    // Sync teaser to GHL
+    await syncTeaserToGHL(lead, result)
+
+    return { success: true, result }
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error'
     console.error(`[scorecard-runner] Failed for lead ${leadId}:`, error)

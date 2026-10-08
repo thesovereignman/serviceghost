@@ -65,6 +65,8 @@ const Env = z.object({
   // Master switch for auto-generating scorecards on assessment submission.
   // When off, behavior is exactly as today (manual scorecard flow only).
   SCORECARD_AUTOFLOW_ENABLED: z.enum(['true', 'false']).optional(),
+  // Maximum cost per lead in USD (pipeline stops when next call would exceed)
+  SCORECARD_COST_CAP_USD: z.string().regex(/^\d+(\.\d{1,2})?$/).transform(Number).default('0.50'),
 
   // --- AI ---------------------------------------------------------------
   // Optional. lib/ai/generate.ts throws at call time when missing —

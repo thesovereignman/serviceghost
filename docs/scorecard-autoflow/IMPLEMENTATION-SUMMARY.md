@@ -247,6 +247,6 @@ npm run db:migrate
 
 **Estimated total effort to production-ready:** 2-3 hours of coding + 1 hour of setup/testing.
 
-**Cost:** ~$0.013/lead (~$1.30/month @ 100 assessments).
+**Cost:** ~$0.015/lead (~$1.50/month @ 100 assessments).
 
 **Impact:** 100% automated scorecard delivery, instant follow-up, consistent teaser messaging.

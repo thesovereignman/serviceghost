@@ -155,16 +155,24 @@ Before enabling in production:
 
 ## Cost Estimate
 
-DataForSEO costs per lead (approximate):
-- Maps search (3 keywords): ~$0.006
-- GBP info: ~$0.001
-- Reviews (20 results): ~$0.002
-- AI Overview (2 queries): ~$0.004
-- **Total per lead: ~$0.013**
+DataForSEO costs per lead (from dataforseo.com/pricing, 2026-10-08):
 
-At 100 assessments/month, total DataForSEO cost ≈ **$1.30/month**.
+| API Call | Purpose | Cost |
+|----------|---------|------|
+| Maps search | Business discovery | $0.002 |
+| Maps search | Primary keyword + competitors | $0.002 |
+| Business info | GBP data | $0.001 |
+| Reviews | Business reviews (20 results) | $0.002 |
+| Reviews × 3 | Competitor reviews (20 each) | $0.006 |
+| Organic SERP | AI visibility | $0.002 |
 
-Capped at $0.10 per lead in code (fails if exceeded).
+**Total per lead: $0.015** (baseline, all calls successful)
+
+At 100 assessments/month: **$1.50/month**  
+At 500 assessments/month: **$7.50/month**
+
+**Cost cap:** $0.50 per lead (configurable via `SCORECARD_COST_CAP_USD`)  
+Pipeline stops when next call would exceed cap, saves partial results.
 
 ---
 
