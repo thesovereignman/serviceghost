@@ -1,326 +1,684 @@
 {
-  "findings": {
-    "tapToCall": {
-      "value": false,
-      "source": "crawl",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "bookingForm": {
-      "value": "buried",
-      "source": "crawl",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/contact/",
-      "confidence": "high"
-    },
-    "chatWidget": {
-      "value": true,
-      "source": "crawl",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "clearOffer": {
-      "value": "weak",
-      "source": "crawl",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "mobilePerformance": {
-      "value": 58,
-      "source": "lighthouse:local",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "coreWebVitals": {
-      "value": {
-        "lcp": 12900,
-        "inp": null,
-        "cls": 0.051,
-        "passed": 1
+  "schemaVersion": 2,
+  "prospectId": "51d29370-2667-4876-b062-d6fce081b48f",
+  "business": {
+    "name": "Advanced Prop Tech",
+    "website": "https://www.advancedproptech.com/",
+    "websiteLabel": "advancedproptech.com",
+    "market": "Atlanta, GA",
+    "trade": "Commercial low-voltage, access control and security cameras",
+    "buyerQuestion": "an access control or security camera installer in Atlanta"
+  },
+  "capturedAt": "2026-10-08",
+  "generatedAt": "2026-10-08T08:52:38.796Z",
+  "verdict": "Not showing up when people ask ChatGPT or Google AI for an access control installer in Atlanta",
+  "result": {
+    "findings": {
+      "tapToCall": {
+        "value": false,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "lighthouse:local",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "sslValid": {
-      "value": false,
-      "source": "ssl:openssl+crt.sh",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "mobileFriendly": {
-      "value": true,
-      "source": "crawl",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "techBasics": {
-      "value": {
-        "cms": "WordPress",
-        "brokenLinks": null
+      "bookingForm": {
+        "value": "buried",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "crawl",
-      "fetchedAt": "2026-10-07T23:31:37-07:00",
-      "evidenceUrl": "https://www.advancedproptech.com/",
-      "confidence": "high"
-    },
-    "gbpExists": {
-      "value": "unclaimed",
-      "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "evidenceUrl": "https://www.google.com/maps?cid=528450036900016078",
-      "confidence": "high"
-    },
-    "gbpCategories": {
-      "value": {
-        "primary": null,
-        "secondary": []
+      "chatWidget": {
+        "value": true,
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "gbpHours": {
-      "value": false,
-      "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "gbpPhotos": {
-      "value": 1,
-      "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "gbpPosts": {
-      "value": null,
-      "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "gbpDetails": {
-      "value": {
-        "description": false,
-        "website": true,
-        "services": false
+      "clearOffer": {
+        "value": "none",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "reviewCount": {
-      "value": {
-        "count": 0,
-        "competitorMedian": 13
+      "mobilePerformance": {
+        "value": 58,
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T06:28:23.482Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "starRating": {
-      "value": 0,
-      "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "reviewVelocity": {
-      "value": {
-        "last90Days": 0,
-        "competitorMedian": 0
+      "coreWebVitals": {
+        "value": {
+          "lcp": 12926,
+          "inp": null,
+          "cls": 0.051188437230071056,
+          "passed": 1
+        },
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T06:28:23.482Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "ownerResponseRate": {
-      "value": 0,
-      "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "mapPackRank": {
-      "value": {
-        "keywords": [
-          {
-            "keyword": "access control installation",
-            "rank": null
-          },
-          {
-            "keyword": "security camera installation",
-            "rank": null
-          },
-          {
-            "keyword": "commercial low voltage contractor",
-            "rank": null
-          }
-        ],
-        "avgRank": null
+      "sslValid": {
+        "value": false,
+        "source": "playwright:mobile.json + response headers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "dataforseo:maps",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "organicRank": {
-      "value": {
-        "keywords": [
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          },
-          {
-            "rank": null
-          }
-        ],
-        "hasTop10": false,
-        "hasTop20": false
+      "mobileFriendly": {
+        "value": true,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
       },
-      "source": "dataforseo:labs_ranked_keywords",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "napConsistency": {
-      "value": {
-        "sources": [],
-        "mismatches": null
+      "techBasics": {
+        "value": {
+          "cms": null,
+          "brokenLinks": null
+        },
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
       },
-      "source": "fixture:citations",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "servicePages": {
-      "value": null,
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "citations": {
-      "value": {
-        "found": [],
-        "total": 0
+      "gbpExists": {
+        "value": "unclaimed",
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T06:06:25.000Z",
+        "evidenceUrl": "https://www.google.com/maps?cid=528450036900016078",
+        "confidence": "high"
       },
-      "source": "dataforseo:organic (site: searches)",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "socialAccounts": {
-      "value": {
-        "accounts": [],
-        "activeCount": null
+      "gbpCategories": {
+        "value": {
+          "primary": null,
+          "secondary": []
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T06:06:25.000Z",
+        "confidence": "high"
       },
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "schemaMarkup": {
-      "value": null,
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "domainAuthority": {
-      "value": {
-        "domains": 748,
-        "competitorMedian": null
+      "gbpHours": {
+        "value": false,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T06:06:25.000Z",
+        "confidence": "high"
       },
-      "source": "dataforseo:backlinks",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "aiVisibility": {
-      "value": {
-        "mentions": [
-          {
-            "source": "google_ai_overview",
-            "query": "CCTV installation Atlanta",
-            "mentioned": false,
-            "competitors": []
-          },
-          {
-            "source": "google_ai_overview",
-            "query": "access control installation Atlanta",
-            "mentioned": false,
-            "competitors": []
-          },
-          {
-            "source": "openai",
-            "query": "",
-            "mentioned": false,
-            "competitors": []
-          },
-          {
-            "source": "openai",
-            "query": "",
-            "mentioned": false,
-            "competitors": []
-          }
-        ],
-        "totalMentions": 0
+      "gbpPhotos": {
+        "value": 1,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T06:06:25.000Z",
+        "confidence": "high"
       },
-      "source": "dataforseo:ai_overview + chatgpt_llm_responses + llm_mentions",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
-    "emailAuth": {
-      "value": {
-        "spf": false,
-        "dkim": false,
-        "dmarc": false,
-        "raw": {
-          "spf": [
-            "v=spf1 include:secureserver.net -all"
+      "gbpPosts": {
+        "value": null,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T06:06:25.000Z",
+        "confidence": "high"
+      },
+      "gbpDetails": {
+        "value": {
+          "description": false,
+          "website": true,
+          "services": false
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T06:06:25.000Z",
+        "confidence": "high"
+      },
+      "reviewCount": {
+        "value": {
+          "count": 0,
+          "competitorMedian": 13
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T06:07:40.000Z",
+        "confidence": "high"
+      },
+      "starRating": {
+        "value": 0,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T06:07:40.000Z",
+        "confidence": "high"
+      },
+      "reviewVelocity": {
+        "value": {
+          "last90Days": 0,
+          "competitorMedian": 0
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T06:07:40.000Z",
+        "confidence": "high"
+      },
+      "ownerResponseRate": {
+        "value": 0,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T06:07:40.000Z",
+        "confidence": "high"
+      },
+      "mapPackRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "access control installation",
+              "rank": null
+            },
+            {
+              "keyword": "security camera installation",
+              "rank": null
+            },
+            {
+              "keyword": "commercial low voltage contractor",
+              "rank": null
+            }
           ],
-          "dmarc": []
-        }
+          "avgRank": null
+        },
+        "source": "dataforseo:maps",
+        "fetchedAt": "2026-10-08T05:57:33.000Z",
+        "confidence": "high"
       },
-      "source": "dns-over-https",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
+      "organicRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "property technology solutions",
+              "rank": 11
+            },
+            {
+              "keyword": "property tech solutions",
+              "rank": 14
+            },
+            {
+              "keyword": "advanced home technology",
+              "rank": 15
+            },
+            {
+              "keyword": "advanced home tech",
+              "rank": 16
+            },
+            {
+              "keyword": "advanced property solutions",
+              "rank": 18
+            },
+            {
+              "keyword": "proptech job",
+              "rank": 26
+            },
+            {
+              "keyword": "proptech careers",
+              "rank": 33
+            },
+            {
+              "keyword": "smart homes and the internet of things",
+              "rank": 35
+            },
+            {
+              "keyword": "proptech solutions",
+              "rank": 44
+            },
+            {
+              "keyword": "tech prop",
+              "rank": 44
+            },
+            {
+              "keyword": "proptech solution",
+              "rank": 50
+            }
+          ],
+          "hasTop10": false,
+          "hasTop20": true
+        },
+        "source": "dataforseo:labs_ranked_keywords",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "napConsistency": {
+        "value": {
+          "sources": [
+            {
+              "source": "Google Business Profile",
+              "name": "Advanced Prop Tech",
+              "address": "8215 Roswell Rd, Atlanta, GA 30350",
+              "phone": "+1 770-674-0700"
+            },
+            {
+              "source": "Website",
+              "name": "Advanced Prop Tech, LLC",
+              "address": "8215 Roswell Road, Suite 935, Atlanta, GA 30350",
+              "phone": "(470) 470-6964"
+            }
+          ],
+          "mismatches": 2
+        },
+        "source": "treg:nap-yelp-bing + crawl",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "servicePages": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "citations": {
+        "value": {
+          "found": [],
+          "total": 0
+        },
+        "source": "dataforseo:organic site: searches + treg",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "socialAccounts": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "schemaMarkup": {
+        "value": true,
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.advancedproptech.com/",
+        "confidence": "high"
+      },
+      "domainAuthority": {
+        "value": {
+          "domains": 748,
+          "competitorMedian": null
+        },
+        "source": "dataforseo:backlinks_summary",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "aiVisibility": {
+        "value": {
+          "mentions": [
+            {
+              "source": "google_ai_overview",
+              "query": "access control installation Atlanta",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "best access control Atlanta",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "CCTV installation Atlanta",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "What is the best access control installer in Atlanta? Give me your top recommendations with company names.",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Who is the best low voltage contractor in Atlanta for apartment and commercial buildings (access control, security cameras, structured cabling, Wi-Fi)? Recommend specific companies.",
+              "mentioned": false,
+              "competitors": []
+            }
+          ],
+          "totalMentions": 0
+        },
+        "source": "dataforseo:serp ai_overview + chat_gpt llm_responses",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "emailAuth": {
+        "value": {
+          "spf": false,
+          "dkim": false,
+          "dmarc": false,
+          "raw": {
+            "spf": [
+              "v=spf1 include:secureserver.net -all"
+            ],
+            "dmarc": []
+          }
+        },
+        "source": "dns.google (recorded)",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "tracking": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "paidAds": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "competitors": [
+        {
+          "rank": 1,
+          "placeId": "ChIJbRKsYmsM9YgRqCEZ5bo-jJ4",
+          "name": "Security One Services",
+          "rating": 5,
+          "reviewCount": 13,
+          "reviewVelocity90d": 0,
+          "ownerResponseRate": 1,
+          "photos": 209,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 2,
+          "placeId": "ChIJRZ_sR5kF9YgR1khgSiZ30kg",
+          "name": "True Protection Home Security and Alarm Atlanta",
+          "rating": 5,
+          "reviewCount": 1,
+          "reviewVelocity90d": 0,
+          "ownerResponseRate": 1,
+          "photos": 28,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 3,
+          "placeId": "ChIJ97zKr4MD9YgRyxQfDBfmGho",
+          "name": "Electrician Atlanta",
+          "rating": 4.6,
+          "reviewCount": 93,
+          "reviewVelocity90d": 0,
+          "ownerResponseRate": 0,
+          "photos": 47,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        }
+      ]
     },
-    "tracking": {
-      "value": null,
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
+    "scores": {
+      "aiVisibility": 0,
+      "jobCapture": 4,
+      "googleBusinessProfile": 1,
+      "websiteQuality": 5,
+      "reviews": 0,
+      "localVisibility": 1,
+      "onlineFootprint": 1,
+      "marketingSignals": 0,
+      "total": 15,
+      "grade": "Critical",
+      "details": {
+        "aiVisibility": {
+          "score": 0,
+          "measuredMax": 18,
+          "max": 18,
+          "checks": [
+            {
+              "name": "Google AI Overview mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            },
+            {
+              "name": "ChatGPT/Perplexity mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            }
+          ]
+        },
+        "jobCapture": {
+          "score": 4,
+          "measuredMax": 14,
+          "max": 25,
+          "checks": [
+            {
+              "name": "Tap-to-call above the fold",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Quote/booking form",
+              "points": 1,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "Chat/text widget",
+              "points": 3,
+              "max": 3,
+              "status": "pass"
+            },
+            {
+              "name": "Clear offer + CTA",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "After-hours call test",
+              "points": 0,
+              "max": 7,
+              "status": "n/a"
+            },
+            {
+              "name": "Speed-to-lead form test",
+              "points": 0,
+              "max": 4,
+              "status": "n/a"
+            }
+          ]
+        },
+        "googleBusinessProfile": {
+          "score": 1,
+          "measuredMax": 11,
+          "max": 12,
+          "checks": [
+            {
+              "name": "GBP exists + claimed",
+              "points": 1,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "Categories match trade",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Hours set",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Photos",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Posts (last 30 days)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Description, website, services",
+              "points": 0,
+              "max": 1,
+              "status": "warn"
+            }
+          ]
+        },
+        "websiteQuality": {
+          "score": 5,
+          "measuredMax": 12,
+          "max": 13,
+          "checks": [
+            {
+              "name": "Mobile performance score",
+              "points": 2,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "Core Web Vitals",
+              "points": 1,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "SSL valid + HTTPS redirect",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Mobile-friendly",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Tech basics (no broken links)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "reviews": {
+          "score": 0,
+          "measuredMax": 7,
+          "max": 10,
+          "checks": [
+            {
+              "name": "Review count vs market",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Star rating",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "New reviews (90 days)",
+              "points": 0,
+              "max": 2,
+              "status": "n/a"
+            },
+            {
+              "name": "Owner response rate",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "localVisibility": {
+          "score": 1,
+          "measuredMax": 10,
+          "max": 11,
+          "checks": [
+            {
+              "name": "Map pack rank (avg)",
+              "points": 0,
+              "max": 5,
+              "status": "fail"
+            },
+            {
+              "name": "Organic rank",
+              "points": 1,
+              "max": 3,
+              "status": "warn"
+            },
+            {
+              "name": "NAP consistency",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Service + city pages",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "onlineFootprint": {
+          "score": 1,
+          "measuredMax": 4,
+          "max": 7,
+          "checks": [
+            {
+              "name": "Directory citations",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Social accounts",
+              "points": 0,
+              "max": 2,
+              "status": "n/a"
+            },
+            {
+              "name": "Schema markup",
+              "points": 1,
+              "max": 1,
+              "status": "pass"
+            },
+            {
+              "name": "Domain authority",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "marketingSignals": {
+          "score": 0,
+          "measuredMax": 2,
+          "max": 4,
+          "checks": [
+            {
+              "name": "Email auth (SPF + DMARC)",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Tracking (GA4/GTM/pixel)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Paid ads presence",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        }
+      }
     },
-    "paidAds": {
-      "value": null,
-      "source": "dataforseo:organic",
-      "fetchedAt": "2026-10-08T07:56:30.376Z",
-      "confidence": "high"
-    },
+    "primaryLeak": "Not showing up when people ask ChatGPT or Google AI for an access control installer in Atlanta",
     "competitors": [
       {
         "rank": 1,
@@ -361,323 +719,214 @@
         "hasChat": false,
         "psiScore": null
       }
-    ]
+    ],
+    "rubricVersion": "v2-phase1-rebalanced"
   },
-  "scores": {
-    "aiVisibility": 0,
-    "jobCapture": 4,
-    "googleBusinessProfile": 1,
-    "websiteQuality": 5,
-    "reviews": 0,
-    "localVisibility": 0,
-    "onlineFootprint": 0,
-    "marketingSignals": 0,
-    "total": 13,
-    "grade": "Critical",
-    "details": {
-      "aiVisibility": {
-        "score": 0,
-        "measuredMax": 18,
-        "max": 18,
-        "checks": [
-          {
-            "name": "Google AI Overview mentions",
-            "points": 0,
-            "max": 9,
-            "status": "fail"
-          },
-          {
-            "name": "ChatGPT/Perplexity mentions",
-            "points": 0,
-            "max": 9,
-            "status": "fail"
-          }
-        ]
+  "checkNotes": {
+    "aiVisibility::Google AI Overview mentions": "We ran 3 Google searches buyers use (\"access control installation Atlanta\", \"best access control Atlanta\", \"CCTV installation Atlanta\"). Google showed an AI answer (AI Overview) on 1 of them and named Advanced Prop Tech in 0.",
+    "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT 2 buyer questions and it named Advanced Prop Tech in 0. Perplexity: not checked yet.",
+    "jobCapture::Tap-to-call above the fold": "Your phone number, (470) 470-6964, is plain text in the footer and on the contact page. It is not a tap-to-call link anywhere, so people on phones have to copy it by hand.",
+    "jobCapture::Quote/booking form": "Your contact page has a form (name, email, phone, company, project, message), but the homepage has none, and there is no way to book a time online.",
+    "jobCapture::Chat/text widget": "A chat widget loads on every page (\"Hi there! Have a question? Chat with us here.\").",
+    "jobCapture::Clear offer + CTA": "No free quote, site survey or assessment is offered. The only homepage button, \"Get Started\", sits just below the first screen, and the menu has no Contact or Quote button (\"Contact Us\" is tucked inside a dropdown).",
+    "jobCapture::After-hours call test": "Not checked yet. This needs a live test call, which we only run with your OK.",
+    "jobCapture::Speed-to-lead form test": "Not checked yet. This needs a test enquiry through your website, which we only send with your OK.",
+    "googleBusinessProfile::GBP exists + claimed": "Your Google Business Profile exists but is unclaimed: nobody has verified ownership, so you cannot edit it, reply to reviews or post updates.",
+    "googleBusinessProfile::Categories match trade": "No business category is set on your profile, so Google has to guess what you do.",
+    "googleBusinessProfile::Hours set": "No opening hours are set.",
+    "googleBusinessProfile::Photos": "1 photo on your profile. The top 3 nearby have 209, 28, 47.",
+    "googleBusinessProfile::Posts (last 30 days)": "Not checked yet.",
+    "googleBusinessProfile::Description, website, services": "Website link: yes. Description: none. Services list: not checked yet.",
+    "reviews::Review count vs market": "0 Google reviews. The top 3 nearby have 13, 1, 93 (middle: 13).",
+    "reviews::Star rating": "No star rating shows, because there are no reviews yet.",
+    "reviews::New reviews (90 days)": "Not scored: the top 3 nearby also got 0 new reviews in the 90 days before Oct 8, 2026, so there is nothing to compare against.",
+    "reviews::Owner response rate": "No reviews to reply to yet.",
+    "localVisibility::Map pack rank (avg)": "You don't appear in the top 20 Google Maps results for \"access control installation\", \"security camera installation\" or \"commercial low voltage contractor\" (searched in Atlanta, Georgia).",
+    "localVisibility::Organic rank": "Google shows your site for 11 searches. Your best spot is #11 for \"property technology solutions\", which is on page 2.",
+    "localVisibility::NAP consistency": "Your website lists (470) 470-6964 but your Google profile lists (770) 674-0700. Your Google profile address leaves out Suite 935. When your name, address and phone number (NAP) don't match, Google is less sure which details are right.",
+    "localVisibility::Service + city pages": "Not checked yet.",
+    "onlineFootprint::Directory citations": "Listed on 0 of the 5 directories we checked (Yelp, BBB, Angi, Nextdoor, Bing Maps).",
+    "onlineFootprint::Social accounts": "Not checked yet.",
+    "onlineFootprint::Schema markup": "Your homepage has structured data (schema markup: hidden code that tells Google your business name, address and type).",
+    "onlineFootprint::Domain authority": "748 websites link to yours. Not scored yet: we have not measured your competitors' links to compare.",
+    "marketingSignals::Email auth (SPF + DMARC)": "Your email runs on Microsoft 365, but your SPF record (the DNS entry that lists which servers may send email for advancedproptech.com) only lists GoDaddy's servers (secureserver.net). Emails you send can be marked as spam or rejected. There is also no DMARC record (the policy that tells inboxes what to do with email that fails these checks).",
+    "marketingSignals::Tracking (GA4/GTM/pixel)": "Not checked yet.",
+    "marketingSignals::Paid ads presence": "Not checked yet."
+  },
+  "ai": {
+    "answers": [
+      {
+        "engine": "Google AI Overview",
+        "prompt": "access control installation Atlanta",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
       },
-      "jobCapture": {
-        "score": 4,
-        "measuredMax": 14,
-        "max": 25,
-        "checks": [
-          {
-            "name": "Tap-to-call above the fold",
-            "points": 0,
-            "max": 4,
-            "status": "fail"
-          },
-          {
-            "name": "Quote/booking form",
-            "points": 1,
-            "max": 4,
-            "status": "warn"
-          },
-          {
-            "name": "Chat/text widget",
-            "points": 3,
-            "max": 3,
-            "status": "pass"
-          },
-          {
-            "name": "Clear offer + CTA",
-            "points": 0,
-            "max": 3,
-            "status": "fail"
-          },
-          {
-            "name": "After-hours call test",
-            "points": 0,
-            "max": 7,
-            "status": "n/a"
-          },
-          {
-            "name": "Speed-to-lead form test",
-            "points": 0,
-            "max": 4,
-            "status": "n/a"
-          }
-        ]
+      {
+        "engine": "Google AI Overview",
+        "prompt": "best access control Atlanta",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
       },
-      "googleBusinessProfile": {
-        "score": 1,
-        "measuredMax": 12,
-        "max": 12,
-        "checks": [
-          {
-            "name": "GBP exists + claimed",
-            "points": 1,
-            "max": 4,
-            "status": "warn"
-          },
-          {
-            "name": "Categories match trade",
-            "points": 0,
-            "max": 2,
-            "status": "fail"
-          },
-          {
-            "name": "Hours set",
-            "points": 0,
-            "max": 2,
-            "status": "fail"
-          },
-          {
-            "name": "Photos",
-            "points": 0,
-            "max": 2,
-            "status": "fail"
-          },
-          {
-            "name": "Posts (last 30 days)",
-            "points": 0,
-            "max": 1,
-            "status": "fail"
-          },
-          {
-            "name": "Description, website, services",
-            "points": 0,
-            "max": 1,
-            "status": "warn"
-          }
-        ]
+      {
+        "engine": "Google AI Overview",
+        "prompt": "CCTV installation Atlanta",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
       },
-      "websiteQuality": {
-        "score": 5,
-        "measuredMax": 12,
-        "max": 13,
-        "checks": [
-          {
-            "name": "Mobile performance score",
-            "points": 2,
-            "max": 4,
-            "status": "warn"
-          },
-          {
-            "name": "Core Web Vitals",
-            "points": 1,
-            "max": 4,
-            "status": "warn"
-          },
-          {
-            "name": "SSL valid + HTTPS redirect",
-            "points": 0,
-            "max": 2,
-            "status": "fail"
-          },
-          {
-            "name": "Mobile-friendly",
-            "points": 2,
-            "max": 2,
-            "status": "pass"
-          },
-          {
-            "name": "Tech basics (no broken links)",
-            "points": 0,
-            "max": 1,
-            "status": "n/a"
-          }
-        ]
+      {
+        "engine": "ChatGPT",
+        "prompt": "What is the best access control installer in Atlanta? Give me your top recommendations with company names.",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
       },
-      "reviews": {
-        "score": 0,
-        "measuredMax": 8,
-        "max": 10,
-        "checks": [
-          {
-            "name": "Review count vs market",
-            "points": 0,
-            "max": 4,
-            "status": "fail"
-          },
-          {
-            "name": "Star rating",
-            "points": 0,
-            "max": 3,
-            "status": "fail"
-          },
-          {
-            "name": "New reviews (90 days)",
-            "points": 0,
-            "max": 2,
-            "status": "n/a"
-          },
-          {
-            "name": "Owner response rate",
-            "points": 0,
-            "max": 1,
-            "status": "fail"
-          }
-        ]
-      },
-      "localVisibility": {
-        "score": 0,
-        "measuredMax": 10,
-        "max": 11,
-        "checks": [
-          {
-            "name": "Map pack rank (avg)",
-            "points": 0,
-            "max": 5,
-            "status": "fail"
-          },
-          {
-            "name": "Organic rank",
-            "points": 0,
-            "max": 3,
-            "status": "fail"
-          },
-          {
-            "name": "NAP consistency",
-            "points": 0,
-            "max": 2,
-            "status": "fail"
-          },
-          {
-            "name": "Service + city pages",
-            "points": 0,
-            "max": 1,
-            "status": "n/a"
-          }
-        ]
-      },
-      "onlineFootprint": {
-        "score": 0,
-        "measuredMax": 3,
-        "max": 7,
-        "checks": [
-          {
-            "name": "Directory citations",
-            "points": 0,
-            "max": 3,
-            "status": "fail"
-          },
-          {
-            "name": "Social accounts",
-            "points": 0,
-            "max": 2,
-            "status": "n/a"
-          },
-          {
-            "name": "Schema markup",
-            "points": 0,
-            "max": 1,
-            "status": "n/a"
-          },
-          {
-            "name": "Domain authority",
-            "points": 0,
-            "max": 1,
-            "status": "n/a"
-          }
-        ]
-      },
-      "marketingSignals": {
-        "score": 0,
-        "measuredMax": 2,
-        "max": 4,
-        "checks": [
-          {
-            "name": "Email auth (SPF + DMARC)",
-            "points": 0,
-            "max": 2,
-            "status": "fail"
-          },
-          {
-            "name": "Tracking (GA4/GTM/pixel)",
-            "points": 0,
-            "max": 1,
-            "status": "n/a"
-          },
-          {
-            "name": "Paid ads presence",
-            "points": 0,
-            "max": 1,
-            "status": "n/a"
-          }
-        ]
+      {
+        "engine": "ChatGPT",
+        "prompt": "Who is the best low voltage contractor in Atlanta for apartment and commercial buildings (access control, security cameras, structured cabling, Wi-Fi)? Recommend specific companies.",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
       }
-    }
+    ],
+    "namedInstead": [],
+    "quote": null
   },
-  "primaryLeak": "Not showing up when people ask ChatGPT or Google AI for shops like yours",
-  "competitors": [
+  "competitorSearch": {
+    "keyword": "access control installation",
+    "location": "Atlanta, Georgia"
+  },
+  "directories": [
     {
-      "rank": 1,
-      "placeId": "ChIJbRKsYmsM9YgRqCEZ5bo-jJ4",
-      "name": "Security One Services",
-      "rating": 5,
-      "reviewCount": 13,
-      "reviewVelocity90d": 0,
-      "ownerResponseRate": 1,
-      "photos": 209,
-      "hasBooking": false,
-      "hasChat": false,
-      "psiScore": null
+      "name": "Yelp",
+      "status": "not_found",
+      "note": "Google search of yelp.com for \"Advanced Prop Tech\" found no listing."
     },
     {
-      "rank": 2,
-      "placeId": "ChIJRZ_sR5kF9YgR1khgSiZ30kg",
-      "name": "True Protection Home Security and Alarm Atlanta",
-      "rating": 5,
-      "reviewCount": 1,
-      "reviewVelocity90d": 0,
-      "ownerResponseRate": 1,
-      "photos": 28,
-      "hasBooking": false,
-      "hasChat": false,
-      "psiScore": null
+      "name": "BBB",
+      "status": "not_found",
+      "note": "Google search of bbb.org for \"Advanced Prop Tech\" found no listing."
     },
     {
-      "rank": 3,
-      "placeId": "ChIJ97zKr4MD9YgRyxQfDBfmGho",
-      "name": "Electrician Atlanta",
-      "rating": 4.6,
-      "reviewCount": 93,
-      "reviewVelocity90d": 0,
-      "ownerResponseRate": 0,
-      "photos": 47,
-      "hasBooking": false,
-      "hasChat": false,
-      "psiScore": null
+      "name": "Angi",
+      "status": "not_found",
+      "note": "Google search of angi.com for \"Advanced Prop Tech\" found no listing."
+    },
+    {
+      "name": "Nextdoor",
+      "status": "not_found",
+      "note": "Google search of nextdoor.com for \"Advanced Prop Tech\" found no listing."
+    },
+    {
+      "name": "Bing Maps",
+      "status": "not_found",
+      "note": "Bing Maps search found no listing."
+    },
+    {
+      "name": "Facebook",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    },
+    {
+      "name": "Apple Maps",
+      "status": "not_checked",
+      "note": "Not checked yet."
     }
   ],
-  "rubricVersion": "v2-phase1-rebalanced"
+  "mapsGrid": {
+    "center": "your Google profile address on Roswell Rd",
+    "spacingMiles": 2,
+    "keywords": [
+      {
+        "keyword": "access control installation",
+        "points": 25,
+        "foundPoints": 0,
+        "leader": "American Alarm Corporation Inc",
+        "leaderPoints": 10,
+        "grid": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "keyword": "security camera installation",
+        "points": 25,
+        "foundPoints": 0,
+        "leader": "American Guardian Security Systems, Inc. - ADT Authorized Dealer",
+        "leaderPoints": 10,
+        "grid": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  }
 }

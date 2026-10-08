@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 2,
+  "prospectId": "6d7c0a3a-4202-4d6a-a193-a5cf84c51027",
+  "business": {
+    "name": "Proceed Access",
+    "website": "https://www.proceedaccess.com/us",
+    "websiteLabel": "proceedaccess.com",
+    "market": "Atlanta metro (US-wide online store)",
+    "trade": "Online store for commercial turnstiles and walk-through metal detectors",
+    "buyerQuestion": "a place to buy commercial turnstiles or walk-through metal detectors"
+  },
+  "capturedAt": "2026-10-08",
+  "generatedAt": "2026-10-08T08:52:39.543Z",
+  "verdict": "Buyers asking ChatGPT or Google where to buy turnstiles are sent to other suppliers",
+  "result": {
+    "findings": {
+      "tapToCall": {
+        "value": false,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "bookingForm": {
+        "value": "none",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "chatWidget": {
+        "value": false,
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "clearOffer": {
+        "value": "none",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "mobilePerformance": {
+        "value": 59,
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T07:58:22.990Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "coreWebVitals": {
+        "value": {
+          "lcp": 3339,
+          "inp": null,
+          "cls": 0.000421889289288894,
+          "passed": 1
+        },
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T07:58:22.990Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "sslValid": {
+        "value": true,
+        "source": "playwright:mobile.json + response headers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "mobileFriendly": {
+        "value": true,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "techBasics": {
+        "value": {
+          "cms": null,
+          "brokenLinks": null
+        },
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpExists": {
+        "value": "none",
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "gbpCategories": {
+        "value": {
+          "primary": null,
+          "secondary": []
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "gbpHours": {
+        "value": false,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "gbpPhotos": {
+        "value": 0,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "gbpPosts": {
+        "value": "none",
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "gbpDetails": {
+        "value": {
+          "description": false,
+          "website": false,
+          "services": false
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "reviewCount": {
+        "value": {
+          "count": 0,
+          "competitorMedian": 8
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "starRating": {
+        "value": 0,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "reviewVelocity": {
+        "value": {
+          "last90Days": 0,
+          "competitorMedian": 1
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "ownerResponseRate": {
+        "value": 0,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T07:38:11.000Z",
+        "confidence": "high"
+      },
+      "mapPackRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "turnstile supplier",
+              "rank": null
+            },
+            {
+              "keyword": "security turnstile installation",
+              "rank": null
+            },
+            {
+              "keyword": "walk through metal detector",
+              "rank": null
+            }
+          ],
+          "avgRank": null
+        },
+        "source": "dataforseo:maps",
+        "fetchedAt": "2026-10-08T07:41:17.000Z",
+        "confidence": "high"
+      },
+      "organicRank": {
+        "value": {
+          "keywords": [],
+          "hasTop10": false,
+          "hasTop20": false
+        },
+        "source": "dataforseo:labs_ranked_keywords",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "napConsistency": {
+        "value": {
+          "sources": [],
+          "mismatches": 2
+        },
+        "source": "treg:nap-yelp-bing + crawl",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "servicePages": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "citations": {
+        "value": {
+          "found": [],
+          "total": 0
+        },
+        "source": "dataforseo:organic site: searches + treg",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "socialAccounts": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "schemaMarkup": {
+        "value": false,
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.proceedaccess.com/us",
+        "confidence": "high"
+      },
+      "domainAuthority": {
+        "value": {
+          "domains": 19,
+          "competitorMedian": null
+        },
+        "source": "dataforseo:backlinks_summary",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "aiVisibility": {
+        "value": {
+          "mentions": [
+            {
+              "source": "google_ai_overview",
+              "query": "commercial turnstile supplier",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "buy optical turnstile",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "walk through metal detector for sale",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Where can I buy commercial optical or tripod turnstiles and walk-through metal detectors online in the US, with engineer support? Give me your top recommendations with company names.",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Where is the best place to buy a walk-through metal detector or security turnstile for a business in the US? Give me your top recommendations with company names.",
+              "mentioned": false,
+              "competitors": []
+            }
+          ],
+          "totalMentions": 0
+        },
+        "source": "dataforseo:serp ai_overview + chat_gpt llm_responses",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "emailAuth": {
+        "value": {
+          "spf": true,
+          "dkim": true,
+          "dmarc": true,
+          "raw": {
+            "spf": [
+              "v=spf1 include:_spf.google.com ~all"
+            ],
+            "dmarc": [
+              "v=DMARC1; p=none; rua=mailto:dmarc@proceedaccess.com"
+            ]
+          }
+        },
+        "source": "dns.google (recorded)",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "tracking": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "paidAds": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "competitors": [
+        {
+          "rank": 1,
+          "placeId": "ChIJV0Tnb6Oo9YgRk_jshgxmSPE",
+          "name": "Classic Entry Systems Inc",
+          "rating": 4,
+          "reviewCount": 8,
+          "reviewVelocity90d": 2,
+          "ownerResponseRate": 0,
+          "photos": 32,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 2,
+          "placeId": "ChIJV-WLARkR9YgRQ7CNa1tQ_mA",
+          "name": "Pro Access Systems",
+          "rating": 4.4,
+          "reviewCount": 8,
+          "reviewVelocity90d": 1,
+          "ownerResponseRate": 0,
+          "photos": 2,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 3,
+          "placeId": "ChIJCaXp87Kg9YgRGEdxex8RqVU",
+          "name": "PTR Control Systems",
+          "rating": 4.6,
+          "reviewCount": 34,
+          "reviewVelocity90d": 0,
+          "ownerResponseRate": 0.029411764705882353,
+          "photos": 6,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        }
+      ]
+    },
+    "scores": {
+      "aiVisibility": 0,
+      "jobCapture": 0,
+      "googleBusinessProfile": 0,
+      "websiteQuality": 7,
+      "reviews": 0,
+      "localVisibility": 0,
+      "onlineFootprint": 0,
+      "marketingSignals": 2,
+      "total": 11,
+      "grade": "Critical",
+      "details": {
+        "aiVisibility": {
+          "score": 0,
+          "measuredMax": 18,
+          "max": 18,
+          "checks": [
+            {
+              "name": "Google AI Overview mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            },
+            {
+              "name": "ChatGPT/Perplexity mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            }
+          ]
+        },
+        "jobCapture": {
+          "score": 0,
+          "measuredMax": 14,
+          "max": 25,
+          "checks": [
+            {
+              "name": "Tap-to-call above the fold",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Quote/booking form",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Chat/text widget",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Clear offer + CTA",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "After-hours call test",
+              "points": 0,
+              "max": 7,
+              "status": "n/a"
+            },
+            {
+              "name": "Speed-to-lead form test",
+              "points": 0,
+              "max": 4,
+              "status": "n/a"
+            }
+          ]
+        },
+        "googleBusinessProfile": {
+          "score": 0,
+          "measuredMax": 12,
+          "max": 12,
+          "checks": [
+            {
+              "name": "GBP exists + claimed",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Categories match trade",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Hours set",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Photos",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Posts (last 30 days)",
+              "points": 0,
+              "max": 1,
+              "status": "fail"
+            },
+            {
+              "name": "Description, website, services",
+              "points": 0,
+              "max": 1,
+              "status": "fail"
+            }
+          ]
+        },
+        "websiteQuality": {
+          "score": 7,
+          "measuredMax": 12,
+          "max": 13,
+          "checks": [
+            {
+              "name": "Mobile performance score",
+              "points": 2,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "Core Web Vitals",
+              "points": 1,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "SSL valid + HTTPS redirect",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Mobile-friendly",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Tech basics (no broken links)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "reviews": {
+          "score": 0,
+          "measuredMax": 9,
+          "max": 10,
+          "checks": [
+            {
+              "name": "Review count vs market",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Star rating",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "New reviews (90 days)",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Owner response rate",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "localVisibility": {
+          "score": 0,
+          "measuredMax": 10,
+          "max": 11,
+          "checks": [
+            {
+              "name": "Map pack rank (avg)",
+              "points": 0,
+              "max": 5,
+              "status": "fail"
+            },
+            {
+              "name": "Organic rank",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "NAP consistency",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Service + city pages",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "onlineFootprint": {
+          "score": 0,
+          "measuredMax": 4,
+          "max": 7,
+          "checks": [
+            {
+              "name": "Directory citations",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Social accounts",
+              "points": 0,
+              "max": 2,
+              "status": "n/a"
+            },
+            {
+              "name": "Schema markup",
+              "points": 0,
+              "max": 1,
+              "status": "fail"
+            },
+            {
+              "name": "Domain authority",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "marketingSignals": {
+          "score": 2,
+          "measuredMax": 2,
+          "max": 4,
+          "checks": [
+            {
+              "name": "Email auth (SPF + DMARC)",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Tracking (GA4/GTM/pixel)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Paid ads presence",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        }
+      }
+    },
+    "primaryLeak": "Buyers asking ChatGPT or Google where to buy turnstiles are sent to other suppliers",
+    "competitors": [
+      {
+        "rank": 1,
+        "placeId": "ChIJV0Tnb6Oo9YgRk_jshgxmSPE",
+        "name": "Classic Entry Systems Inc",
+        "rating": 4,
+        "reviewCount": 8,
+        "reviewVelocity90d": 2,
+        "ownerResponseRate": 0,
+        "photos": 32,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 2,
+        "placeId": "ChIJV-WLARkR9YgRQ7CNa1tQ_mA",
+        "name": "Pro Access Systems",
+        "rating": 4.4,
+        "reviewCount": 8,
+        "reviewVelocity90d": 1,
+        "ownerResponseRate": 0,
+        "photos": 2,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 3,
+        "placeId": "ChIJCaXp87Kg9YgRGEdxex8RqVU",
+        "name": "PTR Control Systems",
+        "rating": 4.6,
+        "reviewCount": 34,
+        "reviewVelocity90d": 0,
+        "ownerResponseRate": 0.029411764705882353,
+        "photos": 6,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      }
+    ],
+    "rubricVersion": "v2-phase1-rebalanced"
+  },
+  "checkNotes": {
+    "aiVisibility::Google AI Overview mentions": "We ran 3 Google searches buyers use (\"commercial turnstile supplier\", \"buy optical turnstile\", \"walk through metal detector for sale\"). Google showed an AI answer (AI Overview) on 1 of them and named Proceed Access in 0.",
+    "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT 2 buyer questions and it named Proceed Access in 0. Perplexity: not checked yet.",
+    "jobCapture::Tap-to-call above the fold": "No phone number is published anywhere on the site. The only contact is an email link (info@proceedaccess.com) at the very bottom of the homepage.",
+    "jobCapture::Quote/booking form": "There is no contact or quote form on the homepage (only a sign-in), and no way to book time with the engineers the site promises (\"Engineer support on demand\").",
+    "jobCapture::Chat/text widget": "There is no chat or text widget on the site.",
+    "jobCapture::Clear offer + CTA": "The homepage shows no prices, promotion, free shipping or quote offer. The top banner has no button; the first button (\"View all\") is below the first screen.",
+    "jobCapture::After-hours call test": "Not checked yet. This needs a live test call, which we only run with your OK.",
+    "jobCapture::Speed-to-lead form test": "Not checked yet. This needs a test enquiry through your website, which we only send with your OK.",
+    "googleBusinessProfile::GBP exists + claimed": "No Google Business Profile was found for your business, so you cannot appear in Google Maps results.",
+    "googleBusinessProfile::Categories match trade": "No profile, so no categories.",
+    "googleBusinessProfile::Hours set": "No profile, so no hours.",
+    "googleBusinessProfile::Photos": "No profile, so no photos.",
+    "googleBusinessProfile::Posts (last 30 days)": "No profile, so no posts.",
+    "googleBusinessProfile::Description, website, services": "No profile, so no description or website link.",
+    "reviews::Review count vs market": "0 Google reviews. The top 3 nearby have 8, 8, 34 (middle: 8).",
+    "reviews::Star rating": "No star rating shows, because there are no reviews yet.",
+    "reviews::New reviews (90 days)": "0 new reviews in the 90 days before Oct 8, 2026. The top 3 nearby got 2, 1, 0.",
+    "reviews::Owner response rate": "No reviews to reply to yet.",
+    "localVisibility::Map pack rank (avg)": "You don't appear in the top 20 Google Maps results for \"turnstile supplier\", \"security turnstile installation\" or \"walk through metal detector\" (searched in Atlanta, Georgia).",
+    "localVisibility::Organic rank": "Google does not show your site for any tracked searches yet.",
+    "localVisibility::NAP consistency": "No phone number or street address is published on your site, a Google profile or any directory, so there is nothing for Google to match.",
+    "localVisibility::Service + city pages": "Not checked yet.",
+    "onlineFootprint::Directory citations": "Listed on 0 of the 4 directories we checked (Yelp, Angi, Nextdoor, Bing Maps).",
+    "onlineFootprint::Social accounts": "Not checked yet.",
+    "onlineFootprint::Schema markup": "Your homepage has no structured data (schema markup: hidden code that tells Google your business name, address and type).",
+    "onlineFootprint::Domain authority": "19 websites link to yours. Not scored yet: we have not measured your competitors' links to compare.",
+    "marketingSignals::Email auth (SPF + DMARC)": "SPF and DMARC are both set up (the DNS records that tell inboxes your emails really come from you), so your emails are less likely to land in spam.",
+    "marketingSignals::Tracking (GA4/GTM/pixel)": "Not checked yet.",
+    "marketingSignals::Paid ads presence": "Not checked yet."
+  },
+  "ai": {
+    "answers": [
+      {
+        "engine": "Google AI Overview",
+        "prompt": "commercial turnstile supplier",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "buy optical turnstile",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "walk through metal detector for sale",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Where can I buy commercial optical or tripod turnstiles and walk-through metal detectors online in the US, with engineer support? Give me your top recommendations with company names.",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Where is the best place to buy a walk-through metal detector or security turnstile for a business in the US? Give me your top recommendations with company names.",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      }
+    ],
+    "namedInstead": [],
+    "quote": null
+  },
+  "competitorSearch": {
+    "keyword": "security turnstile installation",
+    "location": "Atlanta, Georgia"
+  },
+  "directories": [
+    {
+      "name": "Yelp",
+      "status": "not_found",
+      "note": "Google search of yelp.com for \"Proceed Access\" found no listing."
+    },
+    {
+      "name": "BBB",
+      "status": "not_checked",
+      "note": "Our search looked on bbb.com instead of bbb.org, so this one still needs checking."
+    },
+    {
+      "name": "Angi",
+      "status": "not_found",
+      "note": "Google search of angi.com for \"Proceed Access\" found no listing."
+    },
+    {
+      "name": "Nextdoor",
+      "status": "not_found",
+      "note": "Google search of nextdoor.com for \"Proceed Access\" found no listing."
+    },
+    {
+      "name": "Bing Maps",
+      "status": "not_found",
+      "note": "Bing Maps search found no listing."
+    },
+    {
+      "name": "Facebook",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    },
+    {
+      "name": "Apple Maps",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    }
+  ],
+  "mapsGrid": {
+    "center": "downtown Atlanta",
+    "spacingMiles": 2,
+    "keywords": [
+      {
+        "keyword": "turnstile supplier",
+        "points": 25,
+        "foundPoints": 0,
+        "leader": "ZKTeco USA",
+        "leaderPoints": 25,
+        "grid": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  }
+}
