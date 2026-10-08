@@ -13,32 +13,27 @@ import {
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'How it works',
+  title: 'How Ghost System works',
   description:
-    'Score the leak, pick the path, go live in 72 business hours, then cover phones — Job Capture for high-ticket trades and home services.',
+    'Get your free Job Leak Score, book a Launch Call, and go live in 72 hours — Ghost System for high-ticket trades.',
   path: '/how-it-works',
 })
 
 const STEPS = [
   {
     n: '01',
-    title: 'Score the leak',
-    body: 'Start with a free Job Leak Scorecard. We map site and phone gaps in owner language — jobs and calls, not SEO scores.',
+    title: 'Get your free Job Leak Score',
+    body: 'Start with a free scan showing your Maps rank vs competitors, whether AI assistants recommend you, review health, and after-hours coverage. Human-reviewed, back within a day.',
   },
   {
     n: '02',
-    title: 'Pick the path',
-    body: 'Book a Launch Call. Choose Job Capture Launch ($4,997), Website Launch ($1,997), or Ghost Agent — C is the default when the site is the leak.',
+    title: 'Book a Launch Call',
+    body: '15-20 minutes. We walk through your leak map and book Ghost System if you want it fixed: $4,997 setup + $500/month.',
   },
   {
     n: '03',
-    title: 'Go live in 72 business hours',
-    body: 'We set up a lead-capture website for your business. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
-  },
-  {
-    n: '04',
-    title: 'Cover phones + optimize',
-    body: 'Missed calls, after-hours, and estimate follow-up route to a booking agent wired to the same CRM. You stay on the tools; jobs book into the calendar.',
+    title: 'Ghost System goes live in 72 hours',
+    body: 'Lead-capture website you own, voice agent on the phones (missed calls, after-hours, estimate follow-up), and Google Business Profile cleanup. Live in 72 business hours or we work free until it is.',
   },
 ] as const
 
@@ -62,7 +57,7 @@ export default function HowItWorksPage() {
         style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
       >
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          How it works · four steps
+          How it works — three steps
         </div>
         <h1
           style={{
@@ -73,10 +68,10 @@ export default function HowItWorksPage() {
             maxWidth: '18ch',
           }}
         >
-          How does Service Ghost work?
+          How does Ghost System work?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost is DFY job capture for money trades: diagnose the leak, launch a lead-capture website you own within 72 business hours, then put a Ghost on the phones so missed calls become booked jobs.
+          Get your free Job Leak Score, book a Launch Call if you want it fixed, then Ghost System goes live in 72 hours — website, voice agent, and GBP management for high-ticket trades.
         </p>
       </section>
 
@@ -131,11 +126,11 @@ export default function HowItWorksPage() {
         }}
       >
         <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)', maxWidth: '42ch' }}>
-          Next: get the free Scorecard, or skip to a Launch Call if you already know the leak.
+          Next: get the free Job Leak Score, or skip straight to a Launch Call.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
-            Free Scorecard
+          <Link href="/#scan" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
+            Get Job Leak Score
           </Link>
           <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '14px 22px' }}>
             Book Launch Call
