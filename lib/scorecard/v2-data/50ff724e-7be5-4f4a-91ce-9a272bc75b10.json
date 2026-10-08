@@ -1,0 +1,1134 @@
+{
+  "schemaVersion": 2,
+  "prospectId": "50ff724e-7be5-4f4a-91ce-9a272bc75b10",
+  "business": {
+    "name": "American Pipelining Solutions",
+    "website": "https://www.americanpipeliningsolutions.com/",
+    "websiteLabel": "americanpipeliningsolutions.com",
+    "market": "Anderson, SC",
+    "trade": "CIPP lining supplies, trenchless equipment and installer training",
+    "buyerQuestion": "a CIPP lining supplier in Anderson, South Carolina"
+  },
+  "capturedAt": "2026-10-08",
+  "generatedAt": "2026-10-08T11:49:36.649Z",
+  "verdict": "No quote form, booking or chat on the homepage — visitors have to call — and emails you send can be marked as spam",
+  "topFindings": [
+    "There is no quote form, booking link or chat on your homepage. People can tap (888) 258-9359, but they cannot send an enquiry without calling."
+  ],
+  "result": {
+    "findings": {
+      "tapToCall": {
+        "value": true,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "bookingForm": {
+        "value": "none",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "chatWidget": {
+        "value": false,
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "clearOffer": {
+        "value": "one",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "mobilePerformance": {
+        "value": 91,
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T10:43:17.968Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "coreWebVitals": {
+        "value": {
+          "lcp": 1836,
+          "inp": null,
+          "cls": 0,
+          "passed": 2
+        },
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T10:43:17.968Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "sslValid": {
+        "value": true,
+        "source": "playwright:mobile.json + response headers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "mobileFriendly": {
+        "value": true,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "techBasics": {
+        "value": {
+          "cms": null,
+          "brokenLinks": null
+        },
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpExists": {
+        "value": "claimed",
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T10:27:32.000Z",
+        "evidenceUrl": "https://www.google.com/maps?cid=14502508637247409402",
+        "confidence": "high"
+      },
+      "gbpCategories": {
+        "value": {
+          "primary": "Plumbing supply store",
+          "secondary": []
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T10:27:32.000Z",
+        "confidence": "high"
+      },
+      "gbpHours": {
+        "value": true,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T10:27:32.000Z",
+        "confidence": "high"
+      },
+      "gbpPhotos": {
+        "value": 245,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T10:27:32.000Z",
+        "confidence": "high"
+      },
+      "gbpPosts": {
+        "value": null,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T10:27:32.000Z",
+        "confidence": "high"
+      },
+      "gbpDetails": {
+        "value": {
+          "description": true,
+          "website": true,
+          "services": false
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T10:27:32.000Z",
+        "confidence": "high"
+      },
+      "reviewCount": {
+        "value": {
+          "count": 50,
+          "competitorMedian": 33
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "starRating": {
+        "value": 5,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "reviewVelocity": {
+        "value": {
+          "last90Days": 6,
+          "competitorMedian": 0
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "ownerResponseRate": {
+        "value": 1,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "mapPackRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "cipp lining supplies",
+              "rank": 1
+            },
+            {
+              "keyword": "plumbing supply store",
+              "rank": 4
+            }
+          ],
+          "avgRank": 2.5
+        },
+        "source": "dataforseo:maps",
+        "fetchedAt": "2026-10-08T10:33:45.000Z",
+        "confidence": "high"
+      },
+      "organicRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "american pipelining solutions",
+              "rank": 1
+            },
+            {
+              "keyword": "american pipeline solutions",
+              "rank": 2
+            },
+            {
+              "keyword": "aps anderson sc",
+              "rank": 2
+            },
+            {
+              "keyword": "aps pipe",
+              "rank": 2
+            },
+            {
+              "keyword": "raptor cutter",
+              "rank": 2
+            },
+            {
+              "keyword": "high-speed drain cleaning machine",
+              "rank": 3
+            },
+            {
+              "keyword": "raptor cutters",
+              "rank": 3
+            },
+            {
+              "keyword": "versalight",
+              "rank": 3
+            },
+            {
+              "keyword": "aps piping",
+              "rank": 4
+            },
+            {
+              "keyword": "aps pipes",
+              "rank": 5
+            },
+            {
+              "keyword": "pipe lining equipment",
+              "rank": 8
+            },
+            {
+              "keyword": "trenchless pipe repair kit",
+              "rank": 8
+            },
+            {
+              "keyword": "inversion construction",
+              "rank": 9
+            },
+            {
+              "keyword": "lining equipment",
+              "rank": 9
+            },
+            {
+              "keyword": "us pipelining services",
+              "rank": 9
+            },
+            {
+              "keyword": "aps tooling",
+              "rank": 10
+            },
+            {
+              "keyword": "pipe lining machine",
+              "rank": 10
+            },
+            {
+              "keyword": "us pipelining llc",
+              "rank": 10
+            },
+            {
+              "keyword": "american trenchless",
+              "rank": 11
+            },
+            {
+              "keyword": "inversion liner",
+              "rank": 11
+            },
+            {
+              "keyword": "inversion lining",
+              "rank": 12
+            },
+            {
+              "keyword": "pipe lining equipment for sale",
+              "rank": 12
+            },
+            {
+              "keyword": "pipe lining supplies",
+              "rank": 12
+            },
+            {
+              "keyword": "resin pipe lining",
+              "rank": 13
+            },
+            {
+              "keyword": "mainlining america",
+              "rank": 14
+            },
+            {
+              "keyword": "pipeline training institute",
+              "rank": 15
+            },
+            {
+              "keyword": "versa lighting",
+              "rank": 15
+            },
+            {
+              "keyword": "cipp uv curing",
+              "rank": 16
+            },
+            {
+              "keyword": "in line renewal solutions",
+              "rank": 16
+            },
+            {
+              "keyword": "pipe certification",
+              "rank": 16
+            },
+            {
+              "keyword": "astm f2019",
+              "rank": 18
+            },
+            {
+              "keyword": "in-line renewal solutions",
+              "rank": 18
+            },
+            {
+              "keyword": "uv liner",
+              "rank": 18
+            },
+            {
+              "keyword": "aps sanford",
+              "rank": 19
+            },
+            {
+              "keyword": "pipe patch kit",
+              "rank": 19
+            },
+            {
+              "keyword": "pipe patch",
+              "rank": 20
+            },
+            {
+              "keyword": "aps tampa",
+              "rank": 21
+            },
+            {
+              "keyword": "uv pipe",
+              "rank": 21
+            },
+            {
+              "keyword": "mainlining america llc",
+              "rank": 22
+            },
+            {
+              "keyword": "raptor copper cutters",
+              "rank": 22
+            },
+            {
+              "keyword": "trimming pipe",
+              "rank": 23
+            },
+            {
+              "keyword": "versalume",
+              "rank": 23
+            },
+            {
+              "keyword": "american pipeliners association",
+              "rank": 24
+            },
+            {
+              "keyword": "raptor inside pipe cutter",
+              "rank": 24
+            },
+            {
+              "keyword": "aps guide",
+              "rank": 25
+            },
+            {
+              "keyword": "astm f1216",
+              "rank": 25
+            },
+            {
+              "keyword": "ipp solutions",
+              "rank": 26
+            },
+            {
+              "keyword": "am-liner",
+              "rank": 27
+            },
+            {
+              "keyword": "aps sheffield",
+              "rank": 27
+            },
+            {
+              "keyword": "pipeline solutions",
+              "rank": 27
+            }
+          ],
+          "hasTop10": true,
+          "hasTop20": true
+        },
+        "source": "dataforseo:labs_ranked_keywords",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "napConsistency": {
+        "value": {
+          "sources": [
+            {
+              "source": "Google Business Profile",
+              "phone": "+1888-258-9359",
+              "address": "233 Camson Rd, Anderson, SC 29625"
+            },
+            {
+              "source": "Website",
+              "phone": "(888) 258-9359",
+              "address": "233 Camson Road, Anderson, SC 29625"
+            }
+          ],
+          "mismatches": 0
+        },
+        "source": "treg:nap-yelp-bing + crawl",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "servicePages": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "citations": {
+        "value": {
+          "found": [],
+          "total": 0
+        },
+        "source": "dataforseo:organic site: searches + treg",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "socialAccounts": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "schemaMarkup": {
+        "value": true,
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://www.americanpipeliningsolutions.com/",
+        "confidence": "high"
+      },
+      "domainAuthority": {
+        "value": {
+          "domains": 38,
+          "competitorMedian": null
+        },
+        "source": "dataforseo:backlinks_summary",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "aiVisibility": {
+        "value": {
+          "mentions": [
+            {
+              "source": "google_ai_overview",
+              "query": "CIPP lining supplies",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "trenchless pipe lining Anderson SC",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "plumbing supply Anderson SC",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Who sells CIPP lining supplies near Anderson, SC?",
+              "mentioned": true,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Who sells CIPP lining supplies near Anderson, SC?",
+              "mentioned": true,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Who sells CIPP lining supplies near Anderson, SC?",
+              "mentioned": true,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best trenchless pipe lining supplier in Anderson South Carolina?",
+              "mentioned": true,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best trenchless pipe lining supplier in Anderson South Carolina?",
+              "mentioned": true,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Best trenchless pipe lining supplier in Anderson South Carolina?",
+              "mentioned": true,
+              "competitors": []
+            }
+          ],
+          "totalMentions": 6
+        },
+        "source": "dataforseo:serp ai_overview + llm scrapers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "emailAuth": {
+        "value": {
+          "spf": false,
+          "dkim": false,
+          "dmarc": false,
+          "raw": {
+            "spf": [],
+            "dmarc": []
+          }
+        },
+        "source": "dns.google (recorded)",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "tracking": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "paidAds": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "competitors": [
+        {
+          "rank": 1,
+          "placeId": "ChIJW0ptdvhuWIgRc9mSuFMdw8Q",
+          "name": "Anderson Winnelson",
+          "rating": 4.8,
+          "reviewCount": 45,
+          "reviewVelocity90d": 1,
+          "ownerResponseRate": 0.022222222222222223,
+          "photos": 14,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 2,
+          "placeId": "ChIJLbx1EdVuWIgR4meMTb7DsVM",
+          "name": "ProSource Plumbing Supply",
+          "rating": 4.7,
+          "reviewCount": 33,
+          "reviewVelocity90d": 0,
+          "ownerResponseRate": 0.3939393939393939,
+          "photos": 19,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 3,
+          "placeId": "ChIJh-oSZCpvWIgRKxb-h3QdBB0",
+          "name": "Johnstone Supply",
+          "rating": 4,
+          "reviewCount": 16,
+          "reviewVelocity90d": 0,
+          "ownerResponseRate": 0.125,
+          "photos": 30,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        }
+      ]
+    },
+    "scores": {
+      "aiVisibility": 9,
+      "jobCapture": 5,
+      "googleBusinessProfile": 10,
+      "websiteQuality": 11,
+      "reviews": 8,
+      "localVisibility": 10,
+      "onlineFootprint": 1,
+      "marketingSignals": 0,
+      "total": 68,
+      "grade": "Bleeding",
+      "details": {
+        "aiVisibility": {
+          "score": 9,
+          "measuredMax": 18,
+          "max": 18,
+          "checks": [
+            {
+              "name": "Google AI Overview mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            },
+            {
+              "name": "ChatGPT/Perplexity mentions",
+              "points": 9,
+              "max": 9,
+              "status": "pass"
+            }
+          ]
+        },
+        "jobCapture": {
+          "score": 5,
+          "measuredMax": 14,
+          "max": 25,
+          "checks": [
+            {
+              "name": "Tap-to-call above the fold",
+              "points": 4,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Quote/booking form",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Chat/text widget",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Clear offer + CTA",
+              "points": 1,
+              "max": 3,
+              "status": "warn"
+            },
+            {
+              "name": "After-hours call test",
+              "points": 0,
+              "max": 7,
+              "status": "n/a"
+            },
+            {
+              "name": "Speed-to-lead form test",
+              "points": 0,
+              "max": 4,
+              "status": "n/a"
+            }
+          ]
+        },
+        "googleBusinessProfile": {
+          "score": 10,
+          "measuredMax": 11,
+          "max": 12,
+          "checks": [
+            {
+              "name": "GBP exists + claimed",
+              "points": 4,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Categories match trade",
+              "points": 1,
+              "max": 2,
+              "status": "warn"
+            },
+            {
+              "name": "Hours set",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Photos",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Posts (last 30 days)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Description, website, services",
+              "points": 1,
+              "max": 1,
+              "status": "warn"
+            }
+          ]
+        },
+        "websiteQuality": {
+          "score": 11,
+          "measuredMax": 12,
+          "max": 13,
+          "checks": [
+            {
+              "name": "Mobile performance score",
+              "points": 4,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Core Web Vitals",
+              "points": 3,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "SSL valid + HTTPS redirect",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Mobile-friendly",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Tech basics (no broken links)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "reviews": {
+          "score": 8,
+          "measuredMax": 8,
+          "max": 10,
+          "checks": [
+            {
+              "name": "Review count vs market",
+              "points": 4,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Star rating",
+              "points": 3,
+              "max": 3,
+              "status": "pass"
+            },
+            {
+              "name": "New reviews (90 days)",
+              "points": 0,
+              "max": 2,
+              "status": "n/a"
+            },
+            {
+              "name": "Owner response rate",
+              "points": 1,
+              "max": 1,
+              "status": "pass"
+            }
+          ]
+        },
+        "localVisibility": {
+          "score": 10,
+          "measuredMax": 10,
+          "max": 11,
+          "checks": [
+            {
+              "name": "Map pack rank (avg)",
+              "points": 5,
+              "max": 5,
+              "status": "pass"
+            },
+            {
+              "name": "Organic rank",
+              "points": 3,
+              "max": 3,
+              "status": "pass"
+            },
+            {
+              "name": "NAP consistency",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Service + city pages",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "onlineFootprint": {
+          "score": 1,
+          "measuredMax": 4,
+          "max": 7,
+          "checks": [
+            {
+              "name": "Directory citations",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Social accounts",
+              "points": 0,
+              "max": 2,
+              "status": "n/a"
+            },
+            {
+              "name": "Schema markup",
+              "points": 1,
+              "max": 1,
+              "status": "pass"
+            },
+            {
+              "name": "Domain authority",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "marketingSignals": {
+          "score": 0,
+          "measuredMax": 2,
+          "max": 4,
+          "checks": [
+            {
+              "name": "Email auth (SPF + DMARC)",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Tracking (GA4/GTM/pixel)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Paid ads presence",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        }
+      }
+    },
+    "primaryLeak": "No quote form, booking or chat on the homepage — visitors have to call — and emails you send can be marked as spam",
+    "competitors": [
+      {
+        "rank": 1,
+        "placeId": "ChIJW0ptdvhuWIgRc9mSuFMdw8Q",
+        "name": "Anderson Winnelson",
+        "rating": 4.8,
+        "reviewCount": 45,
+        "reviewVelocity90d": 1,
+        "ownerResponseRate": 0.022222222222222223,
+        "photos": 14,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 2,
+        "placeId": "ChIJLbx1EdVuWIgR4meMTb7DsVM",
+        "name": "ProSource Plumbing Supply",
+        "rating": 4.7,
+        "reviewCount": 33,
+        "reviewVelocity90d": 0,
+        "ownerResponseRate": 0.3939393939393939,
+        "photos": 19,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 3,
+        "placeId": "ChIJh-oSZCpvWIgRKxb-h3QdBB0",
+        "name": "Johnstone Supply",
+        "rating": 4,
+        "reviewCount": 16,
+        "reviewVelocity90d": 0,
+        "ownerResponseRate": 0.125,
+        "photos": 30,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      }
+    ],
+    "rubricVersion": "v2-phase1-rebalanced"
+  },
+  "checkNotes": {
+    "aiVisibility::Google AI Overview mentions": "We ran 3 Google searches buyers use (\"CIPP lining supplies\", \"trenchless pipe lining Anderson SC\", \"plumbing supply Anderson SC\"). Google showed an AI answer (AI Overview) on 1 of them and named American Pipelining Solutions in 0.",
+    "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT, Gemini and Perplexity 2 buyer questions each (6 questions in total) and they named American Pipelining Solutions in 6.",
+    "jobCapture::Tap-to-call above the fold": "Your phone number, (888) 258-9359, is a tap-to-call link at the top of the homepage, so people on phones can call without copying it.",
+    "jobCapture::Quote/booking form": "There is no contact or quote form on the homepage or contact page, and no way to book a time online.",
+    "jobCapture::Chat/text widget": "There is no chat or text widget on your homepage.",
+    "jobCapture::Clear offer + CTA": "The homepage menu has a CONTACT button above the first screen, but no free quote, training slot or assessment is offered.",
+    "jobCapture::After-hours call test": "Not checked yet. This needs a live test call, which we only run with your OK.",
+    "jobCapture::Speed-to-lead form test": "Not checked yet. This needs a test enquiry through your website, which we only send with your OK.",
+    "websiteQuality::Mobile performance score": "Google's Lighthouse speed test scored your homepage 91 out of 100 on a phone (90 or more is good). The main content took 1.8 seconds to load, against Google's target of 2.5 seconds. On a desktop computer it scored 96.",
+    "websiteQuality::Core Web Vitals": "Main content load time (LCP): 1.8 seconds, which meets Google's 2.5-second target. Layout shifting while the page loads (CLS): 0, which meets the 0.1 target. Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet.",
+    "websiteQuality::SSL valid + HTTPS redirect": "Your security certificate (SSL) is valid, so browsers open your site without a warning.",
+    "websiteQuality::Mobile-friendly": "Your homepage fits a phone screen, with no sideways scrolling.",
+    "websiteQuality::Tech basics (no broken links)": "Not checked yet. This needs a scan of every page on your site for broken links.",
+    "googleBusinessProfile::GBP exists + claimed": "Your Google Business Profile exists and is claimed.",
+    "googleBusinessProfile::Categories match trade": "Categories: Plumbing supply store.",
+    "googleBusinessProfile::Hours set": "Opening hours are set.",
+    "googleBusinessProfile::Photos": "245 photos on your profile. The top 3 nearby have 14, 19, 30.",
+    "googleBusinessProfile::Posts (last 30 days)": "Not checked yet.",
+    "googleBusinessProfile::Description, website, services": "Website link: yes. Description: yes. Services list: not checked yet.",
+    "reviews::Review count vs market": "50 Google reviews. The top 3 nearby have 45, 33, 16 (middle: 33).",
+    "reviews::Star rating": "5.0 stars.",
+    "reviews::New reviews (90 days)": "Not scored: the top 3 nearby also got 0 new reviews in the 90 days before Oct 8, 2026, so there is nothing to compare against.",
+    "reviews::Owner response rate": "You replied to 100% of your most recent reviews.",
+    "localVisibility::Map pack rank (avg)": "You're #1 on Google Maps for \"cipp lining supplies\". You're #4 on Google Maps for \"plumbing supply store\" (searched in Anderson, South Carolina).",
+    "localVisibility::Organic rank": "Google shows your site for 50 searches. Your best spot is #1 for \"american pipelining solutions\".",
+    "localVisibility::NAP consistency": "Your name, address and phone number match on your website and Google profile.",
+    "localVisibility::Service + city pages": "Not checked yet.",
+    "onlineFootprint::Directory citations": "Listed on 0 of the 5 directories we checked (Yelp, BBB, Angi, Nextdoor, Bing Maps).",
+    "onlineFootprint::Social accounts": "Not checked yet.",
+    "onlineFootprint::Schema markup": "Your homepage has structured data (schema markup: hidden code that tells Google your business name, address and type).",
+    "onlineFootprint::Domain authority": "38 websites link to yours. Not scored yet: we have not measured your competitors' links to compare.",
+    "marketingSignals::Email auth (SPF + DMARC)": "There is no SPF record (the DNS entry that lists which servers may send email for americanpipeliningsolutions.com). There is also no DMARC record (the policy that tells inboxes what to do with email that fails these checks).",
+    "marketingSignals::Tracking (GA4/GTM/pixel)": "Not checked yet.",
+    "marketingSignals::Paid ads presence": "Not checked yet."
+  },
+  "ai": {
+    "answers": [
+      {
+        "engine": "Google AI Overview",
+        "prompt": "CIPP lining supplies",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "trenchless pipe lining Anderson SC",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "plumbing supply Anderson SC",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Who sells CIPP lining supplies near Anderson, SC?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Who sells CIPP lining supplies near Anderson, SC?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Who sells CIPP lining supplies near Anderson, SC?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Best trenchless pipe lining supplier in Anderson South Carolina?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Best trenchless pipe lining supplier in Anderson South Carolina?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Best trenchless pipe lining supplier in Anderson South Carolina?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "What do people say about American Pipelining Solutions americanpipeliningsolutions.com?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What do people say about American Pipelining Solutions americanpipeliningsolutions.com?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What do people say about American Pipelining Solutions americanpipeliningsolutions.com?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      }
+    ],
+    "namedInstead": [
+      {
+        "name": "MaxLiner USA",
+        "answers": 2
+      },
+      {
+        "name": "CIPP Industries",
+        "answers": 2
+      },
+      {
+        "name": "Clean Flo Sewer and Septic",
+        "answers": 2
+      }
+    ],
+    "quote": {
+      "engine": "ChatGPT",
+      "prompt": "What do people say about American Pipelining Solutions americanpipeliningsolutions.com?",
+      "text": "The overall reputation I found is very positive, but most of the public reviews are from contractors who bought equipment or attended APS training."
+    }
+  },
+  "competitorSearch": {
+    "keyword": "plumbing supply store",
+    "location": "Anderson, South Carolina"
+  },
+  "directories": [
+    {
+      "name": "Yelp",
+      "status": "not_found",
+      "note": "Google search of yelp.com for \"American Pipelining Solutions\" found no listing."
+    },
+    {
+      "name": "BBB",
+      "status": "not_found",
+      "note": "Google search of bbb.org for \"American Pipelining Solutions\" found no listing."
+    },
+    {
+      "name": "Angi",
+      "status": "not_found",
+      "note": "Google search of angi.com for \"American Pipelining Solutions\" found no listing."
+    },
+    {
+      "name": "Nextdoor",
+      "status": "not_found",
+      "note": "Google search of nextdoor.com for \"American Pipelining Solutions\" found no listing."
+    },
+    {
+      "name": "Bing Maps",
+      "status": "not_found",
+      "note": "Bing Maps search found no listing."
+    },
+    {
+      "name": "Facebook",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    },
+    {
+      "name": "Apple Maps",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    }
+  ],
+  "mapsGrid": {
+    "center": "your Google profile address on Camson Road",
+    "spacingMiles": 2,
+    "keywords": [
+      {
+        "keyword": "cipp lining supplies",
+        "points": 25,
+        "foundPoints": 25,
+        "leader": "APS - American Pipelining Solutions",
+        "leaderPoints": 25,
+        "grid": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    ]
+  }
+}

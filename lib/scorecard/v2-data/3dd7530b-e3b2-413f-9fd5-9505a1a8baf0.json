@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 2,
+  "prospectId": "3dd7530b-e3b2-413f-9fd5-9505a1a8baf0",
+  "business": {
+    "name": "Your Own BPO",
+    "website": "https://yourownbpo.virtualagentos.com/",
+    "websiteLabel": "yourownbpo.virtualagentos.com",
+    "market": "Cebu, Philippines",
+    "trade": "BPO / virtual assistant agency (CebuVA / VirtualAgentOS)",
+    "buyerQuestion": "a BPO or virtual assistant agency in Cebu"
+  },
+  "capturedAt": "2026-10-08",
+  "generatedAt": "2026-10-08T11:48:57.991Z",
+  "verdict": "No Google Business Profile, and buyers asking ChatGPT, Gemini or Perplexity for a BPO in Cebu are sent to other companies",
+  "topFindings": [
+    "No Google Business Profile was found for your business, so you cannot appear in Google Maps results.",
+    "When we asked ChatGPT, Gemini and Perplexity 2 buyer questions each, they named you in 0 of 6 answers.",
+    "Your homepage has no phone number. The first button, \"CLAIM YOUR OWN BPO\", sits below the first screen on a phone.",
+    "On Google Maps, you weren't in the top 20 at any of the 25 spots we checked for \"BPO company\"."
+  ],
+  "result": {
+    "findings": {
+      "tapToCall": {
+        "value": false,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "bookingForm": {
+        "value": "form_only",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "chatWidget": {
+        "value": false,
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "clearOffer": {
+        "value": "one",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "mobilePerformance": {
+        "value": 79,
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T10:45:54.924Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "coreWebVitals": {
+        "value": {
+          "lcp": 5150,
+          "inp": null,
+          "cls": 0.0848597670020601,
+          "passed": 1
+        },
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T10:45:54.924Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "sslValid": {
+        "value": true,
+        "source": "playwright:mobile.json + response headers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "mobileFriendly": {
+        "value": true,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "techBasics": {
+        "value": {
+          "cms": null,
+          "brokenLinks": null
+        },
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpExists": {
+        "value": "none",
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpCategories": {
+        "value": {
+          "primary": null,
+          "secondary": []
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpHours": {
+        "value": false,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpPhotos": {
+        "value": 0,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpPosts": {
+        "value": "none",
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpDetails": {
+        "value": {
+          "description": false,
+          "website": false,
+          "services": false
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "reviewCount": {
+        "value": {
+          "count": 0,
+          "competitorMedian": 106
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "starRating": {
+        "value": 0,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "reviewVelocity": {
+        "value": {
+          "last90Days": 0,
+          "competitorMedian": 1
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "ownerResponseRate": {
+        "value": 0,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "mapPackRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "BPO company",
+              "rank": null
+            },
+            {
+              "keyword": "call center",
+              "rank": null
+            },
+            {
+              "keyword": "virtual assistant agency",
+              "rank": null
+            }
+          ],
+          "avgRank": null
+        },
+        "source": "dataforseo:maps",
+        "fetchedAt": "2026-10-08T10:27:34.000Z",
+        "confidence": "high"
+      },
+      "organicRank": {
+        "value": {
+          "keywords": [],
+          "hasTop10": false,
+          "hasTop20": false
+        },
+        "source": "dataforseo:labs_ranked_keywords",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "napConsistency": {
+        "value": {
+          "sources": [],
+          "mismatches": 2
+        },
+        "source": "treg:nap-yelp-bing + crawl",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "servicePages": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "citations": {
+        "value": {
+          "found": [],
+          "total": 0
+        },
+        "source": "dataforseo:organic site: searches + treg",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "socialAccounts": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "schemaMarkup": {
+        "value": false,
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://yourownbpo.virtualagentos.com/",
+        "confidence": "high"
+      },
+      "domainAuthority": {
+        "value": {
+          "domains": 1,
+          "competitorMedian": null
+        },
+        "source": "dataforseo:backlinks_summary",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "aiVisibility": {
+        "value": {
+          "mentions": [
+            {
+              "source": "google_ai_overview",
+              "query": "BPO company Cebu",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "virtual assistant agency Cebu",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "CebuVA",
+              "mentioned": true,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best BPO company in Cebu Philippines?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best BPO company in Cebu Philippines?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Best BPO company in Cebu Philippines?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best virtual assistant agency in Cebu?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best virtual assistant agency in Cebu?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Best virtual assistant agency in Cebu?",
+              "mentioned": false,
+              "competitors": []
+            }
+          ],
+          "totalMentions": 1
+        },
+        "source": "dataforseo:serp ai_overview + llm scrapers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "emailAuth": {
+        "value": {
+          "spf": false,
+          "dkim": false,
+          "dmarc": false,
+          "raw": {
+            "spf": [],
+            "dmarc": []
+          }
+        },
+        "source": "dns.google (recorded)",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "tracking": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "paidAds": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "competitors": [
+        {
+          "rank": 1,
+          "placeId": "ChIJN_i7sFSZqTMRfT8fEqQYJkI",
+          "name": "Logix BPO",
+          "rating": 4.9,
+          "reviewCount": 261,
+          "reviewVelocity90d": 1,
+          "ownerResponseRate": 0,
+          "photos": 11,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 2,
+          "placeId": "ChIJYdbl40uZqTMRkf70vqWPKZg",
+          "name": "Stark BPO Services",
+          "rating": 4.9,
+          "reviewCount": 33,
+          "reviewVelocity90d": 0,
+          "ownerResponseRate": 0.06060606060606061,
+          "photos": 72,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 3,
+          "placeId": "ChIJvV8qSdGZqTMR3-4Z9UBvwv8",
+          "name": "ContactPoint360 Philippines",
+          "rating": 4.8,
+          "reviewCount": 106,
+          "reviewVelocity90d": 2,
+          "ownerResponseRate": 0,
+          "photos": 45,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        }
+      ]
+    },
+    "scores": {
+      "aiVisibility": 5,
+      "jobCapture": 3,
+      "googleBusinessProfile": 0,
+      "websiteQuality": 8,
+      "reviews": 0,
+      "localVisibility": 0,
+      "onlineFootprint": 0,
+      "marketingSignals": 0,
+      "total": 20,
+      "grade": "Critical",
+      "details": {
+        "aiVisibility": {
+          "score": 5,
+          "measuredMax": 18,
+          "max": 18,
+          "checks": [
+            {
+              "name": "Google AI Overview mentions",
+              "points": 5,
+              "max": 9,
+              "status": "warn"
+            },
+            {
+              "name": "ChatGPT/Perplexity mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            }
+          ]
+        },
+        "jobCapture": {
+          "score": 3,
+          "measuredMax": 14,
+          "max": 25,
+          "checks": [
+            {
+              "name": "Tap-to-call above the fold",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Quote/booking form",
+              "points": 2,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "Chat/text widget",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Clear offer + CTA",
+              "points": 1,
+              "max": 3,
+              "status": "warn"
+            },
+            {
+              "name": "After-hours call test",
+              "points": 0,
+              "max": 7,
+              "status": "n/a"
+            },
+            {
+              "name": "Speed-to-lead form test",
+              "points": 0,
+              "max": 4,
+              "status": "n/a"
+            }
+          ]
+        },
+        "googleBusinessProfile": {
+          "score": 0,
+          "measuredMax": 12,
+          "max": 12,
+          "checks": [
+            {
+              "name": "GBP exists + claimed",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Categories match trade",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Hours set",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Photos",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Posts (last 30 days)",
+              "points": 0,
+              "max": 1,
+              "status": "fail"
+            },
+            {
+              "name": "Description, website, services",
+              "points": 0,
+              "max": 1,
+              "status": "fail"
+            }
+          ]
+        },
+        "websiteQuality": {
+          "score": 8,
+          "measuredMax": 12,
+          "max": 13,
+          "checks": [
+            {
+              "name": "Mobile performance score",
+              "points": 3,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Core Web Vitals",
+              "points": 1,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "SSL valid + HTTPS redirect",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Mobile-friendly",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Tech basics (no broken links)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "reviews": {
+          "score": 0,
+          "measuredMax": 9,
+          "max": 10,
+          "checks": [
+            {
+              "name": "Review count vs market",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Star rating",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "New reviews (90 days)",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Owner response rate",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "localVisibility": {
+          "score": 0,
+          "measuredMax": 10,
+          "max": 11,
+          "checks": [
+            {
+              "name": "Map pack rank (avg)",
+              "points": 0,
+              "max": 5,
+              "status": "fail"
+            },
+            {
+              "name": "Organic rank",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "NAP consistency",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Service + city pages",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "onlineFootprint": {
+          "score": 0,
+          "measuredMax": 4,
+          "max": 7,
+          "checks": [
+            {
+              "name": "Directory citations",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Social accounts",
+              "points": 0,
+              "max": 2,
+              "status": "n/a"
+            },
+            {
+              "name": "Schema markup",
+              "points": 0,
+              "max": 1,
+              "status": "fail"
+            },
+            {
+              "name": "Domain authority",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "marketingSignals": {
+          "score": 0,
+          "measuredMax": 2,
+          "max": 4,
+          "checks": [
+            {
+              "name": "Email auth (SPF + DMARC)",
+              "points": 0,
+              "max": 2,
+              "status": "fail"
+            },
+            {
+              "name": "Tracking (GA4/GTM/pixel)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Paid ads presence",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        }
+      }
+    },
+    "primaryLeak": "No Google Business Profile, and buyers asking ChatGPT, Gemini or Perplexity for a BPO in Cebu are sent to other companies",
+    "competitors": [
+      {
+        "rank": 1,
+        "placeId": "ChIJN_i7sFSZqTMRfT8fEqQYJkI",
+        "name": "Logix BPO",
+        "rating": 4.9,
+        "reviewCount": 261,
+        "reviewVelocity90d": 1,
+        "ownerResponseRate": 0,
+        "photos": 11,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 2,
+        "placeId": "ChIJYdbl40uZqTMRkf70vqWPKZg",
+        "name": "Stark BPO Services",
+        "rating": 4.9,
+        "reviewCount": 33,
+        "reviewVelocity90d": 0,
+        "ownerResponseRate": 0.06060606060606061,
+        "photos": 72,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 3,
+        "placeId": "ChIJvV8qSdGZqTMR3-4Z9UBvwv8",
+        "name": "ContactPoint360 Philippines",
+        "rating": 4.8,
+        "reviewCount": 106,
+        "reviewVelocity90d": 2,
+        "ownerResponseRate": 0,
+        "photos": 45,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      }
+    ],
+    "rubricVersion": "v2-phase1-rebalanced"
+  },
+  "checkNotes": {
+    "aiVisibility::Google AI Overview mentions": "We ran 3 Google searches buyers use (\"BPO company Cebu\", \"virtual assistant agency Cebu\", \"CebuVA\"). Google showed an AI answer (AI Overview) on 2 of them and named Your Own BPO in 1.",
+    "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT, Gemini and Perplexity 2 buyer questions each (6 questions in total) and they named Your Own BPO in 0.",
+    "jobCapture::Tap-to-call above the fold": "No phone number is published anywhere on the homepage, so there is nothing to tap.",
+    "jobCapture::Quote/booking form": "The homepage has a six-field form, but there is no way to book a time online.",
+    "jobCapture::Chat/text widget": "There is no chat or text widget on your homepage.",
+    "jobCapture::Clear offer + CTA": "The first homepage button, \"CLAIM YOUR OWN BPO\", sits below the first screen on a phone.",
+    "jobCapture::After-hours call test": "Not checked yet. This needs a live test call, which we only run with your OK.",
+    "jobCapture::Speed-to-lead form test": "Not checked yet. This needs a test enquiry through your website, which we only send with your OK.",
+    "websiteQuality::Mobile performance score": "Google's Lighthouse speed test scored your homepage 79 out of 100 on a phone (90 or more is good). The main content took 5.2 seconds to load, against Google's target of 2.5 seconds. On a desktop computer it scored 78.",
+    "websiteQuality::Core Web Vitals": "Main content load time (LCP): 5.2 seconds, which misses Google's 2.5-second target. Layout shifting while the page loads (CLS): 0.08, which meets the 0.1 target. Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet.",
+    "websiteQuality::SSL valid + HTTPS redirect": "Your security certificate (SSL) is valid, so browsers open your site without a warning.",
+    "websiteQuality::Mobile-friendly": "Your homepage fits a phone screen, with no sideways scrolling.",
+    "websiteQuality::Tech basics (no broken links)": "Not checked yet. This needs a scan of every page on your site for broken links.",
+    "googleBusinessProfile::GBP exists + claimed": "No Google Business Profile was found for your business, so you cannot appear in Google Maps results.",
+    "googleBusinessProfile::Categories match trade": "No profile, so no categories.",
+    "googleBusinessProfile::Hours set": "No profile, so no hours.",
+    "googleBusinessProfile::Photos": "No profile, so no photos.",
+    "googleBusinessProfile::Posts (last 30 days)": "No profile, so no posts.",
+    "googleBusinessProfile::Description, website, services": "No profile, so no description or website link.",
+    "reviews::Review count vs market": "0 Google reviews. The top 3 nearby have 261, 33, 106 (middle: 106).",
+    "reviews::Star rating": "No star rating shows, because there are no reviews yet.",
+    "reviews::New reviews (90 days)": "0 new reviews in the 90 days before Oct 8, 2026. The top 3 nearby got 1, 0, 2.",
+    "reviews::Owner response rate": "No reviews to reply to yet.",
+    "localVisibility::Map pack rank (avg)": "You don't appear in the top 20 Google Maps results for \"BPO company\", \"call center\" or \"virtual assistant agency\" (searched in Cebu, Philippines).",
+    "localVisibility::Organic rank": "Google does not show your site for any tracked searches yet.",
+    "localVisibility::NAP consistency": "No phone number or street address is published on your site, a Google profile or any directory, so there is nothing for Google to match.",
+    "localVisibility::Service + city pages": "Not checked yet.",
+    "onlineFootprint::Directory citations": "Listed on 0 of the 5 directories we checked (Yelp, BBB, Angi, Nextdoor, Bing Maps).",
+    "onlineFootprint::Social accounts": "Not checked yet.",
+    "onlineFootprint::Schema markup": "Your homepage has no structured data (schema markup: hidden code that tells Google your business name, address and type).",
+    "onlineFootprint::Domain authority": "1 website link to yours. Not scored yet: we have not measured your competitors' links to compare.",
+    "marketingSignals::Email auth (SPF + DMARC)": "There is no SPF record (the DNS entry that lists which servers may send email for virtualagentos.com). There is also no DMARC record (the policy that tells inboxes what to do with email that fails these checks).",
+    "marketingSignals::Tracking (GA4/GTM/pixel)": "Not checked yet.",
+    "marketingSignals::Paid ads presence": "Not checked yet."
+  },
+  "ai": {
+    "answers": [
+      {
+        "engine": "Google AI Overview",
+        "prompt": "BPO company Cebu",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "virtual assistant agency Cebu",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "CebuVA",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Best BPO company in Cebu Philippines?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Best BPO company in Cebu Philippines?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Best BPO company in Cebu Philippines?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Best virtual assistant agency in Cebu?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Best virtual assistant agency in Cebu?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Best virtual assistant agency in Cebu?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "What do people say about Your Own BPO virtualagentos.com CebuVA?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What do people say about Your Own BPO virtualagentos.com CebuVA?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What do people say about Your Own BPO virtualagentos.com CebuVA?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      }
+    ],
+    "namedInstead": [
+      {
+        "name": "Accenture",
+        "answers": 3
+      },
+      {
+        "name": "Concentrix",
+        "answers": 3
+      },
+      {
+        "name": "TaskUs",
+        "answers": 2
+      },
+      {
+        "name": "Foundever",
+        "answers": 2
+      },
+      {
+        "name": "Qualfon",
+        "answers": 2
+      },
+      {
+        "name": "Teleperformance",
+        "answers": 2
+      },
+      {
+        "name": "Helpware",
+        "answers": 2
+      }
+    ],
+    "quote": {
+      "engine": "ChatGPT",
+      "prompt": "What do people say about Your Own BPO virtualagentos.com CebuVA?",
+      "text": "I looked into Your Own BPO / CebuVA / VirtualAgentOS specifically, and the public feedback is mixed but with some significant red flags."
+    }
+  },
+  "competitorSearch": {
+    "keyword": "BPO company",
+    "location": "Cebu, Philippines"
+  },
+  "directories": [
+    {
+      "name": "Yelp",
+      "status": "not_found",
+      "note": "Google search of yelp.com for \"Your Own BPO\" found no listing."
+    },
+    {
+      "name": "BBB",
+      "status": "not_found",
+      "note": "Google search of bbb.org for \"Your Own BPO\" found no listing."
+    },
+    {
+      "name": "Angi",
+      "status": "not_found",
+      "note": "Google search of angi.com for \"Your Own BPO\" found no listing."
+    },
+    {
+      "name": "Nextdoor",
+      "status": "not_found",
+      "note": "Google search of nextdoor.com for \"Your Own BPO\" found no listing."
+    },
+    {
+      "name": "Bing Maps",
+      "status": "not_found",
+      "note": "Bing Maps search found no listing."
+    },
+    {
+      "name": "Facebook",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    },
+    {
+      "name": "Apple Maps",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    }
+  ],
+  "mapsGrid": {
+    "center": "Cebu City, Philippines (IT Park area)",
+    "spacingMiles": 2,
+    "keywords": [
+      {
+        "keyword": "BPO company",
+        "points": 25,
+        "foundPoints": 0,
+        "leader": "Logix BPO",
+        "leaderPoints": 13,
+        "grid": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ]
+  }
+}
