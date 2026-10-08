@@ -473,8 +473,7 @@ export default function HomePage() {
                 color: 'var(--sg-muted)',
               }}
             >
-              50% deposit ($2,498.50) reserves one of four weekly install slots. Deposits are non-refundable — 
-              your slot is reserved and work starts immediately.
+              Ghost System is $4,997 setup + $500/month. No deposit required. Start with a free Job Leak Score or book a Launch Call.
             </div>
           </div>
         </section>

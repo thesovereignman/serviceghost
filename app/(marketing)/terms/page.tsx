@@ -46,22 +46,22 @@ export default function TermsPage() {
           [
             [
               '01 · What we agree to do',
-              'The scope named in your engagement — Launch, Website, or Ghost Agent — as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
+              'The scope named in your engagement — Ghost System setup and monthly service — as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
             ],
             [
               '02 · Payment',
-              'Job Capture Launch $4,997 — half up front, half on delivery. Website Launch $1,997 — up front. Ghost Agent $997 setup, then $497 monthly. Invoices are due on receipt. Work pauses if an invoice goes 14 days past due.',
+              'Ghost System is $4,997 setup + $500/month. Setup: lead-capture website, voice agent, GBP cleanup — live in 72 hours. Monthly: voice agent stays live, GBP management, leak monitoring. Cancel anytime.',
             ],
             [
               '03 · Ending it',
-              'Ghost Agent: cancel any time, effective at the end of the month you’ve paid for. Launch and Website: if you cancel after work has begun, you pay for what’s been delivered and keep it.',
+              'Ghost System monthly service: cancel any time, effective at the end of the month you've paid for. Setup: if you cancel after work has begun, you pay for what's been delivered and keep it.',
             ],
             [
               '04 · What you own',
-              'Everything we make for you, once it’s paid for: the site, the copy, the automations, the accounts. We keep the right to describe the work publicly only if you agree in writing, by name.',
+              'Everything we make for you, once it's paid for: the site, the copy, the automations, the accounts. We keep the right to describe the work publicly only if you agree in writing, by name.',
             ],
             [
-              '05 · What we don’t promise',
+              '05 · What we don't promise',
               'A revenue figure, a ranking position, or a lead volume. We promise the work described, shipped, reviewed by a person. Anyone promising you a number is guessing.',
             ],
             [

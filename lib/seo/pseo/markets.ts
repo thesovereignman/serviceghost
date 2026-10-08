@@ -397,7 +397,7 @@ export function marketFaqs(market: Market): { question: string; answer: string }
     },
     {
       question: `How do I start in ${market.name}?`,
-      answer: `Get a free Job Leak Scorecard (human-reviewed, back within a day), then book a Launch Call. Job Capture Launch is $4,997 and goes live in 72 business hours of intake and access — or we work free until it is.`,
+      answer: `Get a free Job Leak Score (human-reviewed, back within a day), then book a Launch Call. Ghost System is $4,997 setup + $500/month and goes live in 72 business hours of intake and access — or we work free until it is.`,
     },
   ]
 }

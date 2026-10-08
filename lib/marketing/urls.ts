@@ -7,12 +7,12 @@ export const LAUNCH_CALL_URL =
   process.env.NEXT_PUBLIC_LAUNCH_CALL_URL ||
   'https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi'
 
-/** Job Capture Launch — 50% deposit ($2,498.50). */
+/** Ghost System setup (via Stripe if configured; no deposit required). */
 export const STRIPE_CHECKOUT_URL =
   process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL ||
   'https://buy.stripe.com/28E00k6sebmo19Q8Z633W00'
 
-/** Job Leak Assessment — warm gate ($999). */
+/** Job Leak Score → paid deep-dive option (if configured). */
 export const STRIPE_ASSESSMENT_URL =
   process.env.NEXT_PUBLIC_STRIPE_ASSESSMENT_URL ||
   'https://buy.stripe.com/5kQ9AUg2O624aKq1wE33W01'
