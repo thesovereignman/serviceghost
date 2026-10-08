@@ -3,7 +3,6 @@ import { db } from '@/db'
 import { prospects, prospectScorecards } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { loadV2ScorecardData } from '@/lib/scorecard/v2-data-loader'
 import { UltimateScorecardV2 } from '@/components/scorecard/UltimateScorecardV2'
 
@@ -455,8 +454,12 @@ export default async function ScorecardSharePage({
       {/* Sticky CTA - only show if not closed */}
       {!isClosed && (
         <div className="sticky-book" role="complementary" aria-label="Book a call">
-          <a className="cta-bar" href={LAUNCH_CALL_URL}>Fix my leaks — book a call</a>
+          <a className="cta-bar" href="/book">Fix my leaks — book a call</a>
           <p className="quiet">We walk through your leaks · 15–20 min</p>
+          <p className="cta-now">
+            Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or{' '}
+            <a href="sms:+17744467821">text Jason</a>
+          </p>
         </div>
       )}
     </div>
@@ -501,7 +504,7 @@ const CSS = `
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  padding-bottom: 120px;
+  padding-bottom: 156px;
   position: relative;
 }
 
@@ -947,6 +950,19 @@ const CSS = `
   text-align: center;
   line-height: 1.4;
 }
+.sticky-book .cta-now {
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+.sticky-book .cta-now a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* ——— Desktop adaptation ——— */
 @media (min-width: 960px) {
@@ -1106,6 +1122,9 @@ const CSS = `
   .sticky-book .quiet {
     font-size: 12px;
     letter-spacing: 0.06em;
+  }
+  .sticky-book .cta-now {
+    font-size: 13px;
   }
 }
 
