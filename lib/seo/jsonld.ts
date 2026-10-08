@@ -148,30 +148,24 @@ export function graphSchema(...nodes: Record<string, unknown>[]) {
 
 export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
-    name: 'Job Leak Scorecard',
+    name: 'Job Leak Score',
     description:
-      'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
+      'Free scan showing Maps rank vs competitors, AI assistant recommendations (ChatGPT, Gemini, Perplexity), review health, and after-hours coverage — back within a day.',
     price: '0',
-    url: '/assessment',
+    url: '/#scan',
   },
   {
-    name: 'Job Capture Launch',
+    name: 'Ghost System Setup',
     description:
-      'Live lead-capture website you own plus Ghost on the phones and month 1 — live in 72 business hours.',
+      'One-time setup: lead-capture website you own, voice agent on the phones, and Google Business Profile cleanup. Live in 72 business hours or we work free until it is.',
     price: '4997',
-    url: '/job-capture',
+    url: '/book',
   },
   {
-    name: 'Website Launch',
-    description: 'Live lead-capture site only — for owners whose phones are already covered.',
-    price: '1997',
-    url: '/pricing',
-  },
-  {
-    name: 'Ghost Agent setup',
+    name: 'Ghost Managed',
     description:
-      'Missed-call, after-hours, and estimate follow-up coverage. Setup then $497/mo, cancel any month.',
-    price: '997',
-    url: '/pricing',
+      'Monthly service: voice agent stays live (missed calls, after-hours, estimate follow-up), GBP management continues, ongoing leak monitoring, and monthly leak report. $500/month, cancel anytime.',
+    price: '500',
+    url: '/book',
   },
 ]
