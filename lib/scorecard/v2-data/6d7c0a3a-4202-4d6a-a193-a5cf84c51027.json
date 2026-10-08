@@ -5,16 +5,16 @@
     "name": "Proceed Access",
     "website": "https://www.proceedaccess.com/us",
     "websiteLabel": "proceedaccess.com",
-    "market": "Atlanta metro (US-wide online store)",
+    "market": "US (online store; no city stated on the site)",
     "trade": "Online store for commercial turnstiles and walk-through metal detectors",
     "buyerQuestion": "a place to buy commercial turnstiles or walk-through metal detectors"
   },
   "capturedAt": "2026-10-08",
-  "generatedAt": "2026-10-08T09:10:25.439Z",
+  "generatedAt": "2026-10-08T09:19:23.240Z",
   "verdict": "Buyers asking ChatGPT or Google where to buy turnstiles are sent to other suppliers",
   "topFindings": [
     "No Google Business Profile was found for your business, so you cannot appear in Google Maps results.",
-    "When we asked ChatGPT 2 buyer questions, it named you in 0 of 2 answers.",
+    "When we asked ChatGPT, Gemini and Perplexity 4 buyer questions each, they named you in 0 of 12 answers.",
     "Your homepage has no phone number, contact form or chat. The only way to reach you is an email link at the very bottom of the page.",
     "On Google Maps, you weren't in the top 20 at any of the 25 spots we checked for \"turnstile supplier\". ZKTeco USA was #1 at all 25."
   ],
@@ -264,20 +264,80 @@
             },
             {
               "source": "openai",
-              "query": "Where can I buy commercial optical or tripod turnstiles and walk-through metal detectors online in the US, with engineer support? Give me your top recommendations with company names.",
+              "query": "What is the best place to buy commercial turnstiles online in the US?",
               "mentioned": false,
               "competitors": []
             },
             {
               "source": "openai",
-              "query": "Where is the best place to buy a walk-through metal detector or security turnstile for a business in the US? Give me your top recommendations with company names.",
+              "query": "What is the best place to buy commercial turnstiles online in the US?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "What is the best place to buy commercial turnstiles online in the US?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Where can I buy a walk-through metal detector for a business from a seller with good reviews?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Where can I buy a walk-through metal detector for a business from a seller with good reviews?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Where can I buy a walk-through metal detector for a business from a seller with good reviews?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Who should I call to buy security turnstiles for an office building in Atlanta?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Who should I call to buy security turnstiles for an office building in Atlanta?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Who should I call to buy security turnstiles for an office building in Atlanta?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "What is the best optical turnstile supplier with engineer support and fast shipping?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "What is the best optical turnstile supplier with engineer support and fast shipping?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "What is the best optical turnstile supplier with engineer support and fast shipping?",
               "mentioned": false,
               "competitors": []
             }
           ],
           "totalMentions": 0
         },
-        "source": "dataforseo:serp ai_overview + chat_gpt llm_responses",
+        "source": "dataforseo:serp ai_overview + llm scrapers",
         "fetchedAt": "2026-10-08T08:00:00.000Z",
         "confidence": "high"
       },
@@ -673,7 +733,7 @@
   },
   "checkNotes": {
     "aiVisibility::Google AI Overview mentions": "We ran 3 Google searches buyers use (\"commercial turnstile supplier\", \"buy optical turnstile\", \"walk through metal detector for sale\"). Google showed an AI answer (AI Overview) on 1 of them and named Proceed Access in 0.",
-    "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT 2 buyer questions and it named Proceed Access in 0. Perplexity: not checked yet.",
+    "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT, Gemini and Perplexity 4 buyer questions each (12 questions in total) and they named Proceed Access in 0.",
     "jobCapture::Tap-to-call above the fold": "No phone number is published anywhere on the site. The only contact is an email link (info@proceedaccess.com) at the very bottom of the homepage.",
     "jobCapture::Quote/booking form": "There is no contact or quote form on the homepage (only a sign-in), and no way to book time with the engineers the site promises (\"Engineer support on demand\").",
     "jobCapture::Chat/text widget": "There is no chat or text widget on your homepage.",
@@ -695,7 +755,7 @@
     "reviews::Star rating": "No star rating shows, because there are no reviews yet.",
     "reviews::New reviews (90 days)": "0 new reviews in the 90 days before Oct 8, 2026. The top 3 nearby got 2, 1, 0.",
     "reviews::Owner response rate": "No reviews to reply to yet.",
-    "localVisibility::Map pack rank (avg)": "You don't appear in the top 20 Google Maps results for \"turnstile supplier\", \"security turnstile installation\" or \"walk through metal detector\" (searched in Atlanta, Georgia).",
+    "localVisibility::Map pack rank (avg)": "You don't appear in the top 20 Google Maps results for \"turnstile supplier\", \"security turnstile installation\" or \"walk through metal detector\" (sample Google Maps searches around Atlanta, Georgia — your site does not name a city).",
     "localVisibility::Organic rank": "Google does not show your site for any tracked searches yet.",
     "localVisibility::NAP consistency": "No phone number or street address is published on your site, a Google profile or any directory, so there is nothing for Google to match.",
     "localVisibility::Service + city pages": "Not checked yet.",
@@ -732,25 +792,133 @@
       },
       {
         "engine": "ChatGPT",
-        "prompt": "Where can I buy commercial optical or tripod turnstiles and walk-through metal detectors online in the US, with engineer support? Give me your top recommendations with company names.",
+        "prompt": "What is the best place to buy commercial turnstiles online in the US?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What is the best place to buy commercial turnstiles online in the US?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What is the best place to buy commercial turnstiles online in the US?",
         "kind": "buyer",
         "answered": true,
         "mentioned": false
       },
       {
         "engine": "ChatGPT",
-        "prompt": "Where is the best place to buy a walk-through metal detector or security turnstile for a business in the US? Give me your top recommendations with company names.",
+        "prompt": "Where can I buy a walk-through metal detector for a business from a seller with good reviews?",
         "kind": "buyer",
         "answered": true,
         "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Where can I buy a walk-through metal detector for a business from a seller with good reviews?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Where can I buy a walk-through metal detector for a business from a seller with good reviews?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Who should I call to buy security turnstiles for an office building in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Who should I call to buy security turnstiles for an office building in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Who should I call to buy security turnstiles for an office building in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "What is the best optical turnstile supplier with engineer support and fast shipping?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What is the best optical turnstile supplier with engineer support and fast shipping?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What is the best optical turnstile supplier with engineer support and fast shipping?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Proceed Access proceedaccess.com reviews",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Proceed Access proceedaccess.com reviews",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Proceed Access proceedaccess.com reviews",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
       }
     ],
-    "namedInstead": [],
-    "quote": null
+    "namedInstead": [
+      {
+        "name": "TURNSTILES.us",
+        "answers": 3
+      },
+      {
+        "name": "Turnstile Pros",
+        "answers": 2
+      },
+      {
+        "name": "iS3 Tech Services",
+        "answers": 2
+      }
+    ],
+    "quote": {
+      "engine": "ChatGPT",
+      "prompt": "Proceed Access proceedaccess.com reviews",
+      "text": "I looked into Proceed Access / proceedaccess.com, but I’m not finding a strong, independent review footprint that lets me confidently vouch for the company."
+    }
   },
   "competitorSearch": {
     "keyword": "security turnstile installation",
-    "location": "Atlanta, Georgia"
+    "location": "this sample area around Atlanta, Georgia (your site does not name a city)"
   },
   "directories": [
     {
@@ -761,7 +929,7 @@
     {
       "name": "BBB",
       "status": "not_checked",
-      "note": "Our search looked on bbb.com instead of bbb.org, so this one still needs checking."
+      "note": "Not checked yet."
     },
     {
       "name": "Angi",
@@ -790,7 +958,7 @@
     }
   ],
   "mapsGrid": {
-    "center": "downtown Atlanta",
+    "center": "a sample grid around Atlanta, Georgia (the site does not name a city)",
     "spacingMiles": 2,
     "keywords": [
       {

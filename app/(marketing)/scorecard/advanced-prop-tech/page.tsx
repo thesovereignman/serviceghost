@@ -21,8 +21,8 @@ function ringArc(score: number | null, max: number, radius: number) {
 }
 
 export default async function AdvancedPropTechUltimateScorecard() {
-  // Preview-only: return 404 in production
-  if (process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV === 'production') {
+  // Sample page is local/dev only. Production builds (including Vercel) 404.
+  if (process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production') {
     notFound()
   }
 

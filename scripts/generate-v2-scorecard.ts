@@ -46,7 +46,7 @@ import { scoreUltimate } from '../lib/scorecard/scoring'
 import { parseMapsResponse, findBusinessInMaps, calculateAvgMapRank } from '../lib/scorecard/parsers/dataforseo-maps'
 import { parseGBPResponse } from '../lib/scorecard/parsers/dataforseo-gbp'
 import { parseReviewsResponse, type ParsedReviewsResult } from '../lib/scorecard/parsers/dataforseo-reviews'
-import { parseAIOverviewFromSERP, parseChatGPTResponse } from '../lib/scorecard/parsers/dataforseo-ai'
+import { parseAIOverviewFromSERP } from '../lib/scorecard/parsers/dataforseo-ai'
 import { checkEmailAuth, type EmailAuthResult } from '../lib/scorecard/fetchers/dns'
 
 interface DirectorySearch {
@@ -89,6 +89,13 @@ interface ProspectConfig {
     | { kind: 'none_published'; note: string }
   /** Where the maps-grid.json 5x5 grid is centred, completing "centred on ..." */
   gridCenter: string
+  /**
+   * Completes "when buyers in {location} search Google Maps".
+   * Omit to use the Maps fixture location (first two comma-separated parts).
+   */
+  mapsLocation?: string
+  /** Suffix on the Map pack rank note. Omit for "(searched in {mapsLocation})." */
+  mapsRankNote?: string
   /** Pack file holding the recorded certificate (openssl x509 -dates output), if one was saved */
   sslCert: string | null
   /** Plain-English wording of the recorded website evidence (cro.json / mobile.json) */
@@ -169,7 +176,7 @@ const PROSPECTS: Record<string, ProspectConfig> = {
     domain: 'proceedaccess.com',
     website: 'https://www.proceedaccess.com/us',
     websiteLabel: 'proceedaccess.com',
-    market: 'Atlanta metro (US-wide online store)',
+    market: 'US (online store; no city stated on the site)',
     trade: 'Online store for commercial turnstiles and walk-through metal detectors',
     buyerQuestion: 'a place to buy commercial turnstiles or walk-through metal detectors',
     verdict: 'Buyers asking ChatGPT or Google where to buy turnstiles are sent to other suppliers',
@@ -201,12 +208,8 @@ const PROSPECTS: Record<string, ProspectConfig> = {
     formOnHomepage: false,
     directories: [
       { name: 'Yelp', domain: 'yelp.com', fixture: 'organic_live_advanced__site_yelp_proceed_access.json' },
-      {
-        name: 'BBB',
-        domain: 'bbb.org',
-        fixture: 'organic_live_advanced__site_bbb_proceed_access.json',
-        invalidReason: 'Our search looked on bbb.com instead of bbb.org, so this one still needs checking.',
-      },
+      // Recorded search used site:bbb.com (wrong domain), so BBB is not scored.
+      { name: 'BBB', domain: 'bbb.org', fixture: null },
       { name: 'Angi', domain: 'angi.com', fixture: 'organic_live_advanced__site_angi_proceed_access.json' },
       { name: 'Nextdoor', domain: 'nextdoor.com', fixture: 'organic_live_advanced__site_nextdoor_proceed_access.json' },
     ],
@@ -216,7 +219,10 @@ const PROSPECTS: Record<string, ProspectConfig> = {
       kind: 'none_published',
       note: 'No phone number or street address is published on your site, a Google profile or any directory, so there is nothing for Google to match.',
     },
-    gridCenter: 'downtown Atlanta',
+    gridCenter: 'a sample grid around Atlanta, Georgia (the site does not name a city)',
+    mapsLocation: 'this sample area around Atlanta, Georgia (your site does not name a city)',
+    mapsRankNote:
+      ' (sample Google Maps searches around Atlanta, Georgia — your site does not name a city).',
     sslCert: null,
     topFindings: ['gbp', 'ai', 'contact', 'grid'],
     websiteNotes: {
@@ -262,6 +268,68 @@ interface GridKeywordSummary {
   found_points: number
   top1_counts?: Record<string, number>
   grid: Array<Array<number | null>>
+}
+
+interface LlmEngineResult {
+  status_code?: number
+  mentioned?: boolean
+  competitors_named?: string[]
+  answer_excerpt?: string
+}
+
+interface LlmPrompt {
+  prompt_id?: string
+  prompt: string
+  type: 'buyer_intent' | 'brand' | string
+  engines: Record<string, LlmEngineResult>
+}
+
+interface LlmPack {
+  top_competitors_named?: Array<[string, number]>
+  prompts: LlmPrompt[]
+}
+
+const LLM_ENGINES = ['chatgpt', 'gemini', 'perplexity'] as const
+const LLM_LABEL: Record<(typeof LLM_ENGINES)[number], string> = {
+  chatgpt: 'ChatGPT',
+  gemini: 'Gemini',
+  perplexity: 'Perplexity',
+}
+const LLM_SCORE_SOURCE: Record<(typeof LLM_ENGINES)[number], 'openai' | 'perplexity'> = {
+  chatgpt: 'openai',
+  gemini: 'openai',
+  perplexity: 'perplexity',
+}
+
+/** Other prospects that must never appear in competitor or AI-named lists. */
+function isExcludedProspect(name: string): boolean {
+  return /power access|atlanta turnstiles/i.test(name)
+}
+
+/** Ratings, prices, model numbers and fragment phrases from LLM name extraction. */
+function isJunkAiName(name: string): boolean {
+  const t = name.trim()
+  if (t.length < 3 || t.length > 70) return true
+  if (/^[,.'"\s]/.test(t)) return true
+  if (/\$|★|⭐/.test(t)) return true
+  if (/\d+\.\d+\s*\/\s*\d+/.test(t)) return true
+  if (/, I can/i.test(t)) return true
+  if (/lead times|add to cart/i.test(t)) return true
+  if (/\b(reviews?|stars?|rating)\b/i.test(t) && !/\b(inc|llc|ltd|corp|systems|security|services|solutions|consulting|pros)\b/i.test(t)) {
+    return true
+  }
+  if (/^(commercial|full-height|optical|typical|if lowest|if you)\b/i.test(t) && !/\b(inc|llc|systems|security|services|solutions)\b/i.test(t)) {
+    return true
+  }
+  return false
+}
+
+/** First review-related sentence from a ChatGPT brand excerpt, markdown stripped. */
+function brandQuote(excerpt: string): string {
+  const clean = excerpt.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()
+  const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean)
+  const withReview = sentences.find(s => /review/i.test(s))
+  return (withReview ?? sentences[0] ?? clean).replace(/^["“]|["”]$/g, '').trim()
 }
 
 const CATEGORY_KEYS = [
@@ -520,6 +588,7 @@ async function main() {
   })
   const competitorSearch = rankResults.find((_, i) => cfg.rankMaps[i] === cfg.competitorMaps)!
   const top3 = competitorSearch.parsed.items
+    .filter(item => !isExcludedProspect(item.name))
     .filter(item => {
       const n = normalize(item.name)
       const target = normalize(cfg.matchName)
@@ -558,7 +627,7 @@ async function main() {
     }))
     .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))
 
-  // AI visibility (Phase 1 inputs: Google AI Overview SERPs + ChatGPT llm_responses)
+  // AI visibility: Google AI Overview SERPs + multi-engine pack (ChatGPT, Gemini, Perplexity)
   const aiOverviews = cfg.serp.map(file => {
     const json = fixture(file)
     const parsed = parseAIOverviewFromSERP(json, cfg.domain)
@@ -566,11 +635,35 @@ async function main() {
     const present = items.some(i => i.type === 'ai_overview')
     return { ...parsed, present }
   })
-  const chatGPT = cfg.chatgpt.map(file => {
-    const json = fixture(file)
-    const parsed = parseChatGPTResponse(json, cfg.domain)
-    return { ...parsed, query: parsed.query || String(json.tasks?.[0]?.data?.user_prompt ?? '') }
-  })
+  const llmPackPath = join(packDir, 'ai-visibility-llm.json')
+  if (!existsSync(llmPackPath)) {
+    throw new Error(`Missing ai-visibility-llm.json in ${packDir}`)
+  }
+  const llmPack = pack('ai-visibility-llm.json') as LlmPack
+  const llmAnswers: V2AiAnswer[] = []
+  for (const prompt of llmPack.prompts) {
+    const kind: V2AiAnswer['kind'] = prompt.type === 'brand' ? 'brand' : 'buyer'
+    for (const engine of LLM_ENGINES) {
+      const result = prompt.engines[engine]
+      if (!result) continue
+      llmAnswers.push({
+        engine: LLM_LABEL[engine],
+        prompt: prompt.prompt,
+        kind,
+        answered: result.status_code === 20000,
+        mentioned: Boolean(result.mentioned),
+      })
+    }
+  }
+  const llmBuyer = llmAnswers.filter(a => a.kind === 'buyer')
+  const namedInstead = (llmPack.top_competitors_named ?? [])
+    .filter(([name, answers]) => answers >= 2 && !isExcludedProspect(name) && !isJunkAiName(name))
+    .map(([name, answers]) => ({ name, answers }))
+  const brandChat = llmPack.prompts.find(p => p.type === 'brand')?.engines.chatgpt
+  const quote =
+    brandChat?.answer_excerpt
+      ? { engine: 'ChatGPT', prompt: llmPack.prompts.find(p => p.type === 'brand')!.prompt, text: brandQuote(brandChat.answer_excerpt) }
+      : null
 
   // Directories
   const directories: V2Directory[] = []
@@ -742,13 +835,21 @@ async function main() {
             source: 'google_ai_overview' as const,
             query: a.query,
             mentioned: a.mentioned,
-            competitors: a.businessesNamed,
+            competitors: a.businessesNamed.filter(n => !isExcludedProspect(n)),
           })),
-          ...chatGPT.map(c => ({ source: 'openai' as const, query: c.query, mentioned: c.mentioned, competitors: [] })),
+          ...llmBuyer.map(a => {
+            const engine = LLM_ENGINES.find(e => LLM_LABEL[e] === a.engine) ?? 'chatgpt'
+            return {
+              source: LLM_SCORE_SOURCE[engine],
+              query: a.prompt,
+              mentioned: a.mentioned,
+              competitors: [] as string[],
+            }
+          }),
         ],
-        totalMentions: [...aiOverviews, ...chatGPT].filter(r => r.mentioned).length,
+        totalMentions: [...aiOverviews.filter(a => a.mentioned), ...llmBuyer.filter(a => a.mentioned)].length,
       },
-      'dataforseo:serp ai_overview + chat_gpt llm_responses',
+      'dataforseo:serp ai_overview + llm scrapers',
       siteTime,
     ),
 
@@ -784,8 +885,13 @@ async function main() {
   note('aiVisibility', 'Google AI Overview mentions',
     `We ran ${plural(aiOverviews.length, 'Google search', 'Google searches')} buyers use (${aiOverviews.map(a => `"${a.query}"`).join(', ')}). ` +
     `Google showed an AI answer (AI Overview) on ${overviewShown.length} of them and named ${cfg.name} in ${aiOverviews.filter(a => a.mentioned).length}.`)
+  const llmEngines = [...new Set(llmBuyer.map(a => a.engine))]
+  const llmEach = llmEngines.length > 0 ? llmBuyer.length / llmEngines.length : 0
   note('aiVisibility', 'ChatGPT/Perplexity mentions',
-    `We asked ChatGPT ${plural(chatGPT.length, 'buyer question')} and it named ${cfg.name} in ${chatGPT.filter(c => c.mentioned).length}. Perplexity: not checked yet.`)
+    llmBuyer.length === 0
+      ? 'Not checked yet.'
+      : `We asked ${listPhrase(llmEngines, 'and')} ${plural(llmEach, 'buyer question')}${llmEngines.length > 1 ? ' each' : ''} ` +
+        `(${plural(llmBuyer.length, 'question')} in total) and they named ${cfg.name} in ${llmBuyer.filter(a => a.mentioned).length}.`)
 
   note('jobCapture', 'Tap-to-call above the fold', cfg.websiteNotes.tapToCall)
   note('jobCapture', 'Quote/booking form', cfg.websiteNotes.form)
@@ -850,14 +956,15 @@ async function main() {
   note('reviews', 'Owner response rate',
     ownReviews.totalReviews === 0 ? 'No reviews to reply to yet.' : `You replied to ${pct(ownReviews.ownerReplyRate)} of your most recent reviews.`)
 
-  const mapsWhere = (rankResults[0]?.location ?? '').split(',').slice(0, 2).join(', ')
+  const mapsWhere = cfg.mapsLocation ?? (rankResults[0]?.location ?? '').split(',').slice(0, 2).join(', ')
+  const mapsRankSuffix = cfg.mapsRankNote ?? ` (searched in ${mapsWhere}).`
   const missing = rankResults.filter(r => r.rank === null)
   const ranked = rankResults.filter(r => r.rank !== null)
   note('localVisibility', 'Map pack rank (avg)',
     [
       missing.length ? `You don't appear in the top 20 Google Maps results for ${listPhrase(missing.map(r => `"${r.keyword}"`))}` : '',
       ...ranked.map(r => `You're #${r.rank} on Google Maps for "${r.keyword}"`),
-    ].filter(Boolean).join('. ') + ` (searched in ${mapsWhere}).`)
+    ].filter(Boolean).join('. ') + mapsRankSuffix)
   const bestOrganic = organicKeywords.find(k => k.rank !== null)
   note('localVisibility', 'Organic rank',
     organicKeywords.length === 0
@@ -890,11 +997,13 @@ async function main() {
       answered: a.present,
       mentioned: a.mentioned,
     })),
-    ...chatGPT.map(c => ({ engine: 'ChatGPT', prompt: c.query, kind: 'buyer' as const, answered: true, mentioned: c.mentioned })),
+    ...llmAnswers,
   ]
 
   const mapsGrid: V2MapsGridKeyword[] = Object.entries(gridPack.summary as Record<string, GridKeywordSummary>).map(([keyword, s]) => {
-    const leaders = Object.entries(s.top1_counts ?? {}).sort((a, b) => b[1] - a[1])
+    const leaders = Object.entries(s.top1_counts ?? {})
+      .filter(([name]) => !isExcludedProspect(name))
+      .sort((a, b) => b[1] - a[1])
     return {
       keyword,
       points: s.points,
@@ -905,16 +1014,16 @@ async function main() {
     }
   })
 
-  const llmBuyer = aiAnswers.filter(a => a.kind === 'buyer' && a.engine !== 'Google AI Overview')
-  const llmEngines = [...new Set(llmBuyer.map(a => a.engine))]
+  const llmFindingBuyer = aiAnswers.filter(a => a.kind === 'buyer' && a.engine !== 'Google AI Overview')
+  const llmFindingEngines = [...new Set(llmFindingBuyer.map(a => a.engine))]
   const topFindingText: Record<TopFindingKey, () => string | null> = {
     ssl: () => (findings.sslValid.value ? null : sslNote),
     gbp: () => (gbpState === 'claimed' ? null : notes['googleBusinessProfile::GBP exists + claimed']),
     ai: () => {
-      if (llmBuyer.length === 0) return null
-      const each = llmEngines.length > 1 ? ' each' : ''
-      return `When we asked ${listPhrase(llmEngines, 'and')} ${plural(llmBuyer.length / llmEngines.length, 'buyer question')}${each}, ` +
-        `${llmEngines.length > 1 ? 'they' : 'it'} named you in ${llmBuyer.filter(a => a.mentioned).length} of ${plural(llmBuyer.length, 'answer')}.`
+      if (llmFindingBuyer.length === 0) return null
+      const each = llmFindingEngines.length > 1 ? ' each' : ''
+      return `When we asked ${listPhrase(llmFindingEngines, 'and')} ${plural(llmFindingBuyer.length / llmFindingEngines.length, 'buyer question')}${each}, ` +
+        `${llmFindingEngines.length > 1 ? 'they' : 'it'} named you in ${llmFindingBuyer.filter(a => a.mentioned).length} of ${plural(llmFindingBuyer.length, 'answer')}.`
     },
     grid: () => {
       if (mapsGrid.length === 0 || mapsGrid.some(k => k.foundPoints > 0)) return null
@@ -952,7 +1061,7 @@ async function main() {
     topFindings,
     result,
     checkNotes: notes,
-    ai: { answers: aiAnswers, namedInstead: [], quote: null },
+    ai: { answers: aiAnswers, namedInstead, quote },
     competitorSearch: { keyword: competitorSearch.keyword, location: mapsWhere },
     directories,
     mapsGrid: {
