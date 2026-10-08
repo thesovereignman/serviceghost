@@ -1,134 +1,65 @@
 /**
- * Parser for DataForSEO AI visibility data (AI Overview + LLM responses)
+ * Parsers for AI visibility: Google AI Overviews (from an organic SERP), ChatGPT answers
+ * (ai_optimization/chat_gpt/llm_responses) and the LLM mentions database.
  */
 
-export interface ParsedAIVisibility {
-  googleAIOverviews: Array<{
-    query: string
-    mentioned: boolean
-    businessesNamed: string[]
-  }>
-  chatGPTResponses: Array<{
-    query: string
-    mentioned: boolean
-    businessesNamed: string[]
-  }>
-  llmMentionsCount: number
+import { bareDomain, normalizeName, type OrganicSerp } from './dataforseo-serp'
+
+export interface AITarget {
+  domain: string
+  names: string[]
 }
 
-/**
- * Parse Google AI Overview from organic SERP response
- */
-export function parseAIOverviewFromSERP(response: any, targetDomain: string): {
+export interface AIAnswer {
   query: string
+  datetime: string | null
+  /** false when Google showed no AI Overview for the search */
+  answerShown: boolean
   mentioned: boolean
   businessesNamed: string[]
-} {
-  const task = response.tasks?.[0]
-  const result = task?.result?.[0]
-  
-  const keyword = result?.keyword || task?.data?.keyword || ''
-  
-  if (!result || !result.items) {
-    return {
-      query: keyword,
-      mentioned: false,
-      businessesNamed: [],
-    }
-  }
-  
-  // Find AI Overview item
-  const aiOverview = result.items.find((item: any) => item.type === 'ai_overview')
-  
-  if (!aiOverview || !aiOverview.items) {
-    return {
-      query: keyword,
-      mentioned: false,
-      businessesNamed: [],
-    }
-  }
-  
-  // Extract business names from AI Overview
-  const businessesNamed: string[] = []
-  const text = JSON.stringify(aiOverview).toLowerCase()
-  const mentioned = text.includes(targetDomain.toLowerCase())
-  
-  // Look for local pack references in AI Overview
-  aiOverview.items.forEach((item: any) => {
-    if (item.type === 'local_pack' && item.items) {
-      item.items.forEach((business: any) => {
-        if (business.title) {
-          businessesNamed.push(business.title)
-        }
-      })
-    }
-  })
-  
+}
+
+export function aiOverviewAnswer(serp: OrganicSerp, target: AITarget): AIAnswer {
+  const { shown, text, businessesNamed, urls } = serp.aiOverview
   return {
-    query: keyword,
-    mentioned,
-    businessesNamed: [...new Set(businessesNamed)], // Dedupe
+    query: serp.keyword,
+    datetime: serp.datetime,
+    answerShown: shown,
+    mentioned: shown && mentionsTarget([text, ...businessesNamed, ...urls], target),
+    businessesNamed,
   }
 }
 
-/**
- * Parse ChatGPT LLM response
- */
-export function parseChatGPTResponse(response: any, targetDomain: string): {
-  query: string
-  mentioned: boolean
-  businessesNamed: string[]
-} {
-  const task = response.tasks?.[0]
+export function parseChatGPTResponse(response: any, target: AITarget): AIAnswer {
+  const task = response?.tasks?.[0]
   const result = task?.result?.[0]
-  
-  const query = task?.data?.prompt || ''
-  
-  if (!result) {
-    return {
-      query,
-      mentioned: false,
-      businessesNamed: [],
-    }
-  }
-  
-  const content = result.content || ''
-  const contentLower = content.toLowerCase()
-  const mentioned = contentLower.includes(targetDomain.toLowerCase())
-  
-  // Extract business names (this is heuristic; ChatGPT response format may vary)
-  const businessesNamed: string[] = []
-  
-  // Look for patterns like "1. Business Name" or "**Business Name**"
-  const patterns = [
-    /\d+\.\s+\*\*([^*]+)\*\*/g, // 1. **Business Name**
-    /\*\*([^*]+)\*\*\s*\(/g, // **Business Name** (
-    /-\s+\*\*([^*]+)\*\*/g, // - **Business Name**
-  ]
-  
-  patterns.forEach(pattern => {
-    let match
-    while ((match = pattern.exec(content)) !== null) {
-      const name = match[1].trim()
-      if (name.length > 3 && name.length < 100) {
-        businessesNamed.push(name)
-      }
-    }
-  })
-  
+  const sections: any[] = (result?.items ?? []).flatMap((item: any) => item.sections ?? [])
+  const text = sections.map(s => s.text ?? '').join('\n')
+  const annotations: any[] = sections.flatMap(s => s.annotations ?? [])
+
+  const annotated = annotations.map(a => a.title).filter((t): t is string => typeof t === 'string' && t.length > 0)
+  const bolded = [...text.matchAll(/\*\*\[([^\]]+)\]\(/g)].map(m => m[1].trim())
+
   return {
-    query,
-    mentioned,
-    businessesNamed: [...new Set(businessesNamed)],
+    query: task?.data?.user_prompt ?? '',
+    datetime: result?.datetime ?? null,
+    answerShown: sections.length > 0,
+    mentioned: mentionsTarget([text, ...annotations.map(a => a.url ?? '')], target),
+    businessesNamed: [...new Set(annotated.length > 0 ? annotated : bolded)],
   }
 }
 
-/**
- * Parse LLM Mentions database response
- */
+/** Number of AI answers in the LLM mentions database that cite the target */
 export function parseLLMMentions(response: any): number {
-  const task = response.tasks?.[0]
-  const result = task?.result?.[0]
-  
-  return result?.total_count ?? 0
+  return response?.tasks?.[0]?.result?.[0]?.total_count ?? 0
+}
+
+function mentionsTarget(haystack: string[], target: AITarget): boolean {
+  const domain = bareDomain(target.domain)
+  const names = target.names.map(normalizeName)
+  return haystack.some(h => {
+    const lower = h.toLowerCase()
+    const squashed = normalizeName(h)
+    return lower.includes(domain) || names.some(n => squashed.includes(n))
+  })
 }
