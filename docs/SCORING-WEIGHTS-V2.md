@@ -138,14 +138,16 @@ Phase 3 checks (call/form) marked **n/a** in Phase 1; their points redistribute 
 
 ---
 
-## Point Redistribution for n/a Checks
+## n/a checks (measured total only)
 
-When a check is marked **n/a** (e.g., Phase 3 call/form tests in Phase 1), its points are redistributed **pro-rata** within the category to the available checks. This keeps the category max stable while scoring only what can be measured.
+A check that was not measured is **n/a**: 0 points, and its max is left out of `measuredMax`. Category scores stay as raw earned points. The only rescaling is the overall total:
 
-**Example:** Job Capture (25 pts max)
-- Available in Phase 1: 14 pts (tap-to-call 4 + form 4 + chat 3 + CTA 3)
-- Unavailable: 11 pts (call test 7 + form test 4)
-- If a business earns 10/14 available points, the redistributed score = (10/14) × 25 = **17.9 → 18/25**
+`total = round(earned / measuredMax × 100)`
+
+**Example:** Job Capture (25 pts weight)
+- Measured in Phase 1: 14 pts (tap-to-call 4 + form 4 + chat 3 + CTA 3)
+- Not measured: 11 pts (call test 7 + form test 4)
+- If a business earns 10 of those 14, the category shows **10/14** (not 18/25). Those 10 points go into the overall earned / measuredMax total.
 
 ---
 
