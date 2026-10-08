@@ -54,14 +54,25 @@ export function parseReviewsResponse(response: any): ParsedReviewsResult {
     text: string | null
     ownerReply: string | null
     ownerReplyTimestamp: string | null
-  }> = items.map((item: any) => ({
-    id: item.review_id || item.id || '',
-    timestamp: item.timestamp || '',
-    rating: item.rating?.value ?? 0,
-    text: item.review_text || null,
-    ownerReply: item.owner_answer?.text || null,
-    ownerReplyTimestamp: item.owner_answer?.timestamp || null,
-  }))
+  }> = items.map((item: any) => {
+    // DataForSEO returns owner_answer as either a string or an object {text, timestamp}
+    const ownerAnswer = item.owner_answer
+    const ownerReply = typeof ownerAnswer === 'string' 
+      ? ownerAnswer 
+      : ownerAnswer?.text || null
+    const ownerReplyTimestamp = typeof ownerAnswer === 'object' && ownerAnswer !== null
+      ? ownerAnswer.timestamp || null
+      : null
+    
+    return {
+      id: item.review_id || item.id || '',
+      timestamp: item.timestamp || '',
+      rating: item.rating?.value ?? 0,
+      text: item.review_text || null,
+      ownerReply,
+      ownerReplyTimestamp,
+    }
+  })
   
   // Calculate metrics
   const now = new Date()
