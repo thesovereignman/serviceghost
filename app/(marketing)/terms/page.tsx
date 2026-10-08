@@ -54,7 +54,7 @@ export default function TermsPage() {
             ],
             [
               '03 · Ending it',
-              'Ghost System monthly service: cancel any time, effective at the end of the month you've paid for. Setup: if you cancel after work has begun, you pay for what's been delivered and keep it.',
+              'Ghost System monthly service: cancel any time, effective at the end of the month you\'ve paid for. Setup: if you cancel after work has begun, you pay for what\'s been delivered and keep it.',
             ],
             [
               '04 · What you own',
