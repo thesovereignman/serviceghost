@@ -178,6 +178,30 @@ export const leads = pgTable('leads', {
   status: text('status').notNull().default('new'),
 })
 
+// Scorecard 3.0 autoflow reports (one per assessment lead). Staged migration
+// 0002_scorecard_v3_autoflow.sql is NOT applied until Jason says yes.
+export const scorecardV3Reports = pgTable('scorecard_v3_reports', {
+  id: uuid('id').primaryKey(),
+  leadId: uuid('lead_id')
+    .notNull()
+    .unique()
+    .references(() => leads.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  // queued | running | ready | failed
+  status: text('status').notNull().default('queued'),
+  startedAt: timestamp('started_at', { withTimezone: true }),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+  error: text('error'),
+  costUsd: numeric('cost_usd'),
+  costLog: jsonb('cost_log'),
+  payload: jsonb('payload'),
+  html: text('html'),
+  teaser: jsonb('teaser'),
+  teaserEmailSentAt: timestamp('teaser_email_sent_at', { withTimezone: true }),
+  version: text('version').notNull().default('3.0'),
+})
+
 // ---------------------------------------------------------------------------
 // Multi-tenant platform (Phase 1 of the ServiceGhost blueprint)
 //
@@ -277,6 +301,8 @@ export type AiOutput = typeof aiOutputs.$inferSelect
 export type NewAiOutput = typeof aiOutputs.$inferInsert
 export type Lead = typeof leads.$inferSelect
 export type NewLead = typeof leads.$inferInsert
+export type ScorecardV3Report = typeof scorecardV3Reports.$inferSelect
+export type NewScorecardV3Report = typeof scorecardV3Reports.$inferInsert
 export type Tenant = typeof tenants.$inferSelect
 export type NewTenant = typeof tenants.$inferInsert
 export type LandingPage = typeof landingPages.$inferSelect

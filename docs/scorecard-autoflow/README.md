@@ -1,0 +1,122 @@
+# Scorecard 3.0 autoflow
+
+Automatic Scorecard 3.0 generation when someone submits the main assessment / hero form on serviceghost.ai.
+
+**Master switch:** `SCORECARD_AUTOFLOW_ENABLED` (default / unset = **off**). Merging this PR does not change live behavior until Jason flips the switch, applies the migration, and sets DataForSEO creds.
+
+Do **not** submit the assessment form on a Vercel preview. Previews share the live database, SES, and HighLevel.
+
+## What happens when the switch is on
+
+1. Existing lead capture still runs first: save `leads` row, Jason alert, visitor confirmation email, HighLevel contact, PostHog `assessment_submitted`.
+2. A `scorecard_v3_reports` row is inserted (`queued`) keyed by the lead UUID. Idempotent (`lead_id` unique).
+3. A background job (`after()` plus `/api/scorecard/drain` cron) runs the 3.0 pipeline (homepage fetch + DataForSEO under a per-lead cost cap). Drain only picks `queued` and stale `running` jobs. Failed jobs stay failed so we do not spend twice; retry with `POST /api/scorecard/job` (`Authorization: Bearer $CRON_SECRET`, JSON `{ "leadId": "..." }`).
+4. Full HTML is stored and served at `/scorecard/<leadId>/v3` (noindex).
+5. A teaser (score, verdict, 3 findings, locked rest, real booking) is emailed via SES/Resend **only to the submitter**, and shown at `/scorecard/<leadId>/teaser`.
+
+Proceed Access `6d7c0a3a-4202-4d6a-a193-a5cf84c51027` still serves `content/scorecard-v3/proceed-access.html` byte for byte. Unknown ids 404.
+
+## Env vars
+
+| Variable | Default | Required to turn on? | Notes |
+|---|---|---|---|
+| `SCORECARD_AUTOFLOW_ENABLED` | unset/false | Yes (`true`) | Master switch |
+| `DATAFORSEO_LOGIN` | unset | Yes | Basic auth. Never log. |
+| `DATAFORSEO_PASSWORD` | unset | Yes | Basic auth. Never log. |
+| `SCORECARD_COST_CAP_USD` | `1.00` | No | Stop paying; mark the rest Not checked yet |
+| `SCORECARD_AUTOFLOW_FIXTURE` | false | No | Local `next start` only. Serves the in-repo fixture at `e2e00000-0000-4000-a000-000000000003` |
+| `SCORECARD_PERPLEXITY_ENABLED` | false | No | Leave off. Perplexity stays Not checked yet |
+| `PAGESPEED_API_KEY` | unset | No | Free speed check; else DataForSEO Lighthouse if budget remains |
+| `CRON_SECRET` | already required | Yes (already set) | Auth for `/api/scorecard/job` and `/api/scorecard/drain` |
+| SES / Resend / `LEAD_NOTIFY_EMAIL` | existing | For email | Same transactional path as today |
+| `GHL_SYNC_ENABLED` + PIT + location | existing | No | Optional extra: custom fields + tag `sg-scorecard-teaser-ready`. Email does **not** depend on this. |
+
+Do not change Vercel env, HighLevel, Stripe, or the production DB from this PR.
+
+## Migration (do not apply yet)
+
+File: `db/migrations/0002_scorecard_v3_autoflow.sql`
+
+Creates `scorecard_v3_reports`. Apply later with `npm run db:migrate` only after Jason says yes.
+
+## HighLevel (optional)
+
+Visitor delivery is SES, not a HighLevel workflow. If you want the score on the contact anyway:
+
+1. Custom fields (keys): `sg_scorecard_score`, `sg_scorecard_grade`, `sg_scorecard_primary_leak`, `sg_scorecard_finding_1`, `sg_scorecard_finding_2`, `sg_scorecard_finding_3`, `sg_booking_link`
+2. Optional workflow: tag added `sg-scorecard-teaser-ready`
+
+Missing fields only log an error; the scorecard still completes.
+
+## Cost per lead (estimate)
+
+Target **about $0.50 to $0.95**, hard cap **$1.00** (configurable).
+
+Typical live 3.0 pulls that this job will attempt, in order, until the cap:
+
+- GBP lookup ~$0.005
+- Maps top 20 x 3 ~$0.006
+- Organic + AI Overview x 3–4 ~$0.008–$0.04
+- ChatGPT scraper x 5 ~$0.02
+- Gemini scraper x 5 ~$0.02
+- Own reviews ~$0.004
+- Directory `site:` searches x 4 ~$0.008
+- 5x5 Maps grid (primary keyword) ~$0.05
+- Backlinks summary ~$0.024
+- Ranked keywords ~$0.012
+- Lighthouse ~$0.005 if no PageSpeed key
+
+Perplexity (~$0.006 x 5) is **skipped** unless Jason turns on `SCORECARD_PERPLEXITY_ENABLED` and we wire that endpoint.
+
+If the next call would pass the cap, it is skipped and the check is **Not checked yet** (removed from the score denominator). Nothing is invented.
+
+## Degraded vs hand-built 3.0
+
+- No headed Chrome: no homepage PNGs, no Google Maps screenshots. Cover / phone / grid are **rendered from stored HTML and rank data**, labelled as such.
+- No Playwright fold geometry, tap-target, or cookie-banner captures.
+- No Treg (Bing Maps, Tomba tech stack). Bing Maps = Not checked yet. CMS guessed from HTML fingerprints.
+- Perplexity = Not checked yet (see above).
+- After-hours call test and website enquiry test = Not checked yet (operator-only).
+- GBP posts often missing from the Business Info payload = Not checked yet.
+- App-only directories (Apple Maps, Waze, …) = Can't check without a listings feed.
+- Fonts load from the CSS stack (Geist/IBM Plex Mono linked via the page CSS), not the 3 MB inlined woff2 of the Proceed file.
+
+Scoring rubric is unchanged: `lib/scorecard/scoring.ts` (`scoreUltimate`, v2-phase1-rebalanced).
+
+## Verify locally (no form submit, no live DataForSEO)
+
+```bash
+npm test
+npx tsc --noEmit
+SCORECARD_AUTOFLOW_ENABLED=true SCORECARD_AUTOFLOW_FIXTURE=true SKIP_ENV_VALIDATION=1 npm run build
+SCORECARD_AUTOFLOW_ENABLED=true SCORECARD_AUTOFLOW_FIXTURE=true SKIP_ENV_VALIDATION=1 npm run start
+```
+
+Then:
+
+```bash
+# Proceed Access: still the static file
+curl -sD - http://localhost:3000/scorecard/6d7c0a3a-4202-4d6a-a193-a5cf84c51027/v3 -o /tmp/pa.html
+# expect 200, content-type text/html, X-Robots-Tag: noindex, nofollow
+# cmp /tmp/pa.html content/scorecard-v3/proceed-access.html
+
+# Unknown id
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000/scorecard/00000000-0000-4000-8000-000000000099/v3
+# 404
+
+# Fixture 3.0 (switch + fixture flags)
+curl -sD - http://localhost:3000/scorecard/e2e00000-0000-4000-a000-000000000003/v3 -o /tmp/v3.html
+curl -sD - http://localhost:3000/scorecard/e2e00000-0000-4000-a000-000000000003/teaser -o /tmp/teaser.html
+# both 200, noindex, iframe eoNaOAb4piFQtpRhoXsi, /book, tel:+17744467821
+```
+
+Do not POST the assessment form against production or preview.
+
+## Turn on (Jason)
+
+1. Confirm DataForSEO balance.
+2. Apply `0002_scorecard_v3_autoflow.sql` to production Postgres.
+3. Set Vercel Production env: `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `SCORECARD_COST_CAP_USD=1.00`, `SCORECARD_AUTOFLOW_ENABLED=true`.
+4. Redeploy.
+5. Submit **one real domain** on production `serviceghost.ai` (not a preview). Confirm: lead row, Jason alert, confirmation email, HighLevel contact, then teaser email + `/scorecard/<leadId>/teaser` + `/v3`.
+6. Optional: create the HighLevel fields/tag above.
