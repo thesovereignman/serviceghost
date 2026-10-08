@@ -19,13 +19,17 @@ export function AssessmentForm({
   useEffect(() => {
     if (state?.status !== 'success' || state.email === 'ok') return
     identifyEmail(state.email, { website: state.website })
+    // Keep old event for continuity, add new naming
     captureEvent('assessment_submitted', { surface, website: state.website })
+    captureEvent('leak_score_submit', { surface, website: state.website })
   }, [state, surface])
 
   function onStarted() {
     if (started.current) return
     started.current = true
+    // Keep old event for continuity, add new naming
     captureEvent('assessment_started', { surface })
+    captureEvent('leak_score_start', { surface })
   }
 
   if (state?.status === 'success') {
