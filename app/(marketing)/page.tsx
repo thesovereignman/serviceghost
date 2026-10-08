@@ -17,9 +17,9 @@ import {
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Ghost System for high-ticket trades',
+  title: 'Ghost System — Service Ghost',
   description:
-    'The done-for-you AI marketing system for high-ticket trades: lead-capture website, voice agent, and Google Business Profile management. Live in 72 hours.',
+    'Ghost System, the done-for-you AI marketing system for high-ticket trades. Missed calls become booked jobs. Live in 72 hours.',
   path: '/',
 })
 
@@ -27,27 +27,32 @@ const HOME_OFFERS = [
   {
     name: 'Ghost System',
     description:
-      'Capture site + voice agent + GBP cleanup. Live in 72 business hours or we work free until it is. 50% deposit reserves one of four weekly install slots. Deposits are non-refundable.',
+      'One-time setup: lead-capture website you own, voice agent on the phones, and Google Business Profile cleanup. Live in 72 business hours or we work free until it is.',
     price: '4997',
     url: '/book',
   },
   {
     name: 'Ghost Managed',
     description:
-      'Voice agent + GBP management + ongoing leak monitoring. Monthly leak report. Cancel any month.',
-    price: '497',
+      'Monthly service: voice agent stays live, GBP management, ongoing leak monitoring, and monthly leak report. $500/month, cancel anytime.',
+    price: '500',
     url: '/book',
   },
   {
-    name: 'Job Leak Scorecard',
+    name: 'Job Leak Score',
     description:
-      'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
+      'Free scan showing Maps rank vs competitors, AI assistant recommendations (ChatGPT, Gemini, Perplexity), review health, and after-hours coverage — back within a day.',
     price: '0',
     url: '/#scan',
   },
 ]
 
 const HOME_FAQS = [
+  {
+    question: 'What exactly is included?',
+    answer:
+      'Ghost System setup ($4,997): your lead-capture website, voice agent on the phones, and GBP cleanup — live in 72 business hours. Ghost Managed ($500/month): the voice agent stays live, GBP management continues, leak monitoring, and a monthly leak report. You own the accounts and data. Cancel the monthly anytime.',
+  },
   {
     question: 'AI chatbots suck.',
     answer:
@@ -64,14 +69,9 @@ const HOME_FAQS = [
       "That's exactly what this replaces. Ghost System isn't software you run — it's a done-for-you system we run. You own the accounts and the data; we do the work, you get the jobs.",
   },
   {
-    question: 'Too expensive.',
+    question: 'Can I cancel the monthly?',
     answer:
-      'One recovered job ticket often covers the install. Then Ghost Managed keeps the system running for less than a part-time hire.',
-  },
-  {
-    question: 'I already have a guy / agency.',
-    answer:
-      'Keep them for brand if you want. We fix the leak: calls answered, site converting, GBP working — while your crew stays on the tools.',
+      'Yes. Ghost Managed is month-to-month. The $4,997 setup is one-time; the $500/month keeps the voice agent live and GBP managed. Cancel the monthly anytime.',
   },
 ]
 
@@ -81,7 +81,7 @@ const homeJsonLd = graphSchema(
   serviceSchema({
     name: 'Ghost System',
     description:
-      'Missed calls become booked jobs. Done-for-you AI marketing system for high-ticket trades and home services: lead-capture website you own, voice agent on the phones, and managed Google Business Profile — across the US.',
+      'Missed calls become booked jobs. Done-for-you AI marketing system for high-ticket trades: lead-capture website you own, voice agent on the phones, and managed Google Business Profile. Setup $4,997, monthly service $500. Live in 72 hours — across the US.',
     url: '/',
     offers: HOME_OFFERS,
   }),
@@ -153,7 +153,7 @@ export default function HomePage() {
             <GhostMark size={28} />
           </div>
           <div className="sg-eyebrow sg-hero-eyebrow" style={{ color: 'var(--sg-madder)' }}>
-            The AI marketing system for high-ticket home services · Across the US
+            Ghost System, the done-for-you AI marketing system for high-ticket trades
           </div>
           <h1
             className="sg-hero-h1"
@@ -385,13 +385,13 @@ export default function HomePage() {
           style={{ ...sectionPad, scrollMarginTop: 84 }}
         >
           <div style={{ maxWidth: 760 }}>
-            <div style={eyebrow}>Free Job Leak Scorecard</div>
-            <h2 style={h2}>See what to fix first.</h2>
-            <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
-              The ghost reads your site and sends a short, real teardown — mobile capture gaps,
-              missed-call paths, GBP holes, form friction, estimate follow-up gaps — and the three
-              highest-leverage fixes. A person reads it before it goes. Back within a day.
-            </p>
+          <div style={eyebrow}>Free Job Leak Score</div>
+          <h2 style={h2}>Find your biggest job leak in 5 minutes.</h2>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 30px' }}>
+            Enter your business name and city. Get a leak map showing your Maps rank vs top 3 competitors, 
+            whether ChatGPT and Google AI recommend you for "[your trade] near me", review health, and 
+            after-hours coverage. Human-reviewed, back within a day.
+          </p>
             <div className="sg-panel" style={{ padding: 26 }}>
               <AssessmentForm surface="landing" />
             </div>
@@ -447,46 +447,34 @@ export default function HomePage() {
         {/* Offer */}
         <section className="sg-pad" style={sectionPad}>
           <div style={eyebrow}>The offer</div>
-          <h2 style={{ ...h2, maxWidth: '26ch' }}>One system. Two ways to buy it.</h2>
-          <div style={{ display: 'grid', gap: 16, maxWidth: 760, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-            <div className="sg-panel" style={{ padding: 26 }}>
-              <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>Flagship install</div>
-              <div style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>Ghost System</div>
-              <div
-                style={{
-                  fontFamily: 'var(--sg-font-mono)',
-                  fontVariantNumeric: 'tabular-nums',
-                  fontSize: 30,
-                  margin: '0 0 12px',
-                }}
-              >
-                $4,997
+          <h2 style={{ ...h2, maxWidth: '26ch' }}>One offer. One price.</h2>
+          <div style={{ maxWidth: 760 }}>
+            <div className="sg-panel" style={{ padding: 26, marginBottom: 16 }}>
+              <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>Ghost System</div>
+              <div style={{ fontSize: 28, fontWeight: 700, margin: '0 0 12px' }}>
+                $4,997 setup + $500/month
               </div>
-              <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px' }}>
-                Capture site + voice agent + GBP cleanup. Live in 72 business hours or we work
-                free until it is. 50% deposit reserves one of four weekly install slots.
+              <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 18px' }}>
+                <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>Setup ($4,997 one-time):</strong> Lead-capture website you own, 
+                voice agent on the phones, and Google Business Profile cleanup. Live in 72 business hours or we work free until it is.
               </p>
-              <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
-                Deposits are non-refundable — your slot is reserved and work starts immediately.
+              <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
+                <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>Monthly service ($500/month):</strong> Voice agent stays live 
+                (missed calls, after-hours, estimate follow-up), GBP management continues, ongoing leak monitoring, and a monthly leak report. 
+                Cancel anytime.
               </p>
             </div>
-            <div className="sg-panel" style={{ padding: 26 }}>
-              <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>Managed monthly</div>
-              <div style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>Ghost Managed</div>
-              <div
-                style={{
-                  fontFamily: 'var(--sg-font-mono)',
-                  fontVariantNumeric: 'tabular-nums',
-                  fontSize: 30,
-                  margin: '0 0 12px',
-                }}
-              >
-                $497<span style={{ fontSize: 16 }}>/mo</span>
-              </div>
-              <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
-                Voice agent + GBP management + ongoing leak monitoring. The system stays fixed;
-                you get a monthly leak report. Cancel any month.
-              </p>
+            <div
+              style={{
+                fontFamily: 'var(--sg-font-mono)',
+                fontSize: 12,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: 'var(--sg-muted)',
+              }}
+            >
+              50% deposit ($2,498.50) reserves one of four weekly install slots. Deposits are non-refundable — 
+              your slot is reserved and work starts immediately.
             </div>
           </div>
         </section>
@@ -515,8 +503,8 @@ export default function HomePage() {
           <div style={{ maxWidth: 560, margin: '0 auto 34px', textAlign: 'left' }}>
             {(
               [
-                'Free Job Leak Scorecard — or skip straight to a Launch Call.',
-                '15–20 min Launch Call → Ghost System install or Ghost Managed.',
+                'Free Job Leak Score — or skip straight to a Launch Call.',
+                '15–20 min Launch Call → book Ghost System.',
                 '50% deposit → live in ≤72 business hours. Four installs a week, max.',
               ] as const
             ).map((t, i, arr) => (
@@ -559,7 +547,7 @@ export default function HomePage() {
               Book Launch Call
             </Link>
             <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
-              Get Job Leak Scorecard
+              Get Job Leak Score
             </a>
           </div>
           {SUPPORT_PHONE_HREF && (
