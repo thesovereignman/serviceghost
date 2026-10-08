@@ -45,7 +45,7 @@ export const DFS_COST_USD: Record<string, number> = {
 
 export function estimateDfsCost(endpoint: string, tasks: unknown[] = [{}]): number {
   const list = tasks.length ? tasks : [{}]
-  return list.reduce((sum, task) => sum + estimateOne(endpoint, task), 0)
+  return list.reduce((sum: number, task) => sum + estimateOne(endpoint, task), 0)
 }
 
 function estimateOne(endpoint: string, task: unknown): number {

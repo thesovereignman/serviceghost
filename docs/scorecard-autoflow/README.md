@@ -119,7 +119,7 @@ Do not POST the assessment form against production or preview.
 ## Turn on (Jason)
 
 1. Confirm DataForSEO balance.
-2. Apply `0002_scorecard_v3_autoflow.sql` to production Postgres.
+2. Apply `0002_scorecard_v3_autoflow.sql` then `0003_scorecard_v3_attempts.sql` to production Postgres. Neither is applied in this PR.
 3. Set Vercel Production env: `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `SCORECARD_COST_CAP_USD=1.00`, `SCORECARD_AUTOFLOW_ENABLED=true`.
 4. Redeploy.
 5. Submit **one real domain** on production `serviceghost.ai` (not a preview). Confirm: lead row, Jason alert, confirmation email, HighLevel contact, then teaser email + `/scorecard/<leadId>/teaser` + `/v3`.
