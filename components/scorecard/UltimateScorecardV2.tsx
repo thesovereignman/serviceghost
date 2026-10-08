@@ -707,8 +707,22 @@ const CSS = `
   width: 200px;
   height: 200px;
   margin: 6px 0 24px;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  overflow: visible;
 }
-.sc2 .hero-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sc2 .hero-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
 .sc2 .hero-ring .track { fill: none; stroke: var(--rule); }
 .sc2 .hero-ring .arc {
   fill: none;
@@ -1114,6 +1128,10 @@ const CSS = `
     width: 280px;
     height: 280px;
     margin: 0;
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
   }
   .sc2 .hero-ring .num { font-size: 104px; }
   .sc2 .hero-ring .denom { font-size: 17px; }
