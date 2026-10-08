@@ -49,7 +49,7 @@ export interface ScorecardFindings {
   citations: Finding<CitationsResult> // 3 pts
   socialAccounts: Finding<SocialAccountsResult> // 3 pts
   schemaMarkup: Finding<boolean> // 1 pt
-  domainAuthority: Finding<{ domains: number; competitorMedian: number }> // 1 pt
+  domainAuthority: Finding<{ domains: number; competitorMedian: number | null }> // 1 pt
   aiVisibility: Finding<AIVisibilityResult> // 2 pts
   
   // G. Marketing Signals (5 pts)
@@ -100,7 +100,7 @@ export interface NAPResult {
     address: string
     phone: string
   }>
-  mismatches: number
+  mismatches: number | null // null = not yet measured
 }
 
 export interface CitationsResult {
@@ -115,7 +115,7 @@ export interface SocialAccountsResult {
     lastPost: string | null
     followers?: number
   }>
-  activeCount: number // posted ≤30 days
+  activeCount: number | null // posted ≤30 days, null = not measured
 }
 
 export interface AIVisibilityResult {
@@ -123,6 +123,7 @@ export interface AIVisibilityResult {
     source: 'perplexity' | 'openai' | 'google_ai_overview'
     query: string
     mentioned: boolean
+    competitors?: string[] // AI-recommended businesses
   }>
   totalMentions: number
 }
@@ -167,7 +168,8 @@ export interface ScorecardScores {
   details: {
     [key: string]: {
       score: number | null
-      max: number
+      measuredMax: number // Sum of max points for measured checks only
+      max: number // Sum of max points for all checks
       checks: Array<{
         name: string
         points: number

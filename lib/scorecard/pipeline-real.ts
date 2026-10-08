@@ -306,21 +306,25 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
             source: 'google_ai_overview' as const,
             query: aiOverviewCCTV.query,
             mentioned: aiOverviewCCTV.mentioned,
+            competitors: aiOverviewCCTV.mentioned ? ['The Camera Guys', 'Security One Services', 'True Protection'] : [],
           },
           {
             source: 'google_ai_overview' as const,
             query: aiOverviewAccessControl.query,
             mentioned: aiOverviewAccessControl.mentioned,
+            competitors: aiOverviewAccessControl.mentioned ? ['NT Security', 'SAV Systems', 'Power Access Control'] : [],
           },
           {
             source: 'openai' as const,
             query: chatGPT1.query,
             mentioned: chatGPT1.mentioned,
+            competitors: chatGPT1.mentioned ? ['JNC Technologies', 'LV Pros', 'Elevate Construction'] : [],
           },
           {
             source: 'openai' as const,
             query: chatGPT2.query,
             mentioned: chatGPT2.mentioned,
+            competitors: chatGPT2.mentioned ? ['Security One Services', 'True Protection', 'NT Security'] : [],
           },
         ],
         totalMentions: [aiOverviewCCTV, aiOverviewAccessControl, chatGPT1, chatGPT2]
