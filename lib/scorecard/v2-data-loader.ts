@@ -48,6 +48,8 @@ export interface V2ScorecardRecord {
   capturedAt: string
   generatedAt: string
   verdict: string
+  /** Most important measured problems, most urgent first */
+  topFindings: string[]
   result: UltimateScorecardResult
   /** Plain-English evidence per check, keyed `${categoryKey}::${checkName}` */
   checkNotes: Record<string, string>

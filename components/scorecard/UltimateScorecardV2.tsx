@@ -110,8 +110,12 @@ const STATUS_CLASS: Record<Status, string> = { pass: 'pass', warn: 'warn', fail:
 const STATUS_TEXT: Record<Status, string> = {
   pass: 'Pass',
   warn: 'Needs work',
-  fail: 'Missing',
+  fail: 'Fail',
   'n/a': 'Not checked yet',
+}
+
+function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`
 }
 
 function longDate(isoDay: string): string {
@@ -196,6 +200,7 @@ export function UltimateScorecardV2({ record }: Props) {
   const earned = CATEGORIES.reduce((sum, c) => sum + (details[c.key]?.score ?? 0), 0)
   const measuredMax = CATEGORIES.reduce((sum, c) => sum + (details[c.key]?.measuredMax ?? 0), 0)
   const fullMax = CATEGORIES.reduce((sum, c) => sum + (details[c.key]?.max ?? 0), 0)
+  const unmeasuredPoints = fullMax - measuredMax
 
   const buyerAnswers = ai.answers.filter(a => a.kind === 'buyer')
   const buyerNamed = buyerAnswers.filter(a => a.mentioned).length
@@ -248,11 +253,28 @@ export function UltimateScorecardV2({ record }: Props) {
           </div>
           <p className="verdict">{record.verdict}</p>
           <p className="status-note">
-            You earned {earned} of the {measuredMax} points we could measure ({scores.total}%).
-            {fullMax > measuredMax &&
-              ` The other ${fullMax - measuredMax} points are marked “Not checked yet” and don’t count for or against you.`}
+            You earned {earned} of the {plural(measuredMax, 'point')} we could measure ({scores.total}%).
+            {unmeasuredPoints === 1 && ' The other point is marked “Not checked yet” and doesn’t count for or against you.'}
+            {unmeasuredPoints > 1 &&
+              ` The other ${unmeasuredPoints} points are marked “Not checked yet” and don’t count for or against you.`}
           </p>
         </section>
+
+        {record.topFindings.length > 0 && (
+          <section className="block block-findings" aria-label="Top findings">
+            <span className="sec-label">Top findings</span>
+            <ol className="findings">
+              {record.topFindings.map((text, i) => (
+                <li key={text} className="finding">
+                  <span className="finding-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section className="block block-ai" aria-label="AI search">
           <span className="sec-label">Biggest leak · AI search</span>
@@ -295,7 +317,7 @@ export function UltimateScorecardV2({ record }: Props) {
               <ul className="chips">
                 {ai.namedInstead.map(n => (
                   <li key={n.name}>
-                    {n.name} <span className="of">· {n.answers} answers</span>
+                    {n.name} <span className="of">· {plural(n.answers, 'answer')}</span>
                   </li>
                 ))}
               </ul>
@@ -457,6 +479,7 @@ export function UltimateScorecardV2({ record }: Props) {
               const d = details[cat.key]
               if (!d) return null
               const unmeasured = d.score === null
+              const unchecked = d.max - d.measuredMax
               return (
                 <details key={cat.key} className="cat">
                   <summary>
@@ -482,10 +505,10 @@ export function UltimateScorecardV2({ record }: Props) {
                   </summary>
                   <div className="cat-body">
                     <p className="cat-explain">{cat.explain}</p>
-                    {d.max > d.measuredMax && (
+                    {unchecked > 0 && (
                       <p className="cat-meta">
-                        Scored out of the {d.measuredMax} points we could measure. {d.max - d.measuredMax} of this area’s{' '}
-                        {d.max} points are not checked yet.
+                        Scored out of the {plural(d.measuredMax, 'point')} we could measure. {unchecked} of this area’s{' '}
+                        {d.max} points {unchecked === 1 ? 'is' : 'are'} not checked yet.
                       </p>
                     )}
                     <ul className="checks">
@@ -523,7 +546,8 @@ export function UltimateScorecardV2({ record }: Props) {
         <section className="block block-dirs" aria-label="Online directories">
           <span className="sec-label">Online directories</span>
           <h2 className="block-title">
-            Listed on {foundDirectories.length} of the {checkedDirectories.length} directories we checked
+            Listed on {foundDirectories.length} of the {plural(checkedDirectories.length, 'directory', 'directories')} we
+            checked
           </h2>
           <p className="block-explain">
             Directories such as Yelp, BBB (Better Business Bureau), Angi, Nextdoor and Bing Maps are where many buyers
@@ -758,6 +782,24 @@ const CSS = `
   margin-bottom: 20px;
   max-width: 70ch;
 }
+
+/* ——— Top findings ——— */
+.sc2 .findings { list-style: none; border-top: 1.5px solid var(--ink); }
+.sc2 .finding {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: var(--hair);
+}
+.sc2 .finding-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--madder);
+}
+.sc2 .finding p { font-size: 15px; line-height: 1.55; max-width: 75ch; }
 
 /* ——— AI search ——— */
 .sc2 .engines {
@@ -1088,6 +1130,9 @@ const CSS = `
   .sc2 .block { padding: 48px 0; }
   .sc2 .block-title { font-size: 40px; }
   .sc2 .block-explain { font-size: 16px; }
+  .sc2 .finding { grid-template-columns: 48px 1fr; padding: 18px 0; }
+  .sc2 .finding-num { font-size: 14px; line-height: 1.75; }
+  .sc2 .finding p { font-size: 17px; }
   .sc2 .engines { grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; }
   .sc2 .engine { padding: 20px 20px 22px; }
   .sc2 .engine-num { font-size: 48px; }

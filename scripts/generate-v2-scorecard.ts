@@ -89,14 +89,22 @@ interface ProspectConfig {
     | { kind: 'none_published'; note: string }
   /** Where the maps-grid.json 5x5 grid is centred, completing "centred on ..." */
   gridCenter: string
+  /** Pack file holding the recorded certificate (openssl x509 -dates output), if one was saved */
+  sslCert: string | null
   /** Plain-English wording of the recorded website evidence (cro.json / mobile.json) */
   websiteNotes: {
     tapToCall: string
     form: string
     chat: string
     offer: string
+    /** One-sentence version for the top findings */
+    contact: string
   }
+  /** Findings shown at the top of the page, in this order */
+  topFindings: TopFindingKey[]
 }
+
+type TopFindingKey = 'ssl' | 'gbp' | 'ai' | 'grid' | 'nap' | 'contact'
 
 const PROSPECTS: Record<string, ProspectConfig> = {
   '51d29370-2667-4876-b062-d6fce081b48f': {
@@ -141,6 +149,8 @@ const PROSPECTS: Record<string, ProspectConfig> = {
     notChecked: ['Facebook', 'Apple Maps'],
     nap: { kind: 'compare' },
     gridCenter: 'your Google profile address on Roswell Rd',
+    sslCert: 'fixtures-website/ssl-cert-www.txt',
+    topFindings: ['ssl', 'ai', 'grid', 'nap', 'contact'],
     websiteNotes: {
       tapToCall:
         'Your phone number, (470) 470-6964, is plain text in the footer and on the contact page. It is not a tap-to-call link anywhere, so people on phones have to copy it by hand.',
@@ -149,6 +159,8 @@ const PROSPECTS: Record<string, ProspectConfig> = {
       chat: 'A chat widget loads on every page ("Hi there! Have a question? Chat with us here.").',
       offer:
         'No free quote, site survey or assessment is offered. The only homepage button, "Get Started", sits just below the first screen, and the menu has no Contact or Quote button ("Contact Us" is tucked inside a dropdown).',
+      contact:
+        'Your phone number, (470) 470-6964, is not a tap-to-call link anywhere, and the first button on your homepage sits below the first screen on a phone.',
     },
   },
   '6d7c0a3a-4202-4d6a-a193-a5cf84c51027': {
@@ -205,14 +217,18 @@ const PROSPECTS: Record<string, ProspectConfig> = {
       note: 'No phone number or street address is published on your site, a Google profile or any directory, so there is nothing for Google to match.',
     },
     gridCenter: 'downtown Atlanta',
+    sslCert: null,
+    topFindings: ['gbp', 'ai', 'contact', 'grid'],
     websiteNotes: {
       tapToCall:
         'No phone number is published anywhere on the site. The only contact is an email link (info@proceedaccess.com) at the very bottom of the homepage.',
       form:
         'There is no contact or quote form on the homepage (only a sign-in), and no way to book time with the engineers the site promises ("Engineer support on demand").',
-      chat: 'There is no chat or text widget on the site.',
+      chat: 'There is no chat or text widget on your homepage.',
       offer:
         'The homepage shows no prices, promotion, free shipping or quote offer. The top banner has no button; the first button ("View all") is below the first screen.',
+      contact:
+        'Your homepage has no phone number, contact form or chat. The only way to reach you is an email link at the very bottom of the page.',
     },
   },
 }
@@ -296,9 +312,21 @@ function usPhone(raw: string): string {
   return digits.length === 10 ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : raw
 }
 
-function listPhrase(items: string[]): string {
+function listPhrase(items: string[], conjunction: 'or' | 'and' = 'or'): string {
   if (items.length <= 1) return items.join('')
-  return `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`
+  return `${items.slice(0, -1).join(', ')} ${conjunction} ${items[items.length - 1]}`
+}
+
+function seconds(ms: number): string {
+  return (ms / 1000).toFixed(1)
+}
+
+/** "notAfter=Aug 31 16:12:49 2026 GMT" in a recorded certificate → "2026-08-31" */
+function readCertExpiry(packDir: string, file: string | null): string | null {
+  if (!file || !existsSync(join(packDir, file))) return null
+  const raw = /^notAfter=(.+)$/m.exec(readFileSync(join(packDir, file), 'utf-8'))?.[1]
+  const date = raw ? new Date(raw) : null
+  return date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : null
 }
 
 function finding<T>(value: T, source: string, fetchedAt: string, evidenceUrl?: string): Finding<T> {
@@ -373,8 +401,8 @@ function setCheck(
 
 const SUITE = /\b(?:suite|ste\.?)\s*#?\s*([\w-]+)/i
 
-/** treg/nap-yelp-bing.json nap_comparison → plain English */
-function napNote(cmp: { website?: NapSource; gbp?: NapSource }): string {
+/** treg/nap-yelp-bing.json nap_comparison → the mismatches, in plain English */
+function napMismatches(cmp: { website?: NapSource; gbp?: NapSource }): string[] {
   const parts: string[] = []
   const webPhone = cmp?.website?.phone
   const gbpPhone = cmp?.gbp?.phone
@@ -385,6 +413,11 @@ function napNote(cmp: { website?: NapSource; gbp?: NapSource }): string {
   if (suite && !SUITE.test(cmp?.gbp?.address ?? '')) {
     parts.push(`Your Google profile address leaves out Suite ${suite[1]}.`)
   }
+  return parts
+}
+
+function napNote(cmp: { website?: NapSource; gbp?: NapSource }): string {
+  const parts = napMismatches(cmp)
   return parts.length
     ? `${parts.join(' ')} When your name, address and phone number (NAP) don't match, Google is less sure which details are right.`
     : 'Your name, address and phone number match on your website and Google profile.'
@@ -591,9 +624,15 @@ async function main() {
   const hasOffer = rubric.offer.score === 1
   const formPresent = rubric.form_present.score === 1
   const homeHtml = readFileSync(join(packDir, cfg.homeHtml), 'utf-8')
-  const lighthouseMobile = pack('pagespeed.json').mobile_local_lighthouse_crosscheck
+  // Local Lighthouse runs: DataForSEO's could not load APT (expired certificate) and its Proceed
+  // mobile run reported an outlier 127 s Total Blocking Time
+  const pagespeed = pack('pagespeed.json')
+  const lighthouseMobile = pagespeed.mobile_local_lighthouse_crosscheck
+  const lighthouseDesktop = pagespeed.desktop_local_lighthouse_crosscheck
   const lcpMs = lighthouseMobile.metrics.lcp.value as number
   const cls = lighthouseMobile.metrics.cls.value as number
+  const tbtMs = lighthouseMobile.metrics.tbt.value as number
+  const certExpiry = readCertExpiry(packDir, cfg.sslCert)
 
   const backlinks = fixture(cfg.backlinks).tasks?.[0]?.result?.[0]
 
@@ -755,6 +794,34 @@ async function main() {
   note('jobCapture', 'After-hours call test', 'Not checked yet. This needs a live test call, which we only run with your OK.')
   note('jobCapture', 'Speed-to-lead form test', 'Not checked yet. This needs a test enquiry through your website, which we only send with your OK.')
 
+  const perf = findings.mobilePerformance.value
+  note('websiteQuality', 'Mobile performance score',
+    perf === null
+      ? 'Not checked yet.'
+      : `Google's Lighthouse speed test scored your homepage ${perf} out of 100 on a phone (90 or more is good). ` +
+        `The main content took ${seconds(lcpMs)} seconds to load, against Google's target of 2.5 seconds. ` +
+        `On a desktop computer it scored ${lighthouseDesktop.scores.performance}.`)
+  note('websiteQuality', 'Core Web Vitals',
+    `Main content load time (LCP): ${seconds(lcpMs)} seconds, which ${lcpMs <= 2500 ? 'meets' : 'misses'} Google's 2.5-second target. ` +
+    `Layout shifting while the page loads (CLS): ${Number(cls.toFixed(2))}, which ${cls <= 0.1 ? 'meets' : 'misses'} the 0.1 target. ` +
+    'Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet' +
+    (tbtMs > 600 ? `; in our test the page could not respond to taps for a total of ${seconds(tbtMs)} seconds while it loaded.` : '.'))
+  const sslNote = findings.sslValid.value
+    ? 'Your security certificate (SSL) is valid, so browsers open your site without a warning.'
+    : certExpiry && certExpiry <= capturedAt
+      ? `Your website's security certificate expired on ${longDate(certExpiry)}, so browsers now show visitors a "Not secure" warning ("Your connection is not private") before they can see your site.`
+      : 'Browsers show visitors a security warning before they can see your site.'
+  note('websiteQuality', 'SSL valid + HTTPS redirect', sslNote)
+  const viewportOk = mobile.checks.viewport_meta.result === 'pass'
+  const overflowOk = mobile.checks.no_horizontal_overflow.result === 'pass'
+  note('websiteQuality', 'Mobile-friendly',
+    viewportOk && overflowOk
+      ? 'Your homepage fits a phone screen, with no sideways scrolling.'
+      : !viewportOk
+        ? 'Your homepage does not tell phones to fit it to the screen, so it shows up zoomed out.'
+        : 'Part of your homepage spills off a phone screen, so visitors have to scroll sideways.')
+  note('websiteQuality', 'Tech basics (no broken links)', 'Not checked yet. This needs a scan of every page on your site for broken links.')
+
   const gbpState = findings.gbpExists.value
   note('googleBusinessProfile', 'GBP exists + claimed',
     gbpState === 'claimed' ? 'Your Google Business Profile exists and is claimed.'
@@ -838,6 +905,28 @@ async function main() {
     }
   })
 
+  const llmBuyer = aiAnswers.filter(a => a.kind === 'buyer' && a.engine !== 'Google AI Overview')
+  const llmEngines = [...new Set(llmBuyer.map(a => a.engine))]
+  const topFindingText: Record<TopFindingKey, () => string | null> = {
+    ssl: () => (findings.sslValid.value ? null : sslNote),
+    gbp: () => (gbpState === 'claimed' ? null : notes['googleBusinessProfile::GBP exists + claimed']),
+    ai: () => {
+      if (llmBuyer.length === 0) return null
+      const each = llmEngines.length > 1 ? ' each' : ''
+      return `When we asked ${listPhrase(llmEngines, 'and')} ${plural(llmBuyer.length / llmEngines.length, 'buyer question')}${each}, ` +
+        `${llmEngines.length > 1 ? 'they' : 'it'} named you in ${llmBuyer.filter(a => a.mentioned).length} of ${plural(llmBuyer.length, 'answer')}.`
+    },
+    grid: () => {
+      if (mapsGrid.length === 0 || mapsGrid.some(k => k.foundPoints > 0)) return null
+      const { points, leader, leaderPoints } = mapsGrid[0]
+      const sweep = mapsGrid.length === 1 && leader && leaderPoints === points ? ` ${leader} was #1 at all ${points}.` : ''
+      return `On Google Maps, you weren't in the top 20 at any of the ${points} spots we checked for ${listPhrase(mapsGrid.map(k => `"${k.keyword}"`))}.${sweep}`
+    },
+    nap: () => (cfg.nap.kind === 'compare' ? napMismatches(napComparison).join(' ') || null : null),
+    contact: () => cfg.websiteNotes.contact,
+  }
+  const topFindings = cfg.topFindings.map(key => topFindingText[key]()).filter((text): text is string => Boolean(text))
+
   const result: UltimateScorecardResult = {
     findings,
     scores,
@@ -860,6 +949,7 @@ async function main() {
     capturedAt,
     generatedAt: new Date().toISOString(),
     verdict: cfg.verdict,
+    topFindings,
     result,
     checkNotes: notes,
     ai: { answers: aiAnswers, namedInstead: [], quote: null },

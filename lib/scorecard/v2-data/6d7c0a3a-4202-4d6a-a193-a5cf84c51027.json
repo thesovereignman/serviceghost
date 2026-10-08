@@ -10,8 +10,14 @@
     "buyerQuestion": "a place to buy commercial turnstiles or walk-through metal detectors"
   },
   "capturedAt": "2026-10-08",
-  "generatedAt": "2026-10-08T08:52:39.543Z",
+  "generatedAt": "2026-10-08T09:10:25.439Z",
   "verdict": "Buyers asking ChatGPT or Google where to buy turnstiles are sent to other suppliers",
+  "topFindings": [
+    "No Google Business Profile was found for your business, so you cannot appear in Google Maps results.",
+    "When we asked ChatGPT 2 buyer questions, it named you in 0 of 2 answers.",
+    "Your homepage has no phone number, contact form or chat. The only way to reach you is an email link at the very bottom of the page.",
+    "On Google Maps, you weren't in the top 20 at any of the 25 spots we checked for \"turnstile supplier\". ZKTeco USA was #1 at all 25."
+  ],
   "result": {
     "findings": {
       "tapToCall": {
@@ -670,10 +676,15 @@
     "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT 2 buyer questions and it named Proceed Access in 0. Perplexity: not checked yet.",
     "jobCapture::Tap-to-call above the fold": "No phone number is published anywhere on the site. The only contact is an email link (info@proceedaccess.com) at the very bottom of the homepage.",
     "jobCapture::Quote/booking form": "There is no contact or quote form on the homepage (only a sign-in), and no way to book time with the engineers the site promises (\"Engineer support on demand\").",
-    "jobCapture::Chat/text widget": "There is no chat or text widget on the site.",
+    "jobCapture::Chat/text widget": "There is no chat or text widget on your homepage.",
     "jobCapture::Clear offer + CTA": "The homepage shows no prices, promotion, free shipping or quote offer. The top banner has no button; the first button (\"View all\") is below the first screen.",
     "jobCapture::After-hours call test": "Not checked yet. This needs a live test call, which we only run with your OK.",
     "jobCapture::Speed-to-lead form test": "Not checked yet. This needs a test enquiry through your website, which we only send with your OK.",
+    "websiteQuality::Mobile performance score": "Google's Lighthouse speed test scored your homepage 59 out of 100 on a phone (90 or more is good). The main content took 3.3 seconds to load, against Google's target of 2.5 seconds. On a desktop computer it scored 99.",
+    "websiteQuality::Core Web Vitals": "Main content load time (LCP): 3.3 seconds, which misses Google's 2.5-second target. Layout shifting while the page loads (CLS): 0, which meets the 0.1 target. Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet; in our test the page could not respond to taps for a total of 6.2 seconds while it loaded.",
+    "websiteQuality::SSL valid + HTTPS redirect": "Your security certificate (SSL) is valid, so browsers open your site without a warning.",
+    "websiteQuality::Mobile-friendly": "Your homepage fits a phone screen, with no sideways scrolling.",
+    "websiteQuality::Tech basics (no broken links)": "Not checked yet. This needs a scan of every page on your site for broken links.",
     "googleBusinessProfile::GBP exists + claimed": "No Google Business Profile was found for your business, so you cannot appear in Google Maps results.",
     "googleBusinessProfile::Categories match trade": "No profile, so no categories.",
     "googleBusinessProfile::Hours set": "No profile, so no hours.",

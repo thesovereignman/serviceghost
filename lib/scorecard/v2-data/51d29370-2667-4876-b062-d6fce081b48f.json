@@ -10,8 +10,15 @@
     "buyerQuestion": "an access control or security camera installer in Atlanta"
   },
   "capturedAt": "2026-10-08",
-  "generatedAt": "2026-10-08T08:52:38.796Z",
+  "generatedAt": "2026-10-08T09:10:25.061Z",
   "verdict": "Not showing up when people ask ChatGPT or Google AI for an access control installer in Atlanta",
+  "topFindings": [
+    "Your website's security certificate expired on Aug 31, 2026, so browsers now show visitors a \"Not secure\" warning (\"Your connection is not private\") before they can see your site.",
+    "When we asked ChatGPT 2 buyer questions, it named you in 0 of 2 answers.",
+    "On Google Maps, you weren't in the top 20 at any of the 25 spots we checked for \"access control installation\" or \"security camera installation\".",
+    "Your website lists (470) 470-6964 but your Google profile lists (770) 674-0700. Your Google profile address leaves out Suite 935.",
+    "Your phone number, (470) 470-6964, is not a tap-to-call link anywhere, and the first button on your homepage sits below the first screen on a phone."
+  ],
   "result": {
     "findings": {
       "tapToCall": {
@@ -731,6 +738,11 @@
     "jobCapture::Clear offer + CTA": "No free quote, site survey or assessment is offered. The only homepage button, \"Get Started\", sits just below the first screen, and the menu has no Contact or Quote button (\"Contact Us\" is tucked inside a dropdown).",
     "jobCapture::After-hours call test": "Not checked yet. This needs a live test call, which we only run with your OK.",
     "jobCapture::Speed-to-lead form test": "Not checked yet. This needs a test enquiry through your website, which we only send with your OK.",
+    "websiteQuality::Mobile performance score": "Google's Lighthouse speed test scored your homepage 58 out of 100 on a phone (90 or more is good). The main content took 12.9 seconds to load, against Google's target of 2.5 seconds. On a desktop computer it scored 75.",
+    "websiteQuality::Core Web Vitals": "Main content load time (LCP): 12.9 seconds, which misses Google's 2.5-second target. Layout shifting while the page loads (CLS): 0.05, which meets the 0.1 target. Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet.",
+    "websiteQuality::SSL valid + HTTPS redirect": "Your website's security certificate expired on Aug 31, 2026, so browsers now show visitors a \"Not secure\" warning (\"Your connection is not private\") before they can see your site.",
+    "websiteQuality::Mobile-friendly": "Your homepage fits a phone screen, with no sideways scrolling.",
+    "websiteQuality::Tech basics (no broken links)": "Not checked yet. This needs a scan of every page on your site for broken links.",
     "googleBusinessProfile::GBP exists + claimed": "Your Google Business Profile exists but is unclaimed: nobody has verified ownership, so you cannot edit it, reply to reviews or post updates.",
     "googleBusinessProfile::Categories match trade": "No business category is set on your profile, so Google has to guess what you do.",
     "googleBusinessProfile::Hours set": "No opening hours are set.",
