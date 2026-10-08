@@ -6,6 +6,8 @@ import { leads } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
+import { isAutoScorecardEnabled } from '@/lib/scorecard/runner'
+import { env } from '@/lib/env'
 
 const assessmentSchema = z.object({
   website: z
@@ -64,6 +66,7 @@ export async function submitAssessment(
         websiteUrl: `https://${website}`,
         notes: 'Job Leak Assessment request',
         source: 'assessment',
+        scorecardJobStatus: 'queued', // Mark for auto-scorecard (if enabled)
       })
       .returning()
 
@@ -80,6 +83,11 @@ export async function submitAssessment(
       
       // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
+
+      // Enqueue scorecard job (fire-and-forget; never blocks form response)
+      enqueueScorecardJob(lead.id, website).catch((err) => {
+        console.error('[assessment] scorecard enqueue failed (non-blocking)', err)
+      })
     }
   } catch (err) {
     console.error('[assessment] insert failed', err)
@@ -99,6 +107,42 @@ export async function submitAssessment(
   }
 
   return { status: 'success', email, website }
+}
+
+/**
+ * Enqueue a scorecard job for a lead (fire-and-forget)
+ * Never blocks the form response; failures are logged but don't throw.
+ */
+async function enqueueScorecardJob(leadId: string, website: string): Promise<void> {
+  if (!isAutoScorecardEnabled()) {
+    return // Auto-scorecard is off
+  }
+
+  try {
+    const response = await fetch(`${env.NEXT_PUBLIC_APP_URL}/api/scorecard/job`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${env.CRON_SECRET}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        leadId,
+        website,
+        // city and trade are optional; pipeline will infer if needed
+      }),
+    })
+
+    if (!response.ok) {
+      const text = await response.text().catch(() => '')
+      console.error(
+        `[assessment] scorecard job API returned ${response.status}: ${text.slice(0, 200)}`
+      )
+    } else {
+      console.log(`[assessment] scorecard job enqueued for lead ${leadId}`)
+    }
+  } catch (err) {
+    console.error('[assessment] scorecard job enqueue failed', err)
+  }
 }
 
 /** Hero two-step: URL then email (name optional / derived from email local). */
@@ -142,6 +186,7 @@ export async function submitHeroAssessment(
         websiteUrl: `https://${website}`,
         notes: 'Job Leak Assessment (hero)',
         source: 'assessment',
+        scorecardJobStatus: 'queued', // Mark for auto-scorecard (if enabled)
       })
       .returning()
 
@@ -158,6 +203,11 @@ export async function submitHeroAssessment(
       
       // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
+
+      // Enqueue scorecard job (fire-and-forget; never blocks form response)
+      enqueueScorecardJob(lead.id, website).catch((err) => {
+        console.error('[assessment-hero] scorecard enqueue failed (non-blocking)', err)
+      })
     }
   } catch (err) {
     console.error('[assessment-hero] insert failed', err)

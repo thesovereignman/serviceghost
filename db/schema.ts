@@ -176,6 +176,15 @@ export const leads = pgTable('leads', {
   source: text('source').notNull().default('redesign'),
   // new → contacted → won | lost
   status: text('status').notNull().default('new'),
+
+  // Automatic scorecard flow (v2 pipeline)
+  // 'idle' | 'queued' | 'running' | 'ready' | 'failed'
+  scorecardJobStatus: text('scorecard_job_status').default('idle'),
+  scorecardJobStartedAt: timestamp('scorecard_job_started_at', { withTimezone: true }),
+  scorecardJobCompletedAt: timestamp('scorecard_job_completed_at', { withTimezone: true }),
+  scorecardJobError: text('scorecard_job_error'),
+  // JSON: UltimateScorecardResult from lib/scorecard/types.ts
+  scorecardV2Result: jsonb('scorecard_v2_result'),
 })
 
 // ---------------------------------------------------------------------------
