@@ -79,6 +79,17 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
   const crawl = loadFixture('crawl-advanced-prop-tech_dd8c.json')
   const lighthouseMobile = loadFixture('lighthouse-local-mobile-advanced-prop-tech_e9bf.json')
   const lighthouseDesktop = loadFixture('lighthouse-local-desktop-advanced-prop-tech_615c.json')
+  const organicKeywords = loadFixture('labs_ranked_keywords-advanced-prop-tech_7de9.json')
+  
+  // Parse organic keyword data
+  const organicKWs = Array.isArray(organicKeywords?.tasks?.[0]?.result?.[0]?.items)
+    ? organicKeywords.tasks[0].result[0].items.map((item: any) => ({
+        keyword: item.keyword,
+        rank: item.rank_absolute ?? null,
+      }))
+    : []
+  const hasTop10 = organicKWs.some((kw: any) => kw.rank !== null && kw.rank <= 10)
+  const hasTop20 = organicKWs.some((kw: any) => kw.rank !== null && kw.rank <= 20)
   
   // Build findings
   const findings: ScorecardFindings = {
@@ -254,9 +265,9 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
     },
     organicRank: {
       value: {
-        keywords: [], // Will load from labs_ranked_keywords
-        hasTop10: false,
-        hasTop20: false,
+        keywords: organicKWs,
+        hasTop10,
+        hasTop20,
       },
       source: 'dataforseo:labs_ranked_keywords',
       fetchedAt: now,
