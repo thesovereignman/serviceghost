@@ -52,6 +52,14 @@ describe('Part B fixture score deltas', () => {
   })
 })
 
+describe('Part B AI Overview mentioned (fixture unchanged)', () => {
+  it('keeps fixture AI Overview mentions at zero', () => {
+    const fixture = fixtureV3Report()
+    expect(fixture.ai.filter((c) => c.engine === 'google_ai_overview').every((c) => !c.mentioned)).toBe(true)
+    expect(fixture.result.scores.details.aiVisibility?.checks.find((c) => c.name === 'Google AI Overview mentions')?.points).toBe(0)
+  })
+})
+
 describe('Part B mocked pipeline score deltas', () => {
   it('marks review-count n/a when Maps returned no local competitors', async () => {
     const before = scoresOf('pipeline.scores.json')

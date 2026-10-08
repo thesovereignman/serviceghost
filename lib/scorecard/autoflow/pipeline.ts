@@ -176,7 +176,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
         return { card: uncheckedCard('google_ai_overview', kw, 'buyer'), rank: null, hadRaw: false }
       }
       const aio = parseAIOverviewFromSERP(raw, websiteLabel)
-      const mentioned = aio.mentioned || mentionsName(JSON.stringify(raw), businessName)
+      const mentioned = aio.mentioned || mentionsName(aiOverviewBlob(raw), businessName)
       return {
         card: {
           engine: 'google_ai_overview' as const,
@@ -343,7 +343,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
       prompt: brandSearch,
       kind: 'brand',
       answered: true,
-      mentioned: aio.mentioned || mentionsName(JSON.stringify(brandSerp), businessName),
+      mentioned: aio.mentioned || mentionsName(aiOverviewBlob(brandSerp), businessName),
       namedInstead: aio.businessesNamed,
       text: null,
       fetchedAt: now,
@@ -1052,6 +1052,13 @@ function organicRankForDomain(raw: unknown, domain: string): number | null {
   const needle = domain.replace(/^www\./, '').toLowerCase()
   const hit = items.find((i) => (i.domain ?? i.url ?? '').toLowerCase().includes(needle))
   return hit?.rank_absolute ?? null
+}
+
+function aiOverviewBlob(raw: unknown): string {
+  const items =
+    (readPath(raw, ['tasks', '0', 'result', '0', 'items']) as Array<{ type?: string }> | undefined) ?? []
+  const item = items.find((i) => i.type === 'ai_overview')
+  return item ? JSON.stringify(item) : ''
 }
 
 function mentionsName(blob: string, name: string): boolean {

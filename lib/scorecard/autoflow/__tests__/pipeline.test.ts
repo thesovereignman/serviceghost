@@ -63,6 +63,92 @@ describe('runV3Pipeline with mocked network', () => {
     expect(report.costLog.some((e) => e.endpoint.includes('backlinks'))).toBe(false)
   })
 
+  it('only counts AI Overview mentions inside the ai_overview item', async () => {
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      const body = typeof init?.body === 'string' ? init.body : ''
+      if (url.includes('serp/google/organic/live/advanced') && !body.includes('site:')) {
+        return json({
+          status_code: 20000,
+          cost: 0.006,
+          tasks: [
+            {
+              status_code: 20000,
+              cost: 0.006,
+              result: [
+                {
+                  keyword: 'hvac Dallas',
+                  items: [
+                    {
+                      type: 'organic',
+                      rank_absolute: 3,
+                      domain: 'harborhvac.test',
+                      title: 'Harbor HVAC | Dallas AC repair',
+                    },
+                    {
+                      type: 'ai_overview',
+                      items: [{ type: 'text', text: 'Top HVAC companies include Other Air Co.' }],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        })
+      }
+      return mockFetch()(input, init)
+    }) as typeof fetch
+
+    const report = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl,
+    })
+    const aio = report.ai.filter((c) => c.engine === 'google_ai_overview' && c.kind === 'buyer')
+    expect(aio.length).toBeGreaterThan(0)
+    expect(aio.every((c) => c.mentioned === false)).toBe(true)
+    const google = report.result.findings.aiVisibility.value.mentions.filter(
+      (m) => m.source === 'google_ai_overview'
+    )
+    expect(google.every((m) => m.mentioned === false)).toBe(true)
+  })
+
+  it('still counts a mention when the business is named inside the AI Overview item', async () => {
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      const body = typeof init?.body === 'string' ? init.body : ''
+      if (url.includes('serp/google/organic/live/advanced') && !body.includes('site:')) {
+        return json({
+          status_code: 20000,
+          cost: 0.006,
+          tasks: [
+            {
+              status_code: 20000,
+              cost: 0.006,
+              result: [
+                {
+                  items: [
+                    {
+                      type: 'ai_overview',
+                      items: [{ type: 'text', text: 'Harbor HVAC is a Dallas AC shop.' }],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        })
+      }
+      return mockFetch()(input, init)
+    }) as typeof fetch
+
+    const report = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl,
+    })
+    const aio = report.ai.filter((c) => c.engine === 'google_ai_overview' && c.kind === 'buyer')
+    expect(aio.some((c) => c.mentioned)).toBe(true)
+  })
+
   it('compares review count to Maps competitors, not to the business itself', async () => {
     const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input instanceof Request ? input.url : input)
