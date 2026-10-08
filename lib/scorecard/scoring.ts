@@ -65,27 +65,38 @@ export function scoreUltimate(findings: ScorecardFindings): ScorecardScores {
   const marketing = scoreMarketing(findings)
   details.marketingSignals = marketing
   
-  const total = 
-    aiVisibility.score +
-    jobCapture.score +
-    gbp.score +
-    websiteQuality.score +
-    reviews.score +
-    localVisibility.score +
-    footprint.score +
-    marketing.score
+  // Calculate total from measured categories only, rescaled to 100
+  const categoryScores = [
+    { score: aiVisibility.score, max: aiVisibility.max },
+    { score: jobCapture.score, max: jobCapture.max },
+    { score: gbp.score, max: gbp.max },
+    { score: websiteQuality.score, max: websiteQuality.max },
+    { score: reviews.score, max: reviews.max },
+    { score: localVisibility.score, max: localVisibility.max },
+    { score: footprint.score, max: footprint.max },
+    { score: marketing.score, max: marketing.max },
+  ]
+  
+  const measured = categoryScores.filter(c => c.score !== null)
+  const measuredTotalMax = measured.reduce((sum, c) => sum + c.max, 0)
+  const measuredTotalScore = measured.reduce((sum, c) => sum + (c.score ?? 0), 0)
+  
+  // Rescale to 100 if not all categories measured
+  const total = measuredTotalMax > 0 
+    ? Math.round((measuredTotalScore / measuredTotalMax) * 100)
+    : 0
   
   const grade = total >= 85 ? 'Strong' : total >= 70 ? 'Leaking' : total >= 50 ? 'Bleeding' : 'Critical'
   
   return {
-    aiVisibility: aiVisibility.score,
-    jobCapture: jobCapture.score,
-    googleBusinessProfile: gbp.score,
-    websiteQuality: websiteQuality.score,
-    reviews: reviews.score,
-    localVisibility: localVisibility.score,
-    onlineFootprint: footprint.score,
-    marketingSignals: marketing.score,
+    aiVisibility: aiVisibility.score ?? null,
+    jobCapture: jobCapture.score ?? null,
+    googleBusinessProfile: gbp.score ?? null,
+    websiteQuality: websiteQuality.score ?? null,
+    reviews: reviews.score ?? null,
+    localVisibility: localVisibility.score ?? null,
+    onlineFootprint: footprint.score ?? null,
+    marketingSignals: marketing.score ?? null,
     total,
     grade,
     details,
@@ -118,7 +129,11 @@ function scoreAIVisibility(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 function scoreJobCapture(f: ScorecardFindings) {
@@ -176,7 +191,11 @@ function scoreJobCapture(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 function scoreWebsiteQuality(f: ScorecardFindings) {
@@ -231,7 +250,11 @@ function scoreWebsiteQuality(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 function scoreGBP(f: ScorecardFindings) {
@@ -295,7 +318,11 @@ function scoreGBP(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 function scoreReviews(f: ScorecardFindings) {
@@ -345,7 +372,11 @@ function scoreReviews(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 function scoreLocalVisibility(f: ScorecardFindings) {
@@ -392,7 +423,11 @@ function scoreLocalVisibility(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 function scoreFootprint(f: ScorecardFindings) {
@@ -435,7 +470,11 @@ function scoreFootprint(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 function scoreMarketing(f: ScorecardFindings) {
@@ -470,17 +509,23 @@ function scoreMarketing(f: ScorecardFindings) {
   
   const { score, max } = redistribute(checks)
   
-  return { score: Math.round(score), max, checks }
+  return { 
+    score: score === null ? null : Math.round(score), 
+    max, 
+    checks 
+  }
 }
 
 /**
  * Redistribute points pro-rata when checks are n/a
+ * CRITICAL: If ALL checks are n/a, return score: null to mark category as unmeasured
  */
-function redistribute(checks: CheckResult[]): { score: number; max: number } {
+function redistribute(checks: CheckResult[]): { score: number | null; max: number } {
   const available = checks.filter(c => c.status !== 'n/a')
   const unavailable = checks.filter(c => c.status === 'n/a')
   
   if (unavailable.length === 0) {
+    // All checks measured
     return {
       score: checks.reduce((sum, c) => sum + c.points, 0),
       max: checks.reduce((sum, c) => sum + c.max, 0),
@@ -492,8 +537,8 @@ function redistribute(checks: CheckResult[]): { score: number; max: number } {
   const earnedPoints = available.reduce((sum, c) => sum + c.points, 0)
   
   if (availableMax === 0) {
-    // All checks n/a
-    return { score: 0, max: totalMax }
+    // All checks n/a — category is unmeasured
+    return { score: null, max: totalMax }
   }
   
   // Redistribute: scale up earned points to fill the full category max

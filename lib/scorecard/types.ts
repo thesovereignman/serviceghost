@@ -149,23 +149,24 @@ export interface CompetitorData {
 
 export interface ScorecardScores {
   // Category scores (v2-phase1-rebalanced: AI Visibility is now 18 pts)
-  aiVisibility: number // 0-18 (#1 headline check)
-  jobCapture: number // 0-25 (no call/form test)
-  googleBusinessProfile: number // 0-12
-  websiteQuality: number // 0-13
-  reviews: number // 0-10
-  localVisibility: number // 0-11
-  onlineFootprint: number // 0-7 (AI moved to own category)
-  marketingSignals: number // 0-4
+  // null = category not yet measured (all checks n/a)
+  aiVisibility: number | null // 0-18 (#1 headline check)
+  jobCapture: number | null // 0-25 (no call/form test)
+  googleBusinessProfile: number | null // 0-12
+  websiteQuality: number | null // 0-13
+  reviews: number | null // 0-10
+  localVisibility: number | null // 0-11
+  onlineFootprint: number | null // 0-7 (AI moved to own category)
+  marketingSignals: number | null // 0-4
   
-  // Total
+  // Total (rescaled to 100 from measured categories only)
   total: number // 0-100
   grade: 'Strong' | 'Leaking' | 'Bleeding' | 'Critical'
   
   // Category details
   details: {
     [key: string]: {
-      score: number
+      score: number | null
       max: number
       checks: Array<{
         name: string
