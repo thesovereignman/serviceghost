@@ -1,0 +1,1147 @@
+{
+  "schemaVersion": 2,
+  "prospectId": "2c54f035-5eb5-4a9d-9a4b-1945175e1bfc",
+  "business": {
+    "name": "Mission Plumbing",
+    "website": "https://missionplumbingllc.com/",
+    "websiteLabel": "missionplumbingllc.com",
+    "market": "McCordsville, IN",
+    "trade": "Residential plumbing, water heaters and drain service",
+    "buyerQuestion": "a plumber in McCordsville or Indianapolis"
+  },
+  "capturedAt": "2026-10-08",
+  "generatedAt": "2026-10-08T11:48:57.522Z",
+  "verdict": "Not showing up when people ask ChatGPT, Gemini or Perplexity for a plumber in McCordsville or an emergency plumber in Indianapolis",
+  "topFindings": [
+    "When we asked ChatGPT, Gemini and Perplexity 2 buyer questions each, they named you in 0 of 6 answers.",
+    "Tap-to-call and online booking both work, but there is no chat, and the only homepage form is a one-field box that is not a quote form."
+  ],
+  "result": {
+    "findings": {
+      "tapToCall": {
+        "value": true,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "bookingForm": {
+        "value": "form_and_booking",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "chatWidget": {
+        "value": false,
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "clearOffer": {
+        "value": "both",
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "mobilePerformance": {
+        "value": 56,
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T10:43:45.488Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "coreWebVitals": {
+        "value": {
+          "lcp": 3356,
+          "inp": null,
+          "cls": 0.004620792225355767,
+          "passed": 1
+        },
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08T10:43:45.488Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "sslValid": {
+        "value": true,
+        "source": "playwright:mobile.json + response headers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "mobileFriendly": {
+        "value": true,
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "techBasics": {
+        "value": {
+          "cms": null,
+          "brokenLinks": null
+        },
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "gbpExists": {
+        "value": "claimed",
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T11:11:46.000Z",
+        "evidenceUrl": "https://www.google.com/maps?cid=8141623966841385574",
+        "confidence": "high"
+      },
+      "gbpCategories": {
+        "value": {
+          "primary": "Plumber",
+          "secondary": [
+            "Service establishment"
+          ]
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T11:11:46.000Z",
+        "confidence": "high"
+      },
+      "gbpHours": {
+        "value": true,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T11:11:46.000Z",
+        "confidence": "high"
+      },
+      "gbpPhotos": {
+        "value": 24,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T11:11:46.000Z",
+        "confidence": "high"
+      },
+      "gbpPosts": {
+        "value": null,
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T11:11:46.000Z",
+        "confidence": "high"
+      },
+      "gbpDetails": {
+        "value": {
+          "description": true,
+          "website": true,
+          "services": false
+        },
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08T11:11:46.000Z",
+        "confidence": "high"
+      },
+      "reviewCount": {
+        "value": {
+          "count": 102,
+          "competitorMedian": 1099
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "starRating": {
+        "value": 5,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "reviewVelocity": {
+        "value": {
+          "last90Days": 6,
+          "competitorMedian": 28
+        },
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "ownerResponseRate": {
+        "value": 0.34,
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08T10:50:00.000Z",
+        "confidence": "high"
+      },
+      "mapPackRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "plumber",
+              "rank": null
+            },
+            {
+              "keyword": "emergency plumber",
+              "rank": null
+            },
+            {
+              "keyword": "water heater repair",
+              "rank": null
+            }
+          ],
+          "avgRank": null
+        },
+        "source": "dataforseo:maps",
+        "fetchedAt": "2026-10-08T10:27:51.000Z",
+        "confidence": "high"
+      },
+      "organicRank": {
+        "value": {
+          "keywords": [
+            {
+              "keyword": "mission plumbing llc",
+              "rank": 1
+            },
+            {
+              "keyword": "mission plumbing",
+              "rank": 7
+            },
+            {
+              "keyword": "mission plumbing yuma az",
+              "rank": 7
+            },
+            {
+              "keyword": "mission plumbers",
+              "rank": 8
+            },
+            {
+              "keyword": "mission plumbing & heating",
+              "rank": 8
+            },
+            {
+              "keyword": "plumbing mission",
+              "rank": 12
+            },
+            {
+              "keyword": "greenfield plumbers",
+              "rank": 16
+            },
+            {
+              "keyword": "mission plumbing heating & cooling",
+              "rank": 16
+            },
+            {
+              "keyword": "plumber mission",
+              "rank": 16
+            },
+            {
+              "keyword": "plumber greenfield indiana",
+              "rank": 17
+            },
+            {
+              "keyword": "plumbers in greenfield indiana",
+              "rank": 17
+            },
+            {
+              "keyword": "mission mechanical indiana",
+              "rank": 19
+            },
+            {
+              "keyword": "mission mechanical indianapolis",
+              "rank": 22
+            },
+            {
+              "keyword": "muegge plumbing greenfield",
+              "rank": 22
+            },
+            {
+              "keyword": "cumberland plumbers",
+              "rank": 24
+            },
+            {
+              "keyword": "plumber avon indiana",
+              "rank": 25
+            },
+            {
+              "keyword": "brownsburg plumbing",
+              "rank": 26
+            },
+            {
+              "keyword": "plumbing brownsburg in",
+              "rank": 26
+            },
+            {
+              "keyword": "plumber brownsburg",
+              "rank": 27
+            },
+            {
+              "keyword": "cumberland plumber",
+              "rank": 30
+            },
+            {
+              "keyword": "new palestine municipal sewage works",
+              "rank": 30
+            },
+            {
+              "keyword": "ambit plumbing",
+              "rank": 31
+            },
+            {
+              "keyword": "brownsburg plumber",
+              "rank": 31
+            },
+            {
+              "keyword": "plumbers greenfield",
+              "rank": 33
+            },
+            {
+              "keyword": "plumber greenfield",
+              "rank": 34
+            },
+            {
+              "keyword": "plumbers angola indiana",
+              "rank": 39
+            },
+            {
+              "keyword": "plumbers in avon",
+              "rank": 41
+            },
+            {
+              "keyword": "plumber plainfield in",
+              "rank": 42
+            },
+            {
+              "keyword": "plumbers bedford indiana",
+              "rank": 43
+            },
+            {
+              "keyword": "plumbers indianola",
+              "rank": 43
+            },
+            {
+              "keyword": "avon plumber",
+              "rank": 44
+            },
+            {
+              "keyword": "plumbing avon",
+              "rank": 45
+            },
+            {
+              "keyword": "plumber avon",
+              "rank": 46
+            },
+            {
+              "keyword": "plumbers in bedford indiana",
+              "rank": 46
+            },
+            {
+              "keyword": "plumbers corydon in",
+              "rank": 47
+            },
+            {
+              "keyword": "plumbers marion indiana",
+              "rank": 47
+            },
+            {
+              "keyword": "pistols plumbing sulphur la",
+              "rank": 49
+            },
+            {
+              "keyword": "plumber marion indiana",
+              "rank": 49
+            },
+            {
+              "keyword": "plumbers in marion indiana",
+              "rank": 49
+            },
+            {
+              "keyword": "plumbers mission ks",
+              "rank": 49
+            },
+            {
+              "keyword": "plumber mission tx",
+              "rank": 52
+            },
+            {
+              "keyword": "sumner county plumbing",
+              "rank": 52
+            },
+            {
+              "keyword": "plumbers new castle indiana",
+              "rank": 55
+            },
+            {
+              "keyword": "plumbers in goshen indiana",
+              "rank": 57
+            },
+            {
+              "keyword": "plumber clarksville indiana",
+              "rank": 61
+            },
+            {
+              "keyword": "plumber sulphur springs",
+              "rank": 61
+            },
+            {
+              "keyword": "mission mechanical alexandria",
+              "rank": 62
+            },
+            {
+              "keyword": "southern indiana plumbers",
+              "rank": 62
+            },
+            {
+              "keyword": "plumbers tell city",
+              "rank": 63
+            },
+            {
+              "keyword": "plumbers in tell city indiana",
+              "rank": 64
+            }
+          ],
+          "hasTop10": true,
+          "hasTop20": true
+        },
+        "source": "dataforseo:labs_ranked_keywords",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "napConsistency": {
+        "value": {
+          "sources": [
+            {
+              "source": "Google Business Profile",
+              "phone": "+1317-426-1090",
+              "address": null
+            },
+            {
+              "source": "Website",
+              "phone": "(317) 426-1090",
+              "address": "McCordsville"
+            }
+          ],
+          "mismatches": 0
+        },
+        "source": "treg:nap-yelp-bing + crawl",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "servicePages": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "citations": {
+        "value": {
+          "found": [
+            "Yelp"
+          ],
+          "total": 1
+        },
+        "source": "dataforseo:organic site: searches + treg",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "socialAccounts": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "schemaMarkup": {
+        "value": true,
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "evidenceUrl": "https://missionplumbingllc.com/",
+        "confidence": "high"
+      },
+      "domainAuthority": {
+        "value": {
+          "domains": 0,
+          "competitorMedian": null
+        },
+        "source": "dataforseo:backlinks_summary",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "aiVisibility": {
+        "value": {
+          "mentions": [
+            {
+              "source": "google_ai_overview",
+              "query": "plumber McCordsville IN",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "emergency plumber Indianapolis IN",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "google_ai_overview",
+              "query": "water heater repair Indianapolis IN",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best plumber in McCordsville Indiana?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Best plumber in McCordsville Indiana?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Best plumber in McCordsville Indiana?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Who should I call for an emergency plumber in Indianapolis?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "openai",
+              "query": "Who should I call for an emergency plumber in Indianapolis?",
+              "mentioned": false,
+              "competitors": []
+            },
+            {
+              "source": "perplexity",
+              "query": "Who should I call for an emergency plumber in Indianapolis?",
+              "mentioned": false,
+              "competitors": []
+            }
+          ],
+          "totalMentions": 0
+        },
+        "source": "dataforseo:serp ai_overview + llm scrapers",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "emailAuth": {
+        "value": {
+          "spf": false,
+          "dkim": false,
+          "dmarc": true,
+          "raw": {
+            "spf": [
+              "v=spf1 include:spf.em.secureserver.net include:secureserver.net -all"
+            ],
+            "dmarc": [
+              "v=DMARC1; p=none; rua=mailto:dmarc_rua@onsecureserver.net"
+            ]
+          }
+        },
+        "source": "dns.google (recorded)",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "tracking": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "paidAds": {
+        "value": null,
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08T08:00:00.000Z",
+        "confidence": "high"
+      },
+      "competitors": [
+        {
+          "rank": 1,
+          "placeId": "ChIJgeSPeDpSa4gRMOFoE5qxH7E",
+          "name": "Hope Plumbing, Heating & Cooling",
+          "rating": 4.8,
+          "reviewCount": 7068,
+          "reviewVelocity90d": 46,
+          "ownerResponseRate": 0.92,
+          "photos": 382,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 2,
+          "placeId": "ChIJpbxBU6JLa4gR2nVr-Gy9t_I",
+          "name": "Mr. Plumber by Metzler & Hallam",
+          "rating": 4.9,
+          "reviewCount": 1099,
+          "reviewVelocity90d": 26,
+          "ownerResponseRate": 0.9,
+          "photos": 21,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        },
+        {
+          "rank": 3,
+          "placeId": "ChIJHeoWxYVOa4gRi5QZ5E97Ku4",
+          "name": "ACME Plumbing, Drain & Septic Service",
+          "rating": 4.7,
+          "reviewCount": 494,
+          "reviewVelocity90d": 28,
+          "ownerResponseRate": 0.96,
+          "photos": 15,
+          "hasBooking": false,
+          "hasChat": false,
+          "psiScore": null
+        }
+      ]
+    },
+    "scores": {
+      "aiVisibility": 0,
+      "jobCapture": 11,
+      "googleBusinessProfile": 9,
+      "websiteQuality": 7,
+      "reviews": 4,
+      "localVisibility": 5,
+      "onlineFootprint": 1,
+      "marketingSignals": 1,
+      "total": 47,
+      "grade": "Critical",
+      "details": {
+        "aiVisibility": {
+          "score": 0,
+          "measuredMax": 18,
+          "max": 18,
+          "checks": [
+            {
+              "name": "Google AI Overview mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            },
+            {
+              "name": "ChatGPT/Perplexity mentions",
+              "points": 0,
+              "max": 9,
+              "status": "fail"
+            }
+          ]
+        },
+        "jobCapture": {
+          "score": 11,
+          "measuredMax": 14,
+          "max": 25,
+          "checks": [
+            {
+              "name": "Tap-to-call above the fold",
+              "points": 4,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Quote/booking form",
+              "points": 4,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Chat/text widget",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Clear offer + CTA",
+              "points": 3,
+              "max": 3,
+              "status": "pass"
+            },
+            {
+              "name": "After-hours call test",
+              "points": 0,
+              "max": 7,
+              "status": "n/a"
+            },
+            {
+              "name": "Speed-to-lead form test",
+              "points": 0,
+              "max": 4,
+              "status": "n/a"
+            }
+          ]
+        },
+        "googleBusinessProfile": {
+          "score": 9,
+          "measuredMax": 11,
+          "max": 12,
+          "checks": [
+            {
+              "name": "GBP exists + claimed",
+              "points": 4,
+              "max": 4,
+              "status": "pass"
+            },
+            {
+              "name": "Categories match trade",
+              "points": 1,
+              "max": 2,
+              "status": "warn"
+            },
+            {
+              "name": "Hours set",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Photos",
+              "points": 1,
+              "max": 2,
+              "status": "warn"
+            },
+            {
+              "name": "Posts (last 30 days)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Description, website, services",
+              "points": 1,
+              "max": 1,
+              "status": "warn"
+            }
+          ]
+        },
+        "websiteQuality": {
+          "score": 7,
+          "measuredMax": 12,
+          "max": 13,
+          "checks": [
+            {
+              "name": "Mobile performance score",
+              "points": 2,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "Core Web Vitals",
+              "points": 1,
+              "max": 4,
+              "status": "warn"
+            },
+            {
+              "name": "SSL valid + HTTPS redirect",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Mobile-friendly",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Tech basics (no broken links)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "reviews": {
+          "score": 4,
+          "measuredMax": 10,
+          "max": 10,
+          "checks": [
+            {
+              "name": "Review count vs market",
+              "points": 0,
+              "max": 4,
+              "status": "fail"
+            },
+            {
+              "name": "Star rating",
+              "points": 3,
+              "max": 3,
+              "status": "pass"
+            },
+            {
+              "name": "New reviews (90 days)",
+              "points": 1,
+              "max": 2,
+              "status": "warn"
+            },
+            {
+              "name": "Owner response rate",
+              "points": 0,
+              "max": 1,
+              "status": "fail"
+            }
+          ]
+        },
+        "localVisibility": {
+          "score": 5,
+          "measuredMax": 10,
+          "max": 11,
+          "checks": [
+            {
+              "name": "Map pack rank (avg)",
+              "points": 0,
+              "max": 5,
+              "status": "fail"
+            },
+            {
+              "name": "Organic rank",
+              "points": 3,
+              "max": 3,
+              "status": "pass"
+            },
+            {
+              "name": "NAP consistency",
+              "points": 2,
+              "max": 2,
+              "status": "pass"
+            },
+            {
+              "name": "Service + city pages",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "onlineFootprint": {
+          "score": 1,
+          "measuredMax": 4,
+          "max": 7,
+          "checks": [
+            {
+              "name": "Directory citations",
+              "points": 0,
+              "max": 3,
+              "status": "fail"
+            },
+            {
+              "name": "Social accounts",
+              "points": 0,
+              "max": 2,
+              "status": "n/a"
+            },
+            {
+              "name": "Schema markup",
+              "points": 1,
+              "max": 1,
+              "status": "pass"
+            },
+            {
+              "name": "Domain authority",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        },
+        "marketingSignals": {
+          "score": 1,
+          "measuredMax": 2,
+          "max": 4,
+          "checks": [
+            {
+              "name": "Email auth (SPF + DMARC)",
+              "points": 1,
+              "max": 2,
+              "status": "warn"
+            },
+            {
+              "name": "Tracking (GA4/GTM/pixel)",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            },
+            {
+              "name": "Paid ads presence",
+              "points": 0,
+              "max": 1,
+              "status": "n/a"
+            }
+          ]
+        }
+      }
+    },
+    "primaryLeak": "Not showing up when people ask ChatGPT, Gemini or Perplexity for a plumber in McCordsville or an emergency plumber in Indianapolis",
+    "competitors": [
+      {
+        "rank": 1,
+        "placeId": "ChIJgeSPeDpSa4gRMOFoE5qxH7E",
+        "name": "Hope Plumbing, Heating & Cooling",
+        "rating": 4.8,
+        "reviewCount": 7068,
+        "reviewVelocity90d": 46,
+        "ownerResponseRate": 0.92,
+        "photos": 382,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 2,
+        "placeId": "ChIJpbxBU6JLa4gR2nVr-Gy9t_I",
+        "name": "Mr. Plumber by Metzler & Hallam",
+        "rating": 4.9,
+        "reviewCount": 1099,
+        "reviewVelocity90d": 26,
+        "ownerResponseRate": 0.9,
+        "photos": 21,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 3,
+        "placeId": "ChIJHeoWxYVOa4gRi5QZ5E97Ku4",
+        "name": "ACME Plumbing, Drain & Septic Service",
+        "rating": 4.7,
+        "reviewCount": 494,
+        "reviewVelocity90d": 28,
+        "ownerResponseRate": 0.96,
+        "photos": 15,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      }
+    ],
+    "rubricVersion": "v2-phase1-rebalanced"
+  },
+  "checkNotes": {
+    "aiVisibility::Google AI Overview mentions": "We ran 3 Google searches buyers use (\"plumber McCordsville IN\", \"emergency plumber Indianapolis IN\", \"water heater repair Indianapolis IN\"). Google showed an AI answer (AI Overview) on 2 of them and named Mission Plumbing in 0.",
+    "aiVisibility::ChatGPT/Perplexity mentions": "We asked ChatGPT, Gemini and Perplexity 2 buyer questions each (6 questions in total) and they named Mission Plumbing in 0.",
+    "jobCapture::Tap-to-call above the fold": "Your phone number, (317) 426-1090, is a tap-to-call button (\"Click to Call\") on the homepage, so people on phones can call without copying it.",
+    "jobCapture::Quote/booking form": "Online booking through Housecall Pro is on the homepage (\"Click to Schedule\"). The homepage also has a one-field form that is not a quote form.",
+    "jobCapture::Chat/text widget": "There is no chat or text widget on your homepage.",
+    "jobCapture::Clear offer + CTA": "The homepage offers financing and a Click to Schedule button above the first screen on a phone.",
+    "jobCapture::After-hours call test": "Not checked yet. This needs a live test call, which we only run with your OK.",
+    "jobCapture::Speed-to-lead form test": "Not checked yet. This needs a test enquiry through your website, which we only send with your OK.",
+    "websiteQuality::Mobile performance score": "Google's Lighthouse speed test scored your homepage 56 out of 100 on a phone (90 or more is good). The main content took 3.4 seconds to load, against Google's target of 2.5 seconds. On a desktop computer it scored 92.",
+    "websiteQuality::Core Web Vitals": "Main content load time (LCP): 3.4 seconds, which misses Google's 2.5-second target. Layout shifting while the page loads (CLS): 0, which meets the 0.1 target. Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet; in our test the page could not respond to taps for a total of 1.7 seconds while it loaded.",
+    "websiteQuality::SSL valid + HTTPS redirect": "Your security certificate (SSL) is valid, so browsers open your site without a warning.",
+    "websiteQuality::Mobile-friendly": "Your homepage fits a phone screen, with no sideways scrolling.",
+    "websiteQuality::Tech basics (no broken links)": "Not checked yet. This needs a scan of every page on your site for broken links.",
+    "googleBusinessProfile::GBP exists + claimed": "Your Google Business Profile exists and is claimed.",
+    "googleBusinessProfile::Categories match trade": "Categories: Plumber, Service establishment.",
+    "googleBusinessProfile::Hours set": "Opening hours are set.",
+    "googleBusinessProfile::Photos": "24 photos on your profile. The top 3 nearby have 382, 21, 15.",
+    "googleBusinessProfile::Posts (last 30 days)": "Not checked yet.",
+    "googleBusinessProfile::Description, website, services": "Website link: yes. Description: yes. Services list: not checked yet.",
+    "reviews::Review count vs market": "102 Google reviews. The top 3 nearby have 7068, 1099, 494 (middle: 1099).",
+    "reviews::Star rating": "5.0 stars.",
+    "reviews::New reviews (90 days)": "6 new reviews in the 90 days before Oct 8, 2026. The top 3 nearby got 46, 26, 28.",
+    "reviews::Owner response rate": "You replied to 34% of your most recent reviews.",
+    "localVisibility::Map pack rank (avg)": "You don't appear in the top 20 Google Maps results for \"plumber\", \"emergency plumber\" or \"water heater repair\" (searched in Indianapolis, Indiana).",
+    "localVisibility::Organic rank": "Google shows your site for 50 searches. Your best spot is #1 for \"mission plumbing llc\".",
+    "localVisibility::NAP consistency": "Your name, address and phone number match on your website and Google profile.",
+    "localVisibility::Service + city pages": "Not checked yet.",
+    "onlineFootprint::Directory citations": "Listed on 1 of the 5 directories we checked (Yelp, BBB, Angi, Nextdoor, Bing Maps).",
+    "onlineFootprint::Social accounts": "Not checked yet.",
+    "onlineFootprint::Schema markup": "Your homepage has structured data (schema markup: hidden code that tells Google your business name, address and type).",
+    "onlineFootprint::Domain authority": "0 websites link to yours. Not scored yet: we have not measured your competitors' links to compare.",
+    "marketingSignals::Email auth (SPF + DMARC)": "Your email runs on Microsoft 365, but your SPF record (the DNS entry that lists which servers may send email for missionplumbingllc.com) only lists GoDaddy's servers (spf.em.secureserver.net, secureserver.net). Emails you send can be marked as spam or rejected. A DMARC policy is set up.",
+    "marketingSignals::Tracking (GA4/GTM/pixel)": "Not checked yet.",
+    "marketingSignals::Paid ads presence": "Not checked yet."
+  },
+  "ai": {
+    "answers": [
+      {
+        "engine": "Google AI Overview",
+        "prompt": "plumber McCordsville IN",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "emergency plumber Indianapolis IN",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "water heater repair Indianapolis IN",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Best plumber in McCordsville Indiana?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Best plumber in McCordsville Indiana?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Best plumber in McCordsville Indiana?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Who should I call for an emergency plumber in Indianapolis?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Who should I call for an emergency plumber in Indianapolis?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Who should I call for an emergency plumber in Indianapolis?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "What do people say about Mission Plumbing missionplumbingllc.com?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What do people say about Mission Plumbing missionplumbingllc.com?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What do people say about Mission Plumbing missionplumbingllc.com?",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      }
+    ],
+    "namedInstead": [
+      {
+        "name": "Mr. Plumber by Metzler & Hallam",
+        "answers": 4
+      },
+      {
+        "name": "George's Plumbing",
+        "answers": 2
+      },
+      {
+        "name": "Roto-Rooter Plumbing & Water Cleanup",
+        "answers": 2
+      }
+    ],
+    "quote": {
+      "engine": "ChatGPT",
+      "prompt": "What do people say about Mission Plumbing missionplumbingllc.com?",
+      "text": "If you mean Mission Plumbing at missionplumbingllc.com, the Indianapolis-area company, the public feedback I found is quite positive overall, but the review volume is still fairly small."
+    }
+  },
+  "competitorSearch": {
+    "keyword": "plumber",
+    "location": "Indianapolis, Indiana"
+  },
+  "directories": [
+    {
+      "name": "Yelp",
+      "status": "found",
+      "note": "Listing found on yelp.com."
+    },
+    {
+      "name": "BBB",
+      "status": "not_found",
+      "note": "Google search of bbb.org for \"Mission Plumbing\" found no listing."
+    },
+    {
+      "name": "Angi",
+      "status": "not_found",
+      "note": "Google search of angi.com for \"Mission Plumbing\" found no listing."
+    },
+    {
+      "name": "Nextdoor",
+      "status": "not_found",
+      "note": "Google search of nextdoor.com for \"Mission Plumbing\" found no listing."
+    },
+    {
+      "name": "Bing Maps",
+      "status": "not_found",
+      "note": "Bing Maps search found no listing."
+    },
+    {
+      "name": "Facebook",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    },
+    {
+      "name": "Apple Maps",
+      "status": "not_checked",
+      "note": "Not checked yet."
+    }
+  ],
+  "mapsGrid": {
+    "center": "McCordsville, Indiana",
+    "spacingMiles": 2,
+    "keywords": [
+      {
+        "keyword": "plumber",
+        "points": 25,
+        "foundPoints": 5,
+        "leader": "Hope Plumbing, Heating & Cooling",
+        "leaderPoints": 3,
+        "grid": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            17
+          ],
+          [
+            null,
+            null,
+            null,
+            6,
+            2
+          ],
+          [
+            null,
+            null,
+            null,
+            7,
+            13
+          ]
+        ]
+      }
+    ]
+  }
+}
