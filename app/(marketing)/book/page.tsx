@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
   title: 'Book a Launch Call',
-  description: '15-minute Launch Call for Job Capture.',
+  description: '15-minute Launch Call for Ghost System — $4,997 setup + $500/month.',
   path: '/book',
 })
 
@@ -32,7 +32,7 @@ export default function BookPage() {
             Book a Launch Call
           </h1>
           <p style={{ fontSize: 17, color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 520 }}>
-            15 minutes with Jason. See whether Job Capture Launch, Website Launch, or Ghost Agent fits the gaps in your current follow-up.
+            15-20 minutes. We walk through your leak map and book Ghost System if you want it fixed: $4,997 setup + $500/month.
           </p>
 
           <div className="sg-panel" style={{ minHeight: 640, overflow: 'hidden' }}>
@@ -49,8 +49,8 @@ export default function BookPage() {
               Open booking calendar
             </a>
             {' · '}
-            <Link href="/assessment" style={{ color: 'var(--sg-madder)' }}>
-              Get Scorecard
+            <Link href="/#scan" style={{ color: 'var(--sg-madder)' }}>
+              Get Job Leak Score
             </Link>
           </p>
         </div>
