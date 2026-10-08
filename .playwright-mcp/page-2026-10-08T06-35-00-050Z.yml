@@ -1,0 +1,135 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - banner [ref=f2e5]:
+        - generic [ref=f2e6]: Service Ghost
+        - generic [ref=f2e7]: Private scorecard
+      - paragraph [ref=f2e8]: Advanced Prop Tech, LLC
+      - region "Status" [ref=f2e9]:
+        - img "Your score 19 out of 100" [ref=f2e11]:
+          - generic:
+            - generic: "19"
+            - generic: /100
+            - generic: Your score
+        - paragraph [ref=f2e15]: Not showing up when people ask ChatGPT or Google AI for shops like yours
+      - region "AI Visibility" [ref=f2e16]:
+        - text: 🚨 Primary Leak
+        - heading "Not recommended by AI" [level=2] [ref=f2e17]
+        - paragraph [ref=f2e18]: When potential customers ask ChatGPT or Google's AI for security companies in Atlanta, they're shown your competitors instead. This is where jobs leak before people even search Google.
+      - region "Your competition" [ref=f2e19]:
+        - text: Who holds the top 3 spots
+        - paragraph [ref=f2e20]: These are the businesses that show up first when people search Google Maps for security services in your area. They're capturing the jobs you could be getting.
+        - generic [ref=f2e21]:
+          - generic [ref=f2e22]:
+            - generic [ref=f2e23]: "#1"
+            - heading [level=3]
+            - generic [ref=f2e24]:
+              - generic [ref=f2e25]:
+                - generic [ref=f2e26]: Rating
+                - generic [ref=f2e27]: ⭐ 5
+              - generic [ref=f2e28]:
+                - generic [ref=f2e29]: Reviews
+                - generic [ref=f2e30]: 13 reviews
+              - generic [ref=f2e31]:
+                - generic [ref=f2e32]: New (90d)
+                - generic [ref=f2e33]: "0"
+              - generic [ref=f2e34]:
+                - generic [ref=f2e35]: Reply rate
+                - generic [ref=f2e36]: 0%
+          - generic [ref=f2e37]:
+            - generic [ref=f2e38]: "#2"
+            - heading [level=3]
+            - generic [ref=f2e39]:
+              - generic [ref=f2e40]:
+                - generic [ref=f2e41]: Rating
+                - generic [ref=f2e42]: ⭐ 5
+              - generic [ref=f2e43]:
+                - generic [ref=f2e44]: Reviews
+                - generic [ref=f2e45]: 1 reviews
+              - generic [ref=f2e46]:
+                - generic [ref=f2e47]: New (90d)
+                - generic [ref=f2e48]: "0"
+              - generic [ref=f2e49]:
+                - generic [ref=f2e50]: Reply rate
+                - generic [ref=f2e51]: 0%
+            - paragraph [ref=f2e52]: ⚠️ Holding this spot with just 1 review from 2021
+          - generic [ref=f2e53]:
+            - generic [ref=f2e54]: "#3"
+            - heading [level=3]
+            - generic [ref=f2e55]:
+              - generic [ref=f2e56]:
+                - generic [ref=f2e57]: Rating
+                - generic [ref=f2e58]: ⭐ 4.6
+              - generic [ref=f2e59]:
+                - generic [ref=f2e60]: Reviews
+                - generic [ref=f2e61]: 93 reviews
+              - generic [ref=f2e62]:
+                - generic [ref=f2e63]: New (90d)
+                - generic [ref=f2e64]: "0"
+              - generic [ref=f2e65]:
+                - generic [ref=f2e66]: Reply rate
+                - generic [ref=f2e67]: 0%
+        - generic [ref=f2e68]:
+          - paragraph [ref=f2e69]: "Your stats:"
+          - paragraph [ref=f2e70]: 0 reviews · 0% reply rate · Google Business Profile exists but nobody has claimed it
+      - region "Score breakdown" [ref=f2e71]:
+        - generic [ref=f2e72]: Where you stand
+        - group [ref=f2e73]:
+          - generic "AI Visibility 0/18" [ref=f2e74] [cursor=pointer]:
+            - generic [ref=f2e75]: AI Visibility
+            - generic [ref=f2e76]: 0/18
+            - generic [aria-hidden] [ref=f2e77]: ▼
+        - group [ref=f2e78]:
+          - generic "Job Capture 0/25" [ref=f2e79] [cursor=pointer]:
+            - generic [ref=f2e80]: Job Capture
+            - generic [ref=f2e81]: 0/25
+            - generic [aria-hidden] [ref=f2e82]: ▼
+        - group [ref=f2e83]:
+          - generic "Google Business Profile 1/12" [ref=f2e84] [cursor=pointer]:
+            - generic [ref=f2e85]: Google Business Profile
+            - generic [ref=f2e86]: 1/12
+            - generic [aria-hidden] [ref=f2e87]: ▼
+        - group [ref=f2e88]:
+          - generic "Website Quality 13/13" [ref=f2e89] [cursor=pointer]:
+            - generic [ref=f2e90]: Website Quality
+            - generic [ref=f2e91]: 13/13
+            - generic [aria-hidden] [ref=f2e92]: ▼
+        - group [ref=f2e93]:
+          - generic "Reviews 2/10" [ref=f2e94] [cursor=pointer]:
+            - generic [ref=f2e95]: Reviews
+            - generic [ref=f2e96]: 2/10
+            - generic [aria-hidden] [ref=f2e97]: ▼
+        - group [ref=f2e98]:
+          - generic "Local Visibility 2/11" [ref=f2e99] [cursor=pointer]:
+            - generic [ref=f2e100]: Local Visibility
+            - generic [ref=f2e101]: 2/11
+            - generic [aria-hidden] [ref=f2e102]: ▼
+        - group [ref=f2e103]:
+          - generic "Online Footprint 1/7" [ref=f2e104] [cursor=pointer]:
+            - generic [ref=f2e105]: Online Footprint
+            - generic [ref=f2e106]: 1/7
+            - generic [aria-hidden] [ref=f2e107]: ▼
+        - group [ref=f2e108]:
+          - generic "Marketing 0/4" [ref=f2e109] [cursor=pointer]:
+            - generic [ref=f2e110]: Marketing
+            - generic [ref=f2e111]: 0/4
+            - generic [aria-hidden] [ref=f2e112]: ▼
+      - region "Directory listings" [ref=f2e113]:
+        - text: Online directories
+        - group [ref=f2e114]:
+          - generic "Found in 0 of 6 major directories" [ref=f2e115] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f2e117]: ▼
+    - complementary "Book a call" [ref=f2e118]:
+      - link "Fix these leaks — book a call" [ref=f2e119] [cursor=pointer]:
+        - /url: https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi
+      - paragraph [ref=f2e120]: We walk through your scorecard · 15–20 min
+  - generic [ref=f2e125] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=f2e126]
+    - generic [ref=f2e130]:
+      - button "Open issues overlay" [ref=f2e131]:
+        - generic [ref=f2e132]:
+          - generic [aria-hidden] [ref=f2e133]: "0"
+          - generic [ref=f2e134]: "1"
+        - generic [ref=f2e135]: Issue
+      - button "Collapse issues badge" [ref=f2e136]
+  - alert [ref=f2e139]

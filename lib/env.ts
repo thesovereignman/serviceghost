@@ -58,6 +58,15 @@ const Env = z.object({
   GHL_PIT_TOKEN: z.string().min(1).optional(),
   GHL_LOCATION_ID: z.string().min(1).optional(),
   GHL_SYNC_ENABLED: z.enum(['true', 'false']).optional(),
+  // Launch Call booking widget URL (shown in teaser emails)
+  GHL_BOOKING_LINK: z.string().url().default('https://link.serviceghost.co/widget/booking/eoNaOAb4piFQtpRhoXsi'),
+
+  // --- Automatic Scorecard Flow -----------------------------------------
+  // Master switch for auto-generating scorecards on assessment submission.
+  // When off, behavior is exactly as today (manual scorecard flow only).
+  SCORECARD_AUTOFLOW_ENABLED: z.enum(['true', 'false']).optional(),
+  // Maximum cost per lead in USD (pipeline stops when next call would exceed)
+  SCORECARD_COST_CAP_USD: z.string().regex(/^\d+(\.\d{1,2})?$/).transform(Number).default('0.50'),
 
   // --- AI ---------------------------------------------------------------
   // Optional. lib/ai/generate.ts throws at call time when missing —
@@ -69,6 +78,11 @@ const Env = z.object({
   // Optional. When unset, lib/pagespeed/index.ts skips scoring instead
   // of throwing — useful for local dev where you don't need real scores.
   PAGESPEED_API_KEY: z.string().min(1).optional(),
+
+  // --- DataForSEO (Ultimate Scorecard v2) -------------------------------
+  // Optional. When unset, auto-scorecard flow degrades gracefully.
+  DATAFORSEO_LOGIN: z.string().min(1).optional(),
+  DATAFORSEO_PASSWORD: z.string().min(1).optional(),
 
   // --- Cron auth + health-check gate -----------------------------------
   CRON_SECRET: z.string().min(16, 'CRON_SECRET should be 16+ chars'),
