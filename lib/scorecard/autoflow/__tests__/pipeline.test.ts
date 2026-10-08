@@ -6,7 +6,7 @@ import {
   BOOKING_IFRAME_SRC,
   CONTACT_PHONE_E164,
 } from '../constants'
-import { mockFetch, PIPELINE_INPUT } from './mock-network'
+import { json, mockFetch, PIPELINE_INPUT } from './mock-network'
 
 describe('runV3Pipeline with mocked network', () => {
   it('captures the lead site, scores measured checks only, and never invents GBP data', async () => {
@@ -61,6 +61,61 @@ describe('runV3Pipeline with mocked network', () => {
     expect(urls.some((u) => u.includes('ranked_keywords'))).toBe(false)
     expect(report.result.findings.organicRank.value.keywords.length).toBeGreaterThan(0)
     expect(report.costLog.some((e) => e.endpoint.includes('backlinks'))).toBe(false)
+  })
+
+  it('compares review count to Maps competitors, not to the business itself', async () => {
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      if (url.includes('serp/google/maps/live/advanced') && !String(init?.body ?? '').includes('location_coordinate')) {
+        return json({
+          status_code: 20000,
+          cost: 0.002,
+          tasks: [
+            {
+              status_code: 20000,
+              cost: 0.002,
+              result: [
+                {
+                  items: [
+                    {
+                      type: 'maps_search',
+                      rank_absolute: 1,
+                      title: 'Harbor HVAC',
+                      place_id: 'self',
+                      rating: { value: 4.2, votes_count: 10 },
+                    },
+                    {
+                      type: 'maps_search',
+                      rank_absolute: 2,
+                      title: 'North Dallas Air',
+                      place_id: 'comp-1',
+                      rating: { value: 4.8, votes_count: 200 },
+                    },
+                    {
+                      type: 'maps_search',
+                      rank_absolute: 3,
+                      title: 'Cool Right HVAC',
+                      place_id: 'comp-2',
+                      rating: { value: 4.6, votes_count: 100 },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        })
+      }
+      return mockFetch()(input, init)
+    }) as typeof fetch
+
+    const report = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl,
+    })
+    expect(report.result.findings.reviewCount.value.competitorMedian).toBe(150)
+    expect(report.result.findings.reviewCount.value.count).toBe(10)
+    const vsMarket = report.result.scores.details.reviews?.checks.find((c) => c.name === 'Review count vs market')
+    expect(vsMarket?.status).toBe('fail')
   })
 
   it('reuses checkpointed pulls on a re-run so DataForSEO is not paid twice', async () => {

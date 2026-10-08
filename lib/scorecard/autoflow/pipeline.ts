@@ -270,6 +270,18 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
       }))
     : []
   findings.competitors = competitors as CompetitorData[]
+  if (competitors.length > 0) {
+    const competitorMedian = median(competitors.map((c) => c.reviewCount))
+    const count =
+      findings.reviewCount.source === 'not-checked' && self?.item.reviewCount != null
+        ? self.item.reviewCount
+        : findings.reviewCount.value.count
+    findings.reviewCount = finding(
+      { count, competitorMedian },
+      self && findings.reviewCount.source === 'not-checked' ? 'dataforseo:maps' : findings.reviewCount.source,
+      now
+    )
+  }
 
   if (mapsByKeyword.length) {
     const ranks = mapsByKeyword.map(({ keyword, parsed }) => {
@@ -292,7 +304,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     const competitorMedian =
       competitors.length > 0
         ? median(competitors.map((c) => c.reviewCount))
-        : reviewsHit.totalReviews
+        : findings.reviewCount.value.competitorMedian
     findings.reviewCount = finding(
       { count: reviewsHit.totalReviews, competitorMedian },
       'dataforseo:reviews',
@@ -649,7 +661,7 @@ function applyGbpFindings(findings: ScorecardFindings, gbp: GbpHit, now: string)
   )
   if (gbp.reviewCount != null) {
     findings.reviewCount = finding(
-      { count: gbp.reviewCount, competitorMedian: gbp.reviewCount },
+      { count: gbp.reviewCount, competitorMedian: 0 },
       'dataforseo:gbp',
       now
     )
@@ -978,6 +990,9 @@ function applyNaPostfixes(
   gridSkipped: boolean
 ) {
   if (findings.gbpPosts.value === null) setCheckNa(details, 'googleBusinessProfile', 'Posts (last 30 days)')
+  if (findings.competitors.length === 0) {
+    setCheckNa(details, 'reviews', 'Review count vs market')
+  }
   if (findings.ownerResponseRate.source === 'not-checked' || findings.reviewCount.value.count === 0) {
     setCheckNa(details, 'reviews', 'Owner response rate')
   }

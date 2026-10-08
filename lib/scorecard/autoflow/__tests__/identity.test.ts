@@ -13,29 +13,58 @@ function read(name: string) {
   return readFileSync(join(GOLDEN, name), 'utf8')
 }
 
-describe('Part A output is byte-identical to the pre-change fixture', () => {
-  it('keeps fixture HTML, scores and teaser identical', () => {
-    const fixture = fixtureV3Report()
-    expect(renderV3Html(fixture)).toBe(read('fixture.html'))
-    expect(JSON.stringify(fixture.result.scores, null, 2)).toBe(read('fixture.scores.json'))
-    expect(renderTeaserHtml(fixture)).toBe(read('fixture.teaser.html'))
-    expect(JSON.stringify(buildTeaser(fixture, 'https://serviceghost.ai'), null, 2)).toBe(
-      read('fixture.teaser.json')
-    )
+function scoresOf(name: string) {
+  return JSON.parse(read(name)) as { total: number; reviews: number | null; details: Record<string, { checks: Array<{ name: string; status: string; points: number }> }> }
+}
+
+describe('Part A baseline goldens (pre-scoring-bugfixes)', () => {
+  it('records the Part A fixture at 15/100 with review-count pass against itself', () => {
+    const before = scoresOf('fixture.scores.json')
+    expect(before.total).toBe(15)
+    const vsMarket = before.details.reviews.checks.find((c) => c.name === 'Review count vs market')
+    expect(vsMarket).toMatchObject({ status: 'pass', points: 4 })
+  })
+
+  it('records the Part A mocked pipeline at 23/100 with review-count pass', () => {
+    const before = scoresOf('pipeline.scores.json')
+    expect(before.total).toBe(23)
+    const vsMarket = before.details.reviews.checks.find((c) => c.name === 'Review count vs market')
+    expect(vsMarket).toMatchObject({ status: 'pass', points: 4 })
   })
 })
 
-describe('Part A mocked pipeline is byte-identical on scores, teaser, and HTML except spend', () => {
-  it('matches golden scores, teaser, and spend-stripped HTML', async () => {
+describe('Part B fixture score deltas', () => {
+  it('drops review-count vs market from a self-pass to a fail against Capitol City Plumbing (210)', () => {
+    const before = scoresOf('fixture.scores.json')
+    const fixture = fixtureV3Report()
+    const after = fixture.result.scores
+    const vsMarket = after.details.reviews?.checks.find((c) => c.name === 'Review count vs market')
+    expect(fixture.result.findings.reviewCount.value.competitorMedian).toBe(210)
+    expect(vsMarket?.status).toBe('fail')
+    expect(vsMarket?.points).toBe(0)
+    expect(before.total).toBe(15)
+    expect(after.total).toBe(10)
+    expect(before.reviews).toBe(4)
+    expect(after.reviews).toBe(0)
+    expect(renderV3Html(fixture)).toContain('>10<')
+    expect(renderTeaserHtml(fixture)).toContain('>10<')
+    expect(JSON.stringify(buildTeaser(fixture, 'https://serviceghost.ai'))).toContain('"score":10')
+  })
+})
+
+describe('Part B mocked pipeline score deltas', () => {
+  it('marks review-count n/a when Maps returned no local competitors', async () => {
+    const before = scoresOf('pipeline.scores.json')
     const report = await runV3Pipeline({
       ...PIPELINE_INPUT,
       fetchImpl: mockFetch(),
     })
-    expect(JSON.stringify(report.result.scores, null, 2)).toBe(read('pipeline.scores.json'))
-    expect(renderTeaserHtml(report)).toBe(read('pipeline.teaser.html'))
-    expect(JSON.stringify(buildTeaser(report, 'https://serviceghost.ai'), null, 2)).toBe(
-      read('pipeline.teaser.json')
-    )
-    expect(withoutSpend(renderV3Html(report))).toBe(withoutSpend(read('pipeline.html')))
+    const vsMarket = report.result.scores.details.reviews?.checks.find((c) => c.name === 'Review count vs market')
+    expect(vsMarket?.status).toBe('n/a')
+    expect(before.total).toBe(23)
+    expect(report.result.scores.total).toBe(18)
+    expect(before.reviews).toBe(4)
+    expect(report.result.scores.reviews).toBe(0)
+    expect(withoutSpend(renderV3Html(report))).toContain('Score 18/100')
   })
 })
