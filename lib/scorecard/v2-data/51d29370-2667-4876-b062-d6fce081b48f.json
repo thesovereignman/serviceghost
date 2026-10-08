@@ -2,65 +2,79 @@
   "findings": {
     "tapToCall": {
       "value": false,
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "source": "crawl",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "bookingForm": {
-      "value": "none",
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "value": "buried",
+      "source": "crawl",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/contact/",
       "confidence": "high"
     },
     "chatWidget": {
-      "value": false,
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "value": true,
+      "source": "crawl",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "clearOffer": {
-      "value": "none",
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "value": "weak",
+      "source": "crawl",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "mobilePerformance": {
-      "value": null,
-      "source": "fixture:psi",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "value": 58,
+      "source": "lighthouse:local",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "coreWebVitals": {
-      "value": null,
-      "source": "fixture:psi",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "value": {
+        "lcp": 12900,
+        "inp": null,
+        "cls": 0.051,
+        "passed": 1
+      },
+      "source": "lighthouse:local",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "sslValid": {
-      "value": true,
-      "source": "https check",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "value": false,
+      "source": "ssl:openssl+crt.sh",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "mobileFriendly": {
-      "value": null,
-      "source": "fixture:psi",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "value": true,
+      "source": "crawl",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "techBasics": {
       "value": {
-        "cms": null,
-        "brokenLinks": 0
+        "cms": "WordPress",
+        "brokenLinks": null
       },
-      "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "source": "crawl",
+      "fetchedAt": "2026-10-07T23:31:37-07:00",
+      "evidenceUrl": "https://www.advancedproptech.com/",
       "confidence": "high"
     },
     "gbpExists": {
       "value": "unclaimed",
       "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "evidenceUrl": "https://www.google.com/maps?cid=528450036900016078",
       "confidence": "high"
     },
@@ -70,25 +84,25 @@
         "secondary": []
       },
       "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "gbpHours": {
       "value": false,
       "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "gbpPhotos": {
-      "value": 0,
+      "value": 1,
       "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "gbpPosts": {
-      "value": "none",
+      "value": null,
       "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "gbpDetails": {
@@ -98,7 +112,7 @@
         "services": false
       },
       "source": "dataforseo:my_business_info",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "reviewCount": {
@@ -107,13 +121,13 @@
         "competitorMedian": 13
       },
       "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "starRating": {
       "value": 0,
       "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "reviewVelocity": {
@@ -122,13 +136,13 @@
         "competitorMedian": 0
       },
       "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "ownerResponseRate": {
       "value": 0,
       "source": "dataforseo:reviews",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "mapPackRank": {
@@ -150,32 +164,66 @@
         "avgRank": null
       },
       "source": "dataforseo:maps",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "organicRank": {
       "value": {
-        "keywords": [],
+        "keywords": [
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          },
+          {
+            "rank": null
+          }
+        ],
         "hasTop10": false,
         "hasTop20": false
       },
-      "source": "dataforseo:organic",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "source": "dataforseo:labs_ranked_keywords",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "napConsistency": {
       "value": {
         "sources": [],
-        "mismatches": 0
+        "mismatches": null
       },
       "source": "fixture:citations",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "servicePages": {
-      "value": 0,
+      "value": null,
       "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "citations": {
@@ -184,31 +232,31 @@
         "total": 0
       },
       "source": "dataforseo:organic (site: searches)",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "socialAccounts": {
       "value": {
         "accounts": [],
-        "activeCount": 0
+        "activeCount": null
       },
       "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "schemaMarkup": {
-      "value": false,
+      "value": null,
       "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "domainAuthority": {
       "value": {
         "domains": 748,
-        "competitorMedian": 0
+        "competitorMedian": null
       },
       "source": "dataforseo:backlinks",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "aiVisibility": {
@@ -217,28 +265,32 @@
           {
             "source": "google_ai_overview",
             "query": "CCTV installation Atlanta",
-            "mentioned": false
+            "mentioned": false,
+            "competitors": []
           },
           {
             "source": "google_ai_overview",
             "query": "access control installation Atlanta",
-            "mentioned": false
+            "mentioned": false,
+            "competitors": []
           },
           {
             "source": "openai",
             "query": "",
-            "mentioned": false
+            "mentioned": false,
+            "competitors": []
           },
           {
             "source": "openai",
             "query": "",
-            "mentioned": false
+            "mentioned": false,
+            "competitors": []
           }
         ],
         "totalMentions": 0
       },
       "source": "dataforseo:ai_overview + chatgpt_llm_responses + llm_mentions",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "emailAuth": {
@@ -254,19 +306,19 @@
         }
       },
       "source": "dns-over-https",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "tracking": {
-      "value": [],
+      "value": null,
       "source": "fixture:crawl",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "paidAds": {
-      "value": false,
+      "value": null,
       "source": "dataforseo:organic",
-      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "fetchedAt": "2026-10-08T07:56:30.376Z",
       "confidence": "high"
     },
     "competitors": [
@@ -277,7 +329,7 @@
         "rating": 5,
         "reviewCount": 13,
         "reviewVelocity90d": 0,
-        "ownerResponseRate": 0,
+        "ownerResponseRate": 1,
         "photos": 209,
         "hasBooking": false,
         "hasChat": false,
@@ -290,7 +342,7 @@
         "rating": 5,
         "reviewCount": 1,
         "reviewVelocity90d": 0,
-        "ownerResponseRate": 0,
+        "ownerResponseRate": 1,
         "photos": 28,
         "hasBooking": false,
         "hasChat": false,
@@ -313,18 +365,19 @@
   },
   "scores": {
     "aiVisibility": 0,
-    "jobCapture": 0,
+    "jobCapture": 4,
     "googleBusinessProfile": 1,
-    "websiteQuality": 13,
-    "reviews": 2,
-    "localVisibility": 2,
-    "onlineFootprint": 1,
+    "websiteQuality": 5,
+    "reviews": 0,
+    "localVisibility": 0,
+    "onlineFootprint": 0,
     "marketingSignals": 0,
-    "total": 19,
+    "total": 13,
     "grade": "Critical",
     "details": {
       "aiVisibility": {
         "score": 0,
+        "measuredMax": 18,
         "max": 18,
         "checks": [
           {
@@ -342,7 +395,8 @@
         ]
       },
       "jobCapture": {
-        "score": 0,
+        "score": 4,
+        "measuredMax": 14,
         "max": 25,
         "checks": [
           {
@@ -353,15 +407,15 @@
           },
           {
             "name": "Quote/booking form",
-            "points": 0,
+            "points": 1,
             "max": 4,
-            "status": "fail"
+            "status": "warn"
           },
           {
             "name": "Chat/text widget",
-            "points": 0,
+            "points": 3,
             "max": 3,
-            "status": "fail"
+            "status": "pass"
           },
           {
             "name": "Clear offer + CTA",
@@ -385,6 +439,7 @@
       },
       "googleBusinessProfile": {
         "score": 1,
+        "measuredMax": 12,
         "max": 12,
         "checks": [
           {
@@ -426,43 +481,45 @@
         ]
       },
       "websiteQuality": {
-        "score": 13,
+        "score": 5,
+        "measuredMax": 12,
         "max": 13,
         "checks": [
           {
             "name": "Mobile performance score",
-            "points": 0,
+            "points": 2,
             "max": 4,
-            "status": "n/a"
+            "status": "warn"
           },
           {
             "name": "Core Web Vitals",
-            "points": 0,
+            "points": 1,
             "max": 4,
-            "status": "n/a"
+            "status": "warn"
           },
           {
             "name": "SSL valid + HTTPS redirect",
+            "points": 0,
+            "max": 2,
+            "status": "fail"
+          },
+          {
+            "name": "Mobile-friendly",
             "points": 2,
             "max": 2,
             "status": "pass"
           },
           {
-            "name": "Mobile-friendly",
-            "points": 0,
-            "max": 2,
-            "status": "n/a"
-          },
-          {
             "name": "Tech basics (no broken links)",
-            "points": 1,
+            "points": 0,
             "max": 1,
-            "status": "pass"
+            "status": "n/a"
           }
         ]
       },
       "reviews": {
-        "score": 2,
+        "score": 0,
+        "measuredMax": 8,
         "max": 10,
         "checks": [
           {
@@ -478,10 +535,10 @@
             "status": "fail"
           },
           {
-            "name": "Review velocity (90 days)",
-            "points": 2,
+            "name": "New reviews (90 days)",
+            "points": 0,
             "max": 2,
-            "status": "pass"
+            "status": "n/a"
           },
           {
             "name": "Owner response rate",
@@ -492,7 +549,8 @@
         ]
       },
       "localVisibility": {
-        "score": 2,
+        "score": 0,
+        "measuredMax": 10,
         "max": 11,
         "checks": [
           {
@@ -509,20 +567,21 @@
           },
           {
             "name": "NAP consistency",
-            "points": 2,
+            "points": 0,
             "max": 2,
-            "status": "pass"
+            "status": "fail"
           },
           {
             "name": "Service + city pages",
             "points": 0,
             "max": 1,
-            "status": "fail"
+            "status": "n/a"
           }
         ]
       },
       "onlineFootprint": {
-        "score": 1,
+        "score": 0,
+        "measuredMax": 3,
         "max": 7,
         "checks": [
           {
@@ -535,24 +594,25 @@
             "name": "Social accounts",
             "points": 0,
             "max": 2,
-            "status": "fail"
+            "status": "n/a"
           },
           {
             "name": "Schema markup",
             "points": 0,
             "max": 1,
-            "status": "fail"
+            "status": "n/a"
           },
           {
             "name": "Domain authority",
-            "points": 1,
+            "points": 0,
             "max": 1,
-            "status": "pass"
+            "status": "n/a"
           }
         ]
       },
       "marketingSignals": {
         "score": 0,
+        "measuredMax": 2,
         "max": 4,
         "checks": [
           {
@@ -565,13 +625,13 @@
             "name": "Tracking (GA4/GTM/pixel)",
             "points": 0,
             "max": 1,
-            "status": "fail"
+            "status": "n/a"
           },
           {
             "name": "Paid ads presence",
             "points": 0,
             "max": 1,
-            "status": "fail"
+            "status": "n/a"
           }
         ]
       }
@@ -586,7 +646,7 @@
       "rating": 5,
       "reviewCount": 13,
       "reviewVelocity90d": 0,
-      "ownerResponseRate": 0,
+      "ownerResponseRate": 1,
       "photos": 209,
       "hasBooking": false,
       "hasChat": false,
@@ -599,7 +659,7 @@
       "rating": 5,
       "reviewCount": 1,
       "reviewVelocity90d": 0,
-      "ownerResponseRate": 0,
+      "ownerResponseRate": 1,
       "photos": 28,
       "hasBooking": false,
       "hasChat": false,
