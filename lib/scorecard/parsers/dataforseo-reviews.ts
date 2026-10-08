@@ -47,7 +47,14 @@ export function parseReviewsResponse(response: any): ParsedReviewsResult {
   }
   
   const items = result.items || []
-  const reviews = items.map((item: any) => ({
+  const reviews: Array<{
+    id: string
+    timestamp: string
+    rating: number
+    text: string | null
+    ownerReply: string | null
+    ownerReplyTimestamp: string | null
+  }> = items.map((item: any) => ({
     id: item.review_id || item.id || '',
     timestamp: item.timestamp || '',
     rating: item.rating?.value ?? 0,
