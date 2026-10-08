@@ -1,0 +1,3484 @@
+{
+  "schemaVersion": 3,
+  "rubricVersion": "v3-phase1",
+  "prospectId": "51d29370-2667-4876-b062-d6fce081b48f",
+  "business": {
+    "name": "Advanced Prop Tech",
+    "website": "https://www.advancedproptech.com/",
+    "websiteLabel": "advancedproptech.com",
+    "market": "Atlanta, GA",
+    "trade": "Commercial low-voltage, access control and security cameras",
+    "buyerQuestion": "an access control or security camera installer in Atlanta"
+  },
+  "brand": {
+    "primary": "#F56600",
+    "primaryText": "#b04900",
+    "logoUrl": "/scorecard/v3/apt/logo.png",
+    "logoMarkUrl": "/scorecard/v3/apt/logo-mark.png",
+    "faviconUrl": "/scorecard/v3/apt/logo-mark.png"
+  },
+  "capturedAt": "2026-10-08",
+  "generatedAt": "2026-10-08T10:14:43.716Z",
+  "cover": {
+    "h1": "Visitors to your website hit a “not private” warning.",
+    "dek": "And when Atlanta buyers ask Google Maps or AI for an access control or security camera installer, you’re not named.",
+    "datedFact": "Expired Aug 31, 2026 · 38 days"
+  },
+  "verdict": "Not showing up when people ask ChatGPT or Google AI for an access control installer in Atlanta",
+  "scores": {
+    "total": 15,
+    "earnedPoints": 12,
+    "measuredMax": 78,
+    "rubricMax": 100,
+    "categories": {
+      "aiVisibility": {
+        "key": "aiVisibility",
+        "score": 0,
+        "measuredMax": 18,
+        "max": 18,
+        "checks": [
+          {
+            "id": 1,
+            "key": "ai.google_aio",
+            "name": "Google AI Overview names you",
+            "category": "aiVisibility",
+            "points": 9,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "0 of 3 buyer searches named you in Google's AI answers.",
+            "receipt": {
+              "source": "dataforseo:serp ai_overview",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 2,
+            "key": "ai.chatgpt",
+            "name": "ChatGPT names you",
+            "category": "aiVisibility",
+            "points": 3,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "0 of 4 ChatGPT buyer answers named you.",
+            "receipt": {
+              "source": "dataforseo / treg: ChatGPT",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 3,
+            "key": "ai.gemini",
+            "name": "Gemini names you",
+            "category": "aiVisibility",
+            "points": 3,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "0 of 4 Gemini buyer answers named you.",
+            "receipt": {
+              "source": "dataforseo / treg: Gemini",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 4,
+            "key": "ai.perplexity",
+            "name": "Perplexity names you",
+            "category": "aiVisibility",
+            "points": 3,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "0 of 4 Perplexity buyer answers named you.",
+            "receipt": {
+              "source": "treg: Perplexity",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 5,
+            "key": "ai.brand_question",
+            "name": "Brand question per engine",
+            "category": "aiVisibility",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "ChatGPT: named; Gemini: named; Perplexity: named",
+            "receipt": {
+              "source": "ai brand prompts",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 6,
+            "key": "ai.named_instead",
+            "name": "Named instead of you",
+            "category": "aiVisibility",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "NT Security (4), Security One Services (2), Downs Security Solutions (2), Armor Lock and Security (2), Conquest Solutions (2), Justin Hall Consulting (2), CFA Security & Low Voltage (2), LV Pros (2), PTR Control Systems (2)",
+            "receipt": {
+              "source": "derived",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 7,
+            "key": "ai.evidence_cards",
+            "name": "AI answer evidence cards",
+            "category": "aiVisibility",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "Evidence cards are rendered from stored answer text. Real UI screenshots stay off (ToS).",
+            "receipt": {
+              "source": "derived",
+              "fetchedAt": "2026-10-08"
+            }
+          }
+        ]
+      },
+      "jobCapture": {
+        "key": "jobCapture",
+        "score": 3,
+        "measuredMax": 13,
+        "max": 24,
+        "checks": [
+          {
+            "id": 8,
+            "key": "capture.tap_to_call",
+            "name": "Tap-to-call on the first phone screen",
+            "category": "jobCapture",
+            "points": 4,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "Your phone number, (470) 470-6964, is plain text in the footer and on the contact page. It is not a tap-to-call link anywhere, so people on phones have to copy it by hand.",
+            "receipt": {
+              "source": "playwright:mobile.json",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 9,
+            "key": "capture.form",
+            "name": "Quote/booking form and online booking",
+            "category": "jobCapture",
+            "points": 4,
+            "earned": 1,
+            "status": "warn",
+            "collection": "live",
+            "note": "Your contact page has a form (name, email, phone, company, project, message), but the homepage has none, and there is no way to book a time online.",
+            "receipt": {
+              "source": "playwright:cro.json",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 10,
+            "key": "capture.chat",
+            "name": "Chat widget (with vendor name)",
+            "category": "jobCapture",
+            "points": 2,
+            "earned": 2,
+            "status": "pass",
+            "collection": "live",
+            "note": "Chat widget present (LeadConnector (GoHighLevel) chat widget).",
+            "receipt": {
+              "source": "playwright:cro.json",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 11,
+            "key": "capture.text_enabled",
+            "name": "Text-enabled business number",
+            "category": "jobCapture",
+            "points": 2,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "gated",
+            "note": "Not checked yet. A Twilio Lookup would say whether this number is likely to receive texts. We never send a test text.",
+            "receipt": {
+              "source": "site crawl",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 12,
+            "key": "capture.cta",
+            "name": "Clear offer and CTA above the fold",
+            "category": "jobCapture",
+            "points": 3,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "No free quote, site survey or assessment is offered. The only homepage button, \"Get Started\", sits just below the first screen, and the menu has no Contact or Quote button (\"Contact Us\" is tucked inside a dropdown).",
+            "receipt": {
+              "source": "playwright:cro.json",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 13,
+            "key": "capture.after_hours",
+            "name": "After-hours call test",
+            "category": "jobCapture",
+            "points": 5,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "operator",
+            "note": "Operator-only live call. Not run on previews."
+          },
+          {
+            "id": 14,
+            "key": "capture.speed_to_lead",
+            "name": "Speed-to-lead form test",
+            "category": "jobCapture",
+            "points": 4,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "operator",
+            "note": "Operator-only test enquiry. Never on previews (live DB / GHL)."
+          },
+          {
+            "id": 15,
+            "key": "capture.phone_frame",
+            "name": "Phone first-screen capture",
+            "category": "jobCapture",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Homepage screenshot stored at scan time. Hidden until captured."
+          }
+        ]
+      },
+      "googleBusinessProfile": {
+        "key": "googleBusinessProfile",
+        "score": 1,
+        "measuredMax": 11,
+        "max": 12,
+        "checks": [
+          {
+            "id": 26,
+            "key": "gbp.exists",
+            "name": "Profile exists and is claimed",
+            "category": "googleBusinessProfile",
+            "points": 4,
+            "earned": 1,
+            "status": "warn",
+            "collection": "live",
+            "note": "Your Google Business Profile exists but is unclaimed: nobody has verified ownership, so you cannot edit it, reply to reviews or post updates.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 27,
+            "key": "gbp.active",
+            "name": "Active and visible",
+            "category": "googleBusinessProfile",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "Profile is listed and not marked closed.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 28,
+            "key": "gbp.categories",
+            "name": "Categories match the trade",
+            "category": "googleBusinessProfile",
+            "points": 2,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "No business category is set on your profile, so Google has to guess what you do.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 29,
+            "key": "gbp.hours",
+            "name": "Hours set",
+            "category": "googleBusinessProfile",
+            "points": 1,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "No opening hours are set.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 30,
+            "key": "gbp.photos",
+            "name": "Photos vs the top 3",
+            "category": "googleBusinessProfile",
+            "points": 2,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "1 photo on your profile. The top 3 nearby have 209, 28, 47.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 31,
+            "key": "gbp.posts",
+            "name": "Posts in the last 30 days",
+            "category": "googleBusinessProfile",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Not checked yet. Needs a posts pull.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 32,
+            "key": "gbp.details",
+            "name": "Description, website link, services",
+            "category": "googleBusinessProfile",
+            "points": 1,
+            "earned": 0,
+            "status": "warn",
+            "collection": "live",
+            "note": "Website link: yes. Description: none. Services list: not checked yet.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 33,
+            "key": "gbp.verified_chips",
+            "name": "Address and phone match the website",
+            "category": "googleBusinessProfile",
+            "points": 1,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "Address/phone do not match the website. Website (470) 470-6964 vs Google +1770-674-0700. Google profile leaves out the suite.",
+            "receipt": {
+              "source": "website vs Google profile",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 34,
+            "key": "gbp.extras",
+            "name": "Q&A, attributes, Book online",
+            "category": "googleBusinessProfile",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "Q&A: not in the pull. Book online: no.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 35,
+            "key": "gbp.logo_cover",
+            "name": "Google logo and cover photo",
+            "category": "googleBusinessProfile",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "Cover photo present on the Google profile.",
+            "receipt": {
+              "source": "dataforseo:my_business_info",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 36,
+            "key": "gbp.capture",
+            "name": "Google profile capture",
+            "category": "googleBusinessProfile",
+            "points": 0,
+            "earned": 0,
+            "status": "blocked",
+            "collection": "blocked",
+            "note": "Real Google Search/Maps screenshots stay off by default (Search brand guidelines). Rendered card instead."
+          }
+        ]
+      },
+      "websiteQuality": {
+        "key": "websiteQuality",
+        "score": 5,
+        "measuredMax": 12,
+        "max": 12,
+        "checks": [
+          {
+            "id": 16,
+            "key": "web.mobile_speed",
+            "name": "Mobile speed",
+            "category": "websiteQuality",
+            "points": 3,
+            "earned": 1,
+            "status": "warn",
+            "collection": "live",
+            "note": "Mobile Lighthouse performance 58/100, load 12.9 s.",
+            "receipt": {
+              "source": "lighthouse:local",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 17,
+            "key": "web.desktop_speed",
+            "name": "Desktop speed",
+            "category": "websiteQuality",
+            "points": 1,
+            "earned": 1,
+            "status": "pass",
+            "collection": "live",
+            "note": "Desktop Lighthouse performance 75/100, load 2.6 s.",
+            "receipt": {
+              "source": "lighthouse:local desktop",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 18,
+            "key": "web.cwv",
+            "name": "Core Web Vitals",
+            "category": "websiteQuality",
+            "points": 3,
+            "earned": 1,
+            "status": "warn",
+            "collection": "live",
+            "note": "Main content load time (LCP): 12.9 seconds, which misses Google's 2.5-second target. Layout shifting while the page loads (CLS): 0.05, which meets the 0.1 target. Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet.",
+            "receipt": {
+              "source": "lighthouse:local",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 19,
+            "key": "web.page_health",
+            "name": "Page health report",
+            "category": "websiteQuality",
+            "points": 1,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "Mobile: 18 should fix, 11 consider, 21 passed.",
+            "receipt": {
+              "source": "lighthouse audits",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 20,
+            "key": "web.seo_score",
+            "name": "Lighthouse SEO score",
+            "category": "websiteQuality",
+            "points": 1,
+            "earned": 1,
+            "status": "pass",
+            "collection": "live",
+            "note": "Lighthouse SEO score 92/100.",
+            "receipt": {
+              "source": "lighthouse:seo",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 21,
+            "key": "web.ssl",
+            "name": "SSL valid and HTTPS redirect",
+            "category": "websiteQuality",
+            "points": 2,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "Your website's security certificate expired on Aug 31, 2026, so browsers now show visitors a \"Not secure\" warning (\"Your connection is not private\") before they can see your site.",
+            "receipt": {
+              "source": "playwright:mobile.json + response headers",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 22,
+            "key": "web.mobile_friendly",
+            "name": "Mobile-friendly",
+            "category": "websiteQuality",
+            "points": 1,
+            "earned": 1,
+            "status": "pass",
+            "collection": "live",
+            "note": "Your homepage fits a phone screen, with no sideways scrolling.",
+            "receipt": {
+              "source": "playwright:mobile.json",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 23,
+            "key": "web.platform",
+            "name": "Website platform/builder",
+            "category": "websiteQuality",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "Built with WordPress on Apache. Shown as a fact, not scored.",
+            "receipt": {
+              "source": "homepage HTML / headers",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 24,
+            "key": "web.hosting",
+            "name": "Hosting provider",
+            "category": "websiteQuality",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Free DNS A + ASN lookup not wired this run. Server header is shown as a fact."
+          },
+          {
+            "id": 25,
+            "key": "web.homepage_capture",
+            "name": "Homepage capture",
+            "category": "websiteQuality",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Stored at scan time. Hidden until captured."
+          }
+        ]
+      },
+      "reviews": {
+        "key": "reviews",
+        "score": 0,
+        "measuredMax": 5,
+        "max": 10,
+        "checks": [
+          {
+            "id": 37,
+            "key": "reviews.count",
+            "name": "Google review count vs the top-3 median",
+            "category": "reviews",
+            "points": 3,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "0 Google reviews. The top 3 nearby have 13, 1, 93 (middle: 13).",
+            "receipt": {
+              "source": "dataforseo:reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 38,
+            "key": "reviews.rating",
+            "name": "Google star rating",
+            "category": "reviews",
+            "points": 2,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "No star rating shows, because there are no reviews yet.",
+            "receipt": {
+              "source": "dataforseo:reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 39,
+            "key": "reviews.velocity",
+            "name": "New reviews in the last 90 days",
+            "category": "reviews",
+            "points": 2,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "Not scored: the top 3 nearby also got 0 new reviews in the 90 days before Oct 8, 2026, so there is nothing to compare against.",
+            "receipt": {
+              "source": "dataforseo:reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 40,
+            "key": "reviews.reply_rate",
+            "name": "Owner reply rate",
+            "category": "reviews",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "No reviews to reply to yet.",
+            "receipt": {
+              "source": "dataforseo:reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 41,
+            "key": "reviews.reply_time",
+            "name": "Average reply time",
+            "category": "reviews",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "No owner replies in the sample, so reply time is not checked yet.",
+            "receipt": {
+              "source": "google reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 42,
+            "key": "reviews.facebook",
+            "name": "Facebook reviews",
+            "category": "reviews",
+            "points": 1,
+            "earned": 0,
+            "status": "blocked",
+            "collection": "blocked",
+            "note": "Meta terms bar scraping. Graph API cannot read another business’s ratings. Left unchecked."
+          },
+          {
+            "id": 43,
+            "key": "reviews.split",
+            "name": "Positive / negative split",
+            "category": "reviews",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "No reviews to split.",
+            "receipt": {
+              "source": "derived",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 44,
+            "key": "reviews.stars",
+            "name": "Star breakdown 5 to 1",
+            "category": "reviews",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "No star breakdown.",
+            "receipt": {
+              "source": "google reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 45,
+            "key": "reviews.volume_badge",
+            "name": "Review volume badge",
+            "category": "reviews",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "Google volume: None.",
+            "receipt": {
+              "source": "derived",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 46,
+            "key": "reviews.unanswered",
+            "name": "Unanswered review examples",
+            "category": "reviews",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "No unanswered reviews in the sample.",
+            "receipt": {
+              "source": "google reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 47,
+            "key": "reviews.positive_examples",
+            "name": "Positive review examples",
+            "category": "reviews",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "No positive reviews in the sample.",
+            "receipt": {
+              "source": "google reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 48,
+            "key": "reviews.competitor_benchmark",
+            "name": "Competitor benchmark when you have 0 reviews",
+            "category": "reviews",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "You have 0 Google reviews. Nearby shops in the Maps pack do.",
+            "receipt": {
+              "source": "competitor reviews",
+              "fetchedAt": "2026-10-08"
+            }
+          }
+        ]
+      },
+      "localVisibility": {
+        "key": "localVisibility",
+        "score": 1,
+        "measuredMax": 8,
+        "max": 10,
+        "checks": [
+          {
+            "id": 49,
+            "key": "local.maps_grid",
+            "name": "Google Maps 5×5 grid",
+            "category": "localVisibility",
+            "points": 5,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "You don't appear in the top 20 Google Maps results for \"access control installation\", \"security camera installation\" or \"commercial low voltage contractor\" (searched in Atlanta, Georgia).",
+            "receipt": {
+              "source": "dataforseo:maps",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 50,
+            "key": "local.pin_top10",
+            "name": "Top 10 at a grid point",
+            "category": "localVisibility",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "Top 10 at the centre point of each keyword comes from the stored Maps pull. Other cells are rank-only this run.",
+            "receipt": {
+              "source": "dataforseo:maps",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 51,
+            "key": "local.keyword_score",
+            "name": "Keyword ranking score chip",
+            "category": "localVisibility",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "access control installation: 0/25; security camera installation: 0/25",
+            "receipt": {
+              "source": "derived",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 52,
+            "key": "local.organic",
+            "name": "Organic rank for trade keywords",
+            "category": "localVisibility",
+            "points": 3,
+            "earned": 1,
+            "status": "warn",
+            "collection": "live",
+            "note": "Google shows your site for 11 searches. Your best spot is #11 for \"property technology solutions\", which is on page 2.",
+            "receipt": {
+              "source": "dataforseo:labs_ranked_keywords",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 53,
+            "key": "local.service_pages",
+            "name": "Service + city pages",
+            "category": "localVisibility",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Not checked yet.",
+            "receipt": {
+              "source": "not_checked",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 54,
+            "key": "local.brand_search",
+            "name": "Brand search + knowledge panel",
+            "category": "localVisibility",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Needs one extra DataForSEO organic SERP. Not called this run (spend cap)."
+          },
+          {
+            "id": 55,
+            "key": "local.real_map",
+            "name": "Licensed Google Map under the grid",
+            "category": "localVisibility",
+            "points": 0,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "gated",
+            "note": "Needs a Maps JavaScript / Static API key. Grid is drawn on our own tiles until then."
+          },
+          {
+            "id": 56,
+            "key": "local.serp_capture",
+            "name": "Google results capture",
+            "category": "localVisibility",
+            "points": 0,
+            "earned": 0,
+            "status": "blocked",
+            "collection": "blocked",
+            "note": "Search screenshots in sales material are the ToS risk. Default is our own results card."
+          }
+        ]
+      },
+      "onlineFootprint": {
+        "key": "onlineFootprint",
+        "score": 1,
+        "measuredMax": 7,
+        "max": 9,
+        "checks": [
+          {
+            "id": 57,
+            "key": "footprint.directories",
+            "name": "Listed on directories (39)",
+            "category": "onlineFootprint",
+            "points": 3,
+            "earned": 1,
+            "status": "warn",
+            "collection": "live",
+            "note": "Found on 1 of 6 directories we could check this run (of 39). Big 10 count double. Not found in search is not the same as “not listed”.",
+            "receipt": {
+              "source": "dataforseo:organic site: searches + treg",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 58,
+            "key": "footprint.accuracy",
+            "name": "Listing accuracy (name / address / phone)",
+            "category": "onlineFootprint",
+            "points": 3,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "Your website lists (470) 470-6964 but your Google profile lists (770) 674-0700. Your Google profile address leaves out Suite 935. When your name, address and phone number (NAP) don't match, Google is less sure which details are right.",
+            "receipt": {
+              "source": "treg:nap-yelp-bing + crawl",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 59,
+            "key": "footprint.match_donut",
+            "name": "Match / Partial / No match",
+            "category": "onlineFootprint",
+            "points": 0,
+            "earned": 0,
+            "status": "pass",
+            "collection": "live",
+            "note": "1 match, 0 partial, 5 not found.",
+            "receipt": {
+              "source": "derived",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 60,
+            "key": "footprint.social",
+            "name": "Social accounts and last post",
+            "category": "onlineFootprint",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Links on the site: linkedin. Last post dates not checked.",
+            "receipt": {
+              "source": "homepage HTML",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 61,
+            "key": "footprint.schema",
+            "name": "LocalBusiness schema markup",
+            "category": "onlineFootprint",
+            "points": 1,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "Homepage has Organization schema, not LocalBusiness (no address, phone or geo).",
+            "receipt": {
+              "source": "homepage HTML",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 62,
+            "key": "footprint.backlinks",
+            "name": "Referring domains vs competitors",
+            "category": "onlineFootprint",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "live",
+            "note": "748 websites link to yours. Not scored yet: we have not measured your competitors' links to compare.",
+            "receipt": {
+              "source": "dataforseo:backlinks_summary",
+              "fetchedAt": "2026-10-08"
+            }
+          }
+        ]
+      },
+      "marketingSignals": {
+        "key": "marketingSignals",
+        "score": 1,
+        "measuredMax": 4,
+        "max": 5,
+        "checks": [
+          {
+            "id": 63,
+            "key": "mkt.email_auth",
+            "name": "Email authentication (SPF, DKIM, DMARC)",
+            "category": "marketingSignals",
+            "points": 1,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "Your email runs on Microsoft 365, but your SPF record (the DNS entry that lists which servers may send email for advancedproptech.com) only lists GoDaddy's servers (secureserver.net). Emails you send can be marked as spam or rejected. There is also no DMARC record (the policy that tells inboxes what to do with email that fails these checks).",
+            "receipt": {
+              "source": "dns.google (recorded)",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 64,
+            "key": "mkt.ga4",
+            "name": "Google Analytics (GA4)",
+            "category": "marketingSignals",
+            "points": 1,
+            "earned": 1,
+            "status": "pass",
+            "collection": "live",
+            "note": "GA4 present (G-J5LKH87TEV).",
+            "receipt": {
+              "source": "homepage HTML / network",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 65,
+            "key": "mkt.gtm",
+            "name": "Google Tag Manager",
+            "category": "marketingSignals",
+            "points": 0,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "No Google Tag Manager container detected.",
+            "receipt": {
+              "source": "homepage HTML",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 66,
+            "key": "mkt.meta_pixel",
+            "name": "Meta Pixel",
+            "category": "marketingSignals",
+            "points": 1,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "No Meta Pixel detected.",
+            "receipt": {
+              "source": "homepage HTML / network",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 67,
+            "key": "mkt.ads_conversion",
+            "name": "Google Ads conversion tag",
+            "category": "marketingSignals",
+            "points": 1,
+            "earned": 0,
+            "status": "fail",
+            "collection": "live",
+            "note": "No Google Ads conversion tag (AW-) detected.",
+            "receipt": {
+              "source": "homepage HTML",
+              "fetchedAt": "2026-10-08"
+            }
+          },
+          {
+            "id": 68,
+            "key": "mkt.ads_running",
+            "name": "Google Ads campaigns running",
+            "category": "marketingSignals",
+            "points": 1,
+            "earned": 0,
+            "status": "n/a",
+            "collection": "stub",
+            "note": "Needs DataForSEO Ads Transparency (~$0.002). Not called this run."
+          },
+          {
+            "id": 69,
+            "key": "mkt.meta_ads",
+            "name": "Meta ads running",
+            "category": "marketingSignals",
+            "points": 0,
+            "earned": 0,
+            "status": "blocked",
+            "collection": "blocked",
+            "note": "Optional. Meta Ad Library via Apify is gated; HighLevel does not check this."
+          }
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": 1,
+      "key": "ai.google_aio",
+      "name": "Google AI Overview names you",
+      "category": "aiVisibility",
+      "points": 9,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "0 of 3 buyer searches named you in Google's AI answers.",
+      "receipt": {
+        "source": "dataforseo:serp ai_overview",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 2,
+      "key": "ai.chatgpt",
+      "name": "ChatGPT names you",
+      "category": "aiVisibility",
+      "points": 3,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "0 of 4 ChatGPT buyer answers named you.",
+      "receipt": {
+        "source": "dataforseo / treg: ChatGPT",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 3,
+      "key": "ai.gemini",
+      "name": "Gemini names you",
+      "category": "aiVisibility",
+      "points": 3,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "0 of 4 Gemini buyer answers named you.",
+      "receipt": {
+        "source": "dataforseo / treg: Gemini",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 4,
+      "key": "ai.perplexity",
+      "name": "Perplexity names you",
+      "category": "aiVisibility",
+      "points": 3,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "0 of 4 Perplexity buyer answers named you.",
+      "receipt": {
+        "source": "treg: Perplexity",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 5,
+      "key": "ai.brand_question",
+      "name": "Brand question per engine",
+      "category": "aiVisibility",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "ChatGPT: named; Gemini: named; Perplexity: named",
+      "receipt": {
+        "source": "ai brand prompts",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 6,
+      "key": "ai.named_instead",
+      "name": "Named instead of you",
+      "category": "aiVisibility",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "NT Security (4), Security One Services (2), Downs Security Solutions (2), Armor Lock and Security (2), Conquest Solutions (2), Justin Hall Consulting (2), CFA Security & Low Voltage (2), LV Pros (2), PTR Control Systems (2)",
+      "receipt": {
+        "source": "derived",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 7,
+      "key": "ai.evidence_cards",
+      "name": "AI answer evidence cards",
+      "category": "aiVisibility",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Evidence cards are rendered from stored answer text. Real UI screenshots stay off (ToS).",
+      "receipt": {
+        "source": "derived",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 8,
+      "key": "capture.tap_to_call",
+      "name": "Tap-to-call on the first phone screen",
+      "category": "jobCapture",
+      "points": 4,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "Your phone number, (470) 470-6964, is plain text in the footer and on the contact page. It is not a tap-to-call link anywhere, so people on phones have to copy it by hand.",
+      "receipt": {
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 9,
+      "key": "capture.form",
+      "name": "Quote/booking form and online booking",
+      "category": "jobCapture",
+      "points": 4,
+      "earned": 1,
+      "status": "warn",
+      "collection": "live",
+      "note": "Your contact page has a form (name, email, phone, company, project, message), but the homepage has none, and there is no way to book a time online.",
+      "receipt": {
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 10,
+      "key": "capture.chat",
+      "name": "Chat widget (with vendor name)",
+      "category": "jobCapture",
+      "points": 2,
+      "earned": 2,
+      "status": "pass",
+      "collection": "live",
+      "note": "Chat widget present (LeadConnector (GoHighLevel) chat widget).",
+      "receipt": {
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 11,
+      "key": "capture.text_enabled",
+      "name": "Text-enabled business number",
+      "category": "jobCapture",
+      "points": 2,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "gated",
+      "note": "Not checked yet. A Twilio Lookup would say whether this number is likely to receive texts. We never send a test text.",
+      "receipt": {
+        "source": "site crawl",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 12,
+      "key": "capture.cta",
+      "name": "Clear offer and CTA above the fold",
+      "category": "jobCapture",
+      "points": 3,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "No free quote, site survey or assessment is offered. The only homepage button, \"Get Started\", sits just below the first screen, and the menu has no Contact or Quote button (\"Contact Us\" is tucked inside a dropdown).",
+      "receipt": {
+        "source": "playwright:cro.json",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 13,
+      "key": "capture.after_hours",
+      "name": "After-hours call test",
+      "category": "jobCapture",
+      "points": 5,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "operator",
+      "note": "Operator-only live call. Not run on previews."
+    },
+    {
+      "id": 14,
+      "key": "capture.speed_to_lead",
+      "name": "Speed-to-lead form test",
+      "category": "jobCapture",
+      "points": 4,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "operator",
+      "note": "Operator-only test enquiry. Never on previews (live DB / GHL)."
+    },
+    {
+      "id": 15,
+      "key": "capture.phone_frame",
+      "name": "Phone first-screen capture",
+      "category": "jobCapture",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Homepage screenshot stored at scan time. Hidden until captured."
+    },
+    {
+      "id": 16,
+      "key": "web.mobile_speed",
+      "name": "Mobile speed",
+      "category": "websiteQuality",
+      "points": 3,
+      "earned": 1,
+      "status": "warn",
+      "collection": "live",
+      "note": "Mobile Lighthouse performance 58/100, load 12.9 s.",
+      "receipt": {
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 17,
+      "key": "web.desktop_speed",
+      "name": "Desktop speed",
+      "category": "websiteQuality",
+      "points": 1,
+      "earned": 1,
+      "status": "pass",
+      "collection": "live",
+      "note": "Desktop Lighthouse performance 75/100, load 2.6 s.",
+      "receipt": {
+        "source": "lighthouse:local desktop",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 18,
+      "key": "web.cwv",
+      "name": "Core Web Vitals",
+      "category": "websiteQuality",
+      "points": 3,
+      "earned": 1,
+      "status": "warn",
+      "collection": "live",
+      "note": "Main content load time (LCP): 12.9 seconds, which misses Google's 2.5-second target. Layout shifting while the page loads (CLS): 0.05, which meets the 0.1 target. Responsiveness to taps (INP) needs data from real visitors, so it is not checked yet.",
+      "receipt": {
+        "source": "lighthouse:local",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 19,
+      "key": "web.page_health",
+      "name": "Page health report",
+      "category": "websiteQuality",
+      "points": 1,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "Mobile: 18 should fix, 11 consider, 21 passed.",
+      "receipt": {
+        "source": "lighthouse audits",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 20,
+      "key": "web.seo_score",
+      "name": "Lighthouse SEO score",
+      "category": "websiteQuality",
+      "points": 1,
+      "earned": 1,
+      "status": "pass",
+      "collection": "live",
+      "note": "Lighthouse SEO score 92/100.",
+      "receipt": {
+        "source": "lighthouse:seo",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 21,
+      "key": "web.ssl",
+      "name": "SSL valid and HTTPS redirect",
+      "category": "websiteQuality",
+      "points": 2,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "Your website's security certificate expired on Aug 31, 2026, so browsers now show visitors a \"Not secure\" warning (\"Your connection is not private\") before they can see your site.",
+      "receipt": {
+        "source": "playwright:mobile.json + response headers",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 22,
+      "key": "web.mobile_friendly",
+      "name": "Mobile-friendly",
+      "category": "websiteQuality",
+      "points": 1,
+      "earned": 1,
+      "status": "pass",
+      "collection": "live",
+      "note": "Your homepage fits a phone screen, with no sideways scrolling.",
+      "receipt": {
+        "source": "playwright:mobile.json",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 23,
+      "key": "web.platform",
+      "name": "Website platform/builder",
+      "category": "websiteQuality",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Built with WordPress on Apache. Shown as a fact, not scored.",
+      "receipt": {
+        "source": "homepage HTML / headers",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 24,
+      "key": "web.hosting",
+      "name": "Hosting provider",
+      "category": "websiteQuality",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Free DNS A + ASN lookup not wired this run. Server header is shown as a fact."
+    },
+    {
+      "id": 25,
+      "key": "web.homepage_capture",
+      "name": "Homepage capture",
+      "category": "websiteQuality",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Stored at scan time. Hidden until captured."
+    },
+    {
+      "id": 26,
+      "key": "gbp.exists",
+      "name": "Profile exists and is claimed",
+      "category": "googleBusinessProfile",
+      "points": 4,
+      "earned": 1,
+      "status": "warn",
+      "collection": "live",
+      "note": "Your Google Business Profile exists but is unclaimed: nobody has verified ownership, so you cannot edit it, reply to reviews or post updates.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 27,
+      "key": "gbp.active",
+      "name": "Active and visible",
+      "category": "googleBusinessProfile",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Profile is listed and not marked closed.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 28,
+      "key": "gbp.categories",
+      "name": "Categories match the trade",
+      "category": "googleBusinessProfile",
+      "points": 2,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "No business category is set on your profile, so Google has to guess what you do.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 29,
+      "key": "gbp.hours",
+      "name": "Hours set",
+      "category": "googleBusinessProfile",
+      "points": 1,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "No opening hours are set.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 30,
+      "key": "gbp.photos",
+      "name": "Photos vs the top 3",
+      "category": "googleBusinessProfile",
+      "points": 2,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "1 photo on your profile. The top 3 nearby have 209, 28, 47.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 31,
+      "key": "gbp.posts",
+      "name": "Posts in the last 30 days",
+      "category": "googleBusinessProfile",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Not checked yet. Needs a posts pull.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 32,
+      "key": "gbp.details",
+      "name": "Description, website link, services",
+      "category": "googleBusinessProfile",
+      "points": 1,
+      "earned": 0,
+      "status": "warn",
+      "collection": "live",
+      "note": "Website link: yes. Description: none. Services list: not checked yet.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 33,
+      "key": "gbp.verified_chips",
+      "name": "Address and phone match the website",
+      "category": "googleBusinessProfile",
+      "points": 1,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "Address/phone do not match the website. Website (470) 470-6964 vs Google +1770-674-0700. Google profile leaves out the suite.",
+      "receipt": {
+        "source": "website vs Google profile",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 34,
+      "key": "gbp.extras",
+      "name": "Q&A, attributes, Book online",
+      "category": "googleBusinessProfile",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Q&A: not in the pull. Book online: no.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 35,
+      "key": "gbp.logo_cover",
+      "name": "Google logo and cover photo",
+      "category": "googleBusinessProfile",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Cover photo present on the Google profile.",
+      "receipt": {
+        "source": "dataforseo:my_business_info",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 36,
+      "key": "gbp.capture",
+      "name": "Google profile capture",
+      "category": "googleBusinessProfile",
+      "points": 0,
+      "earned": 0,
+      "status": "blocked",
+      "collection": "blocked",
+      "note": "Real Google Search/Maps screenshots stay off by default (Search brand guidelines). Rendered card instead."
+    },
+    {
+      "id": 37,
+      "key": "reviews.count",
+      "name": "Google review count vs the top-3 median",
+      "category": "reviews",
+      "points": 3,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "0 Google reviews. The top 3 nearby have 13, 1, 93 (middle: 13).",
+      "receipt": {
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 38,
+      "key": "reviews.rating",
+      "name": "Google star rating",
+      "category": "reviews",
+      "points": 2,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "No star rating shows, because there are no reviews yet.",
+      "receipt": {
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 39,
+      "key": "reviews.velocity",
+      "name": "New reviews in the last 90 days",
+      "category": "reviews",
+      "points": 2,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "Not scored: the top 3 nearby also got 0 new reviews in the 90 days before Oct 8, 2026, so there is nothing to compare against.",
+      "receipt": {
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 40,
+      "key": "reviews.reply_rate",
+      "name": "Owner reply rate",
+      "category": "reviews",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "No reviews to reply to yet.",
+      "receipt": {
+        "source": "dataforseo:reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 41,
+      "key": "reviews.reply_time",
+      "name": "Average reply time",
+      "category": "reviews",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "No owner replies in the sample, so reply time is not checked yet.",
+      "receipt": {
+        "source": "google reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 42,
+      "key": "reviews.facebook",
+      "name": "Facebook reviews",
+      "category": "reviews",
+      "points": 1,
+      "earned": 0,
+      "status": "blocked",
+      "collection": "blocked",
+      "note": "Meta terms bar scraping. Graph API cannot read another business’s ratings. Left unchecked."
+    },
+    {
+      "id": 43,
+      "key": "reviews.split",
+      "name": "Positive / negative split",
+      "category": "reviews",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "No reviews to split.",
+      "receipt": {
+        "source": "derived",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 44,
+      "key": "reviews.stars",
+      "name": "Star breakdown 5 to 1",
+      "category": "reviews",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "No star breakdown.",
+      "receipt": {
+        "source": "google reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 45,
+      "key": "reviews.volume_badge",
+      "name": "Review volume badge",
+      "category": "reviews",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Google volume: None.",
+      "receipt": {
+        "source": "derived",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 46,
+      "key": "reviews.unanswered",
+      "name": "Unanswered review examples",
+      "category": "reviews",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "No unanswered reviews in the sample.",
+      "receipt": {
+        "source": "google reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 47,
+      "key": "reviews.positive_examples",
+      "name": "Positive review examples",
+      "category": "reviews",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "No positive reviews in the sample.",
+      "receipt": {
+        "source": "google reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 48,
+      "key": "reviews.competitor_benchmark",
+      "name": "Competitor benchmark when you have 0 reviews",
+      "category": "reviews",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "You have 0 Google reviews. Nearby shops in the Maps pack do.",
+      "receipt": {
+        "source": "competitor reviews",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 49,
+      "key": "local.maps_grid",
+      "name": "Google Maps 5×5 grid",
+      "category": "localVisibility",
+      "points": 5,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "You don't appear in the top 20 Google Maps results for \"access control installation\", \"security camera installation\" or \"commercial low voltage contractor\" (searched in Atlanta, Georgia).",
+      "receipt": {
+        "source": "dataforseo:maps",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 50,
+      "key": "local.pin_top10",
+      "name": "Top 10 at a grid point",
+      "category": "localVisibility",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Top 10 at the centre point of each keyword comes from the stored Maps pull. Other cells are rank-only this run.",
+      "receipt": {
+        "source": "dataforseo:maps",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 51,
+      "key": "local.keyword_score",
+      "name": "Keyword ranking score chip",
+      "category": "localVisibility",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "access control installation: 0/25; security camera installation: 0/25",
+      "receipt": {
+        "source": "derived",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 52,
+      "key": "local.organic",
+      "name": "Organic rank for trade keywords",
+      "category": "localVisibility",
+      "points": 3,
+      "earned": 1,
+      "status": "warn",
+      "collection": "live",
+      "note": "Google shows your site for 11 searches. Your best spot is #11 for \"property technology solutions\", which is on page 2.",
+      "receipt": {
+        "source": "dataforseo:labs_ranked_keywords",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 53,
+      "key": "local.service_pages",
+      "name": "Service + city pages",
+      "category": "localVisibility",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Not checked yet.",
+      "receipt": {
+        "source": "not_checked",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 54,
+      "key": "local.brand_search",
+      "name": "Brand search + knowledge panel",
+      "category": "localVisibility",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Needs one extra DataForSEO organic SERP. Not called this run (spend cap)."
+    },
+    {
+      "id": 55,
+      "key": "local.real_map",
+      "name": "Licensed Google Map under the grid",
+      "category": "localVisibility",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "gated",
+      "note": "Needs a Maps JavaScript / Static API key. Grid is drawn on our own tiles until then."
+    },
+    {
+      "id": 56,
+      "key": "local.serp_capture",
+      "name": "Google results capture",
+      "category": "localVisibility",
+      "points": 0,
+      "earned": 0,
+      "status": "blocked",
+      "collection": "blocked",
+      "note": "Search screenshots in sales material are the ToS risk. Default is our own results card."
+    },
+    {
+      "id": 57,
+      "key": "footprint.directories",
+      "name": "Listed on directories (39)",
+      "category": "onlineFootprint",
+      "points": 3,
+      "earned": 1,
+      "status": "warn",
+      "collection": "live",
+      "note": "Found on 1 of 6 directories we could check this run (of 39). Big 10 count double. Not found in search is not the same as “not listed”.",
+      "receipt": {
+        "source": "dataforseo:organic site: searches + treg",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 58,
+      "key": "footprint.accuracy",
+      "name": "Listing accuracy (name / address / phone)",
+      "category": "onlineFootprint",
+      "points": 3,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "Your website lists (470) 470-6964 but your Google profile lists (770) 674-0700. Your Google profile address leaves out Suite 935. When your name, address and phone number (NAP) don't match, Google is less sure which details are right.",
+      "receipt": {
+        "source": "treg:nap-yelp-bing + crawl",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 59,
+      "key": "footprint.match_donut",
+      "name": "Match / Partial / No match",
+      "category": "onlineFootprint",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "1 match, 0 partial, 5 not found.",
+      "receipt": {
+        "source": "derived",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 60,
+      "key": "footprint.social",
+      "name": "Social accounts and last post",
+      "category": "onlineFootprint",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Links on the site: linkedin. Last post dates not checked.",
+      "receipt": {
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 61,
+      "key": "footprint.schema",
+      "name": "LocalBusiness schema markup",
+      "category": "onlineFootprint",
+      "points": 1,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "Homepage has Organization schema, not LocalBusiness (no address, phone or geo).",
+      "receipt": {
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 62,
+      "key": "footprint.backlinks",
+      "name": "Referring domains vs competitors",
+      "category": "onlineFootprint",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "live",
+      "note": "748 websites link to yours. Not scored yet: we have not measured your competitors' links to compare.",
+      "receipt": {
+        "source": "dataforseo:backlinks_summary",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 63,
+      "key": "mkt.email_auth",
+      "name": "Email authentication (SPF, DKIM, DMARC)",
+      "category": "marketingSignals",
+      "points": 1,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "Your email runs on Microsoft 365, but your SPF record (the DNS entry that lists which servers may send email for advancedproptech.com) only lists GoDaddy's servers (secureserver.net). Emails you send can be marked as spam or rejected. There is also no DMARC record (the policy that tells inboxes what to do with email that fails these checks).",
+      "receipt": {
+        "source": "dns.google (recorded)",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 64,
+      "key": "mkt.ga4",
+      "name": "Google Analytics (GA4)",
+      "category": "marketingSignals",
+      "points": 1,
+      "earned": 1,
+      "status": "pass",
+      "collection": "live",
+      "note": "GA4 present (G-J5LKH87TEV).",
+      "receipt": {
+        "source": "homepage HTML / network",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 65,
+      "key": "mkt.gtm",
+      "name": "Google Tag Manager",
+      "category": "marketingSignals",
+      "points": 0,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "No Google Tag Manager container detected.",
+      "receipt": {
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 66,
+      "key": "mkt.meta_pixel",
+      "name": "Meta Pixel",
+      "category": "marketingSignals",
+      "points": 1,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "No Meta Pixel detected.",
+      "receipt": {
+        "source": "homepage HTML / network",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 67,
+      "key": "mkt.ads_conversion",
+      "name": "Google Ads conversion tag",
+      "category": "marketingSignals",
+      "points": 1,
+      "earned": 0,
+      "status": "fail",
+      "collection": "live",
+      "note": "No Google Ads conversion tag (AW-) detected.",
+      "receipt": {
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 68,
+      "key": "mkt.ads_running",
+      "name": "Google Ads campaigns running",
+      "category": "marketingSignals",
+      "points": 1,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "Needs DataForSEO Ads Transparency (~$0.002). Not called this run."
+    },
+    {
+      "id": 69,
+      "key": "mkt.meta_ads",
+      "name": "Meta ads running",
+      "category": "marketingSignals",
+      "points": 0,
+      "earned": 0,
+      "status": "blocked",
+      "collection": "blocked",
+      "note": "Optional. Meta Ad Library via Apify is gated; HighLevel does not check this."
+    },
+    {
+      "id": 70,
+      "key": "report.brand",
+      "name": "Prospect branding",
+      "category": "report",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Logo and primary colour pulled from the site.",
+      "receipt": {
+        "source": "homepage HTML",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 71,
+      "key": "report.lead_priority",
+      "name": "Internal lead-priority score",
+      "category": "report",
+      "points": 0,
+      "earned": 0,
+      "status": "pass",
+      "collection": "live",
+      "note": "Internal only. Not shown on the page.",
+      "receipt": {
+        "source": "derived",
+        "fetchedAt": "2026-10-08"
+      }
+    },
+    {
+      "id": 72,
+      "key": "report.viewed_alert",
+      "name": "Report viewed alert",
+      "category": "report",
+      "points": 0,
+      "earned": 0,
+      "status": "n/a",
+      "collection": "stub",
+      "note": "PostHog event + GHL webhook. Not wired this run."
+    }
+  ],
+  "topFindings": [
+    {
+      "id": 1,
+      "title": "The site does not open cleanly",
+      "sentence": "Your certificate expired Aug 31, 2026 · 38 days. Chrome stops visitors with “Your connection is not private.”",
+      "consequence": "People who typed your name never see the page. They hit back and call someone else.",
+      "captureKey": "cert-error"
+    },
+    {
+      "id": 2,
+      "title": "AI assistants do not name you",
+      "sentence": "When we asked ChatGPT, Gemini, Perplexity and Google’s AI answers, they named you in 0 of 15 buyer questions.",
+      "consequence": "Buyers who ask an assistant first only call the names it gives them.",
+      "captureKey": null
+    },
+    {
+      "id": 3,
+      "title": "Not on the map where jobs start",
+      "sentence": "On Google Maps you were outside the top 20 at 25 of 25 points for “access control installation”.",
+      "consequence": "The shops in those pins get the call. You do not.",
+      "captureKey": null
+    },
+    {
+      "id": 4,
+      "title": "Website and Google disagree",
+      "sentence": "Website (470) 470-6964 vs Google +1770-674-0700. Google profile leaves out the suite.",
+      "consequence": "Google is less sure which details are yours, and callers from search reach a different number than callers from the site.",
+      "captureKey": null
+    },
+    {
+      "id": 5,
+      "title": "The phone is not tappable",
+      "sentence": "Your phone number, (470) 470-6964, is plain text in the footer and on the contact page. It is not a tap-to-call link anywhere, so people on phones have to copy it by hand.",
+      "consequence": "On a phone, copying a number by hand is enough for the next shop to win the job.",
+      "captureKey": null
+    }
+  ],
+  "working": "A LeadConnector (GoHighLevel) chat widget chat widget does load on every page.",
+  "plan": [
+    {
+      "title": "Fix the certificate so the site opens",
+      "detail": "Renew SSL so visitors are not stopped by a “not private” warning."
+    },
+    {
+      "title": "Claim the Google profile and match the phone",
+      "detail": "One number, one address (including the suite), hours and a category."
+    },
+    {
+      "title": "Show up where buyers already look",
+      "detail": "Maps coverage for the trade searches, and a page people can tap-to-call."
+    }
+  ],
+  "ai": {
+    "buyerNamed": 0,
+    "buyerAsked": 15,
+    "answers": [
+      {
+        "engine": "Google AI Overview",
+        "prompt": "access control installation Atlanta",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "best access control Atlanta",
+        "kind": "buyer",
+        "answered": false,
+        "mentioned": false
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "CCTV installation Atlanta",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "What is the best access control installation company in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What is the best access control installation company in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What is the best access control installation company in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Security camera installation near Atlanta GA with good reviews",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Security camera installation near Atlanta GA with good reviews",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Security camera installation near Atlanta GA with good reviews",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Who should I call for commercial low voltage cabling and access control in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Who should I call for commercial low voltage cabling and access control in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Who should I call for commercial low voltage cabling and access control in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "What is the best company to install access control and cameras for an apartment complex in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What is the best company to install access control and cameras for an apartment complex in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What is the best company to install access control and cameras for an apartment complex in Atlanta?",
+        "kind": "buyer",
+        "answered": true,
+        "mentioned": false
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "Advanced Prop Tech Atlanta reviews",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "Advanced Prop Tech Atlanta reviews",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "Advanced Prop Tech Atlanta reviews",
+        "kind": "brand",
+        "answered": true,
+        "mentioned": true
+      }
+    ],
+    "cards": [
+      {
+        "engine": "Google",
+        "prompt": "access control installation Atlanta",
+        "mentioned": false,
+        "answered": false,
+        "kind": "buyer",
+        "rendering": false,
+        "excerpt": "No AI Overview for this search in the stored pull."
+      },
+      {
+        "engine": "Google AI Overview",
+        "prompt": "CCTV installation Atlanta",
+        "mentioned": false,
+        "answered": true,
+        "kind": "buyer",
+        "rendering": false,
+        "excerpt": "No AI Overview text stored."
+      },
+      {
+        "engine": "ChatGPT",
+        "prompt": "What is the best access control installation company in Atlanta?",
+        "mentioned": false,
+        "answered": true,
+        "kind": "buyer",
+        "rendering": false,
+        "excerpt": "If you mean Advanced Prop Tech in Atlanta, the online review picture is pretty limited."
+      },
+      {
+        "engine": "Gemini",
+        "prompt": "What is the best access control installation company in Atlanta?",
+        "mentioned": false,
+        "answered": true,
+        "kind": "buyer",
+        "rendering": false,
+        "excerpt": "Answer stored; you were not named."
+      },
+      {
+        "engine": "Perplexity",
+        "prompt": "What is the best access control installation company in Atlanta?",
+        "mentioned": false,
+        "answered": true,
+        "kind": "buyer",
+        "rendering": true,
+        "excerpt": "Rendered from stored text. Not a live Perplexity screenshot."
+      }
+    ],
+    "namedInstead": [
+      {
+        "name": "NT Security",
+        "answers": 4
+      },
+      {
+        "name": "Security One Services",
+        "answers": 2
+      },
+      {
+        "name": "Downs Security Solutions",
+        "answers": 2
+      },
+      {
+        "name": "Armor Lock and Security",
+        "answers": 2
+      },
+      {
+        "name": "Conquest Solutions",
+        "answers": 2
+      },
+      {
+        "name": "Justin Hall Consulting",
+        "answers": 2
+      },
+      {
+        "name": "CFA Security & Low Voltage",
+        "answers": 2
+      },
+      {
+        "name": "LV Pros",
+        "answers": 2
+      },
+      {
+        "name": "PTR Control Systems",
+        "answers": 2
+      }
+    ],
+    "quote": {
+      "engine": "ChatGPT",
+      "prompt": "Advanced Prop Tech Atlanta reviews",
+      "text": "If you mean Advanced Prop Tech in Atlanta, the online review picture is pretty limited."
+    }
+  },
+  "mapsGrid": {
+    "center": "your Google profile address on Roswell Rd",
+    "centerLat": 33.9786369,
+    "centerLng": -84.34907,
+    "spacingMiles": 2,
+    "keywords": [
+      {
+        "keyword": "access control installation",
+        "points": 25,
+        "foundPoints": 0,
+        "leader": "American Alarm Corporation Inc",
+        "leaderPoints": 10,
+        "grid": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "keyword": "security camera installation",
+        "points": 25,
+        "foundPoints": 0,
+        "leader": "American Guardian Security Systems, Inc. - ADT Authorized Dealer",
+        "leaderPoints": 10,
+        "grid": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ],
+    "topByKeyword": {
+      "access control installation": [
+        {
+          "rank": 1,
+          "name": "Security One Services",
+          "rating": 5,
+          "reviewCount": 13,
+          "isYou": false
+        },
+        {
+          "rank": 2,
+          "name": "True Protection Home Security and Alarm Atlanta",
+          "rating": 5,
+          "reviewCount": 1,
+          "isYou": false
+        },
+        {
+          "rank": 3,
+          "name": "Electrician Atlanta",
+          "rating": 4.6,
+          "reviewCount": 93,
+          "isYou": false
+        },
+        {
+          "rank": 4,
+          "name": "Shade Tree AV",
+          "rating": 5,
+          "reviewCount": 5,
+          "isYou": false
+        },
+        {
+          "rank": 5,
+          "name": "Southeastern Power Systems",
+          "rating": 4,
+          "reviewCount": 4,
+          "isYou": false
+        },
+        {
+          "rank": 6,
+          "name": "RS Innovation Services | Security Cameras Installation | Security System Installation | Alpharetta GA",
+          "rating": 5,
+          "reviewCount": 16,
+          "isYou": false
+        },
+        {
+          "rank": 7,
+          "name": "Pro Tech Multimedia Solutions LLC",
+          "rating": 5,
+          "reviewCount": 16,
+          "isYou": false
+        },
+        {
+          "rank": 8,
+          "name": "Right Way Systems",
+          "rating": 5,
+          "reviewCount": 1,
+          "isYou": false
+        },
+        {
+          "rank": 9,
+          "name": "Mounted-Up",
+          "rating": 4.9,
+          "reviewCount": 78,
+          "isYou": false
+        },
+        {
+          "rank": 10,
+          "name": "The Camera Guys",
+          "rating": 4.9,
+          "reviewCount": 156,
+          "isYou": false
+        }
+      ],
+      "security camera installation": [
+        {
+          "rank": 1,
+          "name": "Security One Services",
+          "rating": 5,
+          "reviewCount": 13,
+          "isYou": false
+        },
+        {
+          "rank": 2,
+          "name": "True Protection Home Security and Alarm Atlanta",
+          "rating": 5,
+          "reviewCount": 1,
+          "isYou": false
+        },
+        {
+          "rank": 3,
+          "name": "The Camera Guys",
+          "rating": 4.9,
+          "reviewCount": 156,
+          "isYou": false
+        },
+        {
+          "rank": 4,
+          "name": "Pro Tech Multimedia Solutions LLC",
+          "rating": 5,
+          "reviewCount": 16,
+          "isYou": false
+        },
+        {
+          "rank": 5,
+          "name": "Mounted-Up",
+          "rating": 4.9,
+          "reviewCount": 78,
+          "isYou": false
+        },
+        {
+          "rank": 6,
+          "name": "RS Innovation Services | Security Cameras Installation | Security System Installation | Alpharetta GA",
+          "rating": 5,
+          "reviewCount": 16,
+          "isYou": false
+        },
+        {
+          "rank": 7,
+          "name": "Shade Tree AV",
+          "rating": 5,
+          "reviewCount": 5,
+          "isYou": false
+        },
+        {
+          "rank": 8,
+          "name": "LockDownProtection Inc.",
+          "rating": 4.9,
+          "reviewCount": 28,
+          "isYou": false
+        },
+        {
+          "rank": 9,
+          "name": "Atlanta Security Camera Installation",
+          "rating": 4.7,
+          "reviewCount": 12,
+          "isYou": false
+        },
+        {
+          "rank": 10,
+          "name": "Atlanta TV Install",
+          "rating": 4.6,
+          "reviewCount": 158,
+          "isYou": false
+        }
+      ],
+      "commercial low voltage contractor": [
+        {
+          "rank": 1,
+          "name": "McCall Enterprises",
+          "rating": 5,
+          "reviewCount": 541,
+          "isYou": false
+        },
+        {
+          "rank": 2,
+          "name": "Pat Murphy Electric Inc.",
+          "rating": 4.9,
+          "reviewCount": 880,
+          "isYou": false
+        },
+        {
+          "rank": 3,
+          "name": "Firmament Solutions - Low Voltage Subcontractor",
+          "rating": 4.1,
+          "reviewCount": 31,
+          "isYou": false
+        },
+        {
+          "rank": 4,
+          "name": "Progressive Office Cabling",
+          "rating": 5,
+          "reviewCount": 6,
+          "isYou": false
+        },
+        {
+          "rank": 5,
+          "name": "Atlanta Smart Systems",
+          "rating": 5,
+          "reviewCount": 43,
+          "isYou": false
+        },
+        {
+          "rank": 6,
+          "name": "Capital City Electrical Services, LLC",
+          "rating": 4.9,
+          "reviewCount": 299,
+          "isYou": false
+        },
+        {
+          "rank": 7,
+          "name": "Aardvark Electric, Inc.",
+          "rating": 4.9,
+          "reviewCount": 434,
+          "isYou": false
+        },
+        {
+          "rank": 8,
+          "name": "One Stop Communications",
+          "rating": 5,
+          "reviewCount": 67,
+          "isYou": false
+        },
+        {
+          "rank": 9,
+          "name": "Mr. Wise Electric",
+          "rating": 4.8,
+          "reviewCount": 123,
+          "isYou": false
+        },
+        {
+          "rank": 10,
+          "name": "Atlanta Network Cabling & Fiber Optic Wiring",
+          "rating": 3,
+          "reviewCount": 2,
+          "isYou": false
+        }
+      ]
+    }
+  },
+  "nap": {
+    "website": {
+      "name": "Advanced Prop Tech, LLC",
+      "address": "8215 Roswell Road, Suite 935, Atlanta, GA 30350",
+      "phone": "(470) 470-6964"
+    },
+    "google": {
+      "name": "Advanced Prop Tech",
+      "address": "8215 Roswell Rd, Atlanta, GA 30350",
+      "phone": "+1770-674-0700"
+    },
+    "mismatches": [
+      "Website (470) 470-6964 vs Google +1770-674-0700",
+      "Google profile leaves out the suite"
+    ],
+    "namePct": 100,
+    "addressPct": 70,
+    "phonePct": 0
+  },
+  "directories": [
+    {
+      "id": 1,
+      "name": "Google",
+      "big": true,
+      "status": "match",
+      "note": "Google profile exists (DataForSEO).",
+      "nameMatch": 100,
+      "addressMatch": 100,
+      "phoneMatch": 100
+    },
+    {
+      "id": 2,
+      "name": "Facebook",
+      "big": true,
+      "status": "not_checked",
+      "note": "Not checked yet.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 3,
+      "name": "Yelp",
+      "big": true,
+      "status": "not_found",
+      "note": "Google search of yelp.com for \"Advanced Prop Tech\" found no listing.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 4,
+      "name": "MapQuest",
+      "big": true,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 5,
+      "name": "Tellows",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 6,
+      "name": "ShowMeLocal",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 7,
+      "name": "Cylex",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 8,
+      "name": "Brownbook.net",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 9,
+      "name": "Hotfrog",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 10,
+      "name": "n49",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 11,
+      "name": "iGlobal",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 12,
+      "name": "MyLocalServices",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 13,
+      "name": "USCity.net",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 14,
+      "name": "Navmii",
+      "big": false,
+      "status": "blocked",
+      "note": "Navigation app. No public listing pages.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 15,
+      "name": "Where To?",
+      "big": false,
+      "status": "blocked",
+      "note": "iOS app. No public listing pages.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 16,
+      "name": "AroundMe",
+      "big": false,
+      "status": "blocked",
+      "note": "Mobile app. No public listing pages.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 17,
+      "name": "MerchantCircle",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 18,
+      "name": "Tupalo",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 19,
+      "name": "CitySquares",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 20,
+      "name": "ChamberofCommerce.com",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 21,
+      "name": "8coupons",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 22,
+      "name": "eLocal",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 23,
+      "name": "YP.com",
+      "big": true,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 24,
+      "name": "GoLocal247",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 25,
+      "name": "YellowPagesGoesGreen",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 26,
+      "name": "Opendi",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 27,
+      "name": "EZlocal",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 28,
+      "name": "PropertyCapsule",
+      "big": false,
+      "status": "blocked",
+      "note": "Commercial tenant feed. Rarely indexed.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 29,
+      "name": "Hours.com",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 30,
+      "name": "JudysBook",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 31,
+      "name": "Acompio",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 32,
+      "name": "Pages24",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 33,
+      "name": "Waze",
+      "big": false,
+      "status": "blocked",
+      "note": "No public place search outside Waze internals.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 34,
+      "name": "FindOpen",
+      "big": false,
+      "status": "not_checked",
+      "note": "Not checked yet. Search lookup not run this run.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 35,
+      "name": "BBB",
+      "big": true,
+      "status": "not_found",
+      "note": "Google search of bbb.org for \"Advanced Prop Tech\" found no listing.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 36,
+      "name": "Angi",
+      "big": true,
+      "status": "not_found",
+      "note": "Google search of angi.com for \"Advanced Prop Tech\" found no listing.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 37,
+      "name": "Nextdoor",
+      "big": true,
+      "status": "not_found",
+      "note": "Google search of nextdoor.com for \"Advanced Prop Tech\" found no listing.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 38,
+      "name": "Bing Maps",
+      "big": true,
+      "status": "not_found",
+      "note": "Bing Maps search found no listing.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    },
+    {
+      "id": 39,
+      "name": "Apple Maps",
+      "big": true,
+      "status": "not_checked",
+      "note": "Not checked yet.",
+      "nameMatch": null,
+      "addressMatch": null,
+      "phoneMatch": null
+    }
+  ],
+  "gbp": {
+    "claimed": false,
+    "active": true,
+    "address": "8215 Roswell Rd, Atlanta, GA 30350",
+    "phone": "+1770-674-0700",
+    "website": "https://www.advancedproptech.com/",
+    "categories": [],
+    "photos": 1,
+    "qaCount": null,
+    "bookOnline": false,
+    "coverPhotoUrl": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=QaElIpX1ZeSotiNu-7P0-A&cb_client=search.gws-prod.grass&w=408&h=240&yaw=182.44571&pitch=0&thumbfov=100",
+    "mapsUrl": "https://www.google.com/maps?cid=528450036900016078"
+  },
+  "reviews": {
+    "googleCount": 0,
+    "googleRating": null,
+    "last90": 0,
+    "replyRate": null,
+    "replyTimeBand": null,
+    "positive": 0,
+    "negative": 0,
+    "volume": "None",
+    "starBreakdown": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "unanswered": [],
+    "positiveExamples": [],
+    "competitorExamples": [
+      {
+        "initials": "S.O.",
+        "stars": 5,
+        "text": "Could not be more pleased with the service! Incredibly personalized, Chris walked the entire family through the set up and made sure we were comfortable with alarming and disarming our new service. I feel safer already!",
+        "replied": true,
+        "sourceName": "Security One Services"
+      },
+      {
+        "initials": "S.O.",
+        "stars": 5,
+        "text": "I've been using Security One Services for my home security for at least 25 years and always been very pleased with their products and services. Most of the time Chris is my tech and he is always polite and I feel he i…",
+        "replied": true,
+        "sourceName": "Security One Services"
+      }
+    ]
+  },
+  "website": {
+    "platform": "WordPress",
+    "server": "Apache",
+    "hosting": null,
+    "sslExpiredOn": "2026-08-31",
+    "sslDaysExpired": 38,
+    "chatVendor": "LeadConnector (GoHighLevel) chat widget",
+    "tracking": {
+      "ga4": "G-J5LKH87TEV",
+      "gtm": null,
+      "metaPixel": false,
+      "adsConversion": null
+    },
+    "lighthouse": {
+      "mobile": {
+        "strategy": "mobile",
+        "performance": 58,
+        "seo": 92,
+        "loadTimeMs": 12926.012999999997,
+        "lcpMs": 12926.012999999997,
+        "cls": 0.051188437230071056,
+        "inpMs": 132,
+        "shouldFix": [
+          "First Contentful Paint",
+          "Largest Contentful Paint",
+          "Speed Index",
+          "Use efficient cache lifetimes",
+          "Document request latency",
+          "Font display",
+          "Improve image delivery",
+          "LCP request discovery",
+          "Network dependency tree",
+          "Render blocking requests",
+          "Time to Interactive",
+          "Eliminate render-blocking resources",
+          "Properly size images",
+          "Defer offscreen images",
+          "Reduce unused JavaScript",
+          "Avoid multiple page redirects"
+        ],
+        "consider": [
+          "Total Blocking Time",
+          "Cumulative Layout Shift",
+          "Max Potential First Input Delay",
+          "Minify CSS",
+          "Reduce unused CSS",
+          "Serve images in next-gen formats",
+          "Avoid serving legacy JavaScript to modern browsers",
+          "Preload Largest Contentful Paint image",
+          "Serve static assets with an efficient cache policy",
+          "Ensure text remains visible during webfont load",
+          "Image elements do not have explicit `width` and `height`"
+        ],
+        "passed": [
+          "Duplicated JavaScript",
+          "Forced reflow",
+          "Legacy JavaScript",
+          "Modern HTTP",
+          "Optimize viewport for mobile",
+          "Minify JavaScript",
+          "Efficiently encode images",
+          "Enable text compression",
+          "Preconnect to required origins",
+          "Initial server response time was short",
+          "Use HTTP/2",
+          "Use video formats for animated content",
+          "Remove duplicate modules in JavaScript bundles",
+          "Avoids enormous network payloads",
+          "Avoids an excessive DOM size",
+          "JavaScript execution time"
+        ]
+      },
+      "desktop": {
+        "strategy": "desktop",
+        "performance": 75,
+        "seo": 92,
+        "loadTimeMs": 2560.4170000000013,
+        "lcpMs": 2560.4170000000013,
+        "cls": 0.007024079951160738,
+        "inpMs": 0,
+        "shouldFix": [
+          "Largest Contentful Paint",
+          "Speed Index",
+          "Use efficient cache lifetimes",
+          "Document request latency",
+          "Font display",
+          "Forced reflow",
+          "Improve image delivery",
+          "LCP request discovery",
+          "Network dependency tree",
+          "Render blocking requests",
+          "Eliminate render-blocking resources",
+          "Properly size images",
+          "Reduce unused CSS",
+          "Avoid multiple page redirects",
+          "Largest Contentful Paint element"
+        ],
+        "consider": [
+          "First Contentful Paint",
+          "Time to Interactive",
+          "Minify CSS",
+          "Reduce unused JavaScript",
+          "Serve images in next-gen formats",
+          "Avoid serving legacy JavaScript to modern browsers",
+          "Preload Largest Contentful Paint image",
+          "Avoid enormous network payloads",
+          "Serve static assets with an efficient cache policy",
+          "Ensure text remains visible during webfont load",
+          "Image elements do not have explicit `width` and `height`"
+        ],
+        "passed": [
+          "Total Blocking Time",
+          "Cumulative Layout Shift",
+          "Duplicated JavaScript",
+          "Legacy JavaScript",
+          "Modern HTTP",
+          "Optimize viewport for mobile",
+          "Max Potential First Input Delay",
+          "Defer offscreen images",
+          "Minify JavaScript",
+          "Efficiently encode images",
+          "Enable text compression",
+          "Preconnect to required origins",
+          "Initial server response time was short",
+          "Use HTTP/2",
+          "Use video formats for animated content",
+          "Remove duplicate modules in JavaScript bundles"
+        ]
+      }
+    }
+  },
+  "captures": [
+    {
+      "key": "cert-error",
+      "kind": "cert-error",
+      "src": null,
+      "alt": "Chrome warning: your connection is not private",
+      "receipt": {
+        "source": "Chrome interstitial reconstructed from the measured certificate",
+        "query": "advancedproptech.com",
+        "fetchedAt": "2026-10-08"
+      },
+      "renderCertError": true
+    }
+  ],
+  "competitors": [
+    {
+      "rank": 1,
+      "placeId": "ChIJbRKsYmsM9YgRqCEZ5bo-jJ4",
+      "name": "Security One Services",
+      "rating": 5,
+      "reviewCount": 13,
+      "reviewVelocity90d": 0,
+      "ownerResponseRate": 1,
+      "photos": 209,
+      "hasBooking": false,
+      "hasChat": false,
+      "psiScore": null
+    },
+    {
+      "rank": 2,
+      "placeId": "ChIJRZ_sR5kF9YgR1khgSiZ30kg",
+      "name": "True Protection Home Security and Alarm Atlanta",
+      "rating": 5,
+      "reviewCount": 1,
+      "reviewVelocity90d": 0,
+      "ownerResponseRate": 1,
+      "photos": 28,
+      "hasBooking": false,
+      "hasChat": false,
+      "psiScore": null
+    },
+    {
+      "rank": 3,
+      "placeId": "ChIJ97zKr4MD9YgRyxQfDBfmGho",
+      "name": "Electrician Atlanta",
+      "rating": 4.6,
+      "reviewCount": 93,
+      "reviewVelocity90d": 0,
+      "ownerResponseRate": 0,
+      "photos": 47,
+      "hasBooking": false,
+      "hasChat": false,
+      "psiScore": null
+    }
+  ],
+  "competitorSearch": {
+    "keyword": "access control installation",
+    "location": "Atlanta, Georgia"
+  },
+  "internalLeadPriority": 55,
+  "notChecked": [
+    {
+      "key": "capture.text_enabled",
+      "name": "Text-enabled business number",
+      "reason": "Not checked yet. A Twilio Lookup would say whether this number is likely to receive texts. We never send a test text."
+    },
+    {
+      "key": "capture.after_hours",
+      "name": "After-hours call test",
+      "reason": "Operator-only live call. Not run on previews."
+    },
+    {
+      "key": "capture.speed_to_lead",
+      "name": "Speed-to-lead form test",
+      "reason": "Operator-only test enquiry. Never on previews (live DB / GHL)."
+    },
+    {
+      "key": "capture.phone_frame",
+      "name": "Phone first-screen capture",
+      "reason": "Homepage screenshot stored at scan time. Hidden until captured."
+    },
+    {
+      "key": "web.hosting",
+      "name": "Hosting provider",
+      "reason": "Free DNS A + ASN lookup not wired this run. Server header is shown as a fact."
+    },
+    {
+      "key": "web.homepage_capture",
+      "name": "Homepage capture",
+      "reason": "Stored at scan time. Hidden until captured."
+    },
+    {
+      "key": "gbp.posts",
+      "name": "Posts in the last 30 days",
+      "reason": "Not checked yet. Needs a posts pull."
+    },
+    {
+      "key": "reviews.velocity",
+      "name": "New reviews in the last 90 days",
+      "reason": "Not scored: the top 3 nearby also got 0 new reviews in the 90 days before Oct 8, 2026, so there is nothing to compare against."
+    },
+    {
+      "key": "reviews.reply_rate",
+      "name": "Owner reply rate",
+      "reason": "No reviews to reply to yet."
+    },
+    {
+      "key": "reviews.reply_time",
+      "name": "Average reply time",
+      "reason": "No owner replies in the sample, so reply time is not checked yet."
+    },
+    {
+      "key": "reviews.split",
+      "name": "Positive / negative split",
+      "reason": "No reviews to split."
+    },
+    {
+      "key": "reviews.stars",
+      "name": "Star breakdown 5 to 1",
+      "reason": "No star breakdown."
+    },
+    {
+      "key": "reviews.unanswered",
+      "name": "Unanswered review examples",
+      "reason": "No unanswered reviews in the sample."
+    },
+    {
+      "key": "reviews.positive_examples",
+      "name": "Positive review examples",
+      "reason": "No positive reviews in the sample."
+    },
+    {
+      "key": "local.service_pages",
+      "name": "Service + city pages",
+      "reason": "Not checked yet."
+    },
+    {
+      "key": "local.brand_search",
+      "name": "Brand search + knowledge panel",
+      "reason": "Needs one extra DataForSEO organic SERP. Not called this run (spend cap)."
+    },
+    {
+      "key": "local.real_map",
+      "name": "Licensed Google Map under the grid",
+      "reason": "Needs a Maps JavaScript / Static API key. Grid is drawn on our own tiles until then."
+    },
+    {
+      "key": "footprint.social",
+      "name": "Social accounts and last post",
+      "reason": "Links on the site: linkedin. Last post dates not checked."
+    },
+    {
+      "key": "footprint.backlinks",
+      "name": "Referring domains vs competitors",
+      "reason": "748 websites link to yours. Not scored yet: we have not measured your competitors' links to compare."
+    },
+    {
+      "key": "mkt.ads_running",
+      "name": "Google Ads campaigns running",
+      "reason": "Needs DataForSEO Ads Transparency (~$0.002). Not called this run."
+    },
+    {
+      "key": "report.viewed_alert",
+      "name": "Report viewed alert",
+      "reason": "PostHog event + GHL webhook. Not wired this run."
+    }
+  ],
+  "blocked": [
+    {
+      "key": "gbp.capture",
+      "name": "Google profile capture",
+      "reason": "Real Google Search/Maps screenshots stay off by default (Search brand guidelines). Rendered card instead."
+    },
+    {
+      "key": "reviews.facebook",
+      "name": "Facebook reviews",
+      "reason": "Meta terms bar scraping. Graph API cannot read another business’s ratings. Left unchecked."
+    },
+    {
+      "key": "local.serp_capture",
+      "name": "Google results capture",
+      "reason": "Search screenshots in sales material are the ToS risk. Default is our own results card."
+    },
+    {
+      "key": "mkt.meta_ads",
+      "name": "Meta ads running",
+      "reason": "Optional. Meta Ad Library via Apify is gated; HighLevel does not check this."
+    }
+  ]
+}

@@ -5,7 +5,9 @@ import { eq } from 'drizzle-orm'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { loadV2ScorecardData } from '@/lib/scorecard/v2-data-loader'
+import { loadV3ScorecardData, wantsScorecardV3 } from '@/lib/scorecard/v3/v3-data-loader'
 import { UltimateScorecardV2 } from '@/components/scorecard/UltimateScorecardV2'
+import { UltimateScorecardV3 } from '@/components/scorecard/UltimateScorecardV3'
 
 export const dynamic = 'force-dynamic'
 
@@ -61,10 +63,19 @@ function ringArc(score: number, max: number, radius: number) {
 
 export default async function ScorecardSharePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ prospectId: string }>
+  searchParams: Promise<{ v?: string }>
 }) {
   const { prospectId } = await params
+  const sp = await searchParams
+
+  // v3 is opt-in until Jason approves. Live /scorecard/[id] stays on v2.
+  if (wantsScorecardV3(sp)) {
+    const v3 = loadV3ScorecardData(prospectId)
+    if (v3) return <UltimateScorecardV3 record={v3} />
+  }
 
   const v2 = loadV2ScorecardData(prospectId)
   if (v2) return <UltimateScorecardV2 record={v2} />
