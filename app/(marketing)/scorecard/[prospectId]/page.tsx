@@ -828,11 +828,12 @@ const CSS = `
     font-size: 13px;
   }
   .nodes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    columns: 2;
+    column-gap: 10px;
   }
   .node {
+    break-inside: avoid;
+    margin-bottom: 10px;
     gap: 14px;
     padding: 16px 18px;
     min-height: 52px;
