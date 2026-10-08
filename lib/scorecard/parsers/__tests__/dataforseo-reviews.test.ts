@@ -180,7 +180,14 @@ describe('parseReviewsResponse', () => {
 
   describe('real Advanced Prop Tech fixtures', () => {
     it('parses APT as 0 reviews, no rating, no reply rate', () => {
-      const r = parseReviewsResponse(loadFixture('reviews-advanced-prop-tech.json'))
+      const raw = loadFixture('reviews-advanced-prop-tech.json')
+      const payload = raw.tasks[0].result[0]
+      // Real task_get shape: no items array and no reviews_count when the listing has none
+      expect(payload.items).toBeNull()
+      expect(payload.reviews_count).toBeNull()
+      expect(payload.rating.value).toBeNull()
+
+      const r = parseReviewsResponse(raw)
       expect(r.title).toBe('Advanced Prop Tech')
       expect(r.totalReviews).toBe(0)
       expect(r.rating).toBeNull()
@@ -198,6 +205,7 @@ describe('parseReviewsResponse', () => {
       expect(r.reviewsLast90Days).toBe(0)
       expect(r.newestReview).toBe('2026-05-29T17:39:22.000Z')
       expect(typeof r.reviews[0].ownerReply).toBe('string')
+      expect(typeof loadFixture('reviews-security-one-services.json').tasks[0].result[0].items[0].owner_answer).toBe('string')
     })
 
     it('parses True Protection as 1/1 replies (100%)', () => {
