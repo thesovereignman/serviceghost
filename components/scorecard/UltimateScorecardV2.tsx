@@ -9,7 +9,6 @@ import {
   type V2AiAnswer,
   type V2ScorecardRecord,
 } from '@/lib/scorecard/v2-data-loader'
-import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 
 type Status = 'pass' | 'warn' | 'fail' | 'n/a'
 
@@ -586,10 +585,14 @@ export function UltimateScorecardV2({ record }: Props) {
       </div>
 
       <div className="sticky-book" role="complementary" aria-label="Book a call">
-        <a className="cta-bar" href={LAUNCH_CALL_URL}>
+        <a className="cta-bar" href="/book">
           Fix these leaks — book a call
         </a>
         <p className="quiet">We walk through your scorecard · 15–20 min</p>
+        <p className="cta-now">
+          Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or{' '}
+          <a href="sms:+17744467821">text Jason</a>
+        </p>
       </div>
     </div>
   )
@@ -623,7 +626,7 @@ const CSS = `
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  padding-bottom: 132px;
+  padding-bottom: 168px;
 }
 .sc2 *, .sc2 *::before, .sc2 *::after {
   box-sizing: border-box;
@@ -1107,6 +1110,19 @@ const CSS = `
   color: var(--muted);
   text-align: center;
 }
+.sc2 .cta-now {
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+.sc2 .cta-now a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* ——— Desktop ——— */
 @media (min-width: 960px) {
@@ -1176,5 +1192,6 @@ const CSS = `
   }
   .sc2 .cta-bar { max-width: 520px; margin: 0 auto; font-size: 15px; padding: 20px 32px; }
   .sc2 .quiet { font-size: 12px; letter-spacing: 0.06em; }
+  .sc2 .cta-now { font-size: 13px; }
 }
 `

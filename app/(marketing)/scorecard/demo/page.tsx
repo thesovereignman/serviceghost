@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { demoProspect, demoScorecard } from '@/lib/seed/scorecard-demo'
 
@@ -101,9 +100,13 @@ export default function DemoScorecardPage() {
               <i style={{ width: `${(localTotal / 30) * 100}%` }} />
             </div>
           </div>
-          <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
+          <a href="/book" className="sg-btn sg-btn-primary apt-btn">
             Book a walkthrough
           </a>
+          <p className="apt-now">
+            Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or{' '}
+            <a href="sms:+17744467821">text Jason</a>
+          </p>
         </div>
         <p className="apt-lede">
           Human-reviewed Job Leak Scorecard for <strong>{prospect.name}</strong>.
@@ -167,9 +170,13 @@ export default function DemoScorecardPage() {
         <p className="apt-lede" style={{ marginBottom: 28 }}>
           This scorecard is private — not in Google, not in the sitemap. Service Ghost.
         </p>
-        <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
+        <a href="/book" className="sg-btn sg-btn-primary apt-btn">
           Book a walkthrough
         </a>
+        <p className="apt-now">
+          Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or{' '}
+          <a href="sms:+17744467821">text Jason</a>
+        </p>
         <div>
           <Link href="/book" className="apt-cal">
             Or open the calendar
@@ -182,7 +189,7 @@ export default function DemoScorecardPage() {
         <span>Private scorecard · not indexed.</span>
       </footer>
 
-      <a id="apt-sticky" className="apt-sticky" href={LAUNCH_CALL_URL}>
+      <a id="apt-sticky" className="apt-sticky" href="/book">
         <span className="apt-s-score">{overall}</span>
         <span>Book a walkthrough</span>
       </a>
@@ -264,6 +271,18 @@ const CSS = `
 .apt-fill { height: 4px; background: color-mix(in srgb, var(--sg-ink) 12%, transparent); }
 .apt-fill > i { display: block; height: 100%; background: var(--sg-madder); }
 .apt-btn { margin-top: 22px; }
+.apt-now {
+  margin: 12px 0 0;
+  font-family: var(--sg-font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sg-muted);
+}
+.apt-now a {
+  color: var(--sg-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .apt-kicker {
   font-family: var(--sg-font-mono); font-size: 12px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--sg-muted); margin-bottom: 16px;
