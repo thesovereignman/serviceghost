@@ -4,6 +4,8 @@ import { prospects, prospectScorecards } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
+import { loadV2ScorecardData } from '@/lib/scorecard/v2-data-loader'
+import { UltimateScorecardV2 } from '@/components/scorecard/UltimateScorecardV2'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,6 +15,21 @@ export async function generateMetadata({
   params: Promise<{ prospectId: string }>
 }) {
   const { prospectId } = await params
+  
+  // Check v2 data first (may not have DB row yet)
+  const v2Data = loadV2ScorecardData(prospectId)
+  if (v2Data) {
+    // Extract business name from v2 data if available
+    const businessName = 'Your Business' // Default, will be enhanced when we add metadata to v2 files
+    return pageMetadata({
+      title: `Digital Presence Scorecard — ${businessName}`,
+      description: `Complete measured analysis: AI visibility, Google Business Profile, competitors, reviews, and more`,
+      path: `/scorecard/${prospectId}`,
+      noIndex: true,
+    })
+  }
+  
+  // Fall back to DB lookup
   const [prospect] = await db
     .select()
     .from(prospects)
@@ -52,6 +69,22 @@ export default async function ScorecardSharePage({
 }) {
   const { prospectId } = await params
 
+  // Check for v2 data first (may exist before DB rows are created)
+  const v2Data = loadV2ScorecardData(prospectId)
+  if (v2Data) {
+    // V2 scorecard exists - render with new design
+    // Try to get business name from DB, fall back to generic
+    const [prospect] = await db
+      .select()
+      .from(prospects)
+      .where(eq(prospects.id, prospectId))
+      .limit(1)
+    
+    const businessName = prospect?.name || 'Your Business'
+    return <UltimateScorecardV2 businessName={businessName} result={v2Data} />
+  }
+
+  // No v2 data - fall back to v1 behavior
   const [prospect] = await db
     .select()
     .from(prospects)

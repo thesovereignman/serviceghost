@@ -1,0 +1,623 @@
+{
+  "findings": {
+    "tapToCall": {
+      "value": false,
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "bookingForm": {
+      "value": "none",
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "chatWidget": {
+      "value": false,
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "clearOffer": {
+      "value": "none",
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "mobilePerformance": {
+      "value": null,
+      "source": "fixture:psi",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "coreWebVitals": {
+      "value": null,
+      "source": "fixture:psi",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "sslValid": {
+      "value": true,
+      "source": "https check",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "mobileFriendly": {
+      "value": null,
+      "source": "fixture:psi",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "techBasics": {
+      "value": {
+        "cms": null,
+        "brokenLinks": 0
+      },
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "gbpExists": {
+      "value": "unclaimed",
+      "source": "dataforseo:my_business_info",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "evidenceUrl": "https://www.google.com/maps?cid=528450036900016078",
+      "confidence": "high"
+    },
+    "gbpCategories": {
+      "value": {
+        "primary": null,
+        "secondary": []
+      },
+      "source": "dataforseo:my_business_info",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "gbpHours": {
+      "value": false,
+      "source": "dataforseo:my_business_info",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "gbpPhotos": {
+      "value": 0,
+      "source": "dataforseo:my_business_info",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "gbpPosts": {
+      "value": "none",
+      "source": "dataforseo:my_business_info",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "gbpDetails": {
+      "value": {
+        "description": false,
+        "website": true,
+        "services": false
+      },
+      "source": "dataforseo:my_business_info",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "reviewCount": {
+      "value": {
+        "count": 0,
+        "competitorMedian": 13
+      },
+      "source": "dataforseo:reviews",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "starRating": {
+      "value": 0,
+      "source": "dataforseo:reviews",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "reviewVelocity": {
+      "value": {
+        "last90Days": 0,
+        "competitorMedian": 0
+      },
+      "source": "dataforseo:reviews",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "ownerResponseRate": {
+      "value": 0,
+      "source": "dataforseo:reviews",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "mapPackRank": {
+      "value": {
+        "keywords": [
+          {
+            "keyword": "access control installation",
+            "rank": null
+          },
+          {
+            "keyword": "security camera installation",
+            "rank": null
+          },
+          {
+            "keyword": "commercial low voltage contractor",
+            "rank": null
+          }
+        ],
+        "avgRank": null
+      },
+      "source": "dataforseo:maps",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "organicRank": {
+      "value": {
+        "keywords": [],
+        "hasTop10": false,
+        "hasTop20": false
+      },
+      "source": "dataforseo:organic",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "napConsistency": {
+      "value": {
+        "sources": [],
+        "mismatches": 0
+      },
+      "source": "fixture:citations",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "servicePages": {
+      "value": 0,
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "citations": {
+      "value": {
+        "found": [],
+        "total": 0
+      },
+      "source": "dataforseo:organic (site: searches)",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "socialAccounts": {
+      "value": {
+        "accounts": [],
+        "activeCount": 0
+      },
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "schemaMarkup": {
+      "value": false,
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "domainAuthority": {
+      "value": {
+        "domains": 748,
+        "competitorMedian": 0
+      },
+      "source": "dataforseo:backlinks",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "aiVisibility": {
+      "value": {
+        "mentions": [
+          {
+            "source": "google_ai_overview",
+            "query": "CCTV installation Atlanta",
+            "mentioned": false
+          },
+          {
+            "source": "google_ai_overview",
+            "query": "access control installation Atlanta",
+            "mentioned": false
+          },
+          {
+            "source": "openai",
+            "query": "",
+            "mentioned": false
+          },
+          {
+            "source": "openai",
+            "query": "",
+            "mentioned": false
+          }
+        ],
+        "totalMentions": 0
+      },
+      "source": "dataforseo:ai_overview + chatgpt_llm_responses + llm_mentions",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "emailAuth": {
+      "value": {
+        "spf": false,
+        "dkim": false,
+        "dmarc": false,
+        "raw": {
+          "spf": [
+            "v=spf1 include:secureserver.net -all"
+          ],
+          "dmarc": []
+        }
+      },
+      "source": "dns-over-https",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "tracking": {
+      "value": [],
+      "source": "fixture:crawl",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "paidAds": {
+      "value": false,
+      "source": "dataforseo:organic",
+      "fetchedAt": "2026-10-08T07:42:27.061Z",
+      "confidence": "high"
+    },
+    "competitors": [
+      {
+        "rank": 1,
+        "placeId": "ChIJbRKsYmsM9YgRqCEZ5bo-jJ4",
+        "name": "Security One Services",
+        "rating": 5,
+        "reviewCount": 13,
+        "reviewVelocity90d": 0,
+        "ownerResponseRate": 0,
+        "photos": 209,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 2,
+        "placeId": "ChIJRZ_sR5kF9YgR1khgSiZ30kg",
+        "name": "True Protection Home Security and Alarm Atlanta",
+        "rating": 5,
+        "reviewCount": 1,
+        "reviewVelocity90d": 0,
+        "ownerResponseRate": 0,
+        "photos": 28,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      },
+      {
+        "rank": 3,
+        "placeId": "ChIJ97zKr4MD9YgRyxQfDBfmGho",
+        "name": "Electrician Atlanta",
+        "rating": 4.6,
+        "reviewCount": 93,
+        "reviewVelocity90d": 0,
+        "ownerResponseRate": 0,
+        "photos": 47,
+        "hasBooking": false,
+        "hasChat": false,
+        "psiScore": null
+      }
+    ]
+  },
+  "scores": {
+    "aiVisibility": 0,
+    "jobCapture": 0,
+    "googleBusinessProfile": 1,
+    "websiteQuality": 13,
+    "reviews": 2,
+    "localVisibility": 2,
+    "onlineFootprint": 1,
+    "marketingSignals": 0,
+    "total": 19,
+    "grade": "Critical",
+    "details": {
+      "aiVisibility": {
+        "score": 0,
+        "max": 18,
+        "checks": [
+          {
+            "name": "Google AI Overview mentions",
+            "points": 0,
+            "max": 9,
+            "status": "fail"
+          },
+          {
+            "name": "ChatGPT/Perplexity mentions",
+            "points": 0,
+            "max": 9,
+            "status": "fail"
+          }
+        ]
+      },
+      "jobCapture": {
+        "score": 0,
+        "max": 25,
+        "checks": [
+          {
+            "name": "Tap-to-call above the fold",
+            "points": 0,
+            "max": 4,
+            "status": "fail"
+          },
+          {
+            "name": "Quote/booking form",
+            "points": 0,
+            "max": 4,
+            "status": "fail"
+          },
+          {
+            "name": "Chat/text widget",
+            "points": 0,
+            "max": 3,
+            "status": "fail"
+          },
+          {
+            "name": "Clear offer + CTA",
+            "points": 0,
+            "max": 3,
+            "status": "fail"
+          },
+          {
+            "name": "After-hours call test",
+            "points": 0,
+            "max": 7,
+            "status": "n/a"
+          },
+          {
+            "name": "Speed-to-lead form test",
+            "points": 0,
+            "max": 4,
+            "status": "n/a"
+          }
+        ]
+      },
+      "googleBusinessProfile": {
+        "score": 1,
+        "max": 12,
+        "checks": [
+          {
+            "name": "GBP exists + claimed",
+            "points": 1,
+            "max": 4,
+            "status": "warn"
+          },
+          {
+            "name": "Categories match trade",
+            "points": 0,
+            "max": 2,
+            "status": "fail"
+          },
+          {
+            "name": "Hours set",
+            "points": 0,
+            "max": 2,
+            "status": "fail"
+          },
+          {
+            "name": "Photos",
+            "points": 0,
+            "max": 2,
+            "status": "fail"
+          },
+          {
+            "name": "Posts (last 30 days)",
+            "points": 0,
+            "max": 1,
+            "status": "fail"
+          },
+          {
+            "name": "Description, website, services",
+            "points": 0,
+            "max": 1,
+            "status": "warn"
+          }
+        ]
+      },
+      "websiteQuality": {
+        "score": 13,
+        "max": 13,
+        "checks": [
+          {
+            "name": "Mobile performance score",
+            "points": 0,
+            "max": 4,
+            "status": "n/a"
+          },
+          {
+            "name": "Core Web Vitals",
+            "points": 0,
+            "max": 4,
+            "status": "n/a"
+          },
+          {
+            "name": "SSL valid + HTTPS redirect",
+            "points": 2,
+            "max": 2,
+            "status": "pass"
+          },
+          {
+            "name": "Mobile-friendly",
+            "points": 0,
+            "max": 2,
+            "status": "n/a"
+          },
+          {
+            "name": "Tech basics (no broken links)",
+            "points": 1,
+            "max": 1,
+            "status": "pass"
+          }
+        ]
+      },
+      "reviews": {
+        "score": 2,
+        "max": 10,
+        "checks": [
+          {
+            "name": "Review count vs market",
+            "points": 0,
+            "max": 4,
+            "status": "fail"
+          },
+          {
+            "name": "Star rating",
+            "points": 0,
+            "max": 3,
+            "status": "fail"
+          },
+          {
+            "name": "Review velocity (90 days)",
+            "points": 2,
+            "max": 2,
+            "status": "pass"
+          },
+          {
+            "name": "Owner response rate",
+            "points": 0,
+            "max": 1,
+            "status": "fail"
+          }
+        ]
+      },
+      "localVisibility": {
+        "score": 2,
+        "max": 11,
+        "checks": [
+          {
+            "name": "Map pack rank (avg)",
+            "points": 0,
+            "max": 5,
+            "status": "fail"
+          },
+          {
+            "name": "Organic rank",
+            "points": 0,
+            "max": 3,
+            "status": "fail"
+          },
+          {
+            "name": "NAP consistency",
+            "points": 2,
+            "max": 2,
+            "status": "pass"
+          },
+          {
+            "name": "Service + city pages",
+            "points": 0,
+            "max": 1,
+            "status": "fail"
+          }
+        ]
+      },
+      "onlineFootprint": {
+        "score": 1,
+        "max": 7,
+        "checks": [
+          {
+            "name": "Directory citations",
+            "points": 0,
+            "max": 3,
+            "status": "fail"
+          },
+          {
+            "name": "Social accounts",
+            "points": 0,
+            "max": 2,
+            "status": "fail"
+          },
+          {
+            "name": "Schema markup",
+            "points": 0,
+            "max": 1,
+            "status": "fail"
+          },
+          {
+            "name": "Domain authority",
+            "points": 1,
+            "max": 1,
+            "status": "pass"
+          }
+        ]
+      },
+      "marketingSignals": {
+        "score": 0,
+        "max": 4,
+        "checks": [
+          {
+            "name": "Email auth (SPF + DMARC)",
+            "points": 0,
+            "max": 2,
+            "status": "fail"
+          },
+          {
+            "name": "Tracking (GA4/GTM/pixel)",
+            "points": 0,
+            "max": 1,
+            "status": "fail"
+          },
+          {
+            "name": "Paid ads presence",
+            "points": 0,
+            "max": 1,
+            "status": "fail"
+          }
+        ]
+      }
+    }
+  },
+  "primaryLeak": "Not showing up when people ask ChatGPT or Google AI for shops like yours",
+  "competitors": [
+    {
+      "rank": 1,
+      "placeId": "ChIJbRKsYmsM9YgRqCEZ5bo-jJ4",
+      "name": "Security One Services",
+      "rating": 5,
+      "reviewCount": 13,
+      "reviewVelocity90d": 0,
+      "ownerResponseRate": 0,
+      "photos": 209,
+      "hasBooking": false,
+      "hasChat": false,
+      "psiScore": null
+    },
+    {
+      "rank": 2,
+      "placeId": "ChIJRZ_sR5kF9YgR1khgSiZ30kg",
+      "name": "True Protection Home Security and Alarm Atlanta",
+      "rating": 5,
+      "reviewCount": 1,
+      "reviewVelocity90d": 0,
+      "ownerResponseRate": 0,
+      "photos": 28,
+      "hasBooking": false,
+      "hasChat": false,
+      "psiScore": null
+    },
+    {
+      "rank": 3,
+      "placeId": "ChIJ97zKr4MD9YgRyxQfDBfmGho",
+      "name": "Electrician Atlanta",
+      "rating": 4.6,
+      "reviewCount": 93,
+      "reviewVelocity90d": 0,
+      "ownerResponseRate": 0,
+      "photos": 47,
+      "hasBooking": false,
+      "hasChat": false,
+      "psiScore": null
+    }
+  ],
+  "rubricVersion": "v2-phase1-rebalanced"
+}
