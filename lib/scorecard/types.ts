@@ -1,6 +1,9 @@
 /**
  * Ultimate Digital Presence Scorecard — Phase 1
  * Type definitions for the deterministic scoring engine.
+ *
+ * A null value means the check was not measured. Scoring turns it into
+ * "n/a" (shown as "Not checked yet") and leaves its points out of the total.
  */
 
 export interface UltimateScorecardInput {
@@ -12,51 +15,53 @@ export interface UltimateScorecardInput {
 }
 
 export interface ScorecardFindings {
-  // A. Job Capture (30 pts)
-  tapToCall: Finding<boolean | null> // 5 pts: tel: link above fold on mobile
-  bookingForm: Finding<'form_and_booking' | 'form_only' | 'buried' | 'none' | null> // 5 pts
+  // A. Job Capture (25 pts)
+  tapToCall: Finding<boolean | null> // 4 pts
+  bookingForm: Finding<'form_and_booking' | 'form_only' | 'none' | null> // 4 pts
   chatWidget: Finding<boolean | null> // 3 pts
-  clearOffer: Finding<'both' | 'one' | 'weak' | 'none' | null> // 3 pts: H1 + CTA
-  
-  // B. Website Quality & Speed (15 pts)
-  mobilePerformance: Finding<number | null> // 5 pts: PSI mobile score
+  clearOffer: Finding<'both' | 'one' | 'none' | null> // 3 pts: H1 names service + city, CTA in hero
+
+  // B. Website Quality & Speed (13 pts)
+  mobilePerformance: Finding<number | null> // 4 pts: mobile performance score 0-100
   coreWebVitals: Finding<WebVitalsResult | null> // 4 pts
   sslValid: Finding<boolean | null> // 2 pts
   mobileFriendly: Finding<boolean | null> // 2 pts
-  techBasics: Finding<{ cms: string | null; brokenLinks: number | null }> // 2 pts
-  
-  // C. Google Business Profile (15 pts)
+  techBasics: Finding<{ cms: string | null; brokenLinks: number | null }> // 1 pt
+
+  // C. Google Business Profile (12 pts)
   gbpExists: Finding<'claimed' | 'unclaimed' | 'none'> // 4 pts
   gbpCategories: Finding<{ primary: string | null; secondary: string[] }> // 2 pts
   gbpHours: Finding<boolean> // 2 pts
   gbpPhotos: Finding<number> // 2 pts
-  gbpPosts: Finding<'last_30' | 'last_90' | 'none' | null> // 2 pts
-  gbpDetails: Finding<{ description: boolean; website: boolean; services: boolean }> // 3 pts
-  
-  // D. Reviews & Reputation (12 pts)
-  reviewCount: Finding<{ count: number; competitorMedian: number }> // 4 pts
-  starRating: Finding<number> // 3 pts
-  reviewVelocity: Finding<{ last90Days: number; competitorMedian: number }> // 3 pts
-  ownerResponseRate: Finding<number> // 2 pts
-  
-  // E. Local Search Visibility (13 pts)
+  gbpPosts: Finding<'last_30' | 'last_90' | 'none' | null> // 1 pt
+  gbpDetails: Finding<{ description: boolean; website: boolean; services: boolean | null }> // 1 pt
+
+  // D. Reviews & Reputation (10 pts)
+  reviewCount: Finding<ReviewCountResult> // 4 pts
+  starRating: Finding<number | null> // 3 pts, null = no rating yet
+  reviewVelocity: Finding<{ last90Days: number; competitorMedian: number | null }> // 2 pts
+  ownerResponseRate: Finding<number | null> // 1 pt, null = no reviews to reply to
+
+  // E. Local Search Visibility (11 pts)
   mapPackRank: Finding<MapPackResult> // 5 pts
   organicRank: Finding<OrganicRankResult> // 3 pts
-  napConsistency: Finding<NAPResult> // 3 pts
-  servicePages: Finding<number | null> // 2 pts
-  
-  // F. Online Footprint (10 pts)
+  napConsistency: Finding<NAPResult> // 2 pts
+  servicePages: Finding<number | null> // 1 pt
+
+  // F. Online Footprint (7 pts)
   citations: Finding<CitationsResult> // 3 pts
-  socialAccounts: Finding<SocialAccountsResult | null> // 3 pts
+  socialAccounts: Finding<SocialAccountsResult | null> // 2 pts
   schemaMarkup: Finding<boolean | null> // 1 pt
-  domainAuthority: Finding<{ domains: number; competitorMedian: number | null }> // 1 pt
-  aiVisibility: Finding<AIVisibilityResult> // 2 pts
-  
-  // G. Marketing Signals (5 pts)
-  emailAuth: Finding<EmailAuthResult> // 2 pts
-  tracking: Finding<string[] | null> // 2 pts
+  domainAuthority: Finding<{ domains: number | null; competitorMedian: number | null }> // 1 pt
+
+  // H. AI Visibility (18 pts)
+  aiVisibility: Finding<AIVisibilityResult>
+
+  // G. Marketing Signals (4 pts)
+  emailAuth: Finding<EmailAuthResult | null> // 2 pts
+  tracking: Finding<string[] | null> // 1 pt
   paidAds: Finding<boolean | null> // 1 pt
-  
+
   // Competitor data
   competitors: CompetitorData[]
 }
@@ -67,45 +72,56 @@ export interface Finding<T> {
   fetchedAt: string
   evidenceUrl?: string
   confidence: 'high' | 'medium' | 'low'
+  /** Plain-English "what we found", shown under the check on the scorecard */
+  note?: string
 }
 
 export interface WebVitalsResult {
-  lcp: number // ms
-  inp: number | null // ms, null if not measured
-  cls: number
-  passed: number // 0-3
+  lcp: number | null // ms
+  inp: number | null // ms; lab runs cannot measure it
+  cls: number | null
+}
+
+export interface ReviewCountResult {
+  count: number
+  competitorMedian: number | null
+  competitorCounts?: number[]
 }
 
 export interface MapPackResult {
   keywords: Array<{
     keyword: string
-    rank: number | null // 1-20 or null if not found
+    rank: number | null // null = not in the results checked
   }>
   avgRank: number | null
+  checkedDepth: number // results checked per search
 }
 
 export interface OrganicRankResult {
   keywords: Array<{
     keyword: string
-    rank: number | null // 1-100 or null
+    rank: number | null // null = not in the results checked
   }>
   hasTop10: boolean
   hasTop20: boolean
+  checkedDepth: number // shallowest result list returned across the searches
 }
 
 export interface NAPResult {
   sources: Array<{
     source: string
-    name: string
-    address: string
-    phone: string
+    name: string | null
+    address: string | null
+    phone: string | null
   }>
   mismatches: number | null // null = not yet measured
 }
 
 export interface CitationsResult {
-  found: string[] // Yelp, BBB, Angi, Nextdoor, Facebook, Apple Maps, Bing Places
+  checked: string[] // directories we searched
+  found: string[] // directories with a listing
   total: number
+  notChecked?: string[] // directories in the rubric we have not searched yet
 }
 
 export interface SocialAccountsResult {
@@ -123,67 +139,93 @@ export interface AIVisibilityResult {
     source: 'perplexity' | 'openai' | 'google_ai_overview'
     query: string
     mentioned: boolean
-    competitors?: string[] // AI-recommended businesses
+    /** false when Google showed no AI Overview for the search */
+    aiOverviewShown?: boolean
+    businessesNamed?: string[]
   }>
   totalMentions: number
 }
 
 export interface EmailAuthResult {
-  spf: boolean
-  dkim: boolean
+  spf: boolean // SPF record exists and authorizes the domain's mail servers
+  dkim: boolean | null // null = not checked (needs the sender's selector)
   dmarc: boolean
+  spfRecord?: string | null
+  mxHosts?: string[]
+  mailProvider?: string | null // detected from MX, e.g. "Microsoft 365"
 }
 
 export interface CompetitorData {
   rank: number // 1-3
-  placeId: string
+  placeId: string | null
   name: string
-  rating: number
+  rating: number | null
   reviewCount: number
-  reviewVelocity90d: number
-  ownerResponseRate: number
+  reviewVelocity90d: number | null
+  ownerResponseRate: number | null
+  reviewsSampled: number // newest reviews fetched; velocity and reply rate are measured on these
+  repliesFound: number
+  newestReview: string | null
   photos: number
-  hasBooking: boolean
-  hasChat: boolean
+  hasBooking: boolean | null
+  hasChat: boolean | null
   psiScore: number | null
 }
 
+export type CheckStatus = 'pass' | 'warn' | 'fail' | 'n/a'
+
+export interface ScoredCheck {
+  id: string
+  name: string
+  detail: string
+  points: number
+  max: number
+  status: CheckStatus
+}
+
+export interface CategoryScore {
+  score: number | null // earned points; null = every check is n/a
+  measuredMax: number // max points of the measured checks only
+  max: number // category weight
+  checks: ScoredCheck[]
+}
+
+export type CategoryKey =
+  | 'aiVisibility'
+  | 'jobCapture'
+  | 'googleBusinessProfile'
+  | 'websiteQuality'
+  | 'reviews'
+  | 'localVisibility'
+  | 'onlineFootprint'
+  | 'marketingSignals'
+
 export interface ScorecardScores {
-  // Category scores (v2-phase1-rebalanced: AI Visibility is now 18 pts)
-  // null = category not yet measured (all checks n/a)
-  aiVisibility: number | null // 0-18 (#1 headline check)
-  jobCapture: number | null // 0-25 (no call/form test)
+  // Category scores are raw earned points (never rescaled); null = category not measured
+  aiVisibility: number | null // 0-18
+  jobCapture: number | null // 0-25
   googleBusinessProfile: number | null // 0-12
   websiteQuality: number | null // 0-13
   reviews: number | null // 0-10
   localVisibility: number | null // 0-11
-  onlineFootprint: number | null // 0-7 (AI moved to own category)
+  onlineFootprint: number | null // 0-7
   marketingSignals: number | null // 0-4
-  
-  // Total (rescaled to 100 from measured categories only)
+
+  // total = round(earned / measuredMax × 100)
+  earned: number
+  measuredMax: number
   total: number // 0-100
   grade: 'Strong' | 'Leaking' | 'Bleeding' | 'Critical'
-  
-  // Category details
-  details: {
-    [key: string]: {
-      score: number | null
-      measuredMax: number // Sum of max points for measured checks only
-      max: number // Sum of max points for all checks
-      checks: Array<{
-        name: string
-        points: number
-        max: number
-        status: 'pass' | 'warn' | 'fail' | 'n/a'
-      }>
-    }
-  }
+
+  details: Record<CategoryKey, CategoryScore>
 }
 
 export interface UltimateScorecardResult {
+  input: UltimateScorecardInput
   findings: ScorecardFindings
   scores: ScorecardScores
   primaryLeak: string
   competitors: CompetitorData[]
+  competitorKeyword: string // the Maps search the top 3 competitors come from
   rubricVersion: string
 }

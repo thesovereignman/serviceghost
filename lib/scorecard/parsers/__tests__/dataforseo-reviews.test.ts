@@ -3,9 +3,48 @@
  */
 
 import { describe, it, expect } from 'vitest'
+import { loadFixture } from '../../load-fixture'
 import { parseReviewsResponse } from '../dataforseo-reviews'
 
 describe('parseReviewsResponse', () => {
+  it('reads owner_answer as a string, matching the real task_get shape', () => {
+    const result = parseReviewsResponse({
+      tasks: [{
+        status_code: 20000,
+        result: [{
+          datetime: '2026-10-08 06:04:57 +00:00',
+          reviews_count: 2,
+          rating: { value: 5 },
+          items: [
+            { review_id: '1', timestamp: '2026-05-29 17:39:22 +00:00', rating: { value: 5 }, owner_answer: 'Thank you!' },
+            { review_id: '2', timestamp: '2026-04-01 12:00:00 +00:00', rating: { value: 5 }, owner_answer: '   ' },
+          ],
+        }],
+      }],
+    })
+    expect(result.ownerReplyRate).toBe(0.5)
+    expect(result.reviews[0].ownerReply).toBe('Thank you!')
+    expect(result.reviews[1].ownerReply).toBeNull()
+  })
+
+  it('returns a null reply rate when there are 0 reviews', () => {
+    const result = parseReviewsResponse({
+      tasks: [{
+        status_code: 20000,
+        result: [{
+          datetime: '2026-10-08 06:07:40 +00:00',
+          reviews_count: 0,
+          rating: { value: null, votes_count: null },
+          items: null,
+        }],
+      }],
+    })
+    expect(result.totalReviews).toBe(0)
+    expect(result.rating).toBeNull()
+    expect(result.ownerReplyRate).toBeNull()
+    expect(result.reviewsLast90Days).toBe(0)
+  })
+
   it('should calculate owner reply rate from owner_answer field', () => {
     const mockResponse = {
       tasks: [{
@@ -137,5 +176,45 @@ describe('parseReviewsResponse', () => {
     
     // No owner replies = 0%
     expect(result.ownerReplyRate).toBe(0)
+  })
+
+  describe('real Advanced Prop Tech fixtures', () => {
+    it('parses APT as 0 reviews, no rating, no reply rate', () => {
+      const r = parseReviewsResponse(loadFixture('reviews-advanced-prop-tech.json'))
+      expect(r.title).toBe('Advanced Prop Tech')
+      expect(r.totalReviews).toBe(0)
+      expect(r.rating).toBeNull()
+      expect(r.ownerReplyRate).toBeNull()
+      expect(r.reviewsLast90Days).toBe(0)
+      expect(r.newestReview).toBeNull()
+    })
+
+    it('parses Security One as 13/13 replies (100%)', () => {
+      const r = parseReviewsResponse(loadFixture('reviews-security-one-services.json'))
+      expect(r.totalReviews).toBe(13)
+      expect(r.reviews).toHaveLength(13)
+      expect(r.repliesFound).toBe(13)
+      expect(r.ownerReplyRate).toBe(1)
+      expect(r.reviewsLast90Days).toBe(0)
+      expect(r.newestReview).toBe('2026-05-29T17:39:22.000Z')
+      expect(typeof r.reviews[0].ownerReply).toBe('string')
+    })
+
+    it('parses True Protection as 1/1 replies (100%)', () => {
+      const r = parseReviewsResponse(loadFixture('reviews-true-protection.json'))
+      expect(r.totalReviews).toBe(1)
+      expect(r.repliesFound).toBe(1)
+      expect(r.ownerReplyRate).toBe(1)
+      expect(r.newestReview).toBe('2021-11-12T19:59:36.000Z')
+    })
+
+    it('parses Electrician Atlanta as 0 replies among the newest 50 of 93', () => {
+      const r = parseReviewsResponse(loadFixture('reviews-electrician-atlanta.json'))
+      expect(r.totalReviews).toBe(93)
+      expect(r.reviews).toHaveLength(50)
+      expect(r.repliesFound).toBe(0)
+      expect(r.ownerReplyRate).toBe(0)
+      expect(r.reviewsLast90Days).toBe(0)
+    })
   })
 })
