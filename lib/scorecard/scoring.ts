@@ -65,25 +65,16 @@ export function scoreUltimate(findings: ScorecardFindings): ScorecardScores {
   const marketing = scoreMarketing(findings)
   details.marketingSignals = marketing
   
-  // Calculate total from measured categories only, rescaled to 100
-  const categoryScores = [
-    { score: aiVisibility.score, max: aiVisibility.max },
-    { score: jobCapture.score, max: jobCapture.max },
-    { score: gbp.score, max: gbp.max },
-    { score: websiteQuality.score, max: websiteQuality.max },
-    { score: reviews.score, max: reviews.max },
-    { score: localVisibility.score, max: localVisibility.max },
-    { score: footprint.score, max: footprint.max },
-    { score: marketing.score, max: marketing.max },
-  ]
+  // Calculate total from measured checks only, rescaled to 100
+  // Sum up measured points earned and measured points possible across all categories
+  const categories = [aiVisibility, jobCapture, gbp, websiteQuality, reviews, localVisibility, footprint, marketing]
   
-  const measured = categoryScores.filter(c => c.score !== null)
-  const measuredTotalMax = measured.reduce((sum, c) => sum + c.max, 0)
-  const measuredTotalScore = measured.reduce((sum, c) => sum + (c.score ?? 0), 0)
+  const totalMeasuredPoints = categories.reduce((sum, cat) => sum + (cat.score ?? 0), 0)
+  const totalMeasuredMax = categories.reduce((sum, cat) => sum + (cat.measuredMax ?? 0), 0)
   
-  // Rescale to 100 if not all categories measured
-  const total = measuredTotalMax > 0 
-    ? Math.round((measuredTotalScore / measuredTotalMax) * 100)
+  // Rescale: measured points earned / measured points possible × 100
+  const total = totalMeasuredMax > 0 
+    ? Math.round((totalMeasuredPoints / totalMeasuredMax) * 100)
     : 0
   
   const grade = total >= 85 ? 'Strong' : total >= 70 ? 'Leaking' : total >= 50 ? 'Bleeding' : 'Critical'
@@ -127,11 +118,12 @@ function scoreAIVisibility(f: ScorecardFindings) {
     status: chatgptMentions.length >= 2 ? 'pass' : chatgptMentions.length === 1 ? 'warn' : 'fail',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
@@ -140,37 +132,54 @@ function scoreJobCapture(f: ScorecardFindings) {
   const checks: CheckResult[] = []
   
   // Tap-to-call above fold (4 pts)
+  const tapToCall = f.tapToCall.value
   checks.push({
     name: 'Tap-to-call above the fold',
-    points: f.tapToCall.value === true ? 4 : 0,
+    points: tapToCall === null ? 0 : tapToCall === true ? 4 : 0,
     max: 4,
-    status: f.tapToCall.value === true ? 'pass' : 'fail',
+    status: tapToCall === null ? 'n/a' : tapToCall === true ? 'pass' : 'fail',
   })
   
   // Booking form (4 pts)
-  const formPoints = f.bookingForm.value === 'form_and_booking' ? 4 : f.bookingForm.value === 'form_only' ? 2 : 0
+  const form = f.bookingForm.value
+  const formPoints = form === null ? 0 
+    : form === 'form_and_booking' ? 4 
+    : form === 'form_only' ? 2
+    : form === 'buried' ? 1
+    : 0
   checks.push({
     name: 'Quote/booking form',
     points: formPoints,
     max: 4,
-    status: f.bookingForm.value === 'form_and_booking' ? 'pass' : f.bookingForm.value === 'form_only' ? 'warn' : 'fail',
+    status: form === null ? 'n/a'
+      : form === 'form_and_booking' ? 'pass' 
+      : form === 'form_only' || form === 'buried' ? 'warn' 
+      : 'fail',
   })
   
   // Chat widget (3 pts)
+  const chat = f.chatWidget.value
   checks.push({
     name: 'Chat/text widget',
-    points: f.chatWidget.value ? 3 : 0,
+    points: chat === null ? 0 : chat ? 3 : 0,
     max: 3,
-    status: f.chatWidget.value ? 'pass' : 'fail',
+    status: chat === null ? 'n/a' : chat ? 'pass' : 'fail',
   })
   
   // Clear offer + CTA (3 pts)
-  const ctaPoints = f.clearOffer.value === 'both' ? 3 : f.clearOffer.value === 'one' ? 1 : 0
+  const cta = f.clearOffer.value
+  const ctaPoints = cta === null ? 0
+    : cta === 'both' ? 3 
+    : cta === 'one' ? 1
+    : 0 // 'weak' or 'none' = 0
   checks.push({
     name: 'Clear offer + CTA',
     points: ctaPoints,
     max: 3,
-    status: f.clearOffer.value === 'both' ? 'pass' : f.clearOffer.value === 'one' ? 'warn' : 'fail',
+    status: cta === null ? 'n/a'
+      : cta === 'both' ? 'pass' 
+      : cta === 'one' ? 'warn' 
+      : 'fail',
   })
   
   // Phase 3: Call test (7 pts) - mark n/a
@@ -189,11 +198,12 @@ function scoreJobCapture(f: ScorecardFindings) {
     status: 'n/a',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
@@ -240,19 +250,20 @@ function scoreWebsiteQuality(f: ScorecardFindings) {
   })
   
   // Tech basics (1 pt)
-  const broken = f.techBasics.value.brokenLinks
+  const broken = f.techBasics.value?.brokenLinks
   checks.push({
     name: 'Tech basics (no broken links)',
-    points: broken === 0 ? 1 : 0,
+    points: broken === null || broken === undefined ? 0 : broken === 0 ? 1 : 0,
     max: 1,
-    status: broken === 0 ? 'pass' : 'fail',
+    status: broken === null || broken === undefined ? 'n/a' : broken === 0 ? 'pass' : 'fail',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
@@ -316,11 +327,12 @@ function scoreGBP(f: ScorecardFindings) {
     status: detailsCount === 3 ? 'pass' : detailsCount >= 1 ? 'warn' : 'fail',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
@@ -349,15 +361,17 @@ function scoreReviews(f: ScorecardFindings) {
     status: rating >= 4.7 ? 'pass' : rating >= 4.0 ? 'warn' : 'fail',
   })
   
-  // Review velocity (2 pts)
+  // Review velocity (2 pts) - only compare if median > 0
   const velocity = f.reviewVelocity.value.last90Days
   const velocityMedian = f.reviewVelocity.value.competitorMedian
-  const velocityPoints = velocity >= velocityMedian ? 2 : velocity > 0 ? 1 : 0
+  const velocityPoints = velocityMedian > 0 
+    ? (velocity >= velocityMedian ? 2 : velocity > 0 ? 1 : 0)
+    : 0 // If median is 0, no points (can't pass by comparison)
   checks.push({
-    name: 'Review velocity (90 days)',
+    name: 'New reviews (90 days)',
     points: velocityPoints,
     max: 2,
-    status: velocity >= velocityMedian ? 'pass' : velocity > 0 ? 'warn' : 'fail',
+    status: velocityMedian === 0 ? 'n/a' : velocity >= velocityMedian ? 'pass' : velocity > 0 ? 'warn' : 'fail',
   })
   
   // Owner response rate (1 pt)
@@ -370,11 +384,12 @@ function scoreReviews(f: ScorecardFindings) {
     status: response >= 0.8 ? 'pass' : 'fail',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
@@ -421,11 +436,12 @@ function scoreLocalVisibility(f: ScorecardFindings) {
     status: pages >= 5 ? 'pass' : 'fail',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
@@ -459,20 +475,24 @@ function scoreFootprint(f: ScorecardFindings) {
     status: f.schemaMarkup.value ? 'pass' : 'fail',
   })
   
-  // Domain authority (1 pt)
+  // Domain authority (1 pt) - only compare if median is known
   const da = f.domainAuthority.value
+  const daPoints = da.competitorMedian !== null && da.competitorMedian > 0
+    ? (da.domains >= da.competitorMedian ? 1 : 0)
+    : 0 // If median is null or 0, no points
   checks.push({
     name: 'Domain authority',
-    points: da.domains >= da.competitorMedian ? 1 : 0,
+    points: daPoints,
     max: 1,
-    status: da.domains >= da.competitorMedian ? 'pass' : 'fail',
+    status: da.competitorMedian === null ? 'n/a' : da.domains >= da.competitorMedian ? 'pass' : 'fail',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
@@ -491,58 +511,49 @@ function scoreMarketing(f: ScorecardFindings) {
   })
   
   // Tracking (1 pt)
-  const tracking = f.tracking.value.length
+  const tracking = f.tracking.value
+  const trackingCount = tracking === null ? null : (Array.isArray(tracking) ? tracking.length : 0)
   checks.push({
     name: 'Tracking (GA4/GTM/pixel)',
-    points: tracking >= 2 ? 1 : 0,
+    points: trackingCount === null ? 0 : trackingCount >= 2 ? 1 : 0,
     max: 1,
-    status: tracking >= 2 ? 'pass' : 'fail',
+    status: trackingCount === null ? 'n/a' : trackingCount >= 2 ? 'pass' : 'fail',
   })
   
   // Paid ads (1 pt)
+  const ads = f.paidAds.value
   checks.push({
     name: 'Paid ads presence',
-    points: f.paidAds.value ? 1 : 0,
+    points: ads === null ? 0 : ads ? 1 : 0,
     max: 1,
-    status: f.paidAds.value ? 'pass' : 'fail',
+    status: ads === null ? 'n/a' : ads ? 'pass' : 'fail',
   })
   
-  const { score, max } = redistribute(checks)
+  const { score, measuredMax, totalMax } = calculateRawScore(checks)
   
   return { 
-    score: score === null ? null : Math.round(score), 
-    max, 
+    score: score === null ? null : Math.round(score),
+    measuredMax,
+    max: totalMax, 
     checks 
   }
 }
 
 /**
- * Redistribute points pro-rata when checks are n/a
- * CRITICAL: If ALL checks are n/a, return score: null to mark category as unmeasured
+ * Calculate raw score without redistribution
+ * CRITICAL: Only sum points from measured checks; return null if all checks are n/a
  */
-function redistribute(checks: CheckResult[]): { score: number | null; max: number } {
-  const available = checks.filter(c => c.status !== 'n/a')
-  const unavailable = checks.filter(c => c.status === 'n/a')
-  
-  if (unavailable.length === 0) {
-    // All checks measured
-    return {
-      score: checks.reduce((sum, c) => sum + c.points, 0),
-      max: checks.reduce((sum, c) => sum + c.max, 0),
-    }
-  }
-  
+function calculateRawScore(checks: CheckResult[]): { score: number | null; measuredMax: number; totalMax: number } {
+  const measured = checks.filter(c => c.status !== 'n/a')
   const totalMax = checks.reduce((sum, c) => sum + c.max, 0)
-  const availableMax = available.reduce((sum, c) => sum + c.max, 0)
-  const earnedPoints = available.reduce((sum, c) => sum + c.points, 0)
   
-  if (availableMax === 0) {
+  if (measured.length === 0) {
     // All checks n/a — category is unmeasured
-    return { score: null, max: totalMax }
+    return { score: null, measuredMax: 0, totalMax }
   }
   
-  // Redistribute: scale up earned points to fill the full category max
-  const redistributed = (earnedPoints / availableMax) * totalMax
+  const earnedPoints = measured.reduce((sum, c) => sum + c.points, 0)
+  const measuredMax = measured.reduce((sum, c) => sum + c.max, 0)
   
-  return { score: redistributed, max: totalMax }
+  return { score: earnedPoints, measuredMax, totalMax }
 }

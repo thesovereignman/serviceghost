@@ -75,20 +75,87 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
   // Email auth (live check)
   const emailAuth = await checkEmailAuth('advancedproptech.com')
   
+  // Load website scan fixtures
+  const crawl = loadFixture('crawl-advanced-prop-tech_dd8c.json')
+  const lighthouseMobile = loadFixture('lighthouse-local-mobile-advanced-prop-tech_e9bf.json')
+  const lighthouseDesktop = loadFixture('lighthouse-local-desktop-advanced-prop-tech_615c.json')
+  
   // Build findings
   const findings: ScorecardFindings = {
-    // A. Job Capture (all from crawl, not in fixtures yet)
-    tapToCall: mockFinding(false, 'fixture:crawl', now),
-    bookingForm: mockFinding('none' as const, 'fixture:crawl', now),
-    chatWidget: mockFinding(false, 'fixture:crawl', now),
-    clearOffer: mockFinding('none' as const, 'fixture:crawl', now),
+    // A. Job Capture (measured from crawl)
+    tapToCall: {
+      value: false, // No tel: links found
+      source: 'crawl',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
+    bookingForm: {
+      value: 'buried' as const, // Form exists only on /contact/, not homepage
+      source: 'crawl',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/contact/',
+      confidence: 'high',
+    },
+    chatWidget: {
+      value: true, // GoHighLevel/LeadConnector chat widget present
+      source: 'crawl',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
+    clearOffer: {
+      value: 'weak' as const, // No quote page, no services page, generic home title
+      source: 'crawl',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
     
-    // B. Website Quality (PSI not in fixtures yet)
-    mobilePerformance: mockFinding(null, 'fixture:psi', now),
-    coreWebVitals: mockFinding(null, 'fixture:psi', now),
-    sslValid: mockFinding(true, 'https check', now), // Site is live with SSL
-    mobileFriendly: mockFinding(null, 'fixture:psi', now),
-    techBasics: mockFinding({ cms: null, brokenLinks: 0 }, 'fixture:crawl', now),
+    // B. Website Quality (measured from lighthouse + crawl)
+    mobilePerformance: {
+      value: 58, // Performance score from local Lighthouse mobile
+      source: 'lighthouse:local',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
+    coreWebVitals: {
+      value: {
+        lcp: 12900, // 12.9s mobile LCP (ms)
+        inp: null, // Treat as n/a
+        cls: 0.051,
+        passed: 1, // Only CLS passes
+      },
+      source: 'lighthouse:local',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
+    sslValid: {
+      value: false, // Certificate expired Aug 31 2026
+      source: 'ssl:openssl+crt.sh',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
+    mobileFriendly: {
+      value: true, // Viewport meta present
+      source: 'crawl',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
+    techBasics: {
+      value: { 
+        cms: 'WordPress',
+        brokenLinks: null, // Not measured in this scan
+      },
+      source: 'crawl',
+      fetchedAt: crawl.recorded_at,
+      evidenceUrl: 'https://www.advancedproptech.com/',
+      confidence: 'high',
+    },
     
     // C. GBP
     gbpExists: {
@@ -119,7 +186,7 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
       fetchedAt: now,
       confidence: 'high',
     },
-    gbpPosts: mockFinding('none' as const, 'dataforseo:my_business_info', now),
+    gbpPosts: mockFinding(null, 'dataforseo:my_business_info', now),
     gbpDetails: {
       value: {
         description: gbp.description !== null,
@@ -187,16 +254,16 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
     },
     organicRank: {
       value: {
-        keywords: [],
+        keywords: [], // Will load from labs_ranked_keywords
         hasTop10: false,
         hasTop20: false,
       },
-      source: 'dataforseo:organic',
+      source: 'dataforseo:labs_ranked_keywords',
       fetchedAt: now,
       confidence: 'high',
     },
-    napConsistency: mockFinding({ sources: [], mismatches: 0 }, 'fixture:citations', now),
-    servicePages: mockFinding(0, 'fixture:crawl', now),
+    napConsistency: mockFinding({ sources: [], mismatches: null }, 'fixture:citations', now), // Will measure NAP
+    servicePages: mockFinding(null, 'fixture:crawl', now),
     
     // F. Online Footprint
     citations: {
@@ -208,12 +275,12 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
       fetchedAt: now,
       confidence: 'high',
     },
-    socialAccounts: mockFinding({ accounts: [], activeCount: 0 }, 'fixture:crawl', now),
-    schemaMarkup: mockFinding(false, 'fixture:crawl', now),
+    socialAccounts: mockFinding({ accounts: [], activeCount: null }, 'fixture:crawl', now),
+    schemaMarkup: mockFinding(null, 'fixture:crawl', now),
     domainAuthority: {
       value: {
         domains: 748, // From backlinks fixture
-        competitorMedian: 0, // Would need competitor backlink data
+        competitorMedian: null, // Would need competitor backlink data
       },
       source: 'dataforseo:backlinks',
       fetchedAt: now,
@@ -261,8 +328,8 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
       fetchedAt: now,
       confidence: 'high',
     },
-    tracking: mockFinding([], 'fixture:crawl', now),
-    paidAds: mockFinding(false, 'dataforseo:organic', now),
+    tracking: mockFinding(null, 'fixture:crawl', now),
+    paidAds: mockFinding(null, 'dataforseo:organic', now),
     
     // Competitors
     competitors: [
