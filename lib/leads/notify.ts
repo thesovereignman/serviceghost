@@ -1,7 +1,8 @@
 import { env } from '@/lib/env'
 import type { Lead } from '@/db/schema'
 import { sendEmailViaSES, isSESConfigured } from '@/lib/email/ses'
-import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail } from '@/lib/email/templates'
+import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail, generateScorecardTeaserEmail } from '@/lib/email/templates'
+import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
 
 /**
  * Send an email via SES (preferred) or Resend (fallback).
@@ -163,5 +164,49 @@ export async function sendScorecardReadyEmail(params: {
     `[leads] sent scorecard ready email to ${params.email} (prospect ${params.prospectId})`
   )
 
+  return { success: true }
+}
+
+/**
+ * Transactional teaser of a generated Scorecard 3.0. Only sent to the submitter.
+ * Never throws.
+ */
+export async function sendScorecardTeaserEmail(params: {
+  email: string
+  name: string
+  businessName: string
+  website: string
+  score: number
+  verdict: string
+  findings: string[]
+  teaserUrl: string
+}): Promise<{ success: boolean }> {
+  if (!isSESConfigured() && !env.RESEND_API_KEY) {
+    console.log(`[leads] no email provider configured — skipping teaser for ${params.email}`)
+    return { success: false }
+  }
+
+  const { subject, html } = generateScorecardTeaserEmail({
+    name: params.name,
+    businessName: params.businessName,
+    website: params.website,
+    score: params.score,
+    verdict: params.verdict,
+    findings: params.findings,
+    teaserUrl: params.teaserUrl,
+    bookUrl: BOOK_URL,
+  })
+
+  const success = await sendEmail({
+    to: [params.email],
+    subject,
+    html,
+    replyTo: env.SES_REPLY_TO_EMAIL,
+  })
+
+  if (!success) {
+    console.error(`[leads] failed to send scorecard teaser to ${params.email}`)
+    return { success: false }
+  }
   return { success: true }
 }

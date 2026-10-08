@@ -101,6 +101,21 @@ const Env = z.object({
   // --- Video / voice (optional) -----------------------------------------
   ELEVENLABS_API_KEY: z.string().min(1).optional(),
 
+  // --- Scorecard 3.0 autoflow (OFF by default) --------------------------
+  // Master switch. Anything other than the string "true" leaves the live
+  // assessment form unchanged (lead + emails + GHL + PostHog only).
+  SCORECARD_AUTOFLOW_ENABLED: z.enum(['true', 'false']).optional(),
+  // DataForSEO Basic Auth. Read at job time; missing creds fail the job,
+  // not the form. Never log these values.
+  DATAFORSEO_LOGIN: z.string().min(1).optional(),
+  DATAFORSEO_PASSWORD: z.string().min(1).optional(),
+  // Per-lead spend cap in USD (string so empty env stays unset). Default $1.
+  SCORECARD_COST_CAP_USD: z.string().optional(),
+  // Serve the in-repo fixture at AUTOFLOW_FIXTURE_ID (local next start only).
+  SCORECARD_AUTOFLOW_FIXTURE: z.enum(['true', 'false']).optional(),
+  // Perplexity via DataForSEO. Default off; leave Not checked yet.
+  SCORECARD_PERPLEXITY_ENABLED: z.enum(['true', 'false']).optional(),
+
   // --- Vercel-provided (optional at build time) -------------------------
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 })

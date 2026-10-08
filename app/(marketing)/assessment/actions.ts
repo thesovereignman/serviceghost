@@ -6,6 +6,7 @@ import { leads } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
+import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
 
 const assessmentSchema = z.object({
   website: z
@@ -80,6 +81,14 @@ export async function submitAssessment(
       
       // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
+
+      // Scorecard 3.0 autoflow (no-op unless SCORECARD_AUTOFLOW_ENABLED=true).
+      // Never throws into this catch; failures are logged inside the job.
+      try {
+        enqueueScorecardAutoflow(lead)
+      } catch (autoErr) {
+        console.error('[assessment] scorecard autoflow enqueue failed (non-blocking)', autoErr)
+      }
     }
   } catch (err) {
     console.error('[assessment] insert failed', err)
@@ -158,6 +167,12 @@ export async function submitHeroAssessment(
       
       // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
+
+      try {
+        enqueueScorecardAutoflow(lead)
+      } catch (autoErr) {
+        console.error('[assessment-hero] scorecard autoflow enqueue failed (non-blocking)', autoErr)
+      }
     }
   } catch (err) {
     console.error('[assessment-hero] insert failed', err)

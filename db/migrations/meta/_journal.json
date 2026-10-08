@@ -15,6 +15,13 @@
       "when": 1788417910131,
       "tag": "0001_story_only_leaks",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1788417910132,
+      "tag": "0002_scorecard_v3_autoflow",
+      "breakpoints": true
     }
   ]
 }

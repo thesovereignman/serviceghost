@@ -254,3 +254,93 @@ export function generateLeadNotificationEmail(lead: {
     html,
   }
 }
+
+/**
+ * Teaser of a generated Scorecard 3.0, sent only to the person who submitted the form.
+ * No em dashes. No private full-report URL (that stays on the walkthrough).
+ */
+export function generateScorecardTeaserEmail(params: {
+  name: string
+  businessName: string
+  website: string
+  score: number
+  verdict: string
+  findings: string[]
+  teaserUrl: string
+  bookUrl: string
+}): { subject: string; html: string } {
+  const findings = params.findings
+    .slice(0, 3)
+    .map((f, i) => `<li style="margin:0 0 8px">${i + 1}. ${escapeHtml(f)}</li>`)
+    .join('')
+
+  return {
+    subject: `Your Job Leak Scorecard teaser for ${params.website}`,
+    html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;background:#fafafa">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;padding:40px 20px">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+          <tr>
+            <td style="padding:40px 40px 24px;text-align:center;border-bottom:1px solid #f0f0f0">
+              <h1 style="margin:0;font-size:26px;font-weight:600;color:#111">Your score is ${params.score} / 100</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 40px">
+              <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
+                Hi ${escapeHtml(params.name)},
+              </p>
+              <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
+                We finished a first pass on <strong>${escapeHtml(params.website)}</strong>.
+              </p>
+              <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
+                ${escapeHtml(params.verdict)}
+              </p>
+              ${findings ? `<p style="margin:0 0 8px;font-size:16px;line-height:1.6;color:#333">Fix these first:</p><ol style="margin:0 0 24px;padding-left:20px;font-size:16px;line-height:1.5;color:#333">${findings}</ol>` : ''}
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" style="padding:8px 0 16px">
+                    <a href="${params.teaserUrl}"
+                       style="display:inline-block;padding:16px 32px;background:#111;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600">
+                      See the teaser
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding:8px 0 24px">
+                    <a href="${params.bookUrl}"
+                       style="display:inline-block;padding:14px 28px;background:#fff;color:#111;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;border:1.5px solid #e0e0e0">
+                      Book 15 min
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#666;border-top:1px solid #f0f0f0;padding-top:24px">
+                Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or
+                <a href="sms:+17744467821">text Jason</a>. This email only goes to the address you submitted.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
+              <p style="margin:0;font-size:13px;color:#888;text-align:center">
+                Service Ghost · Job Capture for Home Service Companies
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`,
+  }
+}

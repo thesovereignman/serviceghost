@@ -6,6 +6,12 @@
     },
     "app/api/recover-stuck-jobs/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/scorecard/job/route.ts": {
+      "maxDuration": 300
+    },
+    "app/api/scorecard/drain/route.ts": {
+      "maxDuration": 300
     }
   },
   "redirects": [
@@ -47,6 +53,10 @@
     {
       "path": "/api/signals/run",
       "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/scorecard/drain",
+      "schedule": "*/5 * * * *"
     }
   ]
 }
