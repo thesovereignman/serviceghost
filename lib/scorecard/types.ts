@@ -148,14 +148,15 @@ export interface CompetitorData {
 }
 
 export interface ScorecardScores {
-  // Category scores
-  jobCapture: number // 0-30 (no call/form test)
-  websiteQuality: number // 0-15
-  googleBusinessProfile: number // 0-15
-  reviews: number // 0-12
-  localVisibility: number // 0-13
-  onlineFootprint: number // 0-10
-  marketingSignals: number // 0-5
+  // Category scores (v2-phase1-rebalanced: AI Visibility is now 18 pts)
+  aiVisibility: number // 0-18 (#1 headline check)
+  jobCapture: number // 0-25 (no call/form test)
+  googleBusinessProfile: number // 0-12
+  websiteQuality: number // 0-13
+  reviews: number // 0-10
+  localVisibility: number // 0-11
+  onlineFootprint: number // 0-7 (AI moved to own category)
+  marketingSignals: number // 0-4
   
   // Total
   total: number // 0-100

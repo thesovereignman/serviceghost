@@ -24,44 +24,52 @@ interface CheckResult {
 }
 
 /**
- * Score the Ultimate Scorecard (Phase 1, v2-phase1)
+ * Score the Ultimate Scorecard (Phase 1, v2-phase1-rebalanced)
  * Returns scores out of 100 with deterministic, unit-testable rules.
+ * 
+ * Weight rebalancing (Oct 2026): AI Visibility elevated from 2 to 18 pts
+ * as the #1 headline check per client direction.
  */
 export function scoreUltimate(findings: ScorecardFindings): ScorecardScores {
   const details: ScorecardScores['details'] = {}
   
-  // A. Job Capture (30 pts, minus 8+6=14 for call/form tests → redistribute within category)
+  // H. AI Visibility (18 pts) — #1 HEADLINE CHECK
+  const aiVisibility = scoreAIVisibility(findings)
+  details.aiVisibility = aiVisibility
+  
+  // A. Job Capture (25 pts, minus 8+6=14 for call/form tests → redistribute within category)
   const jobCapture = scoreJobCapture(findings)
   details.jobCapture = jobCapture
   
-  // B. Website Quality & Speed (15 pts)
-  const websiteQuality = scoreWebsiteQuality(findings)
-  details.websiteQuality = websiteQuality
-  
-  // C. Google Business Profile (15 pts)
+  // C. Google Business Profile (12 pts)
   const gbp = scoreGBP(findings)
   details.googleBusinessProfile = gbp
   
-  // D. Reviews & Reputation (12 pts)
+  // B. Website Quality & Speed (13 pts)
+  const websiteQuality = scoreWebsiteQuality(findings)
+  details.websiteQuality = websiteQuality
+  
+  // D. Reviews & Reputation (10 pts)
   const reviews = scoreReviews(findings)
   details.reviews = reviews
   
-  // E. Local Search Visibility (13 pts)
+  // E. Local Search Visibility (11 pts)
   const localVisibility = scoreLocalVisibility(findings)
   details.localVisibility = localVisibility
   
-  // F. Online Footprint (10 pts)
+  // F. Online Footprint (7 pts, AI moved to own category)
   const footprint = scoreFootprint(findings)
   details.onlineFootprint = footprint
   
-  // G. Marketing Signals (5 pts)
+  // G. Marketing Signals (4 pts)
   const marketing = scoreMarketing(findings)
   details.marketingSignals = marketing
   
   const total = 
+    aiVisibility.score +
     jobCapture.score +
-    websiteQuality.score +
     gbp.score +
+    websiteQuality.score +
     reviews.score +
     localVisibility.score +
     footprint.score +
@@ -70,9 +78,10 @@ export function scoreUltimate(findings: ScorecardFindings): ScorecardScores {
   const grade = total >= 85 ? 'Strong' : total >= 70 ? 'Leaking' : total >= 50 ? 'Bleeding' : 'Critical'
   
   return {
+    aiVisibility: aiVisibility.score,
     jobCapture: jobCapture.score,
-    websiteQuality: websiteQuality.score,
     googleBusinessProfile: gbp.score,
+    websiteQuality: websiteQuality.score,
     reviews: reviews.score,
     localVisibility: localVisibility.score,
     onlineFootprint: footprint.score,
@@ -83,23 +92,52 @@ export function scoreUltimate(findings: ScorecardFindings): ScorecardScores {
   }
 }
 
+function scoreAIVisibility(f: ScorecardFindings) {
+  const checks: CheckResult[] = []
+  
+  // AI mentions (18 pts total)
+  // Google AI Overview: 9 pts
+  const googleAIMentions = f.aiVisibility.value.mentions.filter(m => m.source === 'google_ai_overview' && m.mentioned)
+  const googleAIPoints = googleAIMentions.length >= 2 ? 9 : googleAIMentions.length === 1 ? 5 : 0
+  checks.push({
+    name: 'Google AI Overview mentions',
+    points: googleAIPoints,
+    max: 9,
+    status: googleAIMentions.length >= 2 ? 'pass' : googleAIMentions.length === 1 ? 'warn' : 'fail',
+  })
+  
+  // ChatGPT mentions: 9 pts
+  const chatgptMentions = f.aiVisibility.value.mentions.filter(m => (m.source === 'openai' || m.source === 'perplexity') && m.mentioned)
+  const chatgptPoints = chatgptMentions.length >= 2 ? 9 : chatgptMentions.length === 1 ? 5 : 0
+  checks.push({
+    name: 'ChatGPT/Perplexity mentions',
+    points: chatgptPoints,
+    max: 9,
+    status: chatgptMentions.length >= 2 ? 'pass' : chatgptMentions.length === 1 ? 'warn' : 'fail',
+  })
+  
+  const { score, max } = redistribute(checks)
+  
+  return { score: Math.round(score), max, checks }
+}
+
 function scoreJobCapture(f: ScorecardFindings) {
   const checks: CheckResult[] = []
   
-  // Tap-to-call above fold (5 pts)
+  // Tap-to-call above fold (4 pts)
   checks.push({
     name: 'Tap-to-call above the fold',
-    points: f.tapToCall.value === true ? 5 : 0,
-    max: 5,
+    points: f.tapToCall.value === true ? 4 : 0,
+    max: 4,
     status: f.tapToCall.value === true ? 'pass' : 'fail',
   })
   
-  // Booking form (5 pts)
-  const formPoints = f.bookingForm.value === 'form_and_booking' ? 5 : f.bookingForm.value === 'form_only' ? 3 : 0
+  // Booking form (4 pts)
+  const formPoints = f.bookingForm.value === 'form_and_booking' ? 4 : f.bookingForm.value === 'form_only' ? 2 : 0
   checks.push({
     name: 'Quote/booking form',
     points: formPoints,
-    max: 5,
+    max: 4,
     status: f.bookingForm.value === 'form_and_booking' ? 'pass' : f.bookingForm.value === 'form_only' ? 'warn' : 'fail',
   })
   
@@ -120,19 +158,19 @@ function scoreJobCapture(f: ScorecardFindings) {
     status: f.clearOffer.value === 'both' ? 'pass' : f.clearOffer.value === 'one' ? 'warn' : 'fail',
   })
   
-  // Phase 3: Call test (8 pts) - mark n/a
+  // Phase 3: Call test (7 pts) - mark n/a
   checks.push({
     name: 'After-hours call test',
     points: 0,
-    max: 8,
+    max: 7,
     status: 'n/a',
   })
   
-  // Phase 3: Form test (6 pts) - mark n/a
+  // Phase 3: Form test (4 pts) - mark n/a
   checks.push({
     name: 'Speed-to-lead form test',
     points: 0,
-    max: 6,
+    max: 4,
     status: 'n/a',
   })
   
@@ -144,13 +182,13 @@ function scoreJobCapture(f: ScorecardFindings) {
 function scoreWebsiteQuality(f: ScorecardFindings) {
   const checks: CheckResult[] = []
   
-  // Mobile performance (5 pts)
+  // Mobile performance (4 pts)
   const psi = f.mobilePerformance.value
-  const psiPoints = psi === null ? 0 : psi >= 90 ? 5 : psi >= 70 ? 4 : psi >= 50 ? 2 : 0
+  const psiPoints = psi === null ? 0 : psi >= 90 ? 4 : psi >= 70 ? 3 : psi >= 50 ? 2 : 0
   checks.push({
     name: 'Mobile performance score',
     points: psiPoints,
-    max: 5,
+    max: 4,
     status: psi === null ? 'n/a' : psi >= 70 ? 'pass' : psi >= 50 ? 'warn' : 'fail',
   })
   
@@ -182,13 +220,13 @@ function scoreWebsiteQuality(f: ScorecardFindings) {
     status: mobile === null ? 'n/a' : mobile ? 'pass' : 'fail',
   })
   
-  // Tech basics (2 pts)
+  // Tech basics (1 pt)
   const broken = f.techBasics.value.brokenLinks
   checks.push({
     name: 'Tech basics (no broken links)',
-    points: broken === 0 ? 2 : broken <= 2 ? 1 : 0,
-    max: 2,
-    status: broken === 0 ? 'pass' : broken <= 2 ? 'warn' : 'fail',
+    points: broken === 0 ? 1 : 0,
+    max: 1,
+    status: broken === 0 ? 'pass' : 'fail',
   })
   
   const { score, max } = redistribute(checks)
@@ -199,7 +237,7 @@ function scoreWebsiteQuality(f: ScorecardFindings) {
 function scoreGBP(f: ScorecardFindings) {
   const checks: CheckResult[] = []
   
-  // GBP exists (4 pts)
+  // GBP exists + claimed (4 pts)
   const gbp = f.gbpExists.value
   const gbpPoints = gbp === 'claimed' ? 4 : gbp === 'unclaimed' ? 1 : 0
   checks.push({
@@ -236,23 +274,23 @@ function scoreGBP(f: ScorecardFindings) {
     status: photos >= 25 ? 'pass' : photos >= 10 ? 'warn' : 'fail',
   })
   
-  // Posts (2 pts)
+  // Posts (1 pt)
   const posts = f.gbpPosts.value
   checks.push({
     name: 'Posts (last 30 days)',
-    points: posts === 'last_30' ? 2 : posts === 'last_90' ? 1 : 0,
-    max: 2,
-    status: posts === 'last_30' ? 'pass' : posts === 'last_90' ? 'warn' : 'fail',
+    points: posts === 'last_30' ? 1 : 0,
+    max: 1,
+    status: posts === 'last_30' ? 'pass' : 'fail',
   })
   
-  // Details (3 pts)
+  // Details (1 pt)
   const details = f.gbpDetails.value
-  const detailsPoints = [details.description, details.website, details.services].filter(Boolean).length
+  const detailsCount = [details.description, details.website, details.services].filter(Boolean).length
   checks.push({
     name: 'Description, website, services',
-    points: detailsPoints,
-    max: 3,
-    status: detailsPoints === 3 ? 'pass' : detailsPoints >= 1 ? 'warn' : 'fail',
+    points: detailsCount >= 2 ? 1 : 0,
+    max: 1,
+    status: detailsCount === 3 ? 'pass' : detailsCount >= 1 ? 'warn' : 'fail',
   })
   
   const { score, max } = redistribute(checks)
@@ -284,25 +322,25 @@ function scoreReviews(f: ScorecardFindings) {
     status: rating >= 4.7 ? 'pass' : rating >= 4.0 ? 'warn' : 'fail',
   })
   
-  // Review velocity (3 pts)
+  // Review velocity (2 pts)
   const velocity = f.reviewVelocity.value.last90Days
   const velocityMedian = f.reviewVelocity.value.competitorMedian
-  const velocityPoints = velocity >= velocityMedian ? 3 : velocity > 0 ? 1 : 0
+  const velocityPoints = velocity >= velocityMedian ? 2 : velocity > 0 ? 1 : 0
   checks.push({
     name: 'Review velocity (90 days)',
     points: velocityPoints,
-    max: 3,
+    max: 2,
     status: velocity >= velocityMedian ? 'pass' : velocity > 0 ? 'warn' : 'fail',
   })
   
-  // Owner response rate (2 pts)
+  // Owner response rate (1 pt)
   const response = f.ownerResponseRate.value
-  const responsePoints = response >= 0.8 ? 2 : response >= 0.3 ? 1 : 0
+  const responsePoints = response >= 0.8 ? 1 : 0
   checks.push({
     name: 'Owner response rate',
     points: responsePoints,
-    max: 2,
-    status: response >= 0.8 ? 'pass' : response >= 0.3 ? 'warn' : 'fail',
+    max: 1,
+    status: response >= 0.8 ? 'pass' : 'fail',
   })
   
   const { score, max } = redistribute(checks)
@@ -333,23 +371,23 @@ function scoreLocalVisibility(f: ScorecardFindings) {
     status: org.hasTop10 ? 'pass' : org.hasTop20 ? 'warn' : 'fail',
   })
   
-  // NAP consistency (3 pts)
+  // NAP consistency (2 pts)
   const nap = f.napConsistency.value
-  const napPoints = nap.mismatches === 0 ? 3 : nap.mismatches === 1 ? 1 : 0
+  const napPoints = nap.mismatches === 0 ? 2 : nap.mismatches === 1 ? 1 : 0
   checks.push({
     name: 'NAP consistency',
     points: napPoints,
-    max: 3,
+    max: 2,
     status: nap.mismatches === 0 ? 'pass' : nap.mismatches === 1 ? 'warn' : 'fail',
   })
   
-  // Service pages (2 pts)
+  // Service pages (1 pt)
   const pages = f.servicePages.value
   checks.push({
     name: 'Service + city pages',
-    points: pages >= 5 ? 2 : pages >= 1 ? 1 : 0,
-    max: 2,
-    status: pages >= 5 ? 'pass' : pages >= 1 ? 'warn' : 'fail',
+    points: pages >= 5 ? 1 : 0,
+    max: 1,
+    status: pages >= 5 ? 'pass' : 'fail',
   })
   
   const { score, max } = redistribute(checks)
@@ -369,12 +407,12 @@ function scoreFootprint(f: ScorecardFindings) {
     status: cites >= 6 ? 'pass' : cites >= 2 ? 'warn' : 'fail',
   })
   
-  // Social accounts (3 pts)
+  // Social accounts (2 pts)
   const social = f.socialAccounts.value.activeCount
   checks.push({
     name: 'Social accounts',
-    points: social >= 2 ? 3 : social === 1 ? 2 : f.socialAccounts.value.accounts.length > 0 ? 1 : 0,
-    max: 3,
+    points: social >= 2 ? 2 : social === 1 ? 1 : 0,
+    max: 2,
     status: social >= 2 ? 'pass' : social >= 1 ? 'warn' : 'fail',
   })
   
@@ -395,15 +433,6 @@ function scoreFootprint(f: ScorecardFindings) {
     status: da.domains >= da.competitorMedian ? 'pass' : 'fail',
   })
   
-  // AI visibility (2 pts)
-  const ai = f.aiVisibility.value.totalMentions
-  checks.push({
-    name: 'AI search visibility',
-    points: ai >= 2 ? 2 : ai === 1 ? 1 : 0,
-    max: 2,
-    status: ai >= 2 ? 'pass' : ai === 1 ? 'warn' : 'fail',
-  })
-  
   const { score, max } = redistribute(checks)
   
   return { score: Math.round(score), max, checks }
@@ -422,13 +451,13 @@ function scoreMarketing(f: ScorecardFindings) {
     status: (auth.spf && auth.dmarc) ? 'pass' : (auth.spf || auth.dmarc) ? 'warn' : 'fail',
   })
   
-  // Tracking (2 pts)
+  // Tracking (1 pt)
   const tracking = f.tracking.value.length
   checks.push({
     name: 'Tracking (GA4/GTM/pixel)',
-    points: tracking >= 2 ? 2 : tracking === 1 ? 1 : 0,
-    max: 2,
-    status: tracking >= 2 ? 'pass' : tracking === 1 ? 'warn' : 'fail',
+    points: tracking >= 2 ? 1 : 0,
+    max: 1,
+    status: tracking >= 2 ? 'pass' : 'fail',
   })
   
   // Paid ads (1 pt)
