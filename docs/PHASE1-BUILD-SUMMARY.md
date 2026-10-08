@@ -64,11 +64,16 @@
 npx tsx scripts/run-scorecard-from-fixtures.ts
 ```
 
-**Current output for Advanced Prop Tech:**
-- Total: 24/100 (Critical)
-- Primary leak: "Not showing up when people ask ChatGPT or Google AI for shops like yours"
-- Not found in Maps for "access control installation" Atlanta
-- Top 3 competitors: Security One Services (5⭐, 13 reviews), True Protection (5⭐, 1 review), Electrician Atlanta (4.6⭐, 93 reviews)
+**Measured output for Advanced Prop Tech (REAL DATA, Oct 2026):**
+- **Total: 19/100 (Critical)**
+- **AI Visibility: 0/18** (#1 category, 0 mentions in Google AI Overview or ChatGPT)
+- **GBP: 1/12** (exists but UNCLAIMED — is_claimed: false, 0 reviews, no category, 1 Street View photo)
+- **Primary leak:** "Not showing up when people ask ChatGPT or Google AI for shops like yours"
+- **Maps rank:** Not in top 20 for any of 3 money searches (access control, security camera, low voltage)
+- **Directories:** 0 listings (Yelp, BBB, Angi, Nextdoor all checked via site: searches)
+- **Email auth:** SPF present but doesn't cover Microsoft 365 MX → emails likely go to spam
+- **Top 3 competitors:** Security One Services (5⭐ 13 reviews, 100% reply), True Protection (5⭐ 1 review from 2021, 100% reply), Electrician Atlanta (4.6⭐ 93 reviews, 0% reply)
+- **Key insight:** #2 Maps slot held with ONE review — bar is very low
 
 ### 3. Fixtures (`lib/scorecard/fixtures/`)
 
@@ -140,7 +145,7 @@ DATAFORSEO_LOGIN=your_login
 DATAFORSEO_PASSWORD=your_password
 ```
 
-Sign up at https://dataforseo.com → minimum deposit ~$50 (pay-as-you-go).
+DataForSEO credentials + `PAGESPEED_API_KEY` + `APIFY_TOKEN` are set in Vercel production environment variables.
 
 ---
 
