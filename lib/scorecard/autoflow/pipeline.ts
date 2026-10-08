@@ -44,6 +44,8 @@ export interface PipelineInput {
   password?: string
   pulls?: PullCache
   onPullsUpdate?: (pulls: PullCache) => void | Promise<void>
+  sleep?: (ms: number) => Promise<void>
+  reviewsMaxWaitMs?: number
 }
 
 export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPayload> {
@@ -56,6 +58,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     password: input.password,
     pulls: input.pulls,
     onPullsUpdate: input.onPullsUpdate,
+    sleep: input.sleep,
   })
   const degradations: V3Degradation[] = [
     {
@@ -226,9 +229,20 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
       placeId = gbp.placeId || mapsSelf?.item.placeId || null
     }
     if (!placeId) return null
-    const reviewsRaw = await client.post('business_data/google/reviews/live', [
-      { place_id: placeId, depth: 50, sort_by: 'newest' },
-    ])
+    const reviewsRaw = await client.postAndGet(
+      'business_data/google/reviews/task_post',
+      (id) => `business_data/google/reviews/task_get/${id}`,
+      [
+        {
+          place_id: placeId,
+          location_name: loc,
+          language_code: 'en',
+          depth: 50,
+          sort_by: 'newest',
+        },
+      ],
+      { maxWaitMs: input.reviewsMaxWaitMs ?? 90_000, intervalMs: 2_000 }
+    )
     if (!reviewsRaw) return null
     return parseReviewsResponse(reviewsRaw)
   })()
@@ -964,10 +978,10 @@ function applyNaPostfixes(
   gridSkipped: boolean
 ) {
   if (findings.gbpPosts.value === null) setCheckNa(details, 'googleBusinessProfile', 'Posts (last 30 days)')
-  if (findings.reviewCount.value.count === 0) {
+  if (findings.ownerResponseRate.source === 'not-checked' || findings.reviewCount.value.count === 0) {
     setCheckNa(details, 'reviews', 'Owner response rate')
   }
-  if (findings.reviewVelocity.value.competitorMedian === 0) {
+  if (findings.reviewVelocity.source === 'not-checked' || findings.reviewVelocity.value.competitorMedian === 0) {
     setCheckNa(details, 'reviews', 'New reviews (90 days)')
   }
   if (findings.napConsistency.value.mismatches === null) {

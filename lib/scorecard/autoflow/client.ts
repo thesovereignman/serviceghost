@@ -30,7 +30,15 @@ export interface DfsClientOptions {
   /** Test-only timeout overrides (milliseconds). */
   timeouts?: { llm?: number; default?: number }
   okTaskCodes?: number[]
+  sleep?: (ms: number) => Promise<void>
 }
+
+export interface PostOptions {
+  okTaskCodes?: number[]
+  cache?: boolean
+}
+
+const PENDING_TASK_CODES = new Set([20100, 40601, 40602])
 
 export class DataForSeoClient {
   private fetchImpl: typeof fetch
@@ -43,6 +51,7 @@ export class DataForSeoClient {
   private onPullsUpdate?: (pulls: PullCache) => void | Promise<void>
   private timeouts: { llm: number; default: number }
   private okTaskCodes: number[]
+  private sleepFn: (ms: number) => Promise<void>
 
   constructor(opts: DfsClientOptions = {}) {
     this.fetchImpl = opts.fetch ?? fetch
@@ -60,6 +69,7 @@ export class DataForSeoClient {
       default: opts.timeouts?.default ?? DEFAULT_TIMEOUT_MS,
     }
     this.okTaskCodes = opts.okTaskCodes ?? [OK_TASK_CODE]
+    this.sleepFn = opts.sleep ?? sleep
   }
 
   get totalCost(): number {
@@ -82,10 +92,10 @@ export class DataForSeoClient {
   async post(
     endpoint: string,
     tasks: unknown[],
-    postOpts?: { okTaskCodes?: number[] }
+    postOpts?: PostOptions
   ): Promise<unknown | null> {
     const key = pullCacheKey(endpoint, tasks)
-    if (Object.prototype.hasOwnProperty.call(this.pulls, key)) {
+    if (postOpts?.cache !== false && Object.prototype.hasOwnProperty.call(this.pulls, key)) {
       this.log.push({ endpoint, cost: 0, ok: true, note: 'checkpoint reuse' })
       return this.pulls[key]
     }
@@ -125,7 +135,7 @@ export class DataForSeoClient {
 
         if (res.status === 429 || res.status >= 500) {
           lastError = `HTTP ${res.status}`
-          await sleep(1000 * 2 ** attempt)
+          await this.sleepFn(1000 * 2 ** attempt)
           continue
         }
         if (!res.ok) {
@@ -167,20 +177,88 @@ export class DataForSeoClient {
             : json.tasks?.reduce((s, t) => s + (t.cost ?? 0), 0) || estimate
         this.commit(cost, estimate)
         this.log.push({ endpoint, cost, ok: true })
-        this.pulls[key] = json
-        await this.onPullsUpdate?.(this.pulls)
+        if (postOpts?.cache !== false) {
+          this.pulls[key] = json
+          await this.onPullsUpdate?.(this.pulls)
+        }
         return json
       } catch (err) {
         lastError = err instanceof Error ? err.message : 'network error'
         if (isAbortOrTimeout(err) && live) {
           break
         }
-        if (attempt < 2) await sleep(1000 * 2 ** attempt)
+        if (attempt < 2) await this.sleepFn(1000 * 2 ** attempt)
       }
     }
 
     this.release(estimate)
     this.log.push({ endpoint, cost: 0, ok: false, note: lastError ?? 'failed' })
+    return null
+  }
+
+  /**
+   * Standard/Priority queue: task_post then poll task_get. Caches the finished
+   * result under the POST params key so a re-run does not pay twice.
+   */
+  async postAndGet(
+    postEndpoint: string,
+    getPath: (taskId: string) => string,
+    tasks: unknown[],
+    opts: {
+      okPostCodes?: number[]
+      maxWaitMs?: number
+      intervalMs?: number
+    } = {}
+  ): Promise<unknown | null> {
+    const key = pullCacheKey(postEndpoint, tasks)
+    if (Object.prototype.hasOwnProperty.call(this.pulls, key)) {
+      this.log.push({ endpoint: postEndpoint, cost: 0, ok: true, note: 'checkpoint reuse' })
+      return this.pulls[key]
+    }
+
+    const posted = await this.post(postEndpoint, tasks, {
+      cache: false,
+      okTaskCodes: opts.okPostCodes ?? [20100, 20000],
+    })
+    if (!posted) return null
+    const taskId = readTaskId(posted)
+    if (!taskId) {
+      this.log.push({ endpoint: postEndpoint, cost: 0, ok: false, note: 'task_post returned no id' })
+      return null
+    }
+
+    const maxWaitMs = opts.maxWaitMs ?? 90_000
+    const intervalMs = opts.intervalMs ?? 2_000
+    const deadline = Date.now() + maxWaitMs
+    const getEndpoint = getPath(taskId)
+
+    while (Date.now() <= deadline) {
+      const got = await this.get(getEndpoint)
+      const code = readTaskCode(got)
+      if (code === OK_TASK_CODE && got) {
+        this.pulls[key] = got
+        await this.onPullsUpdate?.(this.pulls)
+        return got
+      }
+      if (code != null && !PENDING_TASK_CODES.has(code)) {
+        this.log.push({
+          endpoint: getEndpoint,
+          cost: 0,
+          ok: false,
+          note: `task status_code ${code}`,
+        })
+        return null
+      }
+      if (Date.now() + intervalMs > deadline) break
+      await this.sleepFn(intervalMs)
+    }
+
+    this.log.push({
+      endpoint: getEndpoint,
+      cost: 0,
+      ok: false,
+      note: 'Not checked yet (reviews task did not finish in time)',
+    })
     return null
   }
 
@@ -238,6 +316,17 @@ export class DataForSeoClient {
     if (endpoint.includes('llm_scraper')) return this.timeouts.llm
     return this.timeouts.default
   }
+}
+
+function readTaskId(raw: unknown): string | null {
+  const tasks = (raw as { tasks?: Array<{ id?: string }> })?.tasks
+  const id = tasks?.[0]?.id
+  return typeof id === 'string' && id.length ? id : null
+}
+
+function readTaskCode(raw: unknown): number | null {
+  const code = (raw as { tasks?: Array<{ status_code?: number }> })?.tasks?.[0]?.status_code
+  return typeof code === 'number' ? code : null
 }
 
 function isAbortOrTimeout(err: unknown): boolean {

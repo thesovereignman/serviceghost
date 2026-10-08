@@ -63,7 +63,7 @@ Typical live 3.0 pulls this job will attempt (estimates include depth pages, the
 - Brand SERP + AI Overview ~$0.004
 - ChatGPT scraper x 5 ~$0.020
 - Gemini scraper x 5 ~$0.020
-- Own reviews ~$0.004 (Live path does not exist; Standard task_post/task_get is a later scoring fix)
+- Own reviews via `reviews/task_post` + `task_get` ~$0.00375 (no Live mode; if it cannot finish in time the check is Not checked yet, not a fail)
 - Directory `site:` searches x 4 ~$0.040
 - 5x5 Maps grid (primary keyword) ~$0.050
 - Lighthouse ~$0.005 if no PageSpeed key
