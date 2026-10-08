@@ -102,7 +102,7 @@ export default function AdvancedPropTechUltimateScorecard() {
 
         <section className="block-status" aria-label="Status">
           <span className="sec-label">Status</span>
-          <div className="hero-wrap ring" role="img" aria-label={`Your score ${overallScore} out of ${overallMax}, ${scores.grade}`}>
+          <div className="hero-wrap score-ring" role="img" aria-label={`Your score ${overallScore} out of ${overallMax}, ${scores.grade}`}>
             <svg viewBox="0 0 280 280" width="280" height="280" aria-hidden="true">
               <circle className="track" cx="140" cy="140" r="134" strokeWidth="12" />
               <circle className={`arc ${isClosed ? 'is-closed' : ''}`} cx="140" cy="140" r="134" strokeWidth="12" strokeDasharray={heroArc.dasharray} />
@@ -369,16 +369,16 @@ const CSS = `
 .block-status { display: flex; flex-direction: column; align-items: center; padding-bottom: 36px; border-bottom: var(--hair); margin-bottom: 28px; }
 .sec-label { align-self: flex-start; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
 
-.ring { position: relative; display: grid; place-items: center; }
-.ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ring .track { fill: none; stroke: var(--rule); }
-.ring .arc { fill: none; stroke: var(--madder); transform: rotate(-90deg); transform-origin: 50% 50%; }
-.ring .arc.is-closed { stroke: var(--signal); }
-.ring .core { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
-.ring .num { font-weight: 600; color: var(--ink); line-height: 0.9; letter-spacing: -0.04em; }
-.ring .denom { font-family: var(--mono); color: var(--muted); }
-.ring .eyebrow { font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
-.hero-wrap { width: 190px; height: 190px; margin-bottom: 28px; }
+.score-ring { position: relative; display: grid; place-items: center; background: none; border: none; outline: none; box-shadow: none; overflow: visible; }
+.score-ring svg { display: block; width: 100%; height: 100%; overflow: visible; background: none; border: none; outline: none; box-shadow: none; }
+.score-ring .track { fill: none; stroke: var(--rule); }
+.score-ring .arc { fill: none; stroke: var(--madder); transform: rotate(-90deg); transform-origin: 50% 50%; }
+.score-ring .arc.is-closed { stroke: var(--signal); }
+.score-ring .core { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.score-ring .num { font-weight: 600; color: var(--ink); line-height: 0.9; letter-spacing: -0.04em; }
+.score-ring .denom { font-family: var(--mono); color: var(--muted); }
+.score-ring .eyebrow { font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+.hero-wrap { width: 190px; height: 190px; margin-bottom: 28px; background: none; border: none; outline: none; box-shadow: none; overflow: visible; }
 .hero-wrap .num { font-size: 72px; }
 .hero-wrap .denom { font-size: 15px; margin-top: 4px; }
 .hero-wrap .eyebrow { font-size: 11px; margin-top: 10px; }
