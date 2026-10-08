@@ -58,3 +58,6 @@ research/content/reel-outlier-research/runs/
 
 # Firecrawl local scrape cache
 .firecrawl/
+
+# Playwright MCP session snapshots
+.playwright-mcp/
