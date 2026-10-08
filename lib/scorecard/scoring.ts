@@ -431,9 +431,9 @@ function scoreLocalVisibility(f: ScorecardFindings) {
   const pages = f.servicePages.value
   checks.push({
     name: 'Service + city pages',
-    points: pages >= 5 ? 1 : 0,
+    points: pages === null ? 0 : pages >= 5 ? 1 : 0,
     max: 1,
-    status: pages >= 5 ? 'pass' : 'fail',
+    status: pages === null ? 'n/a' : pages >= 5 ? 'pass' : 'fail',
   })
   
   const { score, measuredMax, totalMax } = calculateRawScore(checks)
@@ -459,20 +459,21 @@ function scoreFootprint(f: ScorecardFindings) {
   })
   
   // Social accounts (2 pts)
-  const social = f.socialAccounts.value.activeCount
+  const social = f.socialAccounts.value?.activeCount ?? null
   checks.push({
     name: 'Social accounts',
-    points: social >= 2 ? 2 : social === 1 ? 1 : 0,
+    points: social === null ? 0 : social >= 2 ? 2 : social === 1 ? 1 : 0,
     max: 2,
-    status: social >= 2 ? 'pass' : social >= 1 ? 'warn' : 'fail',
+    status: social === null ? 'n/a' : social >= 2 ? 'pass' : social >= 1 ? 'warn' : 'fail',
   })
   
   // Schema markup (1 pt)
+  const schema = f.schemaMarkup.value
   checks.push({
     name: 'Schema markup',
-    points: f.schemaMarkup.value ? 1 : 0,
+    points: schema === null ? 0 : schema ? 1 : 0,
     max: 1,
-    status: f.schemaMarkup.value ? 'pass' : 'fail',
+    status: schema === null ? 'n/a' : schema ? 'pass' : 'fail',
   })
   
   // Domain authority (1 pt) - only compare if median is known

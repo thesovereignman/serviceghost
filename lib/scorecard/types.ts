@@ -13,24 +13,24 @@ export interface UltimateScorecardInput {
 
 export interface ScorecardFindings {
   // A. Job Capture (30 pts)
-  tapToCall: Finding<boolean> // 5 pts: tel: link above fold on mobile
-  bookingForm: Finding<'form_and_booking' | 'form_only' | 'none'> // 5 pts
-  chatWidget: Finding<boolean> // 3 pts
-  clearOffer: Finding<'both' | 'one' | 'none'> // 3 pts: H1 + CTA
+  tapToCall: Finding<boolean | null> // 5 pts: tel: link above fold on mobile
+  bookingForm: Finding<'form_and_booking' | 'form_only' | 'buried' | 'none' | null> // 5 pts
+  chatWidget: Finding<boolean | null> // 3 pts
+  clearOffer: Finding<'both' | 'one' | 'weak' | 'none' | null> // 3 pts: H1 + CTA
   
   // B. Website Quality & Speed (15 pts)
   mobilePerformance: Finding<number | null> // 5 pts: PSI mobile score
   coreWebVitals: Finding<WebVitalsResult | null> // 4 pts
   sslValid: Finding<boolean | null> // 2 pts
   mobileFriendly: Finding<boolean | null> // 2 pts
-  techBasics: Finding<{ cms: string | null; brokenLinks: number }> // 2 pts
+  techBasics: Finding<{ cms: string | null; brokenLinks: number | null }> // 2 pts
   
   // C. Google Business Profile (15 pts)
   gbpExists: Finding<'claimed' | 'unclaimed' | 'none'> // 4 pts
   gbpCategories: Finding<{ primary: string | null; secondary: string[] }> // 2 pts
   gbpHours: Finding<boolean> // 2 pts
   gbpPhotos: Finding<number> // 2 pts
-  gbpPosts: Finding<'last_30' | 'last_90' | 'none'> // 2 pts
+  gbpPosts: Finding<'last_30' | 'last_90' | 'none' | null> // 2 pts
   gbpDetails: Finding<{ description: boolean; website: boolean; services: boolean }> // 3 pts
   
   // D. Reviews & Reputation (12 pts)
@@ -43,19 +43,19 @@ export interface ScorecardFindings {
   mapPackRank: Finding<MapPackResult> // 5 pts
   organicRank: Finding<OrganicRankResult> // 3 pts
   napConsistency: Finding<NAPResult> // 3 pts
-  servicePages: Finding<number> // 2 pts
+  servicePages: Finding<number | null> // 2 pts
   
   // F. Online Footprint (10 pts)
   citations: Finding<CitationsResult> // 3 pts
-  socialAccounts: Finding<SocialAccountsResult> // 3 pts
-  schemaMarkup: Finding<boolean> // 1 pt
+  socialAccounts: Finding<SocialAccountsResult | null> // 3 pts
+  schemaMarkup: Finding<boolean | null> // 1 pt
   domainAuthority: Finding<{ domains: number; competitorMedian: number | null }> // 1 pt
   aiVisibility: Finding<AIVisibilityResult> // 2 pts
   
   // G. Marketing Signals (5 pts)
   emailAuth: Finding<EmailAuthResult> // 2 pts
-  tracking: Finding<string[]> // 2 pts
-  paidAds: Finding<boolean> // 1 pt
+  tracking: Finding<string[] | null> // 2 pts
+  paidAds: Finding<boolean | null> // 1 pt
   
   // Competitor data
   competitors: CompetitorData[]
