@@ -3,6 +3,8 @@ import { and, eq, inArray, isNull, lt, or } from 'drizzle-orm'
 import { db } from '@/db'
 import { leads, scorecardV3Reports } from '@/db/schema'
 import { env } from '@/lib/env'
+import { buildTeaserEmailSentProperties, normalizeEmail } from '@/lib/analytics/events'
+import { trackServer } from '@/lib/analytics/posthog-server'
 import { sendScorecardTeaserEmail } from '@/lib/leads/notify'
 import { addTags, isGhlSyncEnabled, upsertContact } from '@/lib/ghl/client'
 import { BOOK_URL } from './constants'
@@ -179,7 +181,7 @@ async function deliverTeaser(
 ): Promise<void> {
   const appUrl = env.NEXT_PUBLIC_APP_URL || 'https://serviceghost.ai'
   try {
-    await sendScorecardTeaserEmail({
+    const sent = await sendScorecardTeaserEmail({
       email: lead.email,
       name: lead.name,
       businessName: payload.businessName,
@@ -188,11 +190,32 @@ async function deliverTeaser(
       verdict: payload.verdict,
       findings: payload.findings.slice(0, 3).map((f) => f.title),
       teaserUrl: `${appUrl.replace(/\/$/, '')}${teaserPath}`,
+      leadId: lead.id,
     })
-    await db
-      .update(scorecardV3Reports)
-      .set({ teaserEmailSentAt: new Date(), updatedAt: new Date() })
-      .where(eq(scorecardV3Reports.leadId, lead.id))
+    if (sent.success) {
+      await db
+        .update(scorecardV3Reports)
+        .set({ teaserEmailSentAt: new Date(), updatedAt: new Date() })
+        .where(eq(scorecardV3Reports.leadId, lead.id))
+      try {
+        await trackServer(
+          normalizeEmail(lead.email),
+          'teaser_email_sent',
+          buildTeaserEmailSentProperties({
+            leadId: lead.id,
+            domain: payload.websiteLabel,
+            trade: payload.trade,
+            score: payload.result.scores.total,
+            reportCostUsd: payload.costUsd,
+          })
+        )
+      } catch (phErr) {
+        console.error('[scorecard-autoflow] teaser_email_sent failed (non-blocking)', {
+          leadId: lead.id,
+          error: phErr instanceof Error ? phErr.message : 'unknown',
+        })
+      }
+    }
   } catch (err) {
     console.error('[scorecard-autoflow] teaser email failed (non-blocking)', {
       leadId: lead.id,

@@ -1,8 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import Link from 'next/link'
-import { captureEvent } from '@/lib/analytics/posthog'
+import { TrackedLink } from '@/components/analytics/TrackedLink'
 
 type BillingMode = 'monthly' | 'quarterly'
 
@@ -153,14 +152,10 @@ export function PricingPlans() {
                     {note}
                   </p>
                   <p style={{ fontSize: 13, color: tier.dark ? '#9c978a' : 'var(--sg-muted)', lineHeight: 1.5, marginBottom: 24 }}>{tier.desc}</p>
-                  <Link
+                  <TrackedLink
                     href={tier.ctaHref}
-                    onClick={() =>
-                      captureEvent('pricing_cta_click', {
-                        tier: tier.name,
-                        billing: billingMode,
-                      })
-                    }
+                    ctaId={`pricing_legacy_${tier.name.toLowerCase()}`}
+                    ctaText={tier.cta}
                     style={{
                       display: 'block',
                       textAlign: 'center',
@@ -177,7 +172,7 @@ export function PricingPlans() {
                     }}
                   >
                     {tier.cta} →
-                  </Link>
+                  </TrackedLink>
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
                     {tier.features.map((feature) => (
                       <li key={feature} style={{ fontSize: 13, color: tier.dark ? '#c5c1b5' : 'var(--sg-ink-2)', display: 'flex', gap: 8, alignItems: 'flex-start' }}>

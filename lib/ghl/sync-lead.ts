@@ -1,3 +1,4 @@
+import { firstTouchUtmProps, type FirstTouchAttribution } from '@/lib/analytics/first-touch'
 import { addTags, isGhlSyncEnabled, upsertContact } from '@/lib/ghl/client'
 
 export type SyncableLead = {
@@ -11,12 +12,24 @@ export type SyncableLead = {
   source: string
 }
 
+function ghlAttributionFields(firstTouch?: FirstTouchAttribution | null) {
+  const utm = firstTouchUtmProps(firstTouch)
+  if (!Object.keys(utm).length) return []
+  const fields: Array<{ key: string; fieldValue: string }> = [
+    { key: 'first_touch', fieldValue: JSON.stringify(utm) },
+  ]
+  if (utm.utm_source) fields.push({ key: 'utm_source', fieldValue: utm.utm_source })
+  if (utm.utm_campaign) fields.push({ key: 'utm_campaign', fieldValue: utm.utm_campaign })
+  return fields
+}
+
 /**
  * Upsert a marketing lead (assessment/contact form) into the SG **sales** GHL location.
  * No-ops when sync disabled. Never throws to the caller — logs and returns error status.
  */
 export async function syncMarketingLeadToGhl(
-  lead: SyncableLead
+  lead: SyncableLead,
+  firstTouch?: FirstTouchAttribution | null
 ): Promise<{ synced: boolean; contactId?: string; reason?: string }> {
   if (!isGhlSyncEnabled()) {
     return { synced: false, reason: 'sync_disabled' }
@@ -34,6 +47,7 @@ export async function syncMarketingLeadToGhl(
         { key: 'hub_lead_id', fieldValue: lead.id },
         { key: 'source', fieldValue: lead.source },
         ...(lead.businessType ? [{ key: 'business_type', fieldValue: lead.businessType }] : []),
+        ...ghlAttributionFields(firstTouch),
       ],
     })
 

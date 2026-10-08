@@ -1,3 +1,5 @@
+import { EVENT } from '@/lib/analytics/events'
+import { injectPosthogSnippet, scorecardSnippetOptions } from '@/lib/analytics/html-snippet'
 import {
   BOOK_URL,
   BOOKING_IFRAME_SRC,
@@ -36,7 +38,7 @@ export function renderTeaserHtml(report: V3ReportPayload): string {
   const teaser = buildTeaser(report, '')
   const brand = report.brandColor.startsWith('#') ? report.brandColor : `#${report.brandColor}`
   const locked = ['AI answers in full', 'Maps 5x5 grid', 'Google profile line by line', 'Directory table', 'Speed report']
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -54,7 +56,7 @@ export function renderTeaserHtml(report: V3ReportPayload): string {
 <body class="va">
 <header class="topbar" id="topbar">
   <div class="tb-l"><span class="tb-name">${esc(report.businessName)}</span></div>
-  <div class="tb-r"><span class="byline">${esc(PREPARED_BY)}</span><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener">${esc(CTA_LABEL)}</a></div>
+  <div class="tb-r"><span class="byline">${esc(PREPARED_BY)}</span><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener" data-cta-id="teaser_nav_book" data-attr="teaser_nav_book">${esc(CTA_LABEL)}</a></div>
 </header>
 <main style="max-width:880px;margin:24px auto;padding:0 16px 80px">
   <section class="cover" id="overview">
@@ -84,7 +86,7 @@ export function renderTeaserHtml(report: V3ReportPayload): string {
       <div class="lockcard">
         <h2>The rest of the report is on the walkthrough</h2>
         <p>${locked.map(esc).join(', ')}, and the full receipts.</p>
-        <p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></p>
+        <p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer" data-cta-id="teaser_lock_book" data-attr="teaser_lock_book">${esc(CTA_BUTTON)}</a></p>
         <p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p>
       </div>
     </div>
@@ -94,6 +96,17 @@ export function renderTeaserHtml(report: V3ReportPayload): string {
 </main>
 </body>
 </html>`
+  return injectPosthogSnippet(
+    html,
+    scorecardSnippetOptions({
+      leadId: report.leadId,
+      event: EVENT.teaser_viewed,
+      properties: {
+        lead_id: report.leadId,
+        score: report.result.scores.total,
+      },
+    })
+  )
 }
 
 function lockedSectionsPlaceholder(): string {
@@ -102,7 +115,7 @@ function lockedSectionsPlaceholder(): string {
 }
 
 function bookBlock(): string {
-  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><span>JU</span></div><div><h2>${esc(CTA_LABEL)}</h2><p>Jason Ultraman, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><div class="cal-h mono">Service Ghost calendar · 15 min walkthrough</div><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
+  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><span>JU</span></div><div><h2>${esc(CTA_LABEL)}</h2><p>Jason Ultraman, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer" data-cta-id="teaser_book" data-attr="teaser_book">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><div class="cal-h mono">Service Ghost calendar · 15 min walkthrough</div><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
 }
 
 /** Used by tests: the full 3.0 HTML is generated, then the teaser is a subset. */

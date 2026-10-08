@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
+import { TrackedLink } from '@/components/analytics/TrackedLink'
 import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
@@ -555,12 +556,24 @@ export default function HomePage() {
               scrollMarginTop: 84,
             }}
           >
-            <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '16px 26px' }}>
+            <TrackedLink
+              href="/book"
+              ctaId="home_book"
+              ctaText="Book Launch Call"
+              className="sg-btn sg-btn-primary"
+              style={{ padding: '16px 26px' }}
+            >
               Book Launch Call
-            </Link>
-            <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
+            </TrackedLink>
+            <TrackedLink
+              href="#scan"
+              ctaId="home_scorecard"
+              ctaText="Get Job Leak Scorecard"
+              className="sg-btn sg-btn-ghost"
+              style={{ padding: '16px 26px' }}
+            >
               Get Job Leak Scorecard
-            </a>
+            </TrackedLink>
           </div>
           {SUPPORT_PHONE_HREF && (
             <p style={{ margin: '18px 0 0', fontSize: 14, color: 'var(--sg-muted)', textAlign: 'center' }}>

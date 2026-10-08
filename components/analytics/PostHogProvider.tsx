@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
+import { captureFirstTouchInBrowser } from '@/lib/analytics/first-touch'
 import {
   initPostHog,
   isPostHogReady,
@@ -14,6 +15,7 @@ import {
  */
 function useDeferredPostHogInit() {
   useEffect(() => {
+    captureFirstTouchInBrowser()
     if (!POSTHOG_KEY) return
 
     let done = false

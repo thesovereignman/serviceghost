@@ -3,7 +3,8 @@
 import { useActionState, useEffect, useRef } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
-import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
+import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
+import { identifyEmail, registerLeadSuperProperties, track } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
 
@@ -19,13 +20,13 @@ export function AssessmentForm({
   useEffect(() => {
     if (state?.status !== 'success' || state.email === 'ok') return
     identifyEmail(state.email, { website: state.website })
-    captureEvent('assessment_submitted', { surface, website: state.website })
-  }, [state, surface])
+    if (state.leadId) registerLeadSuperProperties(state.leadId)
+  }, [state])
 
   function onStarted() {
     if (started.current) return
     started.current = true
-    captureEvent('assessment_started', { surface })
+    track('assessment_started', { surface })
   }
 
   if (state?.status === 'success') {
@@ -117,6 +118,8 @@ export function AssessmentForm({
       </div>
       <form action={action} noValidate>
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden style={{ display: 'none' }} />
+        <input type="hidden" name="surface" value={surface} />
+        <PhIdentityFields />
         <Field
           label="Website"
           name="website"

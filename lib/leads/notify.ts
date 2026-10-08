@@ -93,6 +93,7 @@ export async function sendScorecardConfirmation(params: {
   email: string
   name: string
   website: string
+  leadId?: string
 }): Promise<void> {
   if (!isSESConfigured() && !env.RESEND_API_KEY) {
     console.log(
@@ -104,6 +105,7 @@ export async function sendScorecardConfirmation(params: {
   const { subject, html } = generateScorecardConfirmationEmail({
     name: params.name,
     website: params.website,
+    leadId: params.leadId,
   })
   
   const success = await sendEmail({
@@ -180,6 +182,7 @@ export async function sendScorecardTeaserEmail(params: {
   verdict: string
   findings: string[]
   teaserUrl: string
+  leadId?: string
 }): Promise<{ success: boolean }> {
   if (!isSESConfigured() && !env.RESEND_API_KEY) {
     console.log(`[leads] no email provider configured — skipping teaser for ${params.email}`)
@@ -195,6 +198,7 @@ export async function sendScorecardTeaserEmail(params: {
     findings: params.findings,
     teaserUrl: params.teaserUrl,
     bookUrl: BOOK_URL,
+    leadId: params.leadId,
   })
 
   const success = await sendEmail({

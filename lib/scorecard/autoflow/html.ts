@@ -1,3 +1,5 @@
+import { EVENT } from '@/lib/analytics/events'
+import { injectPosthogSnippet, scorecardSnippetOptions } from '@/lib/analytics/html-snippet'
 import type { ScorecardScores } from '../types'
 import {
   BOOK_URL,
@@ -27,7 +29,7 @@ export function renderV3Html(report: V3ReportPayload): string {
   const overallBand = band(m.earned, m.max)
   const ring = ringDash(scores.total)
 
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -43,7 +45,7 @@ export function renderV3Html(report: V3ReportPayload): string {
 <body class="va">
 <header class="topbar" id="topbar">
   <div class="tb-l">${logoImg(report)}<span class="tb-name">${esc(report.businessName)}</span></div>
-  <div class="tb-r"><span class="byline">${esc(PREPARED_BY)}</span><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener">${esc(CTA_LABEL)}</a></div>
+  <div class="tb-r"><span class="byline">${esc(PREPARED_BY)}</span><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener" data-cta-id="report_nav_book" data-attr="report_nav_book">${esc(CTA_LABEL)}</a></div>
 </header>
 <nav class="chipbar" aria-label="Sections">
   <a href="#overview" class="chip">${m.earned}/${m.max}</a>
@@ -56,7 +58,7 @@ export function renderV3Html(report: V3ReportPayload): string {
   <a href="#fix" class="nv"><span>Fix these first</span><span class="mono small">${report.findings.length}</span></a>
   ${pills.map((p) => `<a href="#${p.id}" class="nv"><span>${esc(p.label)}</span><span class="pill pill-${p.band}">${p.earned}/${p.max}</span></a>`).join('')}
   <a href="#plan" class="nv"><span>What we'd fix first</span></a>
-  <a href="${BOOK_URL}" class="nv cta-nv" target="_blank" rel="noopener noreferrer">Book 15 min with Jason</a>
+  <a href="${BOOK_URL}" class="nv cta-nv" target="_blank" rel="noopener noreferrer" data-cta-id="report_sidebar_book" data-attr="report_sidebar_book">Book 15 min with Jason</a>
 </nav>
 </aside>
 <main>
@@ -91,6 +93,17 @@ ${appendix(report, m)}
 </script>
 </body>
 </html>`
+  return injectPosthogSnippet(
+    html,
+    scorecardSnippetOptions({
+      leadId: report.leadId,
+      event: EVENT.report_viewed,
+      properties: {
+        lead_id: report.leadId,
+        paid: false,
+      },
+    })
+  )
 }
 
 function overview(r: V3ReportPayload, m: { earned: number; max: number }, bandName: string): string {
@@ -398,7 +411,7 @@ function planSection(r: V3ReportPayload): string {
 }
 
 function bookSection(): string {
-  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><span>JU</span></div><div><h2>${esc(CTA_LABEL)}</h2><p>Jason Ultraman, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><div class="cal-h mono">Service Ghost calendar · 15 min walkthrough</div><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
+  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><span>JU</span></div><div><h2>${esc(CTA_LABEL)}</h2><p>Jason Ultraman, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer" data-cta-id="report_book" data-attr="report_book">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><div class="cal-h mono">Service Ghost calendar · 15 min walkthrough</div><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
 }
 
 function appendix(r: V3ReportPayload, m: { earned: number; max: number }): string {

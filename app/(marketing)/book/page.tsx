@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BookingCompleteListener } from '@/components/analytics/BookingCompleteListener'
 import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { LAUNCH_CALL_URL, launchCallEmbedUrl } from '@/lib/marketing/urls'
@@ -15,6 +16,7 @@ const EMBED = launchCallEmbedUrl(LAUNCH_CALL_URL)
 export default function BookPage() {
   return (
     <div className="sg-rail">
+      <BookingCompleteListener />
       <NavLanding />
       <section className="sg-pad" style={{ paddingTop: 72, paddingBottom: 96, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div style={{ maxWidth: 720 }}>

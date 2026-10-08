@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { eq } from 'drizzle-orm'
+import { EVENT } from '@/lib/analytics/events'
+import { injectPosthogSnippet, scorecardSnippetOptions } from '@/lib/analytics/html-snippet'
 import { AUTOFLOW_FIXTURE_ID, PROCEED_ACCESS_ID } from '@/lib/scorecard/autoflow/constants'
 import { isScorecardAutoflowFixture } from '@/lib/scorecard/autoflow/enabled'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
@@ -40,7 +42,15 @@ export async function GET(
       .where(eq(scorecardV3Reports.id, prospectId))
       .limit(1)
     if (row?.html && row.status === 'ready') {
-      return new Response(row.html, { status: 200, headers: NOINDEX })
+      const html = injectPosthogSnippet(
+        row.html,
+        scorecardSnippetOptions({
+          leadId: prospectId,
+          event: EVENT.report_viewed,
+          properties: { lead_id: prospectId, paid: false },
+        })
+      )
+      return new Response(html, { status: 200, headers: NOINDEX })
     }
   } catch (err) {
     console.error('[scorecard-v3] lookup failed', {

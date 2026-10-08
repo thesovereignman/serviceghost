@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TrackedLink } from '@/components/analytics/TrackedLink'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
@@ -117,8 +118,10 @@ export default function PricingPage() {
               </div>
             ))}
           </div>
-          <Link
+          <TrackedLink
             href="/assessment"
+            ctaId="pricing_scorecard"
+            ctaText="Start here"
             style={{
               border: '1.5px solid var(--sg-ink)',
               fontFamily: 'var(--sg-font-mono)',
@@ -131,7 +134,7 @@ export default function PricingPage() {
             }}
           >
             Start here
-          </Link>
+          </TrackedLink>
         </div>
 
         <div className="sg-pricing-card sg-pricing-card-ink">
@@ -175,13 +178,15 @@ export default function PricingPage() {
               </div>
             ))}
           </div>
-          <Link
+          <TrackedLink
             href={BOOK}
+            ctaId="pricing_job_capture"
+            ctaText="Book Job Capture"
             className="sg-btn sg-btn-primary"
             style={{ padding: 14, textAlign: 'center', fontSize: 12, letterSpacing: '0.08em' }}
           >
             Book Job Capture
-          </Link>
+          </TrackedLink>
         </div>
 
         <div className="sg-pricing-card">
@@ -227,8 +232,10 @@ export default function PricingPage() {
               </div>
             ))}
           </div>
-          <Link
+          <TrackedLink
             href={BOOK}
+            ctaId="pricing_website_launch"
+            ctaText="Book Website Launch"
             style={{
               border: '1.5px solid var(--sg-ink)',
               fontFamily: 'var(--sg-font-mono)',
@@ -241,7 +248,7 @@ export default function PricingPage() {
             }}
           >
             Book Website Launch
-          </Link>
+          </TrackedLink>
         </div>
 
         <div className="sg-pricing-card">
@@ -288,8 +295,10 @@ export default function PricingPage() {
               </div>
             ))}
           </div>
-          <Link
+          <TrackedLink
             href={BOOK}
+            ctaId="pricing_ghost_agent"
+            ctaText="Add Ghost Agent"
             style={{
               border: '1.5px solid var(--sg-ink)',
               fontFamily: 'var(--sg-font-mono)',
@@ -302,7 +311,7 @@ export default function PricingPage() {
             }}
           >
             Add Ghost Agent
-          </Link>
+          </TrackedLink>
         </div>
       </section>
 
@@ -402,9 +411,15 @@ export default function PricingPage() {
             a Launch Call if you want it fixed.
           </div>
         </div>
-        <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '18px 28px', whiteSpace: 'nowrap' }}>
+        <TrackedLink
+          href="/assessment"
+          ctaId="pricing_get_scorecard"
+          ctaText="Get Scorecard"
+          className="sg-btn sg-btn-ghost"
+          style={{ padding: '18px 28px', whiteSpace: 'nowrap' }}
+        >
           Get Scorecard
-        </Link>
+        </TrackedLink>
       </section>
 
       <FaqSection items={PRICING_FAQS} heading="Pricing questions" />

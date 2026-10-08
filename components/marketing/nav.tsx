@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TrackedLink } from '@/components/analytics/TrackedLink'
 import { GhostMark } from './ghost-mark'
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 
@@ -25,9 +26,14 @@ export function NavLanding() {
             </span>
           </a>
         )}
-        <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">
+        <TrackedLink
+          href="/book"
+          ctaId="nav_book"
+          ctaText="Book Launch Call"
+          className="sg-btn sg-btn-primary sg-btn-nav"
+        >
           Book Launch Call
-        </Link>
+        </TrackedLink>
       </div>
     </header>
   )

@@ -1,6 +1,6 @@
 'use client'
 
-import { captureEvent } from '@/lib/analytics/posthog'
+import { track } from '@/lib/analytics/posthog'
 
 /** Stripe Payment Link CTA — fires before navigation. */
 export function CheckoutStripeButton({
@@ -15,10 +15,14 @@ export function CheckoutStripeButton({
       className="sg-btn sg-btn-primary"
       href={href}
       style={{ width: '100%', padding: 16, textAlign: 'center' }}
+      data-cta-id="checkout_job_capture_deposit"
+      data-attr="checkout_job_capture_deposit"
       onClick={() =>
-        captureEvent('checkout_cta_click', {
-          offer: 'job-capture-launch',
-          amount_cents: 249850,
+        track('cta_clicked', {
+          cta_id: 'checkout_job_capture_deposit',
+          cta_text: label,
+          page: '/checkout',
+          destination: href,
         })
       }
     >

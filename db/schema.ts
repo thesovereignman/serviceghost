@@ -176,6 +176,8 @@ export const leads = pgTable('leads', {
   source: text('source').notNull().default('redesign'),
   // new → contacted → won | lost
   status: text('status').notNull().default('new'),
+  // First-touch UTMs / click ids. Staged migration 0003 — do not apply until Jason says yes.
+  attribution: jsonb('attribution'),
 })
 
 // Scorecard 3.0 autoflow reports (one per assessment lead). Staged migration

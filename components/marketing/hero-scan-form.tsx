@@ -3,7 +3,8 @@
 import { useActionState, useEffect, useRef, useState, type FormEvent } from 'react'
 import { submitHeroAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
-import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
+import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
+import { identifyEmail, registerLeadSuperProperties, track } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
 
@@ -18,13 +19,13 @@ export function HeroScanForm() {
   useEffect(() => {
     if (state?.status !== 'success' || state.email === 'ok') return
     identifyEmail(state.email, { website: state.website })
-    captureEvent('assessment_submitted', { surface: 'hero', website: state.website })
+    if (state.leadId) registerLeadSuperProperties(state.leadId)
   }, [state])
 
   function onStarted() {
     if (started.current) return
     started.current = true
-    captureEvent('assessment_started', { surface: 'hero' })
+    track('assessment_started', { surface: 'hero' })
   }
 
   if (state?.status === 'success') {
@@ -82,6 +83,8 @@ export function HeroScanForm() {
         style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}
       >
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" style={{ display: 'none' }} />
+        <input type="hidden" name="surface" value="hero" />
+        <PhIdentityFields />
         {step === 'url' ? (
           <label style={{ flex: '1 1 260px', minWidth: 0, display: 'block' }}>
             <span className="sg-label">Your business website</span>
