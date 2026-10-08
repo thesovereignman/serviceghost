@@ -1,0 +1,383 @@
+{
+  "domain": "advancedproptech.com",
+  "recorded_at": "2026-10-08T08:45:26Z",
+  "resolver": "https://dns.google/resolve",
+  "method": "DNS-over-HTTPS GET per query; raw JSON responses keyed by '<name> <type>'. SPF includes followed by hand: secureserver.net -> spf-0.secureserver.net -> spf.protection.outlook.com.",
+  "queries": {
+    "advancedproptech.com TXT": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "advancedproptech.com.",
+          "type": 16
+        }
+      ],
+      "Answer": [
+        {
+          "name": "advancedproptech.com.",
+          "type": 16,
+          "TTL": 1800,
+          "data": "sq7q1lnq2n284io790vsjpfvv5."
+        },
+        {
+          "name": "advancedproptech.com.",
+          "type": 16,
+          "TTL": 1800,
+          "data": "NETORGFT11178183.onmicrosoft.com"
+        },
+        {
+          "name": "advancedproptech.com.",
+          "type": 16,
+          "TTL": 1800,
+          "data": "v=spf1 include:secureserver.net -all"
+        }
+      ],
+      "Comment": "Response from 97.74.104.25."
+    },
+    "_dmarc.advancedproptech.com TXT": {
+      "Status": 3,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "_dmarc.advancedproptech.com.",
+          "type": 16
+        }
+      ],
+      "Authority": [
+        {
+          "name": "advancedproptech.com.",
+          "type": 6,
+          "TTL": 600,
+          "data": "ns49.domaincontrol.com. dns.jomax.net. 2026092100 28800 7200 604800 600"
+        }
+      ],
+      "Comment": "Response from 173.201.72.25."
+    },
+    "advancedproptech.com MX": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "advancedproptech.com.",
+          "type": 15
+        }
+      ],
+      "Answer": [
+        {
+          "name": "advancedproptech.com.",
+          "type": 15,
+          "TTL": 3600,
+          "data": "0 advancedproptech-com.mail.protection.outlook.com."
+        }
+      ],
+      "Comment": "Response from 97.74.104.25."
+    },
+    "secureserver.net TXT": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "secureserver.net.",
+          "type": 16
+        }
+      ],
+      "Answer": [
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "jiseoiko52fbnic03ag13jpprn"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "m84ksj2v852ccq8gl30dphdjth"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "fng0c8fmqejpe7misd5vcmpnrk"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "kgrdkng8fvjs39s36m3f3q7b2t"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "o8r220jcr45c56c502r7rsu81q"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "dp931u34dui3rnvmdnm68939ad"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "1meqq01r0legtd1ig0lu4sgmmt"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "8go7u42imsl4lm2muc1fabu8pk"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "5c6km5ku6l7d5qj5jhqqnaikp5"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "pg19lgb85eoe7583op0slcc13l"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "google-site-verification=DtWHFdJMCINP0RBgPprxsCo6ZMeIy_xHi0XO8FcKmVI"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "google-site-verification=j69AKsEjg61mFSXTyJPzvpL1eYRp60akMqRxa4XAuLM"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "o1dr1dj6fdb2tdi7f8hcisd183"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "MS=ms16109570"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "sbt0ha9mdvt8ljgvkk0e1bo7p0"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "b8m5lgpqhvrdsc0h66cvfsagmh"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "3jp6hjb0d7an7xfy7krhu7ldaisua3ph"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "fmijumheacvamsebadgeef168p"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "gf1bnvgsl5bmekl6e1mke3c46c"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "9qe1e9u9khnu248nnaimmq3qpv"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "google-site-verification=GsYntSQyy_tSrRvMasP01vF3DBuaZMp1FHSkxva6E-I"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "lo8s8bafp3oosfyuqo7eisyidudmxz8w"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "h0d9te544mb9gca61mkhgr7jh"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "IPROTA_D17772-XXX.TXT"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "4266gu0lb27ldbk3ipiql346b"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "atlassian-domain-verification=0FFz3ZaXmdxD7yHY5Q/nI2dnLHDM5Zi0tdvyuYN1JFWq3UIZMf6FaDJgsku9N2m3"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "1sv4ibqg0nlvnel2s2ajqucact"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "r9894ns2cvoej3lfu80ikl5v0j"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "9f0jhggstnvid7k2vfnfce9sus"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "c2euvywvlq14yxxuzr38dppiqqma1f2f"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "kthbutpoilg1igghc4j6lte6m1"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "346ialadasm76nq2cnknil4d9j"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "s7dhh7240ac898vo1pqjtqs41s"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "g5a10ihs5emfg8o8s0e44pvktv"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "v=spf1 include:spf-0.secureserver.net -all"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "b1knvk9e38nc98nrph4nfg2dmq"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "dropbox-domain-verification=t39mlntxpsqg"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "jmopedihhbdn45hsiqpofgqdkc"
+        },
+        {
+          "name": "secureserver.net.",
+          "type": 16,
+          "TTL": 31,
+          "data": "41k2lrusj4hyjslspivrgbcq40cwd9bj"
+        }
+      ]
+    },
+    "spf-0.secureserver.net TXT": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "spf-0.secureserver.net.",
+          "type": 16
+        }
+      ],
+      "Answer": [
+        {
+          "name": "spf-0.secureserver.net.",
+          "type": 16,
+          "TTL": 2881,
+          "data": "v=spf1 ip4:64.202.168.0/24 ip4:97.74.135.0/24 ip4:72.167.238.0/24 ip4:72.167.234.0/24 ip4:72.167.218.0/24 ip4:68.178.252.0/24 ip4:68.178.213.0/24 ip4:216.69.139.0/24 ip4:208.109.80.0/24 ip4:92.204.81.0/24 ip4:198.71.224.0/19 ip4:184.168.224.0/24 ip4:184.168.200.0/24 ip4:184.168.131.0/24 ip4:184.168.128.0/24 ip4:92.204.65.0/28 ip4:182.50.132.0/24 ip4:173.201.192.0/23 ip4:72.167.168.0/24 ip4:92.204.71.0/24 ip4:132.148.124.0/24 ip4:72.167.172.0/24 ip4:188.121.52.0/24 ip4:188.121.53.0/24 ip4:52.89.65.132 ip4:54.214.222.76 ip4:54.184.82.65 ip4:52.26.164.15 ip4:68.178.181.0/24 ip4:50.63.8.0/22 ip4:208.109.194.0/24 ip4:80.237.138.192/26 ip4:92.204.86.0/24 include:spf.protection.outlook.com -all"
+        }
+      ]
+    },
+    "spf.protection.outlook.com TXT": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "spf.protection.outlook.com.",
+          "type": 16
+        }
+      ],
+      "Answer": [
+        {
+          "name": "spf.protection.outlook.com.",
+          "type": 16,
+          "TTL": 592,
+          "data": "v=spf1 ip4:40.92.0.0/15 ip4:40.107.0.0/16 ip4:52.100.0.0/15 ip4:52.102.0.0/16 ip4:52.103.0.0/17 ip4:104.47.0.0/17 ip6:2a01:111:f400::/48 ip6:2a01:111:f403::/49 ip6:2a01:111:f403:8000::/51 ip6:2a01:111:f403:c000::/51 ip6:2a01:111:f403:f000::/52 -all"
+        }
+      ]
+    }
+  }
+}

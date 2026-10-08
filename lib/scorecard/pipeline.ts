@@ -11,7 +11,7 @@ import type {
   Finding,
 } from './types'
 import { scoreUltimate } from './scoring'
-import { parseMapsResponse, findBusinessInMaps, extractTop3Competitors } from './parsers/dataforseo-maps'
+import { parseMapsResponse, topCompetitors } from './parsers/dataforseo-maps'
 import { checkEmailAuth } from './fetchers/dns'
 
 /**
@@ -27,8 +27,12 @@ export async function runFromFixtures(
   
   // Parse Maps data
   const mapsResults = parseMapsResponse(fixtures.mapsSearch)
-  const businessInMaps = findBusinessInMaps(mapsResults, input.businessName)
-  const top3Competitors = extractTop3Competitors(mapsResults, input.businessName)
+  const business = mapsResults.items.find(
+    item => item.name.toLowerCase() === input.businessName.toLowerCase(),
+  ) ?? null
+  const top3Competitors = business
+    ? topCompetitors(mapsResults, { cid: business.cid, placeId: business.placeId })
+    : mapsResults.items.slice(0, 3)
   
   // Mock findings with placeholder data (will be enriched in follow-up)
   const findings: ScorecardFindings = {
@@ -46,29 +50,31 @@ export async function runFromFixtures(
     techBasics: mockFinding({ cms: null, brokenLinks: 0 }, 'fixture:crawl', now),
     
     // C. GBP
-    gbpExists: mockFinding(businessInMaps ? 'claimed' as const : 'none' as const, 'fixture:maps', now),
-    gbpCategories: mockFinding(
-      businessInMaps 
-        ? { primary: businessInMaps.item.categories[0] ?? null, secondary: businessInMaps.item.categories.slice(1) }
-        : { primary: null, secondary: [] },
+    gbpExists: mockFinding(
+      business ? (business.isClaimed ? 'claimed' as const : 'unclaimed' as const) : 'none' as const,
       'fixture:maps',
       now
     ),
-    gbpHours: mockFinding(businessInMaps?.item.hours !== null, 'fixture:maps', now),
-    gbpPhotos: mockFinding(businessInMaps?.item.photos ?? 0, 'fixture:maps', now),
+    gbpCategories: mockFinding(
+      { primary: null, secondary: [] },
+      'fixture:maps',
+      now
+    ),
+    gbpHours: mockFinding(false, 'fixture:maps', now),
+    gbpPhotos: mockFinding(business?.photos ?? 0, 'fixture:maps', now),
     gbpPosts: mockFinding('none' as const, 'fixture:gbp', now),
     gbpDetails: mockFinding({ description: false, website: false, services: false }, 'fixture:gbp', now),
     
     // D. Reviews
     reviewCount: mockFinding(
       {
-        count: businessInMaps?.item.reviewCount ?? 0,
+        count: business?.reviewCount ?? 0,
         competitorMedian: calculateMedian(top3Competitors.map(c => c.reviewCount ?? 0)),
       },
       'fixture:maps',
       now
     ),
-    starRating: mockFinding(businessInMaps?.item.rating ?? 0, 'fixture:maps', now),
+    starRating: mockFinding(business?.rating ?? null, 'fixture:maps', now),
     reviewVelocity: mockFinding(
       { last90Days: 0, competitorMedian: 0 },
       'fixture:reviews',
@@ -81,15 +87,16 @@ export async function runFromFixtures(
       {
         keywords: [{
           keyword: 'access control installation',
-          rank: businessInMaps?.rank ?? null,
+          rank: business?.rank ?? null,
         }],
-        avgRank: businessInMaps?.rank ?? null,
+        avgRank: business?.rank ?? null,
+        checkedDepth: mapsResults.items.length,
       },
       'fixture:maps',
       now
     ),
     organicRank: mockFinding(
-      { keywords: [], hasTop10: false, hasTop20: false },
+      { keywords: [], hasTop10: false, hasTop20: false, checkedDepth: 0 },
       'fixture:serp',
       now
     ),
@@ -105,7 +112,7 @@ export async function runFromFixtures(
     
     // F. Online Footprint
     citations: mockFinding(
-      { found: [], total: 0 },
+      { checked: [], found: [], total: 0 },
       'fixture:citations',
       now
     ),
@@ -137,16 +144,19 @@ export async function runFromFixtures(
     
     competitors: top3Competitors.map((c, i) => ({
       rank: i + 1,
-      placeId: c.placeId!,
-      name: c.name!,
-      rating: c.rating ?? 0,
-      reviewCount: c.reviewCount ?? 0,
-      reviewVelocity90d: 0, // Will be enriched
-      ownerResponseRate: 0, // Will be enriched
-      photos: c.photos ?? 0,
-      hasBooking: false, // Will be enriched
-      hasChat: false, // Will be enriched
-      psiScore: null, // Will be enriched
+      placeId: c.placeId,
+      name: c.name,
+      rating: c.rating,
+      reviewCount: c.reviewCount,
+      reviewVelocity90d: 0,
+      ownerResponseRate: null,
+      reviewsSampled: 0,
+      repliesFound: 0,
+      newestReview: null,
+      photos: c.photos,
+      hasBooking: false,
+      hasChat: false,
+      psiScore: null,
     })),
   }
   
@@ -168,10 +178,12 @@ export async function runFromFixtures(
   const scores = scoreUltimate(findings)
   
   return {
+    input,
     findings,
     scores,
     primaryLeak: determinePrimaryLeak(findings, scores),
     competitors: findings.competitors,
+    competitorKeyword: mapsResults.keyword,
     rubricVersion: 'v2-phase1',
   }
 }
@@ -196,7 +208,8 @@ function determinePrimaryLeak(findings: ScorecardFindings, scores: ScorecardScor
   }
   
   // Weak reviews
-  if (findings.reviewCount.value.count < findings.reviewCount.value.competitorMedian * 0.5) {
+  const competitorMedian = findings.reviewCount.value.competitorMedian
+  if (competitorMedian !== null && findings.reviewCount.value.count < competitorMedian * 0.5) {
     return 'Competitors have way more reviews, making them look safer to call'
   }
   
@@ -211,7 +224,7 @@ function determinePrimaryLeak(findings: ScorecardFindings, scores: ScorecardScor
   }
   
   // Email deliverability
-  if (!findings.emailAuth.value.spf || !findings.emailAuth.value.dmarc) {
+  if (!findings.emailAuth.value?.spf || !findings.emailAuth.value?.dmarc) {
     return 'Your emails are probably going to spam (missing email authentication)'
   }
   

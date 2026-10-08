@@ -1,100 +1,67 @@
 /**
- * Parser for DataForSEO Google Reviews responses
+ * Parser for DataForSEO Google Reviews responses (business_data/google/reviews/task_get)
  */
 
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export interface ParsedReview {
+  id: string
+  timestamp: string
+  rating: number | null
+  text: string | null
+  ownerReply: string | null
+}
+
 export interface ParsedReviewsResult {
+  /** When the reviews were fetched; the 90-day window ends here */
+  asOf: string | null
+  title: string | null
+  cid: string | null
+  placeId: string | null
   totalReviews: number
   rating: number | null
-  reviews: Array<{
-    id: string
-    timestamp: string
-    rating: number
-    text: string | null
-    ownerReply: string | null
-    ownerReplyTimestamp: string | null
-  }>
+  reviews: ParsedReview[]
   reviewsLast90Days: number
-  ownerReplyRate: number
+  /** Share of fetched reviews with an owner reply; null when there are no reviews to reply to */
+  ownerReplyRate: number | null
+  repliesFound: number
   newestReview: string | null
 }
 
-/**
- * Parse DataForSEO reviews task_get response
- */
 export function parseReviewsResponse(response: any): ParsedReviewsResult {
-  const task = response.tasks?.[0]
-  if (!task || (task.status_code !== 20000 && task.status_code !== 20100)) {
+  const task = response?.tasks?.[0]
+  const ok = task && (task.status_code === 20000 || task.status_code === 20100)
+  const result = ok ? task.result?.[0] : null
+
+  const reviews: ParsedReview[] = (result?.items ?? []).map((item: any) => {
+    // owner_answer is a string in task_get responses; older payloads used { text }
+    const answer = item.owner_answer
+    const ownerReply = typeof answer === 'string' ? answer : answer?.text ?? null
     return {
-      totalReviews: 0,
-      rating: null,
-      reviews: [],
-      reviewsLast90Days: 0,
-      ownerReplyRate: 0,
-      newestReview: null,
-    }
-  }
-  
-  const result = task.result?.[0]
-  if (!result) {
-    return {
-      totalReviews: 0,
-      rating: null,
-      reviews: [],
-      reviewsLast90Days: 0,
-      ownerReplyRate: 0,
-      newestReview: null,
-    }
-  }
-  
-  const items = result.items || []
-  const reviews: Array<{
-    id: string
-    timestamp: string
-    rating: number
-    text: string | null
-    ownerReply: string | null
-    ownerReplyTimestamp: string | null
-  }> = items.map((item: any) => {
-    // DataForSEO returns owner_answer as either a string or an object {text, timestamp}
-    const ownerAnswer = item.owner_answer
-    const ownerReply = typeof ownerAnswer === 'string' 
-      ? ownerAnswer 
-      : ownerAnswer?.text || null
-    const ownerReplyTimestamp = typeof ownerAnswer === 'object' && ownerAnswer !== null
-      ? ownerAnswer.timestamp || null
-      : null
-    
-    return {
-      id: item.review_id || item.id || '',
-      timestamp: item.timestamp || '',
-      rating: item.rating?.value ?? 0,
-      text: item.review_text || null,
-      ownerReply,
-      ownerReplyTimestamp,
+      id: item.review_id ?? '',
+      timestamp: item.timestamp ?? '',
+      rating: item.rating?.value ?? null,
+      text: item.review_text ?? null,
+      ownerReply: ownerReply && ownerReply.trim().length > 0 ? ownerReply : null,
     }
   })
-  
-  // Calculate metrics
-  const now = new Date()
-  const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000)
-  
-  const reviewsLast90Days = reviews.filter((r) => {
-    if (!r.timestamp) return false
-    const reviewDate = new Date(r.timestamp)
-    return reviewDate >= ninetyDaysAgo
-  }).length
-  
-  const reviewsWithReplies = reviews.filter((r) => r.ownerReply !== null).length
-  const ownerReplyRate = reviews.length > 0 ? reviewsWithReplies / reviews.length : 0
-  
-  const newestReview = reviews.length > 0 && reviews[0].timestamp ? reviews[0].timestamp : null
-  
+
+  const asOf: string | null = result?.datetime ?? null
+  const end = asOf ? new Date(asOf).getTime() : Date.now()
+  const times = reviews.map(r => new Date(r.timestamp).getTime()).filter(t => !Number.isNaN(t))
+  const repliesFound = reviews.filter(r => r.ownerReply !== null).length
+
   return {
-    totalReviews: result.reviews_count ?? reviews.length,
-    rating: result.rating?.value ?? null,
+    asOf,
+    title: result?.title ?? null,
+    cid: result?.cid ?? null,
+    placeId: result?.place_id ?? null,
+    totalReviews: result?.reviews_count ?? result?.rating?.votes_count ?? reviews.length,
+    rating: result?.rating?.value ?? null,
     reviews,
-    reviewsLast90Days,
-    ownerReplyRate,
-    newestReview,
+    reviewsLast90Days: times.filter(t => t <= end && t > end - 90 * DAY_MS).length,
+    ownerReplyRate: reviews.length > 0 ? repliesFound / reviews.length : null,
+    repliesFound,
+    newestReview: times.length > 0 ? new Date(Math.max(...times)).toISOString() : null,
   }
 }

@@ -255,7 +255,7 @@ export default async function ScorecardSharePage({
           <span className="sec-label">Status</span>
 
           {/* Hero ring */}
-          <div className="hero-wrap ring" role="img" aria-label={`Your score ${overallScore} out of ${overallMax}`}>
+          <div className="hero-wrap score-ring" role="img" aria-label={`Your score ${overallScore} out of ${overallMax}`}>
             <svg viewBox="0 0 280 280" width="280" height="280" aria-hidden="true">
               <circle className="track" cx="140" cy="140" r="134" strokeWidth="12" />
               <circle 
@@ -277,7 +277,7 @@ export default async function ScorecardSharePage({
           {/* Satellite rings */}
           <div className="sats">
             <div className="sat-block">
-              <div className="ring" role="img" aria-label={`Phone and website ${phoneWebScore} out of ${phoneWebMax}`}>
+              <div className="score-ring" role="img" aria-label={`Phone and website ${phoneWebScore} out of ${phoneWebMax}`}>
                 <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
                   <circle className="track" cx="64" cy="64" r="60" strokeWidth="8" />
                   <circle 
@@ -298,7 +298,7 @@ export default async function ScorecardSharePage({
             </div>
 
             <div className="sat-block">
-              <div className="ring" role="img" aria-label={`Being found nearby ${localScore} out of ${localMax}`}>
+              <div className="score-ring" role="img" aria-label={`Being found nearby ${localScore} out of ${localMax}`}>
                 <svg viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
                   <circle className="track" cx="64" cy="64" r="60" strokeWidth="8" />
                   <circle 
@@ -587,36 +587,42 @@ const CSS = `
 }
 
 /* Ring components */
-.ring {
+.score-ring {
   position: relative;
   display: grid;
   place-items: center;
   background: none;
   border: none;
+  outline: none;
   box-shadow: none;
+  overflow: visible;
 }
-.ring svg {
+.score-ring svg {
   display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
 }
-.ring .track {
+.score-ring .track {
   fill: none;
   stroke: var(--rule);
   stroke-linecap: butt;
 }
-.ring .arc {
+.score-ring .arc {
   fill: none;
   stroke: var(--madder);
   stroke-linecap: butt;
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
-.ring .arc.is-closed {
+.score-ring .arc.is-closed {
   stroke: var(--signal);
 }
-.ring .core {
+.score-ring .core {
   position: absolute;
   inset: 0;
   display: flex;
@@ -626,20 +632,20 @@ const CSS = `
   text-align: center;
   pointer-events: none;
 }
-.ring .num {
+.score-ring .num {
   font-family: var(--ui);
   font-weight: 600;
   color: var(--ink);
   line-height: 0.9;
   letter-spacing: -0.04em;
 }
-.ring .denom {
+.score-ring .denom {
   font-family: var(--mono);
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0.02em;
 }
-.ring .eyebrow {
+.score-ring .eyebrow {
   font-family: var(--mono);
   font-weight: 500;
   text-transform: uppercase;
@@ -653,7 +659,9 @@ const CSS = `
   margin-bottom: 28px;
   background: none;
   border: none;
+  outline: none;
   box-shadow: none;
+  overflow: visible;
 }
 .hero-wrap .num { font-size: 72px; }
 .hero-wrap .denom { font-size: 15px; margin-top: 4px; }
@@ -679,7 +687,7 @@ const CSS = `
   border: none;
   box-shadow: none;
 }
-.sat-block .ring {
+.sat-block .score-ring {
   width: 88px;
   height: 88px;
 }
@@ -993,7 +1001,7 @@ const CSS = `
     width: 140px;
     gap: 12px;
   }
-  .sat-block .ring {
+  .sat-block .score-ring {
     width: 128px;
     height: 128px;
   }

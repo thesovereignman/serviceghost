@@ -1,93 +1,58 @@
 /**
- * Run Advanced Prop Tech scorecard from real DataForSEO recordings
+ * Print the Advanced Prop Tech scorecard breakdown from the recorded fixtures.
  * Usage: npx tsx scripts/run-apt-scorecard-real.ts
  */
 
+import { CATEGORY_LABELS, CATEGORY_ORDER } from '../lib/scorecard/scoring'
 import { runAdvancedPropTechScorecard } from '../lib/scorecard/pipeline-real'
 
-async function main() {
-  console.log('🔍 Running Ultimate Scorecard for Advanced Prop Tech (REAL DATA)')
+const LETTERS: Record<string, string> = {
+  aiVisibility: 'H',
+  jobCapture: 'A',
+  googleBusinessProfile: 'C',
+  websiteQuality: 'B',
+  reviews: 'D',
+  localVisibility: 'E',
+  onlineFootprint: 'F',
+  marketingSignals: 'G',
+}
+
+function main() {
+  const result = runAdvancedPropTechScorecard()
+  const { scores, findings } = result
+  const ratio = scores.measuredMax > 0 ? (scores.earned / scores.measuredMax) * 100 : 0
+  const weightTotal = CATEGORY_ORDER.reduce((sum, key) => sum + scores.details[key].max, 0)
+
+  console.log('Advanced Prop Tech — recorded fixtures only')
   console.log('')
-  
-  try {
-    const result = await runAdvancedPropTechScorecard()
-    
-    console.log('📊 SCORES (v2-phase1-rebalanced):')
-    console.log('─'.repeat(60))
-    console.log(`Total: ${result.scores.total}/100 (${result.scores.grade})`)
-    console.log(`  H. AI Visibility: ${result.scores.aiVisibility === null ? 'Not checked yet' : `${result.scores.aiVisibility}/18`} (#1 HEADLINE)`)
-    console.log(`  A. Job Capture: ${result.scores.jobCapture === null ? 'Not checked yet' : `${result.scores.jobCapture}/25`}`)
-    console.log(`  C. Google Business Profile: ${result.scores.googleBusinessProfile === null ? 'Not checked yet' : `${result.scores.googleBusinessProfile}/12`}`)
-    console.log(`  B. Website Quality: ${result.scores.websiteQuality === null ? 'Not checked yet' : `${result.scores.websiteQuality}/13`}`)
-    console.log(`  D. Reviews & Reputation: ${result.scores.reviews === null ? 'Not checked yet' : `${result.scores.reviews}/10`}`)
-    console.log(`  E. Local Visibility: ${result.scores.localVisibility === null ? 'Not checked yet' : `${result.scores.localVisibility}/11`}`)
-    console.log(`  F. Online Footprint: ${result.scores.onlineFootprint === null ? 'Not checked yet' : `${result.scores.onlineFootprint}/7`}`)
-    console.log(`  G. Marketing Signals: ${result.scores.marketingSignals === null ? 'Not checked yet' : `${result.scores.marketingSignals}/4`}`)
-    console.log('')
-    
-    console.log('🚨 PRIMARY LEAK:')
-    console.log(result.primaryLeak)
-    console.log('')
-    
-    console.log('🏆 TOP 3 COMPETITORS:')
-    result.competitors.forEach((c, i) => {
-      console.log(`${i + 1}. ${c.name}`)
-      console.log(`   ⭐ ${c.rating} (${c.reviewCount} reviews, ${c.photos} photos)`)
-      console.log(`   📈 ${c.reviewVelocity90d} reviews last 90 days, ${Math.round(c.ownerResponseRate * 100)}% reply rate`)
-    })
-    console.log('')
-    
-    console.log('🤖 AI VISIBILITY:')
-    const ai = result.findings.aiVisibility.value
-    console.log(`  Total mentions: ${ai.totalMentions}/4 checks`)
-    ai.mentions.forEach(m => {
-      console.log(`  ${m.source}: "${m.query}" → ${m.mentioned ? '✅ MENTIONED' : '❌ NOT MENTIONED'}`)
-    })
-    console.log('')
-    
-    console.log('📍 GOOGLE BUSINESS PROFILE:')
-    console.log(`  Status: ${result.findings.gbpExists.value === 'unclaimed' ? '⚠️ EXISTS BUT UNCLAIMED' : result.findings.gbpExists.value}`)
-    if (result.findings.gbpExists.value !== 'none') {
-      console.log(`  Categories: ${result.findings.gbpCategories.value.primary || 'none'}`)
-      console.log(`  Hours: ${result.findings.gbpHours.value ? '✅' : '❌'}`)
-      console.log(`  Photos: ${result.findings.gbpPhotos.value}`)
-      console.log(`  URL: ${result.findings.gbpExists.evidenceUrl}`)
+  console.log('Category'.padEnd(28) + 'Earned'.padStart(8) + 'Checked'.padStart(10) + 'Weight'.padStart(8))
+  console.log('─'.repeat(54))
+  for (const key of CATEGORY_ORDER) {
+    const row = scores.details[key]
+    const label = `${LETTERS[key]}. ${CATEGORY_LABELS[key]}`
+    const earned = row.score === null ? 'n/a' : String(row.score)
+    console.log(label.padEnd(28) + earned.padStart(8) + String(row.measuredMax).padStart(10) + String(row.max).padStart(8))
+    for (const check of row.checks) {
+      console.log(`    [${check.status.padEnd(4)}] ${check.points}/${check.max} ${check.name} — ${check.detail}`)
     }
-    console.log('')
-    
-    console.log('⭐ REVIEWS:')
-    console.log(`  APT: ${result.findings.reviewCount.value.count} reviews, ${result.findings.starRating.value} stars`)
-    console.log(`  Competitor median: ${result.findings.reviewCount.value.competitorMedian} reviews`)
-    console.log(`  APT velocity (90d): ${result.findings.reviewVelocity.value.last90Days}`)
-    console.log(`  Competitor velocity median: ${result.findings.reviewVelocity.value.competitorMedian}`)
-    console.log(`  Owner reply rate: ${Math.round(result.findings.ownerResponseRate.value * 100)}%`)
-    console.log('')
-    
-    console.log('🗺️ MAP PACK POSITION:')
-    result.findings.mapPackRank.value.keywords.forEach(kw => {
-      console.log(`  "${kw.keyword}": ${kw.rank ? `#${kw.rank}` : '❌ Not in top 20'}`)
-    })
-    console.log('')
-    
-    console.log('✉️ EMAIL AUTH:')
-    const emailAuth = result.findings.emailAuth.value
-    console.log(`  SPF: ${emailAuth.spf ? '✅' : '❌'}`)
-    console.log(`  DKIM: ${emailAuth.dkim ? '✅' : '❌'}`)
-    console.log(`  DMARC: ${emailAuth.dmarc ? '✅' : '❌'}`)
-    if (emailAuth.raw.spf.length > 0) {
-      console.log(`  SPF Record: ${emailAuth.raw.spf[0]}`)
-    }
-    console.log('')
-    
-    console.log('📂 DIRECTORIES:')
-    console.log(`  Found: ${result.findings.citations.value.found.length === 0 ? 'None (Yelp, BBB, Angi, Nextdoor all checked)' : result.findings.citations.value.found.join(', ')}`)
-    console.log('')
-    
-    console.log('✅ Scorecard complete with real measured data')
-    
-  } catch (error) {
-    console.error('❌ Error:', error)
-    process.exit(1)
+  }
+  console.log('─'.repeat(54))
+  console.log('Total'.padEnd(28) + String(scores.earned).padStart(8) + String(scores.measuredMax).padStart(10) + String(weightTotal).padStart(8))
+  console.log('')
+  console.log(`${scores.earned} ÷ ${scores.measuredMax} × 100 = ${ratio.toFixed(1)} → ${scores.total} (${scores.grade})`)
+  console.log(`Unchecked points (left out of the total): ${weightTotal - scores.measuredMax}`)
+  console.log('')
+  console.log('Primary leak:')
+  console.log(result.primaryLeak)
+  console.log('')
+  console.log('Reviews:')
+  console.log(`  APT: ${findings.reviewCount.value.count} reviews, rating ${findings.starRating.value ?? 'none'}`)
+  console.log(`  Competitor median: ${findings.reviewCount.value.competitorMedian} ${JSON.stringify(findings.reviewCount.value.competitorCounts)}`)
+  console.log('')
+  console.log('Top 3 competitors:')
+  for (const c of result.competitors) {
+    const reply = c.ownerResponseRate === null ? 'no reviews' : `${Math.round(c.ownerResponseRate * 100)}% (${c.repliesFound} of ${c.reviewsSampled})`
+    console.log(`  #${c.rank} ${c.name} · ${c.rating ?? 'no rating'} · ${c.reviewCount === 1 ? '1 review' : `${c.reviewCount} reviews`} · reply ${reply}`)
   }
 }
 

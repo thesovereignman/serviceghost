@@ -3,7 +3,7 @@
  * Every number on the page comes from the bundled V2ScorecardRecord.
  */
 
-import type { CompetitorData } from '@/lib/scorecard/types'
+import type { CategoryKey, CompetitorData } from '@/lib/scorecard/types'
 import {
   checkNoteKey,
   type V2AiAnswer,
@@ -17,7 +17,7 @@ interface Props {
   record: V2ScorecardRecord
 }
 
-const CATEGORIES: Array<{ key: string; label: string; explain: string }> = [
+const CATEGORIES: Array<{ key: CategoryKey; label: string; explain: string }> = [
   {
     key: 'aiVisibility',
     label: 'AI search visibility',
@@ -157,7 +157,8 @@ function stars(rating: number | null): string {
 }
 
 function competitorReplyRate(c: CompetitorData): string {
-  return c.reviewCount === 0 ? 'No reviews' : `${Math.round(c.ownerResponseRate * 100)}%`
+  if (c.ownerResponseRate == null) return 'No reviews'
+  return `${Math.round(c.ownerResponseRate * 100)}%`
 }
 
 function engineSummaries(answers: V2AiAnswer[]) {
@@ -213,7 +214,9 @@ export function UltimateScorecardV2({ record }: Props) {
   const ownReviewCount = findings.reviewCount.value.count
   const ownRating = ownReviewCount > 0 ? findings.starRating.value : null
   const ownReplyRate =
-    ownReviewCount === 0 ? 'No reviews yet' : `${Math.round(findings.ownerResponseRate.value * 100)}%`
+    findings.ownerResponseRate.value == null
+      ? 'No reviews yet'
+      : `${Math.round(findings.ownerResponseRate.value * 100)}%`
 
   const checkedDirectories = record.directories.filter(d => d.status !== 'not_checked')
   const foundDirectories = record.directories.filter(d => d.status === 'found')
@@ -707,8 +710,22 @@ const CSS = `
   width: 200px;
   height: 200px;
   margin: 6px 0 24px;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  overflow: visible;
 }
-.sc2 .hero-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sc2 .hero-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
 .sc2 .hero-ring .track { fill: none; stroke: var(--rule); }
 .sc2 .hero-ring .arc {
   fill: none;
@@ -1114,6 +1131,10 @@ const CSS = `
     width: 280px;
     height: 280px;
     margin: 0;
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
   }
   .sc2 .hero-ring .num { font-size: 104px; }
   .sc2 .hero-ring .denom { font-size: 17px; }
