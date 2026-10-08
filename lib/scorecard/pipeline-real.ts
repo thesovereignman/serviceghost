@@ -23,7 +23,7 @@ import { checkEmailAuth } from './fetchers/dns'
  */
 export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardResult> {
   const now = new Date().toISOString()
-  const fixturesDir = join(__dirname, 'fixtures')
+  const fixturesDir = join(process.cwd(), 'lib', 'scorecard', 'fixtures')
   
   // Load all fixtures
   const loadFixture = (filename: string) => JSON.parse(readFileSync(join(fixturesDir, filename), 'utf-8'))
