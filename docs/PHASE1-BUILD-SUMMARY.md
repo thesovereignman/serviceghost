@@ -124,15 +124,10 @@ Save responses as:
 ## Next Steps (Phase 1 Completion)
 
 1. ✅ Record DataForSEO responses above → save as fixtures
-2. ⏳ Update `pipeline.ts` to parse and enrich from all fixtures
-3. ⏳ Update UI (`app/(marketing)/scorecard/[prospectId]/page.tsx`) with:
-   - **AI Search Visibility section** (#1 headline, 2 pts)
-   - **Top 3 Competitors side-by-side** (real names, FOMO table)
-   - **Review velocity** (90 days) + owner reply rate
-   - **Directory citations** (Yelp, BBB, Angi, Nextdoor)
-4. ⏳ Update Advanced Prop Tech seed (`lib/seed/scorecard-advanced-prop-tech.ts`) to use real measured data
-5. ⏳ Deploy preview → `/scorecard/advanced-prop-tech` (preview-only, 404 in prod)
-6. ⏳ Unit tests for parsers + scoring engine
+2. ✅ Parse every fixture in `lib/scorecard/pipeline-real.ts` (sync; no live DNS)
+3. ✅ Sample page at `/scorecard/advanced-prop-tech` (preview-only, 404 in production)
+4. ✅ Stale DB seed `lib/seed/scorecard-advanced-prop-tech.ts` removed — the sample page is fixture-driven
+5. ✅ Unit tests for parsers, NAP, DNS, scoring, and the golden pipeline run
 
 ---
 
