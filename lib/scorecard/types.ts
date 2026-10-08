@@ -71,7 +71,7 @@ export interface Finding<T> {
 
 export interface WebVitalsResult {
   lcp: number // ms
-  inp: number // ms
+  inp: number | null // ms, null if not measured
   cls: number
   passed: number // 0-3
 }

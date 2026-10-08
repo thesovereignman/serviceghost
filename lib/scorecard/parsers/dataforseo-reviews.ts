@@ -52,21 +52,21 @@ export function parseReviewsResponse(response: any): ParsedReviewsResult {
     timestamp: item.timestamp || '',
     rating: item.rating?.value ?? 0,
     text: item.review_text || null,
-    ownerReply: item.responses?.[0]?.text || null,
-    ownerReplyTimestamp: item.responses?.[0]?.timestamp || null,
+    ownerReply: item.owner_answer?.text || null,
+    ownerReplyTimestamp: item.owner_answer?.timestamp || null,
   }))
   
   // Calculate metrics
   const now = new Date()
   const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000)
   
-  const reviewsLast90Days = reviews.filter(r => {
+  const reviewsLast90Days = reviews.filter((r) => {
     if (!r.timestamp) return false
     const reviewDate = new Date(r.timestamp)
     return reviewDate >= ninetyDaysAgo
   }).length
   
-  const reviewsWithReplies = reviews.filter(r => r.ownerReply !== null).length
+  const reviewsWithReplies = reviews.filter((r) => r.ownerReply !== null).length
   const ownerReplyRate = reviews.length > 0 ? reviewsWithReplies / reviews.length : 0
   
   const newestReview = reviews.length > 0 && reviews[0].timestamp ? reviews[0].timestamp : null

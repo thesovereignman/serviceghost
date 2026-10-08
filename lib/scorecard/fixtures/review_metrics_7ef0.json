@@ -1,0 +1,57 @@
+{
+ "reviews_task_get__security_one_services.json": {
+  "title": "Security One Services",
+  "rating": 5,
+  "reviews_count": 13,
+  "fetched": 13,
+  "last_90d": 0,
+  "owner_replies": 13,
+  "reply_rate": 100,
+  "newest": "2026-05-29",
+  "oldest_fetched": "2017-07-11"
+ },
+ "reviews_task_get__true_protection.json": {
+  "title": "True Protection Home Security and Alarm Atlanta",
+  "rating": 5,
+  "reviews_count": 1,
+  "fetched": 1,
+  "last_90d": 0,
+  "owner_replies": 1,
+  "reply_rate": 100,
+  "newest": "2021-11-12",
+  "oldest_fetched": "2021-11-12"
+ },
+ "reviews_task_get__electrician_atlanta.json": {
+  "title": "Electrician Atlanta",
+  "rating": 4.6,
+  "reviews_count": 93,
+  "fetched": 50,
+  "last_90d": 0,
+  "owner_replies": 0,
+  "reply_rate": 0,
+  "newest": "2025-12-11",
+  "oldest_fetched": "2025-01-08"
+ },
+ "reviews_task_get__nt_security.json": {
+  "title": "NT Security - Surveillance Cameras & Access Control",
+  "rating": 5,
+  "reviews_count": 183,
+  "fetched": 50,
+  "last_90d": 0,
+  "owner_replies": 49,
+  "reply_rate": 98,
+  "newest": "2026-06-27",
+  "oldest_fetched": "2022-03-02"
+ },
+ "reviews_task_get__advanced_prop_tech.json": {
+  "title": "Advanced Prop Tech",
+  "rating": null,
+  "reviews_count": null,
+  "fetched": 0,
+  "last_90d": 0,
+  "owner_replies": 0,
+  "reply_rate": null,
+  "newest": null,
+  "oldest_fetched": null
+ }
+}

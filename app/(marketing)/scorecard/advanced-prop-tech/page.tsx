@@ -158,7 +158,7 @@ export default async function AdvancedPropTechUltimateScorecard() {
               {competitors.map((comp, idx) => (
                 <div key={idx} className="comp-card">
                   <div className="comp-rank">#{idx + 1}</div>
-                  <h3 className="comp-name">{comp.title}</h3>
+                  <h3 className="comp-name">{comp.name}</h3>
                   <div className="comp-stats">
                     <div className="comp-stat">
                       <span className="stat-label">Rating</span>

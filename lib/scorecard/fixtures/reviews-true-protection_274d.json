@@ -1,0 +1,107 @@
+{
+    "version": "0.1.20260917",
+    "status_code": 20000,
+    "status_message": "Ok.",
+    "time": "0.1231 sec.",
+    "cost": 0,
+    "tasks_count": 1,
+    "tasks_error": 0,
+    "tasks": [
+        {
+            "id": "10080606-1879-0298-0000-ed44b847b130",
+            "status_code": 20000,
+            "status_message": "Ok.",
+            "time": "0.0327 sec.",
+            "cost": 0,
+            "result_count": 1,
+            "path": [
+                "v3",
+                "business_data",
+                "google",
+                "reviews",
+                "task_get",
+                "10080606-1879-0298-0000-ed44b847b130"
+            ],
+            "data": {
+                "se_type": "reviews",
+                "se": "google",
+                "api": "business_data",
+                "function": "reviews",
+                "cid": "5247387522180335830",
+                "location_name": "Atlanta,Georgia,United States",
+                "language_code": "en",
+                "depth": 50,
+                "sort_by": "newest",
+                "device": "desktop",
+                "os": "windows"
+            },
+            "result": [
+                {
+                    "keyword": "cid:5247387522180335830",
+                    "type": "google_reviews",
+                    "se_domain": "google.com",
+                    "location_code": 1015254,
+                    "language_code": "en",
+                    "check_url": "https:\/\/www.google.com\/search?q=True+Protection+Home+Security+and+Alarm+Atlanta+235+Peachtree+St+Ste+430%2C+Atlanta%2C+GA+30303%2C+United+States&sort=newestFirst&hl=en&gl=US&gws_rd=cr&ie=UTF-8&oe=UTF-8&uule=w+CAIQIFISCY0Jk2ldBPWIEQtjC5kv3v5m",
+                    "datetime": "2026-10-08 06:06:22 +00:00",
+                    "title": "True Protection Home Security and Alarm Atlanta",
+                    "sub_title": "235 Peachtree St Ste 430, Atlanta, GA 30303, United States",
+                    "rating": {
+                        "rating_type": "Max5",
+                        "value": 5,
+                        "votes_count": 1,
+                        "rating_max": 5
+                    },
+                    "feature_id": "0x0:0x48d277264a6048d6",
+                    "place_id": null,
+                    "cid": "5247387522180335830",
+                    "reviews_count": 1,
+                    "items_count": 1,
+                    "items": [
+                        {
+                            "type": "google_reviews_search",
+                            "rank_group": 1,
+                            "rank_absolute": 1,
+                            "position": "left",
+                            "xpath": null,
+                            "review_text": null,
+                            "original_review_text": null,
+                            "original_language": null,
+                            "time_ago": "4 years ago",
+                            "timestamp": "2021-11-12 19:59:36 +00:00",
+                            "rating": {
+                                "rating_type": "Max5",
+                                "value": 5,
+                                "votes_count": null,
+                                "rating_max": 5
+                            },
+                            "reviews_count": 33,
+                            "photos_count": 8,
+                            "local_guide": true,
+                            "profile_name": "kenneth leonard",
+                            "profile_url": "https:\/\/www.google.com\/maps\/contrib\/103081120822698075721\/reviews?hl=en-US",
+                            "review_url": "https:\/\/www.google.com\/maps\/reviews\/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNHajRTT2pBRRAB!2m1!1s0x0:0x48d277264a6048d6!3m1!1s2@1:CIHM0ogKEICAgICGj4SOjAE%7C%7C?hl=en-US",
+                            "profile_image_url": "https:\/\/lh3.googleusercontent.com\/a-\/ALV-UjUyr3XDaGCyJhEAcywEkRPAP6joRXj6gdB9fUNGqQXkYqjUNfK_=s64-c-rp-mo-ba12-br100",
+                            "owner_answer": "Thank you for the great review, Kenneth!",
+                            "original_owner_answer": null,
+                            "owner_time_ago": "3 years ago",
+                            "owner_timestamp": "2023-10-08 06:06:21 +00:00",
+                            "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNHajRTT2pBRRAB",
+                            "images": null,
+                            "review_highlights": [
+                                {
+                                    "feature": "Positive",
+                                    "assessment": "Responsiveness"
+                                },
+                                {
+                                    "feature": "Services",
+                                    "assessment": "Installation"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

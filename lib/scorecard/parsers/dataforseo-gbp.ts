@@ -77,7 +77,7 @@ export function parseGBPResponse(response: any): ParsedGBPResult {
     reviewCount: item.rating?.votes_count ?? null,
     categories: [item.category, ...(item.additional_categories || [])].filter(Boolean),
     hasHours: item.work_hours != null && Object.keys(item.work_hours || {}).length > 0,
-    photos: item.photos_count ?? 0,
+    photos: item.total_photos ?? 0,
     website: item.url ?? null,
     description: item.description ?? null,
   }

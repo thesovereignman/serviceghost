@@ -1,0 +1,366 @@
+{
+  "business": "Advanced Prop Tech, LLC",
+  "input_url": "https://advancedproptech.com/",
+  "final_url": "https://www.advancedproptech.com/",
+  "recorded_at": "2026-10-07T23:31:37-07:00",
+  "method": "curl (Chrome 129 UA, -k because TLS cert expired) for raw HTML of all 6 sitemap pages + 4 probe URLs; headless Chrome (puppeteer-core) render of home (desktop+mobile) and contact to detect JS widgets. Firecrawl not available (no FIRECRAWL_API_KEY, no connector). Read-only: no forms submitted, no chat opened, no numbers called.",
+  "pages_crawled": [
+    {
+      "url": "https://www.advancedproptech.com/",
+      "status": 200,
+      "file": "crawl/home.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/about/",
+      "status": 200,
+      "file": "crawl/about.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/contact/",
+      "status": 200,
+      "file": "crawl/contact.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/careers/",
+      "status": 200,
+      "file": "crawl/careers.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/blog/",
+      "status": 200,
+      "file": "crawl/blog.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/privacy-policy/",
+      "status": 200,
+      "file": "crawl/privacy-policy.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/services/",
+      "status": 404,
+      "file": "crawl/404-services.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/quote/",
+      "status": 404,
+      "file": "crawl/404-quote.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/get-a-quote/",
+      "status": 404,
+      "file": "crawl/404-get-a-quote.html"
+    },
+    {
+      "url": "https://www.advancedproptech.com/solutions/",
+      "status": 404,
+      "file": "crawl/404-solutions.html"
+    }
+  ],
+  "site_inventory_note": "Yoast page-sitemap.xml lists only 6 pages (home, about, contact, careers, blog, privacy-policy). No dedicated services, quote, or service-area pages. Services are a bullet list on the homepage. Newest blog post 2023-06-16 (crawl/posts.json).",
+  "facts": {
+    "ssl_https": {
+      "status": "FAIL: certificate expired",
+      "value": {
+        "https_served": true,
+        "cert_valid": false,
+        "cert_subject": "CN=advancedproptech.com",
+        "issuer": "GoDaddy Secure Certificate Authority - G2",
+        "not_before": "2025-07-30T16:12:49Z",
+        "not_after": "2026-08-31T16:12:49Z",
+        "expired_since_pt": "2026-08-31 09:12 PT",
+        "renewal_in_ct_logs": false
+      },
+      "evidence": [
+        {
+          "url": "https://advancedproptech.com/",
+          "snippet": "curl: (60) SSL certificate problem: certificate has expired (ssl_verify_result=10)"
+        },
+        {
+          "url": "https://advancedproptech.com/",
+          "snippet": "openssl: notAfter=Aug 31 16:12:49 2026 GMT; SAN pgeng.net, advancedproptech.com, www.advancedproptech.com",
+          "file": "crawl/ssl-cert-advancedproptech.com.txt"
+        },
+        {
+          "url": "https://crt.sh/?q=advancedproptech.com",
+          "snippet": "Latest logged cert 2025-07-30 → 2026-08-31; no newer cert issued",
+          "file": "crawl/crtsh-advancedproptech.com.json"
+        }
+      ],
+      "visitor_impact": "Chrome/Safari show a full-page 'Your connection is not private' warning before the site loads for anyone on https."
+    },
+    "redirects": {
+      "value": {
+        "https_apex_to_www": "301 https://advancedproptech.com/ → https://www.advancedproptech.com/ (x-redirect-by: WordPress)",
+        "http_to_https": "unverified: the box blocks outbound port 80. An external fetcher loaded http://advancedproptech.com/ fine but could not load the https URL (500), so http likely serves the page without forcing https."
+      },
+      "evidence": [
+        {
+          "url": "https://advancedproptech.com/",
+          "snippet": "HTTP/2 301 ... x-redirect-by: WordPress / location: https://www.advancedproptech.com/",
+          "file": "crawl/home.headers.txt"
+        }
+      ]
+    },
+    "server_stack": {
+      "value": "WordPress + Elementor Pro (Hello Elementor theme), Apache, PHP/7.4.33 (end-of-life since Nov 2022), Yoast SEO v28.6, Jetpack, Google Site Kit",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "x-powered-by: PHP/7.4.33 / server: Apache",
+          "file": "crawl/home.headers.txt"
+        }
+      ]
+    },
+    "tap_to_call_tel_links": {
+      "value": [],
+      "status": "MISSING",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "<span ...>(470) 470-6964</span>  (plain text, no <a href=\"tel:\">). No tel: links found in raw HTML of all 6 pages or in the rendered DOM (rendered-dom-probe.json telLinks=[])."
+        }
+      ]
+    },
+    "phone_numbers_on_site": {
+      "value": [
+        "(470) 470-6964"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/contact/",
+          "snippet": "8215 Roswell Road, Suite 935, Atlanta, GA 30350 (470) 470-6964"
+        },
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "footer on every page: 8215 Roswell Road, Suite 935, Atlanta, GA 30350 (470) 470-6964"
+        }
+      ]
+    },
+    "contact_form": {
+      "present": true,
+      "page": "https://www.advancedproptech.com/contact/",
+      "vendor": "Elementor Pro form (first-party WordPress, posts to admin-ajax via JS)",
+      "third_party_embed": false,
+      "action_url": null,
+      "method": "post",
+      "fields": [
+        {
+          "name": "Your Name",
+          "required": true
+        },
+        {
+          "name": "Your Email",
+          "required": true
+        },
+        {
+          "name": "Phone Number",
+          "required": true
+        },
+        {
+          "name": "Company Name",
+          "required": true
+        },
+        {
+          "name": "Project Name",
+          "required": false
+        },
+        {
+          "name": "How can we help?",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "submit_label": "Send",
+      "captcha_visible": false,
+      "notes": "Contact form exists only on /contact/. No form on the homepage. No quote page (/quote/, /get-a-quote/ = 404). A second Elementor form on /careers/ ('Job Opportunities') is for job applicants.",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/contact/",
+          "snippet": "<form class=\"elementor-form\" method=\"post\" name=\"Contact Form\" aria-label=\"Contact Form\"> ... placeholder=\"Your Name\" required ... placeholder=\"Your Email\" required ... placeholder=\"Phone Number\" required ... placeholder=\"Company Name\" required ... placeholder=\"Project Name\" ... placeholder=\"How can we help?\" ... <span class=\"elementor-button-text\">Send</span>"
+        }
+      ]
+    },
+    "live_chat_widget": {
+      "present": true,
+      "vendor": "LeadConnector (GoHighLevel) chat widget",
+      "widget_id": "6a79e8b1ae5432b1ab56e542",
+      "notes": "Loads on every page. Rendered bubble reads 'Hi there! Have a question? Chat with us here.' Whether it is AI-answered or staffed, and how fast replies come, was not tested (read-only).",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "<script src=\"https://widgets.leadconnectorhq.com/loader.js\" data-resources-url=\"https://widgets.leadconnectorhq.com/chat-widget/loader.js\" data-widget-id=\"6a79e8b1ae5432b1ab56e542\" data-source=\"WEB_USER\">"
+        },
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "rendered: <chat-widget ... class=\"hydrated\"> + bubble text 'Hi there! Have a question? Chat with us here.'",
+          "file": "crawl/rendered-home-mobile.png"
+        }
+      ]
+    },
+    "booking_widget": {
+      "present": false,
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "No calendly/acuity/LeadConnector calendar/iframe found. Rendered DOM iframes=[] on home and contact."
+        }
+      ]
+    },
+    "after_hours_247_claims": {
+      "present": false,
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "0 matches for 24/7, 24 hours, after hours, emergency across home/about/contact text"
+        }
+      ]
+    },
+    "sms_text_us": {
+      "present": false,
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "No sms: links, no 'text us' copy. (GHL chat widget may collect a phone number for SMS follow-up, but nothing on the page offers texting.)"
+        }
+      ]
+    },
+    "mobile_viewport_meta": {
+      "present": true,
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        }
+      ]
+    },
+    "title_meta_description": {
+      "value": {
+        "home_title": "Home - Advanced Property Tech Solutions",
+        "home_meta_description": null,
+        "contact_title": "Contact Us - Advanced Property Tech Solutions",
+        "contact_meta_description": null,
+        "about_meta_description": null
+      },
+      "notes": "Home, contact, about and privacy pages have no meta description (Lighthouse SEO 'meta-description' fails). Title has no city or service keywords (no 'Atlanta', 'access control', 'low voltage'). Only /careers/ and /blog/ have descriptions.",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "<title>Home - Advanced Property Tech Solutions</title> (no <meta name=\"description\">)"
+        }
+      ]
+    },
+    "schema_localbusiness_jsonld": {
+      "present": false,
+      "types_found": [
+        "WebPage",
+        "ImageObject",
+        "BreadcrumbList",
+        "WebSite",
+        "Organization"
+      ],
+      "notes": "Yoast's Organization schema has no address, telephone, geo, openingHours or areaServed. No LocalBusiness or subtype.",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "{\"@type\":\"Organization\",\"name\":\"Advanced Prop Tech, LLC\",\"url\":\"https://www.advancedproptech.com/\",\"logo\":{...},\"sameAs\":[\"https://www.linkedin.com/company/91543642/admin/\"]}"
+        }
+      ]
+    },
+    "nap": {
+      "site": {
+        "name": "Advanced Prop Tech, LLC",
+        "address": "8215 Roswell Road, Suite 935, Atlanta, GA 30350",
+        "phone": "(470) 470-6964"
+      },
+      "gbp": {
+        "address": "8215 Roswell Rd",
+        "phone": "+1 770-674-0700"
+      },
+      "match": {
+        "name": true,
+        "address_street": true,
+        "address_suite_on_gbp": "unknown (GBP value given as street only)",
+        "phone": false
+      },
+      "notes": "PHONE MISMATCH: the site shows (470) 470-6964 everywhere, but the Google Business Profile lists (770) 674-0700. Callers from Google and callers from the site reach different numbers, and the conflict weakens local ranking signals.",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/contact/",
+          "snippet": "8215 Roswell Road, Suite 935, Atlanta, GA 30350 (470) 470-6964"
+        }
+      ]
+    },
+    "social_links": {
+      "value": {
+        "facebook": null,
+        "instagram": null,
+        "linkedin": "https://www.linkedin.com/company/91543642/admin/ (schema sameAs only, not a visible link; the /admin/ path is the owner's admin URL and won't work for the public)",
+        "x": null,
+        "youtube": null,
+        "tiktok": null
+      },
+      "notes": "No visible social icons or links in the header, footer or body of any page.",
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "\"sameAs\":[\"https:\\/\\/www.linkedin.com\\/company\\/91543642\\/admin\\/\"]"
+        }
+      ]
+    },
+    "analytics_pixels": {
+      "value": {
+        "ga4": "G-J5LKH87TEV (gtag via Google Site Kit)",
+        "gtm_container": null,
+        "meta_pixel": null,
+        "google_ads": null,
+        "other": [
+          "Jetpack/WordPress.com stats (stats.wp.com)",
+          "LeadConnector (GHL) widget tracking"
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "dataLayer: [\"config\",\"G-J5LKH87TEV\"]; script src https://www.googletagmanager.com/gtag/js; https://stats.wp.com/e-202641.js. No GTM-, AW-, fbq or connect.facebook.net"
+        }
+      ]
+    },
+    "reviews_testimonials_on_site": {
+      "present": false,
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "0 matches for 'testimonial' or 'review' in visible text of home/about/contact. No review widget (no Google reviews embed, Birdeye, Podium, etc.)"
+        }
+      ]
+    },
+    "copyright_year": {
+      "value": 2026,
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/",
+          "snippet": "© 2026 Advanced Prop Tech, LLC"
+        }
+      ]
+    },
+    "content_freshness": {
+      "value": {
+        "home_modified": "2026-08-11",
+        "contact_modified": "2026-08-28",
+        "latest_blog_post": "2023-06-16"
+      },
+      "evidence": [
+        {
+          "url": "https://www.advancedproptech.com/wp-json/wp/v2/pages",
+          "snippet": "home modified 2026-08-11T17:31:35; contact 2026-08-28T17:51:28",
+          "file": "crawl/pages.json"
+        },
+        {
+          "url": "https://www.advancedproptech.com/wp-json/wp/v2/posts",
+          "snippet": "newest post 2023-06-16 (ERRCS)",
+          "file": "crawl/posts.json"
+        }
+      ]
+    }
+  }
+}

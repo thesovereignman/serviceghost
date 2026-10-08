@@ -7,6 +7,7 @@ import type {
   UltimateScorecardInput,
   UltimateScorecardResult,
   ScorecardFindings,
+  ScorecardScores,
   Finding,
 } from './types'
 import { scoreUltimate } from './scoring'
