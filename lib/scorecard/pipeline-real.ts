@@ -79,7 +79,7 @@ export async function runAdvancedPropTechScorecard(): Promise<UltimateScorecardR
   const crawl = loadFixture('crawl-advanced-prop-tech_dd8c.json')
   const lighthouseMobile = loadFixture('lighthouse-local-mobile-advanced-prop-tech_e9bf.json')
   const lighthouseDesktop = loadFixture('lighthouse-local-desktop-advanced-prop-tech_615c.json')
-  const organicKeywords = loadFixture('labs_ranked_keywords-advanced-prop-tech_7de9.json')
+  const organicKeywords = loadFixture('labs_ranked_keywords_live__advancedproptech.com_b0f2.json')
   
   // Parse organic keyword data
   const organicKWs = Array.isArray(organicKeywords?.tasks?.[0]?.result?.[0]?.items)
