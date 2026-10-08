@@ -1,0 +1,129 @@
+- generic [active] [ref=f24e1]:
+  - generic [ref=f24e3]:
+    - generic [ref=f24e4]:
+      - banner [ref=f24e5]:
+        - generic [ref=f24e6]: Service Ghost
+        - generic [ref=f24e7]: Private scorecard
+      - paragraph [ref=f24e8]: Advanced Prop Tech, LLC
+      - region "Status" [ref=f24e9]:
+        - img "Your score 13 out of 100" [ref=f24e11]:
+          - generic:
+            - generic: "13"
+            - generic: /100
+            - generic: Your score
+        - paragraph [ref=f24e15]: Not showing up when people ask ChatGPT or Google AI for shops like yours
+      - region "AI Visibility" [ref=f24e16]:
+        - text: 🚨 Primary Leak
+        - heading "Not recommended by AI" [level=2] [ref=f24e17]
+        - paragraph [ref=f24e18]: When potential customers ask ChatGPT or Google's AI for security companies in Atlanta, they're shown your competitors instead. This is where jobs leak before people even search Google.
+      - region "Your competition" [ref=f24e19]:
+        - text: Who holds the top 3 spots
+        - paragraph [ref=f24e20]: These are the businesses that show up first when people search Google Maps for security services in your area. They're capturing the jobs you could be getting.
+        - generic [ref=f24e21]:
+          - generic [ref=f24e22]:
+            - generic [ref=f24e23]: "#1"
+            - heading "Security One Services" [level=3] [ref=f24e24]
+            - generic [ref=f24e25]:
+              - generic [ref=f24e26]:
+                - generic [ref=f24e27]: Rating
+                - generic [ref=f24e28]: ⭐ 5
+              - generic [ref=f24e29]:
+                - generic [ref=f24e30]: Reviews
+                - generic [ref=f24e31]: 13 reviews
+              - generic [ref=f24e32]:
+                - generic [ref=f24e33]: New (90d)
+                - generic [ref=f24e34]: "0"
+              - generic [ref=f24e35]:
+                - generic [ref=f24e36]: Reply rate
+                - generic [ref=f24e37]: 100%
+          - generic [ref=f24e38]:
+            - generic [ref=f24e39]: "#2"
+            - heading "True Protection Home Security and Alarm Atlanta" [level=3] [ref=f24e40]
+            - generic [ref=f24e41]:
+              - generic [ref=f24e42]:
+                - generic [ref=f24e43]: Rating
+                - generic [ref=f24e44]: ⭐ 5
+              - generic [ref=f24e45]:
+                - generic [ref=f24e46]: Reviews
+                - generic [ref=f24e47]: 1 reviews
+              - generic [ref=f24e48]:
+                - generic [ref=f24e49]: New (90d)
+                - generic [ref=f24e50]: "0"
+              - generic [ref=f24e51]:
+                - generic [ref=f24e52]: Reply rate
+                - generic [ref=f24e53]: 100%
+            - paragraph [ref=f24e54]: ⚠️ Holding this spot with just 1 review from 2021
+          - generic [ref=f24e55]:
+            - generic [ref=f24e56]: "#3"
+            - heading "Electrician Atlanta" [level=3] [ref=f24e57]
+            - generic [ref=f24e58]:
+              - generic [ref=f24e59]:
+                - generic [ref=f24e60]: Rating
+                - generic [ref=f24e61]: ⭐ 4.6
+              - generic [ref=f24e62]:
+                - generic [ref=f24e63]: Reviews
+                - generic [ref=f24e64]: 93 reviews
+              - generic [ref=f24e65]:
+                - generic [ref=f24e66]: New (90d)
+                - generic [ref=f24e67]: "0"
+              - generic [ref=f24e68]:
+                - generic [ref=f24e69]: Reply rate
+                - generic [ref=f24e70]: 0%
+        - generic [ref=f24e71]:
+          - paragraph [ref=f24e72]: "Your stats:"
+          - paragraph [ref=f24e73]: 0 reviews · 0% reply rate · Google Business Profile exists but nobody has claimed it
+      - region "Score breakdown" [ref=f24e74]:
+        - text: Where you stand
+        - generic [ref=f24e75]:
+          - generic [ref=f24e76]:
+            - group [ref=f24e77]:
+              - generic "AI Visibility 0/18" [ref=f24e78] [cursor=pointer]:
+                - generic [ref=f24e79]: AI Visibility
+                - generic [ref=f24e80]: 0/18
+                - generic [aria-hidden] [ref=f24e81]: ▼
+            - group [ref=f24e82]:
+              - generic "Google Business Profile 1/12" [ref=f24e83] [cursor=pointer]:
+                - generic [ref=f24e84]: Google Business Profile
+                - generic [ref=f24e85]: 1/12
+                - generic [aria-hidden] [ref=f24e86]: ▼
+            - group [ref=f24e87]:
+              - generic "Reviews 0/10" [ref=f24e88] [cursor=pointer]:
+                - generic [ref=f24e89]: Reviews
+                - generic [ref=f24e90]: 0/10
+                - generic [aria-hidden] [ref=f24e91]: ▼
+            - group [ref=f24e92]:
+              - generic "Online Footprint 0/7" [ref=f24e93] [cursor=pointer]:
+                - generic [ref=f24e94]: Online Footprint
+                - generic [ref=f24e95]: 0/7
+                - generic [aria-hidden] [ref=f24e96]: ▼
+          - generic [ref=f24e97]:
+            - group [ref=f24e98]:
+              - generic "Job Capture 4/25" [ref=f24e99] [cursor=pointer]:
+                - generic [ref=f24e100]: Job Capture
+                - generic [ref=f24e101]: 4/25
+                - generic [aria-hidden] [ref=f24e102]: ▼
+            - group [ref=f24e103]:
+              - generic "Website Quality 5/13" [ref=f24e104] [cursor=pointer]:
+                - generic [ref=f24e105]: Website Quality
+                - generic [ref=f24e106]: 5/13
+                - generic [aria-hidden] [ref=f24e107]: ▼
+            - group [ref=f24e108]:
+              - generic "Local Visibility 0/11" [ref=f24e109] [cursor=pointer]:
+                - generic [ref=f24e110]: Local Visibility
+                - generic [ref=f24e111]: 0/11
+                - generic [aria-hidden] [ref=f24e112]: ▼
+            - group [ref=f24e113]:
+              - generic "Marketing 0/4" [ref=f24e114] [cursor=pointer]:
+                - generic [ref=f24e115]: Marketing
+                - generic [ref=f24e116]: 0/4
+                - generic [aria-hidden] [ref=f24e117]: ▼
+      - region "Directory listings" [ref=f24e118]:
+        - text: Online directories
+        - group [ref=f24e119]:
+          - generic "Found in 0 of 6 major directories" [ref=f24e120] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f24e122]: ▼
+    - complementary "Book a call" [ref=f24e123]:
+      - link "Fix these leaks — book a call" [ref=f24e124] [cursor=pointer]:
+        - /url: https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi
+      - paragraph [ref=f24e125]: We walk through your scorecard · 15–20 min
+  - alert [ref=f24e126]
