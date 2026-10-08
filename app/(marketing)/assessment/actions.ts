@@ -86,7 +86,7 @@ async function persistAttribution(leadId: string, attribution: FirstTouchAttribu
   try {
     await db.update(leads).set({ attribution }).where(eq(leads.id, leadId))
   } catch (err) {
-    console.error('[assessment] attribution persist skipped (migration not applied?)', {
+    console.error('[assessment] attribution persist skipped (0004 not applied?)', {
       leadId,
       error: err instanceof Error ? err.message : 'unknown',
     })

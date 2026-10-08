@@ -15,7 +15,7 @@ This is **tracking only**. Payments (Stripe webhook, unlock, checkout) and the H
 
 ## First-touch
 
-Cookie `sg_ft` (90 days, first-party, first write wins) stores `utm_*`, `gclid`, `fbclid`, landing path, and referrer. Copied onto `assessment_submitted` and stored in `leads.attribution` after migration `0003_leads_attribution.sql` is applied. GHL custom fields `utm_source`, `utm_campaign`, and `first_touch` are written when sync is on.
+Cookie `sg_ft` (90 days, first-party, first write wins) stores `utm_*`, `gclid`, `fbclid`, landing path, and referrer. Copied onto `assessment_submitted` and stored in `leads.attribution` after migration `0004_leads_attribution.sql` is applied. GHL custom fields `utm_source`, `utm_campaign`, and `first_touch` are written when sync is on.
 
 ## Canon events (Phase 1)
 
@@ -55,7 +55,7 @@ Replay and heatmaps stay **off** in code.
 
 ## Migration (staged — do not apply)
 
-`db/migrations/0003_leads_attribution.sql` adds `leads.attribution jsonb`. Form submit still works if the column is missing (the write is try/caught). Apply only after Jason says yes:
+`db/migrations/0004_leads_attribution.sql` adds `leads.attribution jsonb`. Numbered 0004 because draft PR 79 already uses `0003_scorecard_v3_attempts.sql`. Form submit still works if the column is missing (the write is try/caught). Apply only after Jason says yes:
 
 ```
 npm run db:migrate
