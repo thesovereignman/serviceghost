@@ -83,7 +83,8 @@ export const SCORECARD_V3_CSS = `
   align-items: start;
 }
 .sc3 .cover h1 { grid-area: h1; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.12; max-width: 18ch; }
-.sc3 .cover-dek { grid-area: dek; font-size: 18px; color: var(--body); max-width: 46ch; margin: 0; }
+.sc3 .cover-lede { grid-area: dek; }
+.sc3 .cover-dek { font-size: 18px; color: var(--body); max-width: 46ch; margin: 0; }
 .sc3 .cover-fact { font: 500 13px var(--mono); color: var(--ink); margin-top: 8px; }
 .sc3 .cover-score { grid-area: score; text-align: right; color: var(--muted); font-size: 13px; }
 .sc3 .cover-score b { display: block; font-size: 28px; color: var(--ink); font-weight: 500; letter-spacing: -.03em; }
@@ -276,10 +277,11 @@ export const SCORECARD_V3_CSS = `
   .sc3 .cover-grid {
     display: flex; flex-direction: column; padding: 8px 16px 20px; gap: 10px;
   }
-  .sc3 .cover h1 { font-size: 28px; max-width: none; }
-  .sc3 .cover-score { text-align: left; order: 4; }
-  .sc3 .cover-dek { order: 3; font-size: 16px; }
+  .sc3 .cover h1 { font-size: 28px; max-width: none; order: 1; }
   .sc3 .cover-proof { order: 2; }
+  .sc3 .cover-lede { order: 3; }
+  .sc3 .cover-dek { font-size: 16px; }
+  .sc3 .cover-score { text-align: left; order: 4; }
   .sc3 .signed { padding: 0 16px 16px; }
   .sc3 .chead, .sc3 .cbody { padding-left: 16px; padding-right: 16px; }
   .sc3 .cdesc { padding-left: 16px; padding-right: 16px; }

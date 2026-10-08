@@ -95,7 +95,7 @@ export function UltimateScorecardV3({ record }: Props) {
           </div>
           <div className="cover-grid">
             <h1>{record.cover.h1}</h1>
-            <div>
+            <div className="cover-lede">
               <p className="cover-dek">{record.cover.dek}</p>
               {record.cover.datedFact ? <p className="cover-fact">{record.cover.datedFact}</p> : null}
             </div>
