@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { breadcrumbSchema, graphSchema, itemListSchema } from '@/lib/seo/jsonld'
@@ -67,7 +65,6 @@ export default function ForTradesHubPage() {
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={jsonLd} />
-      <NavSite />
 
       <section
         className="sg-pad"
@@ -105,8 +102,6 @@ export default function ForTradesHubPage() {
           </Link>
         </p>
       </section>
-
-      <FooterSite tagline="Your business. Your data. Score the leak first." />
     </div>
   )
 }

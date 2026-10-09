@@ -1,7 +1,5 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { NavLanding } from '@/components/marketing/nav'
-import { FooterLanding } from '@/components/marketing/footer'
 import { noIndexMetadata } from '@/lib/seo/metadata'
 import { LaunchCallBooked } from './launch-call-booked'
 
@@ -13,7 +11,6 @@ export const metadata = noIndexMetadata(
 export default function BookConfirmedPage() {
   return (
     <div className="sg-rail">
-      <NavLanding />
       <Suspense fallback={null}>
         <LaunchCallBooked />
       </Suspense>
@@ -46,7 +43,6 @@ export default function BookConfirmedPage() {
           </p>
         </div>
       </section>
-      <FooterLanding />
     </div>
   )
 }

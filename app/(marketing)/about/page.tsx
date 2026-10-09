@@ -1,7 +1,5 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { breadcrumbSchema, graphSchema, personSchema } from '@/lib/seo/jsonld'
@@ -27,7 +25,6 @@ export default function AboutPage() {
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={aboutJsonLd} />
-      <NavSite active="about" />
 
       <section id="about" className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div
@@ -175,8 +172,6 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
-
-      <FooterSite />
     </div>
   )
 }

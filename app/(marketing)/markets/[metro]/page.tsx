@@ -1,7 +1,5 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
 import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -72,7 +70,6 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={jsonLd} />
-      <NavSite />
 
       <section
         className="sg-pad"
@@ -145,7 +142,6 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
       </section>
 
       <FaqSection heading={`${market.name} questions`} items={faqs} />
-      <FooterSite tagline={`${market.name}, ${market.stateCode} · score the leak first.`} />
     </div>
   )
 }

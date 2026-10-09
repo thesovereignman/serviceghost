@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
 import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -42,7 +40,6 @@ export default function GhostCarePage() {
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={jsonLd} />
-      <NavSite active="care" />
 
       <section
         className="sg-pad"
@@ -116,7 +113,6 @@ export default function GhostCarePage() {
       </section>
 
       <FaqSection items={GHOST_CARE_FAQS} heading="Ghost Care questions" />
-      <FooterSite />
     </div>
   )
 }

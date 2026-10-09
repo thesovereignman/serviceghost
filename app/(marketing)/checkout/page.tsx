@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FooterLanding } from '@/components/marketing/footer'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { CheckoutStripeButton } from '@/components/marketing/checkout-stripe-button'
 import { STRIPE_CHECKOUT_URL } from '@/lib/marketing/urls'
 
 export const metadata: Metadata = {
   title: 'Checkout',
-  description: 'Pay the first half of Ghost System — 50% deposit via Stripe.',
+  description: 'Pay for Ghost System via Stripe. $4,997. Month 1 of Ghost Care included.',
   robots: { index: false, follow: false },
 }
 
@@ -56,11 +55,11 @@ export default function CheckoutPage() {
                 margin: '0 0 22px',
               }}
             >
-              Pay the first half.
+              Pay for Ghost System.
             </h1>
             <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 24px' }}>
-              Ghost System is $4,997. 50% deposit starts the clock. Balance invoiced on go-live — not
-              charged automatically. Month 1 of Ghost Care is included.
+              Ghost System is $4,997. Month 1 of Ghost Care is included. Live in 72 business hours
+              of intake and access, or we work free until it is.
             </p>
             <CheckoutStripeButton href={STRIPE_CHECKOUT_URL} />
             <p
@@ -121,7 +120,6 @@ export default function CheckoutPage() {
           </div>
         </div>
       </section>
-      <FooterLanding />
     </div>
   )
 }

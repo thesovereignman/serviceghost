@@ -62,7 +62,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do roofers need Ghost System or just an answering service?',
         answer:
-          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that book into the calendar — so storm and leak jobs don’t die in voicemail.',
+          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that write the job up and send it to you — so storm and leak jobs don’t die in voicemail.',
       },
       {
         question: 'How fast can a roofing capture site go live?',
@@ -120,8 +120,8 @@ export const TRADES: Trade[] = [
     urgency: 'Water damage clocks start the moment the call is missed.',
     seoTitle: 'Plumbing Answering Service + Website | Service Ghost',
     metaDescription:
-      'Answer emergency and after-hours plumbing calls, book the job, and text you the details. Website and Google profile included. Live in 72 hours.',
-    h1: 'Plumbers: burst-pipe calls answered, booked, and sent to you.',
+      'Answer emergency and after-hours plumbing calls, write them up, and send them to you. Website and Google profile included. Live in 72 hours.',
+    h1: 'Plumbers: burst-pipe calls answered, written up, and sent to you.',
     primaryKeywords: [
       'lead capture website for plumbing company',
       'missed calls plumbing business',
@@ -137,7 +137,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can Ghost System handle emergency plumbing calls?',
         answer:
-          'Yes — missed and after-hours paths route toward booking, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
+          'Yes — missed and after-hours calls get answered, written up, and sent to you, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
       },
     ],
   },

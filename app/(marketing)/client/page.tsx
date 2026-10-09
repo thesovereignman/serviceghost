@@ -1,7 +1,5 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { NavLanding } from '@/components/marketing/nav'
-import { FooterLanding } from '@/components/marketing/footer'
 
 export const metadata: Metadata = {
   title: 'Client Desk',
@@ -13,7 +11,6 @@ export const metadata: Metadata = {
 export default function ClientDeskPage() {
   return (
     <div className="sg-rail">
-      <NavLanding />
       <section
         className="sg-pad"
         style={{ paddingTop: 72, paddingBottom: 96, borderBottom: '1.5px solid var(--sg-ink)' }}
@@ -40,7 +37,6 @@ export default function ClientDeskPage() {
           Fix My Leaks with Jason
         </Link>
       </section>
-      <FooterLanding />
     </div>
   )
 }

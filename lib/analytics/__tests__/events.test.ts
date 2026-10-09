@@ -67,6 +67,7 @@ describe('event property builders', () => {
     expect(leadAliasId('abc')).toBe('lead_abc')
     expect(normalizeEmail('  Jason@ServiceGhost.AI ')).toBe('jason@serviceghost.ai')
     expect(EVENT.assessment_submitted).toBe('assessment_submitted')
+    expect(EVENT.assessment_url_entered).toBe('assessment_url_entered')
     expect(EVENT.launch_call_booked).toBe('launch_call_booked')
   })
 })

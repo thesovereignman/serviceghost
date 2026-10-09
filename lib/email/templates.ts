@@ -61,7 +61,7 @@ export function generateScorecardConfirmationEmail(params: {
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
                 We're analyzing your site right now to see where leads are slipping through the cracks. 
-                You'll get your personalized scorecard in the next 24-48 hours.
+                You'll get your personalized scorecard in the next 24 to 48 hours.
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">

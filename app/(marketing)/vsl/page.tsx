@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GhostMark } from '@/components/marketing/ghost-mark'
-import { FooterLanding } from '@/components/marketing/footer'
 import { VslPlayer } from '@/components/marketing/vsl-player'
 import { pageMetadata } from '@/lib/seo/metadata'
 
@@ -100,7 +99,6 @@ export default function VslPage() {
       </section>
 
       <div style={{ background: 'var(--sg-paper)' }}>
-        <FooterLanding />
       </div>
     </div>
   )

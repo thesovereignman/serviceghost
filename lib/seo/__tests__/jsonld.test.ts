@@ -113,6 +113,7 @@ describe('sitemap allowlist', () => {
   it('includes ghost-system and ghost-care, omits markets children', () => {
     expect(SITEMAP_PATHS).toContain('/ghost-system')
     expect(SITEMAP_PATHS).toContain('/ghost-care')
+    expect(SITEMAP_PATHS).toContain('/ai-answering-service-for-contractors')
     expect(SITEMAP_PATHS).not.toContain('/ghost-managed')
     expect(SITEMAP_PATHS).not.toContain('/job-capture')
     expect(allMarketPaths().length).toBeGreaterThanOrEqual(19)

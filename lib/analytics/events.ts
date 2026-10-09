@@ -6,6 +6,7 @@ import {
 /** Canon event names. One place to rename. Do not rename `$pageview`. */
 export const EVENT = {
   assessment_started: 'assessment_started',
+  assessment_url_entered: 'assessment_url_entered',
   assessment_submitted: 'assessment_submitted',
   cta_clicked: 'cta_clicked',
   launch_call_booked: 'launch_call_booked',
@@ -13,7 +14,7 @@ export const EVENT = {
 
 export type AnalyticsEventName = (typeof EVENT)[keyof typeof EVENT]
 
-export type AssessmentSurface = 'page' | 'landing' | 'hero' | 'assessment'
+export type AssessmentSurface = 'page' | 'landing' | 'hero' | 'assessment' | 'start'
 
 export type CtaClickedProps = {
   cta_id: string

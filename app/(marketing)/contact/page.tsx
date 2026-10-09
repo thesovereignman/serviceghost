@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { ContactForm } from '@/components/marketing/contact-form'
 import { pageMetadata } from '@/lib/seo/metadata'
 
@@ -15,7 +13,6 @@ const BOOK = '/book'
 export default function ContactPage() {
   return (
     <div className="sg-rail sg-rail-wide">
-      <NavSite />
       <section className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div className="sg-pad" style={{ paddingTop: 64, paddingBottom: 64, borderRight: '1.5px solid var(--sg-rule)' }}>
           <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 14 }}>
@@ -39,7 +36,6 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </section>
-      <FooterSite />
     </div>
   )
 }

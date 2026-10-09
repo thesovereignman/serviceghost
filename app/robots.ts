@@ -18,6 +18,7 @@ export default function robots(): MetadataRoute.Robots {
           '/team',
           '/team/',
           '/book/confirmed',
+          '/assessment/start',
           '/t/',
           '/tools/',
           '/aptspeed-scorecard',

@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -76,7 +74,6 @@ function StatusPill({ status }: { status: LedgerEntry['status'] }) {
 export default function LedgerPage() {
   return (
     <div className="sg-rail sg-rail-wide">
-      <NavSite active="work" />
 
       <section
         className="sg-pad"
@@ -212,8 +209,6 @@ export default function LedgerPage() {
           .
         </p>
       </section>
-
-      <FooterSite />
     </div>
   )
 }

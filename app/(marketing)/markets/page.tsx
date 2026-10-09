@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { breadcrumbSchema, graphSchema } from '@/lib/seo/jsonld'
@@ -30,7 +28,6 @@ export default function MarketsHubPage() {
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={jsonLd} />
-      <NavSite />
 
       <section
         className="sg-pad"
@@ -91,8 +88,6 @@ export default function MarketsHubPage() {
           </Link>
         </p>
       </section>
-
-      <FooterSite tagline="Growth metros · same Ghost System install." />
     </div>
   )
 }

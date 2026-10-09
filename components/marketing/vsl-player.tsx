@@ -193,7 +193,7 @@ export function VslPlayer() {
               color: 'var(--sg-paper)',
             }}
           >
-            Free · within a day · nothing to cancel
+            Free · 24 to 48 hours · nothing to cancel
           </div>
         </div>
       ) : null}
