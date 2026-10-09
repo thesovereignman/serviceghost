@@ -37,7 +37,7 @@ export default function ClientDeskPage() {
           Monday rhythm in their own GHL; this route is the future SG-branded shell.
         </p>
         <Link className="sg-btn sg-btn-primary" href="/book">
-          Book Launch Call
+          Fix My Leaks with Jason
         </Link>
       </section>
       <FooterLanding />

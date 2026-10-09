@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: { template: '%s — Service Ghost', default: 'Service Ghost' },
   description:
-    'DFY job capture for money trades. Live lead-capture site in 72 business hours. Across the US.',
+    'Ghost System for high-ticket trades: a website you own, a phone agent, and a Google profile that works. Live in 72 business hours. Across the US.',
 }
 
 /**

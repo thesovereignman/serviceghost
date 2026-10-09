@@ -5,45 +5,45 @@ import { FaqSection } from '@/components/marketing/faq-section'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { HOW_IT_WORKS_FAQS } from '@/lib/seo/faqs'
+import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import {
   breadcrumbSchema,
   faqPageSchema,
   graphSchema,
-  organizationSchema,
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'How it works',
+  title: 'How Service Ghost Works: Score, Call, Live in 72 Hours',
   description:
-    'Score the leak, pick the path, go live in 72 business hours, then cover phones — Job Capture for high-ticket trades and home services.',
+    "Get your free Job Leak Score, talk to Jason for 15 minutes, go live in 72 business hours, then keep it running. Here's what happens to every call you miss.",
   path: '/how-it-works',
+  absolute: true,
 })
 
 const STEPS = [
   {
     n: '01',
     title: 'Score the leak',
-    body: 'Start with a free Job Leak Scorecard. We map site and phone gaps in owner language — jobs and calls, not SEO scores.',
+    body: 'Start with a free Job Leak Scorecard: your Job Leak Score and top 3 leaks, in owner language — jobs and calls, not SEO scores.',
   },
   {
     n: '02',
-    title: 'Pick the path',
-    body: 'Book a Launch Call. Choose Job Capture Launch ($4,997), Website Launch ($1,997), or Ghost Agent — C is the default when the site is the leak.',
+    title: 'Talk to Jason for 15 minutes',
+    body: 'Answer a few quick questions, then book a free 15-minute call. Jason shows you where jobs leak and what to fix first. No obligation.',
   },
   {
     n: '03',
     title: 'Go live in 72 business hours',
-    body: 'We set up a lead-capture website for your business. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
+    body: 'We install the Ghost System: your lead-capture website, the voice agent, and Google Business Profile cleanup. Live on the agreed domain or temp subdomain in 72 business hours — or we work free until it is.',
   },
   {
     n: '04',
-    title: 'Cover phones + optimize',
-    body: 'Missed calls, after-hours, and estimate follow-up route to a booking agent wired to the same CRM. You stay on the tools; jobs book into the calendar.',
+    title: 'Ghost Managed keeps it fixed',
+    body: '$497/mo: the voice agent stays live, your Google Business Profile is managed, leaks are monitored, and you get a monthly leak report. Cancel any month. No setup fee.',
   },
 ] as const
 
 const jsonLd = graphSchema(
-  organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'How it works', path: '/how-it-works' },
@@ -73,10 +73,10 @@ export default function HowItWorksPage() {
             maxWidth: '18ch',
           }}
         >
-          How does Service Ghost work?
+          How missed calls become booked jobs, in four steps.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost is DFY job capture for money trades: diagnose the leak, launch a lead-capture website you own within 72 business hours, then put a Ghost on the phones so missed calls become booked jobs.
+          Service Ghost installs the Ghost System for high-ticket trades: diagnose the leak, launch a lead-capture website you own with a voice agent on the phones within 72 business hours, then Ghost Managed keeps it fixed so missed calls become booked jobs.
         </p>
       </section>
 
@@ -131,14 +131,12 @@ export default function HowItWorksPage() {
         }}
       >
         <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)', maxWidth: '42ch' }}>
-          Next: get the free Scorecard, or skip to a Launch Call if you already know the leak.
+          Next: talk to Jason for 15 minutes (free, no obligation), or start with the free Job Leak Scorecard.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
+          <FixLeaksCta style={{ padding: '14px 22px' }} />
           <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
             Free Scorecard
-          </Link>
-          <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '14px 22px' }}>
-            Book Launch Call
           </Link>
         </div>
       </section>

@@ -7,7 +7,7 @@ export const LAUNCH_CALL_URL =
   process.env.NEXT_PUBLIC_LAUNCH_CALL_URL ||
   'https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi'
 
-/** Job Capture Launch — 50% deposit ($2,498.50). */
+/** Ghost System — 50% deposit ($2,498.50). */
 export const STRIPE_CHECKOUT_URL =
   process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL ||
   'https://buy.stripe.com/28E00k6sebmo19Q8Z633W00'

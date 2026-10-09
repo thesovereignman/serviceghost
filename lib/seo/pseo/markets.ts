@@ -1,5 +1,5 @@
 /**
- * Priority growth markets for Tier A/B Job Capture expansion.
+ * Priority growth markets — live as noindex pages, omitted from the sitemap.
  * Seed metros from Census Vintage 2025 + boom corridors (TX, NC, TN, AL, OK, ID)
  * plus core Tampa / San Francisco.
  */
@@ -389,15 +389,15 @@ export function marketFaqs(market: Market): { question: string; answer: string }
   return [
     {
       question: `Does Service Ghost serve contractors in ${market.name}?`,
-      answer: `Yes. Job Capture installs a mobile lead-capture website you own and covers missed and after-hours calls — the same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free Job Leak Scorecard.`,
+      answer: `Yes. The Ghost System installs a mobile lead-capture website you own and covers missed and after-hours calls — the same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free Job Leak Scorecard.`,
     },
     {
-      question: `What trades in ${market.region} fit Job Capture?`,
-      answer: `Any owner-op trade where after-hours calls and mobile booking decide who gets the job — roofing, HVAC, plumbing, electrical, plus adjacent niches like garage doors, pest, restoration, and more. Browse the full trade list on the Job Capture trades hub.`,
+      question: `What trades in ${market.region} fit Service Ghost?`,
+      answer: `Any owner-op trade where after-hours calls and mobile booking decide who gets the job — roofing, HVAC, plumbing, electrical, plus adjacent niches like garage doors, pest, restoration, and more. Browse the full trade list on the trades hub.`,
     },
     {
       question: `How do I start in ${market.name}?`,
-      answer: `Get a free Job Leak Scorecard (human-reviewed, back within a day), then book a Launch Call. Job Capture Launch is $4,997 and goes live in 72 business hours of intake and access — or we work free until it is.`,
+      answer: `Get a free Job Leak Scorecard (human-reviewed, back within a day), then talk to Jason for 15 minutes, free and no obligation. The Ghost System is $4,997 and goes live in 72 business hours of intake and access — or we work free until it is.`,
     },
   ]
 }

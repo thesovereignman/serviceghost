@@ -55,7 +55,7 @@ export function generateScorecardConfirmationEmail(params: {
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">
-                In the meantime, want to fast-track this? Book a <strong>Launch Call</strong> and we'll walk 
+                In the meantime, want to fast-track this? <strong>Fix My Leaks with Jason</strong> — 15 minutes, no obligation — and we'll walk 
                 through your biggest lead-capture opportunities together.
               </p>
               
@@ -65,7 +65,7 @@ export function generateScorecardConfirmationEmail(params: {
                   <td align="center" style="padding:8px 0 24px">
                     <a href="${launchCallUrl}" 
                        style="display:inline-block;padding:16px 32px;background:#111;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600;letter-spacing:-0.01em">
-                      Book Your Launch Call →
+                      Fix My Leaks with Jason →
                     </a>
                   </td>
                 </tr>
@@ -81,7 +81,7 @@ export function generateScorecardConfirmationEmail(params: {
           <tr>
             <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
               <p style="margin:0;font-size:13px;color:#888;text-align:center">
-                Service Ghost · Job Capture for Home Service Companies
+                Service Ghost · Ghost System for Home Service Companies
               </p>
             </td>
           </tr>
@@ -96,7 +96,7 @@ export function generateScorecardConfirmationEmail(params: {
 
 /**
  * Generate the scorecard ready email HTML for prospects (Path A).
- * Includes personalized greeting, private scorecard link, and Launch Call CTA.
+ * Includes personalized greeting, private scorecard link, and the free 15-minute call CTA.
  */
 export function generateScorecardReadyEmail(params: {
   name: string
@@ -157,7 +157,7 @@ export function generateScorecardReadyEmail(params: {
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">
-                Want to walk through it together? Book a <strong>Launch Call</strong> and we'll go over 
+                Want to walk through it together? <strong>Fix My Leaks with Jason</strong> — 15 minutes, no obligation — and we'll go over 
                 your biggest opportunities.
               </p>
               
@@ -167,7 +167,7 @@ export function generateScorecardReadyEmail(params: {
                   <td align="center" style="padding:8px 0 24px">
                     <a href="${launchCallUrl}" 
                        style="display:inline-block;padding:14px 28px;background:#fff;color:#111;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;border:1.5px solid #e0e0e0">
-                      Book Your Launch Call
+                      Fix My Leaks with Jason
                     </a>
                   </td>
                 </tr>
@@ -183,7 +183,7 @@ export function generateScorecardReadyEmail(params: {
           <tr>
             <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
               <p style="margin:0;font-size:13px;color:#888;text-align:center">
-                Service Ghost · Job Capture for Home Service Companies
+                Service Ghost · Ghost System for Home Service Companies
               </p>
             </td>
           </tr>
@@ -218,7 +218,7 @@ export function generateLeadNotificationEmail(lead: {
         : lead.source === 'redesign'
           ? 'Redesign landing page ($199 offer)'
           : lead.source === 'contact'
-            ? 'Contact / Launch Call form'
+            ? 'Contact / Fix My Leaks with Jason form'
             : lead.source === 'roof-estimate'
               ? 'Roof estimate calculator (homeowner demo)'
               : lead.source === 'roof-estimate-contractor'
@@ -332,7 +332,7 @@ export function generateScorecardTeaserEmail(params: {
           <tr>
             <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
               <p style="margin:0;font-size:13px;color:#888;text-align:center">
-                Service Ghost · Job Capture for Home Service Companies
+                Service Ghost · Ghost System for Home Service Companies
               </p>
             </td>
           </tr>

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -10,7 +11,6 @@ import {
   faqPageSchema,
   FLAGSHIP_OFFERS,
   graphSchema,
-  organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
 import { getMarket, MARKETS, marketFaqs, type Market } from '@/lib/seo/pseo/markets'
@@ -29,9 +29,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const market = getMarket(slug)
   if (!market) return {}
   return pageMetadata({
-    title: `Job Capture in ${market.name}, ${market.stateCode}`,
-    description: `Missed-call and mobile job capture for home-service contractors in ${market.region}. Live website setup + after-hours coverage — free Job Leak Scorecard.`,
+    title: `Missed-call coverage in ${market.name}, ${market.stateCode}`,
+    description: `Missed-call and after-hours coverage for home-service contractors in ${market.region}. Start with a free Job Leak Scorecard.`,
     path: `/markets/${market.slug}`,
+    noIndex: true,
+    noIndexFollow: true,
   })
 }
 
@@ -52,15 +54,14 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
   const areaServed = [market.name, ...market.hotspots.slice(0, 4)]
 
   const jsonLd = graphSchema(
-    organizationSchema(),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Markets', path: '/markets' },
       { name: `${market.name}, ${market.stateCode}`, path },
     ]),
     serviceSchema({
-      name: `Job Capture — ${market.name}`,
-      description: `DFY job capture for money trades in ${market.region}: lead-capture site plus missed-call and after-hours booking.`,
+      name: `Ghost System — ${market.name}`,
+      description: `Done-for-you job capture for money trades in ${market.region}: a website you own plus missed-call and after-hours booking.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed,
@@ -92,43 +93,26 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
           How do {market.name} contractors stop missed after-hours jobs?
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          In {market.region}, Job Capture installs a mobile lead-capture website you own and covers missed
+          In {market.region}, the Ghost System installs a mobile lead-capture website you own and covers missed
           and after-hours calls so booked jobs don’t die in voicemail. {market.growthAngle} Start with a free Job Leak
           Scorecard.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
+          <FixLeaksCta style={{ padding: '16px 24px' }} />
+          <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
             Get Job Leak Scorecard
-          </Link>
-          <Link href="/book" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
-            Book a Launch Call
           </Link>
         </div>
       </section>
 
-      <section className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderRight: '1.5px solid var(--sg-rule)' }}>
-          <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Focus cities & corridors</h2>
-          <p style={{ fontSize: 15.5, lineHeight: 1.65, color: 'var(--sg-muted)', margin: '0 0 16px' }}>
-            Not fake customer lists — growth pockets we prioritize for outbound and content:
-          </p>
-          <div style={{ fontSize: 16, lineHeight: 1.9 }}>
-            {market.hotspots.map((h) => (
-              <div key={h} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
-                {h}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
-          <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Search intent here</h2>
-          <div style={{ fontSize: 15, lineHeight: 1.85 }}>
-            {[...market.primaryKeywords, ...market.secondaryKeywords.slice(0, 2)].map((kw) => (
-              <div key={kw} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
-                {kw}
-              </div>
-            ))}
-          </div>
+      <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
+        <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Cities we cover from here</h2>
+        <div style={{ fontSize: 16, lineHeight: 1.9 }}>
+          {market.hotspots.map((h) => (
+            <div key={h} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
+              {h}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -142,7 +126,7 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
           ))}
         </div>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live in
+          Ghost System is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live in
           72 business hours. You own your account and data; we install capture and phone coverage.
         </p>
         <p style={{ fontSize: 15, margin: '20px 0 0' }}>
@@ -154,8 +138,8 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
             All markets →
           </Link>
           {' · '}
-          <Link href="/job-capture" style={{ color: 'var(--sg-ink)' }}>
-            Job Capture →
+          <Link href="/ghost-system" style={{ color: 'var(--sg-ink)' }}>
+            Ghost System →
           </Link>
         </p>
       </section>

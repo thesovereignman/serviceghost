@@ -3,14 +3,15 @@ import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { breadcrumbSchema, graphSchema, organizationSchema } from '@/lib/seo/jsonld'
+import { breadcrumbSchema, graphSchema, itemListSchema } from '@/lib/seo/jsonld'
 import { TRADES, tradesByTier } from '@/lib/seo/pseo/trades'
 
 export const metadata = pageMetadata({
-  title: 'Job Capture by trade',
+  title: 'Trades We Serve: Home and Commercial Contractors',
   description:
-    'Job Capture for roofing, HVAC, plumbing, electrical, and expanded home-service trades — stop missed after-hours calls with a lead-capture site and phone coverage.',
+    'Roofing, HVAC, plumbing, electrical, restoration, garage doors, and 17 more trades. Same leak: missed calls, after-hours calls, and dispatch.',
   path: '/for',
+  absolute: true,
 })
 
 const TIER_LABEL: Record<string, string> = {
@@ -20,11 +21,14 @@ const TIER_LABEL: Record<string, string> = {
 }
 
 const jsonLd = graphSchema(
-  organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Trades', path: '/for' },
-  ])
+  ]),
+  itemListSchema({
+    name: 'Trades Service Ghost serves',
+    items: TRADES.map((t) => ({ name: t.name, url: `/for/${t.slug}` })),
+  })
 )
 
 function TradeList({ tier }: { tier: 'core' | 'A' | 'B' }) {
@@ -70,7 +74,7 @@ export default function ForTradesHubPage() {
         style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
       >
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          Trades · Job Capture
+          Trades · Ghost System
         </div>
         <h1
           style={{
@@ -81,11 +85,11 @@ export default function ForTradesHubPage() {
             maxWidth: '18ch',
           }}
         >
-          Which trades does Job Capture serve?
+          If you service homes or buildings, your calls leak the same way.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost builds Job Capture for owner-ops where missed and after-hours calls leak revenue —{' '}
-          {TRADES.length} trade pages below. Same offer everywhere: live lead capture site + phone coverage, starting
+          Service Ghost builds the Ghost System for owner-ops where missed and after-hours calls leak revenue —{' '}
+          {TRADES.length} trade pages below. Same offer everywhere: a website you own plus phone coverage, starting
           with a free Job Leak Scorecard.
         </p>
       </section>

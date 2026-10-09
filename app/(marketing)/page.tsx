@@ -8,42 +8,43 @@ import { LeadLoop } from '@/components/marketing/lead-loop'
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import {
   faqPageSchema,
   graphSchema,
-  organizationSchema,
   serviceSchema,
-  websiteSchema,
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Ghost System for high-ticket trades',
+  title: 'Service Ghost | Missed Calls Become Booked Jobs',
   description:
-    'The done-for-you AI marketing system for high-ticket trades: lead-capture website, voice agent, and Google Business Profile management. Live in 72 hours.',
+    'A website you own, a phone agent on your lines, and a Google profile that works. Live in 72 business hours or we work free. Built for contractors.',
   path: '/',
+  absolute: true,
 })
 
 const HOME_OFFERS = [
   {
     name: 'Ghost System',
     description:
-      'Capture site + voice agent + GBP cleanup. Live in 72 business hours or we work free until it is. 50% deposit reserves one of four weekly install slots. Deposits are non-refundable.',
+      'One-time install: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup. Live in 72 business hours of completed intake and access, or we work free until it is. Includes month one of Ghost Managed. A 50% non-refundable deposit reserves one of four weekly install slots.',
     price: '4997',
-    url: '/book',
+    url: '/ghost-system',
   },
   {
     name: 'Ghost Managed',
     description:
-      'Voice agent + GBP management + ongoing leak monitoring. Monthly leak report. Cancel any month.',
+      'Monthly: voice agent, Google Business Profile management, ongoing leak monitoring, and a monthly leak report. Cancel any month. No setup fee.',
     price: '497',
-    url: '/book',
+    url: '/ghost-managed',
+    unit: 'MON' as const,
   },
   {
     name: 'Job Leak Scorecard',
     description:
-      'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
+      'Free scorecard: your Job Leak Score and your top 3 leaks, human-reviewed, back within a day.',
     price: '0',
-    url: '/#scan',
+    url: '/assessment',
   },
 ]
 
@@ -56,7 +57,7 @@ const HOME_FAQS = [
   {
     question: "I've been burned by agencies.",
     answer:
-      "We're not a 90-day rebrand. Ghost System is a 72-hour install of your website, voice agent, and GBP cleanup — then managed monthly. Written timeline: live in 72 business hours or we work free until it is.",
+      "We're not a 90-day rebrand. Ghost System is a 72-business-hour install of your website, voice agent, and GBP cleanup — then Ghost Managed keeps it fixed monthly. Written timeline: live in 72 business hours or we work free until it is.",
   },
   {
     question: "Isn't this another platform I'd have to manage?",
@@ -76,13 +77,12 @@ const HOME_FAQS = [
 ]
 
 const homeJsonLd = graphSchema(
-  organizationSchema(),
-  websiteSchema(),
   serviceSchema({
+    id: 'https://serviceghost.ai/#ghost-system',
     name: 'Ghost System',
     description:
-      'Missed calls become booked jobs. Done-for-you AI marketing system for high-ticket trades and home services: lead-capture website you own, voice agent on the phones, and managed Google Business Profile — across the US.',
-    url: '/',
+      'Missed calls become booked jobs. A done-for-you job-capture system for high-ticket trades and home services: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup, live in 72 business hours and kept running by Ghost Managed. Across the US.',
+    url: '/ghost-system',
     offers: HOME_OFFERS,
   }),
   faqPageSchema(HOME_FAQS)
@@ -153,7 +153,7 @@ export default function HomePage() {
             <GhostMark size={28} />
           </div>
           <div className="sg-eyebrow sg-hero-eyebrow" style={{ color: 'var(--sg-madder)' }}>
-            The AI marketing system for high-ticket home services · Across the US
+            Ghost System · for contractors who service homes and buildings · Across the US
           </div>
           <h1
             className="sg-hero-h1"
@@ -165,7 +165,7 @@ export default function HomePage() {
               textWrap: 'balance',
             }}
           >
-            Missed calls become booked jobs. Live in 72 hours.
+            Missed calls become booked jobs.
           </h1>
           <p
             className="sg-hero-sub"
@@ -176,11 +176,26 @@ export default function HomePage() {
               maxWidth: '52ch',
             }}
           >
-            A lead-capture website, a voice agent on the phones, and a fixed Google Business
-            Profile — one system, so owners of high-ticket trades and home services stay on
-            the tools.
+            The Ghost System installs a lead-capture website you own, a voice agent on the phones,
+            and a fixed Google Business Profile, live in 72 business hours or we work free until it
+            is. One system, so you stay on the tools while jobs book.
           </p>
+          <div style={{ display: 'flex', justifyContent: 'center', margin: '8px 0 22px' }}>
+            <FixLeaksCta align="center" style={{ padding: '16px 26px' }} />
+          </div>
           <div className="sg-panel" style={{ padding: 24, textAlign: 'left', maxWidth: 760, margin: '0 auto' }}>
+            <p
+              style={{
+                fontFamily: 'var(--sg-font-mono)',
+                fontSize: 12,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: 'var(--sg-muted)',
+                margin: '0 0 14px',
+              }}
+            >
+              Or start with the free Job Leak Scorecard
+            </p>
             <HeroScanForm />
           </div>
           <p
@@ -510,13 +525,13 @@ export default function HomePage() {
               margin: '0 0 34px',
             }}
           >
-            Get the Ghost System.
+            Missed calls become booked jobs. Get the Ghost System.
           </h2>
           <div style={{ maxWidth: 560, margin: '0 auto 34px', textAlign: 'left' }}>
             {(
               [
-                'Free Job Leak Scorecard — or skip straight to a Launch Call.',
-                '15–20 min Launch Call → Ghost System install or Ghost Managed.',
+                'Fix My Leaks with Jason — 15 minutes, no obligation. Not ready? Start with the free Job Leak Scorecard.',
+                'In 15 minutes, Jason shows you where jobs leak and what to fix first → Ghost System install, then Ghost Managed.',
                 '50% deposit → live in ≤72 business hours. Four installs a week, max.',
               ] as const
             ).map((t, i, arr) => (
@@ -555,9 +570,7 @@ export default function HomePage() {
               scrollMarginTop: 84,
             }}
           >
-            <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '16px 26px' }}>
-              Book Launch Call
-            </Link>
+            <FixLeaksCta style={{ padding: '16px 26px' }} />
             <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
               Get Job Leak Scorecard
             </a>

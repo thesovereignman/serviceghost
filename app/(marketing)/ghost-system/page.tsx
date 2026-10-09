@@ -2,58 +2,60 @@ import Link from 'next/link'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { JOB_CAPTURE_FAQS } from '@/lib/seo/faqs'
+import { GHOST_SYSTEM_FAQS } from '@/lib/seo/faqs'
 import {
   breadcrumbSchema,
   faqPageSchema,
   graphSchema,
-  organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Job Capture Launch',
+  title: 'Ghost System: Website + Phone Agent, Live in 72 Hours',
   description:
-    'Job Capture Launch $4,997 — live lead-capture website you own plus Ghost on the phones in 72 business hours for high-ticket trades and home services.',
-  path: '/job-capture',
+    '$4,997 one-time. A website you own, a phone agent that answers missed and after-hours calls, and Google Business Profile cleanup. Live in 72 business hours.',
+  path: '/ghost-system',
+  absolute: true,
 })
 
 const INCLUDED = [
   'Live lead-capture site ≤72 business hours',
   'Mobile-first forms → CRM · calendar-ready',
-  'Missed-call / after-hours path',
+  'Voice agent on missed and after-hours calls',
   'Estimate follow-up that books',
   'Google Business Profile cleanup',
-  'Month 1 Ghost Agent included',
+  'Month 1 of Ghost Managed included',
 ] as const
 
 const jsonLd = graphSchema(
-  organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Job Capture', path: '/job-capture' },
+    { name: 'Ghost System', path: '/ghost-system' },
   ]),
   serviceSchema({
-    name: 'Job Capture Launch',
+    id: 'https://serviceghost.ai/#ghost-system',
+    name: 'Ghost System',
+    serviceType: 'Website and call answering installation for contractors',
     description:
-      'Live lead-capture website you own plus Ghost phone coverage and month 1 — for high-ticket trades and home services.',
-    url: '/job-capture',
+      'A done-for-you job-capture install for high-ticket trades: a lead-capture website you own, a voice agent on missed and after-hours calls, and Google Business Profile cleanup. Live in 72 business hours. Month one of Ghost Managed included.',
+    url: '/ghost-system',
     offers: [
       {
-        name: 'Job Capture Launch',
+        name: 'Ghost System',
         description:
-          'Live lead-capture website you own + Ghost on the phones + month 1. Live in 72 business hours.',
+          'Lead-capture website you own + voice agent on the phones + Google Business Profile cleanup. Live in 72 business hours or we work free until it is. Includes month 1 of Ghost Managed.',
         price: '4997',
-        url: '/job-capture',
+        url: '/ghost-system',
       },
     ],
   }),
-  faqPageSchema([...JOB_CAPTURE_FAQS])
+  faqPageSchema([...GHOST_SYSTEM_FAQS])
 )
 
-export default function JobCapturePage() {
+export default function GhostSystemPage() {
   return (
     <div className="sg-rail sg-rail-wide">
       <JsonLd data={jsonLd} />
@@ -64,7 +66,7 @@ export default function JobCapturePage() {
         style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
       >
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          Flagship · Job Capture Launch
+          Flagship · Ghost System
         </div>
         <h1
           style={{
@@ -72,21 +74,20 @@ export default function JobCapturePage() {
             lineHeight: 1.03,
             letterSpacing: '-0.02em',
             margin: '0 0 20px',
-            maxWidth: '16ch',
+            maxWidth: '22ch',
           }}
         >
-          What is Job Capture?
+          Ghost System: your site, your phones, and your Google profile, fixed in 72 business hours.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          Job Capture is Service Ghost&apos;s flagship for money trades: a mobile-first lead-capture website{' '}
-          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> plus a Ghost on
-          missed and after-hours calls — so jobs book while owners stay on the tools. One payment:{' '}
-          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>$4,997</strong>. Live in 72 business hours.
+          The Ghost System is Service Ghost&apos;s done-for-you install for high-ticket trades: a
+          mobile-first lead-capture website you own, a voice agent on missed and after-hours calls,
+          and a fixed Google Business Profile — so jobs book while owners stay on the tools. One
+          payment: <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>$4,997</strong>. Live
+          in 72 business hours. Month one of Ghost Managed is included.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/book" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
-            Book Job Capture
-          </Link>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
+          <FixLeaksCta style={{ padding: '16px 24px' }} />
           <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
             Get Job Leak Scorecard
           </Link>
@@ -104,19 +105,22 @@ export default function JobCapturePage() {
             ))}
           </div>
         </div>
-        <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
-          <h2 style={{ fontSize: 28, lineHeight: 1.12, margin: '0 0 20px' }}>Who it&apos;s for</h2>
+        <div id="ghost-managed" className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
+          <h2 style={{ fontSize: 28, lineHeight: 1.12, margin: '0 0 20px' }}>
+            After launch: Ghost Managed, $497/mo
+          </h2>
           <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px' }}>
-            High-ticket trades and home services — roofing, HVAC, plumbing, electrical, and 19 more —
-            across the US — when the leak is a weak capture site <em>and</em> uncovered phones.
+            Optional after month one. The voice agent stays live, your Google Business Profile is
+            managed, leaks are monitored, and you get a monthly leak report. Cancel any month. No
+            setup fee. You can also buy Ghost Managed on its own.
           </p>
-          <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
-            Not an SEO agency, not a seat-fee SaaS, not a chatbot widget. You own the account and data; we install capture and
-            phone coverage.
-          </p>
-          <p style={{ marginTop: 24, fontSize: 14 }}>
+          <p style={{ margin: 0, fontSize: 14 }}>
+            <Link href="/ghost-managed" style={{ color: 'var(--sg-ink)' }}>
+              See Ghost Managed →
+            </Link>
+            {' · '}
             <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>
-              See how it works →
+              How it works →
             </Link>
             {' · '}
             <Link href="/pricing" style={{ color: 'var(--sg-ink)' }}>
@@ -126,7 +130,7 @@ export default function JobCapturePage() {
         </div>
       </section>
 
-      <FaqSection items={JOB_CAPTURE_FAQS} heading="Job Capture questions" />
+      <FaqSection items={GHOST_SYSTEM_FAQS} heading="Ghost System questions" />
 
       <section
         className="sg-pad"
@@ -150,16 +154,13 @@ export default function JobCapturePage() {
           Ready when the week still has capacity.
         </div>
         <p style={{ fontSize: 15, lineHeight: 1.6, opacity: 0.8, maxWidth: '48ch', margin: '0 0 24px' }}>
-          Four installs a week, max. 50% deposit to start; site live in ≤72 business hours or we work free until
-          it is.
+          Four installs a week, max. 50% non-refundable deposit to start; site live in ≤72 business
+          hours or we work free until it is.
         </p>
-        <Link
-          href="/book"
+        <FixLeaksCta
           className="sg-btn sg-btn-primary"
           style={{ padding: '16px 24px', display: 'inline-block' }}
-        >
-          Book a Launch Call
-        </Link>
+        />
       </section>
 
       <FooterSite />

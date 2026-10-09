@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { GhostMark } from './ghost-mark'
+import { FixLeaksCta } from './fix-leaks-cta'
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 
 /** Landing header — mark + wordmark + call (when configured) + madder Book CTA. */
@@ -25,9 +26,7 @@ export function NavLanding() {
             </span>
           </a>
         )}
-        <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">
-          Book Launch Call
-        </Link>
+        <FixLeaksCta className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
       </div>
     </header>
   )
@@ -70,6 +69,7 @@ export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'a
           )
         })}
       </nav>
+      <FixLeaksCta className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
     </header>
   )
 }

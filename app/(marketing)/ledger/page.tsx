@@ -46,7 +46,7 @@ const ENTRIES: LedgerEntry[] = [
     market: 'Across the US',
     status: 'ours',
     headline: 'Service Ghost — building in public on our own stack',
-    body: 'We run Job Capture on ourselves first. Scorecard → deposit → install capacity. This page will fill with client ledgers as installs clear for publication.',
+    body: 'We run Ghost System on ourselves first. Scorecard → deposit → install capacity. This page will fill with client ledgers as installs clear for publication.',
     metric: 'Live',
     metricLabel: 'Operator status',
     href: '/assessment',

@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 export const metadata = pageMetadata({
   title: 'Capacity & Waitlist',
   description:
-    'Four Job Capture installs per week. When seats are open, claim one. When full, join the waitlist.',
+    'Four Ghost System installs per week. When seats are open, claim one. When full, join the waitlist.',
   path: '/waitlist',
 })
 
@@ -84,8 +84,8 @@ export default async function WaitlistPage({
           {isConfirm
             ? "We'll email you when a seat opens. No drip. No nurture sequence. Just the next available install week."
             : isFull
-              ? `We take ${INSTALLS_PER_WEEK} Job Capture installs per week. Join the waitlist and we'll notify you when capacity opens.`
-              : `We take ${INSTALLS_PER_WEEK} Job Capture installs per week. ${SEATS_REMAINING} seats left this week.`}
+              ? `We take ${INSTALLS_PER_WEEK} Ghost System installs per week. Join the waitlist and we'll notify you when capacity opens.`
+              : `We take ${INSTALLS_PER_WEEK} Ghost System installs per week. ${SEATS_REMAINING} seats left this week.`}
         </p>
 
         {!isConfirm ? (
@@ -177,7 +177,7 @@ export default async function WaitlistPage({
           Four installs. Not a queue of half-done builds.
         </h2>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '48ch', margin: 0 }}>
-          Job Capture is founder-installed. Capacity is the product: we ship live, then stop taking
+          Ghost System is founder-installed. Capacity is the product: we ship live, then stop taking
           new seats until the next week opens.
         </p>
         <p

@@ -6,26 +6,36 @@ import { FaqSection } from '@/components/marketing/faq-section'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { ASSESSMENT_FAQS } from '@/lib/seo/faqs'
-import {
-  breadcrumbSchema,
-  faqPageSchema,
-  graphSchema,
-  organizationSchema,
-} from '@/lib/seo/jsonld'
+import { breadcrumbSchema, faqPageSchema, graphSchema, serviceSchema } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Job Leak Scorecard',
+  title: 'Free Job Leak Scorecard for Contractors | Service Ghost',
   description:
-    'Free Job Leak Scorecard — human-reviewed scan of your site, named findings, back within a day. No call, no pitch attached.',
+    'Get your Job Leak Score and your top 3 leaks across missed calls, your website, and your Google profile. Free. A person reviews it before it’s sent.',
   path: '/assessment',
+  absolute: true,
 })
 
 const assessmentJsonLd = graphSchema(
-  organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Job Leak Scorecard', path: '/assessment' },
   ]),
+  serviceSchema({
+    name: 'Job Leak Scorecard',
+    serviceType: 'Free missed-call and website leak scorecard for contractors',
+    description:
+      'Free Job Leak Score and top 3 leaks across missed calls, website, and Google profile. Human-reviewed, back within a day.',
+    url: '/assessment',
+    offers: [
+      {
+        name: 'Job Leak Scorecard',
+        description: 'Free scorecard: Job Leak Score plus the top 3 leaks, human-reviewed.',
+        price: '0',
+        url: '/assessment',
+      },
+    ],
+  }),
   faqPageSchema([...ASSESSMENT_FAQS])
 )
 
@@ -56,7 +66,7 @@ export default function AssessmentPage() {
               maxWidth: '16ch',
             }}
           >
-            See what to fix first.
+            Find out where your jobs leak, free.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '50ch', margin: '0 0 34px' }}>
             Get your free Job Leak Scorecard. Send your website and see the gaps in how customers contact you,
@@ -195,9 +205,8 @@ export default function AssessmentPage() {
             {(
               [
                 ['Job Leak Scorecard', '$0'],
-                ['Launch', '$4,997'],
-                ['Website', '$1,997'],
-                ['Ghost Agent', '$997 + $497/mo'],
+                ['Ghost System', '$4,997'],
+                ['Ghost Managed', '$497/mo'],
               ] as const
             ).map(([a, b], i, arr) => (
               <div

@@ -7,7 +7,7 @@ import { STRIPE_CHECKOUT_URL } from '@/lib/marketing/urls'
 
 export const metadata: Metadata = {
   title: 'Checkout',
-  description: 'Pay the first half of Job Capture Launch — 50% deposit via Stripe.',
+  description: 'Pay the first half of Ghost System — 50% deposit via Stripe.',
   robots: { index: false, follow: false },
 }
 
@@ -59,8 +59,8 @@ export default function CheckoutPage() {
               Pay the first half.
             </h1>
             <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 24px' }}>
-              Job Capture Launch is $4,997. 50% deposit starts the clock. Balance invoiced on go-live — not
-              charged automatically.
+              Ghost System is $4,997. 50% deposit starts the clock. Balance invoiced on go-live — not
+              charged automatically. Month 1 of Ghost Managed is included.
             </p>
             <CheckoutStripeButton href={STRIPE_CHECKOUT_URL} />
             <p
@@ -72,7 +72,7 @@ export default function CheckoutPage() {
                 marginTop: 14,
               }}
             >
-              Prefer to talk first? <Link href="/book">Book a Launch Call</Link>.
+              Prefer to talk first? <Link href="/book">Fix My Leaks with Jason</Link> — 15 minutes, no obligation.
             </p>
           </div>
           <div style={{ padding: 34 }}>
@@ -86,13 +86,13 @@ export default function CheckoutPage() {
                 marginBottom: 16,
               }}
             >
-              Job Capture Launch
+              Ghost System
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14.5, lineHeight: 1.55 }}>
               {[
                 'Live lead-capture website you own ≤72 business hours',
                 'Ghost on the phones — missed / after-hours / estimate follow-up',
-                'Month 1 Ghost Agent included',
+                'Month 1 of Ghost Managed included',
                 'You own your account and data',
               ].map((line) => (
                 <li

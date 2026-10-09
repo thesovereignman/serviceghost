@@ -17,7 +17,7 @@ export function CheckoutStripeButton({
       style={{ width: '100%', padding: 16, textAlign: 'center' }}
       onClick={() =>
         captureEvent('checkout_cta_click', {
-          offer: 'job-capture-launch',
+          offer: 'ghost-system',
           amount_cents: 249850,
         })
       }

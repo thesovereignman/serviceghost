@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
   title: 'Contact',
-  description: 'Reach Service Ghost — Launch Call or Job Leak Scorecard for money trades.',
+  description: 'Reach Service Ghost — a free 15-minute call with Jason, or a Job Leak Scorecard for money trades.',
   path: '/contact',
 })
 
@@ -25,9 +25,10 @@ export default function ContactPage() {
           <p style={{ color: 'var(--sg-muted)', maxWidth: 420, marginBottom: 24 }}>
             Prefer a calendar?{' '}
             <Link href={BOOK} style={{ color: 'var(--sg-ink)' }}>
-              Book a Launch Call
+              Fix My Leaks with Jason
             </Link>
-            . Prefer the free wedge?{' '}
+            {' '}
+            (15 minutes, no obligation). Prefer the free scorecard?{' '}
             <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
               Get a Scorecard
             </Link>

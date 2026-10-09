@@ -3,7 +3,7 @@ import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { breadcrumbSchema, graphSchema, organizationSchema } from '@/lib/seo/jsonld'
+import { breadcrumbSchema, graphSchema } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
   title: 'Grow Moringa — Kendrick Henry',
@@ -13,7 +13,6 @@ export const metadata = pageMetadata({
 })
 
 const workJsonLd = graphSchema(
-  organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Work', path: '/work/grow-moringa' },
