@@ -10,15 +10,29 @@ SDK is mounted in root layout via `AnalyticsProviders` → pageviews on public p
 |-------|-------|--------|
 | `$pageview` | `PostHogPageView` | Live — skipped on `/team`, `/dashboard`, `/login`, `/ops`, localhost, `*.vercel.app` |
 | `assessment_started` | Assessment + hero form first focus | Live |
-| `assessment_submitted` | **Server only**, under the visitor’s `distinct_id` (form field `ph_distinct_id`), then aliased to email | Live |
+| `assessment_submitted` | **Server only**, under the visitor’s `distinct_id` (form field `ph_distinct_id`), then aliased to email and `lead_<id>` | Live — includes first-touch UTMs, `$session_id`, `$current_url` |
+| `cta_clicked` | `Fix My Leaks with Jason` (`TrackedLink`) and checkout | Live |
 | `launch_call_booked` | `/book/confirmed` (GHL thank-you URL and/or `msgsndr-booking-complete` postMessage) | Live in code — needs GHL redirect (Jason) |
 | `assessment_delivered` | When report email sends | TODO (notify path) |
 | `report_opened` | Assessment email link | TODO |
-| `checkout_cta_click` | `/checkout` Stripe button | Live |
+| `checkout_cta_click` | `/checkout` Stripe button (Ghost System deposit) | Live |
 | `checkout_paid` | Stripe webhook | TODO |
 | `vsl_play` / `vsl_cta_reveal` / `vsl_cta_click` | `/vsl` | Live |
 
+Dropped on purpose (closed PR #80 paid funnel): `report_viewed` paid flags, `unlock_*`, `call_paid`, `$197` call, Website Launch / Job Capture CTA labels.
+
 Deliberately off (handoff): session replay, heatmaps, scroll-depth ad cookies — client init sets `disable_session_recording` + `enable_heatmaps: false`.
+
+## First-touch attribution
+
+Cookie `sg_ft` (90 days, `SameSite=Lax`, first write wins): `utm_*`, `gclid`, `fbclid`, landing path, referrer.
+
+- Client writes on first public pageview (`captureFirstTouchInBrowser`) and `register_once`s UTM props.
+- Assessment + hero forms post hidden `ph_distinct_id`, `ph_session_id`, `sg_ft`, `ph_current_url`.
+- Server `assessment_submitted` copies first-touch UTMs onto the event. DB write to `leads.attribution` is try/catch so a missing column does not break the form.
+- Email book + scorecard links go to `serviceghost.ai/book` (not the GHL widget) with `utm_source=serviceghost`, `utm_medium=email`, campaign `confirmation` / `teaser` / `pathA`, plus `lid`.
+
+**Staged only — do not apply:** `db/migrations/0004_leads_attribution.sql` (`leads.attribution` jsonb). Numbered 0004 so it does not clash with draft PR #79’s 0003. Do not run `db:migrate` / `db:push` from this PR.
 
 ## Env
 
@@ -31,7 +45,7 @@ Production on Vercel project **prospectinghub**. Preview deploys and localhost d
 
 ## The one number
 
-Paid engagements per entry path — assessments submitted vs booked calls (`launch_call_booked`). Do not sum funnels.
+Assessments submitted vs booked calls (`launch_call_booked`), broken by first-touch UTM / `cta_clicked`. Do not sum funnels. Do not treat Ghost System checkout as the old $197 paid-call funnel.
 
 ---
 
@@ -64,7 +78,7 @@ Code already skips internal paths and preview hosts. Mirror that in the project 
 3. Funnel to save: `$pageview` on `/book` → `launch_call_booked`.
 4. Funnel to save: `assessment_started` → `assessment_submitted` (use the event; do not require a client duplicate). Filter `source = server` if any old client events remain.
 
-Do **not** change PostHog API keys, reverse proxy, or session recording from this PR.
+Do **not** change PostHog API keys, reverse proxy, session recording, GHL, Vercel env, or the database from this PR. Migration `0004_leads_attribution` stays staged until you say yes.
 
 ### 3. `/team` is noindex, not password-gated
 

@@ -3,7 +3,8 @@
 import { useActionState, useEffect, useRef, useState, type FormEvent } from 'react'
 import { submitHeroAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
-import { captureEvent, getVisitorDistinctId, identifyEmail } from '@/lib/analytics/posthog'
+import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
+import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
 
@@ -77,15 +78,12 @@ export function HeroScanForm() {
     <>
       <form
         action={step === 'email' ? action : undefined}
-        onSubmit={(e) => {
-          const input = e.currentTarget.querySelector<HTMLInputElement>('input[name="ph_distinct_id"]')
-          if (input) input.value = getVisitorDistinctId()
-          onSubmit(e)
-        }}
+        onSubmit={onSubmit}
         noValidate
         style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}
       >
-        <input type="hidden" name="ph_distinct_id" defaultValue="" />
+        <PhIdentityFields />
+        <input type="hidden" name="surface" value="hero" />
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" style={{ display: 'none' }} />
         {step === 'url' ? (
           <label style={{ flex: '1 1 260px', minWidth: 0, display: 'block' }}>

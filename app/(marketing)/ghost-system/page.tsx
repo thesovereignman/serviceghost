@@ -87,7 +87,7 @@ export default function GhostSystemPage() {
           in 72 business hours. Month one of Ghost Managed is included.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
-          <FixLeaksCta style={{ padding: '16px 24px' }} />
+          <FixLeaksCta ctaId="ghost_system_hero" style={{ padding: '16px 24px' }} />
           <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
             Get Job Leak Scorecard
           </Link>
@@ -158,6 +158,7 @@ export default function GhostSystemPage() {
           hours or we work free until it is.
         </p>
         <FixLeaksCta
+          ctaId="ghost_system_bottom"
           className="sg-btn sg-btn-primary"
           style={{ padding: '16px 24px', display: 'inline-block' }}
         />

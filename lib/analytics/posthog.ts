@@ -1,9 +1,15 @@
 import posthog from 'posthog-js'
 import { shouldCaptureAnalytics } from '@/lib/analytics/internal'
+import {
+  captureFirstTouchInBrowser,
+  firstTouchUtmProps,
+  readFirstTouchCookie,
+} from '@/lib/analytics/first-touch'
 
 export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
 export const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://us.i.posthog.com'
+const POSTHOG_UI_HOST = 'https://us.posthog.com'
 
 let initialized = false
 
@@ -16,14 +22,20 @@ let initialized = false
 export function initPostHog() {
   if (initialized || typeof window === 'undefined' || !POSTHOG_KEY) return
   if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return
+  const firstTouch = captureFirstTouchInBrowser() ?? readFirstTouchCookie()
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
+    ui_host: POSTHOG_UI_HOST,
     person_profiles: 'identified_only',
     capture_pageview: false,
     capture_pageleave: true,
     persistence: 'localStorage+cookie',
     disable_session_recording: true,
     enable_heatmaps: false,
+    loaded: (ph) => {
+      const props = firstTouchUtmProps(firstTouch)
+      if (Object.keys(props).length) ph.register_once(props)
+    },
   })
   initialized = true
 }
@@ -59,12 +71,20 @@ export function identifyEmail(email: string, traits?: Record<string, string>) {
 export function getVisitorDistinctId(): string {
   if (typeof window === 'undefined' || !POSTHOG_KEY) return ''
   if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return ''
-  initPostHog()
   if (!initialized) return ''
   try {
     return posthog.get_distinct_id() || ''
   } catch {
     return ''
+  }
+}
+
+export function peekSessionId(): string | undefined {
+  if (typeof window === 'undefined' || !initialized) return undefined
+  try {
+    return posthog.get_session_id()
+  } catch {
+    return undefined
   }
 }
 

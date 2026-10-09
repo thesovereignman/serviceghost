@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   isInternalHost,
   isInternalPath,
+  parseHiddenField,
   parseVisitorDistinctId,
   shouldCaptureAnalytics,
   shouldCaptureServerEvents,
@@ -83,5 +84,13 @@ describe('parseVisitorDistinctId', () => {
     expect(parseVisitorDistinctId('undefined')).toBeUndefined()
     expect(parseVisitorDistinctId('')).toBeUndefined()
     expect(parseVisitorDistinctId(null)).toBeUndefined()
+  })
+})
+
+describe('parseHiddenField', () => {
+  it('allows a long current URL under the URL cap', () => {
+    const url = `https://serviceghost.ai/assessment?utm_source=ig&fbclid=${'x'.repeat(200)}`
+    expect(parseHiddenField(url, 2000)).toBe(url)
+    expect(parseHiddenField(url, 50)).toBeUndefined()
   })
 })

@@ -42,11 +42,18 @@ export function shouldCaptureServerEvents(): boolean {
   return true
 }
 
-/** Hidden-field visitor id from the scorecard form. */
-export function parseVisitorDistinctId(raw: FormDataEntryValue | null): string | undefined {
+/** Hidden-field visitor id / session id / current URL from the scorecard form. */
+export function parseHiddenField(
+  raw: FormDataEntryValue | null,
+  maxLen = 400
+): string | undefined {
   if (typeof raw !== 'string') return undefined
-  const id = raw.trim()
-  if (!id || id.length > 200) return undefined
-  if (id === 'undefined' || id === 'null' || id === 'ok') return undefined
-  return id
+  const value = raw.trim()
+  if (!value || value.length > maxLen) return undefined
+  if (value === 'undefined' || value === 'null' || value === 'ok') return undefined
+  return value
+}
+
+export function parseVisitorDistinctId(raw: FormDataEntryValue | null): string | undefined {
+  return parseHiddenField(raw, 400)
 }

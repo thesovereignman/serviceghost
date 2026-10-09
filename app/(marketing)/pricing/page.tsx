@@ -176,6 +176,7 @@ export default function PricingPage() {
             ))}
           </div>
           <FixLeaksCta
+            ctaId="pricing_ghost_system"
             className="sg-btn sg-btn-primary"
             style={{ padding: 14, textAlign: 'center', fontSize: 12, letterSpacing: '0.08em', width: '100%' }}
           />
@@ -227,6 +228,7 @@ export default function PricingPage() {
             ))}
           </div>
           <FixLeaksCta
+            ctaId="pricing_ghost_managed"
             className="sg-btn sg-btn-ghost"
             style={{
               border: '1.5px solid var(--sg-ink)',
@@ -348,7 +350,7 @@ export default function PricingPage() {
           <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '18px 28px', whiteSpace: 'nowrap' }}>
             Get Scorecard
           </Link>
-          <FixLeaksCta style={{ padding: '18px 28px' }} />
+          <FixLeaksCta ctaId="pricing_bottom" style={{ padding: '18px 28px' }} />
         </div>
       </section>
 

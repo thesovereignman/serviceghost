@@ -134,7 +134,7 @@ export default function HowItWorksPage() {
           Next: talk to Jason for 15 minutes (free, no obligation), or start with the free Job Leak Scorecard.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
-          <FixLeaksCta style={{ padding: '14px 22px' }} />
+          <FixLeaksCta ctaId="how_it_works" style={{ padding: '14px 22px' }} />
           <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '14px 22px' }}>
             Free Scorecard
           </Link>

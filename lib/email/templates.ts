@@ -1,4 +1,13 @@
+import { withEmailTracking, type EmailCampaign } from '@/lib/analytics/email-links'
 import { env } from '@/lib/env'
+
+function appOrigin(appUrl = env.NEXT_PUBLIC_APP_URL): string {
+  return appUrl.replace(/\/$/, '')
+}
+
+function trackedBookUrl(campaign: EmailCampaign, leadId?: string | null, appUrl?: string): string {
+  return withEmailTracking(`${appOrigin(appUrl)}/book`, campaign, leadId)
+}
 
 function escapeHtml(s: string): string {
   return s
@@ -14,8 +23,9 @@ function escapeHtml(s: string): string {
 export function generateScorecardConfirmationEmail(params: {
   name: string
   website: string
+  leadId?: string | null
 }): { subject: string; html: string } {
-  const launchCallUrl = env.NEXT_PUBLIC_LAUNCH_CALL_URL || env.NEXT_PUBLIC_APP_URL + '/book'
+  const launchCallUrl = trackedBookUrl('confirmation', params.leadId)
   
   return {
     subject: `Your Job Leak Scorecard is being prepared — ${params.website}`,
@@ -102,9 +112,15 @@ export function generateScorecardReadyEmail(params: {
   name: string
   prospectId: string
   appUrl: string
+  leadId?: string | null
 }): { subject: string; html: string } {
-  const scorecardUrl = `${params.appUrl}/scorecard/${params.prospectId}`
-  const launchCallUrl = env.NEXT_PUBLIC_LAUNCH_CALL_URL || params.appUrl + '/book'
+  const lid = params.leadId ?? params.prospectId
+  const scorecardUrl = withEmailTracking(
+    `${appOrigin(params.appUrl)}/scorecard/${params.prospectId}`,
+    'pathA',
+    lid
+  )
+  const launchCallUrl = trackedBookUrl('pathA', lid, params.appUrl)
   
   return {
     subject: `Your Job Leak Scorecard is ready — ${params.name}`,
@@ -268,7 +284,10 @@ export function generateScorecardTeaserEmail(params: {
   findings: string[]
   teaserUrl: string
   bookUrl: string
+  leadId?: string | null
 }): { subject: string; html: string } {
+  const teaserUrl = withEmailTracking(params.teaserUrl, 'teaser', params.leadId)
+  const bookUrl = withEmailTracking(params.bookUrl, 'teaser', params.leadId)
   const findings = params.findings
     .slice(0, 3)
     .map((f, i) => `<li style="margin:0 0 8px">${i + 1}. ${escapeHtml(f)}</li>`)
@@ -308,7 +327,7 @@ export function generateScorecardTeaserEmail(params: {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center" style="padding:8px 0 16px">
-                    <a href="${params.teaserUrl}"
+                    <a href="${teaserUrl}"
                        style="display:inline-block;padding:16px 32px;background:#111;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600">
                       See the teaser
                     </a>
@@ -316,7 +335,7 @@ export function generateScorecardTeaserEmail(params: {
                 </tr>
                 <tr>
                   <td align="center" style="padding:8px 0 24px">
-                    <a href="${params.bookUrl}"
+                    <a href="${bookUrl}"
                        style="display:inline-block;padding:14px 28px;background:#fff;color:#111;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;border:1.5px solid #e0e0e0">
                       Book 15 min
                     </a>

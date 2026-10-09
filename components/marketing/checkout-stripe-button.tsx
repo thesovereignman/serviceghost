@@ -15,12 +15,18 @@ export function CheckoutStripeButton({
       className="sg-btn sg-btn-primary"
       href={href}
       style={{ width: '100%', padding: 16, textAlign: 'center' }}
-      onClick={() =>
+      onClick={() => {
         captureEvent('checkout_cta_click', {
           offer: 'ghost-system',
           amount_cents: 249850,
         })
-      }
+        captureEvent('cta_clicked', {
+          cta_id: 'checkout_ghost_system',
+          cta_text: label,
+          page: '/checkout',
+          destination: href,
+        })
+      }}
     >
       {label}
     </a>

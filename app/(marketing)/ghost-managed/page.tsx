@@ -75,7 +75,7 @@ export default function GhostManagedPage() {
           monitored, and you get a monthly leak report. Cancel any month. No setup fee. You can buy
           it on its own — the Ghost System install is not required.
         </p>
-        <FixLeaksCta style={{ padding: '16px 24px' }} />
+        <FixLeaksCta ctaId="ghost_managed" style={{ padding: '16px 24px' }} />
       </section>
 
       <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>

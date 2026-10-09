@@ -1,13 +1,25 @@
 'use server'
 
 import { z } from 'zod'
+import { eq, sql } from 'drizzle-orm'
+import { cookies } from 'next/headers'
 import { db } from '@/db'
-import { leads } from '@/db/schema'
+import { leads, type Lead } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
 import {
   captureIdentifiedServerEvent,
+  parseHiddenField,
   parseVisitorDistinctId,
 } from '@/lib/analytics/posthog-server'
+import {
+  buildAssessmentSubmittedProperties,
+  type AssessmentSurface,
+} from '@/lib/analytics/events'
+import {
+  FIRST_TOUCH_COOKIE,
+  parseFirstTouch,
+  type FirstTouchAttribution,
+} from '@/lib/analytics/first-touch'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
 
@@ -35,6 +47,81 @@ export type AssessmentState =
   | { status: 'error'; error: string; fieldErrors?: Record<string, string[]> }
   | null
 
+const SURFACES = new Set<AssessmentSurface>(['page', 'landing', 'hero', 'assessment'])
+
+function readSurface(formData: FormData, fallback: AssessmentSurface): AssessmentSurface {
+  const raw = String(formData.get('surface') || fallback)
+  return SURFACES.has(raw as AssessmentSurface) ? (raw as AssessmentSurface) : fallback
+}
+
+async function readSubmittedFirstTouch(formData: FormData): Promise<FirstTouchAttribution | null> {
+  const fromField = parseFirstTouch(formData.get('sg_ft'))
+  if (fromField) return fromField
+  try {
+    const store = await cookies()
+    return parseFirstTouch(store.get(FIRST_TOUCH_COOKIE)?.value)
+  } catch {
+    return null
+  }
+}
+
+async function isRepeatEmail(email: string): Promise<boolean> {
+  try {
+    const [row] = await db
+      .select({ id: leads.id })
+      .from(leads)
+      .where(sql`lower(${leads.email}) = ${email.toLowerCase()}`)
+      .limit(1)
+    return Boolean(row)
+  } catch (err) {
+    console.error('[assessment] repeat-email lookup failed', err)
+    return false
+  }
+}
+
+async function persistAttribution(leadId: string, attribution: FirstTouchAttribution): Promise<void> {
+  try {
+    await db.update(leads).set({ attribution }).where(eq(leads.id, leadId))
+  } catch (err) {
+    console.error('[assessment] attribution persist skipped (0004 not applied?)', {
+      leadId,
+      error: err instanceof Error ? err.message : 'unknown',
+    })
+  }
+}
+
+async function recordAssessmentAnalytics(opts: {
+  lead: Lead | undefined
+  email: string
+  website: string
+  surface: AssessmentSurface
+  formData: FormData
+  isRepeatEmail: boolean
+}): Promise<void> {
+  const firstTouch = await readSubmittedFirstTouch(opts.formData)
+  if (opts.lead && firstTouch) await persistAttribution(opts.lead.id, firstTouch)
+
+  try {
+    await captureIdentifiedServerEvent({
+      visitorDistinctId: parseVisitorDistinctId(opts.formData.get('ph_distinct_id')),
+      email: opts.email,
+      leadId: opts.lead?.id,
+      event: 'assessment_submitted',
+      properties: buildAssessmentSubmittedProperties({
+        leadId: opts.lead?.id,
+        domain: opts.website,
+        surface: opts.surface,
+        isRepeatEmail: opts.isRepeatEmail,
+        sessionId: parseHiddenField(opts.formData.get('ph_session_id')),
+        currentUrl: parseHiddenField(opts.formData.get('ph_current_url'), 2000),
+        firstTouch,
+      }),
+    })
+  } catch (err) {
+    console.error('[assessment] posthog failed', err)
+  }
+}
+
 export async function submitAssessment(
   _prev: AssessmentState,
   formData: FormData
@@ -58,9 +145,12 @@ export async function submitAssessment(
   }
 
   const { website, name, email } = parsed.data
+  const surface = readSurface(formData, 'assessment')
+  const repeat = await isRepeatEmail(email)
+  let lead: Lead | undefined
 
   try {
-    const [lead] = await db
+    const [inserted] = await db
       .insert(leads)
       .values({
         name,
@@ -70,23 +160,18 @@ export async function submitAssessment(
         source: 'assessment',
       })
       .returning()
+    lead = inserted
 
     if (lead) {
-      // Notify Jason (internal notification)
       await notifyNewLead(lead)
-      
-      // Send customer confirmation email
       await sendScorecardConfirmation({
         email,
         name,
         website,
+        leadId: lead.id,
       })
-      
-      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
 
-      // Scorecard 3.0 autoflow (no-op unless SCORECARD_AUTOFLOW_ENABLED=true).
-      // Never throws into this catch; failures are logged inside the job.
       try {
         enqueueScorecardAutoflow(lead)
       } catch (autoErr) {
@@ -101,16 +186,14 @@ export async function submitAssessment(
     }
   }
 
-  try {
-    await captureIdentifiedServerEvent({
-      visitorDistinctId: parseVisitorDistinctId(formData.get('ph_distinct_id')),
-      email,
-      event: 'assessment_submitted',
-      properties: { website, surface: 'assessment' },
-    })
-  } catch (err) {
-    console.error('[assessment] posthog failed', err)
-  }
+  await recordAssessmentAnalytics({
+    lead,
+    email,
+    website,
+    surface,
+    formData,
+    isRepeatEmail: repeat,
+  })
 
   return { status: 'success', email, website }
 }
@@ -146,9 +229,12 @@ export async function submitHeroAssessment(
 
   const { website, email, name } = parsed.data
   const displayName = name?.trim() || email.split('@')[0] || 'Owner'
+  const surface = readSurface(formData, 'hero')
+  const repeat = await isRepeatEmail(email)
+  let lead: Lead | undefined
 
   try {
-    const [lead] = await db
+    const [inserted] = await db
       .insert(leads)
       .values({
         name: displayName,
@@ -158,19 +244,16 @@ export async function submitHeroAssessment(
         source: 'assessment',
       })
       .returning()
+    lead = inserted
 
     if (lead) {
-      // Notify Jason (internal notification)
       await notifyNewLead(lead)
-      
-      // Send customer confirmation email
       await sendScorecardConfirmation({
         email,
         name: displayName,
         website,
+        leadId: lead.id,
       })
-      
-      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
       await syncMarketingLeadToGhl(lead)
 
       try {
@@ -187,16 +270,14 @@ export async function submitHeroAssessment(
     }
   }
 
-  try {
-    await captureIdentifiedServerEvent({
-      visitorDistinctId: parseVisitorDistinctId(formData.get('ph_distinct_id')),
-      email,
-      event: 'assessment_submitted',
-      properties: { website, surface: 'hero' },
-    })
-  } catch (err) {
-    console.error('[assessment-hero] posthog failed', err)
-  }
+  await recordAssessmentAnalytics({
+    lead,
+    email,
+    website,
+    surface,
+    formData,
+    isRepeatEmail: repeat,
+  })
 
   return { status: 'success', email, website }
 }
