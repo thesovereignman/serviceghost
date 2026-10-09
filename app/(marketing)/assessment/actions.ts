@@ -4,7 +4,10 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
-import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import {
+  captureIdentifiedServerEvent,
+  parseVisitorDistinctId,
+} from '@/lib/analytics/posthog-server'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
 
@@ -99,9 +102,11 @@ export async function submitAssessment(
   }
 
   try {
-    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
-      website,
-      surface: 'assessment',
+    await captureIdentifiedServerEvent({
+      visitorDistinctId: parseVisitorDistinctId(formData.get('ph_distinct_id')),
+      email,
+      event: 'assessment_submitted',
+      properties: { website, surface: 'assessment' },
     })
   } catch (err) {
     console.error('[assessment] posthog failed', err)
@@ -183,9 +188,11 @@ export async function submitHeroAssessment(
   }
 
   try {
-    await captureServerEvent(email.toLowerCase(), 'assessment_submitted', {
-      website,
-      surface: 'hero',
+    await captureIdentifiedServerEvent({
+      visitorDistinctId: parseVisitorDistinctId(formData.get('ph_distinct_id')),
+      email,
+      event: 'assessment_submitted',
+      properties: { website, surface: 'hero' },
     })
   } catch (err) {
     console.error('[assessment-hero] posthog failed', err)

@@ -3,6 +3,7 @@ import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
 import { LAUNCH_CALL_URL, launchCallEmbedUrl } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { GhlBookingListener } from './ghl-booking-listener'
 
 export const metadata = pageMetadata({
   title: 'Fix My Leaks with Jason: Free 15-Minute Call',
@@ -17,6 +18,8 @@ const EMBED = launchCallEmbedUrl(LAUNCH_CALL_URL)
 export default function BookPage() {
   return (
     <div className="sg-rail">
+      {/* GHL thank-you URL after booking: https://serviceghost.ai/book/confirmed — docs/POSTHOG.md */}
+      <GhlBookingListener />
       <NavLanding />
       <section className="sg-pad" style={{ paddingTop: 72, paddingBottom: 96, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div style={{ maxWidth: 720 }}>
