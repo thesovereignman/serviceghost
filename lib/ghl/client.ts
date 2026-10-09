@@ -103,3 +103,27 @@ export async function addTags(contactId: string, tags: string[]): Promise<void> 
     body: JSON.stringify({ tags }),
   })
 }
+
+export async function createTask(input: {
+  contactId: string
+  title: string
+  body?: string
+  assignedTo?: string
+  dueDate?: string
+}): Promise<{ id?: string }> {
+  const dueDate = input.dueDate ?? new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+  const data = await ghlFetch<{ task?: { id?: string }; id?: string }>(
+    `/contacts/${encodeURIComponent(input.contactId)}/tasks`,
+    {
+      method: 'POST',
+      body: JSON.stringify({
+        title: input.title,
+        body: input.body,
+        dueDate,
+        completed: false,
+        assignedTo: input.assignedTo,
+      }),
+    }
+  )
+  return { id: data.task?.id ?? data.id }
+}

@@ -178,6 +178,9 @@ export const leads = pgTable('leads', {
   status: text('status').notNull().default('new'),
   // First-touch UTMs / click ids. Staged migration 0004 — do not apply until Jason says yes.
   attribution: jsonb('attribution'),
+  // Closing-flow qualify answers. Staged migration 0005 — do not apply until Jason says yes.
+  qualification: jsonb('qualification'),
+  reportUnlocked: boolean('report_unlocked').default(false),
 })
 
 // Scorecard 3.0 autoflow reports (one per assessment lead). Staged migration

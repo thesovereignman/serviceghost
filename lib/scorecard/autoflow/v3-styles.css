@@ -202,3 +202,25 @@ ul.cols{columns:2;column-gap:28px}
 .sslcard.ok{grid-template-columns:1fr}
 .bc-photo{object-fit:cover}
 @media (max-width:900px){.bc-head .bc-logo{display:none}.bc-head .mono.small{display:block;line-height:1.4}}
+
+/* Closing-flow mobile prototype (CLOSING_FLOW_ENABLED only; markup in lib/closing/html.ts). */
+@media (max-width: 640px) {
+  .sg-closing { scroll-padding-top: 128px; }
+  .sg-closing main.closing-main { max-width: 640px; margin: 0 auto; padding-bottom: 96px; }
+  .sg-closing aside, .sg-closing .chipbar { display: none; }
+  .sg-closing .tb { position: sticky; top: 0; z-index: 30; }
+  .sg-closing .tb-cta, .sg-closing .btn.js-qualify, .sg-closing .chips a, .sg-closing .area>summary, .sg-closing .dk-main, .sg-closing .dk-ic { min-height: 44px; }
+  .sg-closing .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px; }
+  .sg-closing .chips a { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 999px; }
+  .sg-closing .chips a.on { background: var(--ink); color: #fff; }
+  .sg-closing .prog { display: block; height: 3px; }
+  .sg-closing .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .sg-closing .ev { font-size: 16px; line-height: 25px; overflow-wrap: anywhere; }
+  .sg-closing .ev .receipt, .sg-closing .ev figcaption, .sg-closing .ev .small { font-size: 13px; }
+  .sg-closing .ev .ai-row { display: grid !important; grid-template-columns: 1fr !important; }
+  .sg-closing .ev table.matrix thead { display: none; }
+  .sg-closing .ev table.matrix, .sg-closing .ev table.matrix tbody { display: block; width: 100%; }
+  .sg-closing .ev table.matrix tr { display: block; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin-bottom: 8px; }
+  .sg-closing .ev table.matrix td { display: flex; justify-content: space-between; border: 0 !important; }
+  .sg-closing .ev table.matrix td::before { content: attr(data-l); }
+}
