@@ -64,11 +64,11 @@ export function DaylightNav() {
         <div className="nav-right">
           <TrackedLink
             href="/book"
-            ctaId="nav_get_started"
-            ctaText="Get Started"
+            ctaId="nav_book"
+            ctaText="Fix My Leaks"
             className="btn btn-s btn-primary"
           >
-            Get Started
+            Fix My Leaks
           </TrackedLink>
           <button
             type="button"

@@ -1,5 +1,6 @@
 import { AiAnsweringContent } from '@/components/daylight/content/ai-answering-service-for-contractors'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { AI_ANSWERING_HREF, AI_ANSWERING_LABEL } from '@/lib/marketing/solutions-menu'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { breadcrumbSchema, faqPageSchema, graphSchema } from '@/lib/seo/jsonld'
 
@@ -27,7 +28,7 @@ const FAQS = [
 const jsonLd = graphSchema(
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Answering options', path: '/ai-answering-service-for-contractors' },
+    { name: AI_ANSWERING_LABEL, path: AI_ANSWERING_HREF },
   ]),
   faqPageSchema(FAQS)
 )

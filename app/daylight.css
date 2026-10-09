@@ -253,14 +253,29 @@
 .sg-daylight .mega-item,
 .sg-daylight .mega-see-all {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
   padding: 8px 10px;
   border-radius: 8px;
   color: var(--sg-ink);
 }
+.sg-daylight .mega-item-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sg-daylight .mega-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--sg-sand);
+  color: var(--sg-madder);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
 .sg-daylight .mega-item:hover,
 .sg-daylight .mega-see-all:hover { background: var(--sg-sand); }
+.sg-daylight .mega-item:hover .mega-ic,
+.sg-daylight .mega-see-all:hover .mega-ic { background: var(--sg-card); }
 .sg-daylight .mega-item-label { font: 500 14px/20px var(--sg-font-sans); color: var(--sg-ink); }
 .sg-daylight .mega-item-desc { font: 400 13px/18px var(--sg-font-sans); color: var(--sg-muted); }
 .sg-daylight .mega-see-all {

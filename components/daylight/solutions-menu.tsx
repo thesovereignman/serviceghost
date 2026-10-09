@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
+import { MenuEntryIcon } from '@/components/daylight/menu-icons'
 import {
   SERVICES_LABEL,
   SOLUTIONS_SEE_ALL,
@@ -37,8 +38,11 @@ function EntryLink({
 }) {
   return (
     <Link href={entry.href} className="mega-item" onClick={onNavigate}>
-      <span className="mega-item-label">{entry.label}</span>
-      <span className="mega-item-desc">{entry.description}</span>
+      <MenuEntryIcon href={entry.href} />
+      <span className="mega-item-copy">
+        <span className="mega-item-label">{entry.label}</span>
+        <span className="mega-item-desc">{entry.description}</span>
+      </span>
     </Link>
   )
 }
@@ -88,8 +92,11 @@ function WhoWeServeBody({
           ))}
         </div>
         <Link href={SOLUTIONS_SEE_ALL.href} className="mega-see-all" onClick={onNavigate}>
-          <span className="mega-item-label">{SOLUTIONS_SEE_ALL.label}</span>
-          <span className="mega-item-desc">{SOLUTIONS_SEE_ALL.description}</span>
+          <MenuEntryIcon href={SOLUTIONS_SEE_ALL.href} />
+          <span className="mega-item-copy">
+            <span className="mega-item-label">{SOLUTIONS_SEE_ALL.label}</span>
+            <span className="mega-item-desc">{SOLUTIONS_SEE_ALL.description}</span>
+          </span>
         </Link>
       </div>
       <div className="mega-col mega-col-what">

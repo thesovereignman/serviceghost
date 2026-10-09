@@ -38,11 +38,14 @@ const TRADE_BLURBS: Record<string, string> = {
 
 export const SERVICES_LABEL = 'Services'
 
+export const AI_ANSWERING_HREF = '/ai-answering-service-for-contractors'
+export const AI_ANSWERING_LABEL = 'AI Answering Service'
+
 export const SOLUTIONS_WHAT: SolutionsEntry[] = [
   {
-    href: '/ai-answering-service-for-contractors',
-    label: 'AI answering for contractors',
-    description: 'Phone-only receptionist vs a full system. Which one fits.',
+    href: AI_ANSWERING_HREF,
+    label: AI_ANSWERING_LABEL,
+    description: 'Compare AI receptionists, live answering and missed-call text back.',
   },
   {
     href: '/ghost-system',

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { AI_ANSWERING_HREF, AI_ANSWERING_LABEL } from '@/lib/marketing/solutions-menu'
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 
 export function DaylightFooter() {
@@ -77,7 +78,7 @@ export function DaylightFooter() {
                 <Link href="/contact">Contact</Link>
               </li>
               <li>
-                <Link href="/ai-answering-service-for-contractors">Answering options compared</Link>
+                <Link href={AI_ANSWERING_HREF}>{AI_ANSWERING_LABEL}</Link>
               </li>
               <li>
                 <Link href="/how-it-works">Straight answers</Link>
