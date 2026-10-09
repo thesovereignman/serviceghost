@@ -19,7 +19,7 @@ import {
 export const metadata = pageMetadata({
   title: 'Ghost System for high-ticket trades',
   description:
-    'The done-for-you AI marketing system for high-ticket trades: lead-capture website, voice agent, and Google Business Profile management. Live in 72 hours.',
+    'Missed calls become booked jobs. Done-for-you leak repair for high-ticket trades — lead-capture website you own, voice agent on the phones, managed Google Business Profile. No ads, no contracts. Live in 72 hours.',
   path: '/',
 })
 
@@ -81,7 +81,7 @@ const homeJsonLd = graphSchema(
   serviceSchema({
     name: 'Ghost System',
     description:
-      'Missed calls become booked jobs. Done-for-you AI marketing system for high-ticket trades and home services: lead-capture website you own, voice agent on the phones, and managed Google Business Profile — across the US.',
+      'Missed calls become booked jobs. Done-for-you leak repair for high-ticket trades and home services: lead-capture website you own, voice agent on the phones, and managed Google Business Profile — across the US. No ads sold, no contracts, you own the accounts and the data.',
     url: '/',
     offers: HOME_OFFERS,
   }),
@@ -153,7 +153,7 @@ export default function HomePage() {
             <GhostMark size={28} />
           </div>
           <div className="sg-eyebrow sg-hero-eyebrow" style={{ color: 'var(--sg-madder)' }}>
-            The AI marketing system for high-ticket home services · Across the US
+            Job-leak repair for high-ticket home services · Across the US
           </div>
           <h1
             className="sg-hero-h1"
@@ -487,6 +487,38 @@ export default function HomePage() {
                 Voice agent + GBP management + ongoing leak monitoring. The system stays fixed;
                 you get a monthly leak report. Cancel any month.
               </p>
+            </div>
+          </div>
+          <div className="sg-panel" style={{ maxWidth: 760, padding: 26, marginTop: 16 }}>
+            <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>How we work</div>
+            <div
+              style={{
+                display: 'grid',
+                gap: 16,
+                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              }}
+            >
+              <div>
+                <p style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700 }}>No ads.</p>
+                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: 'var(--sg-muted)' }}>
+                  We never sell you ads. The work you already earned gets answered and booked
+                  instead.
+                </p>
+              </div>
+              <div>
+                <p style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700 }}>No contracts.</p>
+                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: 'var(--sg-muted)' }}>
+                  Ghost Managed is month-to-month. Cancel any month — the system has to earn its
+                  keep every 30 days.
+                </p>
+              </div>
+              <div>
+                <p style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700 }}>Nothing rented.</p>
+                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: 'var(--sg-muted)' }}>
+                  You own the site, the accounts, and the customer data. We do the work; you keep
+                  the asset.
+                </p>
+              </div>
             </div>
           </div>
         </section>
