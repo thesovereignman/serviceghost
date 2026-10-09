@@ -74,6 +74,9 @@ export function DaylightFooter() {
                 <Link href="/about">About</Link>
               </li>
               <li>
+                <Link href="/contact">Contact</Link>
+              </li>
+              <li>
                 <Link href="/ai-answering-service-for-contractors">Answering options compared</Link>
               </li>
               <li>

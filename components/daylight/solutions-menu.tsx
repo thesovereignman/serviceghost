@@ -1,14 +1,32 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
+  SERVICES_LABEL,
   SOLUTIONS_SEE_ALL,
   WHO_WE_SERVE_LABEL,
   type SolutionsEntry,
+  servicesGuides,
+  servicesOffers,
   solutionsWhat,
   solutionsWho,
 } from '@/lib/marketing/solutions-menu'
+
+function Caret() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
+      <path
+        d="M2.4 4.2 6 7.8l3.6-3.6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
 function EntryLink({
   entry,
@@ -25,7 +43,27 @@ function EntryLink({
   )
 }
 
-function PanelBody({
+function EntryList({
+  entries,
+  labelledBy,
+  onNavigate,
+}: {
+  entries: SolutionsEntry[]
+  labelledBy: string
+  onNavigate: () => void
+}) {
+  return (
+    <div className="mega-what" role="list" aria-labelledby={labelledBy}>
+      {entries.map((entry) => (
+        <div key={entry.href} role="listitem">
+          <EntryLink entry={entry} onNavigate={onNavigate} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function WhoWeServeBody({
   onNavigate,
   headingId,
 }: {
@@ -37,7 +75,7 @@ function PanelBody({
   const whoId = `${headingId}-who`
   const whatId = `${headingId}-what`
   return (
-    <>
+    <div className="mega-inner">
       <div className="mega-col">
         <p className="mega-heading" id={whoId}>
           Who it&apos;s for
@@ -58,19 +96,48 @@ function PanelBody({
         <p className="mega-heading" id={whatId}>
           What it does
         </p>
-        <div className="mega-what" role="list" aria-labelledby={whatId}>
-          {what.map((entry) => (
-            <div key={entry.href} role="listitem">
-              <EntryLink entry={entry} onNavigate={onNavigate} />
-            </div>
-          ))}
-        </div>
+        <EntryList entries={what} labelledBy={whatId} onNavigate={onNavigate} />
       </div>
-    </>
+    </div>
   )
 }
 
-export function SolutionsDesktop({ active }: { active: boolean }) {
+function ServicesBody({
+  onNavigate,
+  headingId,
+}: {
+  onNavigate: () => void
+  headingId: string
+}) {
+  const offersId = `${headingId}-offers`
+  const guidesId = `${headingId}-guides`
+  return (
+    <div className="mega-inner mega-inner-services">
+      <div className="mega-col">
+        <p className="mega-heading" id={offersId}>
+          Offers
+        </p>
+        <EntryList entries={servicesOffers()} labelledBy={offersId} onNavigate={onNavigate} />
+      </div>
+      <div className="mega-col">
+        <p className="mega-heading" id={guidesId}>
+          Guides
+        </p>
+        <EntryList entries={servicesGuides()} labelledBy={guidesId} onNavigate={onNavigate} />
+      </div>
+    </div>
+  )
+}
+
+function MegaDesktop({
+  label,
+  active,
+  children,
+}: {
+  label: string
+  active: boolean
+  children: (args: { onNavigate: () => void; headingId: string }) => ReactNode
+}) {
   const panelId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -104,7 +171,6 @@ export function SolutionsDesktop({ active }: { active: boolean }) {
   }
 
   const onTriggerClick = () => {
-    // Hover already opened the panel; a follow-up click pins it instead of closing.
     if (Date.now() - hoverOpenedAt.current < 400) return
     setOpen((v) => !v)
   }
@@ -146,34 +212,25 @@ export function SolutionsDesktop({ active }: { active: boolean }) {
         aria-controls={panelId}
         onClick={onTriggerClick}
       >
-        {WHO_WE_SERVE_LABEL}
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
-          <path
-            d="M2.4 4.2 6 7.8l3.6-3.6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        {label}
+        <Caret />
       </button>
-      <div
-        id={panelId}
-        className="mega"
-        hidden={!open}
-        role="region"
-        aria-label={WHO_WE_SERVE_LABEL}
-      >
-        <div className="wrap mega-inner">
-          <PanelBody headingId={panelId} onNavigate={() => close()} />
-        </div>
+      <div id={panelId} className="mega" hidden={!open} role="region" aria-label={label}>
+        <div className="wrap">{children({ headingId: panelId, onNavigate: () => close() })}</div>
       </div>
     </div>
   )
 }
 
-export function SolutionsAccordion({ active }: { active: boolean }) {
+function MegaAccordion({
+  label,
+  active,
+  children,
+}: {
+  label: string
+  active: boolean
+  children: (args: { onNavigate: () => void; headingId: string }) => ReactNode
+}) {
   const panelId = useId()
   const [open, setOpen] = useState(false)
 
@@ -199,21 +256,44 @@ export function SolutionsAccordion({ active }: { active: boolean }) {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        {WHO_WE_SERVE_LABEL}
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
-          <path
-            d="M2.4 4.2 6 7.8l3.6-3.6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        {label}
+        <Caret />
       </button>
-      <div id={panelId} className="mega-acc" hidden={!open} role="region" aria-label={WHO_WE_SERVE_LABEL}>
-        <PanelBody headingId={panelId} onNavigate={() => setOpen(false)} />
+      <div id={panelId} className="mega-acc" hidden={!open} role="region" aria-label={label}>
+        {children({ headingId: panelId, onNavigate: () => setOpen(false) })}
       </div>
     </div>
+  )
+}
+
+export function WhoWeServeDesktop({ active }: { active: boolean }) {
+  return (
+    <MegaDesktop label={WHO_WE_SERVE_LABEL} active={active}>
+      {(p) => <WhoWeServeBody {...p} />}
+    </MegaDesktop>
+  )
+}
+
+export function WhoWeServeAccordion({ active }: { active: boolean }) {
+  return (
+    <MegaAccordion label={WHO_WE_SERVE_LABEL} active={active}>
+      {(p) => <WhoWeServeBody {...p} />}
+    </MegaAccordion>
+  )
+}
+
+export function ServicesDesktop({ active }: { active: boolean }) {
+  return (
+    <MegaDesktop label={SERVICES_LABEL} active={active}>
+      {(p) => <ServicesBody {...p} />}
+    </MegaDesktop>
+  )
+}
+
+export function ServicesAccordion({ active }: { active: boolean }) {
+  return (
+    <MegaAccordion label={SERVICES_LABEL} active={active}>
+      {(p) => <ServicesBody {...p} />}
+    </MegaAccordion>
   )
 }

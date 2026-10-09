@@ -4,20 +4,14 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { GhostMark } from '@/components/marketing/ghost-mark'
-import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
-import { isSolutionsPath } from '@/lib/marketing/solutions-menu'
+import { isServicesPath, isSolutionsPath } from '@/lib/marketing/solutions-menu'
 import { TrackedLink } from '@/components/analytics/TrackedLink'
-import { SolutionsAccordion, SolutionsDesktop } from '@/components/daylight/solutions-menu'
-
-const LINKS = [
-  { href: '/how-it-works', label: 'How it works' },
-  { href: '/pricing', label: 'Pricing' },
-] as const
-
-const AFTER_LINKS = [
-  { href: '/ai-answering-service-for-contractors', label: 'Answering options' },
-  { href: '/assessment', label: 'Free score' },
-] as const
+import {
+  ServicesAccordion,
+  ServicesDesktop,
+  WhoWeServeAccordion,
+  WhoWeServeDesktop,
+} from '@/components/daylight/solutions-menu'
 
 function isOn(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + '/')
@@ -27,7 +21,10 @@ export function DaylightNav() {
   const pathname = usePathname() || '/'
   const drawerId = useId()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const solutionsOn = isSolutionsPath(pathname)
+  const whoOn = isSolutionsPath(pathname)
+  const servicesOn = isServicesPath(pathname)
+  const careOn = isOn(pathname, '/ghost-care')
+  const pricingOn = isOn(pathname, '/pricing')
 
   const closeMobile = useCallback(() => setMobileOpen(false), [])
 
@@ -55,45 +52,23 @@ export function DaylightNav() {
           <span className="wordmark">Service Ghost</span>
         </Link>
         <nav className="nav-links" aria-label="Primary">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={isOn(pathname, l.href) ? 'on' : undefined}>
-              {l.label}
-            </Link>
-          ))}
-          <SolutionsDesktop active={solutionsOn} />
-          {AFTER_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={isOn(pathname, l.href) ? 'on' : undefined}>
-              {l.label}
-            </Link>
-          ))}
+          <WhoWeServeDesktop active={whoOn} />
+          <ServicesDesktop active={servicesOn} />
+          <Link href="/ghost-care" className={careOn ? 'on' : undefined}>
+            Ghost Care
+          </Link>
+          <Link href="/pricing" className={pricingOn ? 'on' : undefined}>
+            Pricing
+          </Link>
         </nav>
         <div className="nav-right">
-          {SUPPORT_PHONE_HREF ? (
-            <a className="callink" href={SUPPORT_PHONE_HREF}>
-              <svg
-                className="ic"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-              >
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              {SUPPORT_PHONE_DISPLAY}
-            </a>
-          ) : null}
           <TrackedLink
             href="/book"
-            ctaId="nav_book"
-            ctaText="Fix My Leaks"
+            ctaId="nav_get_started"
+            ctaText="Get Started"
             className="btn btn-s btn-primary"
           >
-            Fix My Leaks
+            Get Started
           </TrackedLink>
           <button
             type="button"
@@ -110,27 +85,22 @@ export function DaylightNav() {
       </div>
       <nav id={drawerId} className="nav-drawer" aria-label="Primary" hidden={!mobileOpen}>
         <div className="wrap">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={isOn(pathname, l.href) ? 'on' : undefined}
-              onClick={closeMobile}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <SolutionsAccordion active={solutionsOn} />
-          {AFTER_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={isOn(pathname, l.href) ? 'on' : undefined}
-              onClick={closeMobile}
-            >
-              {l.label}
-            </Link>
-          ))}
+          <WhoWeServeAccordion active={whoOn} />
+          <ServicesAccordion active={servicesOn} />
+          <Link
+            href="/ghost-care"
+            className={careOn ? 'on' : undefined}
+            onClick={closeMobile}
+          >
+            Ghost Care
+          </Link>
+          <Link
+            href="/pricing"
+            className={pricingOn ? 'on' : undefined}
+            onClick={closeMobile}
+          >
+            Pricing
+          </Link>
         </div>
       </nav>
     </header>

@@ -36,6 +36,8 @@ const TRADE_BLURBS: Record<string, string> = {
   'appliance-repair': 'Service calls answered when you are already on a job.',
 }
 
+export const SERVICES_LABEL = 'Services'
+
 export const SOLUTIONS_WHAT: SolutionsEntry[] = [
   {
     href: '/ai-answering-service-for-contractors',
@@ -82,12 +84,33 @@ export function solutionsWhat(): SolutionsEntry[] {
   return SOLUTIONS_WHAT
 }
 
-/** Highlight Who We Serve for trade + offer pages that are not also top-level nav items. */
+/** Service pages in the Services mega-menu. Same five live service pages as What it does. */
+export function servicesEntries(): SolutionsEntry[] {
+  return SOLUTIONS_WHAT
+}
+
+export function servicesOffers(): SolutionsEntry[] {
+  return SOLUTIONS_WHAT.filter((e) => e.href === '/ghost-system' || e.href === '/ghost-care')
+}
+
+export function servicesGuides(): SolutionsEntry[] {
+  const order = ['/how-it-works', '/assessment', '/ai-answering-service-for-contractors']
+  return order
+    .map((href) => SOLUTIONS_WHAT.find((e) => e.href === href))
+    .filter((e): e is SolutionsEntry => Boolean(e))
+}
+
+/** Highlight Who We Serve on trade pages only. Ghost Care and service pages have their own nav items. */
 export function isSolutionsPath(pathname: string): boolean {
-  if (pathname === '/for' || pathname.startsWith('/for/')) return true
+  return pathname === '/for' || pathname.startsWith('/for/')
+}
+
+export function isServicesPath(pathname: string): boolean {
   return (
     pathname === '/ghost-system' ||
-    pathname === '/ghost-care' ||
+    pathname === '/how-it-works' ||
+    pathname === '/assessment' ||
+    pathname.startsWith('/assessment/') ||
     pathname === '/ai-answering-service-for-contractors'
   )
 }

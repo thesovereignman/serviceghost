@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { TRADES } from '@/lib/seo/pseo/trades'
 import {
+  SERVICES_LABEL,
   SOLUTIONS_SEE_ALL,
   WHO_WE_SERVE_LABEL,
+  isServicesPath,
   isSolutionsPath,
+  servicesEntries,
   solutionsWhat,
   solutionsWho,
 } from '../solutions-menu'
@@ -35,14 +38,22 @@ describe('solutions menu', () => {
     }
   })
 
-  it('uses the exact Who We Serve trigger label', () => {
+  it('uses the exact Who We Serve and Services trigger labels', () => {
     expect(WHO_WE_SERVE_LABEL).toBe('Who We Serve')
+    expect(SERVICES_LABEL).toBe('Services')
   })
 
-  it('marks trade and offer paths as Who We Serve, not the leftover top-level pages', () => {
+  it('lists every service page in Services with a one-line description', () => {
+    expect(servicesEntries().map((e) => e.href)).toEqual(solutionsWhat().map((e) => e.href))
+  })
+
+  it('highlights Who We Serve on trades and Services on service pages', () => {
     expect(isSolutionsPath('/for/plumbing')).toBe(true)
-    expect(isSolutionsPath('/ghost-system')).toBe(true)
+    expect(isSolutionsPath('/ghost-system')).toBe(false)
     expect(isSolutionsPath('/pricing')).toBe(false)
+    expect(isServicesPath('/ghost-system')).toBe(true)
+    expect(isServicesPath('/ghost-care')).toBe(false)
+    expect(isServicesPath('/pricing')).toBe(false)
     expect(isSolutionsPath('/')).toBe(false)
   })
 })
