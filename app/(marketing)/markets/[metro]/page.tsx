@@ -94,7 +94,7 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           In {market.region}, the Ghost System installs a mobile lead-capture website you own and covers missed
-          and after-hours calls so booked jobs don’t die in voicemail. {market.growthAngle} Start with a free Job Leak
+          and after-hours calls and hands off by message to the assigned lead manager. {market.growthAngle} Start with a free Job Leak
           Scorecard.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>

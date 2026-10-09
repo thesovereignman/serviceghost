@@ -38,8 +38,8 @@ const STEPS = [
   },
   {
     n: '04',
-    title: 'Ghost Managed keeps it fixed',
-    body: '$497/mo: the voice agent stays live, your Google Business Profile is managed, leaks are monitored, and you get a monthly leak report. Cancel any month. No setup fee.',
+    title: 'Ghost Care keeps it running',
+    body: '$497/mo or $4,970/yr upfront: the voice agent stays live (answers missed and after-hours calls and hands off by message to the assigned lead manager), your Google Business Profile is managed, leaks are monitored, and you get a monthly leak report. Optional Priority add-on $97/mo. Cancel any month. No setup fee.',
   },
 ] as const
 
@@ -73,10 +73,10 @@ export default function HowItWorksPage() {
             maxWidth: '18ch',
           }}
         >
-          How missed calls become booked jobs, in four steps.
+          How missed calls get answered, in four steps.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost installs the Ghost System for high-ticket trades: diagnose the leak, launch a lead-capture website you own with a voice agent on the phones within 72 business hours, then Ghost Managed keeps it fixed so missed calls become booked jobs.
+          Service Ghost installs the Ghost System for high-ticket trades: diagnose the leak, launch a lead-capture website you own with a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, live within 72 business hours, then Ghost Care keeps it running.
         </p>
       </section>
 

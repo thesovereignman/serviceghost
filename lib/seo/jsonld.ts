@@ -9,8 +9,8 @@ export type OfferInput = {
   price: string
   priceCurrency?: string
   url: string
-  /** ISO 4217 unit code, e.g. MON for monthly. */
-  unit?: 'MON'
+  /** UN/CEFACT unit: MON month, ANN year. */
+  unit?: 'MON' | 'ANN'
 }
 
 const ORG_ID = `${SITE_URL}/#organization`
@@ -31,7 +31,7 @@ export function organizationSchema() {
     },
     image: absoluteUrl('/brand/logo.png'),
     description:
-      'Service Ghost installs the Ghost System for high-ticket trades and home services: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup, so missed calls become booked jobs.',
+      'Service Ghost installs the Ghost System for high-ticket trades and home services: a lead-capture website you own, a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, and Google Business Profile cleanup.',
     disambiguatingDescription:
       'Service Ghost (serviceghost.ai) is a US job-capture install company founded by Jason Rashidnia. It is not Ghost AI Systems or any other “ghost services” firm.',
     areaServed: [{ '@type': 'Country', name: 'United States' }],
@@ -74,16 +74,17 @@ function offerNode(o: OfferInput) {
     availability: 'https://schema.org/InStock',
     priceCurrency: o.priceCurrency ?? 'USD',
   }
-  if (o.unit === 'MON') {
+  if (o.unit === 'MON' || o.unit === 'ANN') {
+    const yearly = o.unit === 'ANN'
     return {
       ...shared,
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
         price: o.price,
         priceCurrency: o.priceCurrency ?? 'USD',
-        unitCode: 'MON',
-        unitText: 'month',
-        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+        unitCode: o.unit,
+        unitText: yearly ? 'year' : 'month',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: o.unit },
       },
     }
   }
@@ -196,16 +197,32 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
     name: 'Ghost System',
     description:
-      'One-time install: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup. Live in 72 business hours of completed intake and access, or we work free until it is. Includes month one of Ghost Managed. A 50% non-refundable deposit reserves one of four weekly install slots.',
+      'One-time install: a lead-capture website you own, a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, and Google Business Profile cleanup. Live in 72 business hours of completed intake and access, or we work free until it is. Includes month one of Ghost Care. A 50% non-refundable deposit reserves one of four weekly install slots.',
     price: '4997',
     url: '/ghost-system',
   },
   {
-    name: 'Ghost Managed',
+    name: 'Ghost Care',
     description:
-      'Monthly: voice agent, Google Business Profile management, ongoing leak monitoring, and a monthly leak report. Cancel any month. No setup fee. Can be bought on its own.',
+      'Monthly: the voice agent stays live (answers missed and after-hours calls and hands off by message to the assigned lead manager), Google Business Profile management, leak monitoring, and a monthly leak report. No contract. Cancel any month. No setup fee. Can be bought on its own.',
     price: '497',
-    url: '/ghost-managed',
+    url: '/ghost-care',
+    unit: 'MON',
+  },
+  {
+    name: 'Ghost Care Annual',
+    description:
+      'Ghost Care paid $4,970 upfront for the year. Same coverage as monthly. No contract beyond the prepaid year.',
+    price: '4970',
+    url: '/ghost-care',
+    unit: 'ANN',
+  },
+  {
+    name: 'Ghost Care Priority',
+    description:
+      'Optional add-on: 1-hour response during business hours. $97 per month on top of Ghost Care.',
+    price: '97',
+    url: '/ghost-care',
     unit: 'MON',
   },
   {
@@ -216,3 +233,5 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
     url: '/assessment',
   },
 ]
+
+export const GHOST_CARE_OFFERS = FLAGSHIP_OFFERS.filter((o) => o.url === '/ghost-care')

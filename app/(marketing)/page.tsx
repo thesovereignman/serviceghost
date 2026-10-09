@@ -11,68 +11,44 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import {
   faqPageSchema,
+  FLAGSHIP_OFFERS,
   graphSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Service Ghost | Missed Calls Become Booked Jobs',
+  title: 'Service Ghost | Missed Calls Get Answered',
   description:
-    'A website you own, a phone agent on your lines, and a Google profile that works. Live in 72 business hours or we work free. Built for contractors.',
+    'A website you own, a phone agent that answers missed and after-hours calls and hands off by message to your lead manager, and a Google profile that works. Live in 72 business hours or we work free. Built for contractors.',
   path: '/',
   absolute: true,
 })
-
-const HOME_OFFERS = [
-  {
-    name: 'Ghost System',
-    description:
-      'One-time install: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup. Live in 72 business hours of completed intake and access, or we work free until it is. Includes month one of Ghost Managed. A 50% non-refundable deposit reserves one of four weekly install slots.',
-    price: '4997',
-    url: '/ghost-system',
-  },
-  {
-    name: 'Ghost Managed',
-    description:
-      'Monthly: voice agent, Google Business Profile management, ongoing leak monitoring, and a monthly leak report. Cancel any month. No setup fee.',
-    price: '497',
-    url: '/ghost-managed',
-    unit: 'MON' as const,
-  },
-  {
-    name: 'Job Leak Scorecard',
-    description:
-      'Free scorecard: your Job Leak Score and your top 3 leaks, human-reviewed, back within a day.',
-    price: '0',
-    url: '/assessment',
-  },
-]
 
 const HOME_FAQS = [
   {
     question: 'AI chatbots suck.',
     answer:
-      "This isn't a widget toy. Missed-call text-back, after-hours coverage, and estimate follow-up that books into your calendar — wired to the same CRM as the site. Voice stack is chosen for the niche, not forced one-size.",
+      "This isn't a widget toy. Missed-call text-back and after-hours coverage — the voice agent answers and hands off by message to the assigned lead manager — wired to the same CRM as the site. Voice stack is chosen for the niche, not forced one-size.",
   },
   {
     question: "I've been burned by agencies.",
     answer:
-      "We're not a 90-day rebrand. Ghost System is a 72-business-hour install of your website, voice agent, and GBP cleanup — then Ghost Managed keeps it fixed monthly. Written timeline: live in 72 business hours or we work free until it is.",
+      "We're not a 90-day rebrand. Ghost System is a 72-business-hour install of your website, voice agent, and GBP cleanup — then Ghost Care keeps it running monthly. Written timeline: live in 72 business hours or we work free until it is.",
   },
   {
     question: "Isn't this another platform I'd have to manage?",
     answer:
-      "That's exactly what this replaces. Ghost System isn't software you run — it's a done-for-you system we run. You own the accounts and the data; we do the work, you get the jobs.",
+      "That's exactly what this replaces. Ghost System isn't software you run — it's a done-for-you system we run. You own the accounts and the data; we do the work.",
   },
   {
     question: 'Too expensive.',
     answer:
-      'One recovered job ticket often covers the install. Then Ghost Managed keeps the system running for less than a part-time hire.',
+      'One recovered job ticket often covers the install. Then Ghost Care keeps the system running for less than a part-time hire — $497/mo, or $4,970/yr upfront.',
   },
   {
     question: 'I already have a guy / agency.',
     answer:
-      'Keep them for brand if you want. We fix the leak: calls answered, site converting, GBP working — while your crew stays on the tools.',
+      'Keep them for brand if you want. We fix the leak: missed and after-hours calls answered and handed off to your lead manager, site converting, GBP working — while your crew stays on the tools.',
   },
 ]
 
@@ -81,9 +57,9 @@ const homeJsonLd = graphSchema(
     id: 'https://serviceghost.ai/#ghost-system',
     name: 'Ghost System',
     description:
-      'Missed calls become booked jobs. A done-for-you job-capture system for high-ticket trades and home services: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup, live in 72 business hours and kept running by Ghost Managed. Across the US.',
+      'A done-for-you job-capture system for high-ticket trades and home services: a lead-capture website you own, a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, and Google Business Profile cleanup, live in 72 business hours and kept running by Ghost Care. Across the US.',
     url: '/ghost-system',
-    offers: HOME_OFFERS,
+    offers: FLAGSHIP_OFFERS,
   }),
   faqPageSchema(HOME_FAQS)
 )
@@ -165,7 +141,7 @@ export default function HomePage() {
               textWrap: 'balance',
             }}
           >
-            Missed calls become booked jobs.
+            Missed and after-hours calls get answered.
           </h1>
           <p
             className="sg-hero-sub"
@@ -176,9 +152,9 @@ export default function HomePage() {
               maxWidth: '52ch',
             }}
           >
-            The Ghost System installs a lead-capture website you own, a voice agent on the phones,
-            and a fixed Google Business Profile, live in 72 business hours or we work free until it
-            is. One system, so you stay on the tools while jobs book.
+            The Ghost System installs a lead-capture website you own, a voice agent that answers
+            missed and after-hours calls and hands off by message to the assigned lead manager, and
+            a fixed Google Business Profile, live in 72 business hours or we work free until it is.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', margin: '8px 0 22px' }}>
             <FixLeaksCta ctaId="home_hero" align="center" style={{ padding: '16px 26px' }} />
@@ -365,7 +341,7 @@ export default function HomePage() {
             }}
           >
             Site live ≤72 business hours of intake + access — or we work free until it is.
-            Then Ghost Managed keeps every leak fixed, monthly.
+            Then Ghost Care keeps every leak fixed, monthly.
           </div>
         </section>
 
@@ -422,19 +398,19 @@ export default function HomePage() {
               [
                 [
                   '“AI chatbots suck.”',
-                  "This isn't a widget toy. Missed-call text-back, after-hours coverage, and estimate follow-up that books into your calendar — wired to the same CRM as the site. Voice stack is chosen for the niche, not forced one-size.",
+                  "This isn't a widget toy. Missed-call text-back and after-hours coverage — the voice agent answers and hands off by message to the assigned lead manager — wired to the same CRM as the site. Voice stack is chosen for the niche, not forced one-size.",
                 ],
                 [
                   '“I\'ve been burned by agencies.”',
-                  "We're not a 90-day rebrand. Ghost System is a 72-hour install of your website, voice agent, and GBP cleanup — then managed monthly. Written timeline: live in 72 business hours or we work free until it is.",
+                  "We're not a 90-day rebrand. Ghost System is a 72-hour install of your website, voice agent, and GBP cleanup — then Ghost Care monthly. Written timeline: live in 72 business hours or we work free until it is.",
                 ],
                 [
                   '“Isn\'t this another platform I\'d have to manage?”',
-                  "That's exactly what this replaces. Ghost System isn't software you run — it's a done-for-you system we run. You own the accounts and the data; we do the work, you get the jobs.",
+                  "That's exactly what this replaces. Ghost System isn't software you run — it's a done-for-you system we run. You own the accounts and the data; we do the work.",
                 ],
                 [
                   '“Too expensive.”',
-                  'One recovered job ticket often covers the install. Then Ghost Managed keeps the system running for less than a part-time hire.',
+                  'One recovered job ticket often covers the install. Then Ghost Care keeps the system running for less than a part-time hire.',
                 ],
                 [
                   '“I already have a guy / agency.”',
@@ -486,8 +462,8 @@ export default function HomePage() {
               </p>
             </div>
             <div className="sg-panel" style={{ padding: 26 }}>
-              <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>Managed monthly</div>
-              <div style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>Ghost Managed</div>
+              <div style={{ ...eyebrow, color: 'var(--sg-madder)' }}>Monthly care</div>
+              <div style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>Ghost Care</div>
               <div
                 style={{
                   fontFamily: 'var(--sg-font-mono)',
@@ -499,8 +475,9 @@ export default function HomePage() {
                 $497<span style={{ fontSize: 16 }}>/mo</span>
               </div>
               <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
-                Voice agent + GBP management + ongoing leak monitoring. The system stays fixed;
-                you get a monthly leak report. Cancel any month.
+                Voice agent stays live, GBP is managed, leaks are monitored. $497/mo, or $4,970/yr
+                upfront. Optional Priority add-on $97/mo for 1-hour response during business hours.
+                Cancel any month.
               </p>
             </div>
           </div>
@@ -525,13 +502,13 @@ export default function HomePage() {
               margin: '0 0 34px',
             }}
           >
-            Missed calls become booked jobs. Get the Ghost System.
+            Missed calls get answered. Get the Ghost System.
           </h2>
           <div style={{ maxWidth: 560, margin: '0 auto 34px', textAlign: 'left' }}>
             {(
               [
                 'Fix My Leaks with Jason — 15 minutes, no obligation. Not ready? Start with the free Job Leak Scorecard.',
-                'In 15 minutes, Jason shows you where jobs leak and what to fix first → Ghost System install, then Ghost Managed.',
+                'In 15 minutes, Jason shows you where jobs leak and what to fix first → Ghost System install, then Ghost Care.',
                 '50% deposit → live in ≤72 business hours. Four installs a week, max.',
               ] as const
             ).map((t, i, arr) => (

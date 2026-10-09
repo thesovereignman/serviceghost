@@ -60,7 +60,7 @@ export default function CheckoutPage() {
             </h1>
             <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 24px' }}>
               Ghost System is $4,997. 50% deposit starts the clock. Balance invoiced on go-live — not
-              charged automatically. Month 1 of Ghost Managed is included.
+              charged automatically. Month 1 of Ghost Care is included.
             </p>
             <CheckoutStripeButton href={STRIPE_CHECKOUT_URL} />
             <p
@@ -91,8 +91,8 @@ export default function CheckoutPage() {
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14.5, lineHeight: 1.55 }}>
               {[
                 'Live lead-capture website you own ≤72 business hours',
-                'Ghost on the phones — missed / after-hours / estimate follow-up',
-                'Month 1 of Ghost Managed included',
+                'Ghost on the phones — answers missed / after-hours, hands off to the lead manager',
+                'Month 1 of Ghost Care included',
                 'You own your account and data',
               ].map((line) => (
                 <li

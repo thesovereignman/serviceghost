@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} — Ghost System for high-ticket trades`,
   },
   description:
-    "Missed calls become booked jobs. Live lead-capture site in 72 business hours for high-ticket trades and home services — across the US.",
+    "Missed and after-hours calls get answered and handed off to your lead manager. Live lead-capture site in 72 business hours for high-ticket trades — across the US.",
   // Brand ghost mark — SVG + generated app/icon.png (file convention). No blank default .ico.
   icons: {
     icon: [

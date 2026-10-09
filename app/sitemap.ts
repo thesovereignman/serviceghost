@@ -6,7 +6,7 @@ import { PSEO_LASTMOD, SITEMAP_LASTMOD } from '@/lib/seo/lastmod'
 function priorityFor(path: string): number {
   if (path === '/') return 1
   if (path === '/ghost-system' || path === '/pricing') return 0.9
-  if (path === '/ghost-managed') return 0.8
+  if (path === '/ghost-care') return 0.8
   if (path === '/for' || path === '/assessment') return 0.85
   if (path.startsWith('/for/')) return 0.65
   return 0.7

@@ -16,7 +16,7 @@ import {
 export const metadata = pageMetadata({
   title: 'Ghost System: Website + Phone Agent, Live in 72 Hours',
   description:
-    '$4,997 one-time. A website you own, a phone agent that answers missed and after-hours calls, and Google Business Profile cleanup. Live in 72 business hours.',
+    '$4,997 one-time. A website you own, a phone agent that answers missed and after-hours calls and hands off by message to your lead manager, and Google Business Profile cleanup. Live in 72 business hours.',
   path: '/ghost-system',
   absolute: true,
 })
@@ -24,10 +24,9 @@ export const metadata = pageMetadata({
 const INCLUDED = [
   'Live lead-capture site ≤72 business hours',
   'Mobile-first forms → CRM · calendar-ready',
-  'Voice agent on missed and after-hours calls',
-  'Estimate follow-up that books',
+  'Voice agent on missed and after-hours calls, handed off by message to the assigned lead manager',
   'Google Business Profile cleanup',
-  'Month 1 of Ghost Managed included',
+  'Month 1 of Ghost Care included',
 ] as const
 
 const jsonLd = graphSchema(
@@ -40,13 +39,13 @@ const jsonLd = graphSchema(
     name: 'Ghost System',
     serviceType: 'Website and call answering installation for contractors',
     description:
-      'A done-for-you job-capture install for high-ticket trades: a lead-capture website you own, a voice agent on missed and after-hours calls, and Google Business Profile cleanup. Live in 72 business hours. Month one of Ghost Managed included.',
+      'A done-for-you job-capture install for high-ticket trades: a lead-capture website you own, a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, and Google Business Profile cleanup. Live in 72 business hours. Month one of Ghost Care included.',
     url: '/ghost-system',
     offers: [
       {
         name: 'Ghost System',
         description:
-          'Lead-capture website you own + voice agent on the phones + Google Business Profile cleanup. Live in 72 business hours or we work free until it is. Includes month 1 of Ghost Managed.',
+          'Lead-capture website you own + voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager + Google Business Profile cleanup. Live in 72 business hours or we work free until it is. Includes month 1 of Ghost Care.',
         price: '4997',
         url: '/ghost-system',
       },
@@ -81,10 +80,11 @@ export default function GhostSystemPage() {
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           The Ghost System is Service Ghost&apos;s done-for-you install for high-ticket trades: a
-          mobile-first lead-capture website you own, a voice agent on missed and after-hours calls,
-          and a fixed Google Business Profile — so jobs book while owners stay on the tools. One
-          payment: <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>$4,997</strong>. Live
-          in 72 business hours. Month one of Ghost Managed is included.
+          mobile-first lead-capture website you own, a voice agent that answers missed and
+          after-hours calls and hands off by message to the assigned lead manager, and a fixed
+          Google Business Profile. One payment:{' '}
+          <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>$4,997</strong>. Live in 72
+          business hours. Month one of Ghost Care is included.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
           <FixLeaksCta ctaId="ghost_system_hero" style={{ padding: '16px 24px' }} />
@@ -105,18 +105,19 @@ export default function GhostSystemPage() {
             ))}
           </div>
         </div>
-        <div id="ghost-managed" className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
+        <div id="ghost-care" className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
           <h2 style={{ fontSize: 28, lineHeight: 1.12, margin: '0 0 20px' }}>
-            After launch: Ghost Managed, $497/mo
+            After launch: Ghost Care, $497/mo
           </h2>
           <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px' }}>
-            Optional after month one. The voice agent stays live, your Google Business Profile is
-            managed, leaks are monitored, and you get a monthly leak report. Cancel any month. No
-            setup fee. You can also buy Ghost Managed on its own.
+            Optional after month one. $497/mo, or $4,970/yr upfront. Optional Priority add-on $97/mo
+            for 1-hour response during business hours. The voice agent stays live, your Google
+            Business Profile is managed, leaks are monitored, and you get a monthly leak report.
+            Cancel any month. No setup fee. You can also buy Ghost Care on its own.
           </p>
           <p style={{ margin: 0, fontSize: 14 }}>
-            <Link href="/ghost-managed" style={{ color: 'var(--sg-ink)' }}>
-              See Ghost Managed →
+            <Link href="/ghost-care" style={{ color: 'var(--sg-ink)' }}>
+              See Ghost Care →
             </Link>
             {' · '}
             <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>

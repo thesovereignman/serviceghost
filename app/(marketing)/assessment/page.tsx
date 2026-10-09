@@ -206,7 +206,8 @@ export default function AssessmentPage() {
               [
                 ['Job Leak Scorecard', '$0'],
                 ['Ghost System', '$4,997'],
-                ['Ghost Managed', '$497/mo'],
+                ['Ghost Care', '$497/mo or $4,970/yr'],
+                ['Ghost Care Priority', '$97/mo add-on'],
               ] as const
             ).map(([a, b], i, arr) => (
               <div
