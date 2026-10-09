@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>v1 Leads CRM — fixture</title>
+  <link rel="stylesheet" href="./v1.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Prospecting Hub</div>
+    <nav>
+      <span>Command</span><span>Dashboard</span><span>Sourcing</span>
+      <span>Prospects</span><span>Jobs</span><span class="on">Leads</span><span>Tenants</span>
+    </nav>
+  </header>
+  <main>
+    <h1>Inbound Leads</h1>
+    <p class="sub">Submissions from the marketing site. 4 new waiting. Status: new → contacted → won | lost.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Received</th><th>Name</th><th>Contact</th><th>Business</th><th>Source</th><th>Notes</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Oct 8 9:14 AM</td>
+            <td>Mike Harbor</td>
+            <td>mike@harborhvac.com<br><span class="sub">(512) 555-0199</span></td>
+            <td>Harbor HVAC<br>harborhvac.com</td>
+            <td>assessment</td>
+            <td>Job Leak Assessment request</td>
+            <td><span class="badge amber">new</span></td>
+          </tr>
+          <tr>
+            <td>Oct 7 4:02 PM</td>
+            <td>Lisa Chen</td>
+            <td>lisa@chenplumbing.com</td>
+            <td>Chen Plumbing</td>
+            <td>assessment</td>
+            <td>Job Leak Assessment request</td>
+            <td><span class="badge blue">contacted</span></td>
+          </tr>
+          <tr>
+            <td>Oct 6 11:20 AM</td>
+            <td>Tom Ruiz</td>
+            <td>tom@ruiz-electric.com</td>
+            <td>—</td>
+            <td>contact</td>
+            <td>—</td>
+            <td><span class="badge green">won</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:16px">No pipeline, notes, tasks, or company page. Status dropdown is the whole CRM.</p>
+  </main>
+  <div class="caption">v1 fixture · /dashboard/leads · no live data</div>
+</body>
+</html>
