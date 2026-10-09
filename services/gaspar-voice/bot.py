@@ -50,21 +50,30 @@ def _require_env(*names: str) -> str:
     raise RuntimeError(f"Missing required env: {joined}")
 
 
+def _first_env(*names: str) -> str | None:
+    for name in names:
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    return None
+
+
 def _build_llm() -> OpenAILLMService:
-    api_key = _require_env("GASPAR_LLM_API_KEY", "OPENAI_API_KEY", "XAI_API_KEY")
-    base_url = os.environ.get("GASPAR_LLM_BASE_URL") or os.environ.get("OPENAI_BASE_URL")
-    model = os.environ.get("GASPAR_LLM_MODEL") or os.environ.get("OPENAI_MODEL") or "gpt-4o-mini"
-    kwargs: dict[str, Any] = {
-        "api_key": api_key,
-        "settings": OpenAILLMService.Settings(
+    cfg = load_agent_config().get("llm") or {}
+    default_base = str(cfg.get("default_base_url") or "https://api.x.ai/v1")
+    default_model = str(cfg.get("default_model") or "grok-3-mini")
+    api_key = _require_env("GASPAR_LLM_API_KEY", "XAI_API_KEY", "OPENAI_API_KEY")
+    base_url = _first_env("GASPAR_LLM_BASE_URL", "OPENAI_BASE_URL") or default_base
+    model = _first_env("GASPAR_LLM_MODEL", "OPENAI_MODEL") or default_model
+    return OpenAILLMService(
+        api_key=api_key,
+        base_url=base_url,
+        settings=OpenAILLMService.Settings(
             model=model,
             system_instruction=system_prompt(),
             temperature=0.4,
         ),
-    }
-    if base_url:
-        kwargs["base_url"] = base_url
-    return OpenAILLMService(**kwargs)
+    )
 
 
 def _build_tts() -> FishAudioTTSService:

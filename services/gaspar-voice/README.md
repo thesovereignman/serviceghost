@@ -4,7 +4,7 @@ Server-side Pipecat pipeline for the Service Ghost widget. **Do not deploy from 
 
 ## Pipeline
 
-SmallWebRTC (no Daily account) → Silero VAD → Deepgram STT → OpenAI-compatible LLM → Fish Audio TTS.
+SmallWebRTC (no Daily account) → Silero VAD → Deepgram STT → OpenAI-compatible LLM (default **xAI Grok** at `https://api.x.ai/v1`) → Fish Audio TTS.
 
 Interruptions use Fish as an interruptible TTS service plus Silero endpointing.
 

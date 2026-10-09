@@ -9,6 +9,7 @@ const agent = JSON.parse(
   name: string
   first_message: string
   system_prompt: string
+  llm?: { default_base_url?: string; default_model?: string }
   tools: Array<{ name: string }>
 }
 
@@ -27,9 +28,28 @@ describe('Gaspar agent.json (server-side prompt)', () => {
 
   it('states live offers only', () => {
     expect(agent.system_prompt).toMatch(/Ghost System is \$4,997/)
-    expect(agent.system_prompt).toMatch(/Ghost Managed is \$497/)
+    expect(agent.system_prompt).toMatch(/Ghost Care is \$497/)
+    expect(agent.system_prompt).toMatch(/\$4,970 per year/)
+    expect(agent.system_prompt).toMatch(/No contract/)
+    expect(agent.system_prompt).not.toMatch(/Ghost Managed/)
     expect(agent.system_prompt).toMatch(/72 business hours/)
     expect(agent.system_prompt).toMatch(/No invented numbers/)
+  })
+
+  it('may mention the $97 Scorecard 3.0 with a 30-day Ghost System credit', () => {
+    expect(agent.system_prompt).toMatch(/full Scorecard 3\.0 report is \$97/)
+    expect(agent.system_prompt).toMatch(/credited toward Ghost System if they buy within 30 days/)
+    expect(agent.system_prompt).toMatch(/You may mention the \$97 report/)
+  })
+
+  it('defaults the LLM to xAI Grok over the OpenAI-compatible base URL', () => {
+    expect(agent.llm?.default_base_url).toBe('https://api.x.ai/v1')
+    expect(agent.llm?.default_model).toMatch(/^grok/i)
+    const bot = readFileSync(resolve(process.cwd(), 'services/gaspar-voice/bot.py'), 'utf8')
+    expect(bot).toMatch(/https:\/\/api\.x\.ai\/v1/)
+    expect(bot).toMatch(/grok-3-mini/)
+    expect(bot).toMatch(/GASPAR_LLM_BASE_URL/)
+    expect(bot).toMatch(/OPENAI_BASE_URL/)
   })
 
   it('lists capture_lead, open_booking, and show_scorecard', () => {

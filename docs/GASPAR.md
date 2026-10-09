@@ -2,7 +2,9 @@
 
 Draft only. Flag off by default. No production deploy, no merge, no live writes on preview.
 
-Gaspar is Service Ghost’s in-browser AI guide. Stack: **Pipecat** (Python) + **Fish Audio TTS** + **Deepgram STT** + an **OpenAI-compatible LLM** (xAI Grok optional) + **SmallWebRTC** transport. ElevenLabs is not used.
+Gaspar is Service Ghost’s in-browser AI guide. Stack: **Pipecat** (Python) + **Fish Audio TTS** + **Deepgram STT** + an **OpenAI-compatible LLM** (defaults to **xAI Grok** at `https://api.x.ai/v1`, env-overridable) + **SmallWebRTC** transport. ElevenLabs is not used.
+
+Approved commercial facts in `services/gaspar-voice/agent.json` (server-side only): Ghost System **$4,997** (includes month one of **Ghost Care**; live in 72 business hours or we work free until it is); Ghost Care **$497/mo** or **$4,970/yr** upfront (two months free), no contract; free Job Leak Score plus **$97** full Scorecard 3.0 (credited toward Ghost System within 30 days).
 
 ## Flag
 
@@ -51,9 +53,9 @@ Prompt, first message, and tool schemas: `services/gaspar-voice/agent.json`. Nev
 | `FISH_AUDIO_VOICE_ID` | yes | Clone a warm mid-low American voice |
 | `FISH_AUDIO_MODEL` | no | Default `s2.1-pro`. `s2.1-pro-free` is $0 for prototyping |
 | `DEEPGRAM_API_KEY` | yes | Nova-3 streaming |
-| `GASPAR_LLM_API_KEY` | yes | Or `OPENAI_API_KEY` / `XAI_API_KEY` |
-| `GASPAR_LLM_BASE_URL` | no | Empty = OpenAI. Grok: `https://api.x.ai/v1` |
-| `GASPAR_LLM_MODEL` | no | Default `gpt-4o-mini`. Grok e.g. `grok-3-mini` |
+| `GASPAR_LLM_API_KEY` | yes | Or `XAI_API_KEY` / `OPENAI_API_KEY` |
+| `GASPAR_LLM_BASE_URL` | no | Default `https://api.x.ai/v1` (Grok). Override for OpenAI or another compatible host |
+| `GASPAR_LLM_MODEL` | no | Default `grok-3-mini`. Override e.g. `gpt-4o-mini` |
 | `GASPAR_APP_URL` | yes | Next.js origin the bot calls for tools |
 | `GASPAR_INTERNAL_SECRET` | yes | Same value as Next.js |
 
@@ -81,7 +83,7 @@ Cheaper STT alternative: **Groq Whisper** (`pipecat-ai[groq]`) is often lower $/
 
 ## Monthly cost estimate (web widget, no telephony)
 
-Assumptions: bot speaks ~50% of connected minutes; Fish `s2.1-pro`; Deepgram Nova-3 monolingual streaming; LLM ~$0.01/connected minute (gpt-4o-mini or grok-3-mini ballpark); **no TURN vendor**. Prices checked 9–10 Oct 2026.
+Assumptions: bot speaks ~50% of connected minutes; Fish `s2.1-pro`; Deepgram Nova-3 monolingual streaming; LLM ~$0.01/connected minute (`grok-3-mini` default; override with `GASPAR_LLM_MODEL`); **no TURN vendor**. Prices checked 9–10 Oct 2026.
 
 Sources: [Fish Audio pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) ($15 / 1M UTF-8 bytes ≈ 12 hours of speech → **~$0.021 per spoken minute**), [Deepgram pricing](https://deepgram.com/pricing) (Nova-3 streaming **$0.0048/min**), [Pipecat Cloud](https://www.daily.co/pricing/pipecat-cloud/) (agent-1x **$0.01/min** compute), SmallWebRTC **$0**. Fly.io shared-cpu-1x ~**$5–8/mo** always-on instead of per-minute hosting.
 
@@ -91,7 +93,7 @@ Sources: [Fish Audio pricing](https://docs.fish.audio/developer-guide/models-pri
 | 500 | ~$5.20 | $2.40 | ~$5 | Cloud $5 **or** Fly ~$6 | $0 | **~$18 cloud / ~$19 Fly** |
 | 2,000 | ~$20.80 | $9.60 | ~$20 | Cloud $20 **or** Fly ~$6 | $0 | **~$70 cloud / ~$57 Fly** |
 
-LLM is the swing factor. Grok via `GASPAR_LLM_BASE_URL=https://api.x.ai/v1` can be cheaper or pricier depending on the model; set `GASPAR_LLM_MODEL` accordingly. Fish `s2.1-pro-free` is $0 under fair-use (no TTFA/DPA).
+LLM is the swing factor. Default is Grok at `https://api.x.ai/v1` (`grok-3-mini`). Override `GASPAR_LLM_BASE_URL` / `GASPAR_LLM_MODEL` for OpenAI or another compatible host. Fish `s2.1-pro-free` is $0 under fair-use (no TTFA/DPA).
 
 ## PostHog events
 
