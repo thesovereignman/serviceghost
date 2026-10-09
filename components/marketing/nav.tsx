@@ -26,7 +26,7 @@ export function NavLanding() {
             </span>
           </a>
         )}
-        <FixLeaksCta className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
+        <FixLeaksCta ctaId="nav_book" className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
       </div>
     </header>
   )
@@ -69,7 +69,7 @@ export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'a
           )
         })}
       </nav>
-      <FixLeaksCta className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
+      <FixLeaksCta ctaId="nav_book" className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
     </header>
   )
 }

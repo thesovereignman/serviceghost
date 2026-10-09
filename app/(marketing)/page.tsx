@@ -181,7 +181,7 @@ export default function HomePage() {
             is. One system, so you stay on the tools while jobs book.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', margin: '8px 0 22px' }}>
-            <FixLeaksCta align="center" style={{ padding: '16px 26px' }} />
+            <FixLeaksCta ctaId="home_hero" align="center" style={{ padding: '16px 26px' }} />
           </div>
           <div className="sg-panel" style={{ padding: 24, textAlign: 'left', maxWidth: 760, margin: '0 auto' }}>
             <p
@@ -570,7 +570,7 @@ export default function HomePage() {
               scrollMarginTop: 84,
             }}
           >
-            <FixLeaksCta style={{ padding: '16px 26px' }} />
+            <FixLeaksCta ctaId="home_bottom" style={{ padding: '16px 26px' }} />
             <a href="#scan" className="sg-btn sg-btn-ghost" style={{ padding: '16px 26px' }}>
               Get Job Leak Scorecard
             </a>

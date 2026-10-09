@@ -165,7 +165,7 @@ export default function AboutPage() {
 
       <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'flex-end' }}>
-          <FixLeaksCta />
+          <FixLeaksCta ctaId="about" />
           <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)' }}>
             Or{' '}
             <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>

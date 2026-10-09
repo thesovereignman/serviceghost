@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { GhostMark } from '@/components/marketing/ghost-mark'
+import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
 
 const initial: AssessmentState = null
@@ -19,8 +20,8 @@ export function AssessmentForm({
   useEffect(() => {
     if (state?.status !== 'success' || state.email === 'ok') return
     identifyEmail(state.email, { website: state.website })
-    captureEvent('assessment_submitted', { surface, website: state.website })
-  }, [state, surface])
+    // assessment_submitted is captured server-side under this visitor's distinct_id
+  }, [state])
 
   function onStarted() {
     if (started.current) return
@@ -116,6 +117,8 @@ export function AssessmentForm({
         Three fields. That&apos;s the whole form.
       </div>
       <form action={action} noValidate>
+        <PhIdentityFields />
+        <input type="hidden" name="surface" value={surface} />
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden style={{ display: 'none' }} />
         <Field
           label="Website"
