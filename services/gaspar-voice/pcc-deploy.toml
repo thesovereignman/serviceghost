@@ -1,0 +1,14 @@
+# Pipecat Cloud — do not run from this PR. Draft config only.
+# Docs: https://docs.pipecat.ai/api-reference/cli/cloud/deploy
+#
+#   cd services/gaspar-voice
+#   pipecat cloud secrets set gaspar --file .env
+#   pipecat cloud deploy
+#
+# Agent profile agent-1x is $0.01/min compute (STT/LLM/TTS billed by vendors).
+# Prefer SmallWebRTC (`transport=webrtc`) so Daily 1:1 is not required.
+# Daily 1:1 voice is free if you later swap transports.
+
+agent_name = "gaspar"
+secret_set = "gaspar"
+agent_profile = "agent-1x"
