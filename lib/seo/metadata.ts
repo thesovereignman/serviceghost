@@ -22,6 +22,10 @@ type PageMetaInput = {
   /** Override OG type; default website */
   ogType?: 'website' | 'article'
   noIndex?: boolean
+  /** When noIndex, allow following links (markets use true). Default false. */
+  noIndexFollow?: boolean
+  /** Skip the layout title template (SEO-map titles already include the brand). */
+  absolute?: boolean
 }
 
 /**
@@ -35,13 +39,15 @@ export function pageMetadata({
   path,
   ogType = 'website',
   noIndex = false,
+  noIndexFollow = false,
+  absolute = false,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path)
   const fullTitle = title.includes(SITE_NAME) ? title : undefined
   const resolvedTitle = fullTitle ?? `${title} — ${SITE_NAME}`
 
   return {
-    title,
+    title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -59,7 +65,7 @@ export function pageMetadata({
       description,
       images: [absoluteUrl(TWITTER_IMAGE_PATH)],
     },
-    robots: noIndex ? { index: false, follow: false } : undefined,
+    robots: noIndex ? { index: false, follow: noIndexFollow } : undefined,
   }
 }
 

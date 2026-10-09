@@ -25,7 +25,7 @@ export default function TermsPage() {
             marginBottom: 14,
           }}
         >
-          Last updated 31 July 2026
+          Last updated 9 October 2026 · offer names updated; legal effect flagged for Jason/counsel
         </div>
         <h1
           style={{
@@ -46,15 +46,15 @@ export default function TermsPage() {
           [
             [
               '01 · What we agree to do',
-              'The scope named in your engagement — Launch, Website, or Ghost Agent — as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
+              'The scope named in your engagement — Ghost System or Ghost Managed — as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
             ],
             [
               '02 · Payment',
-              'Job Capture Launch $4,997 — half up front, half on delivery. Website Launch $1,997 — up front. Ghost Agent $997 setup, then $497 monthly. Invoices are due on receipt. Work pauses if an invoice goes 14 days past due.',
+              'Ghost System $4,997 — a 50% deposit up front, the balance invoiced on go-live. Ghost Managed $497 monthly, no setup fee. The Job Leak Scorecard and the 15-minute call are free. Invoices are due on receipt. Work pauses if an invoice goes 14 days past due. [Jason/counsel: confirm the deposit is non-refundable, and that month one of Ghost Managed is included in the Ghost System price, before treating this as binding.]',
             ],
             [
               '03 · Ending it',
-              'Ghost Agent: cancel any time, effective at the end of the month you’ve paid for. Launch and Website: if you cancel after work has begun, you pay for what’s been delivered and keep it.',
+              'Ghost Managed: cancel any time, effective at the end of the month you’ve paid for. Ghost System: if you cancel after work has begun, you pay for what’s been delivered and keep it. [Jason/counsel: confirm whether the 50% deposit is non-refundable on cancel.]',
             ],
             [
               '04 · What you own',

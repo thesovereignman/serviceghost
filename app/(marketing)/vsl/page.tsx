@@ -6,9 +6,9 @@ import { VslPlayer } from '@/components/marketing/vsl-player'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'A film · Job Capture',
+  title: 'A film · Ghost System',
   description:
-    'Put $1 in. Take $2 out. Watch the Job Capture film, then run a free Job Leak Scorecard.',
+    'Put $1 in. Take $2 out. Watch the Ghost System film, then run a free Job Leak Scorecard.',
   path: '/vsl',
 })
 
@@ -50,7 +50,7 @@ export default function VslPage() {
           className="sg-eyebrow"
           style={{ color: 'oklch(95.5% 0.018 90 / 0.7)', marginBottom: 18 }}
         >
-          Job capture for money trades
+          Ghost System for money trades
         </div>
         <h1
           style={{
@@ -85,7 +85,7 @@ export default function VslPage() {
               What does it cost after?
             </summary>
             <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '8px 0 0' }}>
-              Launch is $4,997 one-off. Ghost Agent is $497 a month, month to month. Ad budgets stay yours.
+              Ghost System is $4,997 one-off. Ghost Managed is $497 a month, cancel any month. Ad budgets stay yours.
             </p>
           </details>
           <details style={{ borderTop: '1px solid var(--sg-rule)', borderBottom: '1px solid var(--sg-rule)', padding: '14px 0' }}>
@@ -93,7 +93,7 @@ export default function VslPage() {
               How much of my time does it take?
             </summary>
             <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '8px 0 0' }}>
-              A Launch Call and a clear install plan. Minutes, not a pitch deck.
+              A free 15-minute call with Jason and a clear install plan. Minutes, not a pitch deck.
             </p>
           </details>
         </div>

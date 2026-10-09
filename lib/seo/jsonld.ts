@@ -1,46 +1,56 @@
 import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/seo/site'
+import { SUPPORT_PHONE_RAW } from '@/lib/marketing/urls'
 
 type FaqItem = { question: string; answer: string }
 type BreadcrumbItem = { name: string; path: string }
-type OfferInput = {
+export type OfferInput = {
   name: string
   description: string
   price: string
   priceCurrency?: string
   url: string
+  /** ISO 4217 unit code, e.g. MON for monthly. */
+  unit?: 'MON'
 }
+
+const ORG_ID = `${SITE_URL}/#organization`
+const FOUNDER_ID = `${SITE_URL}/#founder`
 
 export function organizationSchema() {
   return {
     '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
+    '@id': ORG_ID,
     name: SITE_NAME,
+    alternateName: 'ServiceGhost',
     url: SITE_URL,
-    logo: absoluteUrl('/brand/favicon.svg'),
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/brand/logo.png'),
+      width: 180,
+      height: 180,
+    },
+    image: absoluteUrl('/brand/logo.png'),
     description:
-      'DFY job capture for money trades — live lead-capture website you own plus phone coverage so missed calls become booked jobs.',
-    areaServed: [
-      { '@type': 'Country', name: 'United States' },
-    ],
+      'Service Ghost installs the Ghost System for high-ticket trades and home services: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup, so missed calls become booked jobs.',
+    disambiguatingDescription:
+      'Service Ghost (serviceghost.ai) is a US job-capture install company founded by Jason Rashidnia. It is not Ghost AI Systems or any other “ghost services” firm.',
+    areaServed: [{ '@type': 'Country', name: 'United States' }],
+    email: 'hello@serviceghost.ai',
+    telephone: SUPPORT_PHONE_RAW,
     founder: {
       '@type': 'Person',
-      '@id': `${SITE_URL}/#founder`,
+      '@id': FOUNDER_ID,
       name: 'Jason Rashidnia',
       url: absoluteUrl('/about'),
-      sameAs: [
-        'https://jasonrashidnia.com',
-        'https://www.linkedin.com/in/jasonrashidnia',
-        'https://twitter.com/jasonrashidnia',
-        'https://github.com/thesovereignman',
-        'https://www.instagram.com/jasonrashidnia/',
-      ],
     },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
       url: absoluteUrl('/contact'),
       email: 'hello@serviceghost.ai',
+      telephone: SUPPORT_PHONE_RAW,
     },
+    sameAs: ['https://jasonrashidnia.com'],
   }
 }
 
@@ -50,8 +60,36 @@ export function websiteSchema() {
     '@id': `${SITE_URL}/#website`,
     name: SITE_NAME,
     url: SITE_URL,
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': ORG_ID },
     inLanguage: 'en-US',
+  }
+}
+
+function offerNode(o: OfferInput) {
+  const shared = {
+    '@type': 'Offer',
+    name: o.name,
+    description: o.description,
+    url: absoluteUrl(o.url),
+    availability: 'https://schema.org/InStock',
+    priceCurrency: o.priceCurrency ?? 'USD',
+  }
+  if (o.unit === 'MON') {
+    return {
+      ...shared,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: o.price,
+        priceCurrency: o.priceCurrency ?? 'USD',
+        unitCode: 'MON',
+        unitText: 'month',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+      },
+    }
+  }
+  return {
+    ...shared,
+    price: o.price,
   }
 }
 
@@ -60,31 +98,25 @@ export function serviceSchema(opts: {
   description: string
   url: string
   offers?: OfferInput[]
-  /** Override default United States when page is geo- or trade-specific */
   areaServed?: string[]
+  serviceType?: string
+  id?: string
 }) {
   return {
     '@type': 'Service',
+    ...(opts.id ? { '@id': opts.id } : {}),
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(opts.url),
-    provider: { '@id': `${SITE_URL}/#organization` },
+    provider: { '@id': ORG_ID },
     areaServed: opts.areaServed?.length ? opts.areaServed : ['United States'],
-    serviceType: 'Lead capture and missed-call booking for trades',
+    serviceType: opts.serviceType ?? 'Website and call answering installation for contractors',
     ...(opts.offers?.length
       ? {
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
             name: `${SITE_NAME} offers`,
-            itemListElement: opts.offers.map((o) => ({
-              '@type': 'Offer',
-              name: o.name,
-              description: o.description,
-              url: absoluteUrl(o.url),
-              price: o.price,
-              priceCurrency: o.priceCurrency ?? 'USD',
-              availability: 'https://schema.org/InStock',
-            })),
+            itemListElement: opts.offers.map(offerNode),
           },
         }
       : {}),
@@ -105,6 +137,20 @@ export function faqPageSchema(faqs: FaqItem[]) {
   }
 }
 
+export function itemListSchema(opts: { name: string; items: { name: string; url: string }[] }) {
+  return {
+    '@type': 'ItemList',
+    name: opts.name,
+    numberOfItems: opts.items.length,
+    itemListElement: opts.items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.url),
+    })),
+  }
+}
+
 export function breadcrumbSchema(items: BreadcrumbItem[]) {
   return {
     '@type': 'BreadcrumbList',
@@ -120,14 +166,14 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
 export function personSchema() {
   return {
     '@type': 'Person',
-    '@id': `${SITE_URL}/#founder`,
+    '@id': FOUNDER_ID,
     name: 'Jason Rashidnia',
     url: absoluteUrl('/about'),
     image: absoluteUrl('/brand/jason-rashidnia.png'),
     jobTitle: 'Founder',
-    worksFor: { '@id': `${SITE_URL}/#organization` },
+    worksFor: { '@id': ORG_ID },
     description:
-      'Founder of Service Ghost. Builds job-capture installs for high-ticket trades and home services — across the US.',
+      'Founder of Service Ghost. Builds Ghost System installs for high-ticket trades and home services — across the US.',
     sameAs: [
       'https://jasonrashidnia.com',
       'https://www.linkedin.com/in/jasonrashidnia',
@@ -148,30 +194,25 @@ export function graphSchema(...nodes: Record<string, unknown>[]) {
 
 export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
+    name: 'Ghost System',
+    description:
+      'One-time install: a lead-capture website you own, a voice agent on the phones, and Google Business Profile cleanup. Live in 72 business hours of completed intake and access, or we work free until it is. Includes month one of Ghost Managed. A 50% non-refundable deposit reserves one of four weekly install slots.',
+    price: '4997',
+    url: '/ghost-system',
+  },
+  {
+    name: 'Ghost Managed',
+    description:
+      'Monthly: voice agent, Google Business Profile management, ongoing leak monitoring, and a monthly leak report. Cancel any month. No setup fee. Can be bought on its own.',
+    price: '497',
+    url: '/ghost-managed',
+    unit: 'MON',
+  },
+  {
     name: 'Job Leak Scorecard',
     description:
-      'Free human-reviewed scan of your site — named findings and ranked fixes, back within a day.',
+      'Free scorecard: your Job Leak Score and your top 3 leaks, human-reviewed, back within a day.',
     price: '0',
     url: '/assessment',
-  },
-  {
-    name: 'Job Capture Launch',
-    description:
-      'Live lead-capture website you own plus Ghost on the phones and month 1 — live in 72 business hours.',
-    price: '4997',
-    url: '/job-capture',
-  },
-  {
-    name: 'Website Launch',
-    description: 'Live lead-capture site only — for owners whose phones are already covered.',
-    price: '1997',
-    url: '/pricing',
-  },
-  {
-    name: 'Ghost Agent setup',
-    description:
-      'Missed-call, after-hours, and estimate follow-up coverage. Setup then $497/mo, cancel any month.',
-    price: '997',
-    url: '/pricing',
   },
 ]

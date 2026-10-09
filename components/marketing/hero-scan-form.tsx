@@ -133,8 +133,8 @@ export function HeroScanForm() {
             marginTop: 14,
           }}
         >
-          Free Job Leak Scorecard. Send your website and see what to fix first — within a day.
-          Then book a Launch Call if you want the fix.
+          Free Job Leak Scorecard. Send your website and get your Job Leak Score and top 3 leaks — within a day.
+          Then fix them with Jason in a free 15-minute call.
         </div>
       ) : null}
       {step === 'email' && !err ? (

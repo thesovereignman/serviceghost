@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { FaqSection } from '@/components/marketing/faq-section'
+import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -10,7 +11,6 @@ import {
   faqPageSchema,
   FLAGSHIP_OFFERS,
   graphSchema,
-  organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
 import { MARKETS } from '@/lib/seo/pseo/markets'
@@ -28,10 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const { trade: slug } = await params
   const trade = getTrade(slug)
   if (!trade) return {}
+  const title = trade.seoTitle ?? `${trade.name} Answering Service + Website | Service Ghost`
   return pageMetadata({
-    title: `Job Capture for ${trade.name}`,
-    description: `Stop missed after-hours calls for ${trade.headlineNoun}. Job Capture installs a mobile lead-capture website you own plus phone coverage — free Job Leak Scorecard to start.`,
+    title,
+    description:
+      trade.metaDescription ??
+      `Stop missed after-hours calls for ${trade.headlineNoun}. Ghost System installs a website you own plus phone coverage — free Job Leak Scorecard to start.`,
     path: `/for/${trade.slug}`,
+    absolute: true,
   })
 }
 
@@ -47,15 +51,15 @@ export default async function TradePage({ params }: { params: Promise<Params> })
   const markets = relatedMarkets(trade)
   const path = `/for/${trade.slug}`
   const jsonLd = graphSchema(
-    organizationSchema(),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Trades', path: '/for' },
       { name: trade.name, path },
     ]),
     serviceSchema({
-      name: `Job Capture for ${trade.name}`,
-      description: `DFY job capture for ${trade.headlineNoun}: live lead-capture site plus missed-call and after-hours booking so jobs don’t die in voicemail.`,
+      name: `Ghost System for ${trade.name}`,
+      serviceType: `${trade.name} answering service and contractor website`,
+      description: `Done-for-you job capture for ${trade.headlineNoun}: a website you own plus missed-call and after-hours booking so jobs don’t die in voicemail.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed: ['United States'],
@@ -73,7 +77,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
       >
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          {trade.name} · Job Capture
+          {trade.name} · Ghost System
         </div>
         <h1
           style={{
@@ -84,20 +88,18 @@ export default async function TradePage({ params }: { params: Promise<Params> })
             maxWidth: '18ch',
           }}
         >
-          How do {trade.headlineNoun} stop leaking jobs after hours?
+          {trade.h1 ?? `How do ${trade.headlineNoun} stop leaking jobs after hours?`}
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          Job Capture for {trade.headlineNoun} installs a mobile lead-capture website{' '}
+          Ghost System for {trade.headlineNoun} installs a mobile lead-capture website{' '}
           <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> and covers missed
           and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free Job Leak
           Scorecard — never a cold “audit.”
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
+          <FixLeaksCta style={{ padding: '16px 24px' }} />
+          <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
             Get Job Leak Scorecard
-          </Link>
-          <Link href="/job-capture" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
-            See Job Capture Launch
           </Link>
         </div>
       </section>
@@ -114,28 +116,26 @@ export default async function TradePage({ params }: { params: Promise<Params> })
           </ul>
         </div>
         <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
-          <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 20px' }}>What owners search</h2>
-          <p style={{ fontSize: 14, color: 'var(--sg-muted)', margin: '0 0 14px' }}>
-            Intent we target for {trade.name.toLowerCase()} (not paid claims — search language):
+          <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>What it costs</h2>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
+            Ghost System is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — website,
+            phone agent, Google profile, live in 72 business hours, month 1 of Ghost Managed included. Ghost Managed
+            is $497/mo on its own after that, cancel any month.
           </p>
-          <div style={{ fontSize: 15, lineHeight: 1.85 }}>
-            {[...trade.primaryKeywords.slice(0, 3), ...trade.secondaryKeywords.slice(0, 2)].map((kw) => (
-              <div key={kw} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
-                {kw}
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
       <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>The offer</h2>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 20px' }}>
-          Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live
-          lead-capture site + Ghost on the phones + month 1, in 72 business hours. Website Launch ($1,997) if phones
-          are already covered. Free Job Leak Scorecard first.
+          A website you own, a phone agent on missed and after-hours calls, and Google Business Profile cleanup.
+          Live in 72 business hours or we work free. Free Job Leak Scorecard first.
         </p>
         <p style={{ fontSize: 15, margin: 0 }}>
+          <Link href="/ghost-system" style={{ color: 'var(--sg-ink)' }}>
+            Ghost System →
+          </Link>
+          {' · '}
           <Link href="/how-it-works" style={{ color: 'var(--sg-ink)' }}>
             How it works →
           </Link>

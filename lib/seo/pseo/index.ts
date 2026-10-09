@@ -52,9 +52,9 @@ export function allMarketPaths(): string[] {
   return MARKETS.map((m) => marketPath(m.slug))
 }
 
-/** Allowlisted pSEO URLs for sitemap (hubs + every trade + every market). */
+/** Allowlisted pSEO URLs for sitemap (trade hub + every trade). Markets are noindex and omitted. */
 export function pseoSitemapPaths(): string[] {
-  return ['/for', '/markets', ...allTradePaths(), ...allMarketPaths()]
+  return ['/for', ...allTradePaths()]
 }
 
 export function expandKeywordExamples(limitPerTrade = 2): { trade: string; keywords: string[] }[] {

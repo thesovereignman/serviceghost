@@ -3,18 +3,17 @@ import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { breadcrumbSchema, graphSchema, organizationSchema } from '@/lib/seo/jsonld'
+import { breadcrumbSchema, graphSchema } from '@/lib/seo/jsonld'
 import { MARKETS, marketsByState } from '@/lib/seo/pseo/markets'
 
 export const metadata = pageMetadata({
-  title: 'Job Capture markets',
+  title: 'Markets we serve across the US',
   description:
-    'Job Capture for home-service contractors across the US. Explore local market guides, get missed-call coverage, and start with a free Job Leak Scorecard.',
+    'Service Ghost serves home-service contractors across the US. Local guides are a starting point, not a limit on coverage. Start with a free Job Leak Scorecard.',
   path: '/markets',
 })
 
 const jsonLd = graphSchema(
-  organizationSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Markets', path: '/markets' },
@@ -38,7 +37,7 @@ export default function MarketsHubPage() {
         style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
       >
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          Markets · Job Capture
+          Markets · nationwide
         </div>
         <h1
           style={{
@@ -93,7 +92,7 @@ export default function MarketsHubPage() {
         </p>
       </section>
 
-      <FooterSite tagline="Growth metros · same Job Capture install." />
+      <FooterSite tagline="Growth metros · same Ghost System install." />
     </div>
   )
 }

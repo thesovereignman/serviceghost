@@ -18,7 +18,7 @@ export function ContactForm() {
           Message received.
         </h2>
         <p style={{ margin: 0, color: 'var(--sg-muted)' }}>
-          We&apos;ll reply from hello@serviceghost.ai. Prefer calendar? Book a Launch Call from the nav.
+          We&apos;ll reply from hello@serviceghost.ai. Prefer calendar? Fix My Leaks with Jason from the nav — 15 minutes, no obligation.
         </p>
       </div>
     )

@@ -4,22 +4,18 @@ import { NavSite } from '@/components/marketing/nav'
 import { FooterSite } from '@/components/marketing/footer'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
-import {
-  breadcrumbSchema,
-  graphSchema,
-  organizationSchema,
-  personSchema,
-} from '@/lib/seo/jsonld'
+import { breadcrumbSchema, graphSchema, personSchema } from '@/lib/seo/jsonld'
+import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
 
 export const metadata = pageMetadata({
-  title: 'About',
+  title: 'About Service Ghost and Jason Rashidnia',
   description:
-    'Service Ghost is Jason Rashidnia — one person and a lot of software. Human-reviewed job capture for money trades across the US.',
+    'Who runs Service Ghost, why it exists, and how we work with contractors who service homes and buildings across the US.',
   path: '/about',
+  absolute: true,
 })
 
 const aboutJsonLd = graphSchema(
-  organizationSchema(),
   personSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -54,7 +50,7 @@ export default function AboutPage() {
               maxWidth: '18ch',
             }}
           >
-            One person, and a lot of software.
+            Built by an operator who hates a ringing phone nobody answers.
           </h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 16px', maxWidth: '56ch' }}>
             Service Ghost is Jason Rashidnia. The software scans, drafts and sends. I read everything before it
@@ -168,17 +164,16 @@ export default function AboutPage() {
       </section>
 
       <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)' }}>
-          Ready?{' '}
-          <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
-            Get a Job Leak Scorecard
-          </Link>{' '}
-          or{' '}
-          <Link href="/book" style={{ color: 'var(--sg-ink)' }}>
-            book a Launch Call
-          </Link>
-          .
-        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'flex-end' }}>
+          <FixLeaksCta />
+          <p style={{ margin: 0, fontSize: 15, color: 'var(--sg-muted)' }}>
+            Or{' '}
+            <Link href="/assessment" style={{ color: 'var(--sg-ink)' }}>
+              get a Job Leak Scorecard
+            </Link>
+            .
+          </p>
+        </div>
       </section>
 
       <FooterSite />

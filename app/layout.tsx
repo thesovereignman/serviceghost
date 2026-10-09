@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: `%s — ${SITE_NAME}`,
-    default: `${SITE_NAME} — Job Capture for money trades`,
+    default: `${SITE_NAME} — Ghost System for high-ticket trades`,
   },
   description:
     "Missed calls become booked jobs. Live lead-capture site in 72 business hours for high-ticket trades and home services — across the US.",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     images: [...defaultOgImages],
   },
   twitter: {
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     images: [absoluteUrl("/twitter-image")],
   },
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
   },
 };
 

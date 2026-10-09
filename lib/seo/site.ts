@@ -17,7 +17,8 @@ export const SITEMAP_PATHS = [
   '/vsl',
   '/work/grow-moringa',
   '/how-it-works',
-  '/job-capture',
+  '/ghost-system',
+  '/ghost-managed',
   '/privacy',
   '/terms',
   '/for',
@@ -26,7 +27,8 @@ export const SITEMAP_PATHS = [
 
 export type SitemapPath = (typeof SITEMAP_PATHS)[number]
 
+/** Homepage canonical uses a trailing slash; other paths do not. */
 export function absoluteUrl(path: string): string {
-  if (!path || path === '/') return SITE_URL
+  if (!path || path === '/') return `${SITE_URL}/`
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 }

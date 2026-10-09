@@ -4,7 +4,8 @@ import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 
 const FOOTER_LINKS = [
   { href: '/how-it-works', label: 'How it works' },
-  { href: '/job-capture', label: 'Job Capture' },
+  { href: '/ghost-system', label: 'Ghost System' },
+  { href: '/ghost-managed', label: 'Ghost Managed' },
   { href: '/for', label: 'Trades' },
   { href: '/markets', label: 'Markets' },
   { href: '/pricing', label: 'Pricing' },

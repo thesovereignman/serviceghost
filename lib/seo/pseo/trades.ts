@@ -22,6 +22,10 @@ export type Trade = {
   secondaryKeywords: string[]
   /** AEO question → short answer seeds */
   faqs: { question: string; answer: string }[]
+  /** Absolute SEO title (core four from the page-keyword map). */
+  seoTitle?: string
+  metaDescription?: string
+  h1?: string
 }
 
 export const TRADES: Trade[] = [
@@ -38,6 +42,10 @@ export const TRADES: Trade[] = [
       'Mobile sites that can’t book an inspection from the driveway',
     ],
     urgency: 'Weather and insurance windows don’t wait for office hours.',
+    seoTitle: 'Roofing Answering Service + Website | Service Ghost',
+    metaDescription:
+      'Catch storm and leak calls while you’re on a roof. Phone agent, a website you own, and Google profile cleanup, live in 72 business hours.',
+    h1: 'Roofers: stop losing storm calls to the next number.',
     primaryKeywords: [
       'missed call booking for roofers',
       'after hours answering for roofing company',
@@ -52,14 +60,14 @@ export const TRADES: Trade[] = [
     ],
     faqs: [
       {
-        question: 'Do roofers need Job Capture or just an answering service?',
+        question: 'Do roofers need Ghost System or just an answering service?',
         answer:
-          'An answering service takes a message. Job Capture installs a mobile lead-capture website you own plus missed-call and after-hours paths that book into the calendar — so storm and leak jobs don’t die in voicemail.',
+          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that book into the calendar — so storm and leak jobs don’t die in voicemail.',
       },
       {
         question: 'How fast can a roofing capture site go live?',
         answer:
-          'Job Capture Launch goes live in 72 business hours of intake and access, or we work free until it is.',
+          'Ghost System goes live in 72 business hours of intake and access, or we work free until it is.',
       },
     ],
   },
@@ -75,6 +83,10 @@ export const TRADES: Trade[] = [
       'Mobile forms that drop before a service slot books',
     ],
     urgency: 'Comfort emergencies peak nights and weekends — when owners are still on service calls.',
+    seoTitle: 'HVAC Answering Service + Website | Service Ghost',
+    metaDescription:
+      'No-heat and no-AC calls answered 24/7, a website you own, and a Google profile that works. Live in 72 business hours or we work free.',
+    h1: 'HVAC companies: missed calls become booked jobs.',
     primaryKeywords: [
       'after hours answering service for HVAC contractors',
       'missed call text back HVAC',
@@ -106,6 +118,10 @@ export const TRADES: Trade[] = [
       'Sites that don’t work on a homeowner’s phone at 9pm',
     ],
     urgency: 'Water damage clocks start the moment the call is missed.',
+    seoTitle: 'Plumbing Answering Service + Website | Service Ghost',
+    metaDescription:
+      'Answer emergency and after-hours plumbing calls, book the job, and text you the details. Website and Google profile included. Live in 72 hours.',
+    h1: 'Plumbers: burst-pipe calls answered, booked, and sent to you.',
     primaryKeywords: [
       'lead capture website for plumbing company',
       'missed calls plumbing business',
@@ -119,7 +135,7 @@ export const TRADES: Trade[] = [
     ],
     faqs: [
       {
-        question: 'Can Job Capture handle emergency plumbing calls?',
+        question: 'Can Ghost System handle emergency plumbing calls?',
         answer:
           'Yes — missed and after-hours paths route toward booking, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
       },
@@ -137,6 +153,10 @@ export const TRADES: Trade[] = [
       'Desktop-only contractor sites on mobile search',
     ],
     urgency: 'Safety and power-loss jobs don’t schedule themselves from voicemail.',
+    seoTitle: 'Electrician Answering Service + Website | Service Ghost',
+    metaDescription:
+      'A phone agent for missed and after-hours calls, a website you own, and a Google profile that works. Live in 72 business hours or we work free.',
+    h1: 'Electricians: every call answered, even with your hands in a panel.',
     primaryKeywords: [
       'missed call booking for electricians',
       'lead capture website electrical contractor',
@@ -183,9 +203,9 @@ export const TRADES: Trade[] = [
     ],
     faqs: [
       {
-        question: 'Is Job Capture built for 24/7 restoration?',
+        question: 'Is Ghost System built for 24/7 restoration?',
         answer:
-          'Job Capture covers missed and after-hours paths into booking plus a live capture website you own — the stack restoration owners need when every hour of silence costs the job.',
+          'Ghost System covers missed and after-hours paths into booking plus a live capture website you own — the stack restoration owners need when every hour of silence costs the job.',
       },
     ],
   },
@@ -215,7 +235,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Will this work for a one-truck garage door shop?',
         answer:
-          'Yes. Job Capture is built for owner-ops — live capture connected to your customer account in 72 business hours, plus phone coverage so you stay on installs while jobs still book.',
+          'Yes. Ghost System is built for owner-ops — live capture connected to your customer account in 72 business hours, plus phone coverage so you stay on installs while jobs still book.',
       },
     ],
   },
@@ -245,7 +265,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Is this only for termite companies?',
         answer:
-          'No. General pest, termite, and wildlife exclusion shops that live on the phone get the same Job Capture install — site + missed-call path connected to your customer account.',
+          'No. General pest, termite, and wildlife exclusion shops that live on the phone get the same Ghost System install — site + missed-call path connected to your customer account.',
       },
     ],
   },
@@ -275,7 +295,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do you build us a full marketing site or a capture site?',
         answer:
-          'Job Capture is a lead-capture setup for your business — mobile-first forms to CRM and calendar — not a 90-day rebrand. Website Launch is the site-only path if phones are already covered.',
+          'Ghost System is a lead-capture setup for your business — mobile-first forms to CRM and calendar — not a 90-day rebrand. If phones are already covered, you can still buy Ghost Managed on its own.',
       },
     ],
   },
@@ -329,7 +349,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Is this for spray foam only?',
         answer:
-          'No. Spray foam, attic, and weatherization shops with phone-led demand all fit Job Capture — live lead capture plus phone coverage.',
+          'No. Spray foam, attic, and weatherization shops with phone-led demand all fit Ghost System — live lead capture plus phone coverage.',
       },
     ],
   },
@@ -359,7 +379,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do you run our solar ads?',
         answer:
-          'No. We don’t touch ad budgets. Job Capture fixes the leak on the site and phones so the leads you already pay for actually book.',
+          'No. We don’t touch ad budgets. Ghost System fixes the leak on the site and phones so the leads you already pay for actually book.',
       },
     ],
   },
@@ -440,7 +460,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Service routes or remodel — who is this for?',
         answer:
-          'Both. If the leak is phones and a weak mobile capture site, Job Capture sets up your website and phone coverage in 72 business hours.',
+          'Both. If the leak is phones and a weak mobile capture site, Ghost System sets up your website and phone coverage in 72 business hours.',
       },
     ],
   },
@@ -467,7 +487,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Is this only for emergency waterproofing?',
         answer:
-          'Emergency and planned foundation/waterproofing work both fit — Job Capture covers the capture site and missed-call path so quotes don’t die overnight.',
+          'Emergency and planned foundation/waterproofing work both fit — Ghost System covers the capture site and missed-call path so quotes don’t die overnight.',
       },
     ],
   },
@@ -496,7 +516,7 @@ export const TRADES: Trade[] = [
       {
         question: 'We’re not an emergency trade — do we still need this?',
         answer:
-          'If consults and estimates come by phone and your site doesn’t book on mobile, yes. Job Capture is for the leak — not only for burst pipes.',
+          'If consults and estimates come by phone and your site doesn’t book on mobile, yes. Ghost System is for the leak — not only for burst pipes.',
       },
     ],
   },
@@ -550,7 +570,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Retail showroom or mobile installer?',
         answer:
-          'Either — if the phone and mobile site are the leak, Job Capture sets up your website and inquiry handling and covers missed calls.',
+          'Either — if the phone and mobile site are the leak, Ghost System sets up your website and inquiry handling and covers missed calls.',
       },
     ],
   },
@@ -631,7 +651,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Wood, vinyl, or iron — does it matter?',
         answer:
-          'No. If you book jobs by phone and lose them to voicemail or a weak mobile site, Job Capture is the install.',
+          'No. If you book jobs by phone and lose them to voicemail or a weak mobile site, Ghost System is the install.',
       },
     ],
   },
@@ -658,7 +678,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Mobile locksmith or shop-based?',
         answer:
-          'Mobile-first locksmiths especially — Job Capture covers missed/after-hours booking and a live capture website you own.',
+          'Mobile-first locksmiths especially — Ghost System covers missed/after-hours booking and a live capture website you own.',
       },
     ],
   },

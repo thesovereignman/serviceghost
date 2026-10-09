@@ -5,9 +5,11 @@ import { LAUNCH_CALL_URL, launchCallEmbedUrl } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
-  title: 'Book a Launch Call',
-  description: '15-minute Launch Call for Job Capture.',
+  title: 'Fix My Leaks with Jason: Free 15-Minute Call',
+  description:
+    '15 minutes, no obligation. Tell us your trade, your monthly calls, and your lead spend, and Jason shows you where the jobs are leaking and what to fix first.',
   path: '/book',
+  absolute: true,
 })
 
 const EMBED = launchCallEmbedUrl(LAUNCH_CALL_URL)
@@ -29,16 +31,16 @@ export default function BookPage() {
               margin: '0 0 16px',
             }}
           >
-            Book a Launch Call
+            Fix My Leaks with Jason
           </h1>
           <p style={{ fontSize: 17, color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 520 }}>
-            15 minutes with Jason. See whether Job Capture Launch, Website Launch, or Ghost Agent fits the gaps in your current follow-up.
+            15 minutes, no obligation. Jason shows you where your jobs are leaking and what to fix first — and whether the Ghost System fits.
           </p>
 
           <div className="sg-panel" style={{ minHeight: 640, overflow: 'hidden' }}>
             <iframe
               src={EMBED}
-              title="Launch Call calendar"
+              title="Fix My Leaks with Jason calendar"
               style={{ width: '100%', height: 640, border: 0 }}
               loading="lazy"
             />
