@@ -75,6 +75,7 @@ export function SolutionsDesktop({ active }: { active: boolean }) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
   const leaveTimer = useRef<number | null>(null)
+  const hoverOpenedAt = useRef(0)
 
   const close = useCallback((restoreFocus = false) => {
     setOpen(false)
@@ -90,12 +91,21 @@ export function SolutionsDesktop({ active }: { active: boolean }) {
 
   const onEnter = () => {
     clearLeave()
-    setOpen(true)
+    setOpen((wasOpen) => {
+      if (!wasOpen) hoverOpenedAt.current = Date.now()
+      return true
+    })
   }
 
   const onLeave = () => {
     clearLeave()
     leaveTimer.current = window.setTimeout(() => setOpen(false), 140)
+  }
+
+  const onTriggerClick = () => {
+    // Hover already opened the panel; a follow-up click pins it instead of closing.
+    if (Date.now() - hoverOpenedAt.current < 400) return
+    setOpen((v) => !v)
   }
 
   useEffect(() => {
@@ -133,7 +143,7 @@ export function SolutionsDesktop({ active }: { active: boolean }) {
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={onTriggerClick}
       >
         Solutions
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
