@@ -63,9 +63,10 @@ export const CLOSING_STYLES = `
 .sg-closing .sheet select,.sg-closing .sheet button[type=submit]{width:100%;min-height:44px;font:500 16px/20px var(--sans);padding:10px 12px;border-radius:8px;border:1px solid var(--line2);background:#fff}
 .sg-closing .sheet button[type=submit]{background:var(--ink);color:#fff;border:0;margin-top:16px}
 .sg-closing .sheet .err{color:var(--red);font:400 14px/20px var(--sans);display:none}
-.sg-closing .chips{display:none}
-.sg-closing .prog{display:none}
-.sg-closing .dock{display:none}
+.sg-closing .chips,.sg-closing .prog,.sg-closing .dock{display:none}
+@media (min-width:641px){
+.sg-closing .chips,.sg-closing .prog,.sg-closing .dock{display:none!important}
+}
 @media (max-width:640px){
 .sg-closing html,.sg-closing{scroll-behavior:smooth;scroll-padding-top:128px}
 .sg-closing main.closing-main{max-width:640px;margin:0 auto;padding-bottom:96px;display:block}
