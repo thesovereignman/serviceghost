@@ -23,7 +23,12 @@ export const EVENT = {
   call_held: 'call_held',
   call_no_show: 'call_no_show',
   deal_won: 'deal_won',
+  closed_won: 'closed_won',
   payment_refunded: 'payment_refunded',
+  cta_view: 'cta_view',
+  qualify_submit: 'qualify_submit',
+  booking_click: 'booking_click',
+  unlock_click: 'unlock_click',
 } as const
 
 export type AnalyticsEventName = (typeof EVENT)[keyof typeof EVENT]
@@ -78,11 +83,19 @@ export type TeaserViewedProps = {
 export type ReportViewedProps = {
   lead_id: string
   paid: boolean
+  variant?: string | null
 }
 
 export type CallBookingWidgetCompletedProps = {
   calendar_id?: string
   lead_id?: string
+}
+
+export type ClosingFunnelProps = {
+  variant: string
+  lead_id: string
+  prospect_id: string
+  placement: string
 }
 
 export type EventProps = {
@@ -93,6 +106,12 @@ export type EventProps = {
   report_viewed: ReportViewedProps
   cta_clicked: CtaClickedProps
   call_booking_widget_completed: CallBookingWidgetCompletedProps
+  cta_view: ClosingFunnelProps
+  qualify_submit: ClosingFunnelProps
+  booking_click: ClosingFunnelProps
+  unlock_click: ClosingFunnelProps
+  call_booked: ClosingFunnelProps
+  closed_won: ClosingFunnelProps
 }
 
 export type PropertyValue = string | number | boolean | null | undefined

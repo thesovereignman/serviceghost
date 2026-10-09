@@ -116,6 +116,23 @@ const Env = z.object({
   // Perplexity via DataForSEO. Default off; leave Not checked yet.
   SCORECARD_PERPLEXITY_ENABLED: z.enum(['true', 'false']).optional(),
 
+  // --- Closing flow (OFF by default) ------------------------------------
+  // Master switch. Only the string "true" turns on qualify, teaser lock,
+  // CTA rewrite, and the HighLevel follow-up hook. Unset = live pages
+  // stay byte-identical to the base branch.
+  CLOSING_FLOW_ENABLED: z.enum(['true', 'false']).optional(),
+  // Paywall / $97 unlock link. The link renders only when this AND
+  // CLOSING_FLOW_ENABLED are both the string "true".
+  SCORECARD_PAYWALL_ENABLED: z.enum(['true', 'false']).optional(),
+  // Execute no-show / lost follow-up (email + setter task). Still requires
+  // CLOSING_FLOW_ENABLED=true and VERCEL_ENV=production.
+  CLOSING_FOLLOWUP_ENABLED: z.enum(['true', 'false']).optional(),
+  CLOSING_WEBHOOK_SECRET: z.string().min(16).optional(),
+  GHL_SETTER_USER_ID: z.string().min(1).optional(),
+  GHL_QUALIFY_FIELD_KEYS: z.string().optional(),
+  NEXT_PUBLIC_STRIPE_REPORT_LINK: z.string().url().optional(),
+  NEXT_PUBLIC_STRIPE_CALL_LINK: z.string().url().optional(),
+
   // --- Vercel-provided (optional at build time) -------------------------
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 })

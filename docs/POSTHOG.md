@@ -29,8 +29,12 @@ Cookie `sg_ft` (90 days, first-party, first write wins) stores `utm_*`, `gclid`,
 | `teaser_viewed` | Client snippet | Teaser HTML | Bootstrapped `lead_<id>` |
 | `report_viewed` | Client snippet | Autoflow `/v3` HTML | `paid: false` until the paywall (PR B) |
 | `call_booking_widget_completed` | Client | `/book` + teaser/report iframe | Origin-checked `msgsndr-booking-complete`. Diagnostic only |
+| `cta_view` / `qualify_submit` / `booking_click` / `unlock_click` | Client | Closing-flow HTML (`CLOSING_FLOW_ENABLED=true`) | `variant`, `lead_id`, `prospect_id`, `placement` |
+| `call_booked` / `closed_won` | Server | `/api/closing/ghl-webhook` | Same props. Hook is dry-run until follow-up + production |
 
-Reserved names (do not fire yet): `unlock_checkout_started`, `report_unlocked`, `call_checkout_started`, `call_paid`, `call_booked`, `call_held`, `call_no_show`, `deal_won`, `payment_refunded`.
+Reserved names (do not fire yet): `unlock_checkout_started`, `report_unlocked`, `call_checkout_started`, `call_paid`, `call_held`, `call_no_show`, `deal_won`, `payment_refunded`.
+
+Flag `closing-call-variant` (`free_call` / `paid_197`, default `free_call`): document only. Do not create it from this PR. See `docs/closing-flow/README.md`.
 
 Leave `vsl_*`, `redesign_*`, and `roof_estimate_*` alone.
 

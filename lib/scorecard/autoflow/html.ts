@@ -1,3 +1,8 @@
+/**
+ * Canonical Scorecard 3.0 HTML. Flag-off output must stay byte-identical.
+ * Closing-flow markup (teaser lock, qualify sheet, mobile dock) lives in
+ * lib/closing/html.ts and is only used when CLOSING_FLOW_ENABLED=true.
+ */
 import { EVENT } from '@/lib/analytics/events'
 import { injectPosthogSnippet, scorecardSnippetOptions } from '@/lib/analytics/html-snippet'
 import type { ScorecardScores } from '../types'
