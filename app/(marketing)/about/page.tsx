@@ -126,7 +126,7 @@ export default function AboutPage() {
             [
               'Why it exists',
               'Service businesses get sold two bad options.',
-              'A $3,000-a-month retainer, or a pile of tools nobody has time to run. This is the middle: phones covered and a live capture site — so jobs book while you stay on the tools.',
+              'A $3,000-a-month retainer, or a pile of tools nobody has time to run. This is the middle: missed and after-hours calls answered and handed off to your lead manager, plus a live capture site — while you stay on the tools.',
             ],
             [
               'Why four installs / week',

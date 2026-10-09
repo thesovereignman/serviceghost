@@ -15,7 +15,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   '/work/grow-moringa': '2026-08-04',
   '/how-it-works': '2026-10-09',
   '/ghost-system': '2026-10-09',
-  '/ghost-managed': '2026-10-09',
+  '/ghost-care': '2026-10-09',
   '/privacy': '2026-07-31',
   '/terms': '2026-10-09',
   '/for': '2026-10-09',

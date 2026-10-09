@@ -85,7 +85,7 @@ export default function VslPage() {
               What does it cost after?
             </summary>
             <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '8px 0 0' }}>
-              Ghost System is $4,997 one-off. Ghost Managed is $497 a month, cancel any month. Ad budgets stay yours.
+              Ghost System is $4,997 one-off. Ghost Care is $497 a month (or $4,970/yr), cancel any month. Ad budgets stay yours.
             </p>
           </details>
           <details style={{ borderTop: '1px solid var(--sg-rule)', borderBottom: '1px solid var(--sg-rule)', padding: '14px 0' }}>

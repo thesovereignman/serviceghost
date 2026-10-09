@@ -18,7 +18,7 @@ export const SITEMAP_PATHS = [
   '/work/grow-moringa',
   '/how-it-works',
   '/ghost-system',
-  '/ghost-managed',
+  '/ghost-care',
   '/privacy',
   '/terms',
   '/for',

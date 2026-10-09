@@ -93,7 +93,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
           Ghost System for {trade.headlineNoun} installs a mobile lead-capture website{' '}
           <strong style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>you own</strong> and covers missed
-          and after-hours calls so jobs book while you stay on the tools. {trade.urgency} Start with a free Job Leak
+          and after-hours calls, then hands off by message to the assigned lead manager. {trade.urgency} Start with a free Job Leak
           Scorecard — never a cold “audit.”
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
@@ -119,8 +119,8 @@ export default async function TradePage({ params }: { params: Promise<Params> })
           <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>What it costs</h2>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
             Ghost System is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — website,
-            phone agent, Google profile, live in 72 business hours, month 1 of Ghost Managed included. Ghost Managed
-            is $497/mo on its own after that, cancel any month.
+            phone agent, Google profile, live in 72 business hours, month 1 of Ghost Care included. Ghost Care
+            is $497/mo (or $4,970/yr) on its own after that, cancel any month.
           </p>
         </div>
       </section>

@@ -15,9 +15,9 @@ import {
 } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Pricing: $4,997 Install, $497/mo Managed | Service Ghost',
+  title: 'Pricing: Ghost System $4,997, Ghost Care $497/mo',
   description:
-    'Ghost System is $4,997 one time, live in 72 business hours or we work free. Ghost Managed is $497/mo, cancel any month. The leak scorecard is free.',
+    'Ghost System is $4,997 one time, live in 72 business hours or we work free. Ghost Care is $497/mo or $4,970/yr. Priority add-on $97/mo. The leak scorecard is free.',
   path: '/pricing',
   absolute: true,
 })
@@ -30,7 +30,7 @@ const pricingJsonLd = graphSchema(
   serviceSchema({
     name: 'Service Ghost offers',
     description:
-      'Ghost System ($4,997 install), Ghost Managed ($497/mo), and the free Job Leak Scorecard for high-ticket trades across the US.',
+      'Ghost System ($4,997 install), Ghost Care ($497/mo or $4,970/yr), Ghost Care Priority ($97/mo add-on), and the free Job Leak Scorecard for high-ticket trades across the US.',
     url: '/pricing',
     offers: FLAGSHIP_OFFERS,
   }),
@@ -154,18 +154,18 @@ export default function PricingPage() {
             one time · 50% deposit · ≤72 business hours
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
-            Lead-capture website you own + voice agent on the phones + Google Business Profile
-            cleanup. Live in 72 business hours or we work free until it is. Month 1 of Ghost
-            Managed included.
+            Lead-capture website you own + a voice agent that answers missed and after-hours calls
+            and hands off by message to the assigned lead manager + Google Business Profile
+            cleanup. Live in 72 business hours or we work free until it is. Month 1 of Ghost Care
+            included.
           </p>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, opacity: 0.85, marginBottom: 24, flex: 1 }}>
             {[
               'Live lead-capture site ≤72h',
               'Forms → CRM · calendar-ready',
-              'Voice agent: missed-call / after-hours',
-              'Estimate follow-up that books',
+              'Voice agent: missed-call / after-hours, handed off to the lead manager',
               'Google Business Profile cleanup',
-              'Month 1 Ghost Managed included',
+              'Month 1 Ghost Care included',
             ].map((t) => (
               <div
                 key={t}
@@ -195,7 +195,7 @@ export default function PricingPage() {
               marginBottom: 14,
             }}
           >
-            Ghost Managed
+            Ghost Care
           </div>
           <div style={{ fontFamily: 'var(--sg-font-mono)', fontSize: 38, lineHeight: 1, marginBottom: 6 }}>
             $497
@@ -208,19 +208,20 @@ export default function PricingPage() {
               marginBottom: 22,
             }}
           >
-            /mo · cancel any month
+            /mo · or $4,970/yr · cancel any month
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 20px' }}>
-            Keeps the Ghost System running: the voice agent stays live, your Google Business
-            Profile is managed, leaks are monitored, and you get a monthly leak report. No setup
+            Keeps the Ghost System running: the voice agent answers missed and after-hours calls
+            and hands off by message to the assigned lead manager, your Google Business Profile is
+            managed, leaks are monitored, and you get a monthly leak report. No contract. No setup
             fee. Can be bought on its own.
           </p>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, color: 'var(--sg-muted)', marginBottom: 24, flex: 1 }}>
             {[
-              'Voice agent stays live',
+              'Voice agent stays live — answers, then hands off to the lead manager',
               'Google Business Profile management',
-              'Ongoing leak monitoring',
-              'Monthly leak report',
+              'Ongoing leak monitoring + monthly leak report',
+              'Optional Priority add-on $97/mo: 1-hour response during business hours',
             ].map((t) => (
               <div key={t} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
                 {t}
@@ -228,7 +229,7 @@ export default function PricingPage() {
             ))}
           </div>
           <FixLeaksCta
-            ctaId="pricing_ghost_managed"
+            ctaId="pricing_ghost_care"
             className="sg-btn sg-btn-ghost"
             style={{
               border: '1.5px solid var(--sg-ink)',
@@ -243,8 +244,8 @@ export default function PricingPage() {
             }}
           />
           <p style={{ margin: '12px 0 0', fontSize: 13 }}>
-            <Link href="/ghost-managed" style={{ color: 'var(--sg-ink)' }}>
-              What&apos;s in Ghost Managed →
+            <Link href="/ghost-care" style={{ color: 'var(--sg-ink)' }}>
+              What&apos;s in Ghost Care →
             </Link>
           </p>
         </div>
@@ -263,8 +264,8 @@ export default function PricingPage() {
               promise jobs booked. We promise site live in 72 business hours — or we work free until it is.
             </div>
             <div style={{ padding: '13px 0', borderBottom: '1px solid var(--sg-rule)' }}>
-              <strong style={{ fontWeight: 600 }}>Lock-in.</strong> Ghost Managed is month to month. The
-              Ghost System install is a one-time payment.
+              <strong style={{ fontWeight: 600 }}>Lock-in.</strong> Ghost Care is month to month (or a
+              prepaid year). The Ghost System install is a one-time payment.
             </div>
             <div style={{ padding: '13px 0' }}>
               <strong style={{ fontWeight: 600 }}>Your data, resold.</strong> Never. It&apos;s yours and it
@@ -304,7 +305,7 @@ export default function PricingPage() {
                 color: 'var(--sg-ink)',
               }}
             >
-              <span>Ghost System + Ghost Managed</span>
+              <span>Ghost System + Ghost Care</span>
               <span>$4,997, then $497/mo</span>
             </div>
           </div>

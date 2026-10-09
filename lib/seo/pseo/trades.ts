@@ -86,7 +86,7 @@ export const TRADES: Trade[] = [
     seoTitle: 'HVAC Answering Service + Website | Service Ghost',
     metaDescription:
       'No-heat and no-AC calls answered 24/7, a website you own, and a Google profile that works. Live in 72 business hours or we work free.',
-    h1: 'HVAC companies: missed calls become booked jobs.',
+    h1: 'HVAC companies: missed and after-hours calls get answered.',
     primaryKeywords: [
       'after hours answering service for HVAC contractors',
       'missed call text back HVAC',
@@ -295,7 +295,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do you build us a full marketing site or a capture site?',
         answer:
-          'Ghost System is a lead-capture setup for your business — mobile-first forms to CRM and calendar — not a 90-day rebrand. If phones are already covered, you can still buy Ghost Managed on its own.',
+          'Ghost System is a lead-capture setup for your business — mobile-first forms to CRM — not a 90-day rebrand. If phones are already covered, you can still buy Ghost Care on its own.',
       },
     ],
   },
@@ -433,7 +433,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can this help with storm call surges?',
         answer:
-          'Yes. Missed-call and after-hours paths plus a live capture site keep storm jobs booking while crews are in the field.',
+          'Yes. Missed-call and after-hours paths plus a live capture site keep storm calls answered and handed off to the assigned lead manager while crews are in the field.',
       },
     ],
   },

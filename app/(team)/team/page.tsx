@@ -53,7 +53,8 @@ export default function TeamIndexPage() {
         }}
       >
         <strong>Wall one-liner:</strong> Money trades get phones covered and a live job-capture site
-        in 72 hours — so missed calls become booked jobs while the owner stays on the tools.
+        in 72 hours — missed and after-hours calls get answered and handed off to the assigned lead
+        manager while the owner stays on the tools.
       </div>
 
       <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
