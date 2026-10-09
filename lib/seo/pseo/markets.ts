@@ -1,5 +1,5 @@
 /**
- * Priority growth markets — live as noindex pages, omitted from the sitemap.
+ * Priority growth markets: live as noindex pages, omitted from the sitemap.
  * Seed metros from Census Vintage 2025 + boom corridors (TX, NC, TN, AL, OK, ID)
  * plus core Tampa / San Francisco.
  */
@@ -29,7 +29,7 @@ export const MARKETS: Market[] = [
     state: 'Florida',
     stateCode: 'FL',
     region: 'Tampa Bay',
-    growthAngle: 'Core Service Ghost market — money trades with heavy mobile and after-hours demand.',
+    growthAngle: 'Core Service Ghost market: money trades with heavy mobile and after-hours demand.',
     hotspots: ['Tampa', 'St. Petersburg', 'Clearwater', 'Brandon', 'Riverview'],
     priorityTradeSlugs: ['roofing', 'hvac', 'plumbing', 'electrical', 'restoration'],
     primaryKeywords: [
@@ -45,7 +45,7 @@ export const MARKETS: Market[] = [
     state: 'California',
     stateCode: 'CA',
     region: 'Bay Area',
-    growthAngle: 'Core market — owner-ops who can’t miss high-ticket calls while on the tools.',
+    growthAngle: 'Core market: owner-ops who can’t miss high-ticket calls while on the tools.',
     hotspots: ['San Francisco', 'Oakland', 'San Jose', 'Peninsula', 'East Bay'],
     priorityTradeSlugs: ['electrical', 'plumbing', 'hvac', 'remodeling', 'pest-control'],
     primaryKeywords: [
@@ -64,7 +64,7 @@ export const MARKETS: Market[] = [
     stateCode: 'TX',
     region: 'North Texas',
     growthAngle:
-      'Census-leading suburban growth (Celina, Princeton, Melissa, Anna, Forney, McKinney) — new housing spikes garage door, pest, windows, fencing, and restoration demand.',
+      'Census-leading suburban growth (Celina, Princeton, Melissa, Anna, Forney, McKinney): new housing spikes garage door, pest, windows, fencing, and restoration demand.',
     hotspots: ['Celina', 'McKinney', 'Frisco', 'Princeton', 'Anna', 'Forney', 'Fort Worth', 'Mansfield'],
     priorityTradeSlugs: [
       'garage-doors',
@@ -146,7 +146,7 @@ export const MARKETS: Market[] = [
     state: 'North Carolina',
     stateCode: 'NC',
     region: 'Carolinas',
-    growthAngle: 'Largest numeric city population gain nationally (Census 2024–2025) — metro-wide trade demand.',
+    growthAngle: 'Largest numeric city population gain nationally (Census 2024–2025): metro-wide trade demand.',
     hotspots: ['Charlotte', 'Concord', 'Huntersville', 'Mooresville', 'Matthews', 'Gastonia'],
     priorityTradeSlugs: ['hvac', 'roofing', 'plumbing', 'remodeling', 'landscaping', 'garage-doors'],
     primaryKeywords: [
@@ -163,7 +163,7 @@ export const MARKETS: Market[] = [
     state: 'North Carolina',
     stateCode: 'NC',
     region: 'Research Triangle',
-    growthAngle: 'Triangle suburbs (Cary, Apex, Holly Springs, Wake Forest) — new housing + remodel spike.',
+    growthAngle: 'Triangle suburbs (Cary, Apex, Holly Springs, Wake Forest): new housing + remodel spike.',
     hotspots: ['Raleigh', 'Durham', 'Cary', 'Apex', 'Holly Springs', 'Wake Forest', 'Fuquay-Varina'],
     priorityTradeSlugs: ['hvac', 'electrical', 'remodeling', 'fencing', 'pest-control', 'flooring'],
     primaryKeywords: [
@@ -182,7 +182,7 @@ export const MARKETS: Market[] = [
     state: 'Tennessee',
     stateCode: 'TN',
     region: 'Middle Tennessee',
-    growthAngle: 'Strong numeric metro growth — Murfreesboro, Franklin, Spring Hill, Mt. Juliet belt.',
+    growthAngle: 'Strong numeric metro growth: Murfreesboro, Franklin, Spring Hill, Mt. Juliet belt.',
     hotspots: ['Nashville', 'Murfreesboro', 'Franklin', 'Spring Hill', 'Mt. Juliet', 'Gallatin', 'Clarksville'],
     priorityTradeSlugs: ['hvac', 'roofing', 'remodeling', 'landscaping', 'windows-doors', 'restoration'],
     primaryKeywords: [
@@ -215,7 +215,7 @@ export const MARKETS: Market[] = [
     state: 'Tennessee',
     stateCode: 'TN',
     region: 'Southeast Tennessee',
-    growthAngle: 'Growing residential base — HVAC, roofing, and outdoor trades.',
+    growthAngle: 'Growing residential base: HVAC, roofing, and outdoor trades.',
     hotspots: ['Chattanooga', 'Cleveland', 'East Ridge', 'Hixson'],
     priorityTradeSlugs: ['hvac', 'roofing', 'landscaping', 'concrete-paving', 'fencing'],
     primaryKeywords: [
@@ -233,7 +233,7 @@ export const MARKETS: Market[] = [
     state: 'Alabama',
     stateCode: 'AL',
     region: 'North Alabama',
-    growthAngle: 'State growth engine — Madison / Athens corridor with new construction trade demand.',
+    growthAngle: 'State growth engine: Madison / Athens corridor with new construction trade demand.',
     hotspots: ['Huntsville', 'Madison', 'Athens', 'Decatur', 'Owens Cross Roads'],
     priorityTradeSlugs: ['hvac', 'electrical', 'garage-doors', 'fencing', 'pest-control', 'insulation'],
     primaryKeywords: [
@@ -250,7 +250,7 @@ export const MARKETS: Market[] = [
     state: 'Alabama',
     stateCode: 'AL',
     region: 'Baldwin County / Gulf Coast',
-    growthAngle: 'Foley ranked among the nation’s fastest-growing cities (Census % growth) — coastal + new-build demand.',
+    growthAngle: 'Foley ranked among the nation’s fastest-growing cities (Census % growth): coastal + new-build demand.',
     hotspots: ['Foley', 'Gulf Shores', 'Orange Beach', 'Daphne', 'Fairhope', 'Spanish Fort'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'restoration', 'pest-control', 'pool-spa', 'landscaping'],
     primaryKeywords: [
@@ -267,7 +267,7 @@ export const MARKETS: Market[] = [
     state: 'Alabama',
     stateCode: 'AL',
     region: 'Central Alabama',
-    growthAngle: 'Suburban ring (Hoover, Trussville, Helena) — solid service-trade density.',
+    growthAngle: 'Suburban ring (Hoover, Trussville, Helena): solid service-trade density.',
     hotspots: ['Birmingham', 'Hoover', 'Trussville', 'Vestavia Hills', 'Helena', 'Alabaster'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'roofing', 'remodeling', 'painting'],
     primaryKeywords: [
@@ -285,7 +285,7 @@ export const MARKETS: Market[] = [
     state: 'Oklahoma',
     stateCode: 'OK',
     region: 'Central Oklahoma',
-    growthAngle: 'OKC metro expansion (Edmond, Norman, Yukon, Mustang) — phone-led residential trades.',
+    growthAngle: 'OKC metro expansion (Edmond, Norman, Yukon, Mustang): phone-led residential trades.',
     hotspots: ['Oklahoma City', 'Edmond', 'Norman', 'Moore', 'Yukon', 'Mustang'],
     priorityTradeSlugs: ['hvac', 'roofing', 'plumbing', 'garage-doors', 'pest-control', 'fencing'],
     primaryKeywords: [
@@ -302,7 +302,7 @@ export const MARKETS: Market[] = [
     state: 'Oklahoma',
     stateCode: 'OK',
     region: 'Northeast Oklahoma',
-    growthAngle: 'Tulsa metro suburbs (Broken Arrow, Owasso, Bixby) — strong residential service base.',
+    growthAngle: 'Tulsa metro suburbs (Broken Arrow, Owasso, Bixby): strong residential service base.',
     hotspots: ['Tulsa', 'Broken Arrow', 'Owasso', 'Bixby', 'Jenks'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'roofing', 'landscaping', 'concrete-paving'],
     primaryKeywords: [
@@ -321,7 +321,7 @@ export const MARKETS: Market[] = [
     stateCode: 'ID',
     region: 'Treasure Valley',
     growthAngle:
-      'Treasure Valley boom (Meridian, Nampa, Eagle, Kuna — Kuna on national % growth list) — exterior and HVAC heavy.',
+      'Treasure Valley boom (Meridian, Nampa, Eagle, Kuna: Kuna on national % growth list): exterior and HVAC heavy.',
     hotspots: ['Boise', 'Meridian', 'Nampa', 'Eagle', 'Kuna', 'Caldwell', 'Star'],
     priorityTradeSlugs: ['hvac', 'garage-doors', 'fencing', 'landscaping', 'roofing', 'windows-doors'],
     primaryKeywords: [
@@ -338,7 +338,7 @@ export const MARKETS: Market[] = [
     state: 'Idaho',
     stateCode: 'ID',
     region: 'North Idaho',
-    growthAngle: 'North Idaho growth corridor (Post Falls, Hayden) — residential service and outdoor trades.',
+    growthAngle: 'North Idaho growth corridor (Post Falls, Hayden): residential service and outdoor trades.',
     hotspots: ['Coeur d’Alene', 'Post Falls', 'Hayden'],
     priorityTradeSlugs: ['hvac', 'tree-service', 'landscaping', 'roofing', 'remodeling'],
     primaryKeywords: [
@@ -354,7 +354,7 @@ export const MARKETS: Market[] = [
     state: 'Idaho',
     stateCode: 'ID',
     region: 'Eastern Idaho',
-    growthAngle: 'Fast-growing eastern Idaho metro — HVAC, plumbing, and exterior demand.',
+    growthAngle: 'Fast-growing eastern Idaho metro: HVAC, plumbing, and exterior demand.',
     hotspots: ['Idaho Falls', 'Ammon', 'Rexburg'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'roofing', 'pest-control', 'fencing'],
     primaryKeywords: [
