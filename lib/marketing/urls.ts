@@ -7,7 +7,7 @@ export const LAUNCH_CALL_URL =
   process.env.NEXT_PUBLIC_LAUNCH_CALL_URL ||
   'https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi'
 
-/** Ghost System — $4,997 (month 1 of Ghost Care included). */
+/** Ghost System: $4,997 (month 1 of Ghost Care included). */
 export const STRIPE_CHECKOUT_URL =
   process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL ||
   'https://buy.stripe.com/cNibJ29Eq8ac2dU1wE33W09'

@@ -2,39 +2,70 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useCallback, useEffect, useId, useState } from 'react'
 import { GhostMark } from '@/components/marketing/ghost-mark'
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
+import { isSolutionsPath } from '@/lib/marketing/solutions-menu'
 import { TrackedLink } from '@/components/analytics/TrackedLink'
+import { SolutionsAccordion, SolutionsDesktop } from '@/components/daylight/solutions-menu'
 
 const LINKS = [
   { href: '/how-it-works', label: 'How it works' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/for/plumbing', label: 'Plumbing' },
+] as const
+
+const AFTER_LINKS = [
   { href: '/ai-answering-service-for-contractors', label: 'Answering options' },
   { href: '/assessment', label: 'Free score' },
 ] as const
 
+function isOn(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(href + '/')
+}
+
 export function DaylightNav() {
   const pathname = usePathname() || '/'
+  const drawerId = useId()
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const solutionsOn = isSolutionsPath(pathname)
+
+  const closeMobile = useCallback(() => setMobileOpen(false), [])
+
+  useEffect(() => {
+    closeMobile()
+  }, [pathname, closeMobile])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        closeMobile()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [mobileOpen, closeMobile])
+
   return (
-    <header className="nav">
+    <header className={`nav${mobileOpen ? ' is-open' : ''}`}>
       <div className="wrap">
         <Link href="/" className="lockup">
           <GhostMark size={24} />
           <span className="wordmark">Service Ghost</span>
         </Link>
         <nav className="nav-links" aria-label="Primary">
-          {LINKS.map((l) => {
-            const on =
-              pathname === l.href ||
-              pathname.startsWith(l.href + '/') ||
-              (l.href === '/assessment' && pathname.startsWith('/assessment'))
-            return (
-              <Link key={l.href} href={l.href} className={on ? 'on' : undefined}>
-                {l.label}
-              </Link>
-            )
-          })}
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className={isOn(pathname, l.href) ? 'on' : undefined}>
+              {l.label}
+            </Link>
+          ))}
+          <SolutionsDesktop active={solutionsOn} />
+          {AFTER_LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className={isOn(pathname, l.href) ? 'on' : undefined}>
+              {l.label}
+            </Link>
+          ))}
         </nav>
         <div className="nav-right">
           {SUPPORT_PHONE_HREF ? (
@@ -64,8 +95,44 @@ export function DaylightNav() {
           >
             Fix My Leaks
           </TrackedLink>
+          <button
+            type="button"
+            className="nav-burger"
+            aria-expanded={mobileOpen}
+            aria-controls={drawerId}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            <span aria-hidden />
+            <span aria-hidden />
+          </button>
         </div>
       </div>
+      <nav id={drawerId} className="nav-drawer" aria-label="Primary" hidden={!mobileOpen}>
+        <div className="wrap">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={isOn(pathname, l.href) ? 'on' : undefined}
+              onClick={closeMobile}
+            >
+              {l.label}
+            </Link>
+          ))}
+          <SolutionsAccordion active={solutionsOn} />
+          {AFTER_LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={isOn(pathname, l.href) ? 'on' : undefined}
+              onClick={closeMobile}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </header>
   )
 }
