@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
   SOLUTIONS_SEE_ALL,
+  WHO_WE_SERVE_LABEL,
   type SolutionsEntry,
   solutionsWhat,
   solutionsWho,
@@ -145,7 +146,7 @@ export function SolutionsDesktop({ active }: { active: boolean }) {
         aria-controls={panelId}
         onClick={onTriggerClick}
       >
-        Solutions
+        {WHO_WE_SERVE_LABEL}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
           <path
             d="M2.4 4.2 6 7.8l3.6-3.6"
@@ -162,7 +163,7 @@ export function SolutionsDesktop({ active }: { active: boolean }) {
         className="mega"
         hidden={!open}
         role="region"
-        aria-label="Solutions"
+        aria-label={WHO_WE_SERVE_LABEL}
       >
         <div className="wrap mega-inner">
           <PanelBody headingId={panelId} onNavigate={() => close()} />
@@ -198,7 +199,7 @@ export function SolutionsAccordion({ active }: { active: boolean }) {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        Solutions
+        {WHO_WE_SERVE_LABEL}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
           <path
             d="M2.4 4.2 6 7.8l3.6-3.6"
@@ -210,7 +211,7 @@ export function SolutionsAccordion({ active }: { active: boolean }) {
           />
         </svg>
       </button>
-      <div id={panelId} className="mega-acc" hidden={!open} role="region" aria-label="Solutions">
+      <div id={panelId} className="mega-acc" hidden={!open} role="region" aria-label={WHO_WE_SERVE_LABEL}>
         <PanelBody headingId={panelId} onNavigate={() => setOpen(false)} />
       </div>
     </div>

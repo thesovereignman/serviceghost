@@ -1,5 +1,8 @@
 import { TRADES } from '@/lib/seo/pseo/trades'
 
+/** Top-level nav dropdown label. Jason lock: exact string. */
+export const WHO_WE_SERVE_LABEL = 'Who We Serve'
+
 export type SolutionsEntry = {
   href: string
   label: string
@@ -79,7 +82,7 @@ export function solutionsWhat(): SolutionsEntry[] {
   return SOLUTIONS_WHAT
 }
 
-/** Highlight Solutions for trade + offer pages that are not also top-level nav items. */
+/** Highlight Who We Serve for trade + offer pages that are not also top-level nav items. */
 export function isSolutionsPath(pathname: string): boolean {
   if (pathname === '/for' || pathname.startsWith('/for/')) return true
   return (

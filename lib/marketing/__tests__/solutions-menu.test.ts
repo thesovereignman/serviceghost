@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { TRADES } from '@/lib/seo/pseo/trades'
 import {
   SOLUTIONS_SEE_ALL,
+  WHO_WE_SERVE_LABEL,
   isSolutionsPath,
   solutionsWhat,
   solutionsWho,
@@ -34,7 +35,11 @@ describe('solutions menu', () => {
     }
   })
 
-  it('marks trade and offer paths as Solutions, not the leftover top-level pages', () => {
+  it('uses the exact Who We Serve trigger label', () => {
+    expect(WHO_WE_SERVE_LABEL).toBe('Who We Serve')
+  })
+
+  it('marks trade and offer paths as Who We Serve, not the leftover top-level pages', () => {
     expect(isSolutionsPath('/for/plumbing')).toBe(true)
     expect(isSolutionsPath('/ghost-system')).toBe(true)
     expect(isSolutionsPath('/pricing')).toBe(false)

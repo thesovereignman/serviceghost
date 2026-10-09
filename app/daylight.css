@@ -189,7 +189,7 @@
 .sg-daylight .form .check-row { display: flex; gap: 10px; align-items: flex-start; font: 400 14px/20px var(--sg-font-sans); color: var(--sg-ink-2); }
 .sg-daylight .form .check-row input { margin-top: 4px; }
 
-/* Solutions mega-menu + mobile drawer */
+/* Who We Serve mega-menu + mobile drawer */
 .sg-daylight .solutions-desk { position: relative; }
 .sg-daylight .solutions-trigger {
   display: inline-flex;
