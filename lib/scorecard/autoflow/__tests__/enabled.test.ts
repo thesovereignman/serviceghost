@@ -3,7 +3,10 @@ import {
   isScorecardAutoflowEnabled,
   isScorecardAutoflowFixture,
   isPerplexityEnabled,
+  isScorecardSeoDataEnabled,
+  resolveScorecardTier,
   scorecardCostCapUsd,
+  scorecardDefaultTier,
 } from '../enabled'
 
 const KEYS = [
@@ -11,6 +14,8 @@ const KEYS = [
   'SCORECARD_AUTOFLOW_FIXTURE',
   'SCORECARD_PERPLEXITY_ENABLED',
   'SCORECARD_COST_CAP_USD',
+  'SCORECARD_SEO_DATA_ENABLED',
+  'SCORECARD_TIER',
 ] as const
 
 describe('scorecard autoflow flags', () => {
@@ -39,12 +44,26 @@ describe('scorecard autoflow flags', () => {
     expect(isScorecardAutoflowEnabled()).toBe(true)
   })
 
-  it('keeps fixture and Perplexity off by default', () => {
+  it('keeps fixture, Perplexity, and SEO data off by default', () => {
     snapshot()
     delete process.env.SCORECARD_AUTOFLOW_FIXTURE
     delete process.env.SCORECARD_PERPLEXITY_ENABLED
+    delete process.env.SCORECARD_SEO_DATA_ENABLED
     expect(isScorecardAutoflowFixture()).toBe(false)
     expect(isPerplexityEnabled()).toBe(false)
+    expect(isScorecardSeoDataEnabled()).toBe(false)
+  })
+
+  it('resolves lean for scraped Gold/Silver and standard for inbound assessments', () => {
+    snapshot()
+    delete process.env.SCORECARD_TIER
+    expect(scorecardDefaultTier()).toBe('standard')
+    expect(resolveScorecardTier('scraped')).toBe('lean')
+    expect(resolveScorecardTier('inbound')).toBe('standard')
+    expect(resolveScorecardTier('booked_call')).toBe('full')
+    expect(resolveScorecardTier('paid_report')).toBe('full')
+    process.env.SCORECARD_TIER = 'lean'
+    expect(scorecardDefaultTier()).toBe('lean')
   })
 
   it('defaults the cost cap to $1', () => {

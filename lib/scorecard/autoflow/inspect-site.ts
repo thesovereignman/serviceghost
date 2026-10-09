@@ -159,7 +159,32 @@ export async function inspectSite(
     sslValid,
     httpsRedirect,
     fetchedAt: now,
+    internalHrefs: collectInternalHrefs(html, origin, finalUrl),
   }
+}
+
+function collectInternalHrefs(html: string, origin: string, finalUrl: string): string[] {
+  const hrefs = [...html.matchAll(/href=["']([^"']+)["']/gi)].map((m) => m[1]!)
+  const out: string[] = []
+  const seen = new Set<string>()
+  for (const raw of hrefs) {
+    if (!raw || raw.startsWith('#') || raw.toLowerCase().startsWith('mailto:') || raw.toLowerCase().startsWith('tel:')) {
+      continue
+    }
+    let abs: string
+    try {
+      abs = new URL(raw, finalUrl || origin).href
+    } catch {
+      continue
+    }
+    if (!abs.startsWith(origin)) continue
+    const key = abs.replace(/#.*$/, '').replace(/\/$/, '')
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(abs)
+    if (out.length >= 20) break
+  }
+  return out
 }
 
 function normalizeHttps(url: string): string {

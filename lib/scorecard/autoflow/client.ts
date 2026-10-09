@@ -4,6 +4,8 @@
  */
 
 import { estimateDfsCost } from './constants'
+import { dfsParamsHash, dfsTtlMs, type DfsCacheStore } from './dfs-cache'
+import { queuedPair } from './dfs-pricing'
 import { hasDataForSeoCreds, scorecardCostCapUsd } from './enabled'
 import { pullCacheKey, type PullCache } from './pulls'
 import type { CostLogEntry } from './types'
@@ -31,6 +33,8 @@ export interface DfsClientOptions {
   timeouts?: { llm?: number; default?: number }
   okTaskCodes?: number[]
   sleep?: (ms: number) => Promise<void>
+  /** Cross-job DataForSEO cache (dfs_cache). Optional; misses are non-fatal. */
+  dfsCache?: DfsCacheStore
 }
 
 export interface PostOptions {
@@ -52,6 +56,7 @@ export class DataForSeoClient {
   private timeouts: { llm: number; default: number }
   private okTaskCodes: number[]
   private sleepFn: (ms: number) => Promise<void>
+  private dfsCache?: DfsCacheStore
 
   constructor(opts: DfsClientOptions = {}) {
     this.fetchImpl = opts.fetch ?? fetch
@@ -70,6 +75,7 @@ export class DataForSeoClient {
     }
     this.okTaskCodes = opts.okTaskCodes ?? [OK_TASK_CODE]
     this.sleepFn = opts.sleep ?? sleep
+    this.dfsCache = opts.dfsCache
   }
 
   get totalCost(): number {
@@ -98,6 +104,16 @@ export class DataForSeoClient {
     if (postOpts?.cache !== false && Object.prototype.hasOwnProperty.call(this.pulls, key)) {
       this.log.push({ endpoint, cost: 0, ok: true, note: 'checkpoint reuse' })
       return this.pulls[key]
+    }
+
+    if (postOpts?.cache !== false && this.dfsCache) {
+      const hash = dfsParamsHash(endpoint, tasks)
+      const hit = await this.dfsCache.get(endpoint, hash)
+      if (hit) {
+        this.log.push({ endpoint, cost: 0, ok: true, note: 'dfs_cache hit' })
+        this.pulls[key] = hit.response
+        return hit.response
+      }
     }
 
     const estimate = this.estimate(endpoint, tasks)
@@ -180,6 +196,7 @@ export class DataForSeoClient {
         if (postOpts?.cache !== false) {
           this.pulls[key] = json
           await this.onPullsUpdate?.(this.pulls)
+          await this.writePersistent(endpoint, tasks, json, cost)
         }
         return json
       } catch (err) {
@@ -215,14 +232,23 @@ export class DataForSeoClient {
       this.log.push({ endpoint: postEndpoint, cost: 0, ok: true, note: 'checkpoint reuse' })
       return this.pulls[key]
     }
+    if (this.dfsCache) {
+      const hash = dfsParamsHash(postEndpoint, tasks)
+      const hit = await this.dfsCache.get(postEndpoint, hash)
+      if (hit) {
+        this.log.push({ endpoint: postEndpoint, cost: 0, ok: true, note: 'dfs_cache hit' })
+        this.pulls[key] = hit.response
+        return hit.response
+      }
+    }
 
     const posted = await this.post(postEndpoint, tasks, {
       cache: false,
       okTaskCodes: opts.okPostCodes ?? [20100, 20000],
     })
     if (!posted) return null
-    const taskId = readTaskId(posted)
-    if (!taskId) {
+    const taskIds = readTaskIds(posted)
+    if (!taskIds.length) {
       this.log.push({ endpoint: postEndpoint, cost: 0, ok: false, note: 'task_post returned no id' })
       return null
     }
@@ -230,36 +256,68 @@ export class DataForSeoClient {
     const maxWaitMs = opts.maxWaitMs ?? 90_000
     const intervalMs = opts.intervalMs ?? 2_000
     const deadline = Date.now() + maxWaitMs
-    const getEndpoint = getPath(taskId)
+    const finished: unknown[] = []
+    const pending = new Set(taskIds)
 
-    while (Date.now() <= deadline) {
-      const got = await this.get(getEndpoint)
-      const code = readTaskCode(got)
-      if (code === OK_TASK_CODE && got) {
-        this.pulls[key] = got
-        await this.onPullsUpdate?.(this.pulls)
-        return got
+    while (pending.size && Date.now() <= deadline) {
+      for (const taskId of [...pending]) {
+        const getEndpoint = getPath(taskId)
+        const got = await this.get(getEndpoint)
+        const code = readTaskCode(got)
+        if (code === OK_TASK_CODE && got) {
+          const task = (got as { tasks?: unknown[] }).tasks?.[0] ?? got
+          finished.push(task)
+          pending.delete(taskId)
+          continue
+        }
+        if (code != null && !PENDING_TASK_CODES.has(code)) {
+          this.log.push({
+            endpoint: getEndpoint,
+            cost: 0,
+            ok: false,
+            note: `task status_code ${code}`,
+          })
+          pending.delete(taskId)
+        }
       }
-      if (code != null && !PENDING_TASK_CODES.has(code)) {
-        this.log.push({
-          endpoint: getEndpoint,
-          cost: 0,
-          ok: false,
-          note: `task status_code ${code}`,
-        })
-        return null
-      }
+      if (!pending.size) break
       if (Date.now() + intervalMs > deadline) break
       await this.sleepFn(intervalMs)
     }
 
-    this.log.push({
-      endpoint: getEndpoint,
-      cost: 0,
-      ok: false,
-      note: 'Not checked yet (reviews task did not finish in time)',
-    })
-    return null
+    if (pending.size && !finished.length) {
+      this.log.push({
+        endpoint: getPath(taskIds[0]!),
+        cost: 0,
+        ok: false,
+        note: 'Not checked yet (queued task did not finish in time)',
+      })
+      return null
+    }
+
+    const combined = { tasks: finished }
+    this.pulls[key] = combined
+    await this.onPullsUpdate?.(this.pulls)
+    await this.writePersistent(postEndpoint, tasks, combined, 0)
+    return combined
+  }
+
+  /** Live endpoint, or the matching standard-queue pair when `queued` is true. */
+  async postPreferQueued(
+    liveEndpoint: string,
+    tasks: unknown[],
+    opts: { queued: boolean; maxWaitMs?: number; intervalMs?: number } = { queued: false }
+  ): Promise<unknown | null> {
+    if (opts.queued) {
+      const pair = queuedPair(liveEndpoint)
+      if (pair) {
+        return this.postAndGet(pair.post, pair.get, tasks, {
+          maxWaitMs: opts.maxWaitMs,
+          intervalMs: opts.intervalMs,
+        })
+      }
+    }
+    return this.post(liveEndpoint, tasks)
   }
 
   async get(endpoint: string): Promise<unknown | null> {
@@ -316,12 +374,31 @@ export class DataForSeoClient {
     if (endpoint.includes('llm_scraper')) return this.timeouts.llm
     return this.timeouts.default
   }
+
+  private async writePersistent(
+    endpoint: string,
+    tasks: unknown[],
+    response: unknown,
+    costUsd: number
+  ): Promise<void> {
+    if (!this.dfsCache) return
+    try {
+      await this.dfsCache.set({
+        endpoint,
+        paramsHash: dfsParamsHash(endpoint, tasks),
+        response,
+        costUsd,
+        ttlMs: dfsTtlMs(endpoint),
+      })
+    } catch {
+      /* never block a scorecard on cache writes */
+    }
+  }
 }
 
-function readTaskId(raw: unknown): string | null {
-  const tasks = (raw as { tasks?: Array<{ id?: string }> })?.tasks
-  const id = tasks?.[0]?.id
-  return typeof id === 'string' && id.length ? id : null
+function readTaskIds(raw: unknown): string[] {
+  const tasks = (raw as { tasks?: Array<{ id?: string }> })?.tasks ?? []
+  return tasks.map((t) => t.id).filter((id): id is string => typeof id === 'string' && id.length > 0)
 }
 
 function readTaskCode(raw: unknown): number | null {

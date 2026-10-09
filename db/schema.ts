@@ -7,6 +7,8 @@ import {
   integer,
   boolean,
   jsonb,
+  uniqueIndex,
+  index,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
 
@@ -204,6 +206,25 @@ export const scorecardV3Reports = pgTable('scorecard_v3_reports', {
   version: text('version').notNull().default('3.0'),
 })
 
+// Raw DataForSEO response cache for scorecard + Hub reuse. Staged migration
+// 0006_dfs_cache.sql is NOT applied until Jason says yes.
+export const dfsCache = pgTable(
+  'dfs_cache',
+  {
+    id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+    endpoint: text('endpoint').notNull(),
+    paramsHash: text('params_hash').notNull(),
+    response: jsonb('response').notNull(),
+    costUsd: numeric('cost_usd').notNull(),
+    fetchedAt: timestamp('fetched_at', { withTimezone: true }).defaultNow().notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('dfs_cache_endpoint_params_hash').on(t.endpoint, t.paramsHash),
+    index('dfs_cache_expires_at_idx').on(t.expiresAt),
+  ]
+)
+
 // ---------------------------------------------------------------------------
 // Multi-tenant platform (Phase 1 of the ServiceGhost blueprint)
 //
@@ -305,6 +326,8 @@ export type Lead = typeof leads.$inferSelect
 export type NewLead = typeof leads.$inferInsert
 export type ScorecardV3Report = typeof scorecardV3Reports.$inferSelect
 export type NewScorecardV3Report = typeof scorecardV3Reports.$inferInsert
+export type DfsCacheRow = typeof dfsCache.$inferSelect
+export type NewDfsCacheRow = typeof dfsCache.$inferInsert
 export type Tenant = typeof tenants.$inferSelect
 export type NewTenant = typeof tenants.$inferInsert
 export type LandingPage = typeof landingPages.$inferSelect

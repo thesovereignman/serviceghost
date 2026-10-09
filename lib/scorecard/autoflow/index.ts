@@ -1,4 +1,11 @@
-export { isScorecardAutoflowEnabled, hasDataForSeoCreds, scorecardCostCapUsd } from './enabled'
+export {
+  isScorecardAutoflowEnabled,
+  hasDataForSeoCreds,
+  scorecardCostCapUsd,
+  isScorecardSeoDataEnabled,
+  resolveScorecardTier,
+} from './enabled'
+export { LEAN_PLAN, STANDARD_PLAN, FULL_PLAN, tierForTrigger } from './tiers'
 export { enqueueScorecardAutoflow, runScorecardJob, drainQueuedJobs } from './runner'
 export { runV3Pipeline } from './pipeline'
 export { renderV3Html } from './html'

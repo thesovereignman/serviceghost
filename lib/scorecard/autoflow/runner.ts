@@ -6,7 +6,8 @@ import { env } from '@/lib/env'
 import { sendScorecardTeaserEmail } from '@/lib/leads/notify'
 import { addTags, isGhlSyncEnabled, upsertContact } from '@/lib/ghl/client'
 import { BOOK_URL } from './constants'
-import { isScorecardAutoflowEnabled, hasDataForSeoCreds } from './enabled'
+import { supabaseDfsCache } from './dfs-cache'
+import { isScorecardAutoflowEnabled, hasDataForSeoCreds, isScorecardSeoDataEnabled } from './enabled'
 import { runV3Pipeline } from './pipeline'
 import { renderV3Html } from './html'
 import { buildTeaser } from './teaser'
@@ -188,6 +189,7 @@ export async function runScorecardJob(
   const priorPulls = readPulls(existing?.payload)
 
   try {
+    const seoOn = isScorecardSeoDataEnabled()
     const payload = await runV3Pipeline({
       leadId,
       website,
@@ -199,6 +201,9 @@ export async function runScorecardJob(
           .set({ payload: { pulls }, updatedAt: new Date() })
           .where(eq(scorecardV3Reports.leadId, leadId))
       },
+      trigger: 'inbound',
+      seoDataEnabled: seoOn,
+      dfsCache: seoOn ? supabaseDfsCache() : undefined,
     })
     const html = renderV3Html(payload)
     const teaser = buildTeaser(payload, env.NEXT_PUBLIC_APP_URL ?? 'https://serviceghost.ai')
