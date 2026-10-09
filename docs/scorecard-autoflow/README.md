@@ -26,6 +26,8 @@ Proceed Access `6d7c0a3a-4202-4d6a-a193-a5cf84c51027` still serves `content/scor
 | `SCORECARD_COST_CAP_USD` | `1.00` | No | Stop paying; mark the rest Not checked yet |
 | `SCORECARD_AUTOFLOW_FIXTURE` | false | No | Local `next start` only. Serves the in-repo fixture at `e2e00000-0000-4000-a000-000000000003` |
 | `SCORECARD_PERPLEXITY_ENABLED` | false | No | Leave off. Perplexity stays Not checked yet |
+| `SCORECARD_SEO_DATA_ENABLED` | false | No | Phase 2a. Off = PR 79 live path. On = lean/standard/full + queued DFS + `dfs_cache` |
+| `SCORECARD_TIER` | `standard` | No | Default when the SEO-data flag is on and no trigger is passed (`lean` / `standard` / `full`) |
 | `PAGESPEED_API_KEY` | unset | No | Free speed check; else DataForSEO Lighthouse if budget remains |
 | `CRON_SECRET` | already required | Yes (already set) | Auth for `/api/scorecard/job` and `/api/scorecard/drain` |
 | SES / Resend / `LEAD_NOTIFY_EMAIL` | existing | For email | Same transactional path as today |
@@ -39,8 +41,9 @@ Files:
 
 - `db/migrations/0002_scorecard_v3_autoflow.sql` — creates `scorecard_v3_reports`
 - `db/migrations/0003_scorecard_v3_attempts.sql` — additive `attempts int not null default 0`
+- `db/migrations/0006_dfs_cache.sql` — `dfs_cache` (endpoint + params_hash, jsonb, cost, TTLs). 0006 skips 0004 (PR 82 attribution) and 0005 (PR 81 closing)
 
-Do not edit 0002. Apply later with `npm run db:migrate` only after Jason says yes. Neither migration has been applied.
+Do not edit 0002 or 0003. Apply later with `npm run db:migrate` only after Jason says yes. None of these migrations have been applied.
 
 ## HighLevel (optional)
 
@@ -73,6 +76,20 @@ Not called: backlinks summary. Ranked keywords only if all three organic calls f
 Perplexity (~$0.006 x 5) is **skipped** unless Jason turns on `SCORECARD_PERPLEXITY_ENABLED` and we wire that endpoint.
 
 If the next call would pass the cap, it is skipped and the check is **Not checked yet** (removed from the score denominator). Nothing is invented.
+
+## Phase 2a SEO data (off)
+
+`SCORECARD_SEO_DATA_ENABLED` is **off**. When Jason turns it on (after applying 0006):
+
+| Trigger | Tier | Typical queued cost |
+|---|---|---|
+| Scraped Gold/Silver | **lean** | ~$0.058 |
+| Inbound assessment (form submit) | **standard** | ~$0.18 |
+| Booked Launch Call / $97 report | **full** | ~$0.44 |
+
+Full live (~$0.58) still sits under the **$1.00** cap. New metrics (GBP posts, competitor reviews and backlinks, ranked keywords/traffic vs top 3, broken links) render as **New check, not scored yet**. Google Reviews uses `task_post` / `task_get` only — there is no Live reviews endpoint. Tests mock DataForSEO; do not make paid calls from CI or previews.
+
+Cost estimates port OpenSEO's MIT price table (`lib/scorecard/autoflow/dfs-pricing.ts`): organic depth 20 + AI Overview live is **$0.0055**; `site:` is **$0.01**.
 
 ## Degraded vs hand-built 3.0
 

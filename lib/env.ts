@@ -115,6 +115,10 @@ const Env = z.object({
   SCORECARD_AUTOFLOW_FIXTURE: z.enum(['true', 'false']).optional(),
   // Perplexity via DataForSEO. Default off; leave Not checked yet.
   SCORECARD_PERPLEXITY_ENABLED: z.enum(['true', 'false']).optional(),
+  // Phase 2a SEO data (OpenSEO-priced pulls, dfs_cache, lean/standard/full). Default off.
+  SCORECARD_SEO_DATA_ENABLED: z.enum(['true', 'false']).optional(),
+  // Default tier when the SEO-data flag is on and no trigger is passed. lean | standard | full.
+  SCORECARD_TIER: z.enum(['lean', 'standard', 'full']).optional(),
 
   // --- Vercel-provided (optional at build time) -------------------------
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),

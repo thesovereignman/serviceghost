@@ -71,6 +71,7 @@ ${reviewsSection(report, pills)}
 ${websiteSection(report, pills)}
 ${footprintSection(report, pills)}
 ${marketingSection(report, pills)}
+${seoUnscoredSection(report)}
 ${planSection(report)}
 ${bookSection()}
 ${appendix(report, m)}
@@ -386,6 +387,23 @@ function marketingSection(r: V3ReportPayload, pills: Array<{ id: string; earned:
     </div>
     <p class="receipt">Email records read from public DNS. Tracking parsed from homepage HTML, not a full tag-manager network log.</p>
   </div>
+</section>`
+}
+
+function seoUnscoredSection(r: V3ReportPayload): string {
+  const extras = r.seoExtras
+  if (!extras?.enabled || !extras.checks.length) return ''
+  const rows = extras.checks
+    .map(
+      (c) =>
+        `<div class="check"><span class="sbadge s-gray" aria-hidden="true">-</span><div><h4>${esc(c.label)}</h4><p class="mono small">${esc(c.value)}</p><span class="pts mono">${esc(c.note)}</span></div></div>`
+    )
+    .join('')
+  const tier = extras.tier ? ` · ${esc(extras.tier)} tier` : ''
+  return `<section class="card" id="seo-new">
+  <header class="chead"><h2>New SEO checks</h2><span class="pill pill-gray">unscored</span><span class="sp"></span></header>
+  <p class="cdesc">Pulled for the report, not counted in the 100-point score yet.${tier}.</p>
+  <div class="cbody"><div class="checks">${rows}</div></div>
 </section>`
 }
 

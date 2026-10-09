@@ -1,5 +1,6 @@
 import type { ScorecardFindings, ScorecardScores, UltimateScorecardResult } from '../types'
 import type { PullCache } from './pulls'
+import type { ScorecardTier, UnscoredCheckId } from './tiers'
 
 export type AutoflowJobStatus = 'queued' | 'running' | 'ready' | 'failed'
 
@@ -61,6 +62,8 @@ export interface SiteInspection {
   sslValid: boolean | null
   httpsRedirect: boolean | null
   fetchedAt: string
+  /** Same-origin hrefs from the homepage. Used for the unscored broken-link sample. */
+  internalHrefs?: string[]
 }
 
 export interface CostLogEntry {
@@ -152,6 +155,39 @@ export interface V3ReportPayload {
   notCheckedYet: string[]
   degradations: V3Degradation[]
   brandColor: string
+  seoExtras?: SeoExtras | null
+}
+
+export interface SeoUnscoredCheck {
+  id: UnscoredCheckId
+  label: string
+  value: string
+  note: 'New check, not scored yet'
+}
+
+export interface SeoCompetitorStat {
+  name: string
+  placeId?: string
+  reviewCount?: number
+  reviewsLast90Days?: number | null
+  referringDomains?: number | null
+  organicKeywords?: number | null
+  organicTraffic?: number | null
+}
+
+export interface SeoExtras {
+  enabled: boolean
+  tier: ScorecardTier | null
+  gbpPostsLast30: number | null
+  competitorReviews: SeoCompetitorStat[]
+  competitorBacklinks: SeoCompetitorStat[]
+  ownReferringDomains: number | null
+  ownOrganicKeywords: number | null
+  ownOrganicTraffic: number | null
+  rankedKeywordsCount: number | null
+  keywordVolumes: Array<{ keyword: string; searchVolume: number | null }>
+  brokenLinks: number | null
+  checks: SeoUnscoredCheck[]
 }
 
 export interface ScorecardTeaser {
