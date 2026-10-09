@@ -56,6 +56,10 @@ research/content/reel-outlier-research/runs/
 *.pem
 !.env.example
 
+# Gaspar Python bot
+services/gaspar-voice/.venv/
+services/gaspar-voice/__pycache__/
+
 # Firecrawl local scrape cache
 .firecrawl/
 

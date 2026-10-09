@@ -16,7 +16,8 @@ export type SyncableLead = {
  * No-ops when sync disabled. Never throws to the caller — logs and returns error status.
  */
 export async function syncMarketingLeadToGhl(
-  lead: SyncableLead
+  lead: SyncableLead,
+  options?: { extraTags?: string[] }
 ): Promise<{ synced: boolean; contactId?: string; reason?: string }> {
   if (!isGhlSyncEnabled()) {
     return { synced: false, reason: 'sync_disabled' }
@@ -49,6 +50,14 @@ export async function syncMarketingLeadToGhl(
       tags.push('Assessment')
     } else if (lead.source === 'contact') {
       tags.push('Contact Form')
+    } else if (lead.source === 'gaspar') {
+      tags.push('Gaspar')
+    }
+
+    if (options?.extraTags?.length) {
+      for (const tag of options.extraTags) {
+        if (tag && !tags.includes(tag)) tags.push(tag)
+      }
     }
 
     await addTags(contact.id, tags)

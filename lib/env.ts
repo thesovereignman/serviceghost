@@ -101,6 +101,12 @@ const Env = z.object({
   // --- Video / voice (optional) -----------------------------------------
   ELEVENLABS_API_KEY: z.string().min(1).optional(),
 
+  // --- Gaspar (Pipecat widget; OFF unless NEXT_PUBLIC_GASPAR_ENABLED=true)
+  NEXT_PUBLIC_GASPAR_ENABLED: z.enum(['true', 'false']).optional(),
+  GASPAR_LIVE_WRITES: z.enum(['true', 'false']).optional(),
+  GASPAR_BOT_URL: z.string().url().optional(),
+  GASPAR_INTERNAL_SECRET: z.string().min(16).optional(),
+
   // --- Scorecard 3.0 autoflow (OFF by default) --------------------------
   // Master switch. Anything other than the string "true" leaves the live
   // assessment form unchanged (lead + emails + GHL + PostHog only).

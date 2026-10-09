@@ -1,0 +1,7 @@
+# Pin to current Pipecat 1.x API (Pipeline + SmallWebRTC + Fish + Deepgram + OpenAI-compatible LLM).
+pipecat-ai[silero,deepgram,openai,fish,webrtc,runner]>=0.0.92,<2
+python-dotenv>=1.0.1
+aiohttp>=3.10.0
+loguru>=0.7.2
+fastapi>=0.115.0
+uvicorn>=0.32.0

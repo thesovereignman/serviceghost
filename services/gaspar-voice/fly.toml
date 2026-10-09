@@ -1,0 +1,30 @@
+# Fly.io — do not deploy from this PR. Draft config only.
+# Docs: https://docs.pipecat.ai/pipecat/deployment/platforms/fly
+#
+#   cd services/gaspar-voice
+#   fly launch --no-deploy
+#   fly secrets set FISH_AUDIO_API_KEY=... DEEPGRAM_API_KEY=... GASPAR_LLM_API_KEY=... GASPAR_INTERNAL_SECRET=...
+#   fly deploy
+#
+# Put Next.js (Vercel) in front. Do not expose this machine to the public
+# internet without GASPAR_INTERNAL_SECRET on /api/offer.
+# SmallWebRTC still needs a public ICE path (STUN, and a TURN server for
+# some mobile networks). See docs/GASPAR.md.
+
+app = "gaspar-voice"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 7860
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

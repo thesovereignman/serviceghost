@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { NavLanding } from '@/components/marketing/nav'
 import { FooterLanding } from '@/components/marketing/footer'
-import { LAUNCH_CALL_URL, launchCallEmbedUrl } from '@/lib/marketing/urls'
+import { BookCalendarSlot } from '@/components/gaspar/BookCalendarSlot'
+import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -11,8 +12,6 @@ export const metadata = pageMetadata({
   path: '/book',
   absolute: true,
 })
-
-const EMBED = launchCallEmbedUrl(LAUNCH_CALL_URL)
 
 export default function BookPage() {
   return (
@@ -38,12 +37,7 @@ export default function BookPage() {
           </p>
 
           <div className="sg-panel" style={{ minHeight: 640, overflow: 'hidden' }}>
-            <iframe
-              src={EMBED}
-              title="Fix My Leaks with Jason calendar"
-              style={{ width: '100%', height: 640, border: 0 }}
-              loading="lazy"
-            />
+            <BookCalendarSlot />
           </div>
           <p style={{ marginTop: 16, fontSize: 13, color: 'var(--sg-muted)' }}>
             Calendar not loading?{' '}
