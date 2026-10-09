@@ -7,7 +7,7 @@ export const INTENT_CLUSTERS = [
     id: 'missed-calls',
     label: 'Missed / after-hours calls',
     patterns: [
-      'missed call booking for {trade}',
+      'missed call answering for {trade}',
       'after hours answering for {trade}',
       'missed call text back {trade}',
       'after hours calls {trade} business',
@@ -15,10 +15,10 @@ export const INTENT_CLUSTERS = [
   },
   {
     id: 'capture-site',
-    label: 'Weak mobile capture / booking site',
+    label: 'Weak mobile capture / lead-capture site',
     patterns: [
       'lead capture website for {trade}',
-      'mobile booking site {trade}',
+      'mobile lead capture site {trade}',
       'DFY website for {trade}',
       'job capture for {trade}',
     ],
@@ -37,7 +37,7 @@ export const INTENT_CLUSTERS = [
     label: 'Geo + trade',
     patterns: [
       'job capture {city} contractors',
-      'missed call booking {city} {trade}',
+      'missed call answering {city} {trade}',
       'lead capture website {city} {trade}',
       'after hours {trade} {city}',
     ],

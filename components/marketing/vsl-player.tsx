@@ -4,14 +4,14 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import Link from 'next/link'
 import { captureEvent } from '@/lib/analytics/posthog'
 
-const DUR = 432 // 07:12
+const DUR = 432
 const REVEAL_AT = 8
 
 function fmt(t: number) {
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
 }
 
-/** Theater VSL — placeholder film; CTA reveals after REVEAL_AT seconds (Outward / VSL Page.dc.html). */
+/** Theater VSL — placeholder film; CTA reveals after REVEAL_AT seconds. */
 export function VslPlayer() {
   const [playing, setPlaying] = useState(false)
   const [t, setT] = useState(0)
@@ -81,42 +81,20 @@ export function VslPlayer() {
   return (
     <div style={{ maxWidth: 840, margin: '0 auto' }}>
       <div
+        className="ph r169"
         style={{
-          position: 'relative',
-          aspectRatio: '16 / 9',
-          background: 'oklch(18% 0.04 290)',
-          border: '1.5px solid oklch(95.5% 0.018 90 / 0.25)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           gap: 16,
+          background: 'var(--sg-ink)',
         }}
       >
-        <div
-          style={{
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 11,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            opacity: 0.6,
-            color: 'var(--sg-paper)',
-          }}
-        >
+        <div className="eyebrow" style={{ color: 'var(--sg-on-ink-2)' }}>
           Video placeholder · 07:12
         </div>
-        <button
-          type="button"
-          onClick={togglePlay}
-          className="sg-btn"
-          style={{
-            background: 'var(--sg-paper)',
-            color: 'var(--sg-ink)',
-            border: '1.5px solid var(--sg-paper)',
-            minWidth: 120,
-            padding: '14px 22px',
-          }}
-        >
+        <button type="button" onClick={togglePlay} className="btn btn-m btn-primary">
           {playing ? 'Pause' : 'Play'}
         </button>
         <div
@@ -140,12 +118,8 @@ export function VslPlayer() {
           justifyContent: 'space-between',
           gap: 12,
           marginTop: 14,
-          fontFamily: 'var(--sg-font-mono)',
-          fontSize: 12,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          color: 'oklch(95.5% 0.018 90 / 0.7)',
         }}
+        className="cap"
       >
         <span>
           {fmt(t)} / 07:12
@@ -154,23 +128,19 @@ export function VslPlayer() {
           <button
             type="button"
             onClick={skip}
+            className="btn-text"
             style={{
               background: 'none',
               border: 'none',
-              color: 'inherit',
-              textDecoration: 'underline',
-              textUnderlineOffset: 3,
               cursor: 'pointer',
               font: 'inherit',
-              letterSpacing: 'inherit',
-              textTransform: 'inherit',
               minHeight: 44,
             }}
           >
-            Offer at {fmt(REVEAL_AT)} — skip ahead
+            Offer at {fmt(REVEAL_AT)}. Skip ahead
           </button>
         ) : (
-          <span style={{ color: 'var(--sg-paper)' }}>Offer unlocked</span>
+          <span>Offer unlocked</span>
         )}
       </div>
 
@@ -178,23 +148,14 @@ export function VslPlayer() {
         <div style={{ marginTop: 36, textAlign: 'center' }}>
           <Link
             href="/assessment"
-            className="sg-btn sg-btn-primary"
-            style={{ padding: '16px 28px' }}
+            className="btn btn-l btn-primary"
             onClick={() => captureEvent('vsl_cta_click', { page: 'vsl' })}
           >
-            Get my free scorecard
+            Get my Job Leak Score
           </Link>
-          <div
-            style={{
-              fontFamily: 'var(--sg-font-mono)',
-              fontSize: 11,
-              opacity: 0.65,
-              marginTop: 14,
-              color: 'var(--sg-paper)',
-            }}
-          >
-            Free · 24 to 48 hours · nothing to cancel
-          </div>
+          <p className="cap" style={{ marginTop: 14 }}>
+            Free. 24 to 48 hours. Nothing to cancel.
+          </p>
         </div>
       ) : null}
     </div>

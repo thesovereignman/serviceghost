@@ -54,13 +54,13 @@ describe('event property builders', () => {
     expect(
       buildCtaClickedProperties({
         ctaId: 'nav_book',
-        ctaText: 'Fix My Leaks with Jason',
+        ctaText: 'Fix My Leaks',
         page: '/',
         destination: '/book',
       })
     ).toEqual({
       cta_id: 'nav_book',
-      cta_text: 'Fix My Leaks with Jason',
+      cta_text: 'Fix My Leaks',
       page: '/',
       destination: '/book',
     })

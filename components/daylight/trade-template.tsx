@@ -8,7 +8,7 @@ function Ctas() {
       <div className="cta-row">
         <div className="cta-primary">
           <a className="btn btn-l btn-primary" href="/book">
-            Fix My Leaks with Jason
+            Fix My Leaks
           </a>
           <span className="sub">15 minutes, no obligation</span>
         </div>
@@ -199,7 +199,7 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
             <div className="cta-row">
               <div className="cta-primary">
                 <a className="btn btn-l btn-primary" href="/book">
-                  Fix My Leaks with Jason
+                  Fix My Leaks
                 </a>
                 <span className="sub">15 minutes, no obligation</span>
               </div>

@@ -59,10 +59,10 @@ export function DaylightNav() {
           <TrackedLink
             href="/book"
             ctaId="nav_book"
-            ctaText="Fix My Leaks with Jason"
+            ctaText="Fix My Leaks"
             className="btn btn-s btn-primary"
           >
-            Fix My Leaks with Jason
+            Fix My Leaks
           </TrackedLink>
         </div>
       </div>

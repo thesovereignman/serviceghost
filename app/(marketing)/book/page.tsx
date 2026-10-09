@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { readBookingPrefill } from '@/lib/marketing/booking'
 
 export const metadata = pageMetadata({
-  title: 'Fix My Leaks with Jason: Free 15-Minute Call',
+  title: 'Fix My Leaks: Free 15-Minute Call',
   description:
     '15 minutes, no obligation. Tell us your trade, your monthly calls, and your lead spend, and Jason shows you where the jobs are leaking and what to fix first.',
   path: '/book',

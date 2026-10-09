@@ -1,7 +1,5 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { FaqSection } from '@/components/marketing/faq-section'
-import { FixLeaksCta } from '@/components/marketing/fix-leaks-cta'
+import { MarketPageContent } from '@/components/daylight/content/market-page'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -58,8 +56,8 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
       { name: `${market.name}, ${market.stateCode}`, path },
     ]),
     serviceSchema({
-      name: `Ghost System — ${market.name}`,
-      description: `Done-for-you job capture for money trades in ${market.region}: a website you own plus missed-call and after-hours booking.`,
+      name: `Ghost System: ${market.name}`,
+      description: `Done-for-you job capture for money trades in ${market.region}: a website you own plus missed and after-hours calls answered, written up, and sent to you.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed,
@@ -68,80 +66,9 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
   )
 
   return (
-    <div className="sg-rail sg-rail-wide">
+    <>
       <JsonLd data={jsonLd} />
-
-      <section
-        className="sg-pad"
-        style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
-      >
-        <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          {market.region} · {market.stateCode}
-        </div>
-        <h1
-          style={{
-            fontSize: 'clamp(36px, 5vw, 54px)',
-            lineHeight: 1.03,
-            letterSpacing: '-0.02em',
-            margin: '0 0 20px',
-            maxWidth: '18ch',
-          }}
-        >
-          How do {market.name} contractors stop missed after-hours jobs?
-        </h1>
-        <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          In {market.region}, the Ghost System installs a mobile lead-capture website you own and covers missed
-          and after-hours calls and hands off by message to the assigned lead manager. {market.growthAngle} Start with a free Job Leak
-          Scorecard.
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end' }}>
-          <FixLeaksCta style={{ padding: '16px 24px' }} />
-          <Link href="/assessment" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
-            Get Job Leak Scorecard
-          </Link>
-        </div>
-      </section>
-
-      <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Cities we cover from here</h2>
-        <div style={{ fontSize: 16, lineHeight: 1.9 }}>
-          {market.hotspots.map((h) => (
-            <div key={h} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
-              {h}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Priority trades in {market.name}</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 18px', marginBottom: 24 }}>
-          {trades.map((t) => (
-            <Link key={t.slug} href={`/for/${t.slug}`} style={{ color: 'var(--sg-ink)', fontSize: 15 }}>
-              {t.name}
-            </Link>
-          ))}
-        </div>
-        <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Ghost System is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live in
-          72 business hours. You own your account and data; we install capture and phone coverage.
-        </p>
-        <p style={{ fontSize: 15, margin: '20px 0 0' }}>
-          <Link href="/for" style={{ color: 'var(--sg-ink)' }}>
-            All trades →
-          </Link>
-          {' · '}
-          <Link href="/markets" style={{ color: 'var(--sg-ink)' }}>
-            All markets →
-          </Link>
-          {' · '}
-          <Link href="/ghost-system" style={{ color: 'var(--sg-ink)' }}>
-            Ghost System →
-          </Link>
-        </p>
-      </section>
-
-      <FaqSection heading={`${market.name} questions`} items={faqs} />
-    </div>
+      <MarketPageContent market={market} trades={trades} faqs={faqs} />
+    </>
   )
 }

@@ -1,8 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { GhostMark } from '@/components/marketing/ghost-mark'
-import { CheckoutStripeButton } from '@/components/marketing/checkout-stripe-button'
-import { STRIPE_CHECKOUT_URL } from '@/lib/marketing/urls'
+import { CheckoutContent } from '@/components/daylight/content/checkout'
 
 export const metadata: Metadata = {
   title: 'Checkout',
@@ -10,116 +7,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-/** Checkout.dc.html — deposit page. Stripe Payment Link. noindex. */
 export default function CheckoutPage() {
-  return (
-    <div className="sg-rail">
-      <header
-        className="sg-header"
-        style={{ borderBottom: '1.5px solid var(--sg-ink)' }}
-      >
-        <Link href="/" className="sg-lockup">
-          <GhostMark size={24} />
-          <span className="sg-wordmark">Service Ghost</span>
-        </Link>
-        <span
-          style={{
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 12,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            color: 'var(--sg-muted)',
-          }}
-        >
-          Secure · Stripe
-        </span>
-      </header>
-
-      <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 72 }}>
-        <div
-          className="sg-panel"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-            maxWidth: 920,
-            margin: '0 auto',
-          }}
-        >
-          <div style={{ padding: 34, borderRight: '1.5px solid var(--sg-ink)' }}>
-            <h1
-              style={{
-                fontFamily: 'var(--sg-font-serif)',
-                fontSize: 28,
-                lineHeight: 1.1,
-                fontWeight: 400,
-                margin: '0 0 22px',
-              }}
-            >
-              Pay for Ghost System.
-            </h1>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 24px' }}>
-              Ghost System is $4,997. Month 1 of Ghost Care is included. Live in 72 business hours
-              of intake and access, or we work free until it is.
-            </p>
-            <CheckoutStripeButton href={STRIPE_CHECKOUT_URL} />
-            <p
-              style={{
-                fontFamily: 'var(--sg-font-mono)',
-                fontSize: 11,
-                lineHeight: 1.7,
-                color: 'var(--sg-muted)',
-                marginTop: 14,
-              }}
-            >
-              Prefer to talk first? <Link href="/book">Fix My Leaks with Jason</Link> — 15 minutes, no obligation.
-            </p>
-          </div>
-          <div style={{ padding: 34 }}>
-            <div
-              style={{
-                fontFamily: 'var(--sg-font-mono)',
-                fontSize: 11,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: 'var(--sg-muted)',
-                marginBottom: 16,
-              }}
-            >
-              Ghost System
-            </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, fontSize: 14.5, lineHeight: 1.55 }}>
-              {[
-                'Live lead-capture website you own ≤72 business hours',
-                'Ghost on the phones — answers missed / after-hours, hands off to the lead manager',
-                'Month 1 of Ghost Care included',
-                'You own your account and data',
-              ].map((line) => (
-                <li
-                  key={line}
-                  style={{
-                    padding: '12px 0',
-                    borderBottom: '1px solid var(--sg-rule)',
-                  }}
-                >
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                marginTop: 22,
-                fontFamily: 'var(--sg-font-mono)',
-                fontSize: 14,
-              }}
-            >
-              <span>Due today</span>
-              <span>$2,498.50</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
+  return <CheckoutContent />
 }
