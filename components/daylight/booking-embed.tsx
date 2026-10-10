@@ -15,11 +15,11 @@ export function BookingEmbed({ prefill = {} }: { prefill?: BookingPrefill }) {
         loading="lazy"
       />
       <p className="cap" style={{ marginTop: 10 }}>
-        Calendar not loading?{' '}
-        <a href={LAUNCH_CALL_URL} style={{ textDecoration: 'underline' }}>
-          Open booking calendar
-        </a>
+        Calendar not loading?
       </p>
+      <a href={LAUNCH_CALL_URL} className="btn btn-m btn-secondary" style={{ marginTop: 8 }}>
+        Open booking calendar
+      </a>
     </div>
   )
 }

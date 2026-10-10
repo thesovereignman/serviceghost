@@ -48,7 +48,11 @@ function TradeList({ tier }: { tier: 'core' | 'A' | 'B' }) {
               alignItems: 'baseline',
             }}
           >
-            <Link href={`/for/${t.slug}`} style={{ color: 'var(--sg-ink)', fontSize: 17, fontWeight: 500 }}>
+            <Link
+              href={`/for/${t.slug}`}
+              className="tap-row"
+              style={{ color: 'var(--sg-ink)', fontSize: 17, fontWeight: 500 }}
+            >
               {t.name}
             </Link>
             <span style={{ fontSize: 14, color: 'var(--sg-muted)', maxWidth: '42ch' }}>
@@ -95,9 +99,9 @@ export default function ForTradesHubPage() {
         <TradeList tier="core" />
         <TradeList tier="A" />
         <TradeList tier="B" />
-        <p style={{ fontSize: 15, color: 'var(--sg-muted)', margin: '8px 0 0' }}>
+        <p style={{ fontSize: 16, color: 'var(--sg-muted)', margin: '8px 0 0' }}>
           Expanding into a growth metro?{' '}
-          <Link href="/markets" style={{ color: 'var(--sg-ink)' }}>
+          <Link href="/markets" className="tap-row" style={{ color: 'var(--sg-ink)' }}>
             See markets →
           </Link>
         </p>

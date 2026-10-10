@@ -58,9 +58,9 @@ export function MarketPageContent({
                 <div className="eyebrow">Trades</div>
                 <h2>Priority trades in {market.name}.</h2>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 18px' }}>
+              <div className="chips" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 18px' }}>
                 {trades.map((t) => (
-                  <Link key={t.slug} href={`/for/${t.slug}`}>
+                  <Link key={t.slug} href={`/for/${t.slug}`} className="chip">
                     {t.name}
                   </Link>
                 ))}

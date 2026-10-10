@@ -44,6 +44,20 @@ export function DaylightNav() {
     return () => document.removeEventListener('keydown', onKey)
   }, [mobileOpen, closeMobile])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const html = document.documentElement
+    const { body } = document
+    const prevHtmlOverflow = html.style.overflow
+    const prevBodyOverflow = body.style.overflow
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    return () => {
+      html.style.overflow = prevHtmlOverflow
+      body.style.overflow = prevBodyOverflow
+    }
+  }, [mobileOpen])
+
   return (
     <header className={`nav${mobileOpen ? ' is-open' : ''}`}>
       <div className="wrap">

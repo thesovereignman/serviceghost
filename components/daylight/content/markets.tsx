@@ -59,7 +59,9 @@ export function MarketsHubContent() {
                       alignItems: 'baseline',
                     }}
                   >
-                    <Link href={`/markets/${m.slug}`}>{m.name}</Link>
+                    <Link href={`/markets/${m.slug}`} className="tap-row">
+                      {m.name}
+                    </Link>
                     <span className="cap" style={{ maxWidth: '48ch' }}>
                       {m.growthAngle}
                     </span>
