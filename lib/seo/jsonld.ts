@@ -15,6 +15,22 @@ export type OfferInput = {
 
 const ORG_ID = `${SITE_URL}/#organization`
 const FOUNDER_ID = `${SITE_URL}/#founder`
+const FOUNDER_URL = 'https://jasonrashidnia.com'
+const FOUNDER_SAME_AS = [
+  'https://www.linkedin.com/in/jasonrashidnia',
+  'https://x.com/jasonrashidnia',
+  'https://www.instagram.com/jasonrashidnia',
+] as const
+
+function founderPerson() {
+  return {
+    '@type': 'Person' as const,
+    '@id': FOUNDER_ID,
+    name: 'Jason Rashidnia',
+    url: FOUNDER_URL,
+    sameAs: [...FOUNDER_SAME_AS],
+  }
+}
 
 export function organizationSchema() {
   return {
@@ -33,16 +49,11 @@ export function organizationSchema() {
     description:
       'Service Ghost installs the Ghost System for high-ticket trades and home services: a lead-capture website you own, a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, and Google Business Profile cleanup.',
     disambiguatingDescription:
-      'Service Ghost (serviceghost.ai) is a US job-capture install company founded by Jason Rashidnia. It is not Ghost AI Systems or any other “ghost services” firm.',
+      'Service Ghost (serviceghost.ai) is a US job-capture install company founded by Jason Rashidnia. It is not affiliated with the Ghost publishing platform (ghost.org) or Ghost AI Systems.',
     areaServed: [{ '@type': 'Country', name: 'United States' }],
     email: 'hello@serviceghost.ai',
     telephone: SUPPORT_PHONE_RAW,
-    founder: {
-      '@type': 'Person',
-      '@id': FOUNDER_ID,
-      name: 'Jason Rashidnia',
-      url: absoluteUrl('/about'),
-    },
+    founder: founderPerson(),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
@@ -50,7 +61,8 @@ export function organizationSchema() {
       email: 'hello@serviceghost.ai',
       telephone: SUPPORT_PHONE_RAW,
     },
-    sameAs: ['https://jasonrashidnia.com'],
+    // TODO: add Organization sameAs once company profiles exist
+    // (LinkedIn company page, G2, Crunchbase). Do not invent URLs.
   }
 }
 
@@ -166,22 +178,13 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
 
 export function personSchema() {
   return {
-    '@type': 'Person',
-    '@id': FOUNDER_ID,
-    name: 'Jason Rashidnia',
-    url: absoluteUrl('/about'),
+    ...founderPerson(),
     image: absoluteUrl('/brand/jason-rashidnia.png'),
     jobTitle: 'Founder',
     worksFor: { '@id': ORG_ID },
     description:
       'Founder of Service Ghost. Builds Ghost System installs for high-ticket trades and home services — across the US.',
-    sameAs: [
-      'https://jasonrashidnia.com',
-      'https://www.linkedin.com/in/jasonrashidnia',
-      'https://twitter.com/jasonrashidnia',
-      'https://github.com/thesovereignman',
-      'https://www.instagram.com/jasonrashidnia/',
-    ],
+    sameAs: [...FOUNDER_SAME_AS, 'https://github.com/thesovereignman'],
   }
 }
 

@@ -15,9 +15,9 @@ export function AboutContent() {
               </div>
               <h1>Built by an operator who hates a ringing phone nobody answers.</h1>
               <p className="lede">
-                Service Ghost is Jason Rashidnia. Contractors lose jobs when they are on a roof, in
-                an attic, or under a sink. The guide here is a founder who installs the system, not
-                an agency that sells a retainer.
+                Service Ghost was founded by Jason Rashidnia. Contractors lose jobs when they are on
+                a roof, in an attic, or under a sink. The guide here is a founder who installs the
+                system, not an agency that sells a retainer.
               </p>
               <p style={{ marginTop: 16, maxWidth: '54ch' }}>
                 More about the founder, current work, and writing:{' '}

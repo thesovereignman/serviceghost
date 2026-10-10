@@ -23,6 +23,11 @@ const FAQS = [
     answer:
       'It is worth it when the jobs it saves cost more than it does. The math: jobs saved per month × average job value, compared with the monthly price. If it saves one $400 job a month, a $497/mo plan is close to even; two jobs and it pays.',
   },
+  {
+    question: 'Can AI really book jobs, or does it just take messages?',
+    answer:
+      'Some receptionists book into a calendar. The Ghost does not book jobs. It answers missed and after-hours calls, writes them up, and hands off by message to the assigned lead manager.',
+  },
 ]
 
 const jsonLd = graphSchema(
