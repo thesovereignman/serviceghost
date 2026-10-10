@@ -87,6 +87,25 @@ async function isRepeatEmail(email: string): Promise<boolean> {
   }
 }
 
+async function isRecentDuplicate(email: string, website: string): Promise<boolean> {
+  try {
+    const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000)
+    const [row] = await db
+      .select({ id: leads.id })
+      .from(leads)
+      .where(
+        sql`lower(${leads.email}) = ${email.toLowerCase()} 
+        AND lower(${leads.websiteUrl}) = ${`https://${website}`.toLowerCase()}
+        AND ${leads.createdAt} >= ${tenMinutesAgo}`
+      )
+      .limit(1)
+    return Boolean(row)
+  } catch (err) {
+    console.error('[assessment] duplicate lookup failed', err)
+    return false
+  }
+}
+
 async function persistAttribution(leadId: string, attribution: FirstTouchAttribution): Promise<void> {
   try {
     await db.update(leads).set({ attribution }).where(eq(leads.id, leadId))
@@ -138,40 +157,52 @@ function scheduleLeadSideEffects(opts: {
   isRepeatEmail: boolean
 }): void {
   const { lead, website, surface, formData, isRepeatEmail: repeat } = opts
+  const preview = isPreviewDeploy()
   after(async () => {
-    try {
-      await notifyNewLead(lead)
-    } catch (err) {
-      console.error('[assessment] notify failed', err)
+    if (preview) {
+      console.log('[assessment] preview mode - skipping email and GHL sync', {
+        leadId: lead.id,
+        email: lead.email,
+      })
+    } else {
+      try {
+        await notifyNewLead(lead)
+      } catch (err) {
+        console.error('[assessment] notify failed', err)
+      }
+      try {
+        await sendScorecardConfirmation({
+          email: lead.email,
+          name: lead.name,
+          website,
+          leadId: lead.id,
+        })
+      } catch (err) {
+        console.error('[assessment] confirmation email failed', err)
+      }
+      try {
+        const ghl = await syncMarketingLeadToGhl(lead)
+        if (ghl.synced) {
+          console.log('[ghl-lead-sync] ok', { leadId: lead.id, contactId: ghl.contactId })
+        } else {
+          console.log('[ghl-lead-sync] skipped', { leadId: lead.id, reason: ghl.reason })
+        }
+      } catch (err) {
+        console.error('[assessment] ghl sync failed', err)
+      }
     }
     try {
-      await sendScorecardConfirmation({
+      await recordAssessmentAnalytics({
+        lead,
         email: lead.email,
-        name: lead.name,
         website,
-        leadId: lead.id,
+        surface,
+        formData,
+        isRepeatEmail: repeat,
       })
     } catch (err) {
-      console.error('[assessment] confirmation email failed', err)
+      console.error('[assessment] analytics failed', err)
     }
-    try {
-      const ghl = await syncMarketingLeadToGhl(lead)
-      if (ghl.synced) {
-        console.log('[ghl-lead-sync] ok', { leadId: lead.id, contactId: ghl.contactId })
-      } else {
-        console.log('[ghl-lead-sync] skipped', { leadId: lead.id, reason: ghl.reason })
-      }
-    } catch (err) {
-      console.error('[assessment] ghl sync failed', err)
-    }
-    await recordAssessmentAnalytics({
-      lead,
-      email: lead.email,
-      website,
-      surface,
-      formData,
-      isRepeatEmail: repeat,
-    })
   })
 }
 
@@ -230,6 +261,12 @@ export async function submitAssessment(
     redirect(bookUrl)
   }
 
+  const duplicate = await isRecentDuplicate(email, website)
+  if (duplicate) {
+    console.log('[assessment] duplicate submission within 10 minutes', { website, email })
+    redirect(bookUrl)
+  }
+
   const repeat = await isRepeatEmail(email)
   let lead: Lead | undefined
 
@@ -248,26 +285,26 @@ export async function submitAssessment(
       })
       .returning(LEAD_RETURNING)
     lead = inserted as Lead
-
-    if (lead) {
-      scheduleLeadSideEffects({
-        lead,
-        website,
-        surface,
-        formData,
-        isRepeatEmail: repeat,
-      })
-      try {
-        enqueueScorecardAutoflow(lead)
-      } catch (autoErr) {
-        console.error('[assessment] scorecard autoflow enqueue failed (non-blocking)', autoErr)
-      }
-    }
   } catch (err) {
     console.error('[assessment] insert failed', err)
     return {
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',
+    }
+  }
+
+  if (lead) {
+    scheduleLeadSideEffects({
+      lead,
+      website,
+      surface,
+      formData,
+      isRepeatEmail: repeat,
+    })
+    try {
+      enqueueScorecardAutoflow(lead)
+    } catch (autoErr) {
+      console.error('[assessment] scorecard autoflow enqueue failed (non-blocking)', autoErr)
     }
   }
 

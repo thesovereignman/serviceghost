@@ -175,6 +175,16 @@ export class DataForSeoClient {
           typeof json.cost === 'number'
             ? json.cost
             : json.tasks?.reduce((s, t) => s + (t.cost ?? 0), 0) || estimate
+
+        if (cost === 0 && estimate > 0) {
+          console.warn('[dataforseo-client] API returned zero cost', {
+            endpoint,
+            estimate,
+            hasCostField: typeof json.cost === 'number',
+            taskCount: json.tasks?.length ?? 0,
+          })
+        }
+
         this.commit(cost, estimate)
         this.log.push({ endpoint, cost, ok: true })
         if (postOpts?.cache !== false) {
