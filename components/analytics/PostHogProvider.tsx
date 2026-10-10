@@ -8,13 +8,19 @@ import {
   posthog,
   POSTHOG_KEY,
 } from '@/lib/analytics/posthog'
+import { shouldCaptureAnalytics } from '@/lib/analytics/internal'
 
 /**
  * Defer PostHog until idle / first interaction so analytics stay off the LCP path.
  */
 function useDeferredPostHogInit() {
+  const pathname = usePathname()
   useEffect(() => {
     if (!POSTHOG_KEY) return
+    if (typeof window === 'undefined') return
+    if (!shouldCaptureAnalytics(pathname || window.location.pathname, window.location.hostname)) {
+      return
+    }
 
     let done = false
     const run = () => {
@@ -46,7 +52,7 @@ function useDeferredPostHogInit() {
     }
 
     return cleanup
-  }, [])
+  }, [pathname])
 }
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
@@ -62,6 +68,9 @@ export function PostHogPageView() {
 
   useEffect(() => {
     if (!POSTHOG_KEY) return
+    if (!shouldCaptureAnalytics(pathname, typeof window !== 'undefined' ? window.location.hostname : undefined)) {
+      return
+    }
     const id = window.setInterval(() => {
       if (isPostHogReady()) {
         setReadyTick((n) => n + 1)
@@ -69,10 +78,11 @@ export function PostHogPageView() {
       }
     }, 400)
     return () => window.clearInterval(id)
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
     if (!POSTHOG_KEY || !pathname || !isPostHogReady()) return
+    if (!shouldCaptureAnalytics(pathname, window.location.hostname)) return
     const qs = searchParams?.toString()
     const url = qs
       ? `${window.location.origin}${pathname}?${qs}`

@@ -21,9 +21,9 @@ const geistSans = Geist({
   display: "swap",
 });
 
-/** Marketing eyebrows/UI mono — single weight to cut font preloads. */
+/** Marketing eyebrows (400) + Daylight UI labels (500). */
 const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400"],
+  weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
@@ -33,10 +33,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: `%s — ${SITE_NAME}`,
-    default: `${SITE_NAME} — Job Capture for money trades`,
+    default: `${SITE_NAME} — Ghost System for high-ticket trades`,
   },
   description:
-    "Missed calls become booked jobs. Live lead-capture site in 72 business hours for high-ticket trades and home services — across the US.",
+    "Missed and after-hours calls get answered and handed off to your lead manager. Live lead-capture site in 72 business hours for high-ticket trades — across the US.",
   // Brand ghost mark — SVG + generated app/icon.png (file convention). No blank default .ico.
   icons: {
     icon: [
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     images: [...defaultOgImages],
   },
   twitter: {
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     images: [absoluteUrl("/twitter-image")],
   },
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
   },
 };
 

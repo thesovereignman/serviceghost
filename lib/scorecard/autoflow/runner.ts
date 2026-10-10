@@ -261,6 +261,7 @@ async function deliverTeaser(
       verdict: payload.verdict,
       findings: payload.findings.slice(0, 3).map((f) => f.title),
       teaserUrl: `${appUrl.replace(/\/$/, '')}${teaserPath}`,
+      leadId: lead.id,
     })
     await db
       .update(scorecardV3Reports)

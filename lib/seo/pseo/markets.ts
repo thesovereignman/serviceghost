@@ -1,5 +1,5 @@
 /**
- * Priority growth markets for Tier A/B Job Capture expansion.
+ * Priority growth markets: live as noindex pages, omitted from the sitemap.
  * Seed metros from Census Vintage 2025 + boom corridors (TX, NC, TN, AL, OK, ID)
  * plus core Tampa / San Francisco.
  */
@@ -29,12 +29,12 @@ export const MARKETS: Market[] = [
     state: 'Florida',
     stateCode: 'FL',
     region: 'Tampa Bay',
-    growthAngle: 'Core Service Ghost market — money trades with heavy mobile and after-hours demand.',
+    growthAngle: 'Core Service Ghost market: money trades with heavy mobile and after-hours demand.',
     hotspots: ['Tampa', 'St. Petersburg', 'Clearwater', 'Brandon', 'Riverview'],
     priorityTradeSlugs: ['roofing', 'hvac', 'plumbing', 'electrical', 'restoration'],
     primaryKeywords: [
       'job capture Tampa contractors',
-      'missed call booking Tampa roofers',
+      'missed call answering Tampa roofers',
       'lead capture website Tampa HVAC',
     ],
     secondaryKeywords: ['Lead capture setup Tampa trades', 'after hours answering Tampa plumbers'],
@@ -45,7 +45,7 @@ export const MARKETS: Market[] = [
     state: 'California',
     stateCode: 'CA',
     region: 'Bay Area',
-    growthAngle: 'Core market — owner-ops who can’t miss high-ticket calls while on the tools.',
+    growthAngle: 'Core market: owner-ops who can’t miss high-ticket calls while on the tools.',
     hotspots: ['San Francisco', 'Oakland', 'San Jose', 'Peninsula', 'East Bay'],
     priorityTradeSlugs: ['electrical', 'plumbing', 'hvac', 'remodeling', 'pest-control'],
     primaryKeywords: [
@@ -53,7 +53,7 @@ export const MARKETS: Market[] = [
       'missed calls Bay Area trades',
       'lead capture website SF HVAC',
     ],
-    secondaryKeywords: ['Lead capture Bay Area contractors', 'after hours booking San Francisco plumbers'],
+    secondaryKeywords: ['Lead capture Bay Area contractors', 'after hours answering San Francisco plumbers'],
   },
 
   // Texas
@@ -64,7 +64,7 @@ export const MARKETS: Market[] = [
     stateCode: 'TX',
     region: 'North Texas',
     growthAngle:
-      'Census-leading suburban growth (Celina, Princeton, Melissa, Anna, Forney, McKinney) — new housing spikes garage door, pest, windows, fencing, and restoration demand.',
+      'Census-leading suburban growth (Celina, Princeton, Melissa, Anna, Forney, McKinney): new housing spikes garage door, pest, windows, fencing, and restoration demand.',
     hotspots: ['Celina', 'McKinney', 'Frisco', 'Princeton', 'Anna', 'Forney', 'Fort Worth', 'Mansfield'],
     priorityTradeSlugs: [
       'garage-doors',
@@ -77,13 +77,13 @@ export const MARKETS: Market[] = [
     ],
     primaryKeywords: [
       'job capture Dallas contractors',
-      'missed call booking McKinney roofers',
+      'missed call answering McKinney roofers',
       'lead capture website Frisco HVAC',
       'after hours garage door Fort Worth',
     ],
     secondaryKeywords: [
       'Lead capture DFW trades',
-      'pest control booking Celina',
+      'pest control answering Celina',
       'windows doors lead capture Plano',
     ],
   },
@@ -103,7 +103,7 @@ export const MARKETS: Market[] = [
       'lead capture website Fulshear roofers',
       'after hours restoration Houston',
     ],
-    secondaryKeywords: ['Lead capture Houston trades', 'generator booking The Woodlands'],
+    secondaryKeywords: ['Lead capture Houston trades', 'generator answering The Woodlands'],
   },
   {
     slug: 'austin-tx',
@@ -120,7 +120,7 @@ export const MARKETS: Market[] = [
       'lead capture website Georgetown HVAC',
       'solar lead capture Austin',
     ],
-    secondaryKeywords: ['Lead capture Austin trades', 'fencing booking Leander'],
+    secondaryKeywords: ['Lead capture Austin trades', 'fencing lead capture Leander'],
   },
   {
     slug: 'san-antonio-tx',
@@ -136,7 +136,7 @@ export const MARKETS: Market[] = [
       'missed calls New Braunfels HVAC',
       'lead capture website San Antonio plumbers',
     ],
-    secondaryKeywords: ['Lead capture San Antonio trades', 'pest control booking Boerne'],
+    secondaryKeywords: ['Lead capture San Antonio trades', 'pest control answering Boerne'],
   },
 
   // North Carolina
@@ -146,16 +146,16 @@ export const MARKETS: Market[] = [
     state: 'North Carolina',
     stateCode: 'NC',
     region: 'Carolinas',
-    growthAngle: 'Largest numeric city population gain nationally (Census 2024–2025) — metro-wide trade demand.',
+    growthAngle: 'Largest numeric city population gain nationally (Census 2024–2025): metro-wide trade demand.',
     hotspots: ['Charlotte', 'Concord', 'Huntersville', 'Mooresville', 'Matthews', 'Gastonia'],
     priorityTradeSlugs: ['hvac', 'roofing', 'plumbing', 'remodeling', 'landscaping', 'garage-doors'],
     primaryKeywords: [
       'job capture for contractors Charlotte',
-      'missed call booking Charlotte HVAC',
+      'missed call answering Charlotte HVAC',
       'lead capture website Charlotte roofers',
       'after hours plumbing Charlotte',
     ],
-    secondaryKeywords: ['Lead capture Charlotte trades', 'garage door booking Huntersville'],
+    secondaryKeywords: ['Lead capture Charlotte trades', 'garage door answering Huntersville'],
   },
   {
     slug: 'raleigh-durham-nc',
@@ -163,16 +163,16 @@ export const MARKETS: Market[] = [
     state: 'North Carolina',
     stateCode: 'NC',
     region: 'Research Triangle',
-    growthAngle: 'Triangle suburbs (Cary, Apex, Holly Springs, Wake Forest) — new housing + remodel spike.',
+    growthAngle: 'Triangle suburbs (Cary, Apex, Holly Springs, Wake Forest): new housing + remodel spike.',
     hotspots: ['Raleigh', 'Durham', 'Cary', 'Apex', 'Holly Springs', 'Wake Forest', 'Fuquay-Varina'],
     priorityTradeSlugs: ['hvac', 'electrical', 'remodeling', 'fencing', 'pest-control', 'flooring'],
     primaryKeywords: [
       'job capture Raleigh contractors',
       'missed calls Cary HVAC',
       'lead capture website Apex plumbers',
-      'pest control booking Wake Forest',
+      'pest control answering Wake Forest',
     ],
-    secondaryKeywords: ['Lead capture Triangle trades', 'remodeling consult booking Durham'],
+    secondaryKeywords: ['Lead capture Triangle trades', 'remodeling consult capture Durham'],
   },
 
   // Tennessee
@@ -182,7 +182,7 @@ export const MARKETS: Market[] = [
     state: 'Tennessee',
     stateCode: 'TN',
     region: 'Middle Tennessee',
-    growthAngle: 'Strong numeric metro growth — Murfreesboro, Franklin, Spring Hill, Mt. Juliet belt.',
+    growthAngle: 'Strong numeric metro growth: Murfreesboro, Franklin, Spring Hill, Mt. Juliet belt.',
     hotspots: ['Nashville', 'Murfreesboro', 'Franklin', 'Spring Hill', 'Mt. Juliet', 'Gallatin', 'Clarksville'],
     priorityTradeSlugs: ['hvac', 'roofing', 'remodeling', 'landscaping', 'windows-doors', 'restoration'],
     primaryKeywords: [
@@ -191,7 +191,7 @@ export const MARKETS: Market[] = [
       'lead capture website Franklin roofers',
       'after hours restoration Nashville',
     ],
-    secondaryKeywords: ['Lead capture Nashville trades', 'landscaping booking Spring Hill'],
+    secondaryKeywords: ['Lead capture Nashville trades', 'landscaping lead capture Spring Hill'],
   },
   {
     slug: 'knoxville-tn',
@@ -207,7 +207,7 @@ export const MARKETS: Market[] = [
       'missed calls Knoxville HVAC',
       'lead capture website Knoxville plumbers',
     ],
-    secondaryKeywords: ['Lead capture Knoxville trades', 'tree service booking Maryville'],
+    secondaryKeywords: ['Lead capture Knoxville trades', 'tree service answering Maryville'],
   },
   {
     slug: 'chattanooga-tn',
@@ -215,7 +215,7 @@ export const MARKETS: Market[] = [
     state: 'Tennessee',
     stateCode: 'TN',
     region: 'Southeast Tennessee',
-    growthAngle: 'Growing residential base — HVAC, roofing, and outdoor trades.',
+    growthAngle: 'Growing residential base: HVAC, roofing, and outdoor trades.',
     hotspots: ['Chattanooga', 'Cleveland', 'East Ridge', 'Hixson'],
     priorityTradeSlugs: ['hvac', 'roofing', 'landscaping', 'concrete-paving', 'fencing'],
     primaryKeywords: [
@@ -233,16 +233,16 @@ export const MARKETS: Market[] = [
     state: 'Alabama',
     stateCode: 'AL',
     region: 'North Alabama',
-    growthAngle: 'State growth engine — Madison / Athens corridor with new construction trade demand.',
+    growthAngle: 'State growth engine: Madison / Athens corridor with new construction trade demand.',
     hotspots: ['Huntsville', 'Madison', 'Athens', 'Decatur', 'Owens Cross Roads'],
     priorityTradeSlugs: ['hvac', 'electrical', 'garage-doors', 'fencing', 'pest-control', 'insulation'],
     primaryKeywords: [
       'job capture Huntsville contractors',
       'missed calls Madison HVAC',
       'lead capture website Huntsville electricians',
-      'garage door booking Madison AL',
+      'garage door answering Madison AL',
     ],
-    secondaryKeywords: ['Lead capture Huntsville trades', 'pest control booking Athens AL'],
+    secondaryKeywords: ['Lead capture Huntsville trades', 'pest control answering Athens AL'],
   },
   {
     slug: 'gulf-shores-foley-al',
@@ -250,16 +250,16 @@ export const MARKETS: Market[] = [
     state: 'Alabama',
     stateCode: 'AL',
     region: 'Baldwin County / Gulf Coast',
-    growthAngle: 'Foley ranked among the nation’s fastest-growing cities (Census % growth) — coastal + new-build demand.',
+    growthAngle: 'Foley ranked among the nation’s fastest-growing cities (Census % growth): coastal + new-build demand.',
     hotspots: ['Foley', 'Gulf Shores', 'Orange Beach', 'Daphne', 'Fairhope', 'Spanish Fort'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'restoration', 'pest-control', 'pool-spa', 'landscaping'],
     primaryKeywords: [
       'job capture Foley AL contractors',
       'missed calls Gulf Shores HVAC',
       'lead capture website Daphne plumbers',
-      'pool service booking Orange Beach',
+      'pool service answering Orange Beach',
     ],
-    secondaryKeywords: ['Lead capture Baldwin County trades', 'restoration booking Fairhope'],
+    secondaryKeywords: ['Lead capture Baldwin County trades', 'restoration answering Fairhope'],
   },
   {
     slug: 'birmingham-al',
@@ -267,7 +267,7 @@ export const MARKETS: Market[] = [
     state: 'Alabama',
     stateCode: 'AL',
     region: 'Central Alabama',
-    growthAngle: 'Suburban ring (Hoover, Trussville, Helena) — solid service-trade density.',
+    growthAngle: 'Suburban ring (Hoover, Trussville, Helena): solid service-trade density.',
     hotspots: ['Birmingham', 'Hoover', 'Trussville', 'Vestavia Hills', 'Helena', 'Alabaster'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'roofing', 'remodeling', 'painting'],
     primaryKeywords: [
@@ -285,16 +285,16 @@ export const MARKETS: Market[] = [
     state: 'Oklahoma',
     stateCode: 'OK',
     region: 'Central Oklahoma',
-    growthAngle: 'OKC metro expansion (Edmond, Norman, Yukon, Mustang) — phone-led residential trades.',
+    growthAngle: 'OKC metro expansion (Edmond, Norman, Yukon, Mustang): phone-led residential trades.',
     hotspots: ['Oklahoma City', 'Edmond', 'Norman', 'Moore', 'Yukon', 'Mustang'],
     priorityTradeSlugs: ['hvac', 'roofing', 'plumbing', 'garage-doors', 'pest-control', 'fencing'],
     primaryKeywords: [
       'job capture Oklahoma City contractors',
       'missed calls Edmond HVAC',
       'lead capture website Norman roofers',
-      'garage door booking OKC',
+      'garage door answering OKC',
     ],
-    secondaryKeywords: ['Lead capture OKC trades', 'pest control booking Yukon'],
+    secondaryKeywords: ['Lead capture OKC trades', 'pest control answering Yukon'],
   },
   {
     slug: 'tulsa-ok',
@@ -302,7 +302,7 @@ export const MARKETS: Market[] = [
     state: 'Oklahoma',
     stateCode: 'OK',
     region: 'Northeast Oklahoma',
-    growthAngle: 'Tulsa metro suburbs (Broken Arrow, Owasso, Bixby) — strong residential service base.',
+    growthAngle: 'Tulsa metro suburbs (Broken Arrow, Owasso, Bixby): strong residential service base.',
     hotspots: ['Tulsa', 'Broken Arrow', 'Owasso', 'Bixby', 'Jenks'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'roofing', 'landscaping', 'concrete-paving'],
     primaryKeywords: [
@@ -310,7 +310,7 @@ export const MARKETS: Market[] = [
       'missed calls Broken Arrow HVAC',
       'lead capture website Tulsa plumbers',
     ],
-    secondaryKeywords: ['Lead capture Tulsa trades', 'landscaping booking Owasso'],
+    secondaryKeywords: ['Lead capture Tulsa trades', 'landscaping lead capture Owasso'],
   },
 
   // Idaho
@@ -321,16 +321,16 @@ export const MARKETS: Market[] = [
     stateCode: 'ID',
     region: 'Treasure Valley',
     growthAngle:
-      'Treasure Valley boom (Meridian, Nampa, Eagle, Kuna — Kuna on national % growth list) — exterior and HVAC heavy.',
+      'Treasure Valley boom (Meridian, Nampa, Eagle, Kuna: Kuna on national % growth list): exterior and HVAC heavy.',
     hotspots: ['Boise', 'Meridian', 'Nampa', 'Eagle', 'Kuna', 'Caldwell', 'Star'],
     priorityTradeSlugs: ['hvac', 'garage-doors', 'fencing', 'landscaping', 'roofing', 'windows-doors'],
     primaryKeywords: [
       'job capture Boise contractors',
       'missed calls Meridian HVAC',
       'lead capture website Kuna roofers',
-      'fencing booking Eagle ID',
+      'fencing lead capture Eagle ID',
     ],
-    secondaryKeywords: ['Lead capture Boise trades', 'garage door booking Nampa'],
+    secondaryKeywords: ['Lead capture Boise trades', 'garage door answering Nampa'],
   },
   {
     slug: 'coeur-d-alene-id',
@@ -338,7 +338,7 @@ export const MARKETS: Market[] = [
     state: 'Idaho',
     stateCode: 'ID',
     region: 'North Idaho',
-    growthAngle: 'North Idaho growth corridor (Post Falls, Hayden) — residential service and outdoor trades.',
+    growthAngle: 'North Idaho growth corridor (Post Falls, Hayden): residential service and outdoor trades.',
     hotspots: ['Coeur d’Alene', 'Post Falls', 'Hayden'],
     priorityTradeSlugs: ['hvac', 'tree-service', 'landscaping', 'roofing', 'remodeling'],
     primaryKeywords: [
@@ -354,7 +354,7 @@ export const MARKETS: Market[] = [
     state: 'Idaho',
     stateCode: 'ID',
     region: 'Eastern Idaho',
-    growthAngle: 'Fast-growing eastern Idaho metro — HVAC, plumbing, and exterior demand.',
+    growthAngle: 'Fast-growing eastern Idaho metro: HVAC, plumbing, and exterior demand.',
     hotspots: ['Idaho Falls', 'Ammon', 'Rexburg'],
     priorityTradeSlugs: ['hvac', 'plumbing', 'roofing', 'pest-control', 'fencing'],
     primaryKeywords: [
@@ -389,15 +389,15 @@ export function marketFaqs(market: Market): { question: string; answer: string }
   return [
     {
       question: `Does Service Ghost serve contractors in ${market.name}?`,
-      answer: `Yes. Job Capture installs a mobile lead-capture website you own and covers missed and after-hours calls — the same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free Job Leak Scorecard.`,
+      answer: `Yes. The Ghost System installs a mobile lead-capture website you own and covers missed and after-hours calls. The same leak pattern across ${market.region}${hotspot ? ` (including ${hotspot})` : ''}. Start with a free Job Leak Scorecard.`,
     },
     {
-      question: `What trades in ${market.region} fit Job Capture?`,
-      answer: `Any owner-op trade where after-hours calls and mobile booking decide who gets the job — roofing, HVAC, plumbing, electrical, plus adjacent niches like garage doors, pest, restoration, and more. Browse the full trade list on the Job Capture trades hub.`,
+      question: `What trades in ${market.region} fit Service Ghost?`,
+      answer: `Any owner-op trade where after-hours calls and mobile capture decide who gets the job: roofing, HVAC, plumbing, electrical, plus adjacent niches like garage doors, pest, restoration, and more. Browse the full trade list on the trades hub.`,
     },
     {
       question: `How do I start in ${market.name}?`,
-      answer: `Get a free Job Leak Scorecard (human-reviewed, back within a day), then book a Launch Call. Job Capture Launch is $4,997 and goes live in 72 business hours of intake and access — or we work free until it is.`,
+      answer: `Get a free Job Leak Scorecard (back in 24 to 48 hours), then talk to Jason for 15 minutes, free and no obligation. The Ghost System is $4,997 and goes live in 72 business hours of intake and access, or we work free until it is.`,
     },
   ]
 }

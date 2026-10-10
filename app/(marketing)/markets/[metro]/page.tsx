@@ -1,8 +1,5 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
-import { FaqSection } from '@/components/marketing/faq-section'
+import { MarketPageContent } from '@/components/daylight/content/market-page'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -10,7 +7,6 @@ import {
   faqPageSchema,
   FLAGSHIP_OFFERS,
   graphSchema,
-  organizationSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
 import { getMarket, MARKETS, marketFaqs, type Market } from '@/lib/seo/pseo/markets'
@@ -29,9 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const market = getMarket(slug)
   if (!market) return {}
   return pageMetadata({
-    title: `Job Capture in ${market.name}, ${market.stateCode}`,
-    description: `Missed-call and mobile job capture for home-service contractors in ${market.region}. Live website setup + after-hours coverage — free Job Leak Scorecard.`,
+    title: `Missed-call coverage in ${market.name}, ${market.stateCode}`,
+    description: `Missed-call and after-hours coverage for home-service contractors in ${market.region}. Start with a free Job Leak Scorecard.`,
     path: `/markets/${market.slug}`,
+    noIndex: true,
+    noIndexFollow: true,
   })
 }
 
@@ -52,15 +50,14 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
   const areaServed = [market.name, ...market.hotspots.slice(0, 4)]
 
   const jsonLd = graphSchema(
-    organizationSchema(),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Markets', path: '/markets' },
       { name: `${market.name}, ${market.stateCode}`, path },
     ]),
     serviceSchema({
-      name: `Job Capture — ${market.name}`,
-      description: `DFY job capture for money trades in ${market.region}: lead-capture site plus missed-call and after-hours booking.`,
+      name: `Ghost System: ${market.name}`,
+      description: `Done-for-you job capture for money trades in ${market.region}: a website you own plus missed and after-hours calls answered, written up, and sent to you.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed,
@@ -69,99 +66,9 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
   )
 
   return (
-    <div className="sg-rail sg-rail-wide">
+    <>
       <JsonLd data={jsonLd} />
-      <NavSite />
-
-      <section
-        className="sg-pad"
-        style={{ paddingTop: 68, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}
-      >
-        <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          {market.region} · {market.stateCode}
-        </div>
-        <h1
-          style={{
-            fontSize: 'clamp(36px, 5vw, 54px)',
-            lineHeight: 1.03,
-            letterSpacing: '-0.02em',
-            margin: '0 0 20px',
-            maxWidth: '18ch',
-          }}
-        >
-          How do {market.name} contractors stop missed after-hours jobs?
-        </h1>
-        <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: '0 0 28px' }}>
-          In {market.region}, Job Capture installs a mobile lead-capture website you own and covers missed
-          and after-hours calls so booked jobs don’t die in voicemail. {market.growthAngle} Start with a free Job Leak
-          Scorecard.
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '16px 24px' }}>
-            Get Job Leak Scorecard
-          </Link>
-          <Link href="/book" className="sg-btn sg-btn-ghost" style={{ padding: '16px 24px' }}>
-            Book a Launch Call
-          </Link>
-        </div>
-      </section>
-
-      <section className="sg-split-2" style={{ borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderRight: '1.5px solid var(--sg-rule)' }}>
-          <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Focus cities & corridors</h2>
-          <p style={{ fontSize: 15.5, lineHeight: 1.65, color: 'var(--sg-muted)', margin: '0 0 16px' }}>
-            Not fake customer lists — growth pockets we prioritize for outbound and content:
-          </p>
-          <div style={{ fontSize: 16, lineHeight: 1.9 }}>
-            {market.hotspots.map((h) => (
-              <div key={h} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
-                {h}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, background: 'var(--sg-raised)' }}>
-          <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Search intent here</h2>
-          <div style={{ fontSize: 15, lineHeight: 1.85 }}>
-            {[...market.primaryKeywords, ...market.secondaryKeywords.slice(0, 2)].map((kw) => (
-              <div key={kw} style={{ borderTop: '1px solid var(--sg-rule)', paddingTop: 8 }}>
-                {kw}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sg-pad" style={{ paddingTop: 48, paddingBottom: 48, borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <h2 style={{ fontSize: 26, lineHeight: 1.12, margin: '0 0 16px' }}>Priority trades in {market.name}</h2>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 18px', marginBottom: 24 }}>
-          {trades.map((t) => (
-            <Link key={t.slug} href={`/for/${t.slug}`} style={{ color: 'var(--sg-ink)', fontSize: 15 }}>
-              {t.name}
-            </Link>
-          ))}
-        </div>
-        <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Job Capture Launch is <strong style={{ color: 'var(--sg-ink)', fontWeight: 600 }}>$4,997</strong> — live in
-          72 business hours. You own your account and data; we install capture and phone coverage.
-        </p>
-        <p style={{ fontSize: 15, margin: '20px 0 0' }}>
-          <Link href="/for" style={{ color: 'var(--sg-ink)' }}>
-            All trades →
-          </Link>
-          {' · '}
-          <Link href="/markets" style={{ color: 'var(--sg-ink)' }}>
-            All markets →
-          </Link>
-          {' · '}
-          <Link href="/job-capture" style={{ color: 'var(--sg-ink)' }}>
-            Job Capture →
-          </Link>
-        </p>
-      </section>
-
-      <FaqSection heading={`${market.name} questions`} items={faqs} />
-      <FooterSite tagline={`${market.name}, ${market.stateCode} · score the leak first.`} />
-    </div>
+      <MarketPageContent market={market} trades={trades} faqs={faqs} />
+    </>
   )
 }

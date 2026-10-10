@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -13,7 +11,6 @@ export const metadata = pageMetadata({
 export default function TermsPage() {
   return (
     <div className="sg-rail sg-rail-wide">
-      <NavSite />
       <section className="sg-pad" style={{ paddingTop: 68, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div
           style={{
@@ -25,7 +22,7 @@ export default function TermsPage() {
             marginBottom: 14,
           }}
         >
-          Last updated 31 July 2026
+          Last updated 9 October 2026 · offer names updated; legal effect flagged for Jason/counsel
         </div>
         <h1
           style={{
@@ -46,15 +43,15 @@ export default function TermsPage() {
           [
             [
               '01 · What we agree to do',
-              'The scope named in your engagement — Launch, Website, or Ghost Agent — as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
+              'The scope named in your engagement — Ghost System or Ghost Care — as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
             ],
             [
               '02 · Payment',
-              'Job Capture Launch $4,997 — half up front, half on delivery. Website Launch $1,997 — up front. Ghost Agent $997 setup, then $497 monthly. Invoices are due on receipt. Work pauses if an invoice goes 14 days past due.',
+              'Ghost System $4,997. Ghost Care $497 monthly or $4,970/year upfront, no setup fee. Optional Ghost Care Priority add-on $97/mo. The Job Leak Scorecard and the 15-minute call are free. Month one of Ghost Care is included in the Ghost System price. Invoices are due on receipt. Work pauses if an invoice goes 14 days past due.',
             ],
             [
               '03 · Ending it',
-              'Ghost Agent: cancel any time, effective at the end of the month you’ve paid for. Launch and Website: if you cancel after work has begun, you pay for what’s been delivered and keep it.',
+              'Ghost Care: cancel any time, effective at the end of the month you’ve paid for (annual prepaid runs through the year paid). Ghost System: if you cancel after work has begun, you pay for what’s been delivered and keep it.',
             ],
             [
               '04 · What you own',
@@ -103,7 +100,6 @@ export default function TermsPage() {
           .
         </p>
       </section>
-      <FooterSite tagline="Across the US · hello@serviceghost.ai" />
     </div>
   )
 }

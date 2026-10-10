@@ -147,7 +147,7 @@ export async function renderOutwardOgCard() {
                 maxWidth: 840,
               }}
             >
-              A free assessment of your online presence, back within a day.
+              A free assessment of your online presence, back in 24 to 48 hours.
             </div>
           </div>
 

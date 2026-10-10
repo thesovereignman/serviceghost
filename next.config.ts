@@ -4,12 +4,27 @@ import { dirname } from 'node:path'
 
 const projectRoot = dirname(fileURLToPath(import.meta.url))
 
+const noindexHeaders = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
   outputFileTracingIncludes: {
     '/scorecard/[prospectId]/v3': ['./content/scorecard-v3/proceed-access.html'],
+  },
+  async headers() {
+    return [
+      { source: '/team', headers: noindexHeaders },
+      { source: '/team/:path*', headers: noindexHeaders },
+      { source: '/dashboard', headers: noindexHeaders },
+      { source: '/dashboard/:path*', headers: noindexHeaders },
+      { source: '/login', headers: noindexHeaders },
+      { source: '/ops', headers: noindexHeaders },
+      { source: '/ops/:path*', headers: noindexHeaders },
+      { source: '/book/confirmed', headers: noindexHeaders },
+      { source: '/assessment/start', headers: noindexHeaders },
+    ]
   },
 }
 

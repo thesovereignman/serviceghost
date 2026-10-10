@@ -1,4 +1,13 @@
+import { withEmailTracking, type EmailCampaign } from '@/lib/analytics/email-links'
 import { env } from '@/lib/env'
+
+function appOrigin(appUrl = env.NEXT_PUBLIC_APP_URL): string {
+  return appUrl.replace(/\/$/, '')
+}
+
+function trackedBookUrl(campaign: EmailCampaign, leadId?: string | null, appUrl?: string): string {
+  return withEmailTracking(`${appOrigin(appUrl)}/book`, campaign, leadId)
+}
 
 function escapeHtml(s: string): string {
   return s
@@ -14,8 +23,9 @@ function escapeHtml(s: string): string {
 export function generateScorecardConfirmationEmail(params: {
   name: string
   website: string
+  leadId?: string | null
 }): { subject: string; html: string } {
-  const launchCallUrl = env.NEXT_PUBLIC_LAUNCH_CALL_URL || env.NEXT_PUBLIC_APP_URL + '/book'
+  const launchCallUrl = trackedBookUrl('confirmation', params.leadId)
   
   return {
     subject: `Your Job Leak Scorecard is being prepared — ${params.website}`,
@@ -51,11 +61,11 @@ export function generateScorecardConfirmationEmail(params: {
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
                 We're analyzing your site right now to see where leads are slipping through the cracks. 
-                You'll get your personalized scorecard in the next 24-48 hours.
+                You'll get your personalized scorecard in the next 24 to 48 hours.
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">
-                In the meantime, want to fast-track this? Book a <strong>Launch Call</strong> and we'll walk 
+                In the meantime, want to fast-track this? <strong>Fix My Leaks</strong> (15 minutes, no obligation) and we'll walk 
                 through your biggest lead-capture opportunities together.
               </p>
               
@@ -65,7 +75,7 @@ export function generateScorecardConfirmationEmail(params: {
                   <td align="center" style="padding:8px 0 24px">
                     <a href="${launchCallUrl}" 
                        style="display:inline-block;padding:16px 32px;background:#111;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600;letter-spacing:-0.01em">
-                      Book Your Launch Call →
+                      Fix My Leaks →
                     </a>
                   </td>
                 </tr>
@@ -81,7 +91,7 @@ export function generateScorecardConfirmationEmail(params: {
           <tr>
             <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
               <p style="margin:0;font-size:13px;color:#888;text-align:center">
-                Service Ghost · Job Capture for Home Service Companies
+                Service Ghost · Ghost System for Home Service Companies
               </p>
             </td>
           </tr>
@@ -96,18 +106,24 @@ export function generateScorecardConfirmationEmail(params: {
 
 /**
  * Generate the scorecard ready email HTML for prospects (Path A).
- * Includes personalized greeting, private scorecard link, and Launch Call CTA.
+ * Includes personalized greeting, private scorecard link, and the free 15-minute call CTA.
  */
 export function generateScorecardReadyEmail(params: {
   name: string
   prospectId: string
   appUrl: string
+  leadId?: string | null
 }): { subject: string; html: string } {
-  const scorecardUrl = `${params.appUrl}/scorecard/${params.prospectId}`
-  const launchCallUrl = env.NEXT_PUBLIC_LAUNCH_CALL_URL || params.appUrl + '/book'
+  const lid = params.leadId ?? params.prospectId
+  const scorecardUrl = withEmailTracking(
+    `${appOrigin(params.appUrl)}/scorecard/${params.prospectId}`,
+    'pathA',
+    lid
+  )
+  const launchCallUrl = trackedBookUrl('pathA', lid, params.appUrl)
   
   return {
-    subject: `Your Job Leak Scorecard is ready — ${params.name}`,
+    subject: `Your Job Leak Scorecard is ready: ${params.name}`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -152,12 +168,12 @@ export function generateScorecardReadyEmail(params: {
               </table>
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
-                This scorecard shows exactly where you're losing jobs right now — and what to fix first. 
+                This scorecard shows exactly where you're losing jobs right now, and what to fix first. 
                 It's private, not indexed by search engines.
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">
-                Want to walk through it together? Book a <strong>Launch Call</strong> and we'll go over 
+                Want to walk through it together? <strong>Fix My Leaks</strong> (15 minutes, no obligation) and we'll go over 
                 your biggest opportunities.
               </p>
               
@@ -167,7 +183,7 @@ export function generateScorecardReadyEmail(params: {
                   <td align="center" style="padding:8px 0 24px">
                     <a href="${launchCallUrl}" 
                        style="display:inline-block;padding:14px 28px;background:#fff;color:#111;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;border:1.5px solid #e0e0e0">
-                      Book Your Launch Call
+                      Fix My Leaks
                     </a>
                   </td>
                 </tr>
@@ -183,7 +199,7 @@ export function generateScorecardReadyEmail(params: {
           <tr>
             <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
               <p style="margin:0;font-size:13px;color:#888;text-align:center">
-                Service Ghost · Job Capture for Home Service Companies
+                Service Ghost · Ghost System for Home Service Companies
               </p>
             </td>
           </tr>
@@ -218,7 +234,7 @@ export function generateLeadNotificationEmail(lead: {
         : lead.source === 'redesign'
           ? 'Redesign landing page ($199 offer)'
           : lead.source === 'contact'
-            ? 'Contact / Launch Call form'
+            ? 'Contact / Fix My Leaks form'
             : lead.source === 'roof-estimate'
               ? 'Roof estimate calculator (homeowner demo)'
               : lead.source === 'roof-estimate-contractor'
@@ -268,7 +284,10 @@ export function generateScorecardTeaserEmail(params: {
   findings: string[]
   teaserUrl: string
   bookUrl: string
+  leadId?: string | null
 }): { subject: string; html: string } {
+  const teaserUrl = withEmailTracking(params.teaserUrl, 'teaser', params.leadId)
+  const bookUrl = withEmailTracking(params.bookUrl, 'teaser', params.leadId)
   const findings = params.findings
     .slice(0, 3)
     .map((f, i) => `<li style="margin:0 0 8px">${i + 1}. ${escapeHtml(f)}</li>`)
@@ -308,7 +327,7 @@ export function generateScorecardTeaserEmail(params: {
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center" style="padding:8px 0 16px">
-                    <a href="${params.teaserUrl}"
+                    <a href="${teaserUrl}"
                        style="display:inline-block;padding:16px 32px;background:#111;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600">
                       See the teaser
                     </a>
@@ -316,7 +335,7 @@ export function generateScorecardTeaserEmail(params: {
                 </tr>
                 <tr>
                   <td align="center" style="padding:8px 0 24px">
-                    <a href="${params.bookUrl}"
+                    <a href="${bookUrl}"
                        style="display:inline-block;padding:14px 28px;background:#fff;color:#111;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;border:1.5px solid #e0e0e0">
                       Book 15 min
                     </a>
@@ -332,7 +351,7 @@ export function generateScorecardTeaserEmail(params: {
           <tr>
             <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
               <p style="margin:0;font-size:13px;color:#888;text-align:center">
-                Service Ghost · Job Capture for Home Service Companies
+                Service Ghost · Ghost System for Home Service Companies
               </p>
             </td>
           </tr>

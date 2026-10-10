@@ -9,6 +9,7 @@ import {
   jsonb,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
+import type { FirstTouchAttribution } from '@/lib/analytics/first-touch'
 
 export const scraperJobs = pgTable('scraper_jobs', {
   id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
@@ -176,6 +177,8 @@ export const leads = pgTable('leads', {
   source: text('source').notNull().default('redesign'),
   // new → contacted → won | lost
   status: text('status').notNull().default('new'),
+  // First-touch UTMs / click ids. Staged migration 0004 — do not apply until Jason says yes.
+  attribution: jsonb('attribution').$type<FirstTouchAttribution>(),
 })
 
 // Scorecard 3.0 autoflow reports (one per assessment lead). Staged migration

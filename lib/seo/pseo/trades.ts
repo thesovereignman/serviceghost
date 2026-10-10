@@ -22,6 +22,10 @@ export type Trade = {
   secondaryKeywords: string[]
   /** AEO question → short answer seeds */
   faqs: { question: string; answer: string }[]
+  /** Absolute SEO title (core four from the page-keyword map). */
+  seoTitle?: string
+  metaDescription?: string
+  h1?: string
 }
 
 export const TRADES: Trade[] = [
@@ -35,11 +39,15 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Storm and leak calls that hit while crews are on a roof',
       'After-hours emergency texts that go to voicemail',
-      'Mobile sites that can’t book an inspection from the driveway',
+      'Mobile sites that can’t request an inspection from the driveway',
     ],
     urgency: 'Weather and insurance windows don’t wait for office hours.',
+    seoTitle: 'Roofing Answering Service + Website | Service Ghost',
+    metaDescription:
+      'Catch storm and leak calls while you’re on a roof. Phone agent, a website you own, and Google profile cleanup, live in 72 business hours.',
+    h1: 'Roofers: stop losing storm calls to the next number.',
     primaryKeywords: [
-      'missed call booking for roofers',
+      'missed call answering for roofers',
       'after hours answering for roofing company',
       'lead capture website for roofing contractors',
       'job capture for roofing companies',
@@ -47,19 +55,19 @@ export const TRADES: Trade[] = [
     secondaryKeywords: [
       'Lead capture for roofers',
       'roofing company missed calls',
-      'mobile booking site roofing',
+      'mobile lead capture site roofing',
       'storm lead follow up roofing',
     ],
     faqs: [
       {
-        question: 'Do roofers need Job Capture or just an answering service?',
+        question: 'Do roofers need Ghost System or just an answering service?',
         answer:
-          'An answering service takes a message. Job Capture installs a mobile lead-capture website you own plus missed-call and after-hours paths that book into the calendar — so storm and leak jobs don’t die in voicemail.',
+          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that write the job up and send it to you — so storm and leak jobs don’t die in voicemail.',
       },
       {
         question: 'How fast can a roofing capture site go live?',
         answer:
-          'Job Capture Launch goes live in 72 business hours of intake and access, or we work free until it is.',
+          'Ghost System goes live in 72 business hours of intake and access, or we work free until it is.',
       },
     ],
   },
@@ -72,9 +80,13 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'No-cool / no-heat calls after 5pm',
       'Estimate follow-ups that never get a second touch',
-      'Mobile forms that drop before a service slot books',
+      'Mobile forms that drop before a service request is sent',
     ],
     urgency: 'Comfort emergencies peak nights and weekends — when owners are still on service calls.',
+    seoTitle: 'HVAC Answering Service + Website | Service Ghost',
+    metaDescription:
+      'No-heat and no-AC calls answered 24/7, a website you own, and a Google profile that works. Live in 72 business hours or we work free.',
+    h1: 'HVAC companies: missed and after-hours calls get answered.',
     primaryKeywords: [
       'after hours answering service for HVAC contractors',
       'missed call text back HVAC',
@@ -83,8 +95,8 @@ export const TRADES: Trade[] = [
     ],
     secondaryKeywords: [
       'Lead capture for HVAC',
-      'HVAC booking website mobile',
-      'after hours HVAC dispatch booking',
+      'HVAC lead capture website mobile',
+      'after hours HVAC dispatch answering',
     ],
     faqs: [
       {
@@ -106,22 +118,26 @@ export const TRADES: Trade[] = [
       'Sites that don’t work on a homeowner’s phone at 9pm',
     ],
     urgency: 'Water damage clocks start the moment the call is missed.',
+    seoTitle: 'Plumbing Answering Service + Website | Service Ghost',
+    metaDescription:
+      'Answer emergency and after-hours plumbing calls, write them up, and send them to you. Website and Google profile included. Live in 72 hours.',
+    h1: 'Plumbers: burst-pipe calls answered, written up, and sent to you.',
     primaryKeywords: [
       'lead capture website for plumbing company',
       'missed calls plumbing business',
-      'after hours plumbing booking',
+      'after hours plumbing answering',
       'job capture for plumbers',
     ],
     secondaryKeywords: [
       'Lead capture for plumbers',
-      'mobile plumbing booking site',
+      'mobile plumbing lead capture site',
       'emergency plumbing lead capture',
     ],
     faqs: [
       {
-        question: 'Can Job Capture handle emergency plumbing calls?',
+        question: 'Can Ghost System handle emergency plumbing calls?',
         answer:
-          'Yes — missed and after-hours paths route toward booking, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
+          'Yes — missed and after-hours calls get answered, written up, and sent to you, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
       },
     ],
   },
@@ -137,22 +153,26 @@ export const TRADES: Trade[] = [
       'Desktop-only contractor sites on mobile search',
     ],
     urgency: 'Safety and power-loss jobs don’t schedule themselves from voicemail.',
+    seoTitle: 'Electrician Answering Service + Website | Service Ghost',
+    metaDescription:
+      'A phone agent for missed and after-hours calls, a website you own, and a Google profile that works. Live in 72 business hours or we work free.',
+    h1: 'Electricians: every call answered, even with your hands in a panel.',
     primaryKeywords: [
-      'missed call booking for electricians',
+      'missed call answering for electricians',
       'lead capture website electrical contractor',
       'after hours electrician answering',
       'job capture for electrical companies',
     ],
     secondaryKeywords: [
       'Lead capture for electricians',
-      'EV charger booking website',
+      'EV charger estimate website',
       'generator install lead capture',
     ],
     faqs: [
       {
         question: 'Does this replace our office admin?',
         answer:
-          'No. It covers the leak when nobody can pick up — missed calls, after-hours, and a site that books — so admin time goes to real jobs, not recovering dead leads.',
+          'No. It covers the leak when nobody can pick up: missed calls, after-hours, and a site that captures the request — so admin time goes to real jobs, not recovering dead leads.',
       },
     ],
   },
@@ -177,15 +197,15 @@ export const TRADES: Trade[] = [
       'job capture for restoration companies',
     ],
     secondaryKeywords: [
-      'storm restoration booking system',
+      'storm restoration answering system',
       'fire restoration missed calls',
       'Lead capture for restoration',
     ],
     faqs: [
       {
-        question: 'Is Job Capture built for 24/7 restoration?',
+        question: 'Is Ghost System built for 24/7 restoration?',
         answer:
-          'Job Capture covers missed and after-hours paths into booking plus a live capture website you own — the stack restoration owners need when every hour of silence costs the job.',
+          'Ghost System covers missed and after-hours paths that answer, write up, and send the job to you, plus a live capture website you own. The stack restoration owners need when every hour of silence costs the job.',
       },
     ],
   },
@@ -198,24 +218,24 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Spring and opener emergencies after work',
       'Same-day service requests that hit voicemail',
-      'Thin brochure sites with no mobile book path',
+      'Thin brochure sites with no mobile request path',
     ],
     urgency: 'Stuck doors and broken springs are evening-peak jobs.',
     primaryKeywords: [
       'missed calls garage door company',
-      'after hours garage door booking',
+      'after hours garage door answering',
       'lead capture website garage door',
       'Lead capture for garage door company',
     ],
     secondaryKeywords: [
-      'garage door same day booking site',
+      'garage door same day lead capture site',
       'job capture garage door contractors',
     ],
     faqs: [
       {
         question: 'Will this work for a one-truck garage door shop?',
         answer:
-          'Yes. Job Capture is built for owner-ops — live capture connected to your customer account in 72 business hours, plus phone coverage so you stay on installs while jobs still book.',
+          'Yes. Ghost System is built for owner-ops — live capture connected to your customer account in 72 business hours, plus phone coverage so you stay on installs while jobs still get written up and sent to you.',
       },
     ],
   },
@@ -234,18 +254,18 @@ export const TRADES: Trade[] = [
     primaryKeywords: [
       'missed calls pest control business',
       'lead capture website pest control',
-      'after hours pest control booking',
+      'after hours pest control answering',
       'job capture for pest control',
     ],
     secondaryKeywords: [
       'Lead capture for pest control',
-      'pest control mobile booking site',
+      'pest control mobile lead capture site',
     ],
     faqs: [
       {
         question: 'Is this only for termite companies?',
         answer:
-          'No. General pest, termite, and wildlife exclusion shops that live on the phone get the same Job Capture install — site + missed-call path connected to your customer account.',
+          'No. General pest, termite, and wildlife exclusion shops that live on the phone get the same Ghost System install — site + missed-call path connected to your customer account.',
       },
     ],
   },
@@ -258,24 +278,24 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'In-home estimate requests after showroom hours',
       'Storm-window and replacement leads that go cold',
-      'Desktop catalogs that don’t book on mobile',
+      'Desktop catalogs that don’t capture a request on mobile',
     ],
     urgency: 'High-ticket estimate demand spikes evenings and weekends in growth suburbs.',
     primaryKeywords: [
-      'mobile booking site for windows and doors company',
+      'mobile lead capture site for windows and doors company',
       'lead capture website window replacement',
       'missed calls door and window contractors',
       'job capture windows and doors',
     ],
     secondaryKeywords: [
       'Lead capture for window companies',
-      'after hours window estimate booking',
+      'after hours window estimate answering',
     ],
     faqs: [
       {
         question: 'Do you build us a full marketing site or a capture site?',
         answer:
-          'Job Capture is a lead-capture setup for your business — mobile-first forms to CRM and calendar — not a 90-day rebrand. Website Launch is the site-only path if phones are already covered.',
+          'Ghost System is a lead-capture setup for your business — mobile-first forms to CRM — not a 90-day rebrand. If phones are already covered, you can still buy Ghost Care on its own.',
       },
     ],
   },
@@ -295,14 +315,14 @@ export const TRADES: Trade[] = [
       'lead capture website siding contractor',
       'missed calls siding company',
       'job capture for siding contractors',
-      'after hours siding estimate booking',
+      'after hours siding estimate answering',
     ],
     secondaryKeywords: ['Lead capture for siding companies', 'storm siding lead follow up'],
     faqs: [
       {
         question: 'Can this help with storm-season volume?',
         answer:
-          'Yes. Capture + missed-call / after-hours booking paths keep storm leads from dying while crews are on roofs and walls.',
+          'Yes. Capture + missed-call / after-hours answering paths keep storm leads from dying while crews are on roofs and walls.',
       },
     ],
   },
@@ -314,22 +334,22 @@ export const TRADES: Trade[] = [
     headlineNoun: 'insulation and energy contractors',
     leakExamples: [
       'Attic and spray-foam quote requests after hours',
-      'Energy-rebate leads that need fast booking',
+      'Energy-rebate leads that need a fast write-up',
       'Sites that don’t convert on a homeowner’s phone',
     ],
-    urgency: 'New-build and retrofit demand in boom metros rewards whoever books first.',
+    urgency: 'New-build and retrofit demand in boom metros rewards whoever answers first.',
     primaryKeywords: [
       'lead capture website insulation company',
       'missed calls spray foam contractor',
       'job capture for insulation contractors',
-      'mobile booking insulation estimate',
+      'mobile insulation estimate capture',
     ],
-    secondaryKeywords: ['Lead capture for insulation', 'attic insulation after hours booking'],
+    secondaryKeywords: ['Lead capture for insulation', 'attic insulation after hours answering'],
     faqs: [
       {
         question: 'Is this for spray foam only?',
         answer:
-          'No. Spray foam, attic, and weatherization shops with phone-led demand all fit Job Capture — live lead capture plus phone coverage.',
+          'No. Spray foam, attic, and weatherization shops with phone-led demand all fit Ghost System — live lead capture plus phone coverage.',
       },
     ],
   },
@@ -353,13 +373,13 @@ export const TRADES: Trade[] = [
     ],
     secondaryKeywords: [
       'Lead capture for solar companies',
-      'solar consultation booking mobile',
+      'solar consultation lead capture mobile',
     ],
     faqs: [
       {
         question: 'Do you run our solar ads?',
         answer:
-          'No. We don’t touch ad budgets. Job Capture fixes the leak on the site and phones so the leads you already pay for actually book.',
+          'No. We do not touch ad budgets. Ghost System fixes the leak on the site and phones so the leads you already pay for get written up and sent to you.',
       },
     ],
   },
@@ -372,16 +392,16 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Outage-driven generator inquiries after storms',
       'Transfer-switch quotes that never get a callback',
-      'Mobile sites that can’t book a site survey',
+      'Mobile sites that can’t request a site survey',
     ],
     urgency: 'Outage spikes are pure after-hours demand.',
     primaryKeywords: [
       'missed calls generator company',
       'lead capture website generator install',
-      'after hours generator booking',
+      'after hours generator answering',
       'job capture for generator contractors',
     ],
-    secondaryKeywords: ['Lead capture for generator dealers', 'backup power estimate booking'],
+    secondaryKeywords: ['Lead capture for generator dealers', 'backup power estimate capture'],
     faqs: [
       {
         question: 'Does this cover standby and portable generator shops?',
@@ -399,21 +419,21 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Storm tree emergencies after hours',
       'Removal quotes that go unanswered while crews are aloft',
-      'Sites that don’t book from a phone in the driveway',
+      'Sites that don’t capture a request from a phone in the driveway',
     ],
     urgency: 'Storms create same-day demand — voicemail loses to whoever answers.',
     primaryKeywords: [
       'missed calls tree service',
-      'after hours tree removal booking',
+      'after hours tree removal answering',
       'lead capture website tree service',
       'job capture for tree companies',
     ],
-    secondaryKeywords: ['Lead capture for tree service', 'storm tree emergency booking'],
+    secondaryKeywords: ['Lead capture for tree service', 'storm tree emergency answering'],
     faqs: [
       {
         question: 'Can this help with storm call surges?',
         answer:
-          'Yes. Missed-call and after-hours paths plus a live capture site keep storm jobs booking while crews are in the field.',
+          'Yes. Missed-call and after-hours paths plus a live capture site keep storm calls answered and handed off to the assigned lead manager while crews are in the field.',
       },
     ],
   },
@@ -426,21 +446,21 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Service and remodel inquiries evenings and weekends',
       'Equipment failure calls that hit voicemail',
-      'Brochure sites with no mobile book path',
+      'Brochure sites with no mobile request path',
     ],
     urgency: 'Seasonal peaks and equipment failures don’t respect office hours.',
     primaryKeywords: [
       'missed calls pool service company',
       'lead capture website pool contractor',
       'job capture for pool and spa',
-      'after hours pool booking',
+      'after hours pool answering',
     ],
-    secondaryKeywords: ['Lead capture for pool companies', 'pool remodel estimate booking'],
+    secondaryKeywords: ['Lead capture for pool companies', 'pool remodel estimate capture'],
     faqs: [
       {
         question: 'Service routes or remodel — who is this for?',
         answer:
-          'Both. If the leak is phones and a weak mobile capture site, Job Capture sets up your website and phone coverage in 72 business hours.',
+          'Both. If the leak is phones and a weak mobile capture site, Ghost System sets up your website and phone coverage in 72 business hours.',
       },
     ],
   },
@@ -460,14 +480,14 @@ export const TRADES: Trade[] = [
       'missed calls waterproofing company',
       'lead capture website foundation repair',
       'job capture foundation contractors',
-      'after hours basement waterproofing booking',
+      'after hours basement waterproofing answering',
     ],
-    secondaryKeywords: ['Lead capture for foundation repair', 'crawlspace waterproofing booking'],
+    secondaryKeywords: ['Lead capture for foundation repair', 'crawlspace waterproofing lead capture'],
     faqs: [
       {
         question: 'Is this only for emergency waterproofing?',
         answer:
-          'Emergency and planned foundation/waterproofing work both fit — Job Capture covers the capture site and missed-call path so quotes don’t die overnight.',
+          'Emergency and planned foundation/waterproofing work both fit — Ghost System covers the capture site and missed-call path so quotes don’t die overnight.',
       },
     ],
   },
@@ -482,21 +502,21 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Kitchen and bath consult requests after showroom hours',
       'Design-lead follow-ups that stall for days',
-      'Portfolio sites that don’t book a consult on mobile',
+      'Portfolio sites that don’t capture a consult on mobile',
     ],
     urgency: 'High-ticket consults go to whoever responds first.',
     primaryKeywords: [
       'lead capture website remodeling contractor',
       'missed calls general contractor remodel',
       'job capture for remodeling companies',
-      'mobile booking remodel consultation',
+      'mobile remodel consultation capture',
     ],
     secondaryKeywords: ['Lead capture for remodelers', 'kitchen remodel lead capture'],
     faqs: [
       {
         question: 'We’re not an emergency trade — do we still need this?',
         answer:
-          'If consults and estimates come by phone and your site doesn’t book on mobile, yes. Job Capture is for the leak — not only for burst pipes.',
+          'If consults and estimates come by phone and your site doesn’t capture a request on mobile, yes. Ghost System is for the leak — not only for burst pipes.',
       },
     ],
   },
@@ -511,12 +531,12 @@ export const TRADES: Trade[] = [
       'Quote follow-ups that never get a text-back',
       'Gallery sites with no mobile capture',
     ],
-    urgency: 'Seasonal painting demand rewards fast booking, not pretty portfolios alone.',
+    urgency: 'Seasonal painting demand rewards a fast write-up, not pretty portfolios alone.',
     primaryKeywords: [
       'lead capture website painting contractor',
       'missed calls painting company',
       'job capture for painters',
-      'mobile painting estimate booking',
+      'mobile painting estimate capture',
     ],
     secondaryKeywords: ['Lead capture for painters', 'after hours painting quotes'],
     faqs: [
@@ -536,21 +556,21 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Measure and install requests after store hours',
       'Showroom leads that never get a callback',
-      'Catalog sites that don’t book on a phone',
+      'Catalog sites that don’t capture a request on a phone',
     ],
     urgency: 'Move-in and remodel timelines punish slow first response.',
     primaryKeywords: [
       'lead capture website flooring company',
       'missed calls flooring contractor',
       'job capture for flooring companies',
-      'mobile flooring estimate booking',
+      'mobile flooring estimate capture',
     ],
     secondaryKeywords: ['Lead capture for flooring stores', 'hardwood flooring lead capture'],
     faqs: [
       {
         question: 'Retail showroom or mobile installer?',
         answer:
-          'Either — if the phone and mobile site are the leak, Job Capture sets up your website and inquiry handling and covers missed calls.',
+          'Either — if the phone and mobile site are the leak, Ghost System sets up your website and inquiry handling and covers missed calls.',
       },
     ],
   },
@@ -572,7 +592,7 @@ export const TRADES: Trade[] = [
       'missed calls lawn care business',
       'job capture for landscapers',
     ],
-    secondaryKeywords: ['Lead capture for landscaping', 'lawn care mobile booking'],
+    secondaryKeywords: ['Lead capture for landscaping', 'lawn care mobile lead capture'],
     faqs: [
       {
         question: 'Lawn care only or design-build?',
@@ -592,12 +612,12 @@ export const TRADES: Trade[] = [
       'Builder and homeowner leads that go cold',
       'Sites that don’t capture a job address on mobile',
     ],
-    urgency: 'Weather windows and builder schedules reward fast booking.',
+    urgency: 'Weather windows and builder schedules reward a fast write-up.',
     primaryKeywords: [
       'lead capture website concrete contractor',
       'missed calls paving company',
       'job capture for concrete companies',
-      'mobile concrete estimate booking',
+      'mobile concrete estimate capture',
     ],
     secondaryKeywords: ['Lead capture for concrete contractors', 'asphalt paving lead capture'],
     faqs: [
@@ -617,21 +637,21 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Fence estimate requests evenings in new subdivisions',
       'Storm repair calls that hit voicemail',
-      'Thin sites with no book-now path',
+      'Thin sites with no request path',
     ],
     urgency: 'New-build metros create evening estimate demand.',
     primaryKeywords: [
       'lead capture website fence company',
       'missed calls fencing contractor',
       'job capture for fence companies',
-      'mobile fence estimate booking',
+      'mobile fence estimate capture',
     ],
     secondaryKeywords: ['Lead capture for fence companies', 'after hours fence quotes'],
     faqs: [
       {
         question: 'Wood, vinyl, or iron — does it matter?',
         answer:
-          'No. If you book jobs by phone and lose them to voicemail or a weak mobile site, Job Capture is the install.',
+          'No. If you take jobs by phone and lose them to voicemail or a weak mobile site, Ghost System is the install.',
       },
     ],
   },
@@ -643,22 +663,22 @@ export const TRADES: Trade[] = [
     headlineNoun: 'locksmith companies',
     leakExamples: [
       'Lockout calls nights and weekends',
-      'Rekey and access jobs that need instant booking',
+      'Rekey and access jobs that need an instant write-up',
       'Directory-dependent shops with no owned capture site',
     ],
     urgency: 'Lockouts are pure after-hours, first-to-answer jobs.',
     primaryKeywords: [
       'missed calls locksmith business',
-      'after hours locksmith booking',
+      'after hours locksmith answering',
       'lead capture website locksmith',
       'job capture for locksmiths',
     ],
-    secondaryKeywords: ['Lead capture for locksmiths', 'mobile locksmith booking site'],
+    secondaryKeywords: ['Lead capture for locksmiths', 'mobile locksmith lead capture site'],
     faqs: [
       {
         question: 'Mobile locksmith or shop-based?',
         answer:
-          'Mobile-first locksmiths especially — Job Capture covers missed/after-hours booking and a live capture website you own.',
+          'Mobile-first locksmiths especially. Ghost System covers missed/after-hours answering and a live capture website you own.',
       },
     ],
   },
@@ -678,9 +698,9 @@ export const TRADES: Trade[] = [
       'missed calls appliance repair',
       'lead capture website appliance repair',
       'job capture appliance repair company',
-      'mobile appliance repair booking',
+      'mobile appliance repair lead capture',
     ],
-    secondaryKeywords: ['Lead capture for appliance repair', 'after hours appliance service booking'],
+    secondaryKeywords: ['Lead capture for appliance repair', 'after hours appliance service answering'],
     faqs: [
       {
         question: 'Residential only?',

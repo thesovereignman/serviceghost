@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { GhostMark } from './ghost-mark'
+import { FixLeaksCta } from './fix-leaks-cta'
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_HREF } from '@/lib/marketing/urls'
 
 /** Landing header — mark + wordmark + call (when configured) + madder Book CTA. */
@@ -25,9 +26,7 @@ export function NavLanding() {
             </span>
           </a>
         )}
-        <Link href="/book" className="sg-btn sg-btn-primary sg-btn-nav">
-          Book Launch Call
-        </Link>
+        <FixLeaksCta ctaId="nav_book" className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
       </div>
     </header>
   )
@@ -36,12 +35,13 @@ export function NavLanding() {
 const SITE_LINKS = [
   { href: '/work/grow-moringa', label: 'Work', hideHand: true },
   { href: '/pricing', label: 'Pricing', hideHand: true },
+  { href: '/ghost-care', label: 'Ghost Care', hideHand: true },
   { href: '/about', label: 'About', hideHand: true },
   { href: '/assessment', label: 'Free scorecard', hideHand: false },
 ] as const
 
 /** Site nav — Work · Pricing · About · Free scorecard (Aug Pricing/Assessment). */
-export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'assessment' }) {
+export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'assessment' | 'care' }) {
   return (
     <header className="sg-header">
       <Link href="/" className="sg-lockup">
@@ -52,11 +52,13 @@ export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'a
         {SITE_LINKS.map((l) => {
           const key = l.href.includes('work')
             ? 'work'
-            : l.href.includes('pricing')
-              ? 'pricing'
-              : l.href.includes('about')
-                ? 'about'
-                : 'assessment'
+            : l.href.includes('ghost-care')
+              ? 'care'
+              : l.href.includes('pricing')
+                ? 'pricing'
+                : l.href.includes('about')
+                  ? 'about'
+                  : 'assessment'
           const isActive = active === key
           return (
             <Link
@@ -70,6 +72,7 @@ export function NavSite({ active }: { active?: 'work' | 'pricing' | 'about' | 'a
           )
         })}
       </nav>
+      <FixLeaksCta ctaId="nav_book" className="sg-btn sg-btn-primary sg-btn-nav" align="end" />
     </header>
   )
 }

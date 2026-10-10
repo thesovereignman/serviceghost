@@ -81,6 +81,9 @@ describe('Scorecard 3.0 HTML', () => {
     expect(subject).toContain(report.websiteLabel)
     expect(email).toContain('Alex')
     expect(email).toContain(BOOK_URL)
+    expect(email).toContain('utm_source=serviceghost')
+    expect(email).toContain('utm_medium=email')
+    expect(email).toContain('utm_campaign=teaser')
     expect(email).toContain('tel:+17744467821')
     for (const re of FORBIDDEN) {
       expect(email, `email matched ${re}`).not.toMatch(re)
