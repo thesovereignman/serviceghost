@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   outputFileTracingIncludes: {
-    '/scorecard/[prospectId]/v3': ['./content/scorecard-v3/proceed-access.html'],
+    '/scorecard/[prospectId]/v3': [
+      './content/scorecard-v3/proceed-access.html',
+      './content/scorecard-v3/power-access-control.html',
+    ],
   },
   async headers() {
     return [

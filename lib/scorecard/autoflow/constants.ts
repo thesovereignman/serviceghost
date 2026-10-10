@@ -15,6 +15,7 @@ export const CTA_LABEL = 'Walk through this with Jason · 15 min'
 export const CTA_BUTTON = 'Book 15 min'
 
 export const PROCEED_ACCESS_ID = '6d7c0a3a-4202-4d6a-a193-a5cf84c51027'
+export const POWER_ACCESS_CONTROL_ID = 'df94e858-fc38-430e-889b-13277e222de6'
 
 /** Local/next-start fixture id. Only served when SCORECARD_AUTOFLOW_FIXTURE=true. */
 export const AUTOFLOW_FIXTURE_ID = 'e2e00000-0000-4000-a000-000000000003'
