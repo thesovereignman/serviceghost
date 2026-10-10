@@ -21,18 +21,53 @@ export const AUTOFLOW_FIXTURE_ID = 'e2e00000-0000-4000-a000-000000000003'
 
 export const DEFAULT_COST_CAP_USD = 1.0
 
+export const DFS_SERP_LIVE_PER_PAGE = 0.002
+export const DFS_SITE_OPERATOR_MULTIPLIER = 5
+export const DFS_AI_OVERVIEW_ADDON_PAGES = 1
+export const DFS_LABS_RANKED_KEYWORDS_BASE = 0.012
+export const DFS_LABS_RANKED_KEYWORDS_PER_ITEM = 0.00012
+export const DFS_REVIEWS_PER_10 = 0.00075
+
 /** Published DataForSEO list prices used when the response has no `cost` field. */
 export const DFS_COST_USD: Record<string, number> = {
   'serp/google/maps/live/advanced': 0.002,
   'serp/google/organic/live/advanced': 0.002,
   'business_data/google/my_business_info/live': 0.0054,
   'business_data/google/reviews/live': 0.00375,
+  'business_data/google/reviews/task_post': 0.00375,
   'ai_optimization/chat_gpt/llm_scraper/live/advanced': 0.004,
   'ai_optimization/gemini/llm_scraper/live/advanced': 0.004,
   'ai_optimization/perplexity/llm_responses/live': 0.006,
-  'dataforseo_labs/google/ranked_keywords/live': 0.012,
+  'dataforseo_labs/google/ranked_keywords/live': 0.0132,
   'backlinks/summary/live': 0.024,
   'on_page/lighthouse/live/json': 0.005,
+}
+
+export function estimateDfsCost(endpoint: string, tasks: unknown[] = [{}]): number {
+  const list = tasks.length ? tasks : [{}]
+  return list.reduce((sum: number, task) => sum + estimateOne(endpoint, task), 0)
+}
+
+function estimateOne(endpoint: string, task: unknown): number {
+  const t = task && typeof task === 'object' ? (task as Record<string, unknown>) : {}
+  if (endpoint === 'serp/google/organic/live/advanced') {
+    const depth = typeof t.depth === 'number' ? t.depth : 10
+    const pages = Math.max(1, Math.ceil(depth / 10))
+    const aio = t.load_async_ai_overview ? DFS_AI_OVERVIEW_ADDON_PAGES : 0
+    let cost = DFS_SERP_LIVE_PER_PAGE * (pages + aio)
+    const keyword = String(t.keyword ?? '')
+    if (/^\s*site:/i.test(keyword)) cost *= DFS_SITE_OPERATOR_MULTIPLIER
+    return cost
+  }
+  if (endpoint === 'dataforseo_labs/google/ranked_keywords/live') {
+    const limit = typeof t.limit === 'number' ? t.limit : 0
+    return DFS_LABS_RANKED_KEYWORDS_BASE + DFS_LABS_RANKED_KEYWORDS_PER_ITEM * limit
+  }
+  if (endpoint.includes('google/reviews')) {
+    const depth = typeof t.depth === 'number' ? t.depth : 10
+    return DFS_REVIEWS_PER_10 * Math.max(1, Math.ceil(depth / 10))
+  }
+  return DFS_COST_USD[endpoint] ?? 0.01
 }
 
 export const DIRECTORY_ROWS: Array<{

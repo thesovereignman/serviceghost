@@ -53,6 +53,22 @@ export function fixtureV3Report(leadId = AUTOFLOW_FIXTURE_ID): V3ReportPayload {
   findings.coreWebVitals = finding(null, 'fixture', now, 'low')
   findings.napConsistency = finding({ sources: [], mismatches: null }, 'fixture', now, 'low')
   findings.servicePages = finding(1, 'fixture', now, 'low')
+  findings.reviewCount = finding({ count: 0, competitorMedian: 210 }, 'fixture', now, 'high')
+  findings.competitors = [
+    {
+      rank: 1,
+      placeId: 'fixture-competitor',
+      name: 'Capitol City Plumbing',
+      rating: 4.8,
+      reviewCount: 210,
+      reviewVelocity90d: 0,
+      ownerResponseRate: 0,
+      photos: 40,
+      hasBooking: false,
+      hasChat: false,
+      psiScore: null,
+    },
+  ]
 
   let scores = scoreUltimate(findings)
   const posts = scores.details.googleBusinessProfile?.checks.find((c) => c.name === 'Posts (last 30 days)')
@@ -138,7 +154,7 @@ export function fixtureV3Report(leadId = AUTOFLOW_FIXTURE_ID): V3ReportPayload {
       findings,
       scores,
       primaryLeak: '0 of 4 AI answers name you',
-      competitors: [],
+      competitors: findings.competitors,
       rubricVersion: 'v2-phase1-rebalanced',
     },
     site: {

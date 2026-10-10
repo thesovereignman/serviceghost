@@ -193,6 +193,8 @@ export const scorecardV3Reports = pgTable('scorecard_v3_reports', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   // queued | running | ready | failed
   status: text('status').notNull().default('queued'),
+  // Automatic drain attempts. Default 0. Incremented on claim. Cap is 2.
+  attempts: integer('attempts').notNull().default(0),
   startedAt: timestamp('started_at', { withTimezone: true }),
   completedAt: timestamp('completed_at', { withTimezone: true }),
   error: text('error'),

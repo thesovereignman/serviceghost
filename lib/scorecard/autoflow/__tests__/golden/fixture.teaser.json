@@ -1,0 +1,16 @@
+{
+  "score": 15,
+  "grade": "Critical",
+  "earned": 11,
+  "measuredMax": 71,
+  "primaryLeak": "Buyers asking ChatGPT or Google who to call are pointed at other companies, not you.",
+  "findings": [
+    "0 of 4 AI answers name you",
+    "No Google Business Profile found",
+    "No tap-to-call number on the site we fetched"
+  ],
+  "bookingUrl": "https://serviceghost.ai/book",
+  "teaserPath": "/scorecard/e2e00000-0000-4000-a000-000000000003/teaser",
+  "businessName": "Fixture Plumbing Co",
+  "websiteLabel": "fixtureplumbing.test"
+}

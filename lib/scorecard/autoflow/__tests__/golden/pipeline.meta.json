@@ -1,0 +1,122 @@
+{
+  "costUsd": 0.04600000000000003,
+  "costLog": [
+    {
+      "endpoint": "business_data/google/my_business_info/live",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/maps/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/maps/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/maps/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/chat_gpt/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/chat_gpt/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/chat_gpt/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/chat_gpt/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/chat_gpt/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/gemini/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/gemini/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/gemini/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/gemini/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "ai_optimization/gemini/llm_scraper/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "serp/google/organic/live/advanced",
+      "cost": 0.002,
+      "ok": true
+    },
+    {
+      "endpoint": "on_page/lighthouse/live/json",
+      "cost": 0.002,
+      "ok": true
+    }
+  ],
+  "total": 23,
+  "grade": "Critical"
+}

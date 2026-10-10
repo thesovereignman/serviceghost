@@ -10,7 +10,7 @@ Do **not** submit the assessment form on a Vercel preview. Previews share the li
 
 1. Existing lead capture still runs first: save `leads` row, Jason alert, visitor confirmation email, HighLevel contact, PostHog `assessment_submitted`.
 2. A `scorecard_v3_reports` row is inserted (`queued`) keyed by the lead UUID. Idempotent (`lead_id` unique).
-3. A background job (`after()` plus `/api/scorecard/drain` cron) runs the 3.0 pipeline (homepage fetch + DataForSEO under a per-lead cost cap). Drain only picks `queued` and stale `running` jobs. Failed jobs stay failed so we do not spend twice; retry with `POST /api/scorecard/job` (`Authorization: Bearer $CRON_SECRET`, JSON `{ "leadId": "..." }`).
+3. A background job (`after()` plus `/api/scorecard/drain` cron) runs the 3.0 pipeline (homepage fetch + DataForSEO under a per-lead cost cap). Drain only picks `queued` and stale `running` jobs with `attempts < 2`. A stale `running` row counts as an attempt; after 2 automatic attempts it is marked failed (reason logged) and is not re-run. Failed jobs stay failed so we do not spend twice; retry with `POST /api/scorecard/job` (`Authorization: Bearer $CRON_SECRET`, JSON `{ "leadId": "..." }`). Independent DataForSEO calls run in parallel. Raw responses are checkpointed in `payload.pulls` and reused on a re-run.
 4. Full HTML is stored and served at `/scorecard/<leadId>/v3` (noindex).
 5. A teaser (score, verdict, 3 findings, locked rest, real booking) is emailed via SES/Resend **only to the submitter**, and shown at `/scorecard/<leadId>/teaser`.
 
@@ -35,9 +35,12 @@ Do not change Vercel env, HighLevel, Stripe, or the production DB from this PR.
 
 ## Migration (do not apply yet)
 
-File: `db/migrations/0002_scorecard_v3_autoflow.sql`
+Files:
 
-Creates `scorecard_v3_reports`. Apply later with `npm run db:migrate` only after Jason says yes.
+- `db/migrations/0002_scorecard_v3_autoflow.sql` — creates `scorecard_v3_reports`
+- `db/migrations/0003_scorecard_v3_attempts.sql` — additive `attempts int not null default 0`
+
+Do not edit 0002. Apply later with `npm run db:migrate` only after Jason says yes. Neither migration has been applied.
 
 ## HighLevel (optional)
 
@@ -50,21 +53,22 @@ Missing fields only log an error; the scorecard still completes.
 
 ## Cost per lead (estimate)
 
-Target **about $0.50 to $0.95**, hard cap **$1.00** (configurable).
+Clean run, still Live, no PageSpeed key: **about $0.168**. Hard cap **$1.00** (configurable).
 
-Typical live 3.0 pulls that this job will attempt, in order, until the cap:
+Typical live 3.0 pulls this job will attempt (estimates include depth pages, the AI Overview add-on, and the 5x `site:` multiplier):
 
-- GBP lookup ~$0.005
+- GBP lookup ~$0.0054
 - Maps top 20 x 3 ~$0.006
-- Organic + AI Overview x 3–4 ~$0.008–$0.04
-- ChatGPT scraper x 5 ~$0.02
-- Gemini scraper x 5 ~$0.02
-- Own reviews ~$0.004
-- Directory `site:` searches x 4 ~$0.008
-- 5x5 Maps grid (primary keyword) ~$0.05
-- Backlinks summary ~$0.024
-- Ranked keywords ~$0.012
+- Organic depth 20 + AI Overview x 3 ~$0.018
+- Brand SERP + AI Overview ~$0.004
+- ChatGPT scraper x 5 ~$0.020
+- Gemini scraper x 5 ~$0.020
+- Own reviews via `reviews/task_post` + `task_get` ~$0.00375 (no Live mode; if it cannot finish in time the check is Not checked yet, not a fail)
+- Directory `site:` searches x 4 ~$0.040
+- 5x5 Maps grid (primary keyword) ~$0.050
 - Lighthouse ~$0.005 if no PageSpeed key
+
+Not called: backlinks summary. Ranked keywords only if all three organic calls fail.
 
 Perplexity (~$0.006 x 5) is **skipped** unless Jason turns on `SCORECARD_PERPLEXITY_ENABLED` and we wire that endpoint.
 
@@ -115,7 +119,7 @@ Do not POST the assessment form against production or preview.
 ## Turn on (Jason)
 
 1. Confirm DataForSEO balance.
-2. Apply `0002_scorecard_v3_autoflow.sql` to production Postgres.
+2. Apply `0002_scorecard_v3_autoflow.sql` then `0003_scorecard_v3_attempts.sql` to production Postgres. Neither is applied in this PR.
 3. Set Vercel Production env: `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, `SCORECARD_COST_CAP_USD=1.00`, `SCORECARD_AUTOFLOW_ENABLED=true`.
 4. Redeploy.
 5. Submit **one real domain** on production `serviceghost.ai` (not a preview). Confirm: lead row, Jason alert, confirmation email, HighLevel contact, then teaser email + `/scorecard/<leadId>/teaser` + `/v3`.

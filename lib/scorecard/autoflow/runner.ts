@@ -1,5 +1,5 @@
 import { after } from 'next/server'
-import { and, eq, inArray, isNull, lt, or } from 'drizzle-orm'
+import { and, eq, gte, inArray, isNull, lt, or, sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { leads, scorecardV3Reports } from '@/db/schema'
 import { env } from '@/lib/env'
@@ -10,9 +10,15 @@ import { isScorecardAutoflowEnabled, hasDataForSeoCreds } from './enabled'
 import { runV3Pipeline } from './pipeline'
 import { renderV3Html } from './html'
 import { buildTeaser } from './teaser'
+import {
+  ATTEMPT_CAP_ERROR,
+  MAX_AUTOMATIC_ATTEMPTS,
+  STALE_RUNNING_MS,
+  shouldAutoRetry,
+  shouldMarkFailedAtCap,
+} from './jobs'
+import { isPullCache, type PullCache } from './pulls'
 import type { V3ReportPayload } from './types'
-
-const STALE_RUNNING_MS = 15 * 60 * 1000
 
 export function enqueueScorecardAutoflow(lead: {
   id: string
@@ -57,7 +63,10 @@ async function runQueuedJob(lead: {
   await runScorecardJob(lead.id)
 }
 
-export async function runScorecardJob(leadId: string): Promise<{
+export async function runScorecardJob(
+  leadId: string,
+  opts: { manual?: boolean } = {}
+): Promise<{
   success: boolean
   error?: string
   skipped?: boolean
@@ -78,19 +87,46 @@ export async function runScorecardJob(leadId: string): Promise<{
   if (existing?.status === 'ready' && existing.html) {
     return { success: true, skipped: true }
   }
-  if (existing?.status === 'running' && existing.startedAt) {
+
+  const attempts = existing?.attempts ?? 0
+  const jobRow = {
+    status: existing?.status ?? 'queued',
+    startedAt: existing?.startedAt ?? null,
+    attempts,
+  }
+
+  if (!opts.manual && existing && shouldMarkFailedAtCap(jobRow)) {
+    console.error('[scorecard-autoflow] attempt cap reached', {
+      leadId,
+      attempts,
+      reason: ATTEMPT_CAP_ERROR,
+    })
+    await markFailed(leadId, ATTEMPT_CAP_ERROR)
+    return { success: false, error: ATTEMPT_CAP_ERROR }
+  }
+
+  if (!opts.manual && existing && existing.status === 'running' && existing.startedAt) {
     const age = Date.now() - new Date(existing.startedAt).getTime()
     if (age < STALE_RUNNING_MS) {
       return { success: false, error: 'Job already running', skipped: true }
     }
   }
 
+  if (!opts.manual && existing && !shouldAutoRetry(jobRow) && existing.status !== 'failed') {
+    if (attempts >= MAX_AUTOMATIC_ATTEMPTS) {
+      console.error('[scorecard-autoflow] attempt cap reached', {
+        leadId,
+        attempts,
+        reason: ATTEMPT_CAP_ERROR,
+      })
+      await markFailed(leadId, ATTEMPT_CAP_ERROR)
+      return { success: false, error: ATTEMPT_CAP_ERROR }
+    }
+  }
+
   const staleBefore = new Date(Date.now() - STALE_RUNNING_MS)
-  const claimed = await db
-    .update(scorecardV3Reports)
-    .set({ status: 'running', startedAt: new Date(), error: null, updatedAt: new Date() })
-    .where(
-      and(
+  const claimFilter = opts.manual
+    ? and(
         eq(scorecardV3Reports.leadId, leadId),
         or(
           inArray(scorecardV3Reports.status, ['queued', 'failed']),
@@ -100,8 +136,29 @@ export async function runScorecardJob(leadId: string): Promise<{
           )
         )
       )
-    )
-    .returning({ id: scorecardV3Reports.id })
+    : and(
+        eq(scorecardV3Reports.leadId, leadId),
+        lt(scorecardV3Reports.attempts, MAX_AUTOMATIC_ATTEMPTS),
+        or(
+          inArray(scorecardV3Reports.status, ['queued', 'failed']),
+          and(
+            eq(scorecardV3Reports.status, 'running'),
+            or(isNull(scorecardV3Reports.startedAt), lt(scorecardV3Reports.startedAt, staleBefore))
+          )
+        )
+      )
+
+  const claimed = await db
+    .update(scorecardV3Reports)
+    .set({
+      status: 'running',
+      startedAt: new Date(),
+      error: null,
+      updatedAt: new Date(),
+      attempts: sql`${scorecardV3Reports.attempts} + 1`,
+    })
+    .where(claimFilter)
+    .returning({ id: scorecardV3Reports.id, attempts: scorecardV3Reports.attempts })
 
   if (!claimed.length) {
     try {
@@ -110,6 +167,7 @@ export async function runScorecardJob(leadId: string): Promise<{
         leadId,
         status: 'running',
         startedAt: new Date(),
+        attempts: 1,
       })
     } catch {
       return { success: false, error: 'Could not claim job' }
@@ -127,11 +185,20 @@ export async function runScorecardJob(leadId: string): Promise<{
     return { success: false, error: 'DataForSEO credentials not configured' }
   }
 
+  const priorPulls = readPulls(existing?.payload)
+
   try {
     const payload = await runV3Pipeline({
       leadId,
       website,
       contactName: lead.name,
+      pulls: priorPulls,
+      onPullsUpdate: async (pulls) => {
+        await db
+          .update(scorecardV3Reports)
+          .set({ payload: { pulls }, updatedAt: new Date() })
+          .where(eq(scorecardV3Reports.leadId, leadId))
+      },
     })
     const html = renderV3Html(payload)
     const teaser = buildTeaser(payload, env.NEXT_PUBLIC_APP_URL ?? 'https://serviceghost.ai')
@@ -159,6 +226,12 @@ export async function runScorecardJob(leadId: string): Promise<{
     await markFailed(leadId, message)
     return { success: false, error: message }
   }
+}
+
+function readPulls(payload: unknown): PullCache {
+  if (!payload || typeof payload !== 'object') return {}
+  const pulls = (payload as { pulls?: unknown }).pulls
+  return isPullCache(pulls) ? pulls : {}
 }
 
 async function markFailed(leadId: string, error: string): Promise<void> {
@@ -233,19 +306,55 @@ export async function drainQueuedJobs(limit = 2): Promise<{ ran: number; errors:
   const errors: string[] = []
   let ran = 0
   try {
-    const queued = await db
-      .select({ leadId: scorecardV3Reports.leadId, status: scorecardV3Reports.status, startedAt: scorecardV3Reports.startedAt })
-      .from(scorecardV3Reports)
+    const staleBefore = new Date(Date.now() - STALE_RUNNING_MS)
 
-    const due = queued
-      .filter((j) => {
-        if (j.status === 'queued') return true
-        if (j.status === 'running' && j.startedAt && Date.now() - new Date(j.startedAt).getTime() > STALE_RUNNING_MS) {
-          return true
-        }
-        return false
+    const capped = await db
+      .update(scorecardV3Reports)
+      .set({
+        status: 'failed',
+        completedAt: new Date(),
+        updatedAt: new Date(),
+        error: ATTEMPT_CAP_ERROR,
       })
-      .slice(0, limit)
+      .where(
+        and(
+          eq(scorecardV3Reports.status, 'running'),
+          or(isNull(scorecardV3Reports.startedAt), lt(scorecardV3Reports.startedAt, staleBefore)),
+          gte(scorecardV3Reports.attempts, MAX_AUTOMATIC_ATTEMPTS)
+        )
+      )
+      .returning({ leadId: scorecardV3Reports.leadId, attempts: scorecardV3Reports.attempts })
+
+    for (const row of capped) {
+      console.error('[scorecard-autoflow] attempt cap reached', {
+        leadId: row.leadId,
+        attempts: row.attempts,
+        reason: ATTEMPT_CAP_ERROR,
+      })
+    }
+
+    const due = await db
+      .select({
+        leadId: scorecardV3Reports.leadId,
+        status: scorecardV3Reports.status,
+        startedAt: scorecardV3Reports.startedAt,
+        attempts: scorecardV3Reports.attempts,
+      })
+      .from(scorecardV3Reports)
+      .where(
+        and(
+          inArray(scorecardV3Reports.status, ['queued', 'running']),
+          lt(scorecardV3Reports.attempts, MAX_AUTOMATIC_ATTEMPTS),
+          or(
+            eq(scorecardV3Reports.status, 'queued'),
+            and(
+              eq(scorecardV3Reports.status, 'running'),
+              or(isNull(scorecardV3Reports.startedAt), lt(scorecardV3Reports.startedAt, staleBefore))
+            )
+          )
+        )
+      )
+      .limit(limit)
 
     for (const job of due) {
       const result = await runScorecardJob(job.leadId)

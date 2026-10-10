@@ -1,0 +1,274 @@
+{
+  "aiVisibility": 0,
+  "jobCapture": 0,
+  "googleBusinessProfile": 0,
+  "websiteQuality": 4,
+  "reviews": 4,
+  "localVisibility": 0,
+  "onlineFootprint": 0,
+  "marketingSignals": 3,
+  "total": 15,
+  "grade": "Critical",
+  "details": {
+    "aiVisibility": {
+      "score": 0,
+      "measuredMax": 18,
+      "max": 18,
+      "checks": [
+        {
+          "name": "Google AI Overview mentions",
+          "points": 0,
+          "max": 9,
+          "status": "fail"
+        },
+        {
+          "name": "ChatGPT/Perplexity mentions",
+          "points": 0,
+          "max": 9,
+          "status": "fail"
+        }
+      ]
+    },
+    "jobCapture": {
+      "score": 0,
+      "measuredMax": 14,
+      "max": 25,
+      "checks": [
+        {
+          "name": "Tap-to-call above the fold",
+          "points": 0,
+          "max": 4,
+          "status": "fail"
+        },
+        {
+          "name": "Quote/booking form",
+          "points": 0,
+          "max": 4,
+          "status": "fail"
+        },
+        {
+          "name": "Chat/text widget",
+          "points": 0,
+          "max": 3,
+          "status": "fail"
+        },
+        {
+          "name": "Clear offer + CTA",
+          "points": 0,
+          "max": 3,
+          "status": "fail"
+        },
+        {
+          "name": "After-hours call test",
+          "points": 0,
+          "max": 7,
+          "status": "n/a"
+        },
+        {
+          "name": "Speed-to-lead form test",
+          "points": 0,
+          "max": 4,
+          "status": "n/a"
+        }
+      ]
+    },
+    "googleBusinessProfile": {
+      "score": 0,
+      "measuredMax": 11,
+      "max": 12,
+      "checks": [
+        {
+          "name": "GBP exists + claimed",
+          "points": 0,
+          "max": 4,
+          "status": "fail"
+        },
+        {
+          "name": "Categories match trade",
+          "points": 0,
+          "max": 2,
+          "status": "fail"
+        },
+        {
+          "name": "Hours set",
+          "points": 0,
+          "max": 2,
+          "status": "fail"
+        },
+        {
+          "name": "Photos",
+          "points": 0,
+          "max": 2,
+          "status": "fail"
+        },
+        {
+          "name": "Posts (last 30 days)",
+          "points": 0,
+          "max": 1,
+          "status": "n/a"
+        },
+        {
+          "name": "Description, website, services",
+          "points": 0,
+          "max": 1,
+          "status": "fail"
+        }
+      ]
+    },
+    "websiteQuality": {
+      "score": 4,
+      "measuredMax": 4,
+      "max": 13,
+      "checks": [
+        {
+          "name": "Mobile performance score",
+          "points": 0,
+          "max": 4,
+          "status": "n/a"
+        },
+        {
+          "name": "Core Web Vitals",
+          "points": 0,
+          "max": 4,
+          "status": "n/a"
+        },
+        {
+          "name": "SSL valid + HTTPS redirect",
+          "points": 2,
+          "max": 2,
+          "status": "pass"
+        },
+        {
+          "name": "Mobile-friendly",
+          "points": 2,
+          "max": 2,
+          "status": "pass"
+        },
+        {
+          "name": "Tech basics (no broken links)",
+          "points": 0,
+          "max": 1,
+          "status": "n/a"
+        }
+      ]
+    },
+    "reviews": {
+      "score": 4,
+      "measuredMax": 7,
+      "max": 10,
+      "checks": [
+        {
+          "name": "Review count vs market",
+          "points": 4,
+          "max": 4,
+          "status": "pass"
+        },
+        {
+          "name": "Star rating",
+          "points": 0,
+          "max": 3,
+          "status": "fail"
+        },
+        {
+          "name": "New reviews (90 days)",
+          "points": 0,
+          "max": 2,
+          "status": "n/a"
+        },
+        {
+          "name": "Owner response rate",
+          "points": 0,
+          "max": 1,
+          "status": "n/a"
+        }
+      ]
+    },
+    "localVisibility": {
+      "score": 0,
+      "measuredMax": 9,
+      "max": 11,
+      "checks": [
+        {
+          "name": "Map pack rank (avg)",
+          "points": 0,
+          "max": 5,
+          "status": "fail"
+        },
+        {
+          "name": "Organic rank",
+          "points": 0,
+          "max": 3,
+          "status": "fail"
+        },
+        {
+          "name": "NAP consistency",
+          "points": 0,
+          "max": 2,
+          "status": "n/a"
+        },
+        {
+          "name": "Service + city pages",
+          "points": 0,
+          "max": 1,
+          "status": "fail"
+        }
+      ]
+    },
+    "onlineFootprint": {
+      "score": 0,
+      "measuredMax": 4,
+      "max": 7,
+      "checks": [
+        {
+          "name": "Directory citations",
+          "points": 0,
+          "max": 3,
+          "status": "fail"
+        },
+        {
+          "name": "Social accounts",
+          "points": 0,
+          "max": 2,
+          "status": "n/a"
+        },
+        {
+          "name": "Schema markup",
+          "points": 0,
+          "max": 1,
+          "status": "fail"
+        },
+        {
+          "name": "Domain authority",
+          "points": 0,
+          "max": 1,
+          "status": "n/a"
+        }
+      ]
+    },
+    "marketingSignals": {
+      "score": 3,
+      "measuredMax": 4,
+      "max": 4,
+      "checks": [
+        {
+          "name": "Email auth (SPF + DMARC)",
+          "points": 2,
+          "max": 2,
+          "status": "pass"
+        },
+        {
+          "name": "Tracking (GA4/GTM/pixel)",
+          "points": 1,
+          "max": 1,
+          "status": "pass"
+        },
+        {
+          "name": "Paid ads presence",
+          "points": 0,
+          "max": 1,
+          "status": "fail"
+        }
+      ]
+    }
+  }
+}

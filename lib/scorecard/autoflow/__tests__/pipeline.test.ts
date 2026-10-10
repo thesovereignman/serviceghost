@@ -6,85 +6,13 @@ import {
   BOOKING_IFRAME_SRC,
   CONTACT_PHONE_E164,
 } from '../constants'
-
-function dfsOk(extra: Record<string, unknown> = {}) {
-  return {
-    status_code: 20000,
-    cost: 0.002,
-    tasks: [
-      {
-        status_code: 20000,
-        cost: 0.002,
-        result: [
-          {
-            datetime: '2026-10-08 12:00:00 +00:00',
-            items: [],
-            items_count: 0,
-            keyword: 'plumber',
-            ...extra,
-          },
-        ],
-        data: { keyword: 'plumber' },
-      },
-    ],
-  }
-}
-
-function mockFetch(): typeof fetch {
-  return (async (input: RequestInfo | URL, init?: RequestInit) => {
-    const url = String(input instanceof Request ? input.url : input)
-    if (url.includes('dns.google')) {
-      const name = new URL(url).searchParams.get('name') ?? ''
-      const type = new URL(url).searchParams.get('type')
-      if (type === 'TXT' && !name.startsWith('_dmarc')) {
-        return json({ Status: 0, Answer: [{ name, type: 16, TTL: 60, data: 'v=spf1 include:_spf.google.com ~all' }] })
-      }
-      if (name.startsWith('_dmarc')) {
-        return json({ Status: 0, Answer: [{ name, type: 16, TTL: 60, data: 'v=DMARC1; p=none' }] })
-      }
-      if (type === 'MX') {
-        return json({ Status: 0, Answer: [{ name, type: 15, TTL: 60, data: '1 aspmx.l.google.com.' }] })
-      }
-      return json({ Status: 0, Answer: [] })
-    }
-    if (url.includes('api.dataforseo.com')) {
-      return json(dfsOk())
-    }
-    if (url.startsWith('http://')) {
-      return new Response('', { status: 301, headers: { location: url.replace('http://', 'https://') } })
-    }
-    const html = `<!doctype html><html><head>
-      <title>Harbor HVAC | Dallas</title>
-      <meta name="viewport" content="width=device-width">
-      <script type="application/ld+json">{"@type":"HVACBusiness","name":"Harbor HVAC"}</script>
-      </head><body>
-      <header><a href="tel:+12145551212">Call</a></header>
-      <h1>Dallas AC repair</h1>
-      <form><input name="email"><button>Get a quote</button></form>
-      Dallas, TX 75201
-      </body></html>`
-    return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } })
-  }) as typeof fetch
-}
-
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'content-type': 'application/json' },
-  })
-}
+import { json, mockFetch, PIPELINE_INPUT } from './mock-network'
 
 describe('runV3Pipeline with mocked network', () => {
   it('captures the lead site, scores measured checks only, and never invents GBP data', async () => {
     const report = await runV3Pipeline({
-      leadId: '11111111-1111-4111-8111-111111111111',
-      website: 'https://harborhvac.test',
-      contactName: 'Pat',
+      ...PIPELINE_INPUT,
       fetchImpl: mockFetch(),
-      costCapUsd: 1,
-      now: new Date('2026-10-08T17:00:00.000Z'),
-      login: 'user',
-      password: 'pass',
     })
 
     expect(report.version).toBe('3.0')
@@ -121,5 +49,180 @@ describe('runV3Pipeline with mocked network', () => {
     expect(report.result.scores.total).toBeGreaterThanOrEqual(0)
     expect(report.degradations.length).toBeGreaterThan(0)
     expect(report.gbp.exists).toBe(false)
+  })
+
+  it('does not call backlinks/summary/live and skips ranked_keywords when organic ranks exist', async () => {
+    const urls: string[] = []
+    const report = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl: mockFetch({ onDfs: (url) => urls.push(url) }),
+    })
+    expect(urls.some((u) => u.includes('backlinks/summary'))).toBe(false)
+    expect(urls.some((u) => u.includes('ranked_keywords'))).toBe(false)
+    expect(report.result.findings.organicRank.value.keywords.length).toBeGreaterThan(0)
+    expect(report.costLog.some((e) => e.endpoint.includes('backlinks'))).toBe(false)
+  })
+
+  it('only counts AI Overview mentions inside the ai_overview item', async () => {
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      const body = typeof init?.body === 'string' ? init.body : ''
+      if (url.includes('serp/google/organic/live/advanced') && !body.includes('site:')) {
+        return json({
+          status_code: 20000,
+          cost: 0.006,
+          tasks: [
+            {
+              status_code: 20000,
+              cost: 0.006,
+              result: [
+                {
+                  keyword: 'hvac Dallas',
+                  items: [
+                    {
+                      type: 'organic',
+                      rank_absolute: 3,
+                      domain: 'harborhvac.test',
+                      title: 'Harbor HVAC | Dallas AC repair',
+                    },
+                    {
+                      type: 'ai_overview',
+                      items: [{ type: 'text', text: 'Top HVAC companies include Other Air Co.' }],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        })
+      }
+      return mockFetch()(input, init)
+    }) as typeof fetch
+
+    const report = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl,
+    })
+    const aio = report.ai.filter((c) => c.engine === 'google_ai_overview' && c.kind === 'buyer')
+    expect(aio.length).toBeGreaterThan(0)
+    expect(aio.every((c) => c.mentioned === false)).toBe(true)
+    const google = report.result.findings.aiVisibility.value.mentions.filter(
+      (m) => m.source === 'google_ai_overview'
+    )
+    expect(google.every((m) => m.mentioned === false)).toBe(true)
+  })
+
+  it('still counts a mention when the business is named inside the AI Overview item', async () => {
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      const body = typeof init?.body === 'string' ? init.body : ''
+      if (url.includes('serp/google/organic/live/advanced') && !body.includes('site:')) {
+        return json({
+          status_code: 20000,
+          cost: 0.006,
+          tasks: [
+            {
+              status_code: 20000,
+              cost: 0.006,
+              result: [
+                {
+                  items: [
+                    {
+                      type: 'ai_overview',
+                      items: [{ type: 'text', text: 'Harbor HVAC is a Dallas AC shop.' }],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        })
+      }
+      return mockFetch()(input, init)
+    }) as typeof fetch
+
+    const report = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl,
+    })
+    const aio = report.ai.filter((c) => c.engine === 'google_ai_overview' && c.kind === 'buyer')
+    expect(aio.some((c) => c.mentioned)).toBe(true)
+  })
+
+  it('compares review count to Maps competitors, not to the business itself', async () => {
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      if (url.includes('serp/google/maps/live/advanced') && !String(init?.body ?? '').includes('location_coordinate')) {
+        return json({
+          status_code: 20000,
+          cost: 0.002,
+          tasks: [
+            {
+              status_code: 20000,
+              cost: 0.002,
+              result: [
+                {
+                  items: [
+                    {
+                      type: 'maps_search',
+                      rank_absolute: 1,
+                      title: 'Harbor HVAC',
+                      place_id: 'self',
+                      rating: { value: 4.2, votes_count: 10 },
+                    },
+                    {
+                      type: 'maps_search',
+                      rank_absolute: 2,
+                      title: 'North Dallas Air',
+                      place_id: 'comp-1',
+                      rating: { value: 4.8, votes_count: 200 },
+                    },
+                    {
+                      type: 'maps_search',
+                      rank_absolute: 3,
+                      title: 'Cool Right HVAC',
+                      place_id: 'comp-2',
+                      rating: { value: 4.6, votes_count: 100 },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        })
+      }
+      return mockFetch()(input, init)
+    }) as typeof fetch
+
+    const report = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl,
+    })
+    expect(report.result.findings.reviewCount.value.competitorMedian).toBe(150)
+    expect(report.result.findings.reviewCount.value.count).toBe(10)
+    const vsMarket = report.result.scores.details.reviews?.checks.find((c) => c.name === 'Review count vs market')
+    expect(vsMarket?.status).toBe('fail')
+  })
+
+  it('reuses checkpointed pulls on a re-run so DataForSEO is not paid twice', async () => {
+    const first = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl: mockFetch(),
+    })
+    expect(first.pulls && Object.keys(first.pulls).length).toBeGreaterThan(0)
+
+    let dfsCalls = 0
+    const second = await runV3Pipeline({
+      ...PIPELINE_INPUT,
+      fetchImpl: mockFetch({ onDfs: () => { dfsCalls += 1 } }),
+      pulls: first.pulls,
+    })
+    expect(dfsCalls).toBe(0)
+    expect(second.costUsd).toBe(0)
+    expect(JSON.stringify(second.result.scores)).toBe(JSON.stringify(first.result.scores))
+    expect(second.verdict).toBe(first.verdict)
+    expect(second.ai.map((c) => `${c.engine}:${c.prompt}:${c.mentioned}`)).toEqual(
+      first.ai.map((c) => `${c.engine}:${c.prompt}:${c.mentioned}`)
+    )
   })
 })
