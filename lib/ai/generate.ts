@@ -5,19 +5,18 @@ import { SYSTEM_PROMPT, buildUserPrompt, type ProspectPromptInput } from './prom
 /**
  * xAI Grok model configuration.
  * Reads from XAI_MODEL env var with sensible default.
- * Per xAI docs, grok-4.7 is the current flagship model.
+ * Default is grok-4.3 (cost-optimized choice for scorecard writeup).
  */
-const MODEL = process.env.XAI_MODEL || 'grok-4.7'
+const MODEL = process.env.XAI_MODEL || 'grok-4.3'
 const MAX_TOKENS = 1500
 
 /**
- * xAI Grok pricing per 1M tokens (USD).
- * Short context (<200k tokens): $2.00 input / $0.50 cached / $6.00 output
+ * xAI Grok 4.3 pricing per 1M tokens (USD).
+ * Short context (<200k tokens): $1.25 input / $2.50 output
  * Source: https://docs.x.ai/developers/pricing
  */
-const PRICE_PER_M_INPUT = 2.0
-const PRICE_PER_M_CACHED = 0.5
-const PRICE_PER_M_OUTPUT = 6.0
+const PRICE_PER_M_INPUT = 1.25
+const PRICE_PER_M_OUTPUT = 2.50
 
 /**
  * Strict-JSON schema for what Claude must return. Field names mirror the
