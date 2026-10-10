@@ -462,6 +462,27 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     measuredAtLabel: ptStamp(now),
   })
   const buyerAi = aiCards.filter((a) => a.kind === 'buyer' && a.checked)
+  const totalCost = client.totalCost
+  const costLogSum = client.log.reduce((sum, entry) => sum + (entry.cost ?? 0), 0)
+  
+  if (Math.abs(totalCost - costLogSum) > 0.001) {
+    console.warn('[scorecard-autoflow] cost mismatch', {
+      leadId: input.leadId,
+      clientTotalCost: totalCost,
+      costLogSum,
+      diff: Math.abs(totalCost - costLogSum),
+    })
+  }
+
+  console.log('[scorecard-autoflow] cost summary', {
+    leadId: input.leadId,
+    totalCost,
+    costLogSum,
+    okCalls: client.log.filter((e) => e.ok).length,
+    failedCalls: client.log.filter((e) => !e.ok && !e.skipped).length,
+    skippedCalls: client.log.filter((e) => e.skipped).length,
+  })
+
   const payload: V3ReportPayload = {
     version: SCORECARD_V3_VERSION,
     leadId: input.leadId,
@@ -524,7 +545,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
       website: gbp.website,
     },
     speed,
-    costUsd: client.totalCost,
+    costUsd: totalCost,
     costLog: client.log,
     pulls: client.getPulls(),
     notCheckedYet: collectNotChecked(scores.details, aiCards, directories, degradations),

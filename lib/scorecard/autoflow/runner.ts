@@ -218,7 +218,14 @@ export async function runScorecardJob(
       })
       .where(eq(scorecardV3Reports.leadId, leadId))
 
-    await deliverTeaser(lead, payload, teaser.teaserPath)
+    after(() => {
+      void deliverTeaser(lead, payload, teaser.teaserPath).catch((err) => {
+        console.error('[scorecard-autoflow] teaser delivery failed (background)', {
+          leadId: lead.id,
+          error: err instanceof Error ? err.message : 'unknown',
+        })
+      })
+    })
     return { success: true }
   } catch (err) {
     const message = err instanceof Error ? err.message : 'unknown error'
@@ -245,12 +252,42 @@ async function markFailed(leadId: string, error: string): Promise<void> {
   }
 }
 
+function isPreviewDeploy(): boolean {
+  return process.env.VERCEL_ENV === 'preview'
+}
+
 async function deliverTeaser(
   lead: { id: string; name: string; email: string; websiteUrl: string | null },
   payload: V3ReportPayload,
   teaserPath: string
 ): Promise<void> {
+  const [existing] = await db
+    .select({ teaserEmailSentAt: scorecardV3Reports.teaserEmailSentAt })
+    .from(scorecardV3Reports)
+    .where(eq(scorecardV3Reports.leadId, lead.id))
+    .limit(1)
+
+  if (existing?.teaserEmailSentAt) {
+    console.log('[scorecard-autoflow] teaser email already sent', { leadId: lead.id })
+    return
+  }
+
+  const preview = isPreviewDeploy()
   const appUrl = env.NEXT_PUBLIC_APP_URL || 'https://serviceghost.ai'
+
+  if (preview) {
+    console.log('[scorecard-autoflow] preview mode - would send teaser email', {
+      leadId: lead.id,
+      email: lead.email,
+      teaserUrl: `${appUrl.replace(/\/$/, '')}${teaserPath}`,
+    })
+    await db
+      .update(scorecardV3Reports)
+      .set({ teaserEmailSentAt: new Date(), updatedAt: new Date() })
+      .where(and(eq(scorecardV3Reports.leadId, lead.id), isNull(scorecardV3Reports.teaserEmailSentAt)))
+    return
+  }
+
   try {
     await sendScorecardTeaserEmail({
       email: lead.email,
@@ -266,12 +303,13 @@ async function deliverTeaser(
     await db
       .update(scorecardV3Reports)
       .set({ teaserEmailSentAt: new Date(), updatedAt: new Date() })
-      .where(eq(scorecardV3Reports.leadId, lead.id))
+      .where(and(eq(scorecardV3Reports.leadId, lead.id), isNull(scorecardV3Reports.teaserEmailSentAt)))
   } catch (err) {
     console.error('[scorecard-autoflow] teaser email failed (non-blocking)', {
       leadId: lead.id,
       error: err instanceof Error ? err.message : 'unknown',
     })
+    throw err
   }
 
   if (!isGhlSyncEnabled()) return
@@ -301,10 +339,11 @@ async function deliverTeaser(
   }
 }
 
-export async function drainQueuedJobs(limit = 2): Promise<{ ran: number; errors: string[] }> {
-  if (!isScorecardAutoflowEnabled()) return { ran: 0, errors: [] }
+export async function drainQueuedJobs(limit = 2): Promise<{ ran: number; errors: string[]; emailsSent: number }> {
+  if (!isScorecardAutoflowEnabled()) return { ran: 0, errors: [], emailsSent: 0 }
   const errors: string[] = []
   let ran = 0
+  let emailsSent = 0
   try {
     const staleBefore = new Date(Date.now() - STALE_RUNNING_MS)
 
@@ -331,6 +370,39 @@ export async function drainQueuedJobs(limit = 2): Promise<{ ran: number; errors:
         attempts: row.attempts,
         reason: ATTEMPT_CAP_ERROR,
       })
+    }
+
+    const readyWithoutEmail = await db
+      .select({
+        leadId: scorecardV3Reports.leadId,
+        payload: scorecardV3Reports.payload,
+        teaser: scorecardV3Reports.teaser,
+      })
+      .from(scorecardV3Reports)
+      .innerJoin(leads, eq(leads.id, scorecardV3Reports.leadId))
+      .where(
+        and(
+          eq(scorecardV3Reports.status, 'ready'),
+          isNull(scorecardV3Reports.teaserEmailSentAt)
+        )
+      )
+      .limit(limit)
+
+    for (const row of readyWithoutEmail) {
+      try {
+        const [lead] = await db.select().from(leads).where(eq(leads.id, row.leadId)).limit(1)
+        if (!lead) continue
+        const payload = row.payload as V3ReportPayload | null
+        const teaser = row.teaser as { teaserPath: string } | null
+        if (!payload || !teaser?.teaserPath) continue
+        await deliverTeaser(lead, payload, teaser.teaserPath)
+        emailsSent += 1
+      } catch (err) {
+        console.error('[scorecard-autoflow] sweep teaser delivery failed', {
+          leadId: row.leadId,
+          error: err instanceof Error ? err.message : 'unknown',
+        })
+      }
     }
 
     const due = await db
@@ -364,5 +436,5 @@ export async function drainQueuedJobs(limit = 2): Promise<{ ran: number; errors:
   } catch (err) {
     errors.push(err instanceof Error ? err.message : 'drain failed')
   }
-  return { ran, errors }
+  return { ran, errors, emailsSent }
 }
