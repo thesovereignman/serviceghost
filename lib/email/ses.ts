@@ -28,6 +28,7 @@ export interface SendEmailParams {
   to: string[]
   subject: string
   html: string
+  text?: string
   replyTo?: string
 }
 
@@ -64,6 +65,10 @@ export async function sendEmailViaSES(
               Data: params.html,
               Charset: 'UTF-8',
             },
+            Text: params.text ? {
+              Data: params.text,
+              Charset: 'UTF-8',
+            } : undefined,
           },
         },
       },

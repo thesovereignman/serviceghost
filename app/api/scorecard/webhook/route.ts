@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { eq } from 'drizzle-orm'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import { sendEmailViaSES } from '@/lib/email/ses'
+import { generateUnlockReceiptEmailV3 } from '@/lib/email/templates-v3'
+import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
 
 export async function POST(request: NextRequest) {
   if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
@@ -56,6 +59,7 @@ export async function POST(request: NextRequest) {
       const [report] = await db
         .select({
           leadId: scorecardV3Reports.leadId,
+          payload: scorecardV3Reports.payload,
         })
         .from(scorecardV3Reports)
         .where(eq(scorecardV3Reports.id, scorecardId))
@@ -64,13 +68,20 @@ export async function POST(request: NextRequest) {
       if (report?.leadId) {
         const { leads } = await import('@/db/schema')
         const [lead] = await db
-          .select({ email: leads.email, name: leads.name })
+          .select({ email: leads.email, name: leads.name, businessName: leads.businessName })
           .from(leads)
           .where(eq(leads.id, report.leadId))
           .limit(1)
 
         if (lead?.email) {
-          await sendUnlockEmail(lead.email, lead.name, scorecardId)
+          await sendUnlockEmail({
+            email: lead.email,
+            name: lead.name,
+            businessName: (report.payload as any)?.businessName ?? lead.businessName ?? 'your business',
+            score: (report.payload as any)?.result?.scores?.total ?? 0,
+            scorecardId,
+            leadId: report.leadId,
+          })
           
           // Track PostHog event
           await captureServerEvent('unlock_paid', lead.email, {
@@ -89,115 +100,44 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({ received: true })
 }
 
-async function sendUnlockEmail(email: string, name: string, scorecardId: string) {
-  const AWS_REGION = process.env.AWS_REGION || 'us-west-2'
-  const SES_FROM_EMAIL = process.env.SES_FROM_EMAIL || 'Service Ghost <scorecards@news.serviceghostmail.com>'
-  const SES_REPLY_TO_EMAIL = process.env.SES_REPLY_TO_EMAIL || 'hello@serviceghost.co'
+async function sendUnlockEmail(params: {
+  email: string
+  name: string
+  businessName: string
+  score: number
+  scorecardId: string
+  leadId: string
+}) {
+  const { email, name, businessName, score, scorecardId, leadId } = params
   const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://serviceghost.ai'
+  const SES_REPLY_TO_EMAIL = process.env.SES_REPLY_TO_EMAIL || 'hello@serviceghost.co'
+  
+  const reportUrl = `${APP_URL}/scorecard/${scorecardId}/v3?unlocked=true`
 
-  if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
-    console.warn('[email] SES credentials missing, skipping unlock email')
-    return
-  }
+  const { subject, html, text } = generateUnlockReceiptEmailV3({
+    name,
+    businessName,
+    score,
+    reportUrl,
+    bookUrl: BOOK_URL,
+    leadId,
+  })
 
   try {
-    const { SESClient, SendEmailCommand } = await import('@aws-sdk/client-ses')
-    
-    const client = new SESClient({
-      region: AWS_REGION,
-      credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-      },
+    const result = await sendEmailViaSES({
+      to: [email],
+      subject,
+      html,
+      text,
+      replyTo: SES_REPLY_TO_EMAIL,
     })
 
-    const subject = 'Your full Job Leak Scorecard is unlocked'
-    const reportUrl = `${APP_URL}/scorecard/${scorecardId}/v3`
-    
-    const htmlBody = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:#f9f9f9;">
-  <div style="max-width:600px;margin:40px auto;background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
-    <div style="background:#1F6A96;padding:32px 24px;text-align:center;">
-      <h1 style="margin:0;color:white;font-size:24px;font-weight:600;">Your Full Scorecard is Ready</h1>
-    </div>
-    <div style="padding:32px 24px;">
-      <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333;">Hi ${name},</p>
-      <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333;">
-        Your full Job Leak Scorecard is now unlocked. You can see:
-      </p>
-      <ul style="margin:0 0 24px;padding-left:24px;font-size:16px;line-height:1.8;color:#333;">
-        <li>Complete AI search rankings across all engines</li>
-        <li>Your Maps grid position in every neighborhood</li>
-        <li>Detailed speed breakdown by device</li>
-        <li>Head-to-head competitor analysis</li>
-        <li>All the job leak findings with evidence</li>
-      </ul>
-      <div style="text-align:center;margin:32px 0;">
-        <a href="${reportUrl}" style="display:inline-block;background:#1F6A96;color:white;text-decoration:none;padding:14px 32px;border-radius:6px;font-size:16px;font-weight:600;">View Your Full Report</a>
-      </div>
-      <div style="background:#f5f5f5;border-radius:8px;padding:24px;margin:24px 0;">
-        <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333;">
-          <strong>Ready to fix these?</strong><br>
-          Book a 15-minute call with Jason to walk through your scorecard and map out the fix plan. No pitch deck, no obligation.
-        </p>
-        <div style="text-align:center;">
-          <a href="https://serviceghost.ai/book" style="display:inline-block;background:#1F6A96;color:white;text-decoration:none;padding:12px 28px;border-radius:6px;font-size:15px;font-weight:600;">Fix My Leaks</a>
-        </div>
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#666;border-top:1px solid #e0e0e0;padding-top:24px;">
-        <strong>Your $97 credit:</strong><br>
-        Your payment will be credited toward the Ghost System ($4,997) within 30 days of purchase.
-      </p>
-      <p style="margin:16px 0 0;font-size:14px;color:#999;">
-        Questions? Reply to this email or reach out to ${SES_REPLY_TO_EMAIL}.
-      </p>
-    </div>
-  </div>
-</body>
-</html>
-`
-
-    const textBody = `Hi ${name},
-
-Your full Job Leak Scorecard is now unlocked.
-
-View your full report:
-${reportUrl}
-
-Ready to fix these?
-Book a 15-minute call with Jason to walk through your scorecard and map out the fix plan:
-https://serviceghost.ai/book
-
-Your $97 credit:
-Your payment will be credited toward the Ghost System ($4,997) within 30 days of purchase.
-
-Questions? Reply to this email or reach out to ${SES_REPLY_TO_EMAIL}.
-
-— Service Ghost
-`
-
-    const command = new SendEmailCommand({
-      Source: SES_FROM_EMAIL,
-      ReplyToAddresses: [SES_REPLY_TO_EMAIL],
-      Destination: { ToAddresses: [email] },
-      Message: {
-        Subject: { Data: subject, Charset: 'UTF-8' },
-        Body: {
-          Html: { Data: htmlBody, Charset: 'UTF-8' },
-          Text: { Data: textBody, Charset: 'UTF-8' },
-        },
-      },
-    })
-
-    await client.send(command)
-    console.log('[email] Unlock email sent', { email, scorecardId })
+    if (result.success) {
+      console.log('[email] Unlock email sent via V3 template', { email, scorecardId, messageId: result.messageId })
+    } else {
+      console.error('[email] Failed to send unlock email', { email, scorecardId, error: result.error })
+    }
   } catch (error) {
-    console.error('[email] Failed to send unlock email', { email, scorecardId, error })
+    console.error('[email] Exception sending unlock email', { email, scorecardId, error })
   }
 }
