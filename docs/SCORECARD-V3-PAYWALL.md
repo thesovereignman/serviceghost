@@ -89,8 +89,9 @@ Track the paywall funnel:
 2. `leaks_scrolled_past` - User scrolled past leak 3
 3. `paywall_card_shown` - Paywall card appeared
 4. `unlock_clicked` - User clicked "$97 unlock" button
-5. `call_clicked` - User clicked "Fix My Leaks" call link
+5. `call_clicked` - User clicked "Fix My Leaks" call link (teaser)
 6. `unlock_paid` - Payment succeeded, report unlocked
+7. `unlocked_book_clicked` - User clicked booking CTA on unlocked page (includes `location`: 'banner' or 'bottom_cta')
 
 ## Security
 
@@ -102,11 +103,19 @@ Track the paywall funnel:
 ## Screenshots
 
 Screenshots saved in `screenshots/paywall/`:
+
+**Teaser (locked):**
 - `desktop-1440-fold.png` - Desktop at the fold
 - `desktop-1440-paywall.png` - Desktop with paywall card visible
-- `desktop-1440-unlocked.png` - Full unlocked report
 - `mobile-390-fold.png` - Mobile at the fold
 - `mobile-390-paywall.png` - Mobile with paywall card visible
+
+**Unlocked (paid):**
+- `desktop-1440-unlocked.png` - Full unlocked report (legacy)
+- `desktop-1440-unlocked-fold.png` - Desktop unlocked at fold (showing thank-you banner)
+- `desktop-1440-unlocked-bottom.png` - Desktop unlocked at bottom (showing booking CTA)
+- `mobile-390-unlocked-fold.png` - Mobile unlocked at fold
+- `mobile-390-unlocked-bottom.png` - Mobile unlocked at bottom
 
 ## Copy Guidelines
 

@@ -71,6 +71,32 @@ function injectPaywall(html: string, scorecardId: string, unlocked: boolean, jus
   const bodyClass = unlocked ? '' : ' scorecard-locked'
   html = html.replace('<body class="va">', `<body class="va${bodyClass}">`)
   
+  // If unlocked, inject booking sections
+  if (unlocked) {
+    // Inject slim thank-you banner after header
+    const thankYouBanner = `
+<div class="unlock-banner" style="background:linear-gradient(135deg,#1F6A96 0%,#2980b9 100%);color:white;padding:16px 24px;text-align:center;font-size:15px;line-height:1.5;">
+  <strong>✓ Report unlocked!</strong> Your $97 will be credited toward Ghost System within 30 days. <a href="https://serviceghost.ai/book" onclick="if(typeof window.posthog!=='undefined'){window.posthog.capture('unlocked_book_clicked',{scorecard_id:'${scorecardId}',location:'banner'})}" style="color:white;text-decoration:underline;font-weight:600;">Book a call with Jason</a> to get started.
+</div>`
+    html = html.replace('</header>', `</header>${thankYouBanner}`)
+    
+    // Inject full booking CTA before footer
+    const bookingBlock = `
+<section class="card unlock-booking" style="margin-top:48px;">
+  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:48px 24px;">
+    <div class="headshot" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1F6A96 0%,#2980b9 100%);display:grid;place-items:center;color:white;font-weight:600;font-size:28px;">
+      <img src="/images/jason-headshot.webp" alt="Jason" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.textContent='JU';">
+    </div>
+    <div>
+      <h2 style="margin:0 0 12px 0;font-size:28px;font-weight:600;color:#1a1a1a;">Ready to fix these? Book a call with Jason to get started.</h2>
+      <p style="margin:0;font-size:17px;color:#4a4a4a;line-height:1.6;">15 minutes to walk through your scorecard and map out the fix plan. No pitch deck, no obligation. Your $97 will be credited toward the Ghost System ($4,997) within 30 days of purchase.</p>
+    </div>
+    <a href="https://serviceghost.ai/book" onclick="if(typeof window.posthog!=='undefined'){window.posthog.capture('unlocked_book_clicked',{scorecard_id:'${scorecardId}',location:'bottom_cta'})}" class="btn" style="background:#1F6A96;color:white;border:none;padding:16px 48px;font-size:18px;font-weight:600;border-radius:8px;text-decoration:none;display:inline-block;transition:background 0.2s;">Fix My Leaks</a>
+  </div>
+</section>`
+    html = html.replace('<footer class="foot">', `${bookingBlock}<footer class="foot">`)
+  }
+  
   // Inject paywall component before </body>
   const paywallScript = `
 <div id="paywall-root"></div>

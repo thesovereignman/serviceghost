@@ -141,13 +141,21 @@ async function sendUnlockEmail(email: string, name: string, scorecardId: string)
       <div style="text-align:center;margin:32px 0;">
         <a href="${reportUrl}" style="display:inline-block;background:#1F6A96;color:white;text-decoration:none;padding:14px 32px;border-radius:6px;font-size:16px;font-weight:600;">View Your Full Report</a>
       </div>
+      <div style="background:#f5f5f5;border-radius:8px;padding:24px;margin:24px 0;">
+        <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333;">
+          <strong>Ready to fix these?</strong><br>
+          Book a 15-minute call with Jason to walk through your scorecard and map out the fix plan. No pitch deck, no obligation.
+        </p>
+        <div style="text-align:center;">
+          <a href="https://serviceghost.ai/book" style="display:inline-block;background:#1F6A96;color:white;text-decoration:none;padding:12px 28px;border-radius:6px;font-size:15px;font-weight:600;">Fix My Leaks</a>
+        </div>
+      </div>
       <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#666;border-top:1px solid #e0e0e0;padding-top:24px;">
-        <strong>What's next?</strong><br>
-        Your $97 payment will be credited toward the Ghost System ($4,997) within 30 days of purchase. 
-        <a href="https://serviceghost.ai/book" style="color:#1F6A96;">Book a 15-minute call</a> to walk through your scorecard and discuss next steps.
+        <strong>Your $97 credit:</strong><br>
+        Your payment will be credited toward the Ghost System ($4,997) within 30 days of purchase.
       </p>
       <p style="margin:16px 0 0;font-size:14px;color:#999;">
-        Questions? Reply to this email or call/text Jason at ${SES_REPLY_TO_EMAIL}.
+        Questions? Reply to this email or reach out to ${SES_REPLY_TO_EMAIL}.
       </p>
     </div>
   </div>
@@ -162,8 +170,12 @@ Your full Job Leak Scorecard is now unlocked.
 View your full report:
 ${reportUrl}
 
-What's next?
-Your $97 payment will be credited toward the Ghost System ($4,997) within 30 days of purchase. Book a 15-minute call to walk through your scorecard: https://serviceghost.ai/book
+Ready to fix these?
+Book a 15-minute call with Jason to walk through your scorecard and map out the fix plan:
+https://serviceghost.ai/book
+
+Your $97 credit:
+Your payment will be credited toward the Ghost System ($4,997) within 30 days of purchase.
 
 Questions? Reply to this email or reach out to ${SES_REPLY_TO_EMAIL}.
 
