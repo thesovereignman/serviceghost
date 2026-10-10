@@ -60,10 +60,11 @@ const Env = z.object({
   GHL_SYNC_ENABLED: z.enum(['true', 'false']).optional(),
 
   // --- AI ---------------------------------------------------------------
-  // Optional. lib/ai/generate.ts throws at call time when missing —
-  // local dev typically skips AI scoring entirely. Anthropic keys
-  // come in several formats (`sk-`, `sk-ant-`, etc.), so no shape check.
-  ANTHROPIC_API_KEY: z.string().min(1).optional(),
+  // Optional. lib/ai/generate.ts throws at call time when missing.
+  // xAI API key for Grok models.
+  XAI_API_KEY: z.string().min(1).optional(),
+  // Optional. Model name to use for AI generation (default: grok-4.7).
+  XAI_MODEL: z.string().min(1).optional(),
 
   // --- Qualification ----------------------------------------------------
   // Optional. When unset, lib/pagespeed/index.ts skips scoring instead

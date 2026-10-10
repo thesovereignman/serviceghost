@@ -21,12 +21,12 @@ export type GenerateBulkResult =
 /**
  * Bulk-generate AI outreach copy for a list of prospect IDs.
  *
- * Auth-gated. Loads each prospect, runs Anthropic with concurrency=3 (see
+ * Auth-gated. Loads each prospect, runs xAI Grok with concurrency=3 (see
  * generate.ts), upserts into ai_outputs, sets prospects.status='generated'
  * for every successful row.
  *
  * Errors per-prospect are logged and counted; the action itself only
- * throws on auth failure or zod failure — never on per-prospect Anthropic
+ * throws on auth failure or zod failure — never on per-prospect xAI
  * errors. This way a partial batch still flips the successful rows.
  */
 export async function generateBulkAction(
@@ -83,7 +83,7 @@ export async function generateBulkAction(
     }
   })
 
-  const { successes, failures } = await generateForManyWithLimit(
+  const { successes, failures, totalCostUsd } = await generateForManyWithLimit(
     promptInputs,
     async (prospect, outcome) => {
       if (!outcome.ok) {
@@ -95,7 +95,7 @@ export async function generateBulkAction(
         return
       }
 
-      const { data, model } = outcome
+      const { data, model, cost_usd } = outcome
 
       // Upsert into ai_outputs by prospectId (unique constraint).
       await db
@@ -134,6 +134,12 @@ export async function generateBulkAction(
     },
     3
   )
+
+  console.log('[generateBulkAction] bulk generate complete', {
+    successes,
+    failures,
+    totalCostUsd: totalCostUsd.toFixed(4),
+  })
 
   revalidatePath('/dashboard/prospects')
   revalidatePath('/dashboard')

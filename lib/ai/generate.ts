@@ -1,13 +1,23 @@
-import Anthropic from '@anthropic-ai/sdk'
+import OpenAI from 'openai'
 import { z } from 'zod'
 import { SYSTEM_PROMPT, buildUserPrompt, type ProspectPromptInput } from './prompts'
 
 /**
- * Per CLAUDE.md the model is locked to claude-sonnet-4-6. Don't swap
- * without updating the spec.
+ * xAI Grok model configuration.
+ * Reads from XAI_MODEL env var with sensible default.
+ * Per xAI docs, grok-4.7 is the current flagship model.
  */
-const MODEL = 'claude-sonnet-4-6'
+const MODEL = process.env.XAI_MODEL || 'grok-4.7'
 const MAX_TOKENS = 1500
+
+/**
+ * xAI Grok pricing per 1M tokens (USD).
+ * Short context (<200k tokens): $2.00 input / $0.50 cached / $6.00 output
+ * Source: https://docs.x.ai/developers/pricing
+ */
+const PRICE_PER_M_INPUT = 2.0
+const PRICE_PER_M_CACHED = 0.5
+const PRICE_PER_M_OUTPUT = 6.0
 
 /**
  * Strict-JSON schema for what Claude must return. Field names mirror the
@@ -24,13 +34,16 @@ const aiOutputSchema = z.object({
 
 export type AiGenerationResult = z.infer<typeof aiOutputSchema>
 
-let cachedClient: Anthropic | null = null
-function getClient(): Anthropic {
+let cachedClient: OpenAI | null = null
+function getClient(): OpenAI {
   if (cachedClient) return cachedClient
-  if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error('ANTHROPIC_API_KEY is not set')
+  if (!process.env.XAI_API_KEY) {
+    throw new Error('XAI_API_KEY is not set')
   }
-  cachedClient = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
+  cachedClient = new OpenAI({
+    apiKey: process.env.XAI_API_KEY,
+    baseURL: 'https://api.x.ai/v1',
+  })
   return cachedClient
 }
 
@@ -49,16 +62,15 @@ function stripFences(s: string): string {
 /**
  * Generate the 6 outreach fields for a single prospect.
  *
- * - System prompt is cached via cache_control: { type: 'ephemeral' }, so
- *   subsequent calls within ~5min only pay 10% input cost on the system block.
  * - One retry on schema-parse failure (re-prompt with a stricter reminder).
  * - All errors are logged with context and re-thrown so the bulk caller
  *   can record per-prospect failures without crashing the batch.
+ * - Cost tracking: calculates USD spend based on xAI's published rates.
  */
 export async function generateForProspect(
   prospect: ProspectPromptInput,
   attempt = 0
-): Promise<{ result: AiGenerationResult; model: string }> {
+): Promise<{ result: AiGenerationResult; model: string; cost_usd: number }> {
   const client = getClient()
 
   const userPrompt =
@@ -66,23 +78,19 @@ export async function generateForProspect(
       ? buildUserPrompt(prospect)
       : `${buildUserPrompt(prospect)}\n\nIMPORTANT: previous reply could not be parsed. Reply with ONLY the JSON object, no fences, no commentary.`
 
-  let response: Awaited<ReturnType<typeof client.messages.create>>
+  let response: OpenAI.Chat.Completions.ChatCompletion
   try {
-    response = await client.messages.create({
+    response = await client.chat.completions.create({
       model: MODEL,
       max_tokens: MAX_TOKENS,
-      system: [
-        {
-          type: 'text',
-          text: SYSTEM_PROMPT,
-          cache_control: { type: 'ephemeral' },
-        },
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: userPrompt },
       ],
-      messages: [{ role: 'user', content: userPrompt }],
     })
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown Anthropic error'
-    console.error('[ai/generate] anthropic call failed', {
+    const message = err instanceof Error ? err.message : 'Unknown xAI error'
+    console.error('[ai/generate] xAI Grok call failed', {
       prospect: prospect.name,
       attempt,
       message,
@@ -90,13 +98,20 @@ export async function generateForProspect(
     throw err
   }
 
-  // Extract the text block from the response
-  const textBlock = response.content.find((b) => b.type === 'text')
-  if (!textBlock || textBlock.type !== 'text') {
-    throw new Error('Anthropic response had no text block')
+  // Calculate cost based on xAI pricing
+  const usage = response.usage
+  const cost_usd = usage
+    ? (usage.prompt_tokens / 1_000_000) * PRICE_PER_M_INPUT +
+      (usage.completion_tokens / 1_000_000) * PRICE_PER_M_OUTPUT
+    : 0
+
+  // Extract the text content from the response
+  const content = response.choices[0]?.message?.content
+  if (!content) {
+    throw new Error('xAI Grok response had no content')
   }
 
-  const raw = stripFences(textBlock.text)
+  const raw = stripFences(content)
 
   let parsed: unknown
   try {
@@ -110,7 +125,7 @@ export async function generateForProspect(
       prospect: prospect.name,
       raw: raw.slice(0, 500),
     })
-    throw new Error('Anthropic returned non-JSON content twice')
+    throw new Error('xAI Grok returned non-JSON content twice')
   }
 
   const validated = aiOutputSchema.safeParse(parsed)
@@ -126,28 +141,31 @@ export async function generateForProspect(
       prospect: prospect.name,
       issues: validated.error.issues,
     })
-    throw new Error('Anthropic response failed schema validation twice')
+    throw new Error('xAI Grok response failed schema validation twice')
   }
 
-  return { result: validated.data, model: MODEL }
+  return { result: validated.data, model: MODEL, cost_usd }
 }
 
 /**
  * Concurrency-limited bulk generate. Keep concurrency low (3) to stay
- * under tier-1 ITPM/OTPM caps; the bottleneck on a 50-prospect batch is
- * Anthropic's per-minute token budget, not our roundtrips.
+ * under rate limits; the bottleneck on a 50-prospect batch is
+ * xAI's per-minute token budget, not our roundtrips.
  */
 export async function generateForManyWithLimit<T extends ProspectPromptInput>(
   prospects: T[],
   onResult: (
     prospect: T,
-    result: { ok: true; data: AiGenerationResult; model: string } | { ok: false; error: string }
+    result:
+      | { ok: true; data: AiGenerationResult; model: string; cost_usd: number }
+      | { ok: false; error: string }
   ) => Promise<void> | void,
   concurrency = 3
-): Promise<{ successes: number; failures: number }> {
+): Promise<{ successes: number; failures: number; totalCostUsd: number }> {
   let cursor = 0
   let successes = 0
   let failures = 0
+  let totalCostUsd = 0
 
   async function worker() {
     while (true) {
@@ -155,8 +173,9 @@ export async function generateForManyWithLimit<T extends ProspectPromptInput>(
       if (idx >= prospects.length) return
       const prospect = prospects[idx]
       try {
-        const { result, model } = await generateForProspect(prospect)
-        await onResult(prospect, { ok: true, data: result, model })
+        const { result, model, cost_usd } = await generateForProspect(prospect)
+        totalCostUsd += cost_usd
+        await onResult(prospect, { ok: true, data: result, model, cost_usd })
         successes++
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Unknown error'
@@ -168,5 +187,5 @@ export async function generateForManyWithLimit<T extends ProspectPromptInput>(
 
   const workers = Array.from({ length: Math.min(concurrency, prospects.length) }, worker)
   await Promise.all(workers)
-  return { successes, failures }
+  return { successes, failures, totalCostUsd }
 }
