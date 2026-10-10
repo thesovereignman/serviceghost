@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { eq } from 'drizzle-orm'
-import { AUTOFLOW_FIXTURE_ID, PROCEED_ACCESS_ID } from '@/lib/scorecard/autoflow/constants'
+import { AUTOFLOW_FIXTURE_ID, POWER_ACCESS_CONTROL_ID, PROCEED_ACCESS_ID } from '@/lib/scorecard/autoflow/constants'
 import { isScorecardAutoflowFixture } from '@/lib/scorecard/autoflow/enabled'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderV3Html } from '@/lib/scorecard/autoflow/html'
 
 const HTML_PATH = join(process.cwd(), 'content/scorecard-v3/proceed-access.html')
+const POWER_ACCESS_HTML_PATH = join(process.cwd(), 'content/scorecard-v3/power-access-control.html')
 
 export const runtime = 'nodejs'
 
@@ -23,6 +24,11 @@ export async function GET(
 
   if (prospectId === PROCEED_ACCESS_ID) {
     const body = await readFile(HTML_PATH)
+    return new Response(body, { status: 200, headers: NOINDEX })
+  }
+
+  if (prospectId === POWER_ACCESS_CONTROL_ID) {
+    const body = await readFile(POWER_ACCESS_HTML_PATH)
     return new Response(body, { status: 200, headers: NOINDEX })
   }
 
