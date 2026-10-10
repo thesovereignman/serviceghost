@@ -71,6 +71,14 @@ function injectPaywall(html: string, scorecardId: string, unlocked: boolean, jus
   const bodyClass = unlocked ? '' : ' scorecard-locked'
   html = html.replace('<body class="va">', `<body class="va${bodyClass}">`)
   
+  // Inject sentinel after fix section (right before AI section)
+  if (!unlocked) {
+    html = html.replace(
+      /<\/section>(?=[\s\n]*<section[^>]*id="ai")/,
+      '</section>\n<div id="leak3-sentinel"></div>'
+    )
+  }
+  
   // If unlocked, inject booking sections
   if (unlocked) {
     // Inject slim thank-you banner after header
@@ -85,7 +93,7 @@ function injectPaywall(html: string, scorecardId: string, unlocked: boolean, jus
 <section class="card unlock-booking" style="margin-top:48px;">
   <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:48px 24px;">
     <div class="headshot" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1F6A96 0%,#2980b9 100%);display:grid;place-items:center;color:white;font-weight:600;font-size:28px;">
-      <img src="/images/jason-headshot.webp" alt="Jason" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.textContent='JU';">
+      <img src="/images/jason-headshot.jpg" alt="Jason" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.textContent='JU';">
     </div>
     <div>
       <h2 style="margin:0 0 12px 0;font-size:28px;font-weight:600;color:#1a1a1a;">Ready to fix these? Book a call with Jason to get started.</h2>
@@ -129,7 +137,7 @@ const paywallComponent = `function(props) {
   const { useState, useEffect, useRef } = React;
   const [showCard, setShowCard] = useState(false);
   const [hasScrolledPast, setHasScrolledPast] = useState(false);
-  const leak3Ref = useRef(null);
+  const sentinelRef = useRef(null);
   const cardShownRef = useRef(false);
   const teaserViewedRef = useRef(false);
 
@@ -139,9 +147,9 @@ const paywallComponent = `function(props) {
       window.posthog.capture('teaser_viewed', { scorecard_id: props.scorecardId });
       teaserViewedRef.current = true;
     }
-    const findings = document.querySelectorAll('.finding');
-    if (findings.length >= 3) {
-      leak3Ref.current = findings[2];
+    const sentinel = document.getElementById('leak3-sentinel');
+    if (sentinel) {
+      sentinelRef.current = sentinel;
     }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -162,12 +170,12 @@ const paywallComponent = `function(props) {
         }
       });
     }, { threshold: 0, rootMargin: '0px' });
-    if (leak3Ref.current) {
-      observer.observe(leak3Ref.current);
+    if (sentinelRef.current) {
+      observer.observe(sentinelRef.current);
     }
     return () => {
-      if (leak3Ref.current) {
-        observer.unobserve(leak3Ref.current);
+      if (sentinelRef.current) {
+        observer.unobserve(sentinelRef.current);
       }
     };
   }, [props.scorecardId, props.unlocked, hasScrolledPast, showCard]);
@@ -188,7 +196,7 @@ const paywallComponent = `function(props) {
   };
 
   return React.createElement('div', null, [
-    React.createElement('style', { key: 'blur-style' }, '.scorecard-locked .finding:nth-child(n+4),.scorecard-locked section:not(#overview):not(#score):not(#fix){position:relative}.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{content:"";position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,0.9) 50%);pointer-events:none;z-index:1}@media (prefers-reduced-motion:reduce){.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,0.95)}}'),
+    React.createElement('style', { key: 'blur-style' }, '.scorecard-locked .finding:nth-child(n+4),.scorecard-locked section:not(#overview):not(#score):not(#fix){position:relative}.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{content:"";position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,0.9) 50%);pointer-events:none;z-index:1}.scorecard-locked .side .nv:not(:nth-child(1)):not(:nth-child(2))::before{content:"🔒";margin-right:6px;opacity:0.6}@media (prefers-reduced-motion:reduce){.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,0.95)}}'),
     showCard && React.createElement('div', {
       key: 'card',
       style: {
@@ -203,12 +211,12 @@ const paywallComponent = `function(props) {
         animation: 'slideUp 0.3s ease-out'
       }
     }, [
-      React.createElement('style', { key: 's' }, '@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}.paywall-card{max-width:960px;margin:0 auto;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:20px}.paywall-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}.headshot{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1F6A96 0%,#2980b9 100%);display:grid;place-items:center;color:white;font-weight:600;font-size:28px;flex-shrink:0}.headshot img{width:100%;height:100%;border-radius:50%;object-fit:cover}.paywall-text h2{margin:0 0 8px 0;font-size:24px;font-weight:600;color:#1a1a1a}.paywall-text p{margin:0;font-size:16px;color:#4a4a4a;line-height:1.5}.cta-buttons{display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px}.btn-primary{background:#1F6A96;color:white;border:none;padding:16px 32px;font-size:18px;font-weight:600;border-radius:8px;cursor:pointer;transition:background 0.2s;text-align:center;text-decoration:none;display:block}.btn-primary:hover{background:#175a82}.btn-secondary{background:transparent;color:#1F6A96;border:2px solid #1F6A96;padding:14px 32px;font-size:16px;font-weight:600;border-radius:8px;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;display:block}.btn-secondary:hover{background:#f5f5f5}.credit-note{font-size:13px;color:#666;margin-top:4px}@media (max-width:390px){.paywall-card{padding:24px 16px}.paywall-text h2{font-size:20px}.btn-primary{font-size:16px;padding:14px 24px}}'),
+      React.createElement('style', { key: 's' }, '@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}.paywall-card{max-width:960px;margin:0 auto;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:20px;max-height:45vh;overflow-y:auto}.paywall-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}.headshot{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1F6A96 0%,#2980b9 100%);display:grid;place-items:center;color:white;font-weight:600;font-size:28px;flex-shrink:0}.headshot img{width:100%;height:100%;border-radius:50%;object-fit:cover}.paywall-text h2{margin:0 0 8px 0;font-size:24px;font-weight:600;color:#1a1a1a}.paywall-text p{margin:0;font-size:16px;color:#4a4a4a;line-height:1.5}.cta-buttons{display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px}.btn-primary{background:#1F6A96;color:white;border:none;padding:16px 32px;font-size:18px;font-weight:600;border-radius:8px;cursor:pointer;transition:background 0.2s;text-align:center;text-decoration:none;display:block}.btn-primary:hover{background:#175a82}.btn-secondary{background:transparent;color:#1F6A96;border:2px solid #1F6A96;padding:14px 32px;font-size:16px;font-weight:600;border-radius:8px;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;display:block}.btn-secondary:hover{background:#f5f5f5}.credit-note{font-size:13px;color:rgba(255,255,255,0.85);margin-top:4px;font-weight:400}@media (max-width:390px){.paywall-card{padding:24px 16px;max-height:50vh}.paywall-text h2{font-size:20px}.btn-primary{font-size:16px;padding:14px 24px}}'),
       React.createElement('div', { className: 'paywall-card' }, [
         React.createElement('div', { className: 'paywall-content', key: 'c' }, [
           React.createElement('div', { className: 'headshot', key: 'h' }, 
             React.createElement('img', { 
-              src: '/images/jason-headshot.webp', 
+              src: '/images/jason-headshot.jpg', 
               alt: 'Jason',
               onError: (e) => {
                 e.currentTarget.style.display = 'none';
