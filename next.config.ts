@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       { source: '/ops', headers: noindexHeaders },
       { source: '/ops/:path*', headers: noindexHeaders },
       { source: '/book/confirmed', headers: noindexHeaders },
+      { source: '/assessment/start', headers: noindexHeaders },
     ]
   },
 }

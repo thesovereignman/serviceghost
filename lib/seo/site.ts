@@ -23,6 +23,7 @@ export const SITEMAP_PATHS = [
   '/terms',
   '/for',
   '/markets',
+  '/ai-answering-service-for-contractors',
 ] as const
 
 export type SitemapPath = (typeof SITEMAP_PATHS)[number]

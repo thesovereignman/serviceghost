@@ -21,9 +21,9 @@ const geistSans = Geist({
   display: "swap",
 });
 
-/** Marketing eyebrows/UI mono — single weight to cut font preloads. */
+/** Marketing eyebrows (400) + Daylight UI labels (500). */
 const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400"],
+  weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
   display: "swap",

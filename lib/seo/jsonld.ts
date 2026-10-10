@@ -197,7 +197,7 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
     name: 'Ghost System',
     description:
-      'One-time install: a lead-capture website you own, a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, and Google Business Profile cleanup. Live in 72 business hours of completed intake and access, or we work free until it is. Includes month one of Ghost Care. A 50% non-refundable deposit reserves one of four weekly install slots.',
+      'One-time install: a lead-capture website you own, a voice agent that answers missed and after-hours calls and hands off by message to the assigned lead manager, and Google Business Profile cleanup. Live in 72 business hours of completed intake and access, or we work free until it is. Includes month one of Ghost Care.',
     price: '4997',
     url: '/ghost-system',
   },
@@ -228,7 +228,7 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
     name: 'Job Leak Scorecard',
     description:
-      'Free scorecard: your Job Leak Score and your top 3 leaks, human-reviewed, back within a day.',
+      'Free scorecard: your Job Leak Score and your top 3 leaks, back in 24 to 48 hours.',
     price: '0',
     url: '/assessment',
   },

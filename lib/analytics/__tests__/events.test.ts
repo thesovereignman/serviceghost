@@ -54,19 +54,20 @@ describe('event property builders', () => {
     expect(
       buildCtaClickedProperties({
         ctaId: 'nav_book',
-        ctaText: 'Fix My Leaks with Jason',
+        ctaText: 'Fix My Leaks',
         page: '/',
         destination: '/book',
       })
     ).toEqual({
       cta_id: 'nav_book',
-      cta_text: 'Fix My Leaks with Jason',
+      cta_text: 'Fix My Leaks',
       page: '/',
       destination: '/book',
     })
     expect(leadAliasId('abc')).toBe('lead_abc')
     expect(normalizeEmail('  Jason@ServiceGhost.AI ')).toBe('jason@serviceghost.ai')
     expect(EVENT.assessment_submitted).toBe('assessment_submitted')
+    expect(EVENT.assessment_url_entered).toBe('assessment_url_entered')
     expect(EVENT.launch_call_booked).toBe('launch_call_booked')
   })
 })

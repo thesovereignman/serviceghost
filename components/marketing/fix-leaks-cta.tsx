@@ -3,7 +3,7 @@
 import type { CSSProperties } from 'react'
 import { TrackedLink } from '@/components/analytics/TrackedLink'
 
-const CTA_TEXT = 'Fix My Leaks with Jason'
+const CTA_TEXT = 'Fix My Leaks'
 
 /** Primary public CTA — free 15-minute call. Subline sits under the button. */
 export function FixLeaksCta({

@@ -55,7 +55,7 @@ export function FooterLanding() {
 }
 
 /** Simple site footer (Aug Pricing / Assessment). */
-export function FooterSite({ tagline = 'Automated, human-reviewed, back within a day.' }: { tagline?: string }) {
+export function FooterSite({ tagline = 'Automated, back in 24 to 48 hours.' }: { tagline?: string }) {
   return (
     <footer className="sg-footer-site" style={{ flexWrap: 'wrap', gap: 16 }}>
       <span>Service Ghost</span>

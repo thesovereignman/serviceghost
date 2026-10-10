@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -13,7 +11,6 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <div className="sg-rail sg-rail-wide">
-      <NavSite />
       <section className="sg-pad" style={{ paddingTop: 68, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div
           style={{
@@ -101,7 +98,6 @@ export default function PrivacyPage() {
           .
         </p>
       </section>
-      <FooterSite tagline="Across the US · privacy@serviceghost.ai" />
     </div>
   )
 }

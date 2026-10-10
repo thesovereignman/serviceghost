@@ -1,182 +1,138 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useRef } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
-import { GhostMark } from '@/components/marketing/ghost-mark'
 import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
-import { captureEvent, identifyEmail } from '@/lib/analytics/posthog'
+import { captureEvent } from '@/lib/analytics/posthog'
+import { EVENT, type AssessmentSurface } from '@/lib/analytics/events'
+import { ASSESSMENT_TRADE_OPTIONS } from '@/lib/leads/trades'
 
 const initial: AssessmentState = null
 
-/** Three-field assessment form — Website, Name, Email (Aug Free Scorecard / Landing wedge). */
 export function AssessmentForm({
   surface = 'page',
+  defaultWebsite = '',
+  defaultTrade = '',
 }: {
-  surface?: 'page' | 'landing'
+  surface?: AssessmentSurface
+  defaultWebsite?: string
+  defaultTrade?: string
 }) {
   const [state, action, pending] = useActionState(submitAssessment, initial)
   const started = useRef(false)
 
-  useEffect(() => {
-    if (state?.status !== 'success' || state.email === 'ok') return
-    identifyEmail(state.email, { website: state.website })
-    // assessment_submitted is captured server-side under this visitor's distinct_id
-  }, [state])
-
   function onStarted() {
     if (started.current) return
     started.current = true
-    captureEvent('assessment_started', { surface })
-  }
-
-  if (state?.status === 'success') {
-    if (surface === 'landing') {
-      return (
-        <div style={{ textAlign: 'center', padding: '14px 0' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
-            <GhostMark size={28} />
-          </div>
-          <div
-            style={{
-              fontFamily: 'var(--sg-font-serif)',
-              fontSize: 28,
-              lineHeight: 1.12,
-              marginBottom: 8,
-            }}
-          >
-            The ghost is on it.
-          </div>
-          <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
-            Your scan lands within a day, sent to {state.email}.
-          </p>
-        </div>
-      )
-    }
-
-    return (
-      <div
-        style={{
-          border: '1.5px solid var(--sg-ink)',
-          background: 'var(--sg-paper)',
-          padding: '34px 30px',
-        }}
-      >
-        <div
-          className="sg-eyebrow"
-          style={{ color: 'var(--sg-madder)', marginBottom: 16, letterSpacing: '0.1em' }}
-        >
-          Scan queued
-        </div>
-        <div
-          style={{
-            fontFamily: 'var(--sg-font-serif)',
-            fontSize: 30,
-            lineHeight: 1.12,
-            letterSpacing: '-0.01em',
-            marginBottom: 14,
-          }}
-        >
-          The ghost is reading {state.website} now.
-        </div>
-        <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--sg-muted)', margin: '0 0 20px' }}>
-          A person reads it before it leaves. The report lands at{' '}
-          <strong style={{ fontWeight: 500, color: 'var(--sg-ink)' }}>{state.email}</strong> within a day.
-        </p>
-        <div
-          style={{
-            borderTop: '1px solid var(--sg-rule)',
-            paddingTop: 16,
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 11,
-            lineHeight: 1.7,
-            color: 'var(--sg-muted)',
-          }}
-        >
-          Nothing else to do. We don&apos;t call.
-        </div>
-      </div>
-    )
+    captureEvent(EVENT.assessment_started, { surface })
   }
 
   const fe = state?.status === 'error' ? state.fieldErrors : undefined
 
   return (
-    <>
-      <div
-        style={{
-          fontFamily: 'var(--sg-font-mono)',
-          fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          color: 'var(--sg-muted)',
-          borderBottom: '1.5px solid var(--sg-ink)',
-          paddingBottom: 10,
-          marginBottom: surface === 'landing' ? 22 : 24,
-        }}
-      >
-        Three fields. That&apos;s the whole form.
-      </div>
-      <form action={action} noValidate>
-        <PhIdentityFields />
-        <input type="hidden" name="surface" value={surface} />
-        <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden style={{ display: 'none' }} />
-        <Field
-          label="Website"
-          name="website"
-          placeholder="marinosplumbing.com"
-          inputMode="url"
-          autoComplete="url"
-          mono
-          error={fe?.website?.[0]}
+    <form action={action} noValidate className="form">
+      <div className="eyebrow">Your site and how to reach you</div>
+      <PhIdentityFields />
+      <input type="hidden" name="surface" value={surface} />
+      <input
+        type="text"
+        name="company_website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        style={{ display: 'none' }}
+      />
+      <Field
+        label="Website"
+        name="website"
+        placeholder="marinosplumbing.com"
+        inputMode="url"
+        autoComplete="url"
+        defaultValue={defaultWebsite}
+        error={fe?.website?.[0]}
+        onFocus={onStarted}
+      />
+      <Field
+        label="Your name"
+        name="name"
+        placeholder="Mike Rivera"
+        autoComplete="name"
+        error={fe?.name?.[0]}
+        onFocus={onStarted}
+      />
+      <Field
+        label="Email"
+        name="email"
+        type="email"
+        placeholder="you@yourbusiness.com"
+        autoComplete="email"
+        inputMode="email"
+        error={fe?.email?.[0]}
+        onFocus={onStarted}
+      />
+      <Field
+        label="Mobile"
+        name="phone"
+        type="tel"
+        placeholder="(512) 555-0148"
+        autoComplete="tel"
+        inputMode="tel"
+        error={fe?.phone?.[0]}
+        onFocus={onStarted}
+      />
+      <Field
+        label="Business name"
+        name="businessName"
+        placeholder="Rivera Plumbing"
+        autoComplete="organization"
+        error={fe?.businessName?.[0]}
+        onFocus={onStarted}
+      />
+      <label className="fl">
+        Trade
+        <select
+          name="businessType"
+          className="input"
+          required
+          defaultValue={defaultTrade}
           onFocus={onStarted}
-        />
-        <Field
-          label="Your name"
-          name="name"
-          placeholder="Mike Rivera"
-          autoComplete="name"
-          error={fe?.name?.[0]}
-          onFocus={onStarted}
-        />
-        <Field
-          label="Where to send it"
-          name="email"
-          type="email"
-          placeholder="marlene@bayridgehvac.com"
-          autoComplete="email"
-          mono
-          error={fe?.email?.[0]}
-          last
-          onFocus={onStarted}
-        />
-        {state?.status === 'error' && !fe ? (
-          <p role="alert" style={{ fontSize: 13.5, color: 'var(--sg-danger)', margin: '0 0 12px' }}>
-            {state.error}
-          </p>
-        ) : null}
-        <button
-          type="submit"
-          disabled={pending}
-          className="sg-btn sg-btn-primary"
-          style={{ width: '100%', padding: 17, marginTop: 6 }}
+          aria-label="Trade"
         >
-          {pending ? 'Reading your site…' : 'Send me the scorecard'}
-        </button>
-      </form>
-      <div
-        style={{
-          fontFamily: 'var(--sg-font-mono)',
-          fontSize: 11,
-          lineHeight: 1.7,
-          color: 'var(--sg-muted)',
-          marginTop: 16,
-        }}
-      >
-        {surface === 'landing'
-          ? "We don't spam you. One scorecard, then silence unless you reply — or talk to Jason for 15 minutes when you want the leaks fixed."
-          : "We don't call. We don't sell your address. One report, then silence unless you reply."}
-      </div>
-    </>
+          <option value="" disabled>
+            Select your trade
+          </option>
+          {ASSESSMENT_TRADE_OPTIONS.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+        {fe?.businessType?.[0] ? <div className="field-err">{fe.businessType[0]}</div> : null}
+      </label>
+      <label className="check-row">
+        <input type="checkbox" name="smsConsent" value="on" />
+        <span>
+          Jason may text this mobile once with your Job Leak Score. Msg &amp; data rates may apply.
+          Reply STOP to opt out.
+        </span>
+      </label>
+      {state?.status === 'error' && !fe ? (
+        <p role="alert" className="field-err">
+          {state.error}
+        </p>
+      ) : null}
+      {state?.status === 'error' && fe ? (
+        <p role="alert" className="field-err">
+          {state.error}
+        </p>
+      ) : null}
+      <button type="submit" disabled={pending} className="btn btn-l btn-ink">
+        {pending ? 'Reading your site…' : 'Send me the scorecard'}
+      </button>
+      <p className="cap" style={{ textAlign: 'center' }}>
+        The scorecard lands in 24 to 48 hours. After you send this, pick a 15-minute slot with Jason.
+      </p>
+    </form>
   )
 }
 
@@ -187,9 +143,8 @@ function Field({
   placeholder,
   autoComplete,
   inputMode,
-  mono,
   error,
-  last,
+  defaultValue,
   onFocus,
 }: {
   label: string
@@ -197,50 +152,26 @@ function Field({
   type?: string
   placeholder?: string
   autoComplete?: string
-  inputMode?: 'url' | 'email' | 'text'
-  mono?: boolean
+  inputMode?: 'url' | 'email' | 'text' | 'tel'
   error?: string
-  last?: boolean
+  defaultValue?: string
   onFocus?: () => void
 }) {
   return (
-    <label style={{ display: 'block', marginBottom: last ? 24 : 18 }}>
-      <span
-        style={{
-          display: 'block',
-          fontFamily: 'var(--sg-font-mono)',
-          fontSize: 'clamp(11px, calc(12.53px - 0.137vw), 12px)',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          color: 'var(--sg-muted)',
-          marginBottom: 7,
-        }}
-      >
-        {label}
-      </span>
+    <label className="fl">
+      {label}
       <input
         name={name}
         type={type}
         placeholder={placeholder}
         autoComplete={autoComplete}
         inputMode={inputMode}
-        className={mono ? 'sg-input' : 'sg-input sg-input-name'}
+        className="input"
         required
+        defaultValue={defaultValue}
         onFocus={onFocus}
       />
-      {error ? (
-        <div
-          style={{
-            fontFamily: 'var(--sg-font-mono)',
-            fontSize: 11.5,
-            lineHeight: 1.5,
-            color: 'var(--sg-madder)',
-            marginTop: 7,
-          }}
-        >
-          {error}
-        </div>
-      ) : null}
+      {error ? <div className="field-err">{error}</div> : null}
     </label>
   )
 }

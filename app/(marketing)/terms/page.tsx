@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -13,7 +11,6 @@ export const metadata = pageMetadata({
 export default function TermsPage() {
   return (
     <div className="sg-rail sg-rail-wide">
-      <NavSite />
       <section className="sg-pad" style={{ paddingTop: 68, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div
           style={{
@@ -50,11 +47,11 @@ export default function TermsPage() {
             ],
             [
               '02 · Payment',
-              'Ghost System $4,997 — a 50% deposit up front, the balance invoiced on go-live. Ghost Care $497 monthly or $4,970/year upfront, no setup fee. Optional Ghost Care Priority add-on $97/mo. The Job Leak Scorecard and the 15-minute call are free. Invoices are due on receipt. Work pauses if an invoice goes 14 days past due. [Jason/counsel: confirm the deposit is non-refundable, and that month one of Ghost Care is included in the Ghost System price, before treating this as binding.]',
+              'Ghost System $4,997. Ghost Care $497 monthly or $4,970/year upfront, no setup fee. Optional Ghost Care Priority add-on $97/mo. The Job Leak Scorecard and the 15-minute call are free. Month one of Ghost Care is included in the Ghost System price. Invoices are due on receipt. Work pauses if an invoice goes 14 days past due.',
             ],
             [
               '03 · Ending it',
-              'Ghost Care: cancel any time, effective at the end of the month you’ve paid for (annual prepaid runs through the year paid). Ghost System: if you cancel after work has begun, you pay for what’s been delivered and keep it. [Jason/counsel: confirm whether the 50% deposit is non-refundable on cancel.]',
+              'Ghost Care: cancel any time, effective at the end of the month you’ve paid for (annual prepaid runs through the year paid). Ghost System: if you cancel after work has begun, you pay for what’s been delivered and keep it.',
             ],
             [
               '04 · What you own',
@@ -103,7 +100,6 @@ export default function TermsPage() {
           .
         </p>
       </section>
-      <FooterSite tagline="Across the US · hello@serviceghost.ai" />
     </div>
   )
 }

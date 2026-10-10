@@ -1,11 +1,14 @@
 'use server'
 
-import { z } from 'zod'
+import { after } from 'next/server'
+import { redirect } from 'next/navigation'
 import { eq, sql } from 'drizzle-orm'
 import { cookies } from 'next/headers'
 import { db } from '@/db'
 import { leads, type Lead } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
+import { assessmentSchema } from '@/lib/leads/assessment-schema'
+import { buildBookingRedirectUrl } from '@/lib/marketing/booking'
 import {
   captureIdentifiedServerEvent,
   parseHiddenField,
@@ -23,35 +26,40 @@ import {
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
 
-const assessmentSchema = z.object({
-  website: z
-    .string()
-    .min(3, "That doesn't look like a web address.")
-    .max(300)
-    .trim()
-    .transform((v) => v.replace(/^https?:\/\//i, '').replace(/\/.*$/, ''))
-    .refine(
-      (v) => /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i.test(v) && !v.includes('..'),
-      "That doesn't look like a full business address — include the domain, e.g. marinosplumbing.com"
-    ),
-  name: z.string().min(1, 'So we know who to write to.').max(120).trim(),
-  email: z
-    .string()
-    .email("That email doesn't look complete — the ghost needs somewhere to send the scan.")
-    .max(200)
-    .trim(),
-})
-
 export type AssessmentState =
   | { status: 'success'; email: string; website: string }
   | { status: 'error'; error: string; fieldErrors?: Record<string, string[]> }
   | null
 
-const SURFACES = new Set<AssessmentSurface>(['page', 'landing', 'hero', 'assessment'])
+const SURFACES = new Set<AssessmentSurface>(['page', 'landing', 'hero', 'assessment', 'start'])
+
+/** Omit `attribution` — staged migration 0004 may not be on prod Postgres. */
+const LEAD_RETURNING = {
+  id: leads.id,
+  createdAt: leads.createdAt,
+  name: leads.name,
+  email: leads.email,
+  phone: leads.phone,
+  websiteUrl: leads.websiteUrl,
+  businessName: leads.businessName,
+  businessType: leads.businessType,
+  notes: leads.notes,
+  source: leads.source,
+  status: leads.status,
+}
+
+function isPreviewDeploy(): boolean {
+  return process.env.VERCEL_ENV === 'preview'
+}
 
 function readSurface(formData: FormData, fallback: AssessmentSurface): AssessmentSurface {
   const raw = String(formData.get('surface') || fallback)
   return SURFACES.has(raw as AssessmentSurface) ? (raw as AssessmentSurface) : fallback
+}
+
+function readSmsConsent(formData: FormData): boolean {
+  const raw = String(formData.get('smsConsent') || '').toLowerCase()
+  return raw === 'on' || raw === 'true' || raw === '1' || raw === 'yes'
 }
 
 async function readSubmittedFirstTouch(formData: FormData): Promise<FirstTouchAttribution | null> {
@@ -122,19 +130,72 @@ async function recordAssessmentAnalytics(opts: {
   }
 }
 
+function scheduleLeadSideEffects(opts: {
+  lead: Lead
+  website: string
+  surface: AssessmentSurface
+  formData: FormData
+  isRepeatEmail: boolean
+}): void {
+  const { lead, website, surface, formData, isRepeatEmail: repeat } = opts
+  after(async () => {
+    try {
+      await notifyNewLead(lead)
+    } catch (err) {
+      console.error('[assessment] notify failed', err)
+    }
+    try {
+      await sendScorecardConfirmation({
+        email: lead.email,
+        name: lead.name,
+        website,
+        leadId: lead.id,
+      })
+    } catch (err) {
+      console.error('[assessment] confirmation email failed', err)
+    }
+    try {
+      const ghl = await syncMarketingLeadToGhl(lead)
+      if (ghl.synced) {
+        console.log('[ghl-lead-sync] ok', { leadId: lead.id, contactId: ghl.contactId })
+      } else {
+        console.log('[ghl-lead-sync] skipped', { leadId: lead.id, reason: ghl.reason })
+      }
+    } catch (err) {
+      console.error('[assessment] ghl sync failed', err)
+    }
+    await recordAssessmentAnalytics({
+      lead,
+      email: lead.email,
+      website,
+      surface,
+      formData,
+      isRepeatEmail: repeat,
+    })
+  })
+}
+
+function parseAssessmentForm(formData: FormData) {
+  return assessmentSchema.safeParse({
+    website: formData.get('website'),
+    name: formData.get('name'),
+    email: formData.get('email'),
+    phone: formData.get('phone'),
+    businessName: formData.get('businessName'),
+    businessType: formData.get('businessType'),
+    smsConsent: readSmsConsent(formData),
+  })
+}
+
 export async function submitAssessment(
   _prev: AssessmentState,
   formData: FormData
 ): Promise<AssessmentState> {
   if (formData.get('company_website')) {
-    return { status: 'success', email: 'ok', website: 'ok' }
+    redirect('/book')
   }
 
-  const parsed = assessmentSchema.safeParse({
-    website: formData.get('website'),
-    name: formData.get('name'),
-    email: formData.get('email'),
-  })
+  const parsed = parseAssessmentForm(formData)
 
   if (!parsed.success) {
     return {
@@ -144,8 +205,31 @@ export async function submitAssessment(
     }
   }
 
-  const { website, name, email } = parsed.data
+  const { website, name, email, phone, businessName, businessType, smsConsent } = parsed.data
   const surface = readSurface(formData, 'assessment')
+  const notes = [
+    'Job Leak Assessment request',
+    surface === 'hero' || surface === 'start' ? `(${surface})` : '',
+    smsConsent
+      ? 'SMS consent: yes — may text once with score.'
+      : 'SMS consent: not given.',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  const bookUrl = buildBookingRedirectUrl({
+    name,
+    email,
+    phone,
+    trade: businessType,
+    website,
+  })
+
+  if (isPreviewDeploy()) {
+    console.log('[assessment] preview skip persist', { website, email, surface })
+    redirect(bookUrl)
+  }
+
   const repeat = await isRepeatEmail(email)
   let lead: Lead | undefined
 
@@ -155,23 +239,24 @@ export async function submitAssessment(
       .values({
         name,
         email,
+        phone,
         websiteUrl: `https://${website}`,
-        notes: 'Job Leak Assessment request',
+        businessName,
+        businessType,
+        notes,
         source: 'assessment',
       })
-      .returning()
-    lead = inserted
+      .returning(LEAD_RETURNING)
+    lead = inserted as Lead
 
     if (lead) {
-      await notifyNewLead(lead)
-      await sendScorecardConfirmation({
-        email,
-        name,
+      scheduleLeadSideEffects({
+        lead,
         website,
-        leadId: lead.id,
+        surface,
+        formData,
+        isRepeatEmail: repeat,
       })
-      await syncMarketingLeadToGhl(lead)
-
       try {
         enqueueScorecardAutoflow(lead)
       } catch (autoErr) {
@@ -186,98 +271,14 @@ export async function submitAssessment(
     }
   }
 
-  await recordAssessmentAnalytics({
-    lead,
-    email,
-    website,
-    surface,
-    formData,
-    isRepeatEmail: repeat,
-  })
-
-  return { status: 'success', email, website }
+  redirect(bookUrl)
 }
 
-/** Hero two-step: URL then email (name optional / derived from email local). */
-const heroSchema = z.object({
-  website: assessmentSchema.shape.website,
-  email: assessmentSchema.shape.email,
-  name: z.string().max(120).trim().optional(),
-})
-
+/** Same six-field capture as `submitAssessment` (hero now redirects client-side; kept for compatibility). */
 export async function submitHeroAssessment(
-  _prev: AssessmentState,
+  prev: AssessmentState,
   formData: FormData
 ): Promise<AssessmentState> {
-  if (formData.get('company_website')) {
-    return { status: 'success', email: 'ok', website: 'ok' }
-  }
-
-  const parsed = heroSchema.safeParse({
-    website: formData.get('website'),
-    email: formData.get('email'),
-    name: formData.get('name') || undefined,
-  })
-
-  if (!parsed.success) {
-    return {
-      status: 'error',
-      error: parsed.error.issues[0]?.message ?? 'Check the fields.',
-      fieldErrors: parsed.error.flatten().fieldErrors,
-    }
-  }
-
-  const { website, email, name } = parsed.data
-  const displayName = name?.trim() || email.split('@')[0] || 'Owner'
-  const surface = readSurface(formData, 'hero')
-  const repeat = await isRepeatEmail(email)
-  let lead: Lead | undefined
-
-  try {
-    const [inserted] = await db
-      .insert(leads)
-      .values({
-        name: displayName,
-        email,
-        websiteUrl: `https://${website}`,
-        notes: 'Job Leak Assessment (hero)',
-        source: 'assessment',
-      })
-      .returning()
-    lead = inserted
-
-    if (lead) {
-      await notifyNewLead(lead)
-      await sendScorecardConfirmation({
-        email,
-        name: displayName,
-        website,
-        leadId: lead.id,
-      })
-      await syncMarketingLeadToGhl(lead)
-
-      try {
-        enqueueScorecardAutoflow(lead)
-      } catch (autoErr) {
-        console.error('[assessment-hero] scorecard autoflow enqueue failed (non-blocking)', autoErr)
-      }
-    }
-  } catch (err) {
-    console.error('[assessment-hero] insert failed', err)
-    return {
-      status: 'error',
-      error: 'Something went wrong on our end — please try again in a minute.',
-    }
-  }
-
-  await recordAssessmentAnalytics({
-    lead,
-    email,
-    website,
-    surface,
-    formData,
-    isRepeatEmail: repeat,
-  })
-
-  return { status: 'success', email, website }
+  if (!formData.get('surface')) formData.set('surface', 'hero')
+  return submitAssessment(prev, formData)
 }

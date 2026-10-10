@@ -20,6 +20,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   '/terms': '2026-10-09',
   '/for': '2026-10-09',
   '/markets': '2026-10-09',
+  '/ai-answering-service-for-contractors': '2026-10-09',
 }
 
 /** Trade and market templates updated with this offer-name pass. */

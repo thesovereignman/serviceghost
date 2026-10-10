@@ -61,11 +61,11 @@ export function generateScorecardConfirmationEmail(params: {
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
                 We're analyzing your site right now to see where leads are slipping through the cracks. 
-                You'll get your personalized scorecard in the next 24-48 hours.
+                You'll get your personalized scorecard in the next 24 to 48 hours.
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">
-                In the meantime, want to fast-track this? <strong>Fix My Leaks with Jason</strong> — 15 minutes, no obligation — and we'll walk 
+                In the meantime, want to fast-track this? <strong>Fix My Leaks</strong> (15 minutes, no obligation) and we'll walk 
                 through your biggest lead-capture opportunities together.
               </p>
               
@@ -75,7 +75,7 @@ export function generateScorecardConfirmationEmail(params: {
                   <td align="center" style="padding:8px 0 24px">
                     <a href="${launchCallUrl}" 
                        style="display:inline-block;padding:16px 32px;background:#111;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600;letter-spacing:-0.01em">
-                      Fix My Leaks with Jason →
+                      Fix My Leaks →
                     </a>
                   </td>
                 </tr>
@@ -123,7 +123,7 @@ export function generateScorecardReadyEmail(params: {
   const launchCallUrl = trackedBookUrl('pathA', lid, params.appUrl)
   
   return {
-    subject: `Your Job Leak Scorecard is ready — ${params.name}`,
+    subject: `Your Job Leak Scorecard is ready: ${params.name}`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -168,12 +168,12 @@ export function generateScorecardReadyEmail(params: {
               </table>
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
-                This scorecard shows exactly where you're losing jobs right now — and what to fix first. 
+                This scorecard shows exactly where you're losing jobs right now, and what to fix first. 
                 It's private, not indexed by search engines.
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">
-                Want to walk through it together? <strong>Fix My Leaks with Jason</strong> — 15 minutes, no obligation — and we'll go over 
+                Want to walk through it together? <strong>Fix My Leaks</strong> (15 minutes, no obligation) and we'll go over 
                 your biggest opportunities.
               </p>
               
@@ -183,7 +183,7 @@ export function generateScorecardReadyEmail(params: {
                   <td align="center" style="padding:8px 0 24px">
                     <a href="${launchCallUrl}" 
                        style="display:inline-block;padding:14px 28px;background:#fff;color:#111;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;border:1.5px solid #e0e0e0">
-                      Fix My Leaks with Jason
+                      Fix My Leaks
                     </a>
                   </td>
                 </tr>
@@ -234,7 +234,7 @@ export function generateLeadNotificationEmail(lead: {
         : lead.source === 'redesign'
           ? 'Redesign landing page ($199 offer)'
           : lead.source === 'contact'
-            ? 'Contact / Fix My Leaks with Jason form'
+            ? 'Contact / Fix My Leaks form'
             : lead.source === 'roof-estimate'
               ? 'Roof estimate calculator (homeowner demo)'
               : lead.source === 'roof-estimate-contractor'

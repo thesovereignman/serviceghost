@@ -43,12 +43,14 @@ export async function syncMarketingLeadToGhl(
 
     // Add tags (separate call — never overwrite existing tags)
     const tags = ['serviceghost.ai']
-    
-    // Add source-specific tag
+
     if (lead.source === 'assessment') {
       tags.push('Assessment')
     } else if (lead.source === 'contact') {
       tags.push('Contact Form')
+    }
+    if (lead.businessType) {
+      tags.push(lead.businessType)
     }
 
     await addTags(contact.id, tags)

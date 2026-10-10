@@ -1,6 +1,4 @@
 import Link from 'next/link'
-import { NavSite } from '@/components/marketing/nav'
-import { FooterSite } from '@/components/marketing/footer'
 import { WaitlistForm } from '@/components/marketing/waitlist-form'
 import { pageMetadata } from '@/lib/seo/metadata'
 
@@ -36,7 +34,6 @@ export default async function WaitlistPage({
 
   return (
     <div className="sg-rail sg-rail-wide">
-      <NavSite />
 
       <section
         className="sg-pad"
@@ -198,8 +195,6 @@ export default async function WaitlistPage({
           <Link href="/waitlist?state=confirm">confirm</Link>
         </p>
       </section>
-
-      <FooterSite />
     </div>
   )
 }
