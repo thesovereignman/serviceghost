@@ -91,7 +91,7 @@ export function GhostCareContent() {
                 business hours of intake and access, or we work free until it is. Then Ghost Care is
                 $497/mo or $4,970/yr if you keep it.
               </p>
-              <p style={{ marginTop: 12 }}>
+              <p className="tert" style={{ marginTop: 12 }}>
                 <a href="/ghost-system">Ghost System</a>
                 {' · '}
                 <a href="/pricing">Pricing</a>

@@ -21,7 +21,7 @@ export function AboutContent() {
               </p>
               <p style={{ marginTop: 16, maxWidth: '54ch' }}>
                 More about the founder, current work, and writing:{' '}
-                <a href="https://jasonrashidnia.com" rel="me">
+                <a href="https://jasonrashidnia.com" rel="me" className="tap-row">
                   jasonrashidnia.com
                 </a>
                 .
