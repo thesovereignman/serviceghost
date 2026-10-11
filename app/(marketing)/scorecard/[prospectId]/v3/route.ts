@@ -173,6 +173,14 @@ const paywallComponent = `function(props) {
     if (sentinelRef.current) {
       observer.observe(sentinelRef.current);
     }
+    const stickyBar = document.querySelector('.mobile-sticky-bar');
+    if (stickyBar) {
+      if (showCard) {
+        stickyBar.classList.add('hide');
+      } else {
+        stickyBar.classList.remove('hide');
+      }
+    }
     return () => {
       if (sentinelRef.current) {
         observer.unobserve(sentinelRef.current);
@@ -196,7 +204,7 @@ const paywallComponent = `function(props) {
   };
 
   return React.createElement('div', null, [
-    React.createElement('style', { key: 'blur-style' }, '.scorecard-locked .finding:nth-child(n+4),.scorecard-locked section:not(#overview):not(#score):not(#fix){position:relative}.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{content:"";position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,0.9) 50%);pointer-events:none;z-index:1}.scorecard-locked .side .nv:not(:nth-child(1)):not(:nth-child(2))::before{content:"🔒";margin-right:6px;opacity:0.6}@media (prefers-reduced-motion:reduce){.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,0.95)}}'),
+    React.createElement('style', { key: 'blur-style' }, '.scorecard-locked .finding:nth-child(n+4),.scorecard-locked section:not(#overview):not(#score):not(#fix){position:relative}.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{content:"";position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,0.9) 50%);pointer-events:none;z-index:1}.scorecard-locked .side .nv:not(:nth-child(1)):not(:nth-child(2))::before{content:"🔒";margin-right:6px;opacity:0.6}@media (prefers-reduced-motion:reduce){.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,0.95)}}.mobile-sticky-bar.hide{display:none!important}'),
     showCard && React.createElement('div', {
       key: 'card',
       style: {
@@ -211,7 +219,7 @@ const paywallComponent = `function(props) {
         animation: 'slideUp 0.3s ease-out'
       }
     }, [
-      React.createElement('style', { key: 's' }, '@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}.paywall-card{max-width:960px;margin:0 auto;padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:20px;max-height:45vh;overflow-y:auto}.paywall-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}.headshot{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1F6A96 0%,#2980b9 100%);display:grid;place-items:center;color:white;font-weight:600;font-size:28px;flex-shrink:0}.headshot img{width:100%;height:100%;border-radius:50%;object-fit:cover}.paywall-text h2{margin:0 0 8px 0;font-size:24px;font-weight:600;color:#1a1a1a}.paywall-text p{margin:0;font-size:16px;color:#4a4a4a;line-height:1.5}.cta-buttons{display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px}.btn-primary{background:#1F6A96;color:white;border:none;padding:16px 32px;font-size:18px;font-weight:600;border-radius:8px;cursor:pointer;transition:background 0.2s;text-align:center;text-decoration:none;display:block}.btn-primary:hover{background:#175a82}.btn-secondary{background:transparent;color:#1F6A96;border:2px solid #1F6A96;padding:14px 32px;font-size:16px;font-weight:600;border-radius:8px;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;display:block}.btn-secondary:hover{background:#f5f5f5}.credit-note{font-size:13px;color:rgba(255,255,255,0.85);margin-top:4px;font-weight:400}@media (max-width:390px){.paywall-card{padding:24px 16px;max-height:50vh}.paywall-text h2{font-size:20px}.btn-primary{font-size:16px;padding:14px 24px}}'),
+      React.createElement('style', { key: 's' }, '@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}.paywall-card{max-width:960px;margin:0 auto;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:9px;max-height:70vh;overflow-y:auto}.paywall-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px}.headshot{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1F6A96 0%,#2980b9 100%);display:grid;place-items:center;color:white;font-weight:600;font-size:16px;flex-shrink:0}.headshot img{width:100%;height:100%;border-radius:50%;object-fit:cover}.paywall-text h2{margin:0 0 3px 0;font-size:15.5px;font-weight:600;color:#1a1a1a;line-height:1.2}.paywall-text p{margin:0;font-size:11.5px;color:#4a4a4a;line-height:1.3}.cta-buttons{display:flex;flex-direction:column;gap:9px;width:100%;max-width:400px}.btn-primary{background:#1F6A96;color:white;border:none;padding:10px 16px;min-height:44px;font-size:13.5px;font-weight:600;border-radius:6px;cursor:pointer;transition:background 0.2s;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center}.btn-primary:hover{background:#175a82}.btn-secondary{background:transparent;color:#1F6A96;border:2px solid #1F6A96;padding:8px 16px;min-height:44px;font-size:12.5px;font-weight:600;border-radius:6px;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.btn-secondary:hover{background:#f5f5f5}.credit-note{font-size:9.5px;color:rgba(255,255,255,0.9);margin-top:2px;font-weight:400;line-height:1.15}'),
       React.createElement('div', { className: 'paywall-card' }, [
         React.createElement('div', { className: 'paywall-content', key: 'c' }, [
           React.createElement('div', { className: 'headshot', key: 'h' }, 
@@ -263,7 +271,7 @@ const paywallComponent = `function(props) {
         boxShadow: '0 -2px 10px rgba(0,0,0,0.1)'
       }
     }, [
-      React.createElement('style', { key: 's' }, '@media (max-width:390px){.mobile-sticky-bar{display:block!important}}.mobile-actions{display:flex;flex-direction:column;gap:8px}.mobile-btn-primary{background:#1F6A96;color:white;border:none;padding:12px 20px;font-size:15px;font-weight:600;border-radius:6px;cursor:pointer;text-align:center;text-decoration:none;display:block}.mobile-btn-secondary{background:transparent;color:#1F6A96;border:none;padding:8px 20px;font-size:14px;font-weight:600;text-align:center;text-decoration:underline;cursor:pointer;display:block}'),
+      React.createElement('style', { key: 's' }, '@media (max-width:390px){.mobile-sticky-bar{display:block!important}}.mobile-sticky-bar{padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.mobile-sticky-bar.hide{opacity:0;pointer-events:none}.mobile-actions{display:flex;flex-direction:column;gap:6px}.mobile-btn-primary{background:#1F6A96;color:white;border:none;padding:11px 18px;min-height:44px;font-size:14px;font-weight:600;border-radius:6px;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.mobile-btn-secondary{background:transparent;color:#1F6A96;border:none;padding:8px 18px;min-height:44px;font-size:13px;font-weight:600;text-align:center;text-decoration:underline;cursor:pointer;display:flex;align-items:center;justify-content:center}'),
       React.createElement('div', { className: 'mobile-actions' }, [
         React.createElement('button', { className: 'mobile-btn-primary', onClick: handleUnlockClick, key: 'p' }, 'Unlock full report: $97'),
         React.createElement('a', {
