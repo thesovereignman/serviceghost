@@ -227,8 +227,8 @@ const paywallComponent = `function(props) {
             })
           ),
           React.createElement('div', { className: 'paywall-text', key: 't' }, [
-            React.createElement('h2', { key: 'h' }, 'See exactly what\\'s costing you customers'),
-            React.createElement('p', { key: 'p' }, 'Your full report shows the AI search rankings, Maps grid, speed breakdown, and competitor analysis buyers use to decide who to call.')
+            React.createElement('h2', { key: 'h' }, 'See every question where AI recommends your competitors'),
+            React.createElement('p', { key: 'p' }, 'Your full report shows which ChatGPT, Gemini, Perplexity, and Google AI questions name other companies instead of you — plus what to fix so AI search starts recommending you.')
           ])
         ]),
         React.createElement('div', { className: 'cta-buttons', key: 'b' }, [

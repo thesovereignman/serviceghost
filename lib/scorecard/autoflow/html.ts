@@ -70,12 +70,13 @@ ${overview(report, m, overallBand)}
 ${scoreSection(report, scores, m, pills, ring, overallBand)}
 ${fixSection(report)}
 ${aiSection(report, pills)}
-${localSection(report, pills)}
-${captureSection(report, pills)}
+${aeoFixesSection(report)}
 ${gbpSection(report, pills)}
 ${reviewsSection(report, pills)}
-${websiteSection(report, pills)}
 ${footprintSection(report, pills)}
+${localSection(report, pills)}
+${websiteSection(report, pills)}
+${captureSection(report, pills)}
 ${marketingSection(report, pills)}
 ${planSection(report)}
 ${bookSection()}
@@ -101,6 +102,18 @@ ${appendix(report, m)}
 
 function overview(r: V3ReportPayload, m: { earned: number; max: number }, bandName: string): string {
   const url = r.websiteLabel
+  const buyer = r.ai.filter((a) => a.kind === 'buyer')
+  const named = buyer.filter((a) => a.checked && a.mentioned).length
+  const asked = buyer.filter((a) => a.checked).length
+  const byEngine = (engine: AiCard['engine']) => buyer.filter((a) => a.engine === engine)
+  const engines: Array<{ key: AiCard['engine']; lab: string; short: string }> = [
+    { key: 'google_ai_overview', lab: 'Google AI Overview', short: 'Google' },
+    { key: 'chatgpt', lab: 'ChatGPT', short: 'ChatGPT' },
+    { key: 'gemini', lab: 'Gemini', short: 'Gemini' },
+    { key: 'perplexity', lab: 'Perplexity', short: 'Perplexity' },
+  ]
+  const instead = unique(buyer.flatMap((a) => a.namedInstead)).slice(0, 6)
+  
   return `<section class="cover" id="overview">
   <div class="cover-band"></div>
   <div class="cover-in">
@@ -112,6 +125,20 @@ function overview(r: V3ReportPayload, m: { earned: number; max: number }, bandNa
       <div class="cover-score mono"><b>${r.result.scores.total}</b>/100<br><span>${m.earned} of ${m.max} pts measured</span></div>
     </div>
     <h1>${esc(r.verdict)}</h1>
+    <div class="aeo-hero">
+      <div class="aeo-stat"><span class="big mono">${named}<small> of ${asked || buyer.length}</small></span><span>AI searches named you</span></div>
+      <div class="engine-checks">
+        ${engines.map((e) => {
+          const set = byEngine(e.key)
+          const n = set.filter((a) => a.mentioned).length
+          const d = set.filter((a) => a.checked).length
+          const checked = d > 0
+          const mark = checked ? (n > 0 ? '✓' : '✗') : '–'
+          return `<div class="eng-check ${checked ? (n > 0 ? 'yes' : 'no') : 'nc'}"><span class="mark">${mark}</span><span class="lab">${esc(e.short)}</span></div>`
+        }).join('')}
+      </div>
+      ${instead.length ? `<p class="named-instead">Named instead of you: ${instead.map((n) => `<span class="pill pill-gray">${esc(n)}</span>`).join(' ')}</p>` : ''}
+    </div>
     <div class="hero">
       <figure class="shot browser hero-desk">
         <div class="bbar"><i></i><i></i><i></i><span class="url">${esc(url)}</span></div>
@@ -237,6 +264,23 @@ function aiMatrixRows(ai: AiCard[]): string {
     }
     return `<tr><td>${esc(p)}</td>${cell('google_ai_overview')}${cell('chatgpt')}${cell('gemini')}${cell('perplexity')}</tr>`
   }).join('')
+}
+
+function aeoFixesSection(r: V3ReportPayload): string {
+  return `<section class="card" id="aeo-fixes">
+  <header class="chead"><h2>What to publish so AI recommends you</h2><span class="sp"></span></header>
+  <p class="cdesc">AI search engines (ChatGPT, Gemini, Perplexity, Google AI Overviews) pull from your Google Business Profile, review sites, directories, and answer-ready content on your site.</p>
+  <div class="cbody">
+    <div class="two">
+      <div class="cardish"><h4>Claim and optimize your Google Business Profile</h4><p>Make sure it's verified, add your category, hours, services, and photos. AI engines use GBP as a primary source for local business recommendations.</p></div>
+      <div class="cardish"><h4>Collect and respond to reviews</h4><p>Get reviews on Google, Yelp, and industry directories. AI engines cite businesses with strong review signals. Respond to every review to show you're active.</p></div>
+      <div class="cardish"><h4>Add structured data (schema markup)</h4><p>Add Organization, LocalBusiness, and FAQ schema to your site. This tells AI engines who you are, what you do, and what questions you answer.</p></div>
+      <div class="cardish"><h4>Publish answer-ready content</h4><p>Write pages that directly answer top buyer questions for your trade and city. Use clear headings, short paragraphs, and cite your credentials.</p></div>
+      <div class="cardish"><h4>Get listed on major directories</h4><p>Claim or create listings on Yelp, BBB, Angi, and trade-specific directories. AI engines cross-reference these sources to verify you're real and established.</p></div>
+      <div class="cardish"><h4>Add llms.txt to your site</h4><p>This file (at yoursite.com/llms.txt) gives AI crawlers guidance on what to show buyers. Include your name, services, service areas, and any special credentials.</p></div>
+    </div>
+  </div>
+</section>`
 }
 
 function localSection(r: V3ReportPayload, pills: Array<{ id: string; earned: number; max: number; band: string; nc: number }>): string {

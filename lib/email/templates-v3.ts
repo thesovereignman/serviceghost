@@ -49,7 +49,7 @@ export function generateScorecardTeaserEmailV3(params: {
   const bookUrl = withEmailTracking(params.bookUrl, 'teaser', params.leadId)
   const leaks = params.leaks.slice(0, 3)
 
-  const subject = `${params.businessName} scored ${params.score}/100. Here are the 3 leaks`
+  const subject = `${params.businessName}: ChatGPT recommends your competitors. Here's where.`
 
   const html = `<!DOCTYPE html>
 <html lang="en">
