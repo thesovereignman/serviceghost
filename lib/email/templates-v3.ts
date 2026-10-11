@@ -3,7 +3,7 @@
  * Email-safe HTML (tables, inline CSS, 600px, dark-mode safe)
  * 
  * Brand colors from V3_STYLES:
- * - Brand: #16181D (Daylight neutral)
+ * - Brand: #D84315 (warm orange CTA accent)
  * - Canvas: #FAFAF7
  * - Card: #FFFFFF
  * - Ink: #16181D
@@ -88,7 +88,7 @@ export function generateScorecardTeaserEmailV3(params: {
           <tr>
             <td style="padding:32px 32px 24px;text-align:center">
               <h1 class="text-ink" style="margin:0 0 8px;font-size:32px;font-weight:600;color:#16181D;letter-spacing:-0.01em">${escapeHtml(params.businessName)}</h1>
-              <div style="display:inline-block;background:#16181D;color:#ffffff;padding:12px 24px;border-radius:8px;font-size:42px;font-weight:700;letter-spacing:-0.02em;margin:16px 0">${params.score}<span style="font-size:28px;font-weight:500;opacity:0.8">/100</span></div>
+              <div style="display:inline-block;background:#D84315;color:#ffffff;padding:12px 24px;border-radius:8px;font-size:42px;font-weight:700;letter-spacing:-0.02em;margin:16px 0">${params.score}<span style="font-size:28px;font-weight:500;opacity:0.8">/100</span></div>
             </td>
           </tr>
 
@@ -121,7 +121,7 @@ export function generateScorecardTeaserEmailV3(params: {
               <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
                 <tr>
                   <td align="center" style="padding:24px 0 8px">
-                    <a href="${teaserUrl}" style="display:inline-block;padding:16px 32px;background:#16181D;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-0.01em">Unlock the full report: $97</a>
+                    <a href="${teaserUrl}" style="display:inline-block;padding:16px 32px;background:#D84315;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-0.01em">Unlock the full report: $97</a>
                   </td>
                 </tr>
                 <tr>
@@ -265,7 +265,7 @@ export function generateUnlockReceiptEmailV3(params: {
               <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
                 <tr>
                   <td align="center" style="padding:8px 0 24px">
-                    <a href="${reportUrl}" style="display:inline-block;padding:16px 32px;background:#16181D;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:600">View Your Full Report</a>
+                    <a href="${reportUrl}" style="display:inline-block;padding:16px 32px;background:#D84315;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:600">View Your Full Report</a>
                   </td>
                 </tr>
               </table>
@@ -281,7 +281,7 @@ export function generateUnlockReceiptEmailV3(params: {
                     <table cellpadding="0" cellspacing="0" border="0" role="presentation">
                       <tr>
                         <td align="center">
-                          <a href="${bookUrl}" style="display:inline-block;padding:14px 28px;background:#16181D;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;font-weight:600">Fix My Leaks</a>
+                          <a href="${bookUrl}" style="display:inline-block;padding:14px 28px;background:#D84315;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;font-weight:600">Fix My Leaks</a>
                         </td>
                       </tr>
                     </table>
