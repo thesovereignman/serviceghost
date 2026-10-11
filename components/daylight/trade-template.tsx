@@ -111,27 +111,6 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
           </div>
         </div>
       </section>
-      {trade.missedCallMath && (
-        <section className="sec tight">
-          <div className="wrap">
-            <div className="sec-head">
-              <div className="eyebrow">The math</div>
-              <h2>What a missed call costs {trade.headlineNoun}.</h2>
-            </div>
-            <p className="answer">
-              {trade.missedCallMath.stat}
-              {trade.missedCallMath.source && (
-                <>
-                  {' '}
-                  <cite style={{ fontSize: 15, color: 'var(--sg-muted)' }}>
-                    Source: {trade.missedCallMath.source}
-                  </cite>
-                </>
-              )}
-            </p>
-          </div>
-        </section>
-      )}
       {trade.jobExamples && trade.jobExamples.length > 0 && (
         <section className="sec band-sand tight">
           <div className="wrap">

@@ -23,7 +23,6 @@ export type Trade = {
   /** AEO question → short answer seeds */
   faqs: { question: string; answer: string }[]
   /** Trade-specific missed-call cost or conversion stat with source */
-  missedCallMath?: { stat: string; source: string }
   /** 2-3 realistic job scenarios for this trade */
   jobExamples?: string[]
   /** Absolute SEO title (core four from the page-keyword map). */
@@ -43,12 +42,12 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Storm and leak calls that hit while crews are on a roof',
       'After-hours emergency texts that go to voicemail',
-      'Mobile sites that can't request an inspection from the driveway',
+      'Mobile sites that can’t request an inspection from the driveway',
     ],
-    urgency: 'Weather and insurance windows don't wait for office hours.',
+    urgency: 'Weather and insurance windows don’t wait for office hours.',
     seoTitle: 'Roofing Answering Service + Website | Service Ghost',
     metaDescription:
-      'Catch storm and leak calls while you're on a roof. Phone agent, a website you own, and Google profile cleanup, live in 72 business hours.',
+      'Catch storm and leak calls while you’re on a roof. Phone agent, a website you own, and Google profile cleanup, live in 72 business hours.',
     h1: 'Roofers: stop losing storm calls to the next number.',
     primaryKeywords: [
       'missed call answering for roofers',
@@ -62,10 +61,6 @@ export const TRADES: Trade[] = [
       'mobile lead capture site roofing',
       'storm lead follow up roofing',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Average roofing job value or missed call conversion rate]]',
-      source: '[[NEED: Industry source for roofing missed call cost]]',
-    },
     jobExamples: [
       'A Saturday morning leak call after Friday night storms — homeowner needs a tarp and inspection before more rain hits Monday',
       'A 6pm call from an adjuster-recommended list after hail damage — three other roofers already called back',
@@ -75,7 +70,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do roofers need Ghost System or just an answering service?',
         answer:
-          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that write the job up and send it to you — so storm and leak jobs don't die in voicemail.',
+          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that write the job up and send it to you — so storm and leak jobs don’t die in voicemail.',
       },
       {
         question: 'How fast can a roofing capture site go live?',
@@ -131,13 +126,9 @@ export const TRADES: Trade[] = [
       'HVAC lead capture website mobile',
       'after hours HVAC dispatch answering',
     ],
-    missedCallMath: {
-      stat: '[[NEED: HVAC average service call value or no-heat emergency conversion rate]]',
-      source: '[[NEED: HVAC industry source for missed emergency call cost]]',
-    },
     jobExamples: [
-      'A 9pm no-heat call in January when it's 19 degrees outside — family with kids needs service tonight',
-      'A Wednesday afternoon no-AC call that comes in while your techs are finishing a compressor swap — homeowner says it's 86 degrees inside',
+      'A 9pm no-heat call in January when it’s 19 degrees outside — family with kids needs service tonight',
+      'A Wednesday afternoon no-AC call that comes in while your techs are finishing a compressor swap — homeowner says it’s 86 degrees inside',
       'A Sunday morning furnace quote follow-up from last week that four other contractors already texted back',
     ],
     faqs: [
@@ -164,7 +155,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do HVAC companies really lose jobs to missed calls?',
         answer:
-          '[[NEED: HVAC stat on after-hours call volume or conversion loss]]. Comfort emergencies don't wait for office hours. The second or third contractor who answers gets the job.',
+          'Comfort emergencies don’t wait for office hours. The second or third contractor who answers gets the job.',
       },
       {
         question: 'How fast can an HVAC capture site go live?',
@@ -182,7 +173,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Burst pipe and drain emergencies after hours',
       'Water heater quote requests that sit cold',
-      'Sites that don't work on a homeowner's phone at 9pm',
+      'Sites that don’t work on a homeowner’s phone at 9pm',
     ],
     urgency: 'Water damage clocks start the moment the call is missed.',
     seoTitle: 'Plumbing Answering Service + Website | Service Ghost',
@@ -200,14 +191,10 @@ export const TRADES: Trade[] = [
       'mobile plumbing lead capture site',
       'emergency plumbing lead capture',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Plumbing emergency call value or burst pipe response time advantage]]',
-      source: '[[NEED: Plumbing industry source for emergency call conversion]]',
-    },
     jobExamples: [
       'A 2am burst pipe under the kitchen sink — water is spraying everywhere and the homeowner shut off the main but needs a plumber now',
       'A Saturday evening sewer backup call before a family dinner — needs same-night or Sunday morning service',
-      'A water heater replacement quote that comes in Thursday at 3pm while you're replacing a sump pump — homeowner is comparing three bids',
+      'A water heater replacement quote that comes in Thursday at 3pm while you’re replacing a sump pump — homeowner is comparing three bids',
     ],
     faqs: [
       {
@@ -228,7 +215,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can Ghost System help during a storm surge?',
         answer:
-          'Yes. When sewer backup and sump pump calls flood your phone, missed and after-hours calls get answered and written up while you're in crawlspaces. Your lead manager gets every job handed off by message.',
+          'Yes. When sewer backup and sump pump calls flood your phone, missed and after-hours calls get answered and written up while you’re in crawlspaces. Your lead manager gets every job handed off by message.',
       },
       {
         question: 'Do plumbers need a fancy website or just a capture site?',
@@ -253,7 +240,7 @@ export const TRADES: Trade[] = [
       'EV charger / generator quote forms that never convert',
       'Desktop-only contractor sites on mobile search',
     ],
-    urgency: 'Safety and power-loss jobs don't schedule themselves from voicemail.',
+    urgency: 'Safety and power-loss jobs don’t schedule themselves from voicemail.',
     seoTitle: 'Electrician Answering Service + Website | Service Ghost',
     metaDescription:
       'A phone agent for missed and after-hours calls, a website you own, and a Google profile that works. Live in 72 business hours or we work free.',
@@ -269,14 +256,10 @@ export const TRADES: Trade[] = [
       'EV charger estimate website',
       'generator install lead capture',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Electrical emergency call value or panel upgrade average job size]]',
-      source: '[[NEED: Electrical contractor industry source for missed call cost]]',
-    },
     jobExamples: [
-      'A 7pm power outage call — breaker won't reset and the homeowner has a home office that needs power by morning',
+      'A 7pm power outage call — breaker won’t reset and the homeowner has a home office that needs power by morning',
       'A Saturday panel upgrade inquiry for an EV charger install — homeowner is comparing bids from three electricians',
-      'A generator quote request that comes in Tuesday at noon while you're running wire in an attic — lead came from a storm prep search',
+      'A generator quote request that comes in Tuesday at noon while you’re running wire in an attic — lead came from a storm prep search',
     ],
     faqs: [
       {
@@ -292,7 +275,7 @@ export const TRADES: Trade[] = [
       {
         question: 'What if a caller needs an electrician tonight for a safety issue?',
         answer:
-          'The Ghost collects the emergency details — what's sparking, smoking, or dead — and hands off by message to your assigned on-call lead manager immediately, so you can decide whether to roll tonight or schedule morning.',
+          'The Ghost collects the emergency details — what’s sparking, smoking, or dead — and hands off by message to your assigned on-call lead manager immediately, so you can decide whether to roll tonight or schedule morning.',
       },
       {
         question: 'Does Ghost System work for commercial electrical contractors?',
@@ -322,7 +305,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Water mitigation calls at 2am',
       'Insurance referral leads that need instant response',
-      'Mobile sites that can't start a claim intake',
+      'Mobile sites that can’t start a claim intake',
     ],
     urgency: 'Mitigation SLAs punish every unanswered ring.',
     primaryKeywords: [
@@ -336,10 +319,6 @@ export const TRADES: Trade[] = [
       'fire restoration missed calls',
       'Lead capture for restoration',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Restoration average job value or insurance referral close rate]]',
-      source: '[[NEED: Restoration industry source]]',
-    },
     jobExamples: [
       'A 3am water damage call — washing machine hose burst and the basement is flooding',
       'A Friday evening fire damage referral from an insurance adjuster — needs mitigation start by Monday',
@@ -395,14 +374,10 @@ export const TRADES: Trade[] = [
       'garage door same day lead capture site',
       'job capture garage door contractors',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Garage door service call value or spring replacement conversion rate]]',
-      source: '[[NEED: Garage door industry source]]',
-    },
     jobExamples: [
-      'A 6:30pm broken spring call — homeowner just got home from work and the door won't open, car is stuck inside',
-      'A Saturday morning opener replacement inquiry — door opens but won't close, and the homeowner needs it fixed before leaving town Sunday',
-      'A Wednesday afternoon same-day service request that comes in while you're finishing an install across town',
+      'A 6:30pm broken spring call — homeowner just got home from work and the door won’t open, car is stuck inside',
+      'A Saturday morning opener replacement inquiry — door opens but won’t close, and the homeowner needs it fixed before leaving town Sunday',
+      'A Wednesday afternoon same-day service request that comes in while you’re finishing an install across town',
     ],
     faqs: [
       {
@@ -413,7 +388,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle emergency and scheduled garage door jobs?',
         answer:
-          'Yes. The Ghost asks what the problem is — won't open, won't close, broken spring, bad opener — writes it up with urgency, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what the problem is — won’t open, won’t close, broken spring, bad opener — writes it up with urgency, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a caller needs same-day service?',
@@ -454,14 +429,10 @@ export const TRADES: Trade[] = [
       'Lead capture for pest control',
       'pest control mobile lead capture site',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Pest control service call value or recurring plan close rate]]',
-      source: '[[NEED: Pest control industry source]]',
-    },
     jobExamples: [
       'An 8pm roach sighting call — homeowner saw them in the kitchen and wants service this week',
       'A Sunday afternoon termite inspection request after a neighbor got treated — homeowner is comparing three bids',
-      'A Thursday morning recurring service inquiry that comes in while you're spraying a commercial account',
+      'A Thursday morning recurring service inquiry that comes in while you’re spraying a commercial account',
     ],
     faqs: [
       {
@@ -482,7 +453,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Does Ghost System work for pest control route businesses?',
         answer:
-          'Yes. When you're on your route and can't answer, missed calls get written up and sent to you so you can follow up between stops or at the end of the day.',
+          'Yes. When you’re on your route and can’t answer, missed calls get written up and sent to you so you can follow up between stops or at the end of the day.',
       },
       {
         question: 'Does the Ghost answer every pest control call?',
@@ -500,7 +471,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'In-home estimate requests after showroom hours',
       'Storm-window and replacement leads that go cold',
-      'Desktop catalogs that don't capture a request on mobile',
+      'Desktop catalogs that don’t capture a request on mobile',
     ],
     urgency: 'High-ticket estimate demand spikes evenings and weekends in growth suburbs.',
     primaryKeywords: [
@@ -513,14 +484,10 @@ export const TRADES: Trade[] = [
       'Lead capture for window companies',
       'after hours window estimate answering',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Window replacement average job value or in-home estimate close rate]]',
-      source: '[[NEED: Windows and doors industry source]]',
-    },
     jobExamples: [
       'A Saturday morning replacement window inquiry — homeowner wants estimates for 12 windows before winter',
       'A Tuesday evening patio door estimate request — old slider is sticking and the homeowner is getting quotes from three companies',
-      'A storm window inquiry Thursday afternoon while you're measuring another job — lead came from a referral',
+      'A storm window inquiry Thursday afternoon while you’re measuring another job — lead came from a referral',
     ],
     faqs: [
       {
@@ -541,7 +508,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do window companies need Ghost System or just a better website?',
         answer:
-          'If estimate requests come by phone and your site doesn't capture them on mobile, you need both: a mobile capture site plus missed and after-hours answering. Ghost System installs both.',
+          'If estimate requests come by phone and your site doesn’t capture them on mobile, you need both: a mobile capture site plus missed and after-hours answering. Ghost System installs both.',
       },
       {
         question: 'Does the Ghost answer every window and door call?',
@@ -569,14 +536,10 @@ export const TRADES: Trade[] = [
       'after hours siding estimate answering',
     ],
     secondaryKeywords: ['Lead capture for siding companies', 'storm siding lead follow up'],
-    missedCallMath: {
-      stat: '[[NEED: Siding replacement average job value or storm lead close rate]]',
-      source: '[[NEED: Siding industry source]]',
-    },
     jobExamples: [
       'A Sunday morning hail damage inquiry after Saturday storms — homeowner needs an estimate before the insurance adjuster comes Tuesday',
       'A Friday evening siding replacement quote request for a whole house — homeowner is comparing four bids',
-      'A Wednesday afternoon storm damage call that comes in while you're on a ladder — wind tore panels off last night',
+      'A Wednesday afternoon storm damage call that comes in while you’re on a ladder — wind tore panels off last night',
     ],
     faqs: [
       {
@@ -597,7 +560,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do siding contractors need this if they already have a website?',
         answer:
-          'If your site doesn't capture estimate requests on a homeowner's phone and missed calls go to voicemail, yes. Ghost System installs a mobile capture site plus missed and after-hours answering.',
+          'If your site doesn’t capture estimate requests on a homeowner’s phone and missed calls go to voicemail, yes. Ghost System installs a mobile capture site plus missed and after-hours answering.',
       },
       {
         question: 'Does the Ghost answer every siding call?',
@@ -615,7 +578,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Attic and spray-foam quote requests after hours',
       'Energy-rebate leads that need a fast write-up',
-      'Sites that don't convert on a homeowner's phone',
+      'Sites that don’t convert on a homeowner’s phone',
     ],
     urgency: 'New-build and retrofit demand in boom metros rewards whoever answers first.',
     primaryKeywords: [
@@ -625,14 +588,10 @@ export const TRADES: Trade[] = [
       'mobile insulation estimate capture',
     ],
     secondaryKeywords: ['Lead capture for insulation', 'attic insulation after hours answering'],
-    missedCallMath: {
-      stat: '[[NEED: Insulation job average value or spray foam estimate close rate]]',
-      source: '[[NEED: Insulation industry source]]',
-    },
     jobExamples: [
-      'A Saturday morning attic insulation quote request — homeowner's cooling bills doubled this summer and they want estimates from three contractors',
+      'A Saturday morning attic insulation quote request — homeowner’s cooling bills doubled this summer and they want estimates from three contractors',
       'A Tuesday evening spray foam inquiry for a new shop building — needs the quote by Friday',
-      'A Thursday afternoon energy rebate call that comes in while you're spraying a job — lead came from a utility program search',
+      'A Thursday afternoon energy rebate call that comes in while you’re spraying a job — lead came from a utility program search',
     ],
     faqs: [
       {
@@ -671,7 +630,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Consultation requests that hit after the sales floor closes',
       'Site-survey follow-ups that stall',
-      'Lead forms that don't sync to a real calendar',
+      'Lead forms that don’t sync to a real calendar',
     ],
     urgency: 'High-ticket consults die when the first response is slow.',
     primaryKeywords: [
@@ -684,14 +643,10 @@ export const TRADES: Trade[] = [
       'Lead capture for solar companies',
       'solar consultation lead capture mobile',
     ],
-    missedCallMath: {
-      stat: '[[NEED: Solar install average value or consultation conversion rate]]',
-      source: '[[NEED: Solar industry source]]',
-    },
     jobExamples: [
       'A Sunday afternoon solar consultation request — homeowner wants to compare quotes from three installers before deciding',
-      'A Wednesday evening site survey follow-up from last week — homeowner is ready to move forward but hasn't heard back',
-      'A Friday morning battery backup inquiry that comes in while you're on a roof — lead came from a local ad',
+      'A Wednesday evening site survey follow-up from last week — homeowner is ready to move forward but hasn’t heard back',
+      'A Friday morning battery backup inquiry that comes in while you’re on a roof — lead came from a local ad',
     ],
     faqs: [
       {
@@ -712,7 +667,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do solar installers need this if they have a sales team?',
         answer:
-          'If consult requests come by phone and your site doesn't capture them on mobile, yes. Ghost System covers missed calls and after-hours while your sales team is off, plus a mobile capture site.',
+          'If consult requests come by phone and your site doesn’t capture them on mobile, yes. Ghost System covers missed calls and after-hours while your sales team is off, plus a mobile capture site.',
       },
       {
         question: 'Does the Ghost answer every solar call?',
@@ -730,7 +685,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Outage-driven generator inquiries after storms',
       'Transfer-switch quotes that never get a callback',
-      'Mobile sites that can't request a site survey',
+      'Mobile sites that can’t request a site survey',
     ],
     urgency: 'Outage spikes are pure after-hours demand.',
     primaryKeywords: [
@@ -740,14 +695,10 @@ export const TRADES: Trade[] = [
       'job capture for generator contractors',
     ],
     secondaryKeywords: ['Lead capture for generator dealers', 'backup power estimate capture'],
-    missedCallMath: {
-      stat: '[[NEED: Generator install average job value or outage-driven inquiry conversion rate]]',
-      source: '[[NEED: Generator industry source]]',
-    },
     jobExamples: [
       'A Saturday night generator inquiry after a 4-hour outage — homeowner wants quotes from three installers by Monday',
       'A Tuesday morning transfer switch estimate request — homeowner already has a generator but needs it wired to the panel',
-      'A Thursday afternoon standby generator call that comes in while you're finishing another install — lead came from a storm prep search',
+      'A Thursday afternoon standby generator call that comes in while you’re finishing another install — lead came from a storm prep search',
     ],
     faqs: [
       {
@@ -786,7 +737,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Storm tree emergencies after hours',
       'Removal quotes that go unanswered while crews are aloft',
-      'Sites that don't capture a request from a phone in the driveway',
+      'Sites that don’t capture a request from a phone in the driveway',
     ],
     urgency: 'Storms create same-day demand — voicemail loses to whoever answers.',
     primaryKeywords: [
@@ -796,14 +747,10 @@ export const TRADES: Trade[] = [
       'job capture for tree companies',
     ],
     secondaryKeywords: ['Lead capture for tree service', 'storm tree emergency answering'],
-    missedCallMath: {
-      stat: '[[NEED: Tree removal average job value or emergency call close rate]]',
-      source: '[[NEED: Tree service industry source]]',
-    },
     jobExamples: [
       'A Saturday night storm tree emergency — oak branch fell on the garage roof and the homeowner needs it off before more weather comes',
       'A Monday morning removal quote request — dead tree is leaning toward the house and needs to come down this week',
-      'A Thursday afternoon trimming inquiry that comes in while you're up in a bucket truck — HOA compliance deadline is next month',
+      'A Thursday afternoon trimming inquiry that comes in while you’re up in a bucket truck — HOA compliance deadline is next month',
     ],
     faqs: [
       {
@@ -824,7 +771,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do tree service companies need this if they already have a website?',
         answer:
-          'If your site doesn't capture removal and trimming requests on a homeowner's phone and missed calls go to voicemail, yes. Ghost System installs a mobile capture site plus missed and after-hours answering.',
+          'If your site doesn’t capture removal and trimming requests on a homeowner’s phone and missed calls go to voicemail, yes. Ghost System installs a mobile capture site plus missed and after-hours answering.',
       },
       {
         question: 'Does the Ghost answer every tree service call?',
@@ -844,7 +791,7 @@ export const TRADES: Trade[] = [
       'Equipment failure calls that hit voicemail',
       'Brochure sites with no mobile request path',
     ],
-    urgency: 'Seasonal peaks and equipment failures don't respect office hours.',
+    urgency: 'Seasonal peaks and equipment failures don’t respect office hours.',
     primaryKeywords: [
       'missed calls pool service company',
       'lead capture website pool contractor',
@@ -852,14 +799,10 @@ export const TRADES: Trade[] = [
       'after hours pool answering',
     ],
     secondaryKeywords: ['Lead capture for pool companies', 'pool remodel estimate capture'],
-    missedCallMath: {
-      stat: '[[NEED: Pool service call value or remodel average job size]]',
-      source: '[[NEED: Pool and spa industry source]]',
-    },
     jobExamples: [
       'A Saturday morning green pool call — homeowner just got back from vacation and the water is algae soup, needs service before a party next weekend',
       'A Tuesday evening pool remodel inquiry — wants to add a spa and resurface, comparing quotes from three contractors',
-      'A Friday afternoon pump failure call that comes in while you're vacuuming another pool — water stopped circulating overnight',
+      'A Friday afternoon pump failure call that comes in while you’re vacuuming another pool — water stopped circulating overnight',
     ],
     faqs: [
       {
@@ -880,7 +823,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do pool companies need this if they run routes?',
         answer:
-          'Yes. When you're on your route and can't answer, missed service and remodel calls get written up and sent to you so you can follow up between stops or at the end of the day.',
+          'Yes. When you’re on your route and can’t answer, missed service and remodel calls get written up and sent to you so you can follow up between stops or at the end of the day.',
       },
       {
         question: 'Does the Ghost answer every pool call?',
@@ -898,7 +841,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Basement leak calls during and after storms',
       'Inspection requests that die overnight',
-      'High-ticket estimate forms that don't work on mobile',
+      'High-ticket estimate forms that don’t work on mobile',
     ],
     urgency: 'Water in the basement makes every unanswered call expensive.',
     primaryKeywords: [
@@ -908,20 +851,16 @@ export const TRADES: Trade[] = [
       'after hours basement waterproofing answering',
     ],
     secondaryKeywords: ['Lead capture for foundation repair', 'crawlspace waterproofing lead capture'],
-    missedCallMath: {
-      stat: '[[NEED: Foundation repair or waterproofing average job value]]',
-      source: '[[NEED: Foundation and waterproofing industry source]]',
-    },
     jobExamples: [
-      'A Sunday morning basement leak call after overnight rain — water is seeping through the foundation wall and the sump pump can't keep up',
+      'A Sunday morning basement leak call after overnight rain — water is seeping through the foundation wall and the sump pump can’t keep up',
       'A Wednesday evening foundation inspection request — cracks in the basement wall and doors are sticking, homeowner wants quotes from three contractors',
-      'A Friday afternoon crawlspace waterproofing inquiry that comes in while you're pouring footer — lead came from a referral',
+      'A Friday afternoon crawlspace waterproofing inquiry that comes in while you’re pouring footer — lead came from a referral',
     ],
     faqs: [
       {
         question: 'Is this only for emergency waterproofing?',
         answer:
-          'Emergency and planned foundation and waterproofing work both fit — Ghost System covers the capture site and missed-call path so quotes don't die overnight.',
+          'Emergency and planned foundation and waterproofing work both fit — Ghost System covers the capture site and missed-call path so quotes don’t die overnight.',
       },
       {
         question: 'Can the Ghost handle foundation and waterproofing calls?',
@@ -956,7 +895,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Kitchen and bath consult requests after showroom hours',
       'Design-lead follow-ups that stall for days',
-      'Portfolio sites that don't capture a consult on mobile',
+      'Portfolio sites that don’t capture a consult on mobile',
     ],
     urgency: 'High-ticket consults go to whoever responds first.',
     primaryKeywords: [
@@ -966,20 +905,16 @@ export const TRADES: Trade[] = [
       'mobile remodel consultation capture',
     ],
     secondaryKeywords: ['Lead capture for remodelers', 'kitchen remodel lead capture'],
-    missedCallMath: {
-      stat: '[[NEED: Remodel average job value or design consult close rate]]',
-      source: '[[NEED: Remodeling industry source]]',
-    },
     jobExamples: [
       'A Saturday morning kitchen remodel inquiry — homeowner wants to gut and rebuild before the holidays, comparing quotes from four contractors',
       'A Tuesday evening bathroom renovation call — small master bath needs a walk-in shower and new tile, budget is around $25k',
-      'A Thursday afternoon whole-house remodel follow-up that comes in while you're on a job walk — lead came from a Houzz search',
+      'A Thursday afternoon whole-house remodel follow-up that comes in while you’re on a job walk — lead came from a Houzz search',
     ],
     faqs: [
       {
-        question: 'We're not an emergency trade — do we still need this?',
+        question: 'We’re not an emergency trade — do we still need this?',
         answer:
-          'If consults and estimates come by phone and your site doesn't capture a request on mobile, yes. Ghost System is for the leak — not only for burst pipes.',
+          'If consults and estimates come by phone and your site doesn’t capture a request on mobile, yes. Ghost System is for the leak — not only for burst pipes.',
       },
       {
         question: 'Can the Ghost handle kitchen and bath remodel calls?',
@@ -1022,14 +957,10 @@ export const TRADES: Trade[] = [
       'mobile painting estimate capture',
     ],
     secondaryKeywords: ['Lead capture for painters', 'after hours painting quotes'],
-    missedCallMath: {
-      stat: '[[NEED: Painting job average value or estimate close rate]]',
-      source: '[[NEED: Painting industry source]]',
-    },
     jobExamples: [
       'A Saturday morning exterior painting inquiry — whole house needs scraping, priming, and two coats before winter, homeowner is comparing five bids',
       'A Wednesday evening interior painting estimate request — three bedrooms and a living room, wants it done before moving in next month',
-      'A Monday afternoon cabinet painting call that comes in while you're on a ladder — kitchen cabinets need refinishing, budget is around $3k',
+      'A Monday afternoon cabinet painting call that comes in while you’re on a ladder — kitchen cabinets need refinishing, budget is around $3k',
     ],
     faqs: [
       {
@@ -1050,7 +981,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do painting contractors need this if they already have a website?',
         answer:
-          'If your site doesn't capture estimate requests on a homeowner's phone and missed calls go to voicemail, yes. Ghost System installs a mobile capture site plus missed and after-hours answering.',
+          'If your site doesn’t capture estimate requests on a homeowner’s phone and missed calls go to voicemail, yes. Ghost System installs a mobile capture site plus missed and after-hours answering.',
       },
       {
         question: 'Does the Ghost answer every painting call?',
@@ -1068,7 +999,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Measure and install requests after store hours',
       'Showroom leads that never get a callback',
-      'Catalog sites that don't capture a request on a phone',
+      'Catalog sites that don’t capture a request on a phone',
     ],
     urgency: 'Move-in and remodel timelines punish slow first response.',
     primaryKeywords: [
@@ -1078,14 +1009,10 @@ export const TRADES: Trade[] = [
       'mobile flooring estimate capture',
     ],
     secondaryKeywords: ['Lead capture for flooring stores', 'hardwood flooring lead capture'],
-    missedCallMath: {
-      stat: '[[NEED: Flooring job average value or in-home measure close rate]]',
-      source: '[[NEED: Flooring industry source]]',
-    },
     jobExamples: [
       'A Saturday afternoon hardwood flooring inquiry — homeowner wants to replace carpet in three bedrooms before moving in, comparing quotes from four stores',
       'A Tuesday evening LVP install request — kitchen, living room, and hallway need new flooring, move-in is in three weeks',
-      'A Thursday morning tile flooring call that comes in while you're on a measure — bathroom floor needs replacing after a leak',
+      'A Thursday morning tile flooring call that comes in while you’re on a measure — bathroom floor needs replacing after a leak',
     ],
     faqs: [
       {
@@ -1134,10 +1061,6 @@ export const TRADES: Trade[] = [
       'job capture for landscapers',
     ],
     secondaryKeywords: ['Lead capture for landscaping', 'lawn care mobile lead capture'],
-    missedCallMath: {
-      stat: '[[NEED: Landscaping job average value or design consult close rate]]',
-      source: '[[NEED: Landscaping industry source]]',
-    },
     jobExamples: [
       'A Saturday morning landscape design inquiry — homeowner wants a patio, fire pit, and plantings before summer, comparing quotes from three companies',
       'A Wednesday evening lawn care estimate request — new subdivision house needs mowing and fertilization starting next month',
@@ -1180,7 +1103,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Driveway and flatwork quotes after hours',
       'Builder and homeowner leads that go cold',
-      'Sites that don't capture a job address on mobile',
+      'Sites that don’t capture a job address on mobile',
     ],
     urgency: 'Weather windows and builder schedules reward a fast write-up.',
     primaryKeywords: [
@@ -1190,20 +1113,16 @@ export const TRADES: Trade[] = [
       'mobile concrete estimate capture',
     ],
     secondaryKeywords: ['Lead capture for concrete contractors', 'asphalt paving lead capture'],
-    missedCallMath: {
-      stat: '[[NEED: Concrete or paving job average value]]',
-      source: '[[NEED: Concrete and paving industry source]]',
-    },
     jobExamples: [
       'A Saturday morning driveway inquiry — homeowner wants to replace cracked asphalt with concrete, comparing quotes from four contractors',
       'A Tuesday afternoon patio slab estimate request — backyard needs a 20x20 pad for a pergola, wants it poured before Memorial Day',
-      'A Thursday evening sidewalk repair call that comes in while you're finishing a pour — city violation notice, needs fixed in two weeks',
+      'A Thursday evening sidewalk repair call that comes in while you’re finishing a pour — city violation notice, needs fixed in two weeks',
     ],
     faqs: [
       {
         question: 'Residential flatwork or commercial lots?',
         answer:
-          'Both fit when the leak is missed calls and a site that doesn't convert on mobile.',
+          'Both fit when the leak is missed calls and a site that doesn’t convert on mobile.',
       },
       {
         question: 'Can the Ghost handle concrete and paving calls?',
@@ -1246,14 +1165,10 @@ export const TRADES: Trade[] = [
       'mobile fence estimate capture',
     ],
     secondaryKeywords: ['Lead capture for fence companies', 'after hours fence quotes'],
-    missedCallMath: {
-      stat: '[[NEED: Fence install average job value]]',
-      source: '[[NEED: Fencing industry source]]',
-    },
     jobExamples: [
       'A Saturday morning privacy fence inquiry — new subdivision backyard needs a 6-foot wood fence before the housewarming party, comparing quotes from five companies',
       'A Tuesday evening storm repair call — wind knocked down 40 feet of fence last night, needs rebuilt this week',
-      'A Thursday afternoon chain-link estimate request that comes in while you're digging post holes — landlord needs a rental property fenced before new tenants move in',
+      'A Thursday afternoon chain-link estimate request that comes in while you’re digging post holes — landlord needs a rental property fenced before new tenants move in',
     ],
     faqs: [
       {
@@ -1302,14 +1217,10 @@ export const TRADES: Trade[] = [
       'job capture for locksmiths',
     ],
     secondaryKeywords: ['Lead capture for locksmiths', 'mobile locksmith lead capture site'],
-    missedCallMath: {
-      stat: '[[NEED: Locksmith service call value or lockout close rate]]',
-      source: '[[NEED: Locksmith industry source]]',
-    },
     jobExamples: [
       'A Friday night lockout call — homeowner locked their keys in the car at a restaurant parking lot, needs service now',
       'A Sunday morning house lockout — elderly homeowner is locked out and sitting on the porch, needs a locksmith within the hour',
-      'A Tuesday afternoon rekey request that comes in while you're on another job — new homeowner needs locks changed before moving in Friday',
+      'A Tuesday afternoon rekey request that comes in while you’re on another job — new homeowner needs locks changed before moving in Friday',
     ],
     faqs: [
       {
@@ -1328,9 +1239,9 @@ export const TRADES: Trade[] = [
           'The Ghost collects the lockout details and location, writes it up, and hands off by message to your assigned lead manager instantly. Your lead manager decides whether you can roll now or give an ETA.',
       },
       {
-        question: 'Do locksmith companies need this if they're listed on directories?',
+        question: 'Do locksmith companies need this if they’re listed on directories?',
         answer:
-          'Directories send calls, but if those calls go to voicemail, the job goes to the next locksmith. Ghost System answers missed and after-hours calls so you don't lose emergency jobs to competitors.',
+          'Directories send calls, but if those calls go to voicemail, the job goes to the next locksmith. Ghost System answers missed and after-hours calls so you don’t lose emergency jobs to competitors.',
       },
       {
         question: 'Does the Ghost answer every locksmith call?',
@@ -1347,7 +1258,7 @@ export const TRADES: Trade[] = [
     headlineNoun: 'appliance repair companies',
     leakExamples: [
       'Same-week repair requests after dinner',
-      'Booking links that don't work on mobile',
+      'Booking links that don’t work on mobile',
       'Missed calls while techs are on prior jobs',
     ],
     urgency: 'Broken appliances create evening call spikes.',
@@ -1358,14 +1269,10 @@ export const TRADES: Trade[] = [
       'mobile appliance repair lead capture',
     ],
     secondaryKeywords: ['Lead capture for appliance repair', 'after hours appliance service answering'],
-    missedCallMath: {
-      stat: '[[NEED: Appliance repair service call value]]',
-      source: '[[NEED: Appliance repair industry source]]',
-    },
     jobExamples: [
-      'A Wednesday evening washer repair call — machine won't drain and the homeowner has a wet load sitting inside, needs service this week',
+      'A Wednesday evening washer repair call — machine won’t drain and the homeowner has a wet load sitting inside, needs service this week',
       'A Saturday morning refrigerator repair inquiry — fridge stopped cooling overnight and food is warming up, needs same-day or Sunday service',
-      'A Monday afternoon dishwasher estimate request that comes in while you're diagnosing another appliance — not draining, homeowner wants it fixed before Thanksgiving',
+      'A Monday afternoon dishwasher estimate request that comes in while you’re diagnosing another appliance — not draining, homeowner wants it fixed before Thanksgiving',
     ],
     faqs: [
       {
@@ -1376,7 +1283,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle appliance repair scheduling?',
         answer:
-          'Yes. The Ghost asks what appliance is broken — washer, dryer, fridge, oven, dishwasher — what it's doing wrong, and the urgency, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what appliance is broken — washer, dryer, fridge, oven, dishwasher — what it’s doing wrong, and the urgency, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if an appliance repair caller wants same-day service?',
