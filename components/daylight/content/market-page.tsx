@@ -81,7 +81,7 @@ export function MarketPageContent({
               <h3>The plan</h3>
               <ul className="check" style={{ marginTop: 12 }}>
                 <li>
-                  <span>Get the free scorecard, or book the 15-minute call.</span>
+                  <span>Get the <Link href="/assessment">free scorecard</Link>, or book the <Link href="/book">15-minute call</Link>.</span>
                 </li>
                 <li>
                   <span>We install the site, the phone agent, and the Google profile.</span>

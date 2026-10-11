@@ -7,7 +7,7 @@ import { breadcrumbSchema, faqPageSchema, FLAGSHIP_OFFERS, graphSchema, serviceS
 export const metadata = pageMetadata({
   title: 'Ghost System: Website + Phone Agent, Live in 72 Hours',
   description:
-    '$4,997 one-time. A website you own, a phone agent that answers missed and after-hours calls and hands off by message to your lead manager, and Google Business Profile cleanup. Live in 72 business hours.',
+    '$4,997 one-time. A website you own, a phone agent on your missed and after-hours calls, and Google profile cleanup. Live in 72 business hours.',
   path: '/ghost-system',
   absolute: true,
 })

@@ -13,7 +13,7 @@ import {
 export const metadata = pageMetadata({
   title: 'Ghost Care: $497/mo, $4,970/yr, Priority $97',
   description:
-    '$497/month, no contract, cancel any month. $4,970/yr upfront. Optional Priority add-on $97/mo for 1-hour response during business hours. Phones and Google profile kept live.',
+    '$497/mo, no contract, cancel any month. $4,970/yr upfront. Priority add-on $97/mo: 1-hour response during business hours.',
   path: '/ghost-care',
   absolute: true,
 })

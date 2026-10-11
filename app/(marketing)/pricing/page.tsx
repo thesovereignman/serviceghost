@@ -7,7 +7,7 @@ import { breadcrumbSchema, faqPageSchema, FLAGSHIP_OFFERS, graphSchema, serviceS
 export const metadata = pageMetadata({
   title: 'Pricing: Ghost System $4,997, Ghost Care $497/mo',
   description:
-    'Ghost System is $4,997 one time, live in 72 business hours or we work free. Ghost Care is $497/mo or $4,970/yr. Priority add-on $97/mo. The leak scorecard is free.',
+    'Ghost System $4,997 one time, live in 72 hours or we work free. Ghost Care $497/mo or $4,970/yr. Priority $97/mo. Scorecard free.',
   path: '/pricing',
   absolute: true,
 })

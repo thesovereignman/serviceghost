@@ -46,6 +46,9 @@ export function DaylightFooter() {
               <li>
                 <Link href="/assessment">Free scorecard</Link>
               </li>
+              <li>
+                <Link href="/book">Book a call</Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -73,6 +76,9 @@ export function DaylightFooter() {
             <ul>
               <li>
                 <Link href="/about">About</Link>
+              </li>
+              <li>
+                <Link href="/ledger">The Ledger</Link>
               </li>
               <li>
                 <Link href="/contact">Contact</Link>

@@ -16,7 +16,7 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 ## Product locks (read before coding)
 
 - **Product name:** Service Ghost (external). “Prospecting Hub” = internal tool name only.
-- **Flagship:** Job Capture Launch **$4,997**
+- **Flagship:** Ghost System **$4,997**
 - **Free wedge:** Job Leak **Scorecard** (never say “audit” on cold)
 - **Warm deep dive:** Assessment **$999**
 - **Public copy:** Say “Free Job Leak Scorecard”; describe account ownership and lead capture in plain language. Keep GHL/GoHighLevel as internal implementation terminology.
