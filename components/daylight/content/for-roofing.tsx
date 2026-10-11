@@ -47,11 +47,6 @@ export function RoofingContent() {
                   src="/daylight/img/trades/roofing-hero.jpg"
                   alt="Roofer tied off on a shingle roof driving a coil nailer while his phone rings in a holster on his hip — the missed call an AI receptionist for roofing companies answers"
                   style={{ objectPosition: '50% 50%' }}
-                  onError={(e) => {
-                    // Fallback to default if roofing image not available yet
-                    e.currentTarget.src = '/daylight/img/S1-B.jpg'
-                    e.currentTarget.alt = 'Contractor walking a job site with a phone in hand'
-                  }}
                 />
                 <span className="tag">Illustrative photo</span>
               </div>
@@ -164,11 +159,6 @@ export function RoofingContent() {
                   src="/daylight/img/trades/roofing-detail.jpg"
                   alt="Coil roofing nailer on an asphalt shingle course with an unanswered call lit on the roofer's belt"
                   style={{ objectPosition: '50% 40%' }}
-                  onError={(e) => {
-                    // Fallback to default if roofing detail image not available yet
-                    e.currentTarget.src = '/daylight/img/S2-T3.jpg'
-                    e.currentTarget.alt = 'Close-up of a contractor at work'
-                  }}
                 />
                 <span className="tag">Illustrative photo</span>
               </div>

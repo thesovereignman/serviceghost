@@ -45,19 +45,19 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Storm and leak calls that hit while crews are on a roof',
       'After-hours emergency texts that go to voicemail',
-      'Mobile sites that can't request an inspection from the driveway',
+      'Mobile sites that can’t request an inspection from the driveway',
     ],
-    urgency: 'Weather and insurance windows don't wait for office hours.',
+    urgency: 'Weather and insurance windows don’t wait for office hours.',
     seoTitle: 'AI Receptionist & Answering Service for Roofers | Service Ghost',
     metaDescription:
       'AI receptionist for roofing companies: storm and leak calls answered, written up, and sent to you. Plus a site you own. Live in 72 business hours.',
-    h1: 'Roofers: an AI receptionist that catches storm calls you can't.',
+    h1: 'Roofers: an AI receptionist that catches storm calls you can’t.',
     heroImage: '/daylight/img/trades/roofing-hero.jpg',
     heroAlt:
       'Roofer tied off on a shingle roof driving a coil nailer while his phone rings in a holster on his hip — the missed call an AI receptionist for roofing companies answers',
     detailImage: '/daylight/img/trades/roofing-detail.jpg',
     detailAlt:
-      'Coil roofing nailer on an asphalt shingle course with an unanswered call lit on the roofer's belt',
+      'Coil roofing nailer on an asphalt shingle course with an unanswered call lit on the roofer’s belt',
     primaryKeywords: [
       'ai receptionist for roofing companies',
       'roofing answering service',
@@ -81,7 +81,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Do roofers need Ghost System or just an answering service?',
         answer:
-          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that write the job up and send it to you — so storm and leak jobs don't die in voicemail.',
+          'An answering service takes a message. Ghost System installs a mobile lead-capture website you own plus missed-call and after-hours paths that write the job up and send it to you — so storm and leak jobs don’t die in voicemail.',
       },
       {
         question: 'How fast can a roofing capture site go live?',
@@ -96,7 +96,7 @@ export const TRADES: Trade[] = [
       {
         question: 'How do roofers handle calls during storm season?',
         answer:
-          'Most roofers lose storm calls to voicemail when crews are on roofs. Ghost System answers those calls, writes them up, and sends the details to your lead manager — so storm jobs don't go to the next number.',
+          'Most roofers lose storm calls to voicemail when crews are on roofs. Ghost System answers those calls, writes them up, and sends the details to your lead manager — so storm jobs don’t go to the next number.',
       },
     ],
   },
@@ -144,7 +144,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Burst pipe and drain emergencies after hours',
       'Water heater quote requests that sit cold',
-      'Sites that don't work on a homeowner's phone at 9pm',
+      'Sites that don’t work on a homeowner’s phone at 9pm',
     ],
     urgency: 'Water damage clocks start the moment the call is missed.',
     seoTitle: 'Plumbing Answering Service + Website | Service Ghost',
@@ -181,7 +181,7 @@ export const TRADES: Trade[] = [
       'EV charger / generator quote forms that never convert',
       'Desktop-only contractor sites on mobile search',
     ],
-    urgency: 'Safety and power-loss jobs don't schedule themselves from voicemail.',
+    urgency: 'Safety and power-loss jobs don’t schedule themselves from voicemail.',
     seoTitle: 'Electrician Answering Service + Website | Service Ghost',
     metaDescription:
       'A phone agent for missed and after-hours calls, a website you own, and a Google profile that works. Live in 72 business hours or we work free.',
@@ -216,7 +216,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Water mitigation calls at 2am',
       'Insurance referral leads that need instant response',
-      'Mobile sites that can't start a claim intake',
+      'Mobile sites that can’t start a claim intake',
     ],
     urgency: 'Mitigation SLAs punish every unanswered ring.',
     primaryKeywords: [
@@ -307,7 +307,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'In-home estimate requests after showroom hours',
       'Storm-window and replacement leads that go cold',
-      'Desktop catalogs that don't capture a request on mobile',
+      'Desktop catalogs that don’t capture a request on mobile',
     ],
     urgency: 'High-ticket estimate demand spikes evenings and weekends in growth suburbs.',
     primaryKeywords: [
@@ -364,7 +364,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Attic and spray-foam quote requests after hours',
       'Energy-rebate leads that need a fast write-up',
-      'Sites that don't convert on a homeowner's phone',
+      'Sites that don’t convert on a homeowner’s phone',
     ],
     urgency: 'New-build and retrofit demand in boom metros rewards whoever answers first.',
     primaryKeywords: [
@@ -391,7 +391,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Consultation requests that hit after the sales floor closes',
       'Site-survey follow-ups that stall',
-      'Lead forms that don't sync to a real calendar',
+      'Lead forms that don’t sync to a real calendar',
     ],
     urgency: 'High-ticket consults die when the first response is slow.',
     primaryKeywords: [
@@ -421,7 +421,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Outage-driven generator inquiries after storms',
       'Transfer-switch quotes that never get a callback',
-      'Mobile sites that can't request a site survey',
+      'Mobile sites that can’t request a site survey',
     ],
     urgency: 'Outage spikes are pure after-hours demand.',
     primaryKeywords: [
@@ -448,7 +448,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Storm tree emergencies after hours',
       'Removal quotes that go unanswered while crews are aloft',
-      'Sites that don't capture a request from a phone in the driveway',
+      'Sites that don’t capture a request from a phone in the driveway',
     ],
     urgency: 'Storms create same-day demand — voicemail loses to whoever answers.',
     primaryKeywords: [
@@ -477,7 +477,7 @@ export const TRADES: Trade[] = [
       'Equipment failure calls that hit voicemail',
       'Brochure sites with no mobile request path',
     ],
-    urgency: 'Seasonal peaks and equipment failures don't respect office hours.',
+    urgency: 'Seasonal peaks and equipment failures don’t respect office hours.',
     primaryKeywords: [
       'missed calls pool service company',
       'lead capture website pool contractor',
@@ -502,7 +502,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Basement leak calls during and after storms',
       'Inspection requests that die overnight',
-      'High-ticket estimate forms that don't work on mobile',
+      'High-ticket estimate forms that don’t work on mobile',
     ],
     urgency: 'Water in the basement makes every unanswered call expensive.',
     primaryKeywords: [
@@ -516,7 +516,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Is this only for emergency waterproofing?',
         answer:
-          'Emergency and planned foundation/waterproofing work both fit — Ghost System covers the capture site and missed-call path so quotes don't die overnight.',
+          'Emergency and planned foundation/waterproofing work both fit — Ghost System covers the capture site and missed-call path so quotes don’t die overnight.',
       },
     ],
   },
@@ -531,7 +531,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Kitchen and bath consult requests after showroom hours',
       'Design-lead follow-ups that stall for days',
-      'Portfolio sites that don't capture a consult on mobile',
+      'Portfolio sites that don’t capture a consult on mobile',
     ],
     urgency: 'High-ticket consults go to whoever responds first.',
     primaryKeywords: [
@@ -543,9 +543,9 @@ export const TRADES: Trade[] = [
     secondaryKeywords: ['Lead capture for remodelers', 'kitchen remodel lead capture'],
     faqs: [
       {
-        question: 'We're not an emergency trade — do we still need this?',
+        question: 'We’re not an emergency trade — do we still need this?',
         answer:
-          'If consults and estimates come by phone and your site doesn't capture a request on mobile, yes. Ghost System is for the leak — not only for burst pipes.',
+          'If consults and estimates come by phone and your site doesn’t capture a request on mobile, yes. Ghost System is for the leak — not only for burst pipes.',
       },
     ],
   },
@@ -585,7 +585,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Measure and install requests after store hours',
       'Showroom leads that never get a callback',
-      'Catalog sites that don't capture a request on a phone',
+      'Catalog sites that don’t capture a request on a phone',
     ],
     urgency: 'Move-in and remodel timelines punish slow first response.',
     primaryKeywords: [
@@ -639,7 +639,7 @@ export const TRADES: Trade[] = [
     leakExamples: [
       'Driveway and flatwork quotes after hours',
       'Builder and homeowner leads that go cold',
-      'Sites that don't capture a job address on mobile',
+      'Sites that don’t capture a job address on mobile',
     ],
     urgency: 'Weather windows and builder schedules reward a fast write-up.',
     primaryKeywords: [
@@ -653,7 +653,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Residential flatwork or commercial lots?',
         answer:
-          'Both fit when the leak is missed calls and a site that doesn't convert on mobile.',
+          'Both fit when the leak is missed calls and a site that doesn’t convert on mobile.',
       },
     ],
   },
@@ -719,7 +719,7 @@ export const TRADES: Trade[] = [
     headlineNoun: 'appliance repair companies',
     leakExamples: [
       'Same-week repair requests after dinner',
-      'Booking links that don't work on mobile',
+      'Booking links that don’t work on mobile',
       'Missed calls while techs are on prior jobs',
     ],
     urgency: 'Broken appliances create evening call spikes.',
