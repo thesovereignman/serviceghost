@@ -1,7 +1,8 @@
 import { env } from '@/lib/env'
 import type { Lead } from '@/db/schema'
 import { sendEmailViaSES, isSESConfigured } from '@/lib/email/ses'
-import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail, generateScorecardTeaserEmail } from '@/lib/email/templates'
+import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail } from '@/lib/email/templates'
+import { generateScorecardTeaserEmailV3 } from '@/lib/email/templates-v3'
 import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
 
 /**
@@ -12,6 +13,7 @@ async function sendEmail(params: {
   to: string[]
   subject: string
   html: string
+  text?: string
   replyTo?: string
 }): Promise<boolean> {
   // Prefer SES when configured
@@ -47,6 +49,7 @@ async function sendEmail(params: {
         reply_to: params.replyTo,
         subject: params.subject,
         html: params.html,
+        text: params.text,
       }),
     })
     
@@ -173,7 +176,7 @@ export async function sendScorecardReadyEmail(params: {
 
 /**
  * Transactional teaser of a generated Scorecard 3.0. Only sent to the submitter.
- * Never throws.
+ * Never throws. Uses V3 branded template with leak cards.
  */
 export async function sendScorecardTeaserEmail(params: {
   email: string
@@ -182,7 +185,7 @@ export async function sendScorecardTeaserEmail(params: {
   website: string
   score: number
   verdict: string
-  findings: string[]
+  leaks: Array<{ title: string; comparison: string }>
   teaserUrl: string
   leadId?: string
 }): Promise<{ success: boolean }> {
@@ -191,13 +194,13 @@ export async function sendScorecardTeaserEmail(params: {
     return { success: false }
   }
 
-  const { subject, html } = generateScorecardTeaserEmail({
+  const { subject, html, text } = generateScorecardTeaserEmailV3({
     name: params.name,
     businessName: params.businessName,
     website: params.website,
     score: params.score,
     verdict: params.verdict,
-    findings: params.findings,
+    leaks: params.leaks,
     teaserUrl: params.teaserUrl,
     bookUrl: BOOK_URL,
     leadId: params.leadId,
@@ -207,6 +210,7 @@ export async function sendScorecardTeaserEmail(params: {
     to: [params.email],
     subject,
     html,
+    text,
     replyTo: env.SES_REPLY_TO_EMAIL,
   })
 

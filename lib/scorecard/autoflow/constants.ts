@@ -11,8 +11,8 @@ export const CONTACT_PHONE_DISPLAY = '(774) 446-7821'
 export const CONTACT_PHONE_E164 = '+17744467821'
 
 export const PREPARED_BY = 'Prepared by Jason Ultraman · Service Ghost'
-export const CTA_LABEL = 'Walk through this with Jason · 15 min'
-export const CTA_BUTTON = 'Book 15 min'
+export const CTA_LABEL = 'Fix My Leaks'
+export const CTA_BUTTON = 'Fix My Leaks'
 
 export const PROCEED_ACCESS_ID = '6d7c0a3a-4202-4d6a-a193-a5cf84c51027'
 export const POWER_ACCESS_CONTROL_ID = 'df94e858-fc38-430e-889b-13277e222de6'

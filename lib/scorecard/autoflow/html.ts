@@ -13,7 +13,7 @@ import { measuredLabel } from './copy'
 import { V3_STYLES } from './styles'
 import type { AiCard, DirectoryRow, MapsGridKeyword, V3ReportPayload } from './types'
 
-export function renderV3Html(report: V3ReportPayload): string {
+export function renderV3Html(report: V3ReportPayload, options?: { locked?: boolean }): string {
   const { result } = report
   const scores = result.scores
   const m = measuredLabel(scores)
@@ -26,6 +26,8 @@ export function renderV3Html(report: V3ReportPayload): string {
   })
   const overallBand = band(m.earned, m.max)
   const ring = ringDash(scores.total)
+  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY || ''
+  const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
 
   return `<!doctype html>
 <html lang="en">
@@ -39,6 +41,10 @@ export function renderV3Html(report: V3ReportPayload): string {
 <style>${V3_STYLES}
 :root{--brand:${brand};--brand-text:${brand};}
 </style>
+${posthogKey ? `<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('${posthogKey}',{api_host:'${posthogHost}',person_profiles:'identified_only',capture_pageview:false,disable_session_recording:true,enable_heatmaps:false})
+</script>` : ''}
 </head>
 <body class="va">
 <header class="topbar" id="topbar">
@@ -56,7 +62,7 @@ export function renderV3Html(report: V3ReportPayload): string {
   <a href="#fix" class="nv"><span>Fix these first</span><span class="mono small">${report.findings.length}</span></a>
   ${pills.map((p) => `<a href="#${p.id}" class="nv"><span>${esc(p.label)}</span><span class="pill pill-${p.band}">${p.earned}/${p.max}</span></a>`).join('')}
   <a href="#plan" class="nv"><span>What we'd fix first</span></a>
-  <a href="${BOOK_URL}" class="nv cta-nv" target="_blank" rel="noopener noreferrer">Book 15 min with Jason</a>
+  <a href="${BOOK_URL}" class="nv cta-nv" target="_blank" rel="noopener noreferrer">Fix My Leaks</a>
 </nav>
 </aside>
 <main>
@@ -95,6 +101,18 @@ ${appendix(report, m)}
 
 function overview(r: V3ReportPayload, m: { earned: number; max: number }, bandName: string): string {
   const url = r.websiteLabel
+  const buyer = r.ai.filter((a) => a.kind === 'buyer')
+  const named = buyer.filter((a) => a.checked && a.mentioned).length
+  const asked = buyer.filter((a) => a.checked).length
+  const byEngine = (engine: AiCard['engine']) => buyer.filter((a) => a.engine === engine)
+  const engines: Array<{ key: AiCard['engine']; lab: string; short: string }> = [
+    { key: 'google_ai_overview', lab: 'Google AI Overview', short: 'Google' },
+    { key: 'chatgpt', lab: 'ChatGPT', short: 'ChatGPT' },
+    { key: 'gemini', lab: 'Gemini', short: 'Gemini' },
+    { key: 'perplexity', lab: 'Perplexity', short: 'Perplexity' },
+  ]
+  const instead = unique(buyer.flatMap((a) => a.namedInstead)).slice(0, 6)
+  
   return `<section class="cover" id="overview">
   <div class="cover-band"></div>
   <div class="cover-in">
@@ -106,6 +124,20 @@ function overview(r: V3ReportPayload, m: { earned: number; max: number }, bandNa
       <div class="cover-score mono"><b>${r.result.scores.total}</b>/100<br><span>${m.earned} of ${m.max} pts measured</span></div>
     </div>
     <h1>${esc(r.verdict)}</h1>
+    <div class="aeo-hero">
+      <div class="aeo-stat"><span class="big mono">${named}<small> of ${asked || buyer.length}</small></span><span>AI searches named you</span></div>
+      <div class="engine-checks">
+        ${engines.map((e) => {
+          const set = byEngine(e.key)
+          const n = set.filter((a) => a.mentioned).length
+          const d = set.filter((a) => a.checked).length
+          const checked = d > 0
+          const mark = checked ? (n > 0 ? '✓' : '✗') : '–'
+          return `<div class="eng-check ${checked ? (n > 0 ? 'yes' : 'no') : 'nc'}"><span class="mark">${mark}</span><span class="lab">${esc(e.short)}</span></div>`
+        }).join('')}
+      </div>
+      ${instead.length ? `<p class="named-instead">Named instead of you: ${instead.map((n) => `<span class="pill pill-gray">${esc(n)}</span>`).join(' ')}</p>` : ''}
+    </div>
     <div class="hero">
       <figure class="shot browser hero-desk">
         <div class="bbar"><i></i><i></i><i></i><span class="url">${esc(url)}</span></div>
@@ -398,7 +430,7 @@ function planSection(r: V3ReportPayload): string {
 }
 
 function bookSection(): string {
-  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><img src="/images/jason-headshot.webp" alt="Jason, Service Ghost" width="160" height="160" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div><h2>${esc(CTA_LABEL)}</h2><p>Jason Ultraman, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><div class="cal-h mono">Service Ghost calendar · 15 min walkthrough</div><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
+  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><img src="/images/jason-headshot.webp" alt="Jason, Service Ghost" width="160" height="160" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div><h2>${esc(CTA_LABEL)}</h2><p class="subline" style="margin:-8px 0 16px;font-size:15px;color:#666;">15 minutes, no obligation</p><p>Jason Ultraman, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><a class="cal-h mono" href="${BOOK_URL}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">Book a call with Jason \u2192</a><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
 }
 
 function appendix(r: V3ReportPayload, m: { earned: number; max: number }): string {

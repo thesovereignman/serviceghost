@@ -204,6 +204,7 @@ export const scorecardV3Reports = pgTable('scorecard_v3_reports', {
   html: text('html'),
   teaser: jsonb('teaser'),
   teaserEmailSentAt: timestamp('teaser_email_sent_at', { withTimezone: true }),
+  unlockedAt: timestamp('unlocked_at', { withTimezone: true }),
   version: text('version').notNull().default('3.0'),
 })
 

@@ -317,7 +317,10 @@ async function deliverTeaser(
       website: payload.websiteLabel,
       score: payload.result.scores.total,
       verdict: payload.verdict,
-      findings: payload.findings.slice(0, 3).map((f) => f.title),
+      leaks: payload.findings.slice(0, 3).map((f) => ({
+        title: f.title,
+        comparison: f.fact,
+      })),
       teaserUrl: `${appUrl.replace(/\/$/, '')}${teaserPath}`,
       leadId: lead.id,
     })

@@ -17,10 +17,12 @@ const NOINDEX = {
 } as const
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ prospectId: string }> },
 ) {
   const { prospectId } = await context.params
+  const url = new URL(request.url)
+  const unlockedParam = url.searchParams.get('unlocked')
 
   if (prospectId === PROCEED_ACCESS_ID) {
     const body = await readFile(HTML_PATH)
@@ -33,7 +35,7 @@ export async function GET(
   }
 
   if (prospectId === AUTOFLOW_FIXTURE_ID && isScorecardAutoflowFixture()) {
-    const html = renderV3Html(fixtureV3Report(prospectId))
+    const html = renderV3Html(fixtureV3Report(prospectId), { locked: false })
     return new Response(html, { status: 200, headers: NOINDEX })
   }
 
@@ -41,12 +43,18 @@ export async function GET(
     const { db } = await import('@/db')
     const { scorecardV3Reports } = await import('@/db/schema')
     const [row] = await db
-      .select({ html: scorecardV3Reports.html, status: scorecardV3Reports.status })
+      .select({ 
+        html: scorecardV3Reports.html, 
+        status: scorecardV3Reports.status,
+        unlockedAt: scorecardV3Reports.unlockedAt 
+      })
       .from(scorecardV3Reports)
       .where(eq(scorecardV3Reports.id, prospectId))
       .limit(1)
     if (row?.html && row.status === 'ready') {
-      return new Response(row.html, { status: 200, headers: NOINDEX })
+      const isUnlocked = Boolean(row.unlockedAt)
+      const html = injectPaywall(row.html, prospectId, isUnlocked, unlockedParam === 'true')
+      return new Response(html, { status: 200, headers: NOINDEX })
     }
   } catch (err) {
     console.error('[scorecard-v3] lookup failed', {
@@ -57,3 +65,224 @@ export async function GET(
 
   return new Response(null, { status: 404 })
 }
+
+function injectPaywall(html: string, scorecardId: string, unlocked: boolean, justUnlocked: boolean): string {
+  // Add locked class to body if not unlocked
+  const bodyClass = unlocked ? '' : ' scorecard-locked'
+  html = html.replace('<body class="va">', `<body class="va${bodyClass}">`)
+  
+  // Inject sentinel after fix section (right before AI section)
+  if (!unlocked) {
+    html = html.replace(
+      /<\/section>(?=[\s\n]*<section[^>]*id="ai")/,
+      '</section>\n<div id="leak3-sentinel"></div>'
+    )
+  }
+  
+  // If unlocked, inject booking sections
+  if (unlocked) {
+    // Inject slim thank-you banner after header
+    const thankYouBanner = `
+<div class="unlock-banner" style="background:#D84315;color:white;padding:16px 24px;text-align:center;font-size:15px;line-height:1.5;">
+  <strong>✓ Report unlocked!</strong> Your $97 will be credited toward Ghost System within 30 days. <a href="https://serviceghost.ai/book" onclick="if(typeof window.posthog!=='undefined'){window.posthog.capture('unlocked_book_clicked',{scorecard_id:'${scorecardId}',location:'banner'})}" style="color:white;text-decoration:underline;font-weight:600;">Book a call with Jason</a> to get started.
+</div>`
+    html = html.replace('</header>', `</header>${thankYouBanner}`)
+    
+    // Inject full booking CTA before footer
+    const bookingBlock = `
+<section class="card unlock-booking" style="margin-top:48px;">
+  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;padding:48px 24px;">
+    <div class="headshot" style="width:80px;height:80px;border-radius:50%;background:#E7E6E1;display:grid;place-items:center;color:#6B7180;font-weight:600;font-size:28px;">
+      <img src="/images/jason-headshot.jpg" alt="Jason" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.textContent='JU';">
+    </div>
+    <div>
+      <h2 style="margin:0 0 12px 0;font-size:28px;font-weight:600;color:#16181D;">Ready to fix these? Book a call with Jason to get started.</h2>
+      <p style="margin:0;font-size:17px;color:#3F4450;line-height:1.6;">15 minutes to walk through your scorecard and map out the fix plan. No pitch deck, no obligation. Your $97 will be credited toward the Ghost System ($4,997) within 30 days of purchase.</p>
+    </div>
+    <a href="https://serviceghost.ai/book" onclick="if(typeof window.posthog!=='undefined'){window.posthog.capture('unlocked_book_clicked',{scorecard_id:'${scorecardId}',location:'bottom_cta'})}" class="btn" style="background:#D84315;color:white;border:none;padding:16px 48px;font-size:18px;font-weight:600;border-radius:8px;text-decoration:none;display:inline-block;transition:background 0.2s;">Fix My Leaks</a>
+  </div>
+</section>`
+    html = html.replace('<footer class="foot">', `${bookingBlock}<footer class="foot">`)
+  }
+  
+  // Inject paywall component before </body>
+  const paywallScript = `
+<div id="paywall-root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script>
+(function() {
+  const ScorecardV3Paywall = ${paywallComponent};
+  const container = document.getElementById('paywall-root');
+  const root = ReactDOM.createRoot(container);
+  root.render(React.createElement(ScorecardV3Paywall, { 
+    scorecardId: '${scorecardId}', 
+    unlocked: ${unlocked}
+  }));
+  ${justUnlocked ? `
+  if (typeof window !== 'undefined' && window.posthog) {
+    window.posthog.capture('unlock_success_viewed', { scorecard_id: '${scorecardId}' });
+  }
+  ` : ''}
+})();
+</script>`
+  
+  html = html.replace('</body>', `${paywallScript}</body>`)
+  
+  return html
+}
+
+// Minified paywall component as string for injection
+const paywallComponent = `function(props) {
+  const { useState, useEffect, useRef } = React;
+  const [showCard, setShowCard] = useState(false);
+  const [hasScrolledPast, setHasScrolledPast] = useState(false);
+  const sentinelRef = useRef(null);
+  const cardShownRef = useRef(false);
+  const teaserViewedRef = useRef(false);
+
+  useEffect(() => {
+    if (props.unlocked) return;
+    if (!teaserViewedRef.current && typeof window.posthog !== 'undefined') {
+      window.posthog.capture('teaser_viewed', { scorecard_id: props.scorecardId });
+      teaserViewedRef.current = true;
+    }
+    const sentinel = document.getElementById('leak3-sentinel');
+    if (sentinel) {
+      sentinelRef.current = sentinel;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
+          if (!hasScrolledPast) {
+            setHasScrolledPast(true);
+            if (typeof window.posthog !== 'undefined') {
+              window.posthog.capture('leaks_scrolled_past', { scorecard_id: props.scorecardId });
+            }
+          }
+          if (!showCard) {
+            setShowCard(true);
+            if (!cardShownRef.current && typeof window.posthog !== 'undefined') {
+              window.posthog.capture('paywall_card_shown', { scorecard_id: props.scorecardId });
+              cardShownRef.current = true;
+            }
+          }
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px' });
+    if (sentinelRef.current) {
+      observer.observe(sentinelRef.current);
+    }
+    const stickyBar = document.querySelector('.mobile-sticky-bar');
+    if (stickyBar) {
+      if (showCard) {
+        stickyBar.classList.add('hide');
+      } else {
+        stickyBar.classList.remove('hide');
+      }
+    }
+    return () => {
+      if (sentinelRef.current) {
+        observer.unobserve(sentinelRef.current);
+      }
+    };
+  }, [props.scorecardId, props.unlocked, hasScrolledPast, showCard]);
+
+  if (props.unlocked) return null;
+
+  const handleUnlockClick = () => {
+    if (typeof window.posthog !== 'undefined') {
+      window.posthog.capture('unlock_clicked', { scorecard_id: props.scorecardId });
+    }
+    window.location.href = '/api/scorecard/unlock?id=' + props.scorecardId;
+  };
+
+  const handleCallClick = () => {
+    if (typeof window.posthog !== 'undefined') {
+      window.posthog.capture('call_clicked', { scorecard_id: props.scorecardId });
+    }
+  };
+
+  return React.createElement('div', null, [
+    React.createElement('style', { key: 'blur-style' }, '.scorecard-locked .finding:nth-child(n+4),.scorecard-locked section:not(#overview):not(#score):not(#fix){position:relative}.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{content:"";position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,0.9) 50%);pointer-events:none;z-index:1}.scorecard-locked .side .nv:not(:nth-child(1)):not(:nth-child(2))::before{content:"🔒";margin-right:6px;opacity:0.6}@media (prefers-reduced-motion:reduce){.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,0.95)}}.mobile-sticky-bar.hide{display:none!important}'),
+    showCard && React.createElement('div', {
+      key: 'card',
+      style: {
+        position: 'fixed',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        background: 'white',
+        borderTop: '1px solid #e0e0e0',
+        boxShadow: '0 -4px 20px rgba(0,0,0,0.1)',
+        animation: 'slideUp 0.3s ease-out'
+      }
+    }, [
+      React.createElement('style', { key: 's' }, '@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}.paywall-card{max-width:960px;margin:0 auto;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:9px;max-height:70vh;overflow-y:auto}.paywall-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px}.headshot{width:42px;height:42px;border-radius:50%;background:#E7E6E1;display:grid;place-items:center;color:#6B7180;font-weight:600;font-size:16px;flex-shrink:0}.headshot img{width:100%;height:100%;border-radius:50%;object-fit:cover}.paywall-text h2{margin:0 0 3px 0;font-size:15.5px;font-weight:600;color:#16181D;line-height:1.2}.paywall-text p{margin:0;font-size:11.5px;color:#3F4450;line-height:1.3}.cta-buttons{display:flex;flex-direction:column;gap:9px;width:100%;max-width:400px}.btn-primary{background:#D84315;color:white;border:none;padding:10px 16px;min-height:44px;font-size:13.5px;font-weight:600;border-radius:6px;cursor:pointer;transition:background 0.2s;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center}.btn-primary:hover{background:#C23B10}.btn-secondary{background:transparent;color:#3F4450;border:1px solid #D9D8D2;padding:8px 16px;min-height:44px;font-size:12.5px;font-weight:600;border-radius:6px;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.btn-secondary:hover{background:#FAFAF7}.credit-note{font-size:9.5px;color:rgba(255,255,255,0.85);margin-top:2px;font-weight:400;line-height:1.15}'),
+      React.createElement('div', { className: 'paywall-card' }, [
+        React.createElement('div', { className: 'paywall-content', key: 'c' }, [
+          React.createElement('div', { className: 'headshot', key: 'h' }, 
+            React.createElement('img', { 
+              src: '/images/jason-headshot.jpg', 
+              alt: 'Jason',
+              onError: (e) => {
+                e.currentTarget.style.display = 'none';
+                if (e.currentTarget.parentElement) {
+                  e.currentTarget.parentElement.textContent = 'JU';
+                }
+              }
+            })
+          ),
+          React.createElement('div', { className: 'paywall-text', key: 't' }, [
+            React.createElement('h2', { key: 'h' }, 'See every question where AI recommends your competitors'),
+            React.createElement('p', { key: 'p' }, 'Your full report shows which ChatGPT, Gemini, Perplexity, and Google AI questions name other companies instead of you — plus what to fix so AI search starts recommending you.')
+          ])
+        ]),
+        React.createElement('div', { className: 'cta-buttons', key: 'b' }, [
+          React.createElement('button', { className: 'btn-primary', onClick: handleUnlockClick, key: 'u' }, [
+            'Unlock the full report: $97',
+            React.createElement('div', { className: 'credit-note', key: 'n' }, 'Credited toward Ghost System within 30 days')
+          ]),
+          React.createElement('a', {
+            href: 'https://serviceghost.ai/book',
+            className: 'btn-secondary',
+            onClick: handleCallClick,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            key: 'c'
+          }, 'Fix My Leaks: 15 minutes, no obligation')
+        ])
+      ])
+    ]),
+    React.createElement('div', {
+      key: 'mobile',
+      className: 'mobile-sticky-bar',
+      style: {
+        position: 'fixed',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 99,
+        background: 'white',
+        borderTop: '1px solid #e0e0e0',
+        padding: '12px 16px',
+        display: 'none',
+        boxShadow: '0 -2px 10px rgba(0,0,0,0.1)'
+      }
+    }, [
+      React.createElement('style', { key: 's' }, '@media (max-width:390px){.mobile-sticky-bar{display:block!important}}.mobile-sticky-bar{padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.mobile-sticky-bar.hide{opacity:0;pointer-events:none}.mobile-actions{display:flex;flex-direction:column;gap:6px}.mobile-btn-primary{background:#D84315;color:white;border:none;padding:11px 18px;min-height:44px;font-size:14px;font-weight:600;border-radius:6px;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}.mobile-btn-secondary{background:transparent;color:#3F4450;border:none;padding:8px 18px;min-height:44px;font-size:13px;font-weight:600;text-align:center;text-decoration:underline;cursor:pointer;display:flex;align-items:center;justify-content:center}'),
+      React.createElement('div', { className: 'mobile-actions' }, [
+        React.createElement('button', { className: 'mobile-btn-primary', onClick: handleUnlockClick, key: 'p' }, 'Unlock full report: $97'),
+        React.createElement('a', {
+          href: 'https://serviceghost.ai/book',
+          className: 'mobile-btn-secondary',
+          onClick: handleCallClick,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          key: 's'
+        }, 'Fix My Leaks: 15 min, no obligation')
+      ])
+    ])
+  ]);
+}`
