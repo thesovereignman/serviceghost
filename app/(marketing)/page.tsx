@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { faqPageSchema, FLAGSHIP_OFFERS, graphSchema, serviceSchema } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Missed Calls Answered, Written Up | Service Ghost',
+  title: 'AI Answering Service for Contractors | Service Ghost',
   description:
     'A website you own, a phone agent on your lines, and a Google profile that works. Live in 72 business hours or we work free. Built for contractors.',
   path: '/',
@@ -41,11 +41,6 @@ const HOME_FAQS = [
     question: 'How fast can a contractor website go live?',
     answer:
       'Ghost System goes live within 72 business hours of intake and access: the website, the phone agent and the Google profile. If it is not live by then, we keep working free until it is.',
-  },
-  {
-    question: 'Do you sell ads or manage ad spend?',
-    answer:
-      'No. We never sell ads or touch ad budgets. The work you already earned gets answered instead.',
   },
 ]
 
