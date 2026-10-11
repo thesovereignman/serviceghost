@@ -96,7 +96,7 @@ async function isRecentDuplicate(email: string, website: string): Promise<boolea
       .where(
         sql`lower(${leads.email}) = ${email.toLowerCase()} 
         AND lower(${leads.websiteUrl}) = ${`https://${website}`.toLowerCase()}
-        AND ${leads.createdAt} >= ${tenMinutesAgo}`
+        AND ${leads.createdAt} >= ${tenMinutesAgo.toISOString()}`
       )
       .limit(1)
     return Boolean(row)

@@ -43,6 +43,7 @@ async function runQueuedJob(lead: {
   email: string
   websiteUrl: string | null
 }): Promise<void> {
+  console.log('[scorecard-autoflow] job starting', { leadId: lead.id })
   try {
     await db
       .insert(scorecardV3Reports)
@@ -60,7 +61,27 @@ async function runQueuedJob(lead: {
     return
   }
 
-  await runScorecardJob(lead.id)
+  try {
+    const result = await runScorecardJob(lead.id)
+    if (result.success) {
+      console.log('[scorecard-autoflow] job finished successfully', { leadId: lead.id })
+    } else if (result.skipped) {
+      console.log('[scorecard-autoflow] job skipped', { leadId: lead.id, reason: result.error })
+    } else {
+      console.error('[scorecard-autoflow] job failed', { leadId: lead.id, error: result.error })
+    }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'unknown error'
+    console.error('[scorecard-autoflow] job threw exception', { leadId: lead.id, error: message })
+    try {
+      await markFailed(lead.id, message)
+    } catch (markErr) {
+      console.error('[scorecard-autoflow] failed to mark job as failed', {
+        leadId: lead.id,
+        error: markErr instanceof Error ? markErr.message : 'unknown',
+      })
+    }
+  }
 }
 
 export async function runScorecardJob(
