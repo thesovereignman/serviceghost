@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { faqPageSchema, FLAGSHIP_OFFERS, graphSchema, serviceSchema } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Service Ghost | Missed Calls Answered for Contractors',
+  title: 'AI Answering Service for Contractors | Service Ghost',
   description:
     'A website you own, a phone agent on your lines, and a Google profile that works. Live in 72 business hours or we work free. Built for contractors.',
   path: '/',

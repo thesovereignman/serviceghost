@@ -51,7 +51,8 @@
     { "source": "/our-services", "destination": "/pricing", "statusCode": 301 },
     { "source": "/consult", "destination": "/book", "statusCode": 301 },
     { "source": "/faq", "destination": "/pricing", "statusCode": 301 },
-    { "source": "/dealone", "destination": "/pricing", "statusCode": 301 }
+    { "source": "/dealone", "destination": "/pricing", "statusCode": 301 },
+    { "source": "/work", "destination": "/work/grow-moringa", "statusCode": 301 }
   ],
   "crons": [
     {
