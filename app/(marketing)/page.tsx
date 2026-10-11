@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 import { faqPageSchema, FLAGSHIP_OFFERS, graphSchema, serviceSchema } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Service Ghost | Missed Calls Become Booked Jobs',
+  title: 'Service Ghost | Missed Calls Answered for Contractors',
   description:
     'A website you own, a phone agent on your lines, and a Google profile that works. Live in 72 business hours or we work free. Built for contractors.',
   path: '/',
@@ -21,6 +21,11 @@ const HOME_FAQS = [
     question: 'Does the Ghost answer every call?',
     answer:
       'No. It answers the calls you miss and the calls that come in after hours. Calls you pick up stay with you.',
+  },
+  {
+    question: 'Does the Ghost book jobs?',
+    answer:
+      'No. The Ghost answers missed and after-hours calls, writes them up, and hands off by message to your lead manager. It does not book jobs or appointments.',
   },
   {
     question: 'Do I keep my business phone number?',

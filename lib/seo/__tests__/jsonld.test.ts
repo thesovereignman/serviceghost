@@ -4,10 +4,17 @@ import {
   GHOST_CARE_OFFERS,
   graphSchema,
   organizationSchema,
+  personSchema,
   serviceSchema,
 } from '@/lib/seo/jsonld'
 import { SITEMAP_PATHS } from '@/lib/seo/site'
 import { allMarketPaths, allTradePaths, pseoSitemapPaths } from '@/lib/seo/pseo'
+
+const FOUNDER_SAME_AS = [
+  'https://www.linkedin.com/in/jasonrashidnia',
+  'https://x.com/jasonrashidnia',
+  'https://www.instagram.com/jasonrashidnia',
+]
 
 describe('Organization JSON-LD', () => {
   const org = organizationSchema()
@@ -23,9 +30,48 @@ describe('Organization JSON-LD', () => {
     expect(org.logo.height).toBeGreaterThanOrEqual(112)
   })
 
-  it('disambiguates from Ghost AI Systems', () => {
-    expect(org.disambiguatingDescription).toMatch(/not Ghost AI Systems/i)
+  it('names the founder as a Person with live profile URLs', () => {
+    expect(org.founder).toMatchObject({
+      '@type': 'Person',
+      name: 'Jason Rashidnia',
+      url: 'https://jasonrashidnia.com',
+    })
+    expect(org.founder.sameAs).toEqual(FOUNDER_SAME_AS)
+  })
+
+  it('disambiguates from the Ghost publishing platform and Ghost AI Systems', () => {
+    expect(org.disambiguatingDescription).toMatch(/not affiliated with the Ghost publishing platform/i)
+    expect(org.disambiguatingDescription).toMatch(/ghost\.org/i)
+    expect(org.disambiguatingDescription).toMatch(/Ghost AI Systems/)
     expect(org.founder.name).toBe('Jason Rashidnia')
+  })
+
+  it('does not invent Organization sameAs for missing company listings', () => {
+    expect(org).not.toHaveProperty('sameAs')
+  })
+
+  it('does not claim the Ghost books jobs or use retired offer names', () => {
+    const blob = [
+      org.description,
+      org.disambiguatingDescription,
+      ...FLAGSHIP_OFFERS.flatMap((o) => [o.name, o.description]),
+    ].join('\n')
+    expect(blob).not.toMatch(/books jobs|books appointments/i)
+    expect(blob).not.toMatch(/Job Capture Launch|Website Launch|Ghost Agent|Ghost Managed/)
+  })
+})
+
+describe('Person JSON-LD', () => {
+  const person = personSchema()
+
+  it('keeps founder profile URLs on the Person node', () => {
+    expect(person['@type']).toBe('Person')
+    expect(person.name).toBe('Jason Rashidnia')
+    expect(person.url).toBe('https://jasonrashidnia.com')
+    for (const href of FOUNDER_SAME_AS) {
+      expect(person.sameAs).toContain(href)
+    }
+    expect(person.sameAs).not.toContain('https://twitter.com/jasonrashidnia')
   })
 })
 

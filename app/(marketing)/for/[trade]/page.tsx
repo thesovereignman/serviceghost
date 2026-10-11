@@ -58,7 +58,12 @@ export default async function TradePage({ params }: { params: Promise<Params> })
       offers: FLAGSHIP_OFFERS,
       areaServed: ['United States'],
     }),
-    faqPageSchema(trade.faqs)
+    faqPageSchema(
+      trade.faqs.map((faq) => ({
+        ...faq,
+        answer: faq.answer.replace(/book the job/gi, 'write it up and send it to you'),
+      }))
+    )
   )
 
   return (
