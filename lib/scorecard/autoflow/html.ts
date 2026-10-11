@@ -70,13 +70,12 @@ ${overview(report, m, overallBand)}
 ${scoreSection(report, scores, m, pills, ring, overallBand)}
 ${fixSection(report)}
 ${aiSection(report, pills)}
-${aeoFixesSection(report)}
+${localSection(report, pills)}
+${captureSection(report, pills)}
 ${gbpSection(report, pills)}
 ${reviewsSection(report, pills)}
-${footprintSection(report, pills)}
-${localSection(report, pills)}
 ${websiteSection(report, pills)}
-${captureSection(report, pills)}
+${footprintSection(report, pills)}
 ${marketingSection(report, pills)}
 ${planSection(report)}
 ${bookSection()}
@@ -264,23 +263,6 @@ function aiMatrixRows(ai: AiCard[]): string {
     }
     return `<tr><td>${esc(p)}</td>${cell('google_ai_overview')}${cell('chatgpt')}${cell('gemini')}${cell('perplexity')}</tr>`
   }).join('')
-}
-
-function aeoFixesSection(r: V3ReportPayload): string {
-  return `<section class="card" id="aeo-fixes">
-  <header class="chead"><h2>What to publish so AI recommends you</h2><span class="sp"></span></header>
-  <p class="cdesc">AI search engines (ChatGPT, Gemini, Perplexity, Google AI Overviews) pull from your Google Business Profile, review sites, directories, and answer-ready content on your site.</p>
-  <div class="cbody">
-    <div class="two">
-      <div class="cardish"><h4>Claim and optimize your Google Business Profile</h4><p>Make sure it's verified, add your category, hours, services, and photos. AI engines use GBP as a primary source for local business recommendations.</p></div>
-      <div class="cardish"><h4>Collect and respond to reviews</h4><p>Get reviews on Google, Yelp, and industry directories. AI engines cite businesses with strong review signals. Respond to every review to show you're active.</p></div>
-      <div class="cardish"><h4>Add structured data (schema markup)</h4><p>Add Organization, LocalBusiness, and FAQ schema to your site. This tells AI engines who you are, what you do, and what questions you answer.</p></div>
-      <div class="cardish"><h4>Publish answer-ready content</h4><p>Write pages that directly answer top buyer questions for your trade and city. Use clear headings, short paragraphs, and cite your credentials.</p></div>
-      <div class="cardish"><h4>Get listed on major directories</h4><p>Claim or create listings on Yelp, BBB, Angi, and trade-specific directories. AI engines cross-reference these sources to verify you're real and established.</p></div>
-      <div class="cardish"><h4>Add llms.txt to your site</h4><p>This file (at yoursite.com/llms.txt) gives AI crawlers guidance on what to show buyers. Include your name, services, service areas, and any special credentials.</p></div>
-    </div>
-  </div>
-</section>`
 }
 
 function localSection(r: V3ReportPayload, pills: Array<{ id: string; earned: number; max: number; band: string; nc: number }>): string {
