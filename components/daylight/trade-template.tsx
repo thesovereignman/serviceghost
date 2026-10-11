@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Trade } from '@/lib/seo/pseo/trades'
 import { PlumbingContent } from '@/components/daylight/content/for-plumbing'
+import { RoofingContent } from '@/components/daylight/content/for-roofing'
 
 function Ctas() {
   return (
@@ -20,9 +21,10 @@ function Ctas() {
   )
 }
 
-/** Daylight `/for/[trade]` body. Plumbing uses the mockup; other trades share the layout. */
+/** Daylight `/for/[trade]` body. Plumbing and roofing use custom content; other trades share the layout. */
 export function TradeTemplateContent({ trade }: { trade: Trade }) {
   if (trade.slug === 'plumbing') return <PlumbingContent />
+  if (trade.slug === 'roofing') return <RoofingContent />
 
   const h1 =
     trade.h1?.replace(/booked, and sent/gi, 'written up, and sent') ??
@@ -53,8 +55,8 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
             <div style={{ position: 'relative' }}>
               <div className="ph r45">
                 <img
-                  src="/daylight/img/S1-B.jpg"
-                  alt="Contractor walking a job site with a phone in hand"
+                  src={trade.heroImage ?? '/daylight/img/S1-B.jpg'}
+                  alt={trade.heroAlt ?? 'Contractor walking a job site with a phone in hand'}
                   style={{ objectPosition: '60% 50%' }}
                 />
                 <span className="tag">Illustrative photo</span>
@@ -105,7 +107,10 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
               ))}
             </ul>
             <div className="ph r43">
-              <img src="/daylight/img/S2-T3.jpg" alt="Close-up of a contractor at work" />
+              <img
+                src={trade.detailImage ?? '/daylight/img/S2-T3.jpg'}
+                alt={trade.detailAlt ?? 'Close-up of a contractor at work'}
+              />
               <span className="tag">Illustrative photo</span>
             </div>
           </div>
