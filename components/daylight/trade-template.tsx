@@ -111,7 +111,38 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
           </div>
         </div>
       </section>
-      <section className="sec band-sand">
+      {trade.jobExamples && trade.jobExamples.length > 0 && (
+        <section className="sec band-sand tight">
+          <div className="wrap">
+            <div className="sec-head">
+              <div className="eyebrow">Real {trade.name.toLowerCase()} jobs</div>
+              <h2>The calls that get answered, written up, and sent to you.</h2>
+            </div>
+            <ul className="check">
+              {trade.jobExamples.map((ex) => (
+                <li key={ex}>
+                  <svg
+                    className="ic"
+                    width={18}
+                    height={18}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    <path d="m5 12 5 5L20 7" />
+                  </svg>
+                  <span>{ex}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+      <section className="sec">
         <div className="wrap">
           <div className="sec-head">
             <div className="eyebrow">What {trade.plural} get</div>
