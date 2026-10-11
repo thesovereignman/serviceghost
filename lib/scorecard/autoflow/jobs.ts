@@ -1,7 +1,7 @@
 /** Drain / retry policy for Scorecard 3.0 autoflow. Pure functions so tests do not need a database. */
 
 export const MAX_AUTOMATIC_ATTEMPTS = 2
-export const STALE_RUNNING_MS = 15 * 60 * 1000
+export const STALE_RUNNING_MS = 5 * 60 * 1000
 export const ATTEMPT_CAP_ERROR = 'Timed out after 2 automatic attempts'
 
 export type AutoflowJobRow = {
