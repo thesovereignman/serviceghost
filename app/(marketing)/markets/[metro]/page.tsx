@@ -57,7 +57,7 @@ export default async function MarketPage({ params }: { params: Promise<Params> }
     ]),
     serviceSchema({
       name: `Ghost System: ${market.name}`,
-      description: `Done-for-you job capture for money trades in ${market.region}: a website you own plus missed and after-hours calls answered, written up, and sent to you.`,
+      description: `Done-for-you job capture for money trades in ${market.region}: a website you own plus missed and after-hours calls answered, stored, and sent to you.`,
       url: path,
       offers: FLAGSHIP_OFFERS,
       areaServed,

@@ -67,7 +67,7 @@ export function AboutContent() {
             </div>
           </div>
           <p className="answer" style={{ marginTop: 28 }}>
-            The middle is a system you own: missed and after-hours calls answered, written up, and
+            The middle is a system you own: missed and after-hours calls answered, stored, and
             sent to your lead manager, plus a live capture site. You stay on the tools.
           </p>
         </div>

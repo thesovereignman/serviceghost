@@ -25,8 +25,8 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
   if (trade.slug === 'plumbing') return <PlumbingContent />
 
   const h1 =
-    trade.h1?.replace(/booked, and sent/gi, 'written up, and sent') ??
-    `${trade.name}: missed calls answered, written up, and sent to you.`
+    trade.h1?.replace(/booked, and sent/gi, 'stored, and sent') ??
+    `${trade.name}: missed calls answered, stored, and sent to you.`
 
   return (
     <>
@@ -42,7 +42,7 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
               </div>
               <h1>{h1}</h1>
               <p className="lede">
-                Missed and after-hours calls answered, written up, and sent to you, a website you own, and a
+                Missed and after-hours calls answered, stored, and sent to you, a website you own, and a
                 Google profile that sends the call to you. Live in 72 business hours, or we work free until it
                 is. {trade.urgency}
               </p>
@@ -116,7 +116,7 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
           <div className="wrap">
             <div className="sec-head">
               <div className="eyebrow">Real {trade.name.toLowerCase()} jobs</div>
-              <h2>The calls that get answered, written up, and sent to you.</h2>
+              <h2>The calls that get answered, stored, and sent to you.</h2>
             </div>
             <ul className="check">
               {trade.jobExamples.map((ex) => (
@@ -152,7 +152,7 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
             <div className="card">
               <h3>Phone agent on your lines</h3>
               <p style={{ marginTop: 8 }}>
-                Missed and after-hours calls get answered, written up, and sent to you — your lead manager gets
+                Missed and after-hours calls get answered, stored, and sent to you — your lead manager gets
                 the details.
               </p>
             </div>

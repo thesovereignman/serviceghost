@@ -80,12 +80,12 @@ export const TRADES: Trade[] = [
       {
         question: 'What happens to storm calls that come in after hours?',
         answer:
-          'The Ghost answers, asks what the damage is and where, writes it up, and sends it to your assigned lead manager by text or CRM alert. Emergency tarps and inspections get written up the same way — no voicemail, no lost jobs.',
+          'The Ghost answers, asks what the damage is and where, stores it, and sends it to your assigned lead manager by text or CRM alert. Emergency tarps and inspections get stored the same way — no voicemail, no lost jobs.',
       },
       {
         question: 'Can this handle insurance claim volume during storm season?',
         answer:
-          'Yes. When your phone floods with leak and claim calls, missed and after-hours calls get answered, written up, and sent to you while crews stay on roofs. Your lead manager decides which jobs to take.',
+          'Yes. When your phone floods with leak and claim calls, missed and after-hours calls get answered, stored, and sent to you while crews stay on roofs. Your lead manager decides which jobs to take.',
       },
       {
         question: 'Do you build custom roofing sites or use templates?',
@@ -140,7 +140,7 @@ export const TRADES: Trade[] = [
       {
         question: 'What happens when a no-heat call comes in at midnight?',
         answer:
-          'The Ghost answers, asks what the system is doing and when it stopped, writes it up, and sends it to your assigned on-call lead manager by text or CRM alert. The homeowner gets confirmation you received it.',
+          'The Ghost answers, asks what the system is doing and when it stopped, stores it, and sends it to your assigned on-call lead manager by text or CRM alert. The homeowner gets confirmation you received it.',
       },
       {
         question: 'Can the Ghost tell a homeowner when a tech will arrive?',
@@ -179,7 +179,7 @@ export const TRADES: Trade[] = [
     seoTitle: 'Plumbing Answering Service + Website | Service Ghost',
     metaDescription:
       'Answer emergency and after-hours plumbing calls, write them up, and send them to you. Website and Google profile included. Live in 72 hours.',
-    h1: 'Plumbers: burst-pipe calls answered, written up, and sent to you.',
+    h1: 'Plumbers: burst-pipe calls answered, stored, and sent to you.',
     primaryKeywords: [
       'lead capture website for plumbing company',
       'missed calls plumbing business',
@@ -200,22 +200,22 @@ export const TRADES: Trade[] = [
       {
         question: 'Can Ghost System handle emergency plumbing calls?',
         answer:
-          'Yes — missed and after-hours calls get answered, written up, and sent to you, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
+          'Yes — missed and after-hours calls get answered, stored, and sent to you, not a dead voicemail box, while your capture site stays mobile-first for homeowners calling from the wet floor.',
       },
       {
         question: 'What if the caller needs a plumber right now at 11pm?',
         answer:
-          'The Ghost answers, gets the emergency details — what failed, where the water is, whether the main is off — writes it up, and sends it to your assigned on-call lead manager immediately by text or CRM alert.',
+          'The Ghost answers, gets the emergency details — what failed, where the water is, whether the main is off — stores it, and sends it to your assigned on-call lead manager immediately by text or CRM alert.',
       },
       {
         question: 'Does the Ghost handle drain cleaning and water heater calls the same way?',
         answer:
-          'Yes. Emergency and scheduled jobs get the same intake path: the Ghost asks what the job is, writes it up, and sends it to your assigned lead manager, who decides priority and follow-up.',
+          'Yes. Emergency and scheduled jobs get the same intake path: the Ghost asks what the job is, stores it, and sends it to your assigned lead manager, who decides priority and follow-up.',
       },
       {
         question: 'Can Ghost System help during a storm surge?',
         answer:
-          'Yes. When sewer backup and sump pump calls flood your phone, missed and after-hours calls get answered and written up while you’re in crawlspaces. Your lead manager gets every job handed off by message.',
+          'Yes. When sewer backup and sump pump calls flood your phone, missed and after-hours calls get answered and stored while you’re in crawlspaces. Your lead manager gets every job handed off by message.',
       },
       {
         question: 'Do plumbers need a fancy website or just a capture site?',
@@ -270,7 +270,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle panel and service upgrade calls?',
         answer:
-          'Yes. The Ghost asks what the electrical issue is — outage, upgrade, install — writes it up with the property details, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what the electrical issue is — outage, upgrade, install — stores it with the property details, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a caller needs an electrician tonight for a safety issue?',
@@ -285,7 +285,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can this help with EV charger and generator quote volume?',
         answer:
-          'Yes. When your phone fills with install inquiries, missed calls get answered, written up, and sent to you while you stay on job sites. Your lead manager follows up and closes the quote.',
+          'Yes. When your phone fills with install inquiries, missed calls get answered, stored, and sent to you while you stay on job sites. Your lead manager follows up and closes the quote.',
       },
       {
         question: 'Does the Ghost answer every electrical call?',
@@ -328,7 +328,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Is Ghost System built for 24/7 restoration?',
         answer:
-          'Ghost System covers missed and after-hours paths that answer, write up, and send the job to you, plus a live capture website you own. The stack restoration owners need when every hour of silence costs the job.',
+          'Ghost System covers missed and after-hours paths that answer, store, and send the job to you, plus a live capture website you own. The stack restoration owners need when every hour of silence costs the job.',
       },
       {
         question: 'Can this handle insurance referral volume?',
@@ -338,17 +338,17 @@ export const TRADES: Trade[] = [
       {
         question: 'What happens when a mitigation call comes in at 2am?',
         answer:
-          'The Ghost answers, asks what happened — water, fire, storm — where the damage is, and whether mitigation started. It writes up the job and sends it to your on-call lead manager by text or CRM alert.',
+          'The Ghost answers, asks what happened — water, fire, storm — where the damage is, and whether mitigation started. It stores the job and sends it to your on-call lead manager by text or CRM alert.',
       },
       {
         question: 'Does the Ghost know restoration terminology like category 3 water?',
         answer:
-          'The Ghost asks what happened in plain language and writes it up — your lead manager gets the details and decides category, urgency, and dispatch. Technical classification stays with your crew.',
+          'The Ghost asks what happened in plain language and stores it — your lead manager gets the details and decides category, urgency, and dispatch. Technical classification stays with your crew.',
       },
       {
         question: 'Can Ghost System help when storms create call surges?',
         answer:
-          'Yes. When weather floods your phone with water, wind, and mold calls, missed and after-hours calls get answered and written up while your crews are on mitigation jobs.',
+          'Yes. When weather floods your phone with water, wind, and mold calls, missed and after-hours calls get answered and stored while your crews are on mitigation jobs.',
       },
     ],
   },
@@ -383,17 +383,17 @@ export const TRADES: Trade[] = [
       {
         question: 'Will this work for a one-truck garage door shop?',
         answer:
-          'Yes. Ghost System is built for owner-ops — live capture connected to your Service Ghost account in 72 business hours, plus phone coverage so you stay on installs while jobs still get written up and sent to you.',
+          'Yes. Ghost System is built for owner-ops — live capture connected to your Service Ghost account in 72 business hours, plus phone coverage so you stay on installs while jobs still get stored and sent to you.',
       },
       {
         question: 'Can the Ghost handle emergency and scheduled garage door jobs?',
         answer:
-          'Yes. The Ghost asks what the problem is — won’t open, won’t close, broken spring, bad opener — writes it up with urgency, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what the problem is — won’t open, won’t close, broken spring, bad opener — stores it with urgency, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a caller needs same-day service?',
         answer:
-          'The Ghost collects the job details and urgency, writes it up, and hands off by message to your assigned lead manager. Your lead manager decides whether you can fit it in today or schedule tomorrow.',
+          'The Ghost collects the job details and urgency, stores it, and hands off by message to your assigned lead manager. Your lead manager decides whether you can fit it in today or schedule tomorrow.',
       },
       {
         question: 'Do garage door companies really lose jobs to voicemail?',
@@ -443,17 +443,17 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle one-time and recurring pest control leads?',
         answer:
-          'Yes. The Ghost asks what the pest problem is — ants, roaches, rodents, termites — and whether the homeowner wants one-time treatment or recurring service, writes it up, and sends it to your assigned lead manager.',
+          'Yes. The Ghost asks what the pest problem is — ants, roaches, rodents, termites — and whether the homeowner wants one-time treatment or recurring service, stores it, and sends it to your assigned lead manager.',
       },
       {
         question: 'What if a pest control caller wants a quote over the phone?',
         answer:
-          'The Ghost collects the pest type, property size, and urgency, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with pricing and scheduling.',
+          'The Ghost collects the pest type, property size, and urgency, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with pricing and scheduling.',
       },
       {
         question: 'Does Ghost System work for pest control route businesses?',
         answer:
-          'Yes. When you’re on your route and can’t answer, missed calls get written up and sent to you so you can follow up between stops or at the end of the day.',
+          'Yes. When you’re on your route and can’t answer, missed calls get stored and sent to you so you can follow up between stops or at the end of the day.',
       },
       {
         question: 'Does the Ghost answer every pest control call?',
@@ -498,7 +498,7 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle in-home estimate requests?',
         answer:
-          'Yes. The Ghost asks what windows or doors the homeowner wants replaced, how many, and when they want the estimate, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what windows or doors the homeowner wants replaced, how many, and when they want the estimate, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a window replacement caller wants pricing over the phone?',
@@ -550,12 +550,12 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle insurance siding claims?',
         answer:
-          'Yes. The Ghost asks what the storm damage is — hail dents, wind tears, water intrusion — writes it up with photos if the homeowner texts them, and sends it to your assigned lead manager by CRM alert.',
+          'Yes. The Ghost asks what the storm damage is — hail dents, wind tears, water intrusion — stores it with photos if the homeowner texts them, and sends it to your assigned lead manager by CRM alert.',
       },
       {
         question: 'What if a siding caller wants a ballpark price over the phone?',
         answer:
-          'The Ghost collects the project scope — whole house, one side, storm repair — and property details, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing.',
+          'The Ghost collects the project scope — whole house, one side, storm repair — and property details, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing.',
       },
       {
         question: 'Do siding contractors need this if they already have a website?',
@@ -577,7 +577,7 @@ export const TRADES: Trade[] = [
     headlineNoun: 'insulation and energy contractors',
     leakExamples: [
       'Attic and spray-foam quote requests after hours',
-      'Energy-rebate leads that need a fast write-up',
+      'Energy-rebate leads that need fast call notes',
       'Sites that don’t convert on a homeowner’s phone',
     ],
     urgency: 'New-build and retrofit demand in boom metros rewards whoever answers first.',
@@ -607,12 +607,12 @@ export const TRADES: Trade[] = [
       {
         question: 'What if an insulation caller wants pricing over the phone?',
         answer:
-          'The Ghost collects square footage, insulation type — blown, batt, spray foam — and project timeline, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with pricing.',
+          'The Ghost collects square footage, insulation type — blown, batt, spray foam — and project timeline, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with pricing.',
       },
       {
         question: 'Do insulation contractors lose jobs to missed calls?',
         answer:
-          'New-build schedules and energy rebate deadlines create urgency. Homeowners and builders call multiple contractors — whoever answers and writes up the quote first gets the job.',
+          'New-build schedules and energy rebate deadlines create urgency. Homeowners and builders call multiple contractors — whoever answers and stores the quote first gets the job.',
       },
       {
         question: 'Does the Ghost answer every insulation call?',
@@ -652,17 +652,17 @@ export const TRADES: Trade[] = [
       {
         question: 'Do you run our solar ads?',
         answer:
-          'No. We do not touch ad budgets. Ghost System fixes the leak on the site and phones so the leads you already pay for get written up and sent to you.',
+          'No. We do not touch ad budgets. Ghost System fixes the leak on the site and phones so the leads you already pay for get stored and sent to you.',
       },
       {
         question: 'Can the Ghost handle solar consultation scheduling?',
         answer:
-          'The Ghost collects consultation requests — property details, electric bill range, timeline — writes it up, and sends it to your assigned lead manager by CRM alert. Your lead manager schedules the consult.',
+          'The Ghost collects consultation requests — property details, electric bill range, timeline — stores it, and sends it to your assigned lead manager by CRM alert. Your lead manager schedules the consult.',
       },
       {
         question: 'What if a solar caller wants pricing over the phone?',
         answer:
-          'The Ghost explains that solar pricing needs a site survey, collects property and usage details, writes it up, and hands off by message to your assigned lead manager. Your lead manager schedules the survey.',
+          'The Ghost explains that solar pricing needs a site survey, collects property and usage details, stores it, and hands off by message to your assigned lead manager. Your lead manager schedules the survey.',
       },
       {
         question: 'Do solar installers need this if they have a sales team?',
@@ -714,7 +714,7 @@ export const TRADES: Trade[] = [
       {
         question: 'What if a generator caller wants pricing over the phone?',
         answer:
-          'The Ghost explains that generator pricing needs a site survey, collects home size and backup priorities, writes it up, and sends it to your assigned lead manager by CRM alert. Your lead manager schedules the estimate.',
+          'The Ghost explains that generator pricing needs a site survey, collects home size and backup priorities, stores it, and sends it to your assigned lead manager by CRM alert. Your lead manager schedules the estimate.',
       },
       {
         question: 'Do generator installers get more calls after storms?',
@@ -766,7 +766,7 @@ export const TRADES: Trade[] = [
       {
         question: 'What if a tree service caller wants a quote over the phone?',
         answer:
-          'The Ghost asks for tree type, size, and location on the property, writes it up with urgency, and hands off by message to your assigned lead manager. Your lead manager calls back with ballpark pricing and schedules the estimate.',
+          'The Ghost asks for tree type, size, and location on the property, stores it with urgency, and hands off by message to your assigned lead manager. Your lead manager calls back with ballpark pricing and schedules the estimate.',
       },
       {
         question: 'Do tree service companies need this if they already have a website?',
@@ -818,12 +818,12 @@ export const TRADES: Trade[] = [
       {
         question: 'What if a pool caller wants pricing over the phone?',
         answer:
-          'The Ghost collects the service issue or remodel scope, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with pricing and schedules the site visit.',
+          'The Ghost collects the service issue or remodel scope, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with pricing and schedules the site visit.',
       },
       {
         question: 'Do pool companies need this if they run routes?',
         answer:
-          'Yes. When you’re on your route and can’t answer, missed service and remodel calls get written up and sent to you so you can follow up between stops or at the end of the day.',
+          'Yes. When you’re on your route and can’t answer, missed service and remodel calls get stored and sent to you so you can follow up between stops or at the end of the day.',
       },
       {
         question: 'Does the Ghost answer every pool call?',
@@ -870,7 +870,7 @@ export const TRADES: Trade[] = [
       {
         question: 'What if a waterproofing caller wants pricing over the phone?',
         answer:
-          'The Ghost explains that foundation and waterproofing pricing needs an inspection, collects the problem details and property info, writes it up, and hands off by message to your assigned lead manager. Your lead manager schedules the inspection.',
+          'The Ghost explains that foundation and waterproofing pricing needs an inspection, collects the problem details and property info, stores it, and hands off by message to your assigned lead manager. Your lead manager schedules the inspection.',
       },
       {
         question: 'Do foundation contractors get more calls after storms?',
@@ -919,12 +919,12 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle kitchen and bath remodel calls?',
         answer:
-          'Yes. The Ghost asks what rooms the homeowner wants to remodel, the scope — cosmetic or gut — and timeline, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what rooms the homeowner wants to remodel, the scope — cosmetic or gut — and timeline, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a remodel caller wants pricing over the phone?',
         answer:
-          'The Ghost collects the project scope, room sizes, and budget range, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back to schedule the design consult.',
+          'The Ghost collects the project scope, room sizes, and budget range, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back to schedule the design consult.',
       },
       {
         question: 'Do remodeling contractors lose jobs to missed calls?',
@@ -949,7 +949,7 @@ export const TRADES: Trade[] = [
       'Quote follow-ups that never get a text-back',
       'Gallery sites with no mobile capture',
     ],
-    urgency: 'Seasonal painting demand rewards a fast write-up, not pretty portfolios alone.',
+    urgency: 'Seasonal painting demand rewards fast call notes, not pretty portfolios alone.',
     primaryKeywords: [
       'lead capture website painting contractor',
       'missed calls painting company',
@@ -971,12 +971,12 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle painting estimate requests?',
         answer:
-          'Yes. The Ghost asks what surfaces need painting — interior, exterior, cabinets — how many rooms or square feet, and the timeline, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what surfaces need painting — interior, exterior, cabinets — how many rooms or square feet, and the timeline, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a painting caller wants pricing over the phone?',
         answer:
-          'The Ghost collects the project scope, square footage or room count, and paint preference, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with ballpark pricing.',
+          'The Ghost collects the project scope, square footage or room count, and paint preference, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with ballpark pricing.',
       },
       {
         question: 'Do painting contractors need this if they already have a website?',
@@ -1023,12 +1023,12 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle flooring measure requests?',
         answer:
-          'Yes. The Ghost asks what rooms need flooring, the type — hardwood, LVP, tile, carpet — and the timeline, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what rooms need flooring, the type — hardwood, LVP, tile, carpet — and the timeline, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a flooring caller wants pricing over the phone?',
         answer:
-          'The Ghost collects the flooring type, square footage or room count, and timeline, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing and schedules the measure.',
+          'The Ghost collects the flooring type, square footage or room count, and timeline, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing and schedules the measure.',
       },
       {
         question: 'Do flooring companies lose jobs to missed calls?',
@@ -1075,17 +1075,17 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle landscaping and lawn care calls?',
         answer:
-          'Yes. The Ghost asks what the project is — mowing, design, hardscape, plantings — collects property size and timing, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what the project is — mowing, design, hardscape, plantings — collects property size and timing, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a landscaping caller wants pricing over the phone?',
         answer:
-          'The Ghost collects the project scope, lot size or square footage, and timeline, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing.',
+          'The Ghost collects the project scope, lot size or square footage, and timeline, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing.',
       },
       {
         question: 'Do landscaping companies need this during busy season?',
         answer:
-          'Spring and summer flood the phone with design and lawn leads. When crews are on-site all day, missed calls get answered, written up, and sent to you so you can follow up evenings.',
+          'Spring and summer flood the phone with design and lawn leads. When crews are on-site all day, missed calls get answered, stored, and sent to you so you can follow up evenings.',
       },
       {
         question: 'Does the Ghost answer every landscaping call?',
@@ -1105,7 +1105,7 @@ export const TRADES: Trade[] = [
       'Builder and homeowner leads that go cold',
       'Sites that don’t capture a job address on mobile',
     ],
-    urgency: 'Weather windows and builder schedules reward a fast write-up.',
+    urgency: 'Weather windows and builder schedules reward fast call notes.',
     primaryKeywords: [
       'lead capture website concrete contractor',
       'missed calls paving company',
@@ -1127,12 +1127,12 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle concrete and paving calls?',
         answer:
-          'Yes. The Ghost asks what needs poured or paved — driveway, patio, sidewalk, parking lot — collects dimensions and timeline, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what needs poured or paved — driveway, patio, sidewalk, parking lot — collects dimensions and timeline, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a concrete caller wants pricing over the phone?',
         answer:
-          'The Ghost collects the project type, square footage or dimensions, and timeline, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with ballpark pricing.',
+          'The Ghost collects the project type, square footage or dimensions, and timeline, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with ballpark pricing.',
       },
       {
         question: 'Do concrete contractors lose jobs to weather delays?',
@@ -1179,17 +1179,17 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle fence estimate requests?',
         answer:
-          'Yes. The Ghost asks what type of fence — wood, vinyl, chain-link, iron — how many linear feet, and the timeline, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what type of fence — wood, vinyl, chain-link, iron — how many linear feet, and the timeline, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if a fence caller wants pricing over the phone?',
         answer:
-          'The Ghost collects the fence type, linear footage or yard dimensions, and timeline, writes it up, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing.',
+          'The Ghost collects the fence type, linear footage or yard dimensions, and timeline, stores it, and hands off by message to your assigned lead manager. Your lead manager calls back with rough pricing.',
       },
       {
         question: 'Do fence companies get more calls in spring?',
         answer:
-          'New subdivisions and spring weather create fence inquiry spikes. Homeowners call evenings after work — missed calls go to the next fence company that answers and writes up the quote.',
+          'New subdivisions and spring weather create fence inquiry spikes. Homeowners call evenings after work — missed calls go to the next fence company that answers and stores the quote.',
       },
       {
         question: 'Does the Ghost answer every fence call?',
@@ -1206,7 +1206,7 @@ export const TRADES: Trade[] = [
     headlineNoun: 'locksmith companies',
     leakExamples: [
       'Lockout calls nights and weekends',
-      'Rekey and access jobs that need an instant write-up',
+      'Rekey and access jobs that need instant call notes',
       'Directory-dependent shops with no owned capture site',
     ],
     urgency: 'Lockouts are pure after-hours, first-to-answer jobs.',
@@ -1231,12 +1231,12 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle emergency lockout calls?',
         answer:
-          'Yes. The Ghost asks what the lockout situation is — car, house, business — where the person is, and how urgent, writes it up, and sends it to your assigned on-call lead manager by text or CRM alert immediately.',
+          'Yes. The Ghost asks what the lockout situation is — car, house, business — where the person is, and how urgent, stores it, and sends it to your assigned on-call lead manager by text or CRM alert immediately.',
       },
       {
         question: 'What if a lockout caller needs service right now?',
         answer:
-          'The Ghost collects the lockout details and location, writes it up, and hands off by message to your assigned lead manager instantly. Your lead manager decides whether you can roll now or give an ETA.',
+          'The Ghost collects the lockout details and location, stores it, and hands off by message to your assigned lead manager instantly. Your lead manager decides whether you can roll now or give an ETA.',
       },
       {
         question: 'Do locksmith companies need this if they’re listed on directories?',
@@ -1283,12 +1283,12 @@ export const TRADES: Trade[] = [
       {
         question: 'Can the Ghost handle appliance repair scheduling?',
         answer:
-          'Yes. The Ghost asks what appliance is broken — washer, dryer, fridge, oven, dishwasher — what it’s doing wrong, and the urgency, writes it up, and sends it to your assigned lead manager by text or CRM alert.',
+          'Yes. The Ghost asks what appliance is broken — washer, dryer, fridge, oven, dishwasher — what it’s doing wrong, and the urgency, stores it, and sends it to your assigned lead manager by text or CRM alert.',
       },
       {
         question: 'What if an appliance repair caller wants same-day service?',
         answer:
-          'The Ghost collects the appliance problem and urgency, writes it up, and hands off by message to your assigned lead manager. Your lead manager checks your schedule and calls back with availability.',
+          'The Ghost collects the appliance problem and urgency, stores it, and hands off by message to your assigned lead manager. Your lead manager checks your schedule and calls back with availability.',
       },
       {
         question: 'Do appliance repair companies lose jobs to missed calls?',
