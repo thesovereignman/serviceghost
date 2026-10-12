@@ -6,6 +6,7 @@ import {
   BOOKING_IFRAME_SRC,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_E164,
+  CTA_LABEL,
 } from '../constants'
 import { fixtureV3Report } from '../fixture-report'
 import { renderV3Html } from '../html'
@@ -46,7 +47,7 @@ describe('Scorecard 3.0 HTML', () => {
     expect(html).toContain('id="book"')
     expect(html).toContain('id="overview"')
     expect(html).toContain('id="appendix"')
-    expect(html).toContain('Walk through this with Jason')
+    expect(html).toContain(CTA_LABEL) // branded CTA ('Fix My Leaks'), not the old walkthrough copy
     expect(html).toContain(`<b>${report.result.scores.total}</b>/100`)
     assertClean(html, 'full')
   })
