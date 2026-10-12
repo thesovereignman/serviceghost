@@ -5,7 +5,7 @@ export function HomeContent() {
   return (
     <>
       <section className="hero"><div className="wrap"><div>
-      <div className="eyebrow">Roofing · HVAC · Plumbing · Electrical · Low-voltage · and more</div><h1>Missed calls get answered, written up, and sent to you.</h1>
+      <div className="eyebrow">Roofing · HVAC · Plumbing · Electrical · Low-voltage · and more</div><h1>Missed calls get answered, stored, and sent to you.</h1>
       <p className="lede">We install your website, a phone agent and your Google profile in 72 business hours.</p><div className="cta"><div className="cta-row"><div className="cta-primary"><a className="btn btn-l btn-primary" href="/book">Fix My Leaks</a><span className="sub">15 minutes, no obligation</span></div><a className="btn btn-l btn-secondary" href="/assessment">Get my Job Leak Score</a></div><div style={{marginTop: 28, maxWidth: 540}}><HeroScanForm /></div><div className="tert">Want the full write-up? <a href="/assessment#full-report">Get the $97 full report</a>, credited toward Ghost System within 30 days.</div></div>
       <div className="offer"><div><div className="k">Ghost System</div><div className="p">$4,997</div><div className="s">One-time, month 1 of Ghost Care included</div></div>
       <div><div className="k">Ghost Care</div><div className="p">$497<small>/mo</small></div><div className="s">or $4,970/yr. No contract.</div></div>
