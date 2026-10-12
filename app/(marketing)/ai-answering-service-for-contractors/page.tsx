@@ -2,10 +2,11 @@ import { AiAnsweringContent } from '@/components/daylight/content/ai-answering-s
 import { JsonLd } from '@/components/seo/JsonLd'
 import { AI_ANSWERING_HREF, AI_ANSWERING_LABEL } from '@/lib/marketing/solutions-menu'
 import { pageMetadata } from '@/lib/seo/metadata'
-import { breadcrumbSchema, faqPageSchema, graphSchema } from '@/lib/seo/jsonld'
+import { breadcrumbSchema, faqPageSchema, graphSchema, itemListSchema, personSchema } from '@/lib/seo/jsonld'
+import { SITE_URL } from '@/lib/seo/site'
 
 export const metadata = pageMetadata({
-  title: 'AI Answering Service for Contractors | Service Ghost',
+  title: 'AI Answering Service for Contractors: Honest Comparison',
   description:
     'Missed-call text back vs an AI receptionist vs Ghost System. What each one does, what it costs, and which leaks it actually closes for contractors.',
   path: '/ai-answering-service-for-contractors',
@@ -35,6 +36,22 @@ const jsonLd = graphSchema(
     { name: 'Home', path: '/' },
     { name: AI_ANSWERING_LABEL, path: AI_ANSWERING_HREF },
   ]),
+  {
+    '@type': 'Article',
+    headline: 'AI Answering Service for Contractors: Honest Comparison',
+    author: personSchema(),
+    dateModified: '2026-10-11',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  },
+  itemListSchema({
+    name: 'AI answering options compared for contractors',
+    items: [
+      { name: 'Missed-call text back', url: '/ai-answering-service-for-contractors' },
+      { name: 'AI receptionist (phone only)', url: '/ai-answering-service-for-contractors' },
+      { name: 'Live answering service', url: '/ai-answering-service-for-contractors' },
+      { name: 'Ghost System + Ghost Care', url: '/ghost-system' },
+    ],
+  }),
   faqPageSchema(FAQS)
 )
 
