@@ -103,3 +103,22 @@ export async function addTags(contactId: string, tags: string[]): Promise<void> 
     body: JSON.stringify({ tags }),
   })
 }
+
+export type GhlCustomFieldDefinition = {
+  id: string
+  name?: string
+  /** e.g. `contact.scorecard_url` */
+  fieldKey?: string
+  dataType?: string
+  model?: string
+}
+
+/** GET /locations/{locationId}/customFields?model=contact (needs locations/customFields.readonly). */
+export async function listContactCustomFields(): Promise<GhlCustomFieldDefinition[]> {
+  const { locationId } = requireSalesConfig()
+  const data = await ghlFetch<{ customFields?: GhlCustomFieldDefinition[] }>(
+    `/locations/${encodeURIComponent(locationId)}/customFields?model=contact`,
+    { method: 'GET' }
+  )
+  return data?.customFields ?? []
+}

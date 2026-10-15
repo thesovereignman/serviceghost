@@ -3,16 +3,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const upsertContact = vi.fn()
 const addTags = vi.fn()
 const isGhlSyncEnabled = vi.fn()
+const listContactCustomFields = vi.fn()
 
 vi.mock('@/lib/ghl/client', () => ({
   upsertContact: (...args: unknown[]) => upsertContact(...args),
   addTags: (...args: unknown[]) => addTags(...args),
   isGhlSyncEnabled: () => isGhlSyncEnabled(),
+  listContactCustomFields: () => listContactCustomFields(),
 }))
 
 import {
   SCORECARD_UNLOCKED_TAG,
   buildUnlockCustomFields,
+  resetUnlockFieldCache,
   splitName,
   syncScorecardUnlockToGhl,
 } from '../sync-unlock'
@@ -27,6 +30,11 @@ describe('syncScorecardUnlockToGhl', () => {
     isGhlSyncEnabled.mockReturnValue(true)
     upsertContact.mockResolvedValue({ id: 'c_1' })
     addTags.mockResolvedValue(undefined)
+    listContactCustomFields.mockResolvedValue([
+      { id: 'fld_url', fieldKey: 'contact.scorecard_url' },
+      { id: 'fld_prospect', fieldKey: 'contact.scorecard_prospect' },
+    ])
+    resetUnlockFieldCache()
   })
   afterEach(() => vi.clearAllMocks())
 
@@ -46,10 +54,17 @@ describe('syncScorecardUnlockToGhl', () => {
       email: 'buyer@example.com',
       phone: '+15555550100',
       customFields: [
-        { key: 'scorecard_url', fieldValue: URL_ },
-        { key: 'scorecard_prospect', fieldValue: 'advanced-prop-tech' },
+        { id: 'fld_url', fieldValue: URL_ },
+        { id: 'fld_prospect', fieldValue: 'advanced-prop-tech' },
       ],
     })
+    expect(addTags).toHaveBeenCalledWith('c_1', [SCORECARD_UNLOCKED_TAG])
+  })
+
+  it('falls back to the scorecard_url key when field lookup fails', async () => {
+    listContactCustomFields.mockRejectedValue(new Error('GHL 403 scope'))
+    await syncScorecardUnlockToGhl({ email: 'a@b.co', scorecardUrl: URL_, prospect: 'apt' })
+    expect(upsertContact.mock.calls[0][0].customFields).toEqual([{ key: 'scorecard_url', fieldValue: URL_ }])
     expect(addTags).toHaveBeenCalledWith('c_1', [SCORECARD_UNLOCKED_TAG])
   })
 
@@ -81,5 +96,11 @@ describe('helpers', () => {
     expect(
       buildUnlockCustomFields({ scorecardUrl: URL_, prospect: null }, { GHL_FIELD_SCORECARD_URL_ID: 'fld_1' })
     ).toEqual([{ id: 'fld_1', fieldValue: URL_ }])
+  })
+
+  it('never sends scorecard_prospect unless the field is known to exist', () => {
+    expect(buildUnlockCustomFields({ scorecardUrl: URL_, prospect: 'apt' }, {}, {})).toEqual([
+      { key: 'scorecard_url', fieldValue: URL_ },
+    ])
   })
 })

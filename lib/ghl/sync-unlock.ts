@@ -1,4 +1,10 @@
-import { addTags, isGhlSyncEnabled, upsertContact, type GhlCustomField } from '@/lib/ghl/client'
+import {
+  addTags,
+  isGhlSyncEnabled,
+  listContactCustomFields,
+  upsertContact,
+  type GhlCustomField,
+} from '@/lib/ghl/client'
 
 /** GHL workflow trigger: Tag Added = scorecard-unlocked -> email + SMS {{contact.scorecard_url}}. */
 export const SCORECARD_UNLOCKED_TAG = 'scorecard-unlocked'
@@ -20,21 +26,61 @@ export function splitName(name?: string | null): { firstName?: string; lastName?
   return rest.length ? { firstName, lastName: rest.join(' ') } : { firstName }
 }
 
+type FieldIdMap = Record<string, string>
+
+let cachedFieldIds: Promise<FieldIdMap> | null = null
+
+/** Test hook: forget the cached custom field ids. */
+export function resetUnlockFieldCache() {
+  cachedFieldIds = null
+}
+
+/**
+ * Look up contact custom field ids by fieldKey (e.g. `contact.scorecard_url`)
+ * once per server instance. Returns {} on failure (missing scope etc.).
+ */
+async function lookupFieldIds(): Promise<FieldIdMap> {
+  if (!cachedFieldIds) {
+    cachedFieldIds = listContactCustomFields()
+      .then((fields) => {
+        const map: FieldIdMap = {}
+        for (const f of fields) {
+          if (f.id && f.fieldKey) map[f.fieldKey.replace(/^contact\./, '')] = f.id
+        }
+        return map
+      })
+      .catch((err) => {
+        console.warn('[ghl-unlock-sync] custom field lookup failed; using field keys', err)
+        cachedFieldIds = null
+        return {}
+      })
+  }
+  return cachedFieldIds
+}
+
 /**
  * Custom fields for the upsert. GHL accepts either a field `id` or `key`.
- * Default to the field keys (scorecard_url / scorecard_prospect); set
- * GHL_FIELD_SCORECARD_URL_ID / GHL_FIELD_SCORECARD_PROSPECT_ID to pin ids.
+ * Order of preference per field:
+ *   1. env override (GHL_FIELD_SCORECARD_URL_ID / GHL_FIELD_SCORECARD_PROSPECT_ID)
+ *   2. id looked up at runtime by fieldKey `contact.scorecard_url` / `contact.scorecard_prospect`
+ *   3. scorecard_url only: fall back to `key: 'scorecard_url'`
+ * scorecard_prospect is optional and only sent when the field is known to exist,
+ * so a missing field can never make GHL reject the whole upsert.
  */
 export function buildUnlockCustomFields(
   buyer: Pick<ScorecardUnlockBuyer, 'scorecardUrl' | 'prospect'>,
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = process.env,
+  lookedUpIds: FieldIdMap = {}
 ): GhlCustomField[] {
-  const field = (idEnv: string | undefined, key: string, value: string): GhlCustomField =>
-    idEnv?.trim() ? { id: idEnv.trim(), fieldValue: value } : { key, fieldValue: value }
-
-  const fields = [field(env.GHL_FIELD_SCORECARD_URL_ID, 'scorecard_url', buyer.scorecardUrl)]
-  if (buyer.prospect) {
-    fields.push(field(env.GHL_FIELD_SCORECARD_PROSPECT_ID, 'scorecard_prospect', buyer.prospect))
+  const urlId = env.GHL_FIELD_SCORECARD_URL_ID?.trim() || lookedUpIds.scorecard_url
+  const fields: GhlCustomField[] = [
+    urlId
+      ? { id: urlId, fieldValue: buyer.scorecardUrl }
+      : { key: 'scorecard_url', fieldValue: buyer.scorecardUrl },
+  ]
+  const prospectId = env.GHL_FIELD_SCORECARD_PROSPECT_ID?.trim() || lookedUpIds.scorecard_prospect
+  if (buyer.prospect && prospectId) {
+    fields.push({ id: prospectId, fieldValue: buyer.prospect })
   }
   return fields
 }
@@ -63,7 +109,11 @@ export async function syncScorecardUnlockToGhl(
       ...splitName(buyer.name),
       email,
       phone,
-      customFields: buildUnlockCustomFields(buyer),
+      customFields: buildUnlockCustomFields(
+        buyer,
+        process.env,
+        process.env.GHL_FIELD_SCORECARD_URL_ID?.trim() ? {} : await lookupFieldIds()
+      ),
     })
     if (!contact?.id) throw new Error('GHL upsert returned no contact id')
 
