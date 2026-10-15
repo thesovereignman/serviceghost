@@ -9,6 +9,12 @@ import { renderV3Html } from '@/lib/scorecard/autoflow/html'
 const HTML_PATH = join(process.cwd(), 'content/scorecard-v3/proceed-access.html')
 const POWER_ACCESS_HTML_PATH = join(process.cwd(), 'content/scorecard-v3/power-access-control.html')
 
+// Static Advanced Prop Tech pages (Oct 15, 2026): teaser on the prospect id, paid full report on its own key.
+const STATIC_V3_PAGES: Record<string, string> = {
+  '51d29370-2667-4876-b062-d6fce081b48f': 'content/scorecard-v3/advanced-prop-tech-teaser.html',
+  '3a6bc142-42f8-410e-836e-1f6306191df7': 'content/scorecard-v3/advanced-prop-tech-full.html',
+}
+
 export const runtime = 'nodejs'
 
 const NOINDEX = {
@@ -31,6 +37,12 @@ export async function GET(
 
   if (prospectId === POWER_ACCESS_CONTROL_ID) {
     const body = await readFile(POWER_ACCESS_HTML_PATH)
+    return new Response(body, { status: 200, headers: NOINDEX })
+  }
+
+  const staticPage = STATIC_V3_PAGES[prospectId]
+  if (staticPage) {
+    const body = await readFile(join(process.cwd(), staticPage))
     return new Response(body, { status: 200, headers: NOINDEX })
   }
 
