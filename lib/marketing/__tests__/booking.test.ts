@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   BOOKING_PREFILL_KEYS,
@@ -39,5 +41,14 @@ describe('readBookingPrefill + embed', () => {
     expect(u.searchParams.get('embed')).toBe('true')
     expect(u.searchParams.get('first_name')).toBe('Mike')
     expect(u.searchParams.get('trade')).toBe('Plumbing')
+  })
+})
+
+describe('/book public fallback', () => {
+  it('does not link visitors to api.leadconnectorhq.com', () => {
+    const src = readFileSync(join(process.cwd(), 'components/daylight/booking-embed.tsx'), 'utf8')
+    expect(src).not.toMatch(/LAUNCH_CALL_URL/)
+    expect(src).not.toMatch(/leadconnectorhq/)
+    expect(src).not.toMatch(/Open booking calendar/)
   })
 })
