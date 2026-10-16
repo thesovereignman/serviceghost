@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     '/scorecard/[prospectId]/v3': [
       './content/scorecard-v3/proceed-access.html',
       './content/scorecard-v3/power-access-control.html',
+      './content/scorecard-v3/advanced-prop-tech-teaser.html',
+      './content/scorecard-v3/advanced-prop-tech-full.html',
     ],
   },
   async headers() {
