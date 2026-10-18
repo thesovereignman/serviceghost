@@ -13,6 +13,9 @@ const POWER_ACCESS_HTML_PATH = join(process.cwd(), 'content/scorecard-v3/power-a
 const STATIC_V3_PAGES: Record<string, string> = {
   '51d29370-2667-4876-b062-d6fce081b48f': 'content/scorecard-v3/advanced-prop-tech-teaser.html',
   '3a6bc142-42f8-410e-836e-1f6306191df7': 'content/scorecard-v3/advanced-prop-tech-full.html',
+  // Clean As New (Oct 18, 2026): teaser on the prospect id, paid full report on its own key.
+  '4116f401-2738-4d10-85c0-6bd50363568e': 'content/scorecard-v3/clean-as-new-teaser.html',
+  '48b57233-e408-47cb-bb45-4c3595d9fee5': 'content/scorecard-v3/clean-as-new-full.html',
 }
 
 export const runtime = 'nodejs'

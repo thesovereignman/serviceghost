@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/power-access-control.html',
       './content/scorecard-v3/advanced-prop-tech-teaser.html',
       './content/scorecard-v3/advanced-prop-tech-full.html',
+      './content/scorecard-v3/clean-as-new-teaser.html',
+      './content/scorecard-v3/clean-as-new-full.html',
     ],
   },
   async headers() {
