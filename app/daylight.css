@@ -471,3 +471,19 @@ html:has(.sg-daylight .nav.is-open) body {
   .sg-daylight .sticky-fix span { font: 400 15px/20px var(--sg-font-sans); color: var(--sg-ink-2); }
   .sg-daylight .sticky-fix .btn { min-height: 48px; height: 48px; padding: 0 20px; font-size: 17px; font-weight: 600; }
 }
+
+/* /book layout: calendar beside copy on desktop, single column on phones. 2026-10-18 */
+.sg-daylight .book-split { grid-template-columns: .9fr 1.1fr; grid-template-rows: auto 1fr; row-gap: 0; align-items: start; }
+.sg-daylight .book-intro { grid-column: 1; grid-row: 1; min-width: 0; }
+.sg-daylight .book-details { grid-column: 1; grid-row: 2; margin-top: 28px; min-width: 0; }
+.sg-daylight .book-cal { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+@media (max-width: 680px) {
+  .sg-daylight .book-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; }
+  .sg-daylight .book-intro, .sg-daylight .book-details, .sg-daylight .book-cal { grid-column: 1; grid-row: auto; }
+  .sg-daylight .book-details { margin-top: 0; }
+  .sg-daylight .book-intro .lede { font-size: 18px; line-height: 28px; }
+  .sg-daylight .book-cal { margin: 0 -8px; }
+  .sg-daylight .book-cal .booking-frame { --booking-h: min(940px, calc(100svh - 32px)); min-height: 600px; border: var(--sg-border-hairline); }
+  .sg-daylight .book-details .card, .sg-daylight .book-details .card-sand { padding: 20px; }
+  .sg-daylight .book-details .tert a, .sg-daylight .book-details a[href^="tel:"] { min-height: 44px; }
+}
