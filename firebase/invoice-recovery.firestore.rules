@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validLead(d) {
+      return d.keys().hasAll(['email', 'timestamp', 'source'])
+        && d.keys().hasOnly(['email', 'timestamp', 'source', 'tier'])
+        && d.email is string
+        && d.email.size() >= 3
+        && d.email.size() <= 254
+        && d.email.matches('^[^\\s@]+@[^\\s@]+[.][^\\s@]+$')
+        && d.timestamp is timestamp
+        && d.timestamp == request.time
+        && d.source is string
+        && d.source in ['hero', 'nav', 'demo', 'final', 'pricing']
+        && (
+          (
+            d.source == 'pricing'
+            && d.keys().hasAll(['tier'])
+            && d.tier is string
+            && d.tier in ['Free Lookback', 'Full Recovery', 'Enterprise Recovery']
+          )
+          ||
+          (
+            d.source != 'pricing'
+            && !d.keys().hasAny(['tier'])
+          )
+        );
+    }
+
+    match /leads/{leadId} {
+      allow create: if validLead(request.resource.data);
+      allow get, list, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
