@@ -29,6 +29,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Link href="/dashboard/tenants" className="hover:text-foreground transition-colors">
               Tenants
             </Link>
+            <Link href="/dashboard/giveaway" className="hover:text-foreground transition-colors">
+              Giveaway
+            </Link>
           </nav>
           <div className="ml-auto">
             <SignOutButton />

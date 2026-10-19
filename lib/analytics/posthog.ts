@@ -32,6 +32,14 @@ export function initPostHog() {
     persistence: 'localStorage+cookie',
     disable_session_recording: true,
     enable_heatmaps: false,
+    before_send: (event) => {
+      if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return null
+      if (event?.properties?.$referrer?.includes('/giveaway')) {
+        delete event.properties.$referrer
+        delete event.properties.$referring_domain
+      }
+      return event
+    },
     loaded: (ph) => {
       const props = firstTouchUtmProps(firstTouch)
       if (Object.keys(props).length) ph.register_once(props)
