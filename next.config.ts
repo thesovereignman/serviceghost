@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   outputFileTracingIncludes: {
+    '/api/giveaway/setup': ['./db/migrations/manual_giveaway.sql'],
     '/scorecard/[prospectId]/v3': [
       './content/scorecard-v3/proceed-access.html',
       './content/scorecard-v3/power-access-control.html',
@@ -31,6 +32,8 @@ const nextConfig: NextConfig = {
       { source: '/ops/:path*', headers: noindexHeaders },
       { source: '/book/confirmed', headers: noindexHeaders },
       { source: '/assessment/start', headers: noindexHeaders },
+      { source: '/giveaway/:path*', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }, ...noindexHeaders] },
+      { source: '/api/giveaway/:path*', headers: noindexHeaders },
     ]
   },
 }

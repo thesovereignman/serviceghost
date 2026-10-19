@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
+    "app/api/giveaway/notifications/route.ts": { "maxDuration": 60 },
+    "app/api/giveaway/setup/route.ts": { "maxDuration": 60 },
     "app/api/apify-webhook/route.ts": {
       "maxDuration": 60
     },
@@ -55,6 +57,7 @@
     { "source": "/work", "destination": "/work/grow-moringa", "statusCode": 301 }
   ],
   "crons": [
+    { "path": "/api/giveaway/notifications", "schedule": "* * * * *" },
     {
       "path": "/api/recover-stuck-jobs",
       "schedule": "*/5 * * * *"
