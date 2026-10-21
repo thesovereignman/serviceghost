@@ -25,6 +25,7 @@ import {
 } from '@/lib/analytics/first-touch'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
+import { sendScorecardFormAlert } from '@/lib/leads/scorecard-form-alert'
 
 export type AssessmentState =
   | { status: 'success'; email: string; website: string }
@@ -306,6 +307,17 @@ export async function submitAssessment(
     } catch (autoErr) {
       console.error('[assessment] scorecard autoflow enqueue failed (non-blocking)', autoErr)
     }
+    after(() => {
+      void sendScorecardFormAlert({
+        name: lead.name,
+        email: lead.email,
+        company: lead.businessName,
+        filledAt: lead.createdAt,
+        rowId: lead.id,
+      }).catch((err) => {
+        console.error('[assessment] scorecard form alert failed', err)
+      })
+    })
   }
 
   redirect(bookUrl)
