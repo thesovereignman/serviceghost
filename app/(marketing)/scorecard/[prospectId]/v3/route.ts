@@ -16,6 +16,9 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // Clean As New (Oct 18, 2026): teaser on the prospect id, paid full report on its own key.
   '4116f401-2738-4d10-85c0-6bd50363568e': 'content/scorecard-v3/clean-as-new-teaser.html',
   '48b57233-e408-47cb-bb45-4c3595d9fee5': 'content/scorecard-v3/clean-as-new-full.html',
+  // Bayline Mobile Notary (Oct 20, 2026): teaser on the prospect id, paid full report on its own key.
+  'e334a160-ca64-46e5-a369-7d1c90f9c533': 'content/scorecard-v3/bayline-mobile-notary-teaser.html',
+  'b06f2649-755d-4e07-b76c-56dc09d0e69a': 'content/scorecard-v3/bayline-mobile-notary-full.html',
 }
 
 export const runtime = 'nodejs'
