@@ -1,4 +1,5 @@
 import { addTags, isGhlSyncEnabled, upsertContact } from '@/lib/ghl/client'
+import { GHL_FIELD_BUSINESS_TYPE, GHL_FIELD_HUB_LEAD_ID, GHL_FIELD_NICHE_TRADE } from '@/lib/ghl/fields'
 
 export type SyncableLead = {
   id: string
@@ -31,9 +32,13 @@ export async function syncMarketingLeadToGhl(
       website: lead.websiteUrl ?? undefined,
       companyName: lead.businessName ?? lead.websiteUrl ?? undefined,
       customFields: [
-        { key: 'hub_lead_id', fieldValue: lead.id },
-        { key: 'source', fieldValue: lead.source },
-        ...(lead.businessType ? [{ key: 'business_type', fieldValue: lead.businessType }] : []),
+        { id: GHL_FIELD_HUB_LEAD_ID, fieldValue: lead.id },
+        ...(lead.businessType
+          ? [
+              { id: GHL_FIELD_BUSINESS_TYPE, fieldValue: lead.businessType },
+              { id: GHL_FIELD_NICHE_TRADE, fieldValue: lead.businessType },
+            ]
+          : []),
       ],
     })
 
@@ -42,15 +47,12 @@ export async function syncMarketingLeadToGhl(
     }
 
     // Add tags (separate call — never overwrite existing tags)
-    const tags = ['serviceghost.ai']
+    const tags = ['serviceghost.ai', 'sg-prospect']
 
     if (lead.source === 'assessment') {
       tags.push('Assessment')
     } else if (lead.source === 'contact') {
       tags.push('Contact Form')
-    }
-    if (lead.businessType) {
-      tags.push(lead.businessType)
     }
 
     await addTags(contact.id, tags)

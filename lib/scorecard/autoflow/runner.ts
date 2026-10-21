@@ -5,6 +5,7 @@ import { leads, scorecardV3Reports } from '@/db/schema'
 import { env } from '@/lib/env'
 import { sendScorecardTeaserEmail } from '@/lib/leads/notify'
 import { addTags, isGhlSyncEnabled, upsertContact } from '@/lib/ghl/client'
+import { syncScorecardToGhl } from '@/lib/ghl/sync-scorecard'
 import { BOOK_URL } from './constants'
 import { isScorecardAutoflowEnabled, hasDataForSeoCreds } from './enabled'
 import { runV3Pipeline } from './pipeline'
@@ -239,6 +240,31 @@ export async function runScorecardJob(
       })
       .where(eq(scorecardV3Reports.leadId, leadId))
 
+    try {
+      const urls = scorecardPublicUrls(lead.id, teaser.teaserPath)
+      const built = await syncScorecardToGhl({
+        email: lead.email,
+        name: lead.name,
+        website: lead.websiteUrl ?? payload.website,
+        teaserUrl: urls.teaserUrl,
+        fullUrl: urls.fullUrl,
+        score: payload.result.scores.total,
+        topLeak: payload.verdict || payload.findings[0]?.title,
+        trade: payload.trade,
+        date: payload.generatedAt || payload.capturedAt,
+        stripeLink: urls.stripeLink,
+        stage: 'built',
+      })
+      if (!built.synced) {
+        console.log('[ghl-scorecard-sync] built skipped', { leadId: lead.id, reason: built.reason })
+      }
+    } catch (err) {
+      console.error('[ghl-scorecard-sync] built failed (non-blocking)', {
+        leadId: lead.id,
+        error: err instanceof Error ? err.message : 'unknown',
+      })
+    }
+
     after(() => {
       void deliverTeaser(lead, payload, teaser.teaserPath).catch((err) => {
         console.error('[scorecard-autoflow] teaser delivery failed (background)', {
@@ -275,6 +301,15 @@ async function markFailed(leadId: string, error: string): Promise<void> {
 
 function isPreviewDeploy(): boolean {
   return process.env.VERCEL_ENV === 'preview'
+}
+
+function scorecardPublicUrls(leadId: string, teaserPath: string) {
+  const appUrl = (env.NEXT_PUBLIC_APP_URL || 'https://serviceghost.ai').replace(/\/$/, '')
+  return {
+    teaserUrl: `${appUrl}${teaserPath.startsWith('/') ? teaserPath : `/${teaserPath}`}`,
+    fullUrl: `${appUrl}/scorecard/${leadId}/v3`,
+    stripeLink: `${appUrl}/api/scorecard/unlock?id=${leadId}`,
+  }
 }
 
 async function deliverTeaser(
@@ -328,6 +363,24 @@ async function deliverTeaser(
       .update(scorecardV3Reports)
       .set({ teaserEmailSentAt: new Date(), updatedAt: new Date() })
       .where(and(eq(scorecardV3Reports.leadId, lead.id), isNull(scorecardV3Reports.teaserEmailSentAt)))
+    try {
+      const urls = scorecardPublicUrls(lead.id, teaserPath)
+      const sent = await syncScorecardToGhl({
+        email: lead.email,
+        name: lead.name,
+        website: lead.websiteUrl ?? payload.website,
+        teaserUrl: urls.teaserUrl,
+        stage: 'sent',
+      })
+      if (!sent.synced) {
+        console.log('[ghl-scorecard-sync] sent skipped', { leadId: lead.id, reason: sent.reason })
+      }
+    } catch (err) {
+      console.error('[ghl-scorecard-sync] sent failed (non-blocking)', {
+        leadId: lead.id,
+        error: err instanceof Error ? err.message : 'unknown',
+      })
+    }
   } catch (err) {
     console.error('[scorecard-autoflow] teaser email failed (non-blocking)', {
       leadId: lead.id,
