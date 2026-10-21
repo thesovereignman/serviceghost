@@ -5,6 +5,7 @@ import { captureServerEvent } from '@/lib/analytics/posthog-server'
 import { sendEmailViaSES } from '@/lib/email/ses'
 import { generateUnlockReceiptEmailV3 } from '@/lib/email/templates-v3'
 import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
+import { syncScorecardToGhl } from '@/lib/ghl/sync-scorecard'
 
 export async function POST(request: NextRequest) {
   if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
@@ -74,6 +75,25 @@ export async function POST(request: NextRequest) {
           .limit(1)
 
         if (lead?.email) {
+          try {
+            const paid = await syncScorecardToGhl({
+              email: lead.email,
+              name: lead.name,
+              stage: 'paid',
+            })
+            if (!paid.synced) {
+              console.log('[ghl-scorecard-sync] paid skipped', {
+                scorecardId,
+                reason: paid.reason,
+              })
+            }
+          } catch (err) {
+            console.error('[ghl-scorecard-sync] paid failed (non-blocking)', {
+              scorecardId,
+              error: err instanceof Error ? err.message : 'unknown',
+            })
+          }
+
           await sendUnlockEmail({
             email: lead.email,
             name: lead.name,
@@ -134,6 +154,26 @@ async function sendUnlockEmail(params: {
 
     if (result.success) {
       console.log('[email] Unlock email sent via V3 template', { email, scorecardId, messageId: result.messageId })
+      try {
+        const delivered = await syncScorecardToGhl({
+          email,
+          name,
+          fullUrl: reportUrl,
+          score,
+          stage: 'delivered',
+        })
+        if (!delivered.synced) {
+          console.log('[ghl-scorecard-sync] delivered skipped', {
+            scorecardId,
+            reason: delivered.reason,
+          })
+        }
+      } catch (err) {
+        console.error('[ghl-scorecard-sync] delivered failed (non-blocking)', {
+          scorecardId,
+          error: err instanceof Error ? err.message : 'unknown',
+        })
+      }
     } else {
       console.error('[email] Failed to send unlock email', { email, scorecardId, error: result.error })
     }
