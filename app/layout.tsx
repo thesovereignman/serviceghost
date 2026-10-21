@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
+import { WhopPixel } from "@/components/analytics/WhopPixel";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graphSchema, organizationSchema, personSchema, websiteSchema } from "@/lib/seo/jsonld";
 import { defaultOgImages } from "@/lib/seo/metadata";
@@ -82,6 +83,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={rootJsonLd} />
+        <WhopPixel />
         <AnalyticsProviders>{children}</AnalyticsProviders>
       </body>
     </html>
