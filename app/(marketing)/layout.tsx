@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import '@/app/daylight.css'
 import { DaylightNav } from '@/components/daylight/nav'
 import { DaylightFooter } from '@/components/daylight/footer'
@@ -18,6 +19,20 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <DaylightNav />
       {children}
       <DaylightFooter />
+      <Script id="widgo-bootstrap" strategy="afterInteractive">
+        {`
+          window.widgoConfig = {
+            orgId: "org_ddaf485d54d7486e",
+            aiUrl: "https://ai.widgo.ai"
+          };
+          (function () {
+            var script = document.createElement("script");
+            script.async = true;
+            script.src = "https://cdn.widgo.ai/widgo.js";
+            document.body.appendChild(script);
+          })();
+        `}
+      </Script>
     </div>
   )
 }
