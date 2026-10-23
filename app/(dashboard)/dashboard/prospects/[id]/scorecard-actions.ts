@@ -6,6 +6,7 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { sendScorecardReadyEmail } from '@/lib/leads/notify'
+import { isAuthenticated } from '@/lib/auth/password'
 
 const scorecardSchema = z.object({
   prospectId: z.string().uuid(),
@@ -45,7 +46,15 @@ const scorecardSchema = z.object({
 
 export type ScorecardInput = z.infer<typeof scorecardSchema>
 
+const prospectIdSchema = z.string().uuid()
+const scorecardStatusSchema = z.object({
+  prospectId: prospectIdSchema,
+  status: z.enum(['not_started', 'in_progress', 'completed', 'delivered']),
+})
+
 export async function upsertScorecard(input: ScorecardInput) {
+  if (!(await isAuthenticated())) return { ok: false, error: 'Unauthorized' }
+
   const parsed = scorecardSchema.safeParse(input)
   if (!parsed.success) {
     return { ok: false, error: 'Invalid input', issues: parsed.error.issues }
@@ -102,6 +111,11 @@ export async function upsertScorecard(input: ScorecardInput) {
 }
 
 export async function updateScorecardStatus(prospectId: string, status: 'not_started' | 'in_progress' | 'completed' | 'delivered') {
+  if (!(await isAuthenticated())) return { ok: false, error: 'Unauthorized' }
+
+  const parsed = scorecardStatusSchema.safeParse({ prospectId, status })
+  if (!parsed.success) return { ok: false, error: 'Invalid input' }
+
   const [existing] = await db
     .select()
     .from(prospectScorecards)
@@ -130,6 +144,9 @@ export async function updateScorecardStatus(prospectId: string, status: 'not_sta
  * Requires: prospect has an email on file and a completed scorecard exists.
  */
 export async function emailScorecardLink(prospectId: string) {
+  if (!(await isAuthenticated())) return { ok: false, error: 'Unauthorized' }
+  if (!prospectIdSchema.safeParse(prospectId).success) return { ok: false, error: 'Invalid input' }
+
   // Verify prospect exists and has email
   const [prospect] = await db
     .select()

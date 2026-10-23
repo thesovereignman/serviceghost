@@ -73,6 +73,9 @@ export function getSessionAgeSeconds(cookieValue: string | undefined): number | 
 
   const issuedAtStr = cookieValue.slice(0, dot)
   const sigHex = cookieValue.slice(dot + 1)
+  // Reject malformed hex before decoding: equal character lengths can decode
+  // to different byte lengths, which makes timingSafeEqual throw.
+  if (!/^[a-f0-9]{64}$/i.test(sigHex)) return null
 
   const issuedAt = Number(issuedAtStr)
   if (!Number.isFinite(issuedAt)) return null

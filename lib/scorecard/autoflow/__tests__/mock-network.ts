@@ -1,3 +1,23 @@
+import { vi } from 'vitest'
+
+// Provider fetch injection never replaces the production website transport.
+// Mock that module explicitly here so pipeline fixtures stay entirely offline.
+vi.mock('@/lib/security/public-network', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/security/public-network')>()
+  return {
+    ...actual,
+    fetchPublicWebsite: async (url: string) => {
+      const finalUrl = url.replace(/^http:/, 'https:')
+      const response = await mockFetch()(finalUrl)
+      return { url: finalUrl, status: response.status, headers: response.headers, body: await response.text() }
+    },
+  }
+})
+
+vi.mock('../../fetchers/dns', () => ({
+  checkEmailAuth: async () => ({ spf: false, dkim: false, dmarc: false }),
+}))
+
 export function dfsOk(extra: Record<string, unknown> = {}) {
   return {
     status_code: 20000,

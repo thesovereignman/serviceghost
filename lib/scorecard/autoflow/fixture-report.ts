@@ -158,6 +158,7 @@ export function fixtureV3Report(leadId = AUTOFLOW_FIXTURE_ID): V3ReportPayload {
       rubricVersion: 'v2-phase1-rebalanced',
     },
     site: {
+      htmlAvailable: true,
       finalUrl: 'https://fixtureplumbing.test/',
       title: 'Fixture Plumbing Co',
       h1: 'Austin plumber',

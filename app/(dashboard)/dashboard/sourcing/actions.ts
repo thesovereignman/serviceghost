@@ -5,6 +5,7 @@ import { db } from '@/db'
 import { scraperJobs } from '@/db/schema'
 import { startGoogleMapsScrape } from '@/lib/apify'
 import { eq } from 'drizzle-orm'
+import { isAuthenticated } from '@/lib/auth/password'
 
 const sourcingSchema = z.object({
   niche: z
@@ -33,6 +34,8 @@ export type SourcingActionResult =
 export async function startSourcingAction(
   formData: unknown
 ): Promise<SourcingActionResult> {
+  if (!(await isAuthenticated())) return { success: false, error: 'Unauthorized' }
+
   // Validate input
   const parsed = sourcingSchema.safeParse(formData)
   if (!parsed.success) {

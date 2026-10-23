@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm'
 import { AUTOFLOW_FIXTURE_ID, POWER_ACCESS_CONTROL_ID, PROCEED_ACCESS_ID } from '@/lib/scorecard/autoflow/constants'
 import { isScorecardAutoflowFixture } from '@/lib/scorecard/autoflow/enabled'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
-import { renderV3Html } from '@/lib/scorecard/autoflow/html'
+import { renderLockedV3Html, renderV3Html } from '@/lib/scorecard/autoflow/html'
 
 const HTML_PATH = join(process.cwd(), 'content/scorecard-v3/proceed-access.html')
 const POWER_ACCESS_HTML_PATH = join(process.cwd(), 'content/scorecard-v3/power-access-control.html')
@@ -26,6 +26,7 @@ export const runtime = 'nodejs'
 const NOINDEX = {
   'Content-Type': 'text/html; charset=utf-8',
   'X-Robots-Tag': 'noindex, nofollow',
+  'Cache-Control': 'private, no-store',
 } as const
 
 export async function GET(
@@ -62,16 +63,20 @@ export async function GET(
     const { scorecardV3Reports } = await import('@/db/schema')
     const [row] = await db
       .select({ 
-        html: scorecardV3Reports.html, 
+        html: scorecardV3Reports.html,
+        payload: scorecardV3Reports.payload,
         status: scorecardV3Reports.status,
         unlockedAt: scorecardV3Reports.unlockedAt 
       })
       .from(scorecardV3Reports)
       .where(eq(scorecardV3Reports.id, prospectId))
       .limit(1)
-    if (row?.html && row.status === 'ready') {
+    if (row?.status === 'ready') {
       const isUnlocked = Boolean(row.unlockedAt)
-      const html = injectPaywall(row.html, prospectId, isUnlocked, unlockedParam === 'true')
+      // Stored HTML is the complete report and must never reach unpaid readers.
+      const body = isUnlocked ? row.html : renderLockedV3Html(row.payload, prospectId)
+      if (!body) return new Response(null, { status: 404, headers: NOINDEX })
+      const html = injectPaywall(body, prospectId, isUnlocked, isUnlocked && unlockedParam === 'true')
       return new Response(html, { status: 200, headers: NOINDEX })
     }
   } catch (err) {
@@ -81,7 +86,7 @@ export async function GET(
     })
   }
 
-  return new Response(null, { status: 404 })
+  return new Response(null, { status: 404, headers: NOINDEX })
 }
 
 function injectPaywall(html: string, scorecardId: string, unlocked: boolean, justUnlocked: boolean): string {
@@ -89,13 +94,7 @@ function injectPaywall(html: string, scorecardId: string, unlocked: boolean, jus
   const bodyClass = unlocked ? '' : ' scorecard-locked'
   html = html.replace('<body class="va">', `<body class="va${bodyClass}">`)
   
-  // Inject sentinel after fix section (right before AI section)
-  if (!unlocked) {
-    html = html.replace(
-      /<\/section>(?=[\s\n]*<section[^>]*id="ai")/,
-      '</section>\n<div id="leak3-sentinel"></div>'
-    )
-  }
+  // The preview renderer places its sentinel after the three public findings.
   
   // If unlocked, inject booking sections
   if (unlocked) {
@@ -222,7 +221,7 @@ const paywallComponent = `function(props) {
   };
 
   return React.createElement('div', null, [
-    React.createElement('style', { key: 'blur-style' }, '.scorecard-locked .finding:nth-child(n+4),.scorecard-locked section:not(#overview):not(#score):not(#fix){position:relative}.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{content:"";position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,0.9) 50%);pointer-events:none;z-index:1}.scorecard-locked .side .nv:not(:nth-child(1)):not(:nth-child(2))::before{content:"🔒";margin-right:6px;opacity:0.6}@media (prefers-reduced-motion:reduce){.scorecard-locked .finding:nth-child(n+4)::after,.scorecard-locked section:not(#overview):not(#score):not(#fix)::after{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,0.95)}}.mobile-sticky-bar.hide{display:none!important}'),
+    React.createElement('style', { key: 'sticky-style' }, '.mobile-sticky-bar.hide{display:none!important}'),
     showCard && React.createElement('div', {
       key: 'card',
       style: {
