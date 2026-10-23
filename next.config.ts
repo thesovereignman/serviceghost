@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/clean-as-new-full.html',
       './content/scorecard-v3/bayline-mobile-notary-teaser.html',
       './content/scorecard-v3/bayline-mobile-notary-full.html',
+      './content/scorecard-v3/i-do-floors-co-teaser.html',
+      './content/scorecard-v3/i-do-floors-co-full.html',
     ],
   },
   async headers() {

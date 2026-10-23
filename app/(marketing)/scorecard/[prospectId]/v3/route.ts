@@ -19,6 +19,9 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // Bayline Mobile Notary (Oct 20, 2026): teaser on the prospect id, paid full report on its own key.
   'e334a160-ca64-46e5-a369-7d1c90f9c533': 'content/scorecard-v3/bayline-mobile-notary-teaser.html',
   'b06f2649-755d-4e07-b76c-56dc09d0e69a': 'content/scorecard-v3/bayline-mobile-notary-full.html',
+  // I Do Floors & Co (Oct 23, 2026): teaser on the prospect id, paid full report on its own key.
+  '0c06b610-a619-412c-92de-b82d311fc655': 'content/scorecard-v3/i-do-floors-co-teaser.html',
+  '41b7c335-ba17-4d56-87e8-eaea6bd11e2b': 'content/scorecard-v3/i-do-floors-co-full.html',
 }
 
 export const runtime = 'nodejs'
