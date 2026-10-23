@@ -102,6 +102,13 @@ const Env = z.object({
   // --- Video / voice (optional) -----------------------------------------
   ELEVENLABS_API_KEY: z.string().min(1).optional(),
 
+  // Optional. When set, a successful Job Leak Assessment save POSTs a JSON
+  // alert here (fire-and-forget, 3s timeout). Missing URL skips quietly.
+  SCORECARD_FORM_ALERT_WEBHOOK_URL: z.string().url().optional(),
+  // Optional. Sent as the Authorization header exactly as stored — no Bearer
+  // or other prefix is added.
+  SCORECARD_FORM_ALERT_SECRET: z.string().min(1).optional(),
+
   // --- Scorecard 3.0 autoflow (OFF by default) --------------------------
   // Master switch. Anything other than the string "true" leaves the live
   // assessment form unchanged (lead + emails + GHL + PostHog only).

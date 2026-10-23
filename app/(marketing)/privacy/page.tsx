@@ -22,7 +22,7 @@ export default function PrivacyPage() {
             marginBottom: 14,
           }}
         >
-          Last updated 31 July 2026
+          Last updated 18 October 2026
         </div>
         <h1
           style={{
@@ -35,13 +35,15 @@ export default function PrivacyPage() {
           Privacy
         </h1>
         <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--sg-muted)', maxWidth: '60ch', margin: '0 0 36px' }}>
-          Short version: we collect the address of your website, your name, and your email, so we can send you
-          one report. We don&apos;t sell it, we don&apos;t add you to a list, and you can have it deleted by
-          asking.
+          We use the details you provide to deliver the scorecard or service you request, or to administer your giveaway entry. We do not sell your information. Giveaway marketing permissions are optional and separate from contest administration.
         </p>
 
         {(
           [
+            [
+              'Golden Ticket giveaway',
+              'We collect your name, email, optional phone number, business details, entry answers, source tags, rules acceptance and separate messaging permissions. We use our database to maintain entry, consent and drawing records, and GoHighLevel to deliver entry and result notices. Optional promotional emails and texts require separate permission and do not affect entry or odds. Reply STOP to opt out of texts; use your private receipt to withdraw optional marketing permission. Giveaway pages are excluded from site analytics. Records are retained as needed to administer the promotion, answer disputes and meet applicable recordkeeping obligations. Requests about these records can be sent to privacy@serviceghost.ai.',
+            ],
             [
               '01 · What we collect',
               'When you request a scorecard: the website address you enter, your name, and your email address. When you become a client: billing details held by our payment processor, and access to the marketing accounts you choose to connect. We do not use tracking pixels from advertising networks on this site. Analytics are first-party and record page views without cross-site ad identifiers.',
@@ -52,7 +54,7 @@ export default function PrivacyPage() {
             ],
             [
               '03 · Who else sees it',
-              'Processors only — email delivery, Stripe for payments, Vercel for hosting, Anthropic for language models with no training on your data. Nobody else receives your information, and we have never sold a record.',
+              'Providers needed to deliver the requested service: GoHighLevel for giveaway contacts and messages, our database provider for contest records, email delivery, Stripe for payments, Vercel for hosting, and AI providers for requested reports. We do not sell personal information.',
             ],
             [
               '04 · How long',

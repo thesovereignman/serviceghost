@@ -5,7 +5,7 @@
  * Project-level test-account filters still need Jason to set them — see docs/POSTHOG.md.
  */
 
-const INTERNAL_PATH_PREFIXES = ['/team', '/dashboard', '/ops'] as const
+const INTERNAL_PATH_PREFIXES = ['/team', '/dashboard', '/ops', '/giveaway'] as const
 const INTERNAL_PATHS = new Set(['/login', '/team', '/dashboard', '/ops'])
 
 export function isInternalPath(pathname: string): boolean {

@@ -174,6 +174,50 @@ async function unlockDbScorecard(
           amount: 97,
           session_id: sessionId,
         })
+      if (report?.leadId) {
+        const { leads } = await import('@/db/schema')
+        const [lead] = await db
+          .select({ email: leads.email, name: leads.name, businessName: leads.businessName })
+          .from(leads)
+          .where(eq(leads.id, report.leadId))
+          .limit(1)
+
+        if (lead?.email) {
+          try {
+            const paid = await syncScorecardToGhl({
+              email: lead.email,
+              name: lead.name,
+              stage: 'paid',
+            })
+            if (!paid.synced) {
+              console.log('[ghl-scorecard-sync] paid skipped', {
+                scorecardId,
+                reason: paid.reason,
+              })
+            }
+          } catch (err) {
+            console.error('[ghl-scorecard-sync] paid failed (non-blocking)', {
+              scorecardId,
+              error: err instanceof Error ? err.message : 'unknown',
+            })
+          }
+
+          await sendUnlockEmail({
+            email: lead.email,
+            name: lead.name,
+            businessName: (report.payload as any)?.businessName ?? lead.businessName ?? 'your business',
+            score: (report.payload as any)?.result?.scores?.total ?? 0,
+            scorecardId,
+            leadId: report.leadId,
+          })
+          
+          // Track PostHog event
+          await captureServerEvent('unlock_paid', lead.email, {
+            scorecard_id: scorecardId,
+            amount: 97,
+            session_id: session.id,
+          })
+        }
       }
     }
     return null
@@ -217,6 +261,26 @@ async function sendUnlockEmail(params: {
 
     if (result.success) {
       console.log('[email] Unlock email sent via V3 template', { email, scorecardId, messageId: result.messageId })
+      try {
+        const delivered = await syncScorecardToGhl({
+          email,
+          name,
+          fullUrl: reportUrl,
+          score,
+          stage: 'delivered',
+        })
+        if (!delivered.synced) {
+          console.log('[ghl-scorecard-sync] delivered skipped', {
+            scorecardId,
+            reason: delivered.reason,
+          })
+        }
+      } catch (err) {
+        console.error('[ghl-scorecard-sync] delivered failed (non-blocking)', {
+          scorecardId,
+          error: err instanceof Error ? err.message : 'unknown',
+        })
+      }
     } else {
       console.error('[email] Failed to send unlock email', { email, scorecardId, error: result.error })
     }

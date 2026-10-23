@@ -14,7 +14,8 @@ export type OfferInput = {
 }
 
 const ORG_ID = `${SITE_URL}/#organization`
-const FOUNDER_ID = `${SITE_URL}/#founder`
+/** Canonical Person node lives on jasonrashidnia.com — one founder entity across sites. */
+const FOUNDER_ID = 'https://jasonrashidnia.com/#person'
 const FOUNDER_URL = 'https://jasonrashidnia.com'
 const FOUNDER_SAME_AS = [
   'https://www.linkedin.com/in/jasonrashidnia',
@@ -22,13 +23,21 @@ const FOUNDER_SAME_AS = [
   'https://www.instagram.com/jasonrashidnia',
 ] as const
 
-function founderPerson() {
+const PARENT_ORG_ID = 'https://coolestcompanyever.com/#organization'
+/** Florida Sunbiz legal name — one word plus .COM, not "Coolest Company Ever LLC". */
+const PARENT_LEGAL_NAME = 'COOLESTCOMPANYEVER.COM LLC'
+
+const ORG_SAME_AS = [
+  'https://www.linkedin.com/company/serviceghostai/',
+  'https://www.instagram.com/serviceghost.ai/',
+] as const
+
+function founderRef() {
   return {
     '@type': 'Person' as const,
     '@id': FOUNDER_ID,
     name: 'Jason Rashidnia',
     url: FOUNDER_URL,
-    sameAs: [...FOUNDER_SAME_AS],
   }
 }
 
@@ -53,7 +62,14 @@ export function organizationSchema() {
     areaServed: [{ '@type': 'Country', name: 'United States' }],
     email: 'hello@serviceghost.ai',
     telephone: SUPPORT_PHONE_RAW,
-    founder: founderPerson(),
+    founder: founderRef(),
+    parentOrganization: {
+      '@type': 'Organization' as const,
+      '@id': PARENT_ORG_ID,
+      name: PARENT_LEGAL_NAME,
+      legalName: PARENT_LEGAL_NAME,
+      url: 'https://coolestcompanyever.com',
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
@@ -61,8 +77,7 @@ export function organizationSchema() {
       email: 'hello@serviceghost.ai',
       telephone: SUPPORT_PHONE_RAW,
     },
-    // TODO: add Organization sameAs once company profiles exist
-    // (LinkedIn company page, G2, Crunchbase). Do not invent URLs.
+    sameAs: [...ORG_SAME_AS],
   }
 }
 
@@ -178,13 +193,13 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
 
 export function personSchema() {
   return {
-    ...founderPerson(),
+    ...founderRef(),
     image: absoluteUrl('/brand/jason-rashidnia.png'),
     jobTitle: 'Founder',
     worksFor: { '@id': ORG_ID },
     description:
       'Founder of Service Ghost. Builds Ghost System installs for high-ticket trades and home services — across the US.',
-    sameAs: [...FOUNDER_SAME_AS, 'https://github.com/thesovereignman'],
+    sameAs: [...FOUNDER_SAME_AS],
   }
 }
 

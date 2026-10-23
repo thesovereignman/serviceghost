@@ -6,6 +6,7 @@ import {
   organizationSchema,
   personSchema,
   serviceSchema,
+  websiteSchema,
 } from '@/lib/seo/jsonld'
 import { SITEMAP_PATHS } from '@/lib/seo/site'
 import { allMarketPaths, allTradePaths, pseoSitemapPaths } from '@/lib/seo/pseo'
@@ -15,6 +16,73 @@ const FOUNDER_SAME_AS = [
   'https://x.com/jasonrashidnia',
   'https://www.instagram.com/jasonrashidnia',
 ]
+
+const ORG_SAME_AS = [
+  'https://www.linkedin.com/company/serviceghostai/',
+  'https://www.instagram.com/serviceghost.ai/',
+]
+
+const SCHEMA_ORG_TYPES = new Set([
+  'Organization',
+  'Person',
+  'ImageObject',
+  'Country',
+  'ContactPoint',
+  'WebSite',
+  'Service',
+  'Offer',
+  'OfferCatalog',
+  'UnitPriceSpecification',
+  'QuantitativeValue',
+  'FAQPage',
+  'Question',
+  'Answer',
+  'ItemList',
+  'ListItem',
+  'BreadcrumbList',
+])
+
+/** schema.org terms used on Organization / Person / WebSite in this graph. */
+const SCHEMA_ORG_PROPERTIES = new Set([
+  'name',
+  'alternateName',
+  'legalName',
+  'url',
+  'logo',
+  'image',
+  'description',
+  'disambiguatingDescription',
+  'areaServed',
+  'email',
+  'telephone',
+  'founder',
+  'parentOrganization',
+  'contactPoint',
+  'sameAs',
+  'contactType',
+  'publisher',
+  'inLanguage',
+  'jobTitle',
+  'worksFor',
+  'width',
+  'height',
+])
+
+function collectNodes(value: unknown, acc: Record<string, unknown>[] = []) {
+  if (Array.isArray(value)) {
+    for (const item of value) collectNodes(item, acc)
+    return acc
+  }
+  if (value && typeof value === 'object') {
+    const rec = value as Record<string, unknown>
+    if (typeof rec['@type'] === 'string') acc.push(rec)
+    for (const [key, child] of Object.entries(rec)) {
+      if (key === '@type' || key === '@id' || key === '@context') continue
+      collectNodes(child, acc)
+    }
+  }
+  return acc
+}
 
 describe('Organization JSON-LD', () => {
   const org = organizationSchema()
@@ -30,13 +98,24 @@ describe('Organization JSON-LD', () => {
     expect(org.logo.height).toBeGreaterThanOrEqual(112)
   })
 
-  it('names the founder as a Person with live profile URLs', () => {
-    expect(org.founder).toMatchObject({
+  it('references the canonical jasonrashidnia.com Person as founder', () => {
+    expect(org.founder).toEqual({
       '@type': 'Person',
+      '@id': 'https://jasonrashidnia.com/#person',
       name: 'Jason Rashidnia',
       url: 'https://jasonrashidnia.com',
     })
-    expect(org.founder.sameAs).toEqual(FOUNDER_SAME_AS)
+    expect(JSON.stringify(org)).not.toContain('serviceghost.ai/#founder')
+  })
+
+  it('points parentOrganization at the Sunbiz legal name of the LLC', () => {
+    expect(org.parentOrganization).toEqual({
+      '@type': 'Organization',
+      '@id': 'https://coolestcompanyever.com/#organization',
+      name: 'COOLESTCOMPANYEVER.COM LLC',
+      legalName: 'COOLESTCOMPANYEVER.COM LLC',
+      url: 'https://coolestcompanyever.com',
+    })
   })
 
   it('disambiguates from the Ghost publishing platform and Ghost AI Systems', () => {
@@ -46,8 +125,11 @@ describe('Organization JSON-LD', () => {
     expect(org.founder.name).toBe('Jason Rashidnia')
   })
 
-  it('does not invent Organization sameAs for missing company listings', () => {
-    expect(org).not.toHaveProperty('sameAs')
+  it('lists only confirmed company profiles on Organization sameAs', () => {
+    expect(org.sameAs).toEqual(ORG_SAME_AS)
+    expect(org.sameAs).not.toContain('https://x.com/ServiceGhost')
+    expect(org.sameAs).not.toContain('https://www.youtube.com/@serviceghost')
+    expect(org.sameAs).not.toContain('https://youtube.com/@serviceghost')
   })
 
   it('does not claim the Ghost books jobs or use retired offer names', () => {
@@ -64,14 +146,42 @@ describe('Organization JSON-LD', () => {
 describe('Person JSON-LD', () => {
   const person = personSchema()
 
-  it('keeps founder profile URLs on the Person node', () => {
+  it('is the same Person entity as jasonrashidnia.com/#person', () => {
     expect(person['@type']).toBe('Person')
+    expect(person['@id']).toBe('https://jasonrashidnia.com/#person')
     expect(person.name).toBe('Jason Rashidnia')
     expect(person.url).toBe('https://jasonrashidnia.com')
+    expect(person['@id']).toBe(organizationSchema().founder['@id'])
+  })
+
+  it('keeps founder profile URLs on the Person node and drops unconfirmed GitHub', () => {
     for (const href of FOUNDER_SAME_AS) {
       expect(person.sameAs).toContain(href)
     }
     expect(person.sameAs).not.toContain('https://twitter.com/jasonrashidnia')
+    expect(person.sameAs.some((href) => href.includes('github.com'))).toBe(false)
+  })
+})
+
+describe('JSON-LD document', () => {
+  const page = graphSchema(organizationSchema(), websiteSchema(), personSchema())
+
+  it('parses as a schema.org @graph with valid types and properties', () => {
+    const parsed = JSON.parse(JSON.stringify(page)) as {
+      '@context': string
+      '@graph': Record<string, unknown>[]
+    }
+    expect(parsed['@context']).toBe('https://schema.org')
+    expect(Array.isArray(parsed['@graph'])).toBe(true)
+    const nodes = collectNodes(parsed)
+    expect(nodes.length).toBeGreaterThan(3)
+    for (const node of nodes) {
+      expect(SCHEMA_ORG_TYPES.has(node['@type'] as string)).toBe(true)
+      for (const key of Object.keys(node)) {
+        if (key.startsWith('@')) continue
+        expect(SCHEMA_ORG_PROPERTIES.has(key)).toBe(true)
+      }
+    }
   })
 })
 
