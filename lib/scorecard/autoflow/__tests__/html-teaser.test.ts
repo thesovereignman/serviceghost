@@ -6,6 +6,7 @@ import {
   BOOKING_IFRAME_SRC,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_E164,
+  CTA_LABEL,
 } from '../constants'
 import { fixtureV3Report } from '../fixture-report'
 import { renderV3Html } from '../html'
@@ -46,7 +47,7 @@ describe('Scorecard 3.0 HTML', () => {
     expect(html).toContain('id="book"')
     expect(html).toContain('id="overview"')
     expect(html).toContain('id="appendix"')
-    expect(html).toContain('Walk through this with Jason')
+    expect(html).toContain(CTA_LABEL)
     expect(html).toContain(`<b>${report.result.scores.total}</b>/100`)
     assertClean(html, 'full')
   })
@@ -93,11 +94,11 @@ describe('Scorecard 3.0 HTML', () => {
 })
 
 describe('Proceed Access static file still has real booking', () => {
-  it('live artifact iframe and phone are unchanged', () => {
+  it('live artifact links to booking and retains phone contact', () => {
     const body = readFileSync(join(process.cwd(), 'content/scorecard-v3/proceed-access.html'), 'utf8')
-    expect(body).toContain(BOOKING_IFRAME_SRC)
+    expect(body).toContain(`href="${BOOK_URL}"`)
     expect(body).toContain(`tel:${CONTACT_PHONE_E164}`)
     expect(body).toContain(`sms:${CONTACT_PHONE_E164}`)
-    expect(body).toContain(BOOK_URL)
+    expect(body).toContain(CTA_LABEL)
   })
 })

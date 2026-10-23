@@ -4,14 +4,12 @@
  */
 
 import type { SiteInspection } from './types'
+import { fetchPublicWebsite, isCertificateError } from '@/lib/security/public-network'
 
 const MOBILE_UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
 
-export async function inspectSite(
-  websiteUrl: string,
-  fetchImpl: typeof fetch = fetch
-): Promise<SiteInspection> {
+export async function inspectSite(websiteUrl: string): Promise<SiteInspection> {
   const now = new Date().toISOString()
   const httpsUrl = normalizeHttps(websiteUrl)
   const origin = originOf(httpsUrl)
@@ -20,15 +18,12 @@ export async function inspectSite(
   let httpsRedirect: boolean | null = null
   try {
     const httpUrl = httpsUrl.replace(/^https:/, 'http:')
-    const redirectRes = await fetchImpl(httpUrl, {
+    const redirectRes = await fetchPublicWebsite(httpUrl, {
       method: 'GET',
-      redirect: 'follow',
-      headers: { 'User-Agent': MOBILE_UA, Accept: 'text/html' },
-      signal: AbortSignal.timeout(12_000),
+      userAgent: MOBILE_UA,
+      timeoutMs: 12_000,
     })
-    const loc = redirectRes.headers.get('location') ?? ''
     if (redirectRes.url.startsWith('https://')) httpsRedirect = true
-    else if (loc.startsWith('https://')) httpsRedirect = true
     else if (redirectRes.url.startsWith('http://') && redirectRes.status < 300) httpsRedirect = false
     else httpsRedirect = null
   } catch {
@@ -36,20 +31,24 @@ export async function inspectSite(
   }
 
   let html = ''
+  let htmlAvailable = false
   let finalUrl = httpsUrl
   try {
-    const res = await fetchImpl(httpsUrl, {
+    const res = await fetchPublicWebsite(httpsUrl, {
       method: 'GET',
-      redirect: 'follow',
-      headers: { 'User-Agent': MOBILE_UA, Accept: 'text/html' },
-      signal: AbortSignal.timeout(15_000),
+      userAgent: MOBILE_UA,
+      timeoutMs: 15_000,
     })
-    sslValid = httpsUrl.startsWith('https://') && res.status < 400
-    finalUrl = res.url || httpsUrl
-    html = await res.text()
-    if (html.length > 800_000) html = html.slice(0, 800_000)
-  } catch {
-    sslValid = false
+    sslValid = res.url.startsWith('https://') ? true : null
+    finalUrl = res.url
+    const contentType = (res.headers.get('content-type') ?? 'text/html').trim()
+    const contentEncoding = (res.headers.get('content-encoding') ?? 'identity').trim().toLowerCase()
+    htmlAvailable = res.status >= 200 && res.status < 300 &&
+      /^(?:text\/html|application\/xhtml\+xml)(?:;|$)/i.test(contentType) &&
+      contentEncoding === 'identity' && res.body.trim().length > 0
+    if (htmlAvailable) html = res.body
+  } catch (error) {
+    sslValid = isCertificateError(error) ? false : null
   }
 
   const lower = html.toLowerCase()
@@ -134,6 +133,7 @@ export async function inspectSite(
   const { cityGuess, stateGuess, addressGuess } = guessPlace(html)
 
   return {
+    htmlAvailable,
     finalUrl,
     title: clean(title || ogTitle),
     h1: clean(h1),
@@ -164,7 +164,8 @@ export async function inspectSite(
 
 function normalizeHttps(url: string): string {
   const trimmed = url.trim()
-  if (/^https?:\/\//i.test(trimmed)) return trimmed.replace(/^http:\/\//i, 'https://')
+  if (/^https?:\/\//i.test(trimmed)) return trimmed.replace(/^https?:\/\//i, 'https://')
+  if (/^[a-z][a-z\d+.-]*:/i.test(trimmed)) return trimmed
   return `https://${trimmed.replace(/^\/\//, '')}`
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { runV3Pipeline } from '../pipeline'
 import { json, mockFetch, PIPELINE_INPUT } from './mock-network'
+import { runV3Pipeline } from '../pipeline'
 
 function gbpTask() {
   return {

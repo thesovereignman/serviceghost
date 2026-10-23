@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
+import { isAuthenticated } from '@/lib/auth/password'
 
 const updateSchema = z.object({
   id: z.string().uuid(),
@@ -14,6 +15,8 @@ const updateSchema = z.object({
 export type UpdateLeadResult = { success: true } | { success: false; error: string }
 
 export async function updateLeadStatus(input: unknown): Promise<UpdateLeadResult> {
+  if (!(await isAuthenticated())) return { success: false, error: 'Unauthorized' }
+
   const parsed = updateSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: 'Invalid input' }

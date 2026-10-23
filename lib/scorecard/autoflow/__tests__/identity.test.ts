@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { mockFetch, PIPELINE_INPUT, withoutSpend } from './mock-network'
 import { fixtureV3Report } from '../fixture-report'
 import { renderV3Html } from '../html'
 import { buildTeaser, renderTeaserHtml } from '../teaser'
 import { runV3Pipeline } from '../pipeline'
-import { mockFetch, PIPELINE_INPUT, withoutSpend } from './mock-network'
 
 const GOLDEN = join(process.cwd(), 'lib/scorecard/autoflow/__tests__/golden')
 

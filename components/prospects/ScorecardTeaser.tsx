@@ -21,6 +21,7 @@ export function ScorecardTeaser({
   const [copied, setCopied] = useState(false)
   const [emailSent, setEmailSent] = useState(false)
   const [emailError, setEmailError] = useState<string | null>(null)
+  const [saveError, setSaveError] = useState<string | null>(null)
   const [formData, setFormData] = useState<Partial<ScorecardInput>>(() => {
     if (scorecard) {
       return {
@@ -79,20 +80,30 @@ export function ScorecardTeaser({
   const overall = jobLeakTotal + localTotal
 
   function handleSave() {
+    setSaveError(null)
     startTransition(async () => {
-      await upsertScorecard({
+      const result = await upsertScorecard({
         ...formData,
         prospectId,
         overallScore: overall,
       })
+      if (!result.ok) {
+        setSaveError(result.error || 'Scorecard save failed')
+        return
+      }
       setIsEditing(false)
       router.refresh()
     })
   }
 
   function handleStatusChange(status: 'not_started' | 'in_progress' | 'completed' | 'delivered') {
+    setSaveError(null)
     startTransition(async () => {
-      await updateScorecardStatus(prospectId, status)
+      const result = await updateScorecardStatus(prospectId, status)
+      if (!result.ok) {
+        setSaveError(result.error || 'Status update failed')
+        return
+      }
       router.refresh()
     })
   }
@@ -135,7 +146,7 @@ export function ScorecardTeaser({
           <h3 className="font-semibold">Job Leak Scorecard</h3>
         </div>
         <p className="text-sm text-muted-foreground">
-          No scorecard yet. Click "Start scorecard" to fill the 7 Job Leak + 5 Local Dominance dimensions.
+          No scorecard yet. Click &quot;Start scorecard&quot; to fill the 7 Job Leak + 5 Local Dominance dimensions.
         </p>
         <button
           type="button"
@@ -206,6 +217,7 @@ export function ScorecardTeaser({
       </div>
 
       {/* Email error banner */}
+      {saveError && <p role="alert" className="text-sm text-destructive">{saveError}</p>}
       {emailError && (
         <div className="px-6 py-3 bg-red-50 border-b border-red-100 text-sm text-red-900 dark:bg-red-900/20 dark:border-red-800 dark:text-red-200">
           <strong>Email failed:</strong> {emailError}
@@ -284,15 +296,15 @@ export function ScorecardTeaser({
             <div>
               <h4 className="font-medium mb-3">Job Leak (7 checks, max 70)</h4>
               <div className="space-y-4">
-                {[
-                  { key: 'jlSpeedFirstImpression', label: 'Speed & first impression', max: 10 },
-                  { key: 'jlPhoneTapToCall', label: 'Phone / tap-to-call', max: 10 },
-                  { key: 'jlBookingFormCapture', label: 'Booking / form capture', max: 10 },
-                  { key: 'jlAfterHoursMissed', label: 'After-hours / missed inquiry', max: 10 },
-                  { key: 'jlOfferCta', label: 'Offer & CTA', max: 10 },
-                  { key: 'jlOnSiteTrust', label: 'On-site trust', max: 10 },
-                  { key: 'jlFollowUpTracking', label: 'Follow-up / tracking', max: 10 },
-                ].map((dim) => (
+                {([
+                  { key: 'jlSpeedFirstImpression', evidence: 'jlSpeedEvidence', label: 'Speed & first impression', max: 10 },
+                  { key: 'jlPhoneTapToCall', evidence: 'jlPhoneEvidence', label: 'Phone / tap-to-call', max: 10 },
+                  { key: 'jlBookingFormCapture', evidence: 'jlBookingEvidence', label: 'Booking / form capture', max: 10 },
+                  { key: 'jlAfterHoursMissed', evidence: 'jlAfterHoursEvidence', label: 'After-hours / missed inquiry', max: 10 },
+                  { key: 'jlOfferCta', evidence: 'jlOfferEvidence', label: 'Offer & CTA', max: 10 },
+                  { key: 'jlOnSiteTrust', evidence: 'jlOnSiteTrustEvidence', label: 'On-site trust', max: 10 },
+                  { key: 'jlFollowUpTracking', evidence: 'jlFollowUpEvidence', label: 'Follow-up / tracking', max: 10 },
+                ] as const).map((dim) => (
                   <div key={dim.key} className="space-y-1.5">
                     <div className="flex items-baseline gap-2">
                       <label className="text-sm font-medium">{dim.label}</label>
@@ -300,15 +312,15 @@ export function ScorecardTeaser({
                         type="number"
                         min="0"
                         max={dim.max}
-                        value={(formData as any)[dim.key] || 0}
+                        value={formData[dim.key] || 0}
                         onChange={(e) => setFormData({ ...formData, [dim.key]: parseInt(e.target.value) || 0 })}
                         className="w-16 rounded-md border border-input bg-background px-2 py-1 text-sm tabular-nums"
                       />
                       <span className="text-xs text-muted-foreground">/ {dim.max}</span>
                     </div>
                     <textarea
-                      value={(formData as any)[`${dim.key}Evidence`] || ''}
-                      onChange={(e) => setFormData({ ...formData, [`${dim.key}Evidence`]: e.target.value })}
+                      value={formData[dim.evidence] || ''}
+                      onChange={(e) => setFormData({ ...formData, [dim.evidence]: e.target.value })}
                       placeholder="Evidence..."
                       rows={2}
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm resize-none"
@@ -322,13 +334,13 @@ export function ScorecardTeaser({
             <div>
               <h4 className="font-medium mb-3">Local Dominance (5 checks, max 30)</h4>
               <div className="space-y-4">
-                {[
-                  { key: 'ldMapsGbp', label: 'Maps / GBP presence', max: 6 },
-                  { key: 'ldLocalPackKeywords', label: 'Local pack / money keywords', max: 6 },
-                  { key: 'ldNapConsistency', label: 'NAP consistency', max: 6 },
-                  { key: 'ldServiceGeoPages', label: 'Service & geo pages', max: 6 },
-                  { key: 'ldReviewVolumeVsMarket', label: 'Review volume vs market', max: 6 },
-                ].map((dim) => (
+                {([
+                  { key: 'ldMapsGbp', evidence: 'ldMapsEvidence', label: 'Maps / GBP presence', max: 6 },
+                  { key: 'ldLocalPackKeywords', evidence: 'ldLocalPackEvidence', label: 'Local pack / money keywords', max: 6 },
+                  { key: 'ldNapConsistency', evidence: 'ldNapEvidence', label: 'NAP consistency', max: 6 },
+                  { key: 'ldServiceGeoPages', evidence: 'ldServiceGeoEvidence', label: 'Service & geo pages', max: 6 },
+                  { key: 'ldReviewVolumeVsMarket', evidence: 'ldReviewEvidence', label: 'Review volume vs market', max: 6 },
+                ] as const).map((dim) => (
                   <div key={dim.key} className="space-y-1.5">
                     <div className="flex items-baseline gap-2">
                       <label className="text-sm font-medium">{dim.label}</label>
@@ -336,15 +348,15 @@ export function ScorecardTeaser({
                         type="number"
                         min="0"
                         max={dim.max}
-                        value={(formData as any)[dim.key] || 0}
+                        value={formData[dim.key] || 0}
                         onChange={(e) => setFormData({ ...formData, [dim.key]: parseInt(e.target.value) || 0 })}
                         className="w-16 rounded-md border border-input bg-background px-2 py-1 text-sm tabular-nums"
                       />
                       <span className="text-xs text-muted-foreground">/ {dim.max}</span>
                     </div>
                     <textarea
-                      value={(formData as any)[`${dim.key}Evidence`] || ''}
-                      onChange={(e) => setFormData({ ...formData, [`${dim.key}Evidence`]: e.target.value })}
+                      value={formData[dim.evidence] || ''}
+                      onChange={(e) => setFormData({ ...formData, [dim.evidence]: e.target.value })}
                       placeholder="Evidence..."
                       rows={2}
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm resize-none"

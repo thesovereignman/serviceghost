@@ -10,6 +10,8 @@
  * and qualify() handles that gracefully.
  */
 
+import { fetchPublicWebsite, isCertificateError } from '@/lib/security/public-network'
+
 const PSI_ENDPOINT = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed'
 
 export interface PagespeedResult {
@@ -52,12 +54,16 @@ async function runPsi(
 
 async function checkSsl(url: string, signal: AbortSignal): Promise<boolean | null> {
   try {
-    const httpsUrl = url.startsWith('https://') ? url : `https://${url.replace(/^http:\/\//, '')}`
-    const res = await fetch(httpsUrl, { method: 'HEAD', signal, redirect: 'follow' })
-    // Any 2xx/3xx over HTTPS without a cert error counts as valid SSL.
-    return res.ok || (res.status >= 300 && res.status < 400)
-  } catch {
-    return false
+    const trimmed = url.trim()
+    const httpsUrl = /^https?:\/\//i.test(trimmed)
+      ? trimmed.replace(/^http:\/\//i, 'https://')
+      : /^[a-z][a-z\d+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed.replace(/^\/\//, '')}`
+    const res = await fetchPublicWebsite(httpsUrl, { method: 'HEAD', signal, timeoutMs: 8000 })
+    // An HTTP downgrade does not establish a valid HTTPS endpoint. HTTP status
+    // does not indicate certificate validity: even a 404 can have valid TLS.
+    return res.url.startsWith('https://') ? true : null
+  } catch (error) {
+    return isCertificateError(error) ? false : null
   }
 }
 

@@ -151,7 +151,7 @@ export function buildPlan(input: {
       body: 'Add your category, hours, photos and website, so Google Maps and AI answers have something to show when buyers search for you.',
     })
   }
-  if (input.findings.tapToCall.value !== true || input.findings.bookingForm.value === 'none' || input.findings.bookingForm.value === null) {
+  if (input.findings.tapToCall.value === false || input.findings.bookingForm.value === 'none') {
     steps.push({
       title: 'Give buyers a way to reach you',
       body: 'Put a tap-to-call number in the menu, add a short quote form, and put one clear button on the first screen of a phone.',

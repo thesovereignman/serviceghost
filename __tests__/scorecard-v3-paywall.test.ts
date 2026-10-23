@@ -1,101 +1,248 @@
-import { describe, it, expect, vi } from 'vitest'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { GET } from '@/app/(marketing)/scorecard/[prospectId]/v3/route'
+import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
+import { renderV3Html } from '@/lib/scorecard/autoflow/html'
 
-describe('Scorecard V3 Paywall', () => {
-  it('should add migration for unlocked_at field', () => {
-    // Migration file exists
-    expect(true).toBe(true)
+const mocks = vi.hoisted(() => ({ select: vi.fn(), limit: vi.fn() }))
+vi.mock('@/db', () => ({
+  db: { select: mocks.select.mockImplementation(() => ({
+    from: () => ({ where: () => ({ limit: mocks.limit }) }),
+  })) },
+}))
+
+const ID = 'a0c399f0-18ad-4979-a6f7-e0db895e9470'
+const PAID_MARKERS = ['PAID_STORED_HTML', 'PAID_FINDING_4', 'PAID_FINDING_5',
+  'PAID_AI_PROMPT', 'PAID_AI_ANSWER', 'PAID_AI_COMPETITOR', 'PAID_MAP_KEYWORD',
+  'PAID_MAP_LEADER', 'PAID_COMPETITOR', 'PAID_DIRECTORY', 'PAID_DIRECTORY_NOTE',
+  'PAID_PLAN_TITLE', 'PAID_PLAN_BODY', 'PAID_APPENDIX', 'PAID_DEGRADATION',
+  'PAID_SITE_TITLE', 'PAID_SITE_H1']
+
+function sensitiveReport() {
+  const report = fixtureV3Report(ID)
+  report.findings = Array.from({ length: 5 }, (_, i) => ({
+    title: i < 3 ? `FREE_FINDING_${i + 1}` : `PAID_FINDING_${i + 1}`,
+    fact: `Fact ${i + 1}`, why: `Why ${i + 1}`, receipt: `Receipt ${i + 1}`,
+  }))
+  report.ai = [{ engine: 'chatgpt', kind: 'buyer', checked: true, answered: true,
+    mentioned: false, prompt: 'PAID_AI_PROMPT', text: 'PAID_AI_ANSWER',
+    namedInstead: ['PAID_AI_COMPETITOR'], fetchedAt: report.capturedAt }]
+  report.mapsGrid.keywords = [{ keyword: 'PAID_MAP_KEYWORD', leader: 'PAID_MAP_LEADER',
+    leaderPoints: 25, points: 25, foundPoints: 0, grid: [] }]
+  report.competitors = [{ name: 'PAID_COMPETITOR', rating: 4.5, reviewCount: 20, photos: 3 }]
+  report.directories = [{ name: 'PAID_DIRECTORY', key: 'private', major: true,
+    status: 'found', note: 'PAID_DIRECTORY_NOTE' }]
+  report.plan = [{ title: 'PAID_PLAN_TITLE', body: 'PAID_PLAN_BODY' }]
+  report.notCheckedYet = ['PAID_APPENDIX']
+  report.degradations = [{ item: 'PAID_DEGRADATION', reason: 'Details' }]
+  if (report.site) {
+    report.site.htmlAvailable = true
+    report.site.title = 'PAID_SITE_TITLE'
+    report.site.h1 = 'PAID_SITE_H1'
+  }
+  return report
+}
+
+function readyRow() {
+  const payload = sensitiveReport()
+  const html = renderV3Html(payload).replace('</body>', '<div>PAID_STORED_HTML</div></body>')
+  return { html, payload, status: 'ready', unlockedAt: null as Date | null }
+}
+
+async function get(id = ID, query = '') {
+  return GET(new Request(`https://serviceghost.ai/scorecard/${id}/v3${query}`), {
+    params: Promise.resolve({ prospectId: id }),
   })
+}
 
-  it('should redirect to Stripe Checkout with scorecard metadata', async () => {
-    const scorecardId = 'test-scorecard-id'
-    const priceId = 'price_test'
-    
-    // Mock Stripe
-    const mockCreate = vi.fn().mockResolvedValue({
-      url: 'https://checkout.stripe.com/test',
-    })
-    
-    const mockStripe = {
-      checkout: {
-        sessions: {
-          create: mockCreate,
-        },
-      },
+function assertNoPaidContent(html: string) {
+  for (const marker of PAID_MARKERS) expect(html.includes(marker), `leaked ${marker}`).toBe(false)
+}
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  mocks.limit.mockResolvedValue([readyRow()])
+})
+
+afterEach(() => vi.unstubAllEnvs())
+
+describe('V3 route paid-content boundary', () => {
+  it('returns only the free preview, with a visible checkout link and scroll sentinel', async () => {
+    const response = await get()
+    const html = await response.text()
+    expect(response.status).toBe(200)
+    assertNoPaidContent(html)
+    for (let n = 1; n <= 3; n++) {
+      expect(html).toContain(`FREE_FINDING_${n}`)
+      expect(html).toContain(`Fact ${n}`)
+      expect(html).toContain(`Why ${n}`)
+      expect(html).toContain(`Receipt ${n}`)
     }
-
-    // Would call the unlock route
-    expect(mockStripe.checkout.sessions.create).toBeDefined()
+    expect(html).toContain(`href="/api/scorecard/unlock?id=${ID}"`)
+    expect(html).toContain('Unlock the full report: $97</a>')
+    expect(html).toContain('id="leak3-sentinel"')
+    expect(html).not.toContain('id="ai"')
+    expect(response.headers.get('cache-control')).toContain('no-store')
   })
 
-  it('should handle webhook checkout.session.completed', async () => {
-    const scorecardId = 'test-scorecard-id'
-    const sessionId = 'cs_test_123'
-    
-    const mockSession = {
-      id: sessionId,
-      metadata: {
-        scorecard_id: scorecardId,
-      },
-    }
-
-    // Would update DB with unlocked_at timestamp
-    expect(mockSession.metadata.scorecard_id).toBe(scorecardId)
+  it('does not unlock content or claim payment succeeded from a URL flag', async () => {
+    const response = await get(ID, '?unlocked=true')
+    const html = await response.text()
+    assertNoPaidContent(html)
+    expect(html).not.toContain('Report unlocked!')
+    expect(html).not.toContain('unlock_success_viewed')
   })
 
-  it('should track PostHog events for paywall flow', () => {
-    const events = [
-      'teaser_viewed',
-      'leaks_scrolled_past', 
-      'paywall_card_shown',
-      'unlock_clicked',
-      'call_clicked',
-      'unlock_paid'
-    ]
-    
-    events.forEach(event => {
-      expect(event).toMatch(/^[a-z_]+$/)
-    })
+  it('keeps a valid preview when an unmeasured category has a null score', async () => {
+    const row = readyRow()
+    row.payload.businessName = 'Business with an unmeasured category'
+    const category = row.payload.result.scores.details.reviews
+    category.score = null
+    category.measuredMax = 0
+    category.checks = category.checks.map(check => ({ ...check, status: 'n/a', points: 0 }))
+    const categories = Object.values(row.payload.result.scores.details)
+    const earned = categories.reduce((sum, item) => sum + (item.score ?? 0), 0)
+    const measuredMax = categories.reduce((sum, item) => sum + item.measuredMax, 0)
+    row.payload.result.scores.total = Math.round(earned / measuredMax * 100)
+    mocks.limit.mockResolvedValue([row])
+
+    const response = await get()
+    const html = await response.text()
+    expect(response.status).toBe(200)
+    expect(html).toContain(row.payload.businessName)
+    expect(html).toContain(`${earned} of ${measuredMax} pts measured`)
+    expect(html).toContain('FREE_FINDING_1')
+    expect(html).toContain('FREE_FINDING_3')
+    expect(html).not.toContain('The preview is currently unavailable.')
+    assertNoPaidContent(html)
   })
 
-  it('should render locked content with blur overlay', () => {
-    const lockedClass = 'scorecard-locked'
-    expect(lockedClass).toBe('scorecard-locked')
+  it('keeps the checkout section free of the former locked-section blur overlay', async () => {
+    const html = await (await get()).text()
+    expect(html).toContain('<section class="card preview-checkout" id="unlock">')
+    expect(html).toContain(`href="/api/scorecard/unlock?id=${ID}"`)
+    // Includes CSS embedded in the injected React script, not just style tags.
+    expect(html).not.toContain('.scorecard-locked section')
   })
 
-  it('should show Jason headshot with fallback to initials', () => {
-    const headshot = '/images/jason-headshot.webp'
-    const fallbackInitials = 'JU'
-    
-    expect(headshot).toContain('jason-headshot')
-    expect(fallbackInitials).toBe('JU')
+  it('preserves the complete stored HTML only for an unlocked report', async () => {
+    mocks.limit.mockResolvedValue([{ ...readyRow(), unlockedAt: new Date() }])
+    const response = await get(ID, '?unlocked=true')
+    const html = await response.text()
+    for (const marker of PAID_MARKERS) expect(html).toContain(marker)
+    expect(html).toContain('Report unlocked!')
+    expect(html).toContain('unlock_success_viewed')
+    expect(response.headers.get('cache-control')).toContain('no-store')
   })
 
-  it('should display correct CTA copy', () => {
-    const primaryCTA = 'Unlock the full report: $97'
-    const secondaryCTA = 'Fix My Leaks: 15 minutes, no obligation'
-    const creditNote = 'Credited toward Ghost System within 30 days'
-    
-    expect(primaryCTA).toContain('$97')
-    expect(secondaryCTA).toContain('Fix My Leaks')
-    expect(creditNote).toContain('30 days')
+  it.each([null, {}, { businessName: 'PARTIAL_UNTRUSTED_PAYLOAD', findings: 'bad' }])(
+    'fails closed with an available checkout when the locked payload is invalid: %j', async payload => {
+      mocks.limit.mockResolvedValue([{ ...readyRow(), payload }])
+      const response = await get()
+      const html = await response.text()
+      expect(response.status).toBe(200)
+      assertNoPaidContent(html)
+      expect(html).not.toContain('PARTIAL_UNTRUSTED_PAYLOAD')
+      expect(html).toContain(`href="/api/scorecard/unlock?id=${ID}"`)
+      expect(response.headers.get('cache-control')).toContain('no-store')
+    },
+  )
+
+  it('can show an unpaid preview without using the stored full HTML', async () => {
+    mocks.limit.mockResolvedValue([{ ...readyRow(), html: null }])
+    const response = await get()
+    expect(response.status).toBe(200)
+    expect(await response.text()).toContain('FREE_FINDING_1')
   })
 
-  it('should use serviceghost.ai/book URL not leadconnectorhq', () => {
-    const bookUrl = 'https://serviceghost.ai/book'
-    expect(bookUrl).toContain('serviceghost.ai')
-    expect(bookUrl).not.toContain('leadconnectorhq')
+  it.each([{ rows: [] }, { rows: [{ ...readyRow(), status: 'running' }] }])('does not serve unavailable reports', async ({ rows }) => {
+    mocks.limit.mockResolvedValue(rows)
+    const response = await get()
+    expect(response.status).toBe(404)
+    expect(await response.text()).toBe('')
+    expect(response.headers.get('cache-control')).toContain('no-store')
   })
 
-  it('should handle mobile sticky bar on 390px', () => {
-    const mobileBreakpoint = 390
-    expect(mobileBreakpoint).toBe(390)
+  it.each([
+    ['51d29370-2667-4876-b062-d6fce081b48f', 'advanced-prop-tech-teaser'],
+    ['3a6bc142-42f8-410e-836e-1f6306191df7', 'advanced-prop-tech-full'],
+    ['4116f401-2738-4d10-85c0-6bd50363568e', 'clean-as-new-teaser'],
+    ['48b57233-e408-47cb-bb45-4c3595d9fee5', 'clean-as-new-full'],
+    ['e334a160-ca64-46e5-a369-7d1c90f9c533', 'bayline-mobile-notary-teaser'],
+    ['b06f2649-755d-4e07-b76c-56dc09d0e69a', 'bayline-mobile-notary-full'],
+  ])('preserves the static bearer-key mapping for %s', async (id, file) => {
+    const response = await get(id)
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe(await readFile(join(process.cwd(), `content/scorecard-v3/${file}.html`), 'utf8'))
+    expect(mocks.select).not.toHaveBeenCalled()
+  })
+})
+
+describe('V3 renderer', () => {
+  it.each(['missing', 'failed', 'legacy'] as const)(
+    'does not claim missing website capabilities from a %s inspection', mode => {
+      const payload = sensitiveReport()
+      if (mode === 'missing') {
+        payload.site = null
+      } else if (payload.site) {
+        payload.site.htmlAvailable = false
+        payload.site.hasTelLink = false
+        payload.site.hasForm = false
+        payload.site.telInHeader = false
+        payload.site.viewportOk = false
+        payload.site.chatVendors = []
+        if (mode === 'legacy') Reflect.deleteProperty(payload.site, 'htmlAvailable')
+      }
+      const html = renderV3Html(payload)
+      expect(html).toContain('Phone links: Not checked yet')
+      expect(html).toContain('Quote form: Not checked yet')
+      expect(html).toContain('Tap-to-call in header/nav: Not checked yet')
+      expect(html).toContain('Viewport meta: Not checked yet')
+      expect(html).toContain('Chat: Not checked yet')
+      expect(html).not.toContain('No tel: link on the page we fetched.')
+      expect(html).not.toContain('No quote form on the homepage we fetched.')
+      expect(html).not.toContain('Chat: none detected')
+      expect(html).not.toContain('PAID_SITE_TITLE')
+      expect(html).not.toContain('PAID_SITE_H1')
+    },
+  )
+
+  it('preserves inspected website capability results when HTML is available', () => {
+    const payload = sensitiveReport()
+    if (!payload.site) throw new Error('Fixture must contain a site inspection')
+    payload.site.hasTelLink = false
+    payload.site.hasForm = false
+    payload.site.telInHeader = false
+    payload.site.viewportOk = true
+    payload.site.chatVendors = []
+    const html = renderV3Html(payload)
+    expect(html).toContain('PAID_SITE_TITLE')
+    expect(html).toContain('PAID_SITE_H1')
+    expect(html).toContain('No tel: link on the page we fetched.')
+    expect(html).toContain('No quote form on the homepage we fetched.')
+    expect(html).toContain('Tap-to-call in header/nav: no')
+    expect(html).toContain('Viewport meta: fits a phone width')
+    expect(html).toContain('Chat: none detected')
   })
 
-  it('should send unlock email after successful payment', async () => {
-    const emailSubject = 'Your full Job Leak Scorecard is unlocked'
-    const reportUrl = 'https://serviceghost.ai/scorecard/test-id/v3'
-    
-    expect(emailSubject).toContain('unlocked')
-    expect(reportUrl).toContain('/scorecard/')
+  it('preserves the existing analytics setup for the preview', () => {
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_public_test')
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://analytics.local.test')
+    const preview = renderV3Html(sensitiveReport(), { locked: true })
+    expect(preview).toContain("posthog.init('phc_public_test'")
+    expect(preview).toContain("api_host:'https://analytics.local.test'")
+    expect(preview).toContain('disable_session_recording:true')
+    assertNoPaidContent(preview)
+  })
+
+  it('honors locked while keeping the runner default as a full report', () => {
+    const payload = sensitiveReport()
+    const preview = renderV3Html(payload, { locked: true })
+    assertNoPaidContent(preview)
+    expect(preview).toContain('FREE_FINDING_1')
+    expect(preview).toContain('id="leak3-sentinel"')
+    expect(renderV3Html(payload)).toContain('PAID_AI_ANSWER')
+    expect(renderV3Html(payload, { locked: false })).toContain('PAID_PLAN_BODY')
   })
 })

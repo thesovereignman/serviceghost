@@ -36,6 +36,7 @@ export interface PipelineInput {
   leadId: string
   website: string
   contactName?: string | null
+  /** Provider API test seam only; website inspection always uses the public-network transport. */
   fetchImpl?: typeof fetch
   costCapUsd?: number
   now?: Date
@@ -79,14 +80,20 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
   const websiteLabel = websiteUrl.replace(/^https?:\/\//i, '').replace(/\/.*$/, '')
 
   const [siteResult, emailResult] = await Promise.allSettled([
-    inspectSite(websiteUrl, fetchImpl),
+    inspectSite(websiteUrl),
     checkEmailAuth(websiteLabel),
   ])
   const site: SiteInspection | null = siteResult.status === 'fulfilled' ? siteResult.value : null
+  const htmlSite = site?.htmlAvailable ? site : null
   if (siteResult.status === 'rejected') {
     degradations.push({
       item: 'Homepage fetch',
       reason: siteResult.reason instanceof Error ? siteResult.reason.message : 'Homepage fetch failed',
+    })
+  } else if (!htmlSite) {
+    degradations.push({
+      item: 'Homepage fetch',
+      reason: 'Homepage HTML was unavailable. Website content checks were not measured.',
     })
   }
   let emailAuth = { spf: false, dkim: false, dmarc: false }
@@ -438,16 +445,16 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     }
   }
 
-  if (site) {
-    const hrefs = (site as SiteInspection).finalUrl
-    const pageGuess = countServicePages(site)
+  if (htmlSite) {
+    const hrefs = htmlSite.finalUrl
+    const pageGuess = countServicePages(htmlSite)
     if (findings.servicePages.value == null) {
       findings.servicePages = finding(pageGuess, 'html:hrefs', now, 'low', hrefs)
     }
   }
 
   const paid = findings.tracking.value?.includes('Google Ads') ?? null
-  findings.paidAds = finding(paid, site ? 'html:tags' : 'not-checked', now, 'low')
+  findings.paidAds = finding(paid, htmlSite ? 'html:tags' : 'not-checked', now, 'low')
 
   let scores = scoreUltimate(findings)
   applyNaPostfixes(scores.details, findings, mapsByKeyword.length === 0, mapsGrid.keywords.length === 0)
@@ -457,7 +464,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     findings,
     ai: aiCards,
     mapsGrid,
-    site,
+    site: htmlSite,
     businessName,
     measuredAtLabel: ptStamp(now),
   })
@@ -499,7 +506,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     capturedAt: now.slice(0, 10),
     generatedAt: now,
     measuredAtLabel: ptStamp(now),
-    verdict: buildVerdict({ businessName, findings, ai: aiCards, site }),
+    verdict: buildVerdict({ businessName, findings, ai: aiCards, site: htmlSite }),
     working: buildWorking(findings),
     findings: v3Findings,
     plan: buildPlan({
@@ -510,7 +517,7 @@ export async function runV3Pipeline(input: PipelineInput): Promise<V3ReportPaylo
     result: {
       findings,
       scores,
-      primaryLeak: v3Findings[0]?.title ?? buildVerdict({ businessName, findings, ai: aiCards, site }),
+      primaryLeak: v3Findings[0]?.title ?? buildVerdict({ businessName, findings, ai: aiCards, site: htmlSite }),
       competitors: findings.competitors,
       rubricVersion: 'v2-phase1-rebalanced',
     },
@@ -565,6 +572,11 @@ function applySiteFindings(
 ) {
   findings.emailAuth = finding(emailAuth, 'dns.google', now, 'high')
   if (!site) return
+  // This rubric combines TLS and redirect checks. Unknown evidence must not
+  // become false (or pass); a certificate failure remains a measured failure.
+  const ssl = site.sslValid === false ? false : site.sslValid === true ? site.httpsRedirect : null
+  if (ssl !== null) findings.sslValid = finding(ssl, 'https-fetch', now, 'high')
+  if (!site.htmlAvailable) return
   findings.tapToCall = finding(site.telInHeader, 'html:tel', now, 'medium', websiteUrl)
   findings.bookingForm = finding(
     site.hasBookingWidget && site.hasForm ? 'form_and_booking' : site.hasForm ? 'form_only' : 'none',
@@ -575,12 +587,6 @@ function applySiteFindings(
   )
   findings.chatWidget = finding(site.chatVendors.length > 0, 'html:chat', now, 'medium')
   findings.clearOffer = finding(site.hasClearCta ? 'one' : 'none', 'html:cta', now, 'low')
-  findings.sslValid = finding(
-    site.sslValid === true && site.httpsRedirect !== false,
-    'https-fetch',
-    now,
-    'high'
-  )
   findings.mobileFriendly = finding(site.viewportOk, 'html:viewport', now, 'medium')
   findings.schemaMarkup = finding(site.schemaTypes.length > 0, 'html:jsonld', now, 'high')
   findings.tracking = finding(site.tracking, 'html:tags', now, 'medium')

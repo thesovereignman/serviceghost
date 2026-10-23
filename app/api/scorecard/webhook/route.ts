@@ -36,8 +36,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
   }
 
-  if (event.type === 'checkout.session.completed') {
+  if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
     const session = event.data.object as Stripe.Checkout.Session
+    // Checkout completion can precede settlement for delayed payment methods.
+    // Their later async-success event enters this same paid-only path.
+    if (session.payment_status !== 'paid') {
+      return NextResponse.json({ received: true })
+    }
     const scorecardId = session.metadata?.scorecard_id
 
     if (!scorecardId) {
@@ -56,7 +61,8 @@ export async function POST(request: NextRequest) {
 
       console.log('[stripe-webhook] Unlocked scorecard', { scorecardId, sessionId: session.id })
 
-      // Send receipt/unlock email via SES
+      // Preserve notification retries even when an earlier attempt unlocked the
+      // report before failing. Deduplication needs a durable delivery record.
       const [report] = await db
         .select({
           leadId: scorecardV3Reports.leadId,
@@ -94,11 +100,12 @@ export async function POST(request: NextRequest) {
             })
           }
 
+          const receipt = receiptDetails(report.payload)
           await sendUnlockEmail({
             email: lead.email,
             name: lead.name,
-            businessName: (report.payload as any)?.businessName ?? lead.businessName ?? 'your business',
-            score: (report.payload as any)?.result?.scores?.total ?? 0,
+            businessName: receipt.businessName ?? lead.businessName ?? 'your business',
+            score: receipt.score,
             scorecardId,
             leadId: report.leadId,
           })
@@ -118,6 +125,21 @@ export async function POST(request: NextRequest) {
   }
 
   return NextResponse.json({ received: true })
+}
+
+function receiptDetails(payload: unknown): { businessName: string | null; score: number } {
+  const report = asRecord(payload)
+  const total = asRecord(asRecord(report.result).scores).total
+  return {
+    businessName: typeof report.businessName === 'string' ? report.businessName : null,
+    score: typeof total === 'number' && Number.isFinite(total) ? total : 0,
+  }
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {}
 }
 
 async function sendUnlockEmail(params: {

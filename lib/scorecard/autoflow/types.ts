@@ -36,6 +36,8 @@ export interface MapsGridKeyword {
 }
 
 export interface SiteInspection {
+  /** True only when a complete successful HTML response was available to inspect. */
+  htmlAvailable: boolean
   finalUrl: string
   title: string | null
   h1: string | null

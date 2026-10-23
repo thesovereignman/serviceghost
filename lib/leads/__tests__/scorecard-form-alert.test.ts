@@ -143,10 +143,13 @@ describe('sendScorecardFormAlert', () => {
       { webhookUrl: 'https://alerts.example.test/scorecard', fetchImpl }
     )
     await vi.advanceTimersByTimeAsync(SCORECARD_FORM_ALERT_TIMEOUT_MS - 1)
-    expect(fetchImpl.mock.calls[0][1].signal.aborted).toBe(false)
+    const signal = fetchImpl.mock.calls[0][1].signal
+    expect(signal).toBeInstanceOf(AbortSignal)
+    if (!signal) throw new Error('Form alert must provide a cancellation signal')
+    expect(signal.aborted).toBe(false)
     await vi.advanceTimersByTimeAsync(1)
     await expect(pending).resolves.toBe('failed')
-    expect(fetchImpl.mock.calls[0][1].signal.aborted).toBe(true)
+    expect(signal.aborted).toBe(true)
     error.mockRestore()
     vi.useRealTimers()
   })

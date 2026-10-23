@@ -1,4 +1,5 @@
 import type { ScorecardScores } from '../types'
+import { z } from 'zod'
 import {
   BOOK_URL,
   BOOKING_IFRAME_SRC,
@@ -14,6 +15,8 @@ import { V3_STYLES } from './styles'
 import type { AiCard, DirectoryRow, MapsGridKeyword, V3ReportPayload } from './types'
 
 export function renderV3Html(report: V3ReportPayload, options?: { locked?: boolean }): string {
+  if (options?.locked) return renderLockedV3Html(report, report.leadId)
+
   const { result } = report
   const scores = result.scores
   const m = measuredLabel(scores)
@@ -26,8 +29,7 @@ export function renderV3Html(report: V3ReportPayload, options?: { locked?: boole
   })
   const overallBand = band(m.earned, m.max)
   const ring = ringDash(scores.total)
-  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY || ''
-  const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
+
 
   return `<!doctype html>
 <html lang="en">
@@ -41,10 +43,7 @@ export function renderV3Html(report: V3ReportPayload, options?: { locked?: boole
 <style>${V3_STYLES}
 :root{--brand:${brand};--brand-text:${brand};}
 </style>
-${posthogKey ? `<script>
-!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-posthog.init('${posthogKey}',{api_host:'${posthogHost}',person_profiles:'identified_only',capture_pageview:false,disable_session_recording:true,enable_heatmaps:false})
-</script>` : ''}
+${analyticsScript()}
 </head>
 <body class="va">
 <header class="topbar" id="topbar">
@@ -99,8 +98,102 @@ ${appendix(report, m)}
 </html>`
 }
 
+
+function analyticsScript(): string {
+  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY || ''
+  const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
+  return posthogKey ? `<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('${posthogKey}',{api_host:'${posthogHost}',person_profiles:'identified_only',capture_pageview:false,disable_session_recording:true,enable_heatmaps:false})
+</script>` : ''
+}
+
+// Only these fields may enter the unpaid HTML. Zod strips every other key,
+// and slicing before validation prevents later findings from entering the DTO.
+const previewSchema = z.object({
+  version: z.literal('3.0'),
+  businessName: z.string(),
+  websiteLabel: z.string(),
+  capturedAt: z.string(),
+  verdict: z.string(),
+  brandColor: z.string(),
+  result: z.object({ scores: z.object({
+    total: z.number().finite().min(0).max(100),
+    details: z.record(z.object({
+      score: z.number().finite().nonnegative().nullable(),
+      measuredMax: z.number().finite().nonnegative(),
+    })),
+  }) }),
+  findings: z.array(z.unknown()).transform(findings => findings.slice(0, 3)).pipe(z.array(z.object({
+    title: z.string(), fact: z.string(), why: z.string(), receipt: z.string(),
+  }))),
+})
+
+/** Render unpaid content from an allowlisted projection, never from stored full HTML. */
+export function renderLockedV3Html(payload: unknown, scorecardId: string): string {
+  const parsed = previewSchema.safeParse(payload)
+  const preview = parsed.success ? parsed.data : null
+  const businessName = preview?.businessName ?? 'Job Leak Scorecard'
+  const brand = normalizeHex(preview?.brandColor ?? '#1F6A96')
+  const categories = preview ? Object.values(preview.result.scores.details) : []
+  const earned = categories.reduce((total, category) => total + (category.score ?? 0), 0)
+  const measuredMax = categories.reduce((total, category) => total + category.measuredMax, 0)
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(businessName)} · Job Leak Scorecard · Service Ghost</title>
+<meta name="robots" content="noindex, nofollow">
+<style>${V3_STYLES}
+:root{--brand:${brand};--brand-text:${brand};}
+.preview-checkout{text-align:center;padding:32px 24px}.preview-checkout p{margin:16px 0}.preview-checkout .btn{white-space:normal;line-height:1.4}
+</style>
+${analyticsScript()}
+</head>
+<body class="va">
+<header class="topbar" id="topbar">
+  <div class="tb-l"><span class="tb-name">${esc(businessName)}</span></div>
+  <div class="tb-r"><span class="byline">${esc(PREPARED_BY)}</span><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener">${esc(CTA_LABEL)}</a></div>
+</header>
+<main style="max-width:880px;margin:24px auto;padding:0 16px 80px">
+  <section class="cover" id="overview">
+    <div class="cover-band"></div>
+    <div class="cover-in">
+      <div class="cover-top">
+        <div class="who"><div><div class="cover-name"><mark class="you">${esc(businessName)}</mark></div>
+          ${preview ? `<div class="cover-meta mono">${esc(preview.websiteLabel)} · Teaser · ${esc(preview.capturedAt)}</div>` : ''}
+        </div></div>
+        ${preview ? `<div class="cover-score mono"><b>${preview.result.scores.total}</b>/100<br><span>${earned} of ${measuredMax} pts measured</span></div>` : ''}
+      </div>
+      <h1>${preview ? esc(preview.verdict) : 'Your full report is locked.'}</h1>
+      ${preview ? '' : '<p>The preview is currently unavailable.</p>'}
+    </div>
+  </section>
+  ${preview ? `<section class="card" id="fix">
+    <header class="chead"><h2>Fix these first</h2><span class="sp"></span></header>
+    <div class="cbody"><ol class="findings">
+      ${preview.findings.map((finding, i) => `<li class="finding"><span class="fnum">${i + 1}</span><div class="ftxt"><h3>${esc(finding.title)}</h3><p>${esc(finding.fact)}</p><p class="why">${esc(finding.why)}</p><p class="receipt">${esc(finding.receipt)}</p></div></li>`).join('')}
+    </ol></div>
+  </section>` : ''}
+  <div id="leak3-sentinel"></div>
+  <section class="card preview-checkout" id="unlock">
+    <h2>See every question where AI recommends your competitors</h2>
+    <p>Your full report shows which ChatGPT, Gemini, Perplexity, and Google AI questions name other companies instead of you — plus what to fix so AI search starts recommending you.</p>
+    <p><a class="btn" href="/api/scorecard/unlock?id=${esc(encodeURIComponent(scorecardId))}">Unlock the full report: $97</a></p>
+    <p>Credited toward Ghost System within 30 days</p>
+    <p><a href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">Fix My Leaks: 15 minutes, no obligation</a></p>
+  </section>
+</main>
+</body>
+</html>`
+}
+
 function overview(r: V3ReportPayload, m: { earned: number; max: number }, bandName: string): string {
   const url = r.websiteLabel
+  // Legacy or failed inspections have no evidence for either presence or absence.
+  const site = r.site?.htmlAvailable === true ? r.site : null
   const buyer = r.ai.filter((a) => a.kind === 'buyer')
   const named = buyer.filter((a) => a.checked && a.mentioned).length
   const asked = buyer.filter((a) => a.checked).length
@@ -142,25 +235,25 @@ function overview(r: V3ReportPayload, m: { earned: number; max: number }, bandNa
       <figure class="shot browser hero-desk">
         <div class="bbar"><i></i><i></i><i></i><span class="url">${esc(url)}</span></div>
         <div class="imgwrap rtext">
-          <div class="rq">${esc(r.site?.title || r.businessName)}</div>
+          <div class="rq">${esc(site?.title || r.businessName)}</div>
           <div class="ra">
-            <p>${esc(r.site?.h1 || 'Homepage fetched as HTML. Not a screenshot.')}</p>
-            <p>${r.site?.hasTelLink ? `Phone link found: ${esc(r.site.phones[0] ?? 'tel:')}` : 'No tel: link on the page we fetched.'}</p>
-            <p>${r.site?.hasForm ? 'A form is present on the homepage.' : 'No quote form on the homepage we fetched.'}</p>
+            <p>${site ? esc(site.h1 || 'Homepage fetched as HTML. Not a screenshot.') : 'Homepage HTML: Not checked yet'}</p>
+            <p>${site ? (site.hasTelLink ? `Phone link found: ${esc(site.phones[0] ?? 'tel:')}` : 'No tel: link on the page we fetched.') : 'Phone links: Not checked yet'}</p>
+            <p>${site ? (site.hasForm ? 'A form is present on the homepage.' : 'No quote form on the homepage we fetched.') : 'Quote form: Not checked yet'}</p>
           </div>
         </div>
-        <figcaption class="receipt">Rendered from the stored homepage HTML, not a screenshot · ${esc(url)} · ${esc(r.measuredAtLabel)}</figcaption>
+        <figcaption class="receipt">${site ? 'Rendered from the stored homepage HTML, not a screenshot' : 'Homepage HTML: Not checked yet'} · ${esc(url)} · ${esc(r.measuredAtLabel)}</figcaption>
       </figure>
       <figure class="shot phone hero-phone">
         <div class="imgwrap rtext">
-          <div class="rq">First screen (HTML parse)</div>
+          <div class="rq">${site ? 'First screen (HTML parse)' : 'First screen: Not checked yet'}</div>
           <div class="ra">
-            <p>Tap-to-call in header/nav: ${r.site?.telInHeader ? 'yes' : 'no'}</p>
-            <p>Viewport meta: ${r.site?.viewportOk ? 'fits a phone width' : 'not confirmed'}</p>
-            <p>Chat: ${r.site?.chatVendors.length ? esc(r.site.chatVendors.join(', ')) : 'none detected'}</p>
+            <p>Tap-to-call in header/nav: ${site ? (site.telInHeader ? 'yes' : 'no') : 'Not checked yet'}</p>
+            <p>Viewport meta: ${site ? (site.viewportOk ? 'fits a phone width' : 'not confirmed') : 'Not checked yet'}</p>
+            <p>Chat: ${site ? (site.chatVendors.length ? esc(site.chatVendors.join(', ')) : 'none detected') : 'Not checked yet'}</p>
           </div>
         </div>
-        <figcaption class="receipt">Phone fold estimated from HTML, not a headed-browser capture · ${esc(r.measuredAtLabel)}</figcaption>
+        <figcaption class="receipt">${site ? 'Phone fold estimated from HTML, not a headed-browser capture' : 'Phone fold: Not checked yet'} · ${esc(r.measuredAtLabel)}</figcaption>
       </figure>
     </div>
     ${r.working ? `<p class="signed">What's working: ${esc(r.working)}</p>` : ''}
