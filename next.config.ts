@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/i-do-floors-co-full.html',
       './content/scorecard-v3/marketing-partner-llc-teaser.html',
       './content/scorecard-v3/marketing-partner-llc-full.html',
+      './content/scorecard-v3/gridmark-teaser.html',
+      './content/scorecard-v3/gridmark-full.html',
     ],
   },
   async headers() {

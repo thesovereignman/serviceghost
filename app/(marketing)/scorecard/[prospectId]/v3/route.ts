@@ -25,6 +25,9 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // Marketing Partner LLC (Oct 24, 2026): teaser on the prospect id, paid full report on its own key.
   'd36c402c-056a-4fdf-b412-9ae4e609fb34': 'content/scorecard-v3/marketing-partner-llc-teaser.html',
   'eba7f07a-2742-4b9b-bcf5-0f25eaf24418': 'content/scorecard-v3/marketing-partner-llc-full.html',
+  // Gridmark (Oct 24, 2026): teaser on the prospect id, paid full report on its own key.
+  'bd2a2c30-4fa2-41d3-a479-6fdbdd25cd9a': 'content/scorecard-v3/gridmark-teaser.html',
+  'a776fc01-b2a6-4d57-8abb-870dfeec9825': 'content/scorecard-v3/gridmark-full.html',
 }
 
 export const runtime = 'nodejs'
