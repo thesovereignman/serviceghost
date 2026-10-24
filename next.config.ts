@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/bayline-mobile-notary-full.html',
       './content/scorecard-v3/i-do-floors-co-teaser.html',
       './content/scorecard-v3/i-do-floors-co-full.html',
+      './content/scorecard-v3/marketing-partner-llc-teaser.html',
+      './content/scorecard-v3/marketing-partner-llc-full.html',
     ],
   },
   async headers() {
