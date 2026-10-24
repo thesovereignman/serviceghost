@@ -22,6 +22,9 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // I Do Floors & Co (Oct 23, 2026): teaser on the prospect id, paid full report on its own key.
   '0c06b610-a619-412c-92de-b82d311fc655': 'content/scorecard-v3/i-do-floors-co-teaser.html',
   '41b7c335-ba17-4d56-87e8-eaea6bd11e2b': 'content/scorecard-v3/i-do-floors-co-full.html',
+  // Marketing Partner LLC (Oct 24, 2026): teaser on the prospect id, paid full report on its own key.
+  'd36c402c-056a-4fdf-b412-9ae4e609fb34': 'content/scorecard-v3/marketing-partner-llc-teaser.html',
+  'eba7f07a-2742-4b9b-bcf5-0f25eaf24418': 'content/scorecard-v3/marketing-partner-llc-full.html',
 }
 
 export const runtime = 'nodejs'
