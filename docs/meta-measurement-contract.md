@@ -16,7 +16,7 @@ These are time-stamped observations, not permanent account configuration.
 ## Live activation update (October 25, 2026 Pacific)
 
 - Production now runs merged SHA `14538b49f5a3f66407c95bfef0d711dcd43f7411`. The Service Ghost Meta domain is Verified. The browser Pixel and server CAPI are configured and enabled for visitors who affirmatively allow optional tracking; the default remains off and Global Privacy Control overrides an allow cookie.
-- In the checked production session, no Meta, Whop, ELU or PostHog resource loaded before consent. After opt-in, the homepage sent a `PageView` request to `www.facebook.com/tr` for Pixel `2243091132619968` with `dl=https://serviceghost.ai/`. Meta Events Manager receipt remains pending; a network request alone does not prove acceptance. No genuine Lead or Contact delivery has been observed, and no ad-attributed or first-party ROAS can be calculated. CAPI is a best-effort attempt after a persisted insert, with no automatic replay or backfill.
+- In the checked production session, no Meta, Whop, ELU or PostHog resource loaded before consent. After opt-in, the normal homepage `PageView` request to `www.facebook.com/tr` for Pixel `2243091132619968` and `dl=https://serviceghost.ai/` returned HTTP 200, but Meta Overview still showed no activity. At 11:19:17 PM Pacific, a separate Meta Test Events launcher visit showed one `PageView` **Processed**, **Received From Browser**, for `https://serviceghost.ai/`. That test receipt does not establish ordinary Overview reporting or all events counted. Production Decline plus reload loaded no optional trackers; an isolated GPC check overrode an allow cookie and showed no optional tracker requests. No genuine Lead or Contact browser/CAPI delivery has been observed, and no ad-attributed or first-party ROAS can be calculated. CAPI is a best-effort attempt after a persisted insert, with no automatic replay or backfill.
 - The dated snapshot above records what was observed before activation. It does not describe the current domain or collection state.
 
 ## Conversion dictionary
@@ -65,7 +65,7 @@ Review [Meta Business Tools Terms](https://www.facebook.com/legal/technology_ter
 - Keep Meta disabled in preview, local, internal, and giveaway traffic. The Production Pixel ID is public configuration and the CAPI token remains a server-only secret.
 - Confirm each payment offer's actual receiving Stripe account and allowlisted IDs. Scope and verify webhook signatures; handle unpaid, retries, refunds, and duplicate delivery.
 - Test with isolated fixtures and signed local webhook fixtures. Do not manufacture a production lead, appointment, charge, or `Purchase` event to pass a test.
-- The genuine consented production `PageView` network request was observed; verify Meta Events Manager receipt. Verify paid and booked-call conversions only when a genuine source record and trusted webhook or API evidence exist.
+- A Meta Test Events launcher visit showed one processed browser `PageView`; continue verifying ordinary Overview reporting, which still showed no activity at the check. Verify paid and booked-call conversions only when a genuine source record and trusted webhook or API evidence exist.
 
 ## Open decisions and evidence still required
 
@@ -74,7 +74,7 @@ Review [Meta Business Tools Terms](https://www.facebook.com/legal/technology_ter
 | Ad account and Page authorization | Existing account is available, but its draft uses the Coolest Company Ever Page, Connected assets is empty, broad partner access exists, and no payment method is set. Correct these only as an intentional campaign decision. |
 | Stripe receiving account and product IDs | Observed links settle directly in the connected live account. Invoice/GHL routes and the Ghost Care offer remain unresolved; live Care pricing does not map to an observed Stripe Care product. |
 | GHL `Schedule` and call optimization | Disabled until trusted appointment/call outcomes, source attribution, and cancellation rules exist. Current read API can distinguish confirmed from cancelled but no signed webhook subscription was found. |
-| Meta collection and consent | Browser Pixel and CAPI are enabled in Production for affirmative opt-in only; default off and GPC override remain. A consented homepage `PageView` network request was observed; Events Manager acceptance and genuine Lead/Contact delivery still need observation. |
+| Meta collection and consent | Browser Pixel and CAPI are enabled in Production for affirmative opt-in only; default off, Decline plus reload, and GPC override checks showed no optional tracker requests. One Test Events launcher browser `PageView` was processed; normal Overview activity and genuine Lead/Contact browser/CAPI delivery remain unverified. |
 | ROAS follow-up window | 90-day pilot proposal; founder to approve or replace before business ROAS is published. |
 
 No ad-attributed ROAS or business ROAS should be asserted from clicks, public confirmation pages, hardcoded offer prices, or the existence of a Pixel alone.
