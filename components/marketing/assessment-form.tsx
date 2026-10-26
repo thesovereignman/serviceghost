@@ -1,11 +1,12 @@
 'use client'
 
-import { useActionState, useRef } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { captureEvent } from '@/lib/analytics/posthog'
 import { EVENT, type AssessmentSurface } from '@/lib/analytics/events'
 import { ASSESSMENT_TRADE_OPTIONS } from '@/lib/leads/trades'
+import { trackConfirmedMetaBrowserEvent, waitForMetaBrowserDispatch } from '@/components/analytics/MetaPixel'
 
 const initial: AssessmentState = null
 
@@ -20,6 +21,29 @@ export function AssessmentForm({
 }) {
   const [state, action, pending] = useActionState(submitAssessment, initial)
   const started = useRef(false)
+  const trackedLead = useRef<{ id: string; wait: Promise<boolean> } | null>(null)
+
+  useEffect(() => {
+    if (state?.status !== 'success') return
+    let active = true
+    if (state.leadId && trackedLead.current?.id !== state.leadId) {
+      const queued = trackConfirmedMetaBrowserEvent('Lead', state.leadId)
+      trackedLead.current = {
+        id: state.leadId,
+        wait: queued ? waitForMetaBrowserDispatch() : Promise.resolve(false),
+      }
+    }
+    const wait = state.leadId && trackedLead.current?.id === state.leadId
+      ? trackedLead.current.wait
+      : Promise.resolve(false)
+    void wait.then(() => {
+      if (active) {
+        // Full navigation unloads trackers before the PII-bearing booking URL.
+        window.location.assign(state.bookUrl)
+      }
+    })
+    return () => { active = false }
+  }, [state])
 
   function onStarted() {
     if (started.current) return
@@ -28,6 +52,10 @@ export function AssessmentForm({
   }
 
   const fe = state?.status === 'error' ? state.fieldErrors : undefined
+
+  if (state?.status === 'success') {
+    return <p role="status">Scorecard request received. <a href={state.bookUrl}>Continue to booking</a>.</p>
+  }
 
   return (
     <form action={action} noValidate className="form">

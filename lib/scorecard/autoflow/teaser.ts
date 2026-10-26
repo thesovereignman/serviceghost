@@ -8,11 +8,11 @@ import {
   PREPARED_BY,
 } from './constants'
 import { measuredLabel } from './copy'
-import { esc, renderV3Html } from './html'
+import { esc, normalizeHex, renderV3Html } from './html'
 import { V3_STYLES } from './styles'
 import type { ScorecardTeaser, V3ReportPayload } from './types'
 
-export function buildTeaser(report: V3ReportPayload, appUrl: string): ScorecardTeaser {
+export function buildTeaser(report: V3ReportPayload): ScorecardTeaser {
   const m = measuredLabel(report.result.scores)
   return {
     score: report.result.scores.total,
@@ -33,8 +33,8 @@ export function teaserAbsoluteUrl(appUrl: string, leadId: string): string {
 }
 
 export function renderTeaserHtml(report: V3ReportPayload): string {
-  const teaser = buildTeaser(report, '')
-  const brand = report.brandColor.startsWith('#') ? report.brandColor : `#${report.brandColor}`
+  const teaser = buildTeaser(report)
+  const brand = normalizeHex(report.brandColor)
   const locked = ['AI answers in full', 'Maps 5x5 grid', 'Google profile line by line', 'Directory table', 'Speed report']
   return `<!doctype html>
 <html lang="en">

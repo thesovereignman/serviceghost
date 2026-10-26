@@ -1,5 +1,6 @@
 import posthog from 'posthog-js'
-import { shouldCaptureAnalytics } from '@/lib/analytics/internal'
+import { isSafePublicTrackingUrl } from '@/lib/analytics/internal'
+import { browserOptionalTrackingConsent } from '@/lib/analytics/consent'
 import {
   captureFirstTouchInBrowser,
   firstTouchUtmProps,
@@ -21,7 +22,8 @@ let initialized = false
  */
 export function initPostHog() {
   if (initialized || typeof window === 'undefined' || !POSTHOG_KEY) return
-  if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return
+  if (browserOptionalTrackingConsent() !== 'granted') return
+  if (!isSafePublicTrackingUrl(window.location.pathname, window.location.search, window.location.hostname)) return
   const firstTouch = captureFirstTouchInBrowser() ?? readFirstTouchCookie()
   posthog.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
@@ -29,11 +31,28 @@ export function initPostHog() {
     person_profiles: 'identified_only',
     capture_pageview: false,
     capture_pageleave: true,
+    autocapture: false,
     persistence: 'localStorage+cookie',
     disable_session_recording: true,
     enable_heatmaps: false,
     before_send: (event) => {
-      if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return null
+      if (!event) return null
+      if (!isSafePublicTrackingUrl(window.location.pathname, window.location.search, window.location.hostname)) return null
+      if (browserOptionalTrackingConsent() !== 'granted') return null
+      // Booking and report URLs can contain customer data. Keep URL paths only.
+      for (const key of ['$current_url', '$referrer', 'destination']) {
+        const value = event?.properties?.[key]
+        if (typeof value === 'string') {
+          try {
+            const parsed = new URL(value, window.location.origin)
+            event.properties[key] = key === 'destination' && parsed.origin !== window.location.origin
+              ? parsed.origin
+              : `${parsed.origin}${parsed.pathname}`
+          } catch {
+            delete event.properties[key]
+          }
+        }
+      }
       if (event?.properties?.$referrer?.includes('/giveaway')) {
         delete event.properties.$referrer
         delete event.properties.$referring_domain
@@ -57,19 +76,11 @@ export function captureEvent(
   properties?: Record<string, string | number | boolean | null | undefined>
 ) {
   if (typeof window === 'undefined' || !POSTHOG_KEY) return
-  if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return
+  if (browserOptionalTrackingConsent() !== 'granted') return
+  if (!isSafePublicTrackingUrl(window.location.pathname, window.location.search, window.location.hostname)) return
   initPostHog()
   if (!initialized) return
   posthog.capture(event, properties)
-}
-
-/** Identify after assessment / waitlist email capture — no PII beyond email. */
-export function identifyEmail(email: string, traits?: Record<string, string>) {
-  if (typeof window === 'undefined' || !POSTHOG_KEY || !email) return
-  if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return
-  initPostHog()
-  if (!initialized) return
-  posthog.identify(email.toLowerCase(), { email: email.toLowerCase(), ...traits })
 }
 
 /**
@@ -78,7 +89,8 @@ export function identifyEmail(email: string, traits?: Record<string, string>) {
  */
 export function getVisitorDistinctId(): string {
   if (typeof window === 'undefined' || !POSTHOG_KEY) return ''
-  if (!shouldCaptureAnalytics(window.location.pathname, window.location.hostname)) return ''
+  if (browserOptionalTrackingConsent() !== 'granted') return ''
+  if (!isSafePublicTrackingUrl(window.location.pathname, window.location.search, window.location.hostname)) return ''
   if (!initialized) return ''
   try {
     return posthog.get_distinct_id() || ''
@@ -88,7 +100,7 @@ export function getVisitorDistinctId(): string {
 }
 
 export function peekSessionId(): string | undefined {
-  if (typeof window === 'undefined' || !initialized) return undefined
+  if (typeof window === 'undefined' || !initialized || browserOptionalTrackingConsent() !== 'granted') return undefined
   try {
     return posthog.get_session_id()
   } catch {

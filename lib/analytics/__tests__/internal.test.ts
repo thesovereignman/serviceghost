@@ -4,7 +4,10 @@ import {
   isInternalPath,
   parseHiddenField,
   parseVisitorDistinctId,
+  parseVisitorSessionId,
   shouldCaptureAnalytics,
+  isSafePublicTrackingUrl,
+  isSafeThirdPartyUrl,
   shouldCaptureServerEvents,
 } from '../internal'
 
@@ -17,6 +20,7 @@ describe('isInternalPath', () => {
     expect(isInternalPath('/login')).toBe(true)
     expect(isInternalPath('/ops')).toBe(true)
     expect(isInternalPath('/ops/triage')).toBe(true)
+    expect(isInternalPath('/scorecard/123/v3')).toBe(true)
   })
 
   it('leaves public marketing routes alone', () => {
@@ -56,6 +60,34 @@ describe('shouldCaptureAnalytics', () => {
   })
 })
 
+describe('isSafePublicTrackingUrl', () => {
+  it('allows ordinary marketing pages and campaign tags', () => {
+    expect(isSafePublicTrackingUrl('/', '?utm_source=meta&fbclid=IwARabc123456789.opaque_token', 'serviceghost.ai')).toBe(true)
+  })
+
+  it('blocks prefill, report, confirmation, preview and internal routes', () => {
+    expect(isSafePublicTrackingUrl('/assessment/start', '?website=example.com', 'serviceghost.ai')).toBe(false)
+    expect(isSafePublicTrackingUrl('/book', '?email=owner%40example.com', 'serviceghost.ai')).toBe(false)
+    expect(isSafePublicTrackingUrl('/book/confirmed', '?cal=123', 'serviceghost.ai')).toBe(false)
+    expect(isSafePublicTrackingUrl('/scorecard/123/v3', '', 'serviceghost.ai')).toBe(false)
+    expect(isSafePublicTrackingUrl('/', '', 'preview.vercel.app')).toBe(false)
+  })
+
+  it('rejects customer data hidden inside approved campaign keys', () => {
+    for (const search of [
+      '?utm_content=owner%40example.com',
+      '?utm_campaign=5551234567',
+      '?utm_term=roofing%2Fowner',
+      `?gclid=${'x'.repeat(251)}`,
+    ]) {
+      expect(isSafePublicTrackingUrl('/', search, 'serviceghost.ai')).toBe(false)
+    }
+    expect(isSafeThirdPartyUrl('/', '?utm_source=meta&utm_campaign=fall_2026')).toBe(true)
+    expect(isSafeThirdPartyUrl('/book', '?email=owner%40example.com')).toBe(false)
+    expect(isSafePublicTrackingUrl('/', '?fbclid=5551234567', 'serviceghost.ai')).toBe(false)
+  })
+})
+
 describe('shouldCaptureServerEvents', () => {
   const prev = process.env.VERCEL_ENV
 
@@ -82,6 +114,10 @@ describe('parseVisitorDistinctId', () => {
     )
     expect(parseVisitorDistinctId('ok')).toBeUndefined()
     expect(parseVisitorDistinctId('undefined')).toBeUndefined()
+    expect(parseVisitorDistinctId('owner@example.com')).toBeUndefined()
+    expect(parseVisitorDistinctId('5551234567890123')).toBeUndefined()
+    expect(parseVisitorSessionId('123e4567-e89b-12d3-a456-426614174000')).toBe('123e4567-e89b-12d3-a456-426614174000')
+    expect(parseVisitorSessionId('owner@example.com')).toBeUndefined()
     expect(parseVisitorDistinctId('')).toBeUndefined()
     expect(parseVisitorDistinctId(null)).toBeUndefined()
   })

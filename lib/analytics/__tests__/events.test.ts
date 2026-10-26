@@ -11,43 +11,51 @@ describe('event property builders', () => {
   it('builds assessment_submitted with first-touch and session', () => {
     const props = buildAssessmentSubmittedProperties({
       leadId: '11111111-1111-4111-8111-111111111111',
-      domain: 'marinosplumbing.com',
       surface: 'hero',
       isRepeatEmail: false,
-      sessionId: 'sess_1',
-      currentUrl: 'https://serviceghost.ai/?utm_source=ig',
+      sessionId: '123e4567-e89b-12d3-a456-426614174000',
+      currentUrl: 'https://serviceghost.ai/assessment?utm_source=ig',
       firstTouch: {
         utm_source: 'ig',
         utm_medium: 'social',
-        fbclid: 'abc',
+        fbclid: 'IwARabc123456789.opaque_token',
         landing_path: '/?utm_source=ig',
       },
     })
 
     expect(props).toMatchObject({
       lead_id: '11111111-1111-4111-8111-111111111111',
-      domain: 'marinosplumbing.com',
       surface: 'hero',
       is_repeat_email: false,
-      $session_id: 'sess_1',
-      $current_url: 'https://serviceghost.ai/?utm_source=ig',
+      $session_id: '123e4567-e89b-12d3-a456-426614174000',
+      $current_url: 'https://serviceghost.ai/assessment',
       utm_source: 'ig',
       utm_medium: 'social',
-      fbclid: 'abc',
+      fbclid: 'IwARabc123456789.opaque_token',
     })
     expect(props).not.toHaveProperty('landing_path')
+    expect(props).not.toHaveProperty('domain')
   })
 
   it('omits empty session and utm keys', () => {
     const props = buildAssessmentSubmittedProperties({
       leadId: 'lead',
-      domain: 'example-trade.com',
       surface: 'page',
       isRepeatEmail: true,
     })
     expect(props.is_repeat_email).toBe(true)
     expect(props).not.toHaveProperty('$session_id')
     expect(props).not.toHaveProperty('utm_source')
+  })
+
+  it('drops a forged current URL and unsafe session ID from server properties', () => {
+    const props = buildAssessmentSubmittedProperties({
+      surface: 'page',
+      currentUrl: 'https://serviceghost.ai/book?email=owner%40example.com',
+      sessionId: 'owner@example.com',
+    })
+    expect(props).not.toHaveProperty('$current_url')
+    expect(props).not.toHaveProperty('$session_id')
   })
 
   it('builds cta_clicked with the live CTA label', () => {
@@ -68,6 +76,5 @@ describe('event property builders', () => {
     expect(normalizeEmail('  Jason@ServiceGhost.AI ')).toBe('jason@serviceghost.ai')
     expect(EVENT.assessment_submitted).toBe('assessment_submitted')
     expect(EVENT.assessment_url_entered).toBe('assessment_url_entered')
-    expect(EVENT.launch_call_booked).toBe('launch_call_booked')
   })
 })

@@ -1,8 +1,8 @@
 import { PostHog } from 'posthog-node'
 import { isInternalHost, shouldCaptureServerEvents } from '@/lib/analytics/internal'
-import { leadAliasId, normalizeEmail } from '@/lib/analytics/events'
+import { leadAliasId } from '@/lib/analytics/events'
 
-export { parseHiddenField, parseVisitorDistinctId } from '@/lib/analytics/internal'
+export { parseHiddenField, parseVisitorDistinctId, parseVisitorSessionId } from '@/lib/analytics/internal'
 
 /**
  * Server-side PostHog (assessment_submitted, later assessment_delivered / checkout_paid).
@@ -53,26 +53,24 @@ export async function captureServerEvent(
 }
 
 /**
- * Tie a server event to the browser visitor, then alias that id to email
- * so `$pageview` / `assessment_started` and `assessment_submitted` share one person.
+ * Tie a server event to the browser visitor and opaque lead ID. Never send
+ * a raw customer email as a PostHog distinct ID or alias.
  */
 export async function captureIdentifiedServerEvent({
   visitorDistinctId,
-  email,
   leadId,
   event,
   properties,
 }: {
   visitorDistinctId?: string | null
-  email: string
-  leadId?: string | null
+  leadId: string
   event: string
   properties?: Record<string, string | number | boolean | null | undefined>
 }) {
-  const personEmail = normalizeEmail(email)
   const visitor = visitorDistinctId?.trim() || ''
-  const distinctId = visitor || personEmail
-  const identityFallback = !visitor || visitor.toLowerCase() === personEmail
+  const leadIdentity = leadAliasId(leadId)
+  const distinctId = visitor || leadIdentity
+  const identityFallback = !visitor
 
   try {
     await captureServerEvent(distinctId, event, {
@@ -84,20 +82,14 @@ export async function captureIdentifiedServerEvent({
     if (!ph) return
     if (await hostIsInternal()) return
 
-    if (visitor && visitor.toLowerCase() !== personEmail) {
+    if (visitor && visitor !== leadIdentity) {
       ph.alias({
-        distinctId: personEmail,
-        alias: visitor,
-      })
-    }
-    if (leadId) {
-      ph.alias({
-        distinctId: personEmail,
-        alias: leadAliasId(leadId),
+        distinctId: visitor,
+        alias: leadIdentity,
       })
     }
     await ph.flush()
-  } catch (err) {
-    console.error('[posthog] identified capture failed', err)
+  } catch {
+    console.error('[posthog] identified capture failed')
   }
 }

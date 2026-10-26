@@ -92,7 +92,7 @@ describe('syncMarketingLeadToGhl', () => {
     upsertContact.mockRejectedValue(new Error('GHL down'))
     await expect(syncMarketingLeadToGhl(lead)).resolves.toEqual({
       synced: false,
-      reason: 'GHL down',
+      reason: 'sync_failed',
     })
   })
 })

@@ -123,7 +123,7 @@ describe('syncScorecardToGhl', () => {
     upsertContact.mockRejectedValue(new Error('timeout'))
     await expect(syncScorecardToGhl(built)).resolves.toEqual({
       synced: false,
-      reason: 'timeout',
+      reason: 'sync_failed',
     })
     expect(addTags).not.toHaveBeenCalled()
   })
@@ -132,7 +132,7 @@ describe('syncScorecardToGhl', () => {
     addTags.mockRejectedValue(new Error('tag failed'))
     await expect(syncScorecardToGhl(built)).resolves.toEqual({
       synced: false,
-      reason: 'tag failed',
+      reason: 'sync_failed',
     })
   })
 

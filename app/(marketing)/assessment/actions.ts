@@ -1,7 +1,6 @@
 'use server'
 
 import { after } from 'next/server'
-import { redirect } from 'next/navigation'
 import { eq, sql } from 'drizzle-orm'
 import { cookies } from 'next/headers'
 import { db } from '@/db'
@@ -13,6 +12,7 @@ import {
   captureIdentifiedServerEvent,
   parseHiddenField,
   parseVisitorDistinctId,
+  parseVisitorSessionId,
 } from '@/lib/analytics/posthog-server'
 import {
   buildAssessmentSubmittedProperties,
@@ -26,9 +26,11 @@ import {
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
 import { sendScorecardFormAlert } from '@/lib/leads/scorecard-form-alert'
+import { requestHasOptionalTrackingConsent } from '@/lib/analytics/consent-server'
+import { readMetaRequestContext, sendConfirmedMetaEvent, type MetaRequestContext } from '@/lib/analytics/meta-server'
 
 export type AssessmentState =
-  | { status: 'success'; email: string; website: string }
+  | { status: 'success'; bookUrl: string; leadId?: string }
   | { status: 'error'; error: string; fieldErrors?: Record<string, string[]> }
   | null
 
@@ -82,8 +84,8 @@ async function isRepeatEmail(email: string): Promise<boolean> {
       .where(sql`lower(${leads.email}) = ${email.toLowerCase()}`)
       .limit(1)
     return Boolean(row)
-  } catch (err) {
-    console.error('[assessment] repeat-email lookup failed', err)
+  } catch {
+    console.error('[assessment] repeat-email lookup failed')
     return false
   }
 }
@@ -101,8 +103,8 @@ async function isRecentDuplicate(email: string, website: string): Promise<boolea
       )
       .limit(1)
     return Boolean(row)
-  } catch (err) {
-    console.error('[assessment] duplicate lookup failed', err)
+  } catch {
+    console.error('[assessment] duplicate lookup failed')
     return false
   }
 }
@@ -110,43 +112,39 @@ async function isRecentDuplicate(email: string, website: string): Promise<boolea
 async function persistAttribution(leadId: string, attribution: FirstTouchAttribution): Promise<void> {
   try {
     await db.update(leads).set({ attribution }).where(eq(leads.id, leadId))
-  } catch (err) {
+  } catch {
     console.error('[assessment] attribution persist skipped (0004 not applied?)', {
       leadId,
-      error: err instanceof Error ? err.message : 'unknown',
     })
   }
 }
 
 async function recordAssessmentAnalytics(opts: {
-  lead: Lead | undefined
-  email: string
-  website: string
+  lead: Lead
   surface: AssessmentSurface
   formData: FormData
   isRepeatEmail: boolean
 }): Promise<void> {
+  if (!(await requestHasOptionalTrackingConsent())) return
   const firstTouch = await readSubmittedFirstTouch(opts.formData)
-  if (opts.lead && firstTouch) await persistAttribution(opts.lead.id, firstTouch)
+  if (firstTouch) await persistAttribution(opts.lead.id, firstTouch)
 
   try {
     await captureIdentifiedServerEvent({
       visitorDistinctId: parseVisitorDistinctId(opts.formData.get('ph_distinct_id')),
-      email: opts.email,
-      leadId: opts.lead?.id,
+      leadId: opts.lead.id,
       event: 'assessment_submitted',
       properties: buildAssessmentSubmittedProperties({
-        leadId: opts.lead?.id,
-        domain: opts.website,
+        leadId: opts.lead.id,
         surface: opts.surface,
         isRepeatEmail: opts.isRepeatEmail,
-        sessionId: parseHiddenField(opts.formData.get('ph_session_id')),
+        sessionId: parseVisitorSessionId(opts.formData.get('ph_session_id')),
         currentUrl: parseHiddenField(opts.formData.get('ph_current_url'), 2000),
         firstTouch,
       }),
     })
-  } catch (err) {
-    console.error('[assessment] posthog failed', err)
+  } catch {
+    console.error('[assessment] posthog failed')
   }
 }
 
@@ -156,20 +154,20 @@ function scheduleLeadSideEffects(opts: {
   surface: AssessmentSurface
   formData: FormData
   isRepeatEmail: boolean
+  metaContext: MetaRequestContext | null
 }): void {
-  const { lead, website, surface, formData, isRepeatEmail: repeat } = opts
+  const { lead, website, surface, formData, isRepeatEmail: repeat, metaContext } = opts
   const preview = isPreviewDeploy()
   after(async () => {
     if (preview) {
       console.log('[assessment] preview mode - skipping email and GHL sync', {
         leadId: lead.id,
-        email: lead.email,
       })
     } else {
       try {
         await notifyNewLead(lead)
-      } catch (err) {
-        console.error('[assessment] notify failed', err)
+      } catch {
+        console.error('[assessment] notify failed')
       }
       try {
         await sendScorecardConfirmation({
@@ -178,31 +176,41 @@ function scheduleLeadSideEffects(opts: {
           website,
           leadId: lead.id,
         })
-      } catch (err) {
-        console.error('[assessment] confirmation email failed', err)
+      } catch {
+        console.error('[assessment] confirmation email failed')
       }
       try {
         const ghl = await syncMarketingLeadToGhl(lead)
         if (ghl.synced) {
-          console.log('[ghl-lead-sync] ok', { leadId: lead.id, contactId: ghl.contactId })
+          console.log('[ghl-lead-sync] ok', { leadId: lead.id })
         } else {
           console.log('[ghl-lead-sync] skipped', { leadId: lead.id, reason: ghl.reason })
         }
-      } catch (err) {
-        console.error('[assessment] ghl sync failed', err)
+      } catch {
+        console.error('[assessment] ghl sync failed')
       }
     }
     try {
       await recordAssessmentAnalytics({
         lead,
-        email: lead.email,
-        website,
         surface,
         formData,
         isRepeatEmail: repeat,
       })
-    } catch (err) {
-      console.error('[assessment] analytics failed', err)
+    } catch {
+      console.error('[assessment] analytics failed')
+    }
+    try {
+      if (!metaContext) return
+      await sendConfirmedMetaEvent({
+        eventName: 'Lead',
+        sourceId: lead.id,
+        email: lead.email,
+        occurredAt: lead.createdAt,
+        context: metaContext,
+      })
+    } catch {
+      console.warn('[assessment] optional Meta delivery failed')
     }
   })
 }
@@ -224,7 +232,7 @@ export async function submitAssessment(
   formData: FormData
 ): Promise<AssessmentState> {
   if (formData.get('company_website')) {
-    redirect('/book')
+    return { status: 'success', bookUrl: '/book' }
   }
 
   const parsed = parseAssessmentForm(formData)
@@ -258,14 +266,14 @@ export async function submitAssessment(
   })
 
   if (isPreviewDeploy()) {
-    console.log('[assessment] preview skip persist', { website, email, surface })
-    redirect(bookUrl)
+    console.log('[assessment] preview skip persist', { surface })
+    return { status: 'success', bookUrl }
   }
 
   const duplicate = await isRecentDuplicate(email, website)
   if (duplicate) {
-    console.log('[assessment] duplicate submission within 10 minutes', { website, email })
-    redirect(bookUrl)
+    console.log('[assessment] duplicate submission within 10 minutes')
+    return { status: 'success', bookUrl }
   }
 
   const repeat = await isRepeatEmail(email)
@@ -286,8 +294,8 @@ export async function submitAssessment(
       })
       .returning(LEAD_RETURNING)
     lead = inserted as Lead
-  } catch (err) {
-    console.error('[assessment] insert failed', err)
+  } catch {
+    console.error('[assessment] insert failed')
     return {
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',
@@ -295,17 +303,24 @@ export async function submitAssessment(
   }
 
   if (lead) {
+    let metaContext: MetaRequestContext | null = null
+    try {
+      metaContext = await readMetaRequestContext()
+    } catch {
+      console.warn('[assessment] optional Meta context unavailable')
+    }
     scheduleLeadSideEffects({
       lead,
       website,
       surface,
       formData,
       isRepeatEmail: repeat,
+      metaContext,
     })
     try {
       enqueueScorecardAutoflow(lead)
-    } catch (autoErr) {
-      console.error('[assessment] scorecard autoflow enqueue failed (non-blocking)', autoErr)
+    } catch {
+      console.error('[assessment] scorecard autoflow enqueue failed (non-blocking)')
     }
     after(() => {
       void sendScorecardFormAlert({
@@ -314,13 +329,15 @@ export async function submitAssessment(
         company: lead.businessName,
         filledAt: lead.createdAt,
         rowId: lead.id,
-      }).catch((err) => {
-        console.error('[assessment] scorecard form alert failed', err)
+      }).catch(() => {
+        console.error('[assessment] scorecard form alert failed')
       })
     })
   }
 
-  redirect(bookUrl)
+  // A persisted UUID is the sole trigger for the browser Lead fallback. CAPI
+  // uses this same ID for deduplication when a server token is configured.
+  return { status: 'success', bookUrl, leadId: lead?.id }
 }
 
 /** Same six-field capture as `submitAssessment` (hero now redirects client-side; kept for compatibility). */

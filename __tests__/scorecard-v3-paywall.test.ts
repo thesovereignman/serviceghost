@@ -2,8 +2,10 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GET } from '@/app/(marketing)/scorecard/[prospectId]/v3/route'
+import { GET as GET_TEASER } from '@/app/(marketing)/scorecard/[prospectId]/teaser/route'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderV3Html } from '@/lib/scorecard/autoflow/html'
+import { renderTeaserHtml } from '@/lib/scorecard/autoflow/teaser'
 
 const mocks = vi.hoisted(() => ({ select: vi.fn(), limit: vi.fn() }))
 vi.mock('@/db', () => ({
@@ -132,8 +134,44 @@ describe('V3 route paid-content boundary', () => {
     const html = await response.text()
     for (const marker of PAID_MARKERS) expect(html).toContain(marker)
     expect(html).toContain('Report unlocked!')
-    expect(html).toContain('unlock_success_viewed')
+    expect(html).not.toContain('window.posthog')
     expect(response.headers.get('cache-control')).toContain('no-store')
+    expect(response.headers.get('content-security-policy')).toContain("connect-src 'self'")
+  })
+
+  it('strips the PostHog bootstrap from a historical stored report before serving it', async () => {
+    const legacyScript = `<script>
+!function(t,e){window.posthog=e;e.init=function(){}}(document,window.posthog||[]);
+posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
+</script>`
+    const row = readyRow()
+    mocks.limit.mockResolvedValue([{
+      ...row,
+      html: row.html.replace('</head>', `${legacyScript}</head>`),
+      unlockedAt: new Date(),
+    }])
+    const response = await get()
+    const html = await response.text()
+    expect(html).toContain('PAID_STORED_HTML')
+    expect(html).not.toContain('posthog.init')
+    expect(html).not.toContain('us.i.posthog.com')
+    expect(html).toContain("var tabs=document.querySelectorAll('.tab')")
+    const policy = response.headers.get('content-security-policy')
+    expect(policy).toContain("script-src 'self' 'unsafe-inline' https://unpkg.com")
+    expect(policy).toContain("connect-src 'self'")
+    expect(policy).not.toContain('posthog.com')
+  })
+
+  it('applies the no-analytics CSP to raw teaser responses', async () => {
+    const response = await GET_TEASER(
+      new Request(`https://serviceghost.ai/scorecard/${ID}/teaser`),
+      { params: Promise.resolve({ prospectId: ID }) },
+    )
+    expect(response.status).toBe(200)
+    const policy = response.headers.get('content-security-policy')
+    expect(policy).toContain("script-src 'self' 'unsafe-inline' https://unpkg.com")
+    expect(policy).toContain("connect-src 'self'")
+    expect(policy).not.toContain('posthog.com')
   })
 
   it.each([null, {}, { businessName: 'PARTIAL_UNTRUSTED_PAYLOAD', findings: 'bad' }])(
@@ -226,14 +264,25 @@ describe('V3 renderer', () => {
     expect(html).toContain('Chat: none detected')
   })
 
-  it('preserves the existing analytics setup for the preview', () => {
+  it('does not load analytics in new full or preview report HTML', () => {
     vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_public_test')
     vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://analytics.local.test')
     const preview = renderV3Html(sensitiveReport(), { locked: true })
-    expect(preview).toContain("posthog.init('phc_public_test'")
-    expect(preview).toContain("api_host:'https://analytics.local.test'")
-    expect(preview).toContain('disable_session_recording:true')
+    const full = renderV3Html(sensitiveReport())
+    for (const html of [preview, full]) {
+      expect(html).not.toContain('posthog.init')
+      expect(html).not.toContain('analytics.local.test')
+      expect(html).not.toContain('phc_public_test')
+    }
     assertNoPaidContent(preview)
+  })
+
+  it('normalizes a malicious stored teaser color before interpolating CSS', () => {
+    const payload = sensitiveReport()
+    payload.brandColor = '#fff}</style><script src="https://us.i.posthog.com/static/array.js"></script><style>{'
+    const teaser = renderTeaserHtml(payload)
+    expect(teaser).toContain('--brand:#1F6A96;')
+    expect(teaser).not.toContain('us.i.posthog.com')
   })
 
   it('honors locked while keeping the runner default as a full report', () => {

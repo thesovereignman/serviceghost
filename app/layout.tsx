@@ -3,6 +3,7 @@ import { Instrument_Serif, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
 import { WhopPixel } from "@/components/analytics/WhopPixel";
+import { TrackingConsentBanner } from "@/components/analytics/TrackingConsent";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { graphSchema, organizationSchema, personSchema, websiteSchema } from "@/lib/seo/jsonld";
 import { defaultOgImages } from "@/lib/seo/metadata";
@@ -29,6 +30,11 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   display: "swap",
 });
+
+// Meta asset 1378059630526716: last checked 2026-10-25. Recheck in Business
+// Settings before release; this tag alone does not activate tracking.
+const metaDomainVerification = process.env.SG_META_DOMAIN_VERIFICATION
+  || "ek0509uoicl4h2swqklh5vxj8ck5kp";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -62,6 +68,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/`,
   },
+  verification: {
+    other: { "facebook-domain-verification": metaDomainVerification },
+  },
 };
 
 /** Wool paper chrome — Logo Assets.dc.html */
@@ -85,6 +94,7 @@ export default function RootLayout({
         <JsonLd data={rootJsonLd} />
         <WhopPixel />
         <AnalyticsProviders>{children}</AnalyticsProviders>
+        <TrackingConsentBanner />
       </body>
     </html>
   );

@@ -5,6 +5,9 @@ import { dirname } from 'node:path'
 const projectRoot = dirname(fileURLToPath(import.meta.url))
 
 const noindexHeaders = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+// A same-origin navigation from a prefilled form or report can otherwise expose
+// its full query URL as document.referrer to scripts on the destination page.
+const safeReferrerHeaders = [{ key: 'Referrer-Policy', value: 'strict-origin' }]
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -31,6 +34,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: '/:path*', headers: safeReferrerHeaders },
       { source: '/team', headers: noindexHeaders },
       { source: '/team/:path*', headers: noindexHeaders },
       { source: '/dashboard', headers: noindexHeaders },
