@@ -1,20 +1,20 @@
 # Service Ghost Meta tracking implementation
 
-This change prepares consented PageView, assessment Lead, and contact Contact events. Meta collection remains off until the release owner configures Vercel Production and verifies the current asset IDs. The existing Service Ghost dataset is `2243091132619968`; do not substitute a FastLaunch dataset or token.
+**Live status (October 25, 2026 Pacific):** production is READY at merged commit `14538b49f5a3f66407c95bfef0d711dcd43f7411`. The Service Ghost Meta domain is Verified. The browser Pixel and server CAPI are configured and enabled in Production, but each visitor's optional collection remains off until an affirmative `sg_optional_tracking` choice and is blocked by Global Privacy Control. In the checked production session, no Meta, Whop, ELU or PostHog resource loaded before consent; after opt-in, the homepage sent a `PageView` request to `www.facebook.com/tr` with Pixel ID `2243091132619968` and `dl=https://serviceghost.ai/`. Meta Events Manager receipt is still pending, and no genuine Lead or Contact delivery has been observed. Do not substitute a FastLaunch dataset or token.
 
 ## Activation switches
 
 | Variable | Use |
 | --- | --- |
-| `NEXT_PUBLIC_SG_META_ENABLED=true` | Enables browser Pixel after an affirmative site choice, on `serviceghost.ai` or `www.serviceghost.ai` only. Set during a production build. |
-| `NEXT_PUBLIC_SG_META_PIXEL_ID=2243091132619968` | Service Ghost Pixel ID. Public configuration, not a secret. Recheck in Meta first. |
-| `SG_META_DOMAIN_VERIFICATION` | Optional override for the current domain tag. The code contains the value observed on 25 October 2026; recheck before release. |
-| `SG_META_ENABLED=true` | Enables server CAPI only with every required server value below. |
-| `SG_META_DATASET_ID` | Use the verified Service Ghost dataset ID. |
-| `SG_META_GRAPH_API_VERSION` | Set a currently supported `vN.N` Graph version after checking Meta's documentation. No implicit default. |
-| `SG_META_CAPI_ACCESS_TOKEN` | Server-only token for this dataset. Store in Vercel Production secrets; never expose in browser, source, logs, or chat. |
+| `NEXT_PUBLIC_SG_META_ENABLED=true` | Enabled in the current Production build. Browser Pixel still requires an affirmative site choice on `serviceghost.ai` or `www.serviceghost.ai`. |
+| `NEXT_PUBLIC_SG_META_PIXEL_ID=2243091132619968` | Verified Service Ghost Pixel ID in the Production build. Public configuration, not a secret; recheck before changing assets. |
+| `SG_META_DOMAIN_VERIFICATION` | Optional override for the domain tag. The domain was Verified at activation; recheck the asset if the tag or domain changes. |
+| `SG_META_ENABLED=true` | Enabled in Production. Server CAPI still requires every server value below and per-request consent evidence. |
+| `SG_META_DATASET_ID` | Configured to the verified Service Ghost dataset ID in Production. |
+| `SG_META_GRAPH_API_VERSION` | Configured to a supported `vN.N` Graph version in Production. Recheck support before changing; there is no implicit default. |
+| `SG_META_CAPI_ACCESS_TOKEN` | Configured as a server-only Production secret for this dataset. Never expose it in browser, source, logs, or chat. |
 
-The browser path needs no CAPI token. An assessment or contact event is sent only after its server action returns a persisted lead UUID. Assessment duplicate, honeypot, preview, validation and DB failure paths return no UUID for browser conversion tracking. The assessment then proceeds to the existing booking URL even if the Pixel is blocked. Browser and CAPI use the same `sg-lead-<uuid>` or `sg-contact-<uuid>` event ID so Meta can deduplicate if CAPI is added later. No monetary value is attached to these events.
+The browser path needs no CAPI token. An assessment or contact browser event is sent only after its server action returns a persisted lead UUID. Assessment duplicate, honeypot, preview, validation and DB failure paths return no UUID for browser conversion tracking. The assessment then proceeds to the existing booking URL even if the Pixel is blocked. Browser and CAPI use the same `sg-lead-<uuid>` or `sg-contact-<uuid>` event ID so Meta can deduplicate when both deliveries succeed. No monetary value is attached to these events.
 
 The CAPI path is a single best-effort attempt after a confirmed insert. It requires an affirmative `sg_optional_tracking` cookie, no `Sec-GPC: 1`, the exact production host and environment, a valid user agent, dataset ID, Graph version, and server token. It sends a SHA-256 normalized email hash, user agent, and available Meta browser matching cookies. It sends no raw email, phone or form answers. On a delivery failure, the database lead remains the authoritative count. There is no automatic replay queue in this change; do not backfill without reviewing the consent evidence for each source row.
 
@@ -30,9 +30,9 @@ The CAPI path is a single best-effort attempt after a confirmed insert. It requi
 
 ## Release and verification
 
-1. Review privacy wording and Widgo behavior; confirm the target geographic audience and required consent treatment. Keep optional flags off until that review passes.
-2. Confirm the dataset, ad account, domain verification tag, Page access and draft campaign in Meta. Keep the campaign unpublished. Verify the domain after the code is live and the tag is visible in the rendered head.
-3. Set only the two `NEXT_PUBLIC_SG_META_*` browser variables for the first release. Redeploy from the reviewed commit. Confirm that no request to Meta occurs before opting in or after declining/GPC.
-4. Opt in on the real production domain and capture a `PageView` request for the Service Ghost Pixel in browser network tools and Meta Events Manager. Use a real ordinary page visit, not a fabricated lead or payment.
-5. Observe a genuine assessment or contact submission only when one occurs, compare the persisted lead UUID to its `eventID`, and verify Meta accepts one Lead or Contact. If it does not, debug the browser request before considering CAPI activation.
-6. If CAPI is later enabled, use a token generated for the same dataset and compare browser/server event IDs for deduplication. Do not send test Purchase or Schedule events from public click and confirmation routes.
+1. Production activation is complete at merged commit `14538b49f5a3f66407c95bfef0d711dcd43f7411`: the domain is Verified and both browser Pixel and server CAPI switches are configured. Keep the campaign unpublished until its separate Page, billing and creative decisions are resolved.
+2. Repeat the production privacy check after changes: no optional tracker request before opting in or after declining/GPC. The checked pre-consent session was clean; declining and GPC still need their own live verification. Continue reviewing Widgo behavior, audience and applicable consent treatment as operations change.
+3. The opted-in homepage browser request was observed for the Service Ghost Pixel. Confirm its receipt in Meta Events Manager when processing completes; that acceptance is not yet verified. Do not use a fabricated lead or payment to satisfy the check.
+4. When a genuine assessment or contact is submitted, compare the persisted lead UUID to browser and CAPI `event_id` values, then verify Meta receipt and deduplication. No genuine Lead or Contact delivery has yet been observed.
+5. CAPI is best-effort after confirmed inserts and has no automatic replay queue. A failed delivery does not change the database lead count; do not backfill without reviewing consent evidence for each source row.
+6. Do not send test Purchase or Schedule events from public click and confirmation routes. Neither event is enabled, and no ROAS is measurable yet.
