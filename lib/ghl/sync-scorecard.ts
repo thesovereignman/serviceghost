@@ -111,8 +111,8 @@ export async function syncScorecardToGhl(
     }
 
     return { synced: true, contactId: contact.id }
-  } catch (err) {
-    console.error('[ghl-scorecard-sync] failed', { email, stage: s.stage }, err)
-    return { synced: false, reason: err instanceof Error ? err.message : 'unknown_error' }
+  } catch {
+    console.error('[ghl-scorecard-sync] failed', { stage: s.stage })
+    return { synced: false, reason: 'sync_failed' }
   }
 }

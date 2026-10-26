@@ -20,10 +20,10 @@ async function sendEmail(params: {
   if (isSESConfigured()) {
     const result = await sendEmailViaSES(params)
     if (result.success) {
-      console.log(`[email] sent via SES to ${params.to.join(', ')} (messageId: ${result.messageId})`)
+      console.log('[email] sent via SES')
       return true
     }
-    console.error(`[email] SES failed: ${result.error}`)
+    console.error('[email] SES failed')
     // Don't fall back to Resend on sandbox rejections — those are expected
     if (result.error?.includes('Sandbox')) {
       return false
@@ -54,14 +54,14 @@ async function sendEmail(params: {
     })
     
     if (!res.ok) {
-      console.error(`[email] Resend responded ${res.status}: ${await res.text()}`)
+      console.error(`[email] Resend responded ${res.status}`)
       return false
     }
     
-    console.log(`[email] sent via Resend to ${params.to.join(', ')}`)
+    console.log('[email] sent via Resend')
     return true
-  } catch (err) {
-    console.error('[email] Resend send failed', err)
+  } catch {
+    console.error('[email] Resend send failed')
     return false
   }
 }
@@ -99,9 +99,7 @@ export async function sendScorecardConfirmation(params: {
   leadId?: string
 }): Promise<void> {
   if (!isSESConfigured() && !env.RESEND_API_KEY) {
-    console.log(
-      `[leads] no email provider configured — skipping customer confirmation for ${params.email}`
-    )
+    console.log('[leads] no email provider configured — skipping customer confirmation')
     return
   }
 
@@ -119,10 +117,7 @@ export async function sendScorecardConfirmation(params: {
   })
 
   if (!success) {
-    console.error(
-      `[leads] failed to send scorecard confirmation to ${params.email} — ` +
-      `customer will not receive confirmation email (lead is still saved)`
-    )
+    console.error('[leads] failed to send scorecard confirmation; lead is still saved')
   }
 }
 
@@ -158,18 +153,14 @@ export async function sendScorecardReadyEmail(params: {
   })
 
   if (!success) {
-    console.error(
-      `[leads] failed to send scorecard ready email to ${params.email} (prospect ${params.prospectId})`
-    )
+    console.error('[leads] failed to send scorecard ready email', { prospectId: params.prospectId })
     return {
       success: false,
       error: 'Email send failed — check server logs for details',
     }
   }
 
-  console.log(
-    `[leads] sent scorecard ready email to ${params.email} (prospect ${params.prospectId})`
-  )
+  console.log('[leads] sent scorecard ready email', { prospectId: params.prospectId })
 
   return { success: true }
 }
@@ -190,7 +181,7 @@ export async function sendScorecardTeaserEmail(params: {
   leadId?: string
 }): Promise<{ success: boolean }> {
   if (!isSESConfigured() && !env.RESEND_API_KEY) {
-    console.log(`[leads] no email provider configured — skipping teaser for ${params.email}`)
+    console.log('[leads] no email provider configured — skipping teaser')
     return { success: false }
   }
 
@@ -215,7 +206,7 @@ export async function sendScorecardTeaserEmail(params: {
   })
 
   if (!success) {
-    console.error(`[leads] failed to send scorecard teaser to ${params.email}`)
+    console.error('[leads] failed to send scorecard teaser')
     return { success: false }
   }
   return { success: true }

@@ -24,8 +24,9 @@ const REPORT = { leadId: LEAD_ID, payload: { businessName: 'A business', result:
 
 function event(type = 'checkout.session.completed', paymentStatus: string | undefined = 'paid') {
   return { id: 'evt_test', type, data: { object: {
-    id: 'cs_test', mode: 'payment', payment_status: paymentStatus,
-    metadata: { scorecard_id: ID },
+    id: 'cs_test', mode: 'payment', payment_status: paymentStatus, livemode: true,
+    amount_total: 9700, currency: 'usd',
+    metadata: { scorecard_id: ID, optional_tracking_consent: 'granted', optional_tracking_consent_at: '2026-10-25T12:00:00.000Z' },
   } } }
 }
 
@@ -87,7 +88,9 @@ describe('Stripe report unlock', () => {
       expect(mocks.email).toHaveBeenCalledOnce()
       expect(mocks.email.mock.calls[0][0].to).toEqual(['buyer@local.test'])
       expect(mocks.template).toHaveBeenCalledWith(expect.objectContaining({ businessName: 'A business', score: 42 }))
-      expect(mocks.analytics).toHaveBeenCalledWith('unlock_paid', 'buyer@local.test', expect.objectContaining({ scorecard_id: ID }))
+      expect(mocks.analytics).toHaveBeenCalledWith(`lead_${LEAD_ID}`, 'unlock_paid', expect.objectContaining({
+        scorecard_id: ID, amount_cents: 9700, currency: 'USD', $insert_id: `scorecard-unlock-${ID}`,
+      }))
       expect(mocks.sync).toHaveBeenCalledWith(expect.objectContaining({ stage: 'paid' }))
     },
   )
@@ -100,6 +103,15 @@ describe('Stripe report unlock', () => {
     expect((await POST(request())).status).toBe(200)
     expect(mocks.update).toHaveBeenCalledOnce()
     expect(mocks.email).toHaveBeenCalledOnce()
+  })
+
+  it('fulfills a legacy paid session without sending optional analytics when consent evidence is absent', async () => {
+    const incoming = event()
+    delete (incoming.data.object.metadata as Record<string, string>).optional_tracking_consent
+    mocks.constructEvent.mockReturnValue(incoming)
+    expect((await POST(request())).status).toBe(200)
+    expect(mocks.email).toHaveBeenCalledOnce()
+    expect(mocks.analytics).not.toHaveBeenCalled()
   })
 
   it.each(['checkout.session.async_payment_failed', 'payment_intent.succeeded', 'checkout.session.expired'])(

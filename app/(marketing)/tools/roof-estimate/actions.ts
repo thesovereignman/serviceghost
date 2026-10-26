@@ -5,6 +5,7 @@ import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import { requestHasOptionalTrackingConsent } from '@/lib/analytics/consent-server'
 import {
   estimateRoofReplacement,
   type Complexity,
@@ -93,6 +94,7 @@ export async function submitRoofEstimateLead(
     .filter(Boolean)
     .join('\n')
 
+  let insertedLeadId: string | undefined
   try {
     const [lead] = await db
       .insert(leads)
@@ -112,9 +114,12 @@ export async function submitRoofEstimateLead(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
-  } catch (err) {
-    console.error('[roof-estimate] insert failed', err)
+    if (lead) {
+      insertedLeadId = lead.id
+      await notifyNewLead(lead)
+    }
+  } catch {
+    console.error('[roof-estimate] insert failed')
     return {
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',
@@ -122,17 +127,19 @@ export async function submitRoofEstimateLead(
   }
 
   try {
-    await captureServerEvent(data.email.toLowerCase(), 'roof_estimate_submitted', {
-      intent: data.intent,
-      sizeBand: data.sizeBand,
-      material: data.material,
-      complexity: data.complexity,
-      low: estimate.low,
-      high: estimate.high,
-      confidence: estimate.confidence,
-    })
-  } catch (err) {
-    console.error('[roof-estimate] posthog failed', err)
+    if (insertedLeadId && await requestHasOptionalTrackingConsent()) {
+      await captureServerEvent(insertedLeadId, 'roof_estimate_submitted', {
+        intent: data.intent,
+        sizeBand: data.sizeBand,
+        material: data.material,
+        complexity: data.complexity,
+        low: estimate.low,
+        high: estimate.high,
+        confidence: estimate.confidence,
+      })
+    }
+  } catch {
+    console.error('[roof-estimate] posthog failed')
   }
 
   return {

@@ -223,7 +223,7 @@ export async function runScorecardJob(
       },
     })
     const html = renderV3Html(payload)
-    const teaser = buildTeaser(payload, env.NEXT_PUBLIC_APP_URL ?? 'https://serviceghost.ai')
+    const teaser = buildTeaser(payload)
 
     await db
       .update(scorecardV3Reports)
@@ -334,8 +334,6 @@ async function deliverTeaser(
   if (preview) {
     console.log('[scorecard-autoflow] preview mode - would send teaser email', {
       leadId: lead.id,
-      email: lead.email,
-      teaserUrl: `${appUrl.replace(/\/$/, '')}${teaserPath}`,
     })
     await db
       .update(scorecardV3Reports)

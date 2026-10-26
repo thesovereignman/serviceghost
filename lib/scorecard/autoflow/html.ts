@@ -43,7 +43,6 @@ export function renderV3Html(report: V3ReportPayload, options?: { locked?: boole
 <style>${V3_STYLES}
 :root{--brand:${brand};--brand-text:${brand};}
 </style>
-${analyticsScript()}
 </head>
 <body class="va">
 <header class="topbar" id="topbar">
@@ -99,15 +98,6 @@ ${appendix(report, m)}
 }
 
 
-function analyticsScript(): string {
-  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY || ''
-  const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
-  return posthogKey ? `<script>
-!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-posthog.init('${posthogKey}',{api_host:'${posthogHost}',person_profiles:'identified_only',capture_pageview:false,disable_session_recording:true,enable_heatmaps:false})
-</script>` : ''
-}
-
 // Only these fields may enter the unpaid HTML. Zod strips every other key,
 // and slicing before validation prevents later findings from entering the DTO.
 const previewSchema = z.object({
@@ -150,7 +140,6 @@ export function renderLockedV3Html(payload: unknown, scorecardId: string): strin
 :root{--brand:${brand};--brand-text:${brand};}
 .preview-checkout{text-align:center;padding:32px 24px}.preview-checkout p{margin:16px 0}.preview-checkout .btn{white-space:normal;line-height:1.4}
 </style>
-${analyticsScript()}
 </head>
 <body class="va">
 <header class="topbar" id="topbar">
@@ -597,7 +586,7 @@ function engineLabel(engine: AiCard['engine']): string {
   return 'Perplexity'
 }
 
-function normalizeHex(color: string): string {
+export function normalizeHex(color: string): string {
   const c = color.trim()
   if (/^#[0-9a-f]{3,8}$/i.test(c)) return c
   if (/^[0-9a-f]{3,8}$/i.test(c)) return `#${c}`

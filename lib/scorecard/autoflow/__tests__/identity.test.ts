@@ -48,7 +48,7 @@ describe('Part B fixture score deltas', () => {
     expect(after.reviews).toBe(0)
     expect(renderV3Html(fixture)).toContain('>10<')
     expect(renderTeaserHtml(fixture)).toContain('>10<')
-    expect(JSON.stringify(buildTeaser(fixture, 'https://serviceghost.ai'))).toContain('"score":10')
+    expect(JSON.stringify(buildTeaser(fixture))).toContain('"score":10')
   })
 })
 

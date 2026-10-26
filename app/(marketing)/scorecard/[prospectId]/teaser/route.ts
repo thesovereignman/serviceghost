@@ -3,6 +3,7 @@ import { AUTOFLOW_FIXTURE_ID } from '@/lib/scorecard/autoflow/constants'
 import { isScorecardAutoflowFixture } from '@/lib/scorecard/autoflow/enabled'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderTeaserHtml } from '@/lib/scorecard/autoflow/teaser'
+import { REPORT_CONTENT_SECURITY_POLICY } from '@/lib/scorecard/autoflow/report-security'
 import type { V3ReportPayload } from '@/lib/scorecard/autoflow/types'
 
 export const runtime = 'nodejs'
@@ -10,6 +11,8 @@ export const runtime = 'nodejs'
 const NOINDEX = {
   'Content-Type': 'text/html; charset=utf-8',
   'X-Robots-Tag': 'noindex, nofollow',
+  'Cache-Control': 'private, no-store',
+  'Content-Security-Policy': REPORT_CONTENT_SECURITY_POLICY,
 } as const
 
 export async function GET(
@@ -39,10 +42,9 @@ export async function GET(
         headers: NOINDEX,
       })
     }
-  } catch (err) {
+  } catch {
     console.error('[scorecard-teaser] lookup failed', {
       prospectId,
-      error: err instanceof Error ? err.message : 'unknown',
     })
   }
 

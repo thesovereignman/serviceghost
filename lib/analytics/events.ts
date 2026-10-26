@@ -9,7 +9,6 @@ export const EVENT = {
   assessment_url_entered: 'assessment_url_entered',
   assessment_submitted: 'assessment_submitted',
   cta_clicked: 'cta_clicked',
-  launch_call_booked: 'launch_call_booked',
 } as const
 
 export type AnalyticsEventName = (typeof EVENT)[keyof typeof EVENT]
@@ -25,7 +24,6 @@ export type CtaClickedProps = {
 
 export type AssessmentSubmittedProps = {
   lead_id?: string
-  domain: string
   surface: AssessmentSurface
   is_repeat_email?: boolean
   $session_id?: string
@@ -47,9 +45,20 @@ export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase()
 }
 
+function assessmentPageUrl(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined
+  try {
+    const url = new URL(raw)
+    if (url.protocol !== 'https:' || !['serviceghost.ai', 'www.serviceghost.ai'].includes(url.hostname)) return undefined
+    if (url.pathname !== '/assessment' && url.pathname !== '/assessment/start') return undefined
+    return `https://serviceghost.ai${url.pathname}`
+  } catch {
+    return undefined
+  }
+}
+
 export function buildAssessmentSubmittedProperties(input: {
   leadId?: string
-  domain: string
   surface: AssessmentSurface
   isRepeatEmail?: boolean
   sessionId?: string | null
@@ -57,14 +66,16 @@ export function buildAssessmentSubmittedProperties(input: {
   firstTouch?: FirstTouchAttribution | null
 }): AssessmentSubmittedProps {
   const props: AssessmentSubmittedProps = {
-    domain: input.domain,
     surface: input.surface,
     ...firstTouchUtmProps(input.firstTouch),
   }
   if (input.leadId) props.lead_id = input.leadId
   if (typeof input.isRepeatEmail === 'boolean') props.is_repeat_email = input.isRepeatEmail
-  if (input.sessionId) props.$session_id = input.sessionId
-  if (input.currentUrl) props.$current_url = input.currentUrl
+  if (input.sessionId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(input.sessionId)) {
+    props.$session_id = input.sessionId
+  }
+  const currentUrl = assessmentPageUrl(input.currentUrl)
+  if (currentUrl) props.$current_url = currentUrl
   return props
 }
 

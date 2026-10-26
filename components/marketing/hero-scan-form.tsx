@@ -1,7 +1,6 @@
 'use client'
 
 import { useRef, useState, type FormEvent } from 'react'
-import { useRouter } from 'next/navigation'
 import { captureEvent } from '@/lib/analytics/posthog'
 import { EVENT } from '@/lib/analytics/events'
 
@@ -10,7 +9,6 @@ import { EVENT } from '@/lib/analytics/events'
  * and fires PostHog `assessment_url_entered`.
  */
 export function HeroScanForm() {
-  const router = useRouter()
   const [clientErr, setClientErr] = useState('')
   const [pending, setPending] = useState(false)
   const started = useRef(false)
@@ -37,9 +35,11 @@ export function HeroScanForm() {
       return
     }
     setPending(true)
-    captureEvent(EVENT.assessment_url_entered, { domain: raw, surface: 'hero' })
+    captureEvent(EVENT.assessment_url_entered, { surface: 'hero' })
     const params = new URLSearchParams({ website: raw, surface: 'hero' })
-    router.push(`/assessment/start?${params.toString()}`)
+    // Full navigation unloads already loaded trackers before the prefill URL.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/assessment/start?${params.toString()}`)
   }
 
   return (

@@ -1,10 +1,12 @@
 'use server'
 
+import { after } from 'next/server'
 import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
+import { readMetaRequestContext, sendConfirmedMetaEvent } from '@/lib/analytics/meta-server'
 
 const contactSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(80).trim(),
@@ -17,7 +19,7 @@ const contactSchema = z.object({
 })
 
 export type ContactLeadState =
-  | { status: 'success' }
+  | { status: 'success'; leadId?: string }
   | { status: 'error'; error: string; fieldErrors?: Record<string, string[]> }
   | null
 
@@ -50,6 +52,7 @@ export async function submitContactLead(
 
   const { firstName, lastName, email, company, phone, businessType, message } = parsed.data
 
+  let insertedLeadId: string | undefined
   try {
     const [lead] = await db
       .insert(leads)
@@ -65,17 +68,45 @@ export async function submitContactLead(
       .returning()
 
     if (lead) {
-      await notifyNewLead(lead)
-      // Sync to GHL sales CRM (no-op if sync disabled; never throws)
-      await syncMarketingLeadToGhl(lead)
+      insertedLeadId = lead.id
+      let metaContext = null
+      try {
+        metaContext = await readMetaRequestContext()
+      } catch {
+        console.warn('[contact-lead] optional Meta context unavailable')
+      }
+      after(async () => {
+        try {
+          if (!metaContext) return
+          await sendConfirmedMetaEvent({
+            eventName: 'Contact',
+            sourceId: lead.id,
+            email: lead.email,
+            occurredAt: lead.createdAt,
+            context: metaContext,
+          })
+        } catch {
+          console.warn('[contact-lead] optional Meta delivery failed')
+        }
+      })
+      try {
+        await notifyNewLead(lead)
+      } catch {
+        console.warn('[contact-lead] notification failed after insert')
+      }
+      try {
+        await syncMarketingLeadToGhl(lead)
+      } catch {
+        console.warn('[contact-lead] GHL sync failed after insert')
+      }
     }
-  } catch (err) {
-    console.error('[contact-lead] insert failed', err)
+  } catch {
+    console.error('[contact-lead] insert failed')
     return {
       status: 'error',
       error: 'Something went wrong on our end — please try again in a minute.',
     }
   }
 
-  return { status: 'success' }
+  return { status: 'success', leadId: insertedLeadId }
 }

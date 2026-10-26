@@ -58,8 +58,8 @@ export async function syncMarketingLeadToGhl(
     await addTags(contact.id, tags)
 
     return { synced: true, contactId: contact.id }
-  } catch (err) {
-    console.error('[ghl-lead-sync] failed', { leadId: lead.id, source: lead.source }, err)
-    return { synced: false, reason: err instanceof Error ? err.message : 'unknown_error' }
+  } catch {
+    console.error('[ghl-lead-sync] failed', { leadId: lead.id, source: lead.source })
+    return { synced: false, reason: 'sync_failed' }
   }
 }

@@ -5,6 +5,7 @@ import { AUTOFLOW_FIXTURE_ID, POWER_ACCESS_CONTROL_ID, PROCEED_ACCESS_ID } from 
 import { isScorecardAutoflowFixture } from '@/lib/scorecard/autoflow/enabled'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderLockedV3Html, renderV3Html } from '@/lib/scorecard/autoflow/html'
+import { REPORT_CONTENT_SECURITY_POLICY, stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
 
 const HTML_PATH = join(process.cwd(), 'content/scorecard-v3/proceed-access.html')
 const POWER_ACCESS_HTML_PATH = join(process.cwd(), 'content/scorecard-v3/power-access-control.html')
@@ -36,15 +37,17 @@ const NOINDEX = {
   'Content-Type': 'text/html; charset=utf-8',
   'X-Robots-Tag': 'noindex, nofollow',
   'Cache-Control': 'private, no-store',
+  'Content-Security-Policy': REPORT_CONTENT_SECURITY_POLICY,
 } as const
 
 export async function GET(
-  request: Request,
+  _request: Request,
   context: { params: Promise<{ prospectId: string }> },
 ) {
   const { prospectId } = await context.params
-  const url = new URL(request.url)
-  const unlockedParam = url.searchParams.get('unlocked')
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(prospectId)) {
+    return new Response(null, { status: 404, headers: NOINDEX })
+  }
 
   if (prospectId === PROCEED_ACCESS_ID) {
     const body = await readFile(HTML_PATH)
@@ -85,20 +88,19 @@ export async function GET(
       // Stored HTML is the complete report and must never reach unpaid readers.
       const body = isUnlocked ? row.html : renderLockedV3Html(row.payload, prospectId)
       if (!body) return new Response(null, { status: 404, headers: NOINDEX })
-      const html = injectPaywall(body, prospectId, isUnlocked, isUnlocked && unlockedParam === 'true')
+      const html = injectPaywall(stripLegacyReportAnalytics(body), prospectId, isUnlocked)
       return new Response(html, { status: 200, headers: NOINDEX })
     }
-  } catch (err) {
+  } catch {
     console.error('[scorecard-v3] lookup failed', {
       prospectId,
-      error: err instanceof Error ? err.message : 'unknown',
     })
   }
 
   return new Response(null, { status: 404, headers: NOINDEX })
 }
 
-function injectPaywall(html: string, scorecardId: string, unlocked: boolean, justUnlocked: boolean): string {
+function injectPaywall(html: string, scorecardId: string, unlocked: boolean): string {
   // Add locked class to body if not unlocked
   const bodyClass = unlocked ? '' : ' scorecard-locked'
   html = html.replace('<body class="va">', `<body class="va${bodyClass}">`)
@@ -110,7 +112,7 @@ function injectPaywall(html: string, scorecardId: string, unlocked: boolean, jus
     // Inject slim thank-you banner after header
     const thankYouBanner = `
 <div class="unlock-banner" style="background:#D84315;color:white;padding:16px 24px;text-align:center;font-size:15px;line-height:1.5;">
-  <strong>✓ Report unlocked!</strong> Your $97 will be credited toward Ghost System within 30 days. <a href="https://serviceghost.ai/book" onclick="if(typeof window.posthog!=='undefined'){window.posthog.capture('unlocked_book_clicked',{scorecard_id:'${scorecardId}',location:'banner'})}" style="color:white;text-decoration:underline;font-weight:600;">Book a call with Jason</a> to get started.
+  <strong>✓ Report unlocked!</strong> Your $97 will be credited toward Ghost System within 30 days. <a href="https://serviceghost.ai/book" style="color:white;text-decoration:underline;font-weight:600;">Book a call with Jason</a> to get started.
 </div>`
     html = html.replace('</header>', `</header>${thankYouBanner}`)
     
@@ -125,7 +127,7 @@ function injectPaywall(html: string, scorecardId: string, unlocked: boolean, jus
       <h2 style="margin:0 0 12px 0;font-size:28px;font-weight:600;color:#16181D;">Ready to fix these? Book a call with Jason to get started.</h2>
       <p style="margin:0;font-size:17px;color:#3F4450;line-height:1.6;">15 minutes to walk through your scorecard and map out the fix plan. No pitch deck, no obligation. Your $97 will be credited toward the Ghost System ($4,997) within 30 days of purchase.</p>
     </div>
-    <a href="https://serviceghost.ai/book" onclick="if(typeof window.posthog!=='undefined'){window.posthog.capture('unlocked_book_clicked',{scorecard_id:'${scorecardId}',location:'bottom_cta'})}" class="btn" style="background:#D84315;color:white;border:none;padding:16px 48px;font-size:18px;font-weight:600;border-radius:8px;text-decoration:none;display:inline-block;transition:background 0.2s;">Fix My Leaks</a>
+    <a href="https://serviceghost.ai/book" class="btn" style="background:#D84315;color:white;border:none;padding:16px 48px;font-size:18px;font-weight:600;border-radius:8px;text-decoration:none;display:inline-block;transition:background 0.2s;">Fix My Leaks</a>
   </div>
 </section>`
     html = html.replace('<footer class="foot">', `${bookingBlock}<footer class="foot">`)
@@ -145,11 +147,6 @@ function injectPaywall(html: string, scorecardId: string, unlocked: boolean, jus
     scorecardId: '${scorecardId}', 
     unlocked: ${unlocked}
   }));
-  ${justUnlocked ? `
-  if (typeof window !== 'undefined' && window.posthog) {
-    window.posthog.capture('unlock_success_viewed', { scorecard_id: '${scorecardId}' });
-  }
-  ` : ''}
 })();
 </script>`
   
@@ -164,15 +161,9 @@ const paywallComponent = `function(props) {
   const [showCard, setShowCard] = useState(false);
   const [hasScrolledPast, setHasScrolledPast] = useState(false);
   const sentinelRef = useRef(null);
-  const cardShownRef = useRef(false);
-  const teaserViewedRef = useRef(false);
 
   useEffect(() => {
     if (props.unlocked) return;
-    if (!teaserViewedRef.current && typeof window.posthog !== 'undefined') {
-      window.posthog.capture('teaser_viewed', { scorecard_id: props.scorecardId });
-      teaserViewedRef.current = true;
-    }
     const sentinel = document.getElementById('leak3-sentinel');
     if (sentinel) {
       sentinelRef.current = sentinel;
@@ -182,16 +173,9 @@ const paywallComponent = `function(props) {
         if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
           if (!hasScrolledPast) {
             setHasScrolledPast(true);
-            if (typeof window.posthog !== 'undefined') {
-              window.posthog.capture('leaks_scrolled_past', { scorecard_id: props.scorecardId });
-            }
           }
           if (!showCard) {
             setShowCard(true);
-            if (!cardShownRef.current && typeof window.posthog !== 'undefined') {
-              window.posthog.capture('paywall_card_shown', { scorecard_id: props.scorecardId });
-              cardShownRef.current = true;
-            }
           }
         }
       });
@@ -217,16 +201,7 @@ const paywallComponent = `function(props) {
   if (props.unlocked) return null;
 
   const handleUnlockClick = () => {
-    if (typeof window.posthog !== 'undefined') {
-      window.posthog.capture('unlock_clicked', { scorecard_id: props.scorecardId });
-    }
     window.location.href = '/api/scorecard/unlock?id=' + props.scorecardId;
-  };
-
-  const handleCallClick = () => {
-    if (typeof window.posthog !== 'undefined') {
-      window.posthog.capture('call_clicked', { scorecard_id: props.scorecardId });
-    }
   };
 
   return React.createElement('div', null, [
@@ -273,7 +248,6 @@ const paywallComponent = `function(props) {
           React.createElement('a', {
             href: 'https://serviceghost.ai/book',
             className: 'btn-secondary',
-            onClick: handleCallClick,
             target: '_blank',
             rel: 'noopener noreferrer',
             key: 'c'
@@ -303,7 +277,6 @@ const paywallComponent = `function(props) {
         React.createElement('a', {
           href: 'https://serviceghost.ai/book',
           className: 'mobile-btn-secondary',
-          onClick: handleCallClick,
           target: '_blank',
           rel: 'noopener noreferrer',
           key: 's'

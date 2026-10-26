@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
+import { OPTIONAL_TRACKING_COOKIE } from '@/lib/analytics/consent'
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
@@ -24,6 +25,8 @@ export async function GET(request: NextRequest) {
     })
     
     const origin = request.nextUrl.origin
+    const consented = request.headers.get('sec-gpc') !== '1'
+      && request.cookies.get(OPTIONAL_TRACKING_COOKIE)?.value === 'granted'
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [
@@ -36,6 +39,10 @@ export async function GET(request: NextRequest) {
       cancel_url: `${origin}/scorecard/${scorecardId}/v3`,
       metadata: {
         scorecard_id: scorecardId,
+        ...(consented ? {
+          optional_tracking_consent: 'granted',
+          optional_tracking_consent_at: new Date().toISOString(),
+        } : {}),
       },
     })
 
@@ -44,8 +51,8 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.redirect(session.url)
-  } catch (error) {
-    console.error('[stripe-checkout] Failed to create session', error)
+  } catch {
+    console.error('[stripe-checkout] Failed to create session')
     return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 })
   }
 }

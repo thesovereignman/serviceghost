@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { TrackingConsentSettings } from '@/components/analytics/TrackingConsent'
 
 export const metadata = pageMetadata({
   title: 'Privacy',
@@ -22,7 +23,7 @@ export default function PrivacyPage() {
             marginBottom: 14,
           }}
         >
-          Last updated 18 October 2026
+          Last updated 25 October 2026
         </div>
         <h1
           style={{
@@ -35,34 +36,34 @@ export default function PrivacyPage() {
           Privacy
         </h1>
         <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--sg-muted)', maxWidth: '60ch', margin: '0 0 36px' }}>
-          We use the details you provide to deliver the scorecard or service you request, or to administer your giveaway entry. We do not sell your information. Giveaway marketing permissions are optional and separate from contest administration.
+          We use the details you provide to deliver the scorecard or service you request, or to administer a giveaway entry. Optional site analytics and advertising measurement require your affirmative choice. Giveaway marketing permissions are separate from contest administration and from this tracking choice.
         </p>
 
         {(
           [
             [
               'Golden Ticket giveaway',
-              'We collect your name, email, optional phone number, business details, entry answers, source tags, rules acceptance and separate messaging permissions. We use our database to maintain entry, consent and drawing records, and GoHighLevel to deliver entry and result notices. Optional promotional emails and texts require separate permission and do not affect entry or odds. Reply STOP to opt out of texts; use your private receipt to withdraw optional marketing permission. Giveaway pages are excluded from site analytics. Records are retained as needed to administer the promotion, answer disputes and meet applicable recordkeeping obligations. Requests about these records can be sent to privacy@serviceghost.ai.',
+              'We collect your name, email, optional phone number, business details, entry answers, source tags, rules acceptance and separate messaging permissions. We use our database to maintain entry, consent and drawing records, and GoHighLevel to deliver entry and result notices. Optional promotional emails and texts require separate permission and do not affect entry or odds. Reply STOP to opt out of texts; use your private receipt to withdraw optional marketing permission. Giveaway pages are excluded from optional site analytics. Records are retained as needed to administer the promotion, answer disputes and meet applicable recordkeeping obligations. Requests about these records can be sent to privacy@serviceghost.ai.',
             ],
             [
               '01 · What we collect',
-              'When you request a scorecard: the website address you enter, your name, and your email address. When you become a client: billing details held by our payment processor, and access to the marketing accounts you choose to connect. We do not use tracking pixels from advertising networks on this site. Analytics are first-party and record page views without cross-site ad identifiers.',
+              'For a scorecard or inquiry, we collect the form details you submit. Stripe holds payment details for a paid report or service. If you allow optional tracking, we store a preference cookie for 180 days and a first-touch source cookie for up to 90 days; the latter can include UTM tags, gclid, fbclid, landing path and referrer. Analytics providers may set their own cookies. Declining optional tracking stops these scripts from loading on later visits. Your browser’s Global Privacy Control signal also keeps optional tracking off.',
             ],
             [
               '02 · Why we hold it',
-              'To produce and send the scorecard you asked for, to deliver work you have paid for, and to keep records our accountant needs. Nothing else. We will not email you about anything you didn’t ask for.',
+              'We use form and payment records to respond to requests, deliver reports and client work, and keep business records. With your separate permission, we may send marketing messages. If you allow optional tracking, we use visit and confirmed lead events to understand advertising and site performance. A button click or confirmation page view is not treated as a booked call or payment.',
             ],
             [
               '03 · Who else sees it',
-              'Providers needed to deliver the requested service: GoHighLevel for giveaway contacts and messages, our database provider for contest records, email delivery, Stripe for payments, Vercel for hosting, and AI providers for requested reports. We do not sell personal information.',
+              'Service providers include GoHighLevel for contacts and messages, our database and email providers, Stripe for payments, Vercel for hosting, and AI providers for requested reports. The Widgo chat widget loads on ordinary marketing pages so visitors can start a conversation; its provider can receive technical connection data and information you choose to enter in chat. Widgo and optional trackers are excluded from prefill, report and booking-confirmation URLs. With optional tracking allowed, PostHog, ELU and Whop may process site activity. If Meta browser measurement is activated, Meta may receive consented page views and Lead or Contact events only after a form record is saved; those browser events use an opaque event ID without raw form answers or contact details. If server Meta measurement is separately enabled, Meta may also receive a matching event with a hashed email, browser identifiers and technical connection data. Advertising data sharing may have different legal treatment from a sale of contact records.',
             ],
             [
               '04 · How long',
-              'Scorecard requests: 12 months, then deleted. Client records: 7 years, because tax law requires it. Ask us to delete a scorecard request earlier and we will, same day.',
+              'We keep records for the period needed to provide the requested service and meet applicable business or legal obligations. The optional tracking preference lasts up to 180 days and the first-touch source cookie up to 90 days unless you change your choice or clear your browser data. Ask us about a particular record or deletion at privacy@serviceghost.ai.',
             ],
             [
               '05 · Your rights',
-              'You can ask what we hold, correct it, or have it erased. Write to privacy@serviceghost.ai. We answer within 5 working days.',
+              'You can ask what information we hold, request a correction or deletion, and change your optional tracking choice below. Write to privacy@serviceghost.ai. We will handle requests under applicable law and any recordkeeping obligations.',
             ],
           ] as const
         ).map(([label, body]) => (
@@ -91,9 +92,10 @@ export default function PrivacyPage() {
           </div>
         ))}
 
+        <TrackingConsentSettings />
+
         <p style={{ fontSize: 13, color: 'var(--sg-muted)', marginTop: 32 }}>
-          Structure and voice from the brand handoff. Have a U.S. lawyer review before treating this as final
-          counsel. Also see{' '}
+          Also see{' '}
           <Link href="/terms" style={{ color: 'var(--sg-ink)' }}>
             Terms
           </Link>

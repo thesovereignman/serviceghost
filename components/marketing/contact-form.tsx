@@ -1,12 +1,20 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { submitContactLead, type ContactLeadState } from '@/app/(marketing)/contact/actions'
+import { trackConfirmedMetaBrowserEvent } from '@/components/analytics/MetaPixel'
 
 const initial: ContactLeadState = null
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContactLead, initial)
+  const trackedLead = useRef<string | null>(null)
+
+  useEffect(() => {
+    if (state?.status !== 'success' || !state.leadId || trackedLead.current === state.leadId) return
+    trackedLead.current = state.leadId
+    trackConfirmedMetaBrowserEvent('Contact', state.leadId)
+  }, [state])
 
   if (state?.status === 'success') {
     return (

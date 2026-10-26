@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { eq } from 'drizzle-orm'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
+import { leadAliasId } from '@/lib/analytics/events'
 import { sendEmailViaSES } from '@/lib/email/ses'
 import { generateUnlockReceiptEmailV3 } from '@/lib/email/templates-v3'
 import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
@@ -31,8 +32,8 @@ export async function POST(request: NextRequest) {
       signature,
       process.env.STRIPE_WEBHOOK_SECRET
     )
-  } catch (err) {
-    console.error('[stripe-webhook] Signature verification failed', err)
+  } catch {
+    console.error('[stripe-webhook] Signature verification failed')
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
   }
 
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
     const scorecardId = session.metadata?.scorecard_id
 
     if (!scorecardId) {
-      console.error('[stripe-webhook] No scorecard_id in session metadata', { sessionId: session.id })
+      console.error('[stripe-webhook] No scorecard_id in session metadata')
       return NextResponse.json({ error: 'Missing scorecard_id' }, { status: 400 })
     }
 
@@ -59,7 +60,7 @@ export async function POST(request: NextRequest) {
         .set({ unlockedAt: new Date() })
         .where(eq(scorecardV3Reports.id, scorecardId))
 
-      console.log('[stripe-webhook] Unlocked scorecard', { scorecardId, sessionId: session.id })
+      console.log('[stripe-webhook] Unlocked scorecard', { scorecardId })
 
       // Preserve notification retries even when an earlier attempt unlocked the
       // report before failing. Deduplication needs a durable delivery record.
@@ -93,10 +94,9 @@ export async function POST(request: NextRequest) {
                 reason: paid.reason,
               })
             }
-          } catch (err) {
+          } catch {
             console.error('[ghl-scorecard-sync] paid failed (non-blocking)', {
               scorecardId,
-              error: err instanceof Error ? err.message : 'unknown',
             })
           }
 
@@ -110,16 +110,25 @@ export async function POST(request: NextRequest) {
             leadId: report.leadId,
           })
           
-          // Track PostHog event
-          await captureServerEvent('unlock_paid', lead.email, {
-            scorecard_id: scorecardId,
-            amount: 97,
-            session_id: session.id,
-          })
+          // Signed Stripe session metadata records a site opt-in at checkout.
+          // Legacy sessions without that evidence remain absent from optional analytics.
+          if (session.livemode && session.metadata?.optional_tracking_consent === 'granted'
+            && session.metadata?.optional_tracking_consent_at) {
+            try {
+              await captureServerEvent(leadAliasId(report.leadId), 'unlock_paid', {
+                scorecard_id: scorecardId,
+                amount_cents: session.amount_total ?? 0,
+                currency: session.currency?.toUpperCase() ?? 'UNKNOWN',
+                $insert_id: `scorecard-unlock-${scorecardId}`,
+              })
+            } catch {
+              console.warn('[stripe-webhook] optional PostHog capture failed')
+            }
+          }
         }
       }
-    } catch (error) {
-      console.error('[stripe-webhook] Failed to unlock scorecard', { scorecardId, error })
+    } catch {
+      console.error('[stripe-webhook] Failed to unlock scorecard', { scorecardId })
       return NextResponse.json({ error: 'Failed to unlock scorecard' }, { status: 500 })
     }
   }
@@ -175,7 +184,7 @@ async function sendUnlockEmail(params: {
     })
 
     if (result.success) {
-      console.log('[email] Unlock email sent via V3 template', { email, scorecardId, messageId: result.messageId })
+      console.log('[email] Unlock email sent via V3 template', { scorecardId })
       try {
         const delivered = await syncScorecardToGhl({
           email,
@@ -190,16 +199,15 @@ async function sendUnlockEmail(params: {
             reason: delivered.reason,
           })
         }
-      } catch (err) {
+      } catch {
         console.error('[ghl-scorecard-sync] delivered failed (non-blocking)', {
           scorecardId,
-          error: err instanceof Error ? err.message : 'unknown',
         })
       }
     } else {
-      console.error('[email] Failed to send unlock email', { email, scorecardId, error: result.error })
+      console.error('[email] Failed to send unlock email', { scorecardId })
     }
-  } catch (error) {
-    console.error('[email] Exception sending unlock email', { email, scorecardId, error })
+  } catch {
+    console.error('[email] Exception sending unlock email', { scorecardId })
   }
 }

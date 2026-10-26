@@ -8,17 +8,28 @@ import {
   posthog,
   POSTHOG_KEY,
 } from '@/lib/analytics/posthog'
-import { shouldCaptureAnalytics } from '@/lib/analytics/internal'
+import { isSafePublicTrackingUrl } from '@/lib/analytics/internal'
+import { useOptionalTrackingConsent } from '@/components/analytics/TrackingConsent'
 
 /**
  * Defer PostHog until idle / first interaction so analytics stay off the LCP path.
  */
 function useDeferredPostHogInit() {
   const pathname = usePathname()
+  const consent = useOptionalTrackingConsent()
   useEffect(() => {
+    if (consent !== 'granted') {
+      if (isPostHogReady()) posthog.opt_out_capturing()
+      return
+    }
     if (!POSTHOG_KEY) return
     if (typeof window === 'undefined') return
-    if (!shouldCaptureAnalytics(pathname || window.location.pathname, window.location.hostname)) {
+    if (!isSafePublicTrackingUrl(pathname || window.location.pathname, window.location.search, window.location.hostname)) {
+      if (isPostHogReady()) posthog.opt_out_capturing()
+      return
+    }
+    if (isPostHogReady()) {
+      posthog.opt_in_capturing()
       return
     }
 
@@ -52,7 +63,7 @@ function useDeferredPostHogInit() {
     }
 
     return cleanup
-  }, [pathname])
+  }, [pathname, consent])
 }
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
@@ -64,11 +75,13 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 export function PostHogPageView() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const consent = useOptionalTrackingConsent()
   const [readyTick, setReadyTick] = useState(0)
 
   useEffect(() => {
+    if (consent !== 'granted') return
     if (!POSTHOG_KEY) return
-    if (!shouldCaptureAnalytics(pathname, typeof window !== 'undefined' ? window.location.hostname : undefined)) {
+    if (!isSafePublicTrackingUrl(pathname || '/', window.location.search, window.location.hostname)) {
       return
     }
     const id = window.setInterval(() => {
@@ -78,17 +91,15 @@ export function PostHogPageView() {
       }
     }, 400)
     return () => window.clearInterval(id)
-  }, [pathname])
+  }, [pathname, consent])
 
   useEffect(() => {
+    if (consent !== 'granted') return
     if (!POSTHOG_KEY || !pathname || !isPostHogReady()) return
-    if (!shouldCaptureAnalytics(pathname, window.location.hostname)) return
-    const qs = searchParams?.toString()
-    const url = qs
-      ? `${window.location.origin}${pathname}?${qs}`
-      : `${window.location.origin}${pathname}`
+    if (!isSafePublicTrackingUrl(pathname, window.location.search, window.location.hostname)) return
+    const url = `${window.location.origin}${pathname}`
     posthog.capture('$pageview', { $current_url: url })
-  }, [pathname, searchParams, readyTick])
+  }, [pathname, searchParams, readyTick, consent])
 
   return null
 }

@@ -1,4 +1,6 @@
 /** First-touch UTM / click-id cookie (`sg_ft`, 90 days, first-party). */
+import { browserOptionalTrackingConsent } from '@/lib/analytics/consent'
+import { isSafeCampaignQueryValue } from '@/lib/analytics/internal'
 
 export const FIRST_TOUCH_COOKIE = 'sg_ft'
 export const FIRST_TOUCH_MAX_AGE_DAYS = 90
@@ -38,17 +40,39 @@ function clean(value: unknown): string | undefined {
   return trimmed.slice(0, MAX_VALUE_LEN)
 }
 
+function cleanCampaign(key: FirstTouchKey, value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const trimmed = value.trim()
+  return isSafeCampaignQueryValue(key, trimmed) ? trimmed : undefined
+}
+
+function cleanLandingPath(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const firstSegment = value.trim().split(/[?#]/)[0]?.split('/').filter(Boolean)[0]
+  return firstSegment ? `/${firstSegment.slice(0, MAX_VALUE_LEN - 1)}` : '/'
+}
+
+function cleanReferrerOrigin(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : undefined
+  } catch {
+    return undefined
+  }
+}
+
 export function compactFirstTouch(
   input: FirstTouchAttribution | null | undefined
 ): FirstTouchAttribution | null {
   if (!input) return null
   const out: FirstTouchAttribution = {}
   for (const key of FIRST_TOUCH_KEYS) {
-    const value = clean(input[key])
+    const value = cleanCampaign(key, input[key])
     if (value) out[key] = value
   }
-  const landing = clean(input.landing_path)
-  const referrer = clean(input.referrer)
+  const landing = input.landing_path ? cleanLandingPath(input.landing_path) : undefined
+  const referrer = cleanReferrerOrigin(input.referrer)
   const captured = clean(input.captured_at)
   if (landing) out.landing_path = landing
   if (referrer) out.referrer = referrer
@@ -89,7 +113,7 @@ export function extractFirstTouchFromSearch(
   const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
   const incoming: FirstTouchAttribution = {}
   for (const key of FIRST_TOUCH_KEYS) {
-    const value = clean(params.get(key))
+    const value = cleanCampaign(key, params.get(key))
     if (value) incoming[key] = value
   }
   if (extras?.landing_path) incoming.landing_path = extras.landing_path
@@ -136,10 +160,11 @@ export function writeFirstTouchCookie(ft: FirstTouchAttribution, maxAgeDays = FI
 /** Capture first-touch from the current URL. No-ops if a cookie already exists. */
 export function captureFirstTouchInBrowser(now = new Date().toISOString()): FirstTouchAttribution | null {
   if (typeof window === 'undefined') return null
+  if (browserOptionalTrackingConsent() !== 'granted') return null
   const existing = readFirstTouchCookie()
   if (existing) return existing
   const incoming = extractFirstTouchFromSearch(window.location.search, {
-    landing_path: `${window.location.pathname}${window.location.search}`,
+    landing_path: window.location.pathname,
     referrer: document.referrer || undefined,
     now,
   })
