@@ -1,6 +1,6 @@
 # Service Ghost Meta measurement contract
 
-**Status:** Proposed for review, October 25, 2026 (Pacific). This document defines event truth and reporting rules. It does not authorize a campaign, production tracking, a payment, or a production release.
+**Status:** Working measurement contract, October 25, 2026 (Pacific). The production tracking activation below was separately approved; the reporting rules and 90-day follow-up window remain subject to review. This document does not authorize a campaign, payment, or further production release.
 
 ## Current evidence snapshot (October 25, 2026 Pacific)
 
@@ -12,6 +12,12 @@
 - Live PostHog project 105971 has analytics events, but the public booking-confirmation page can emit a booked-call event from a visit. Do not treat that event name as source appointment proof. Browser code also loads Whop and ELU; the current privacy notice and consent UI need correction.
 
 These are time-stamped observations, not permanent account configuration.
+
+## Live activation update (October 25, 2026 Pacific)
+
+- Production now runs merged SHA `14538b49f5a3f66407c95bfef0d711dcd43f7411`. The Service Ghost Meta domain is Verified. The browser Pixel and server CAPI are configured and enabled for visitors who affirmatively allow optional tracking; the default remains off and Global Privacy Control overrides an allow cookie.
+- In the checked production session, no Meta, Whop, ELU or PostHog resource loaded before consent. After opt-in, the homepage sent a `PageView` request to `www.facebook.com/tr` for Pixel `2243091132619968` with `dl=https://serviceghost.ai/`. Meta Events Manager receipt remains pending; a network request alone does not prove acceptance. No genuine Lead or Contact delivery has been observed, and no ad-attributed or first-party ROAS can be calculated. CAPI is a best-effort attempt after a persisted insert, with no automatic replay or backfill.
+- The dated snapshot above records what was observed before activation. It does not describe the current domain or collection state.
 
 ## Conversion dictionary
 
@@ -54,12 +60,12 @@ The script rejects duplicate IDs, excess reversals, currency mismatches, and mis
 
 Review [Meta Business Tools Terms](https://www.facebook.com/legal/technology_terms) and applicable [California](https://cppa.ca.gov/faq) and [Colorado](https://coag.gov/opt-out/) requirements against Service Ghost's actual audience and business facts; no legal applicability conclusion is made here.
 
-- Confirm the existing Service Ghost business, dataset, ad account, Page, and Meta domain ownership and authorizations. Do not substitute FastLaunch assets.
-- Make the privacy notice accurately describe existing analytics and first-touch identifiers. Decide and implement consent behavior for the actual audience and all optional browser trackers before enabling the Meta Pixel or CAPI.
-- Keep Meta disabled in preview, local, internal, and giveaway traffic. Add the Service Ghost Pixel ID and any CAPI token only after verification; a token stays in a server-only secret.
+- Preserve the confirmed Service Ghost business, dataset, ad account, Page, and Meta domain ownership. Recheck authorizations when changing assets; do not substitute FastLaunch assets.
+- Keep the privacy notice accurate about existing analytics and first-touch identifiers. The current production choice defaults off, gates optional browser tracking, and respects Global Privacy Control; revisit audience-specific consent treatment as facts change.
+- Keep Meta disabled in preview, local, internal, and giveaway traffic. The Production Pixel ID is public configuration and the CAPI token remains a server-only secret.
 - Confirm each payment offer's actual receiving Stripe account and allowlisted IDs. Scope and verify webhook signatures; handle unpaid, retries, refunds, and duplicate delivery.
 - Test with isolated fixtures and signed local webhook fixtures. Do not manufacture a production lead, appointment, charge, or `Purchase` event to pass a test.
-- After reviewed release approval, verify a genuine consented production `PageView` request, Meta Events Manager receipt, and unsigned webhook rejection. Verify paid and booked-call conversions only when a genuine source record exists.
+- The genuine consented production `PageView` network request was observed; verify Meta Events Manager receipt. Verify paid and booked-call conversions only when a genuine source record and trusted webhook or API evidence exist.
 
 ## Open decisions and evidence still required
 
@@ -68,7 +74,7 @@ Review [Meta Business Tools Terms](https://www.facebook.com/legal/technology_ter
 | Ad account and Page authorization | Existing account is available, but its draft uses the Coolest Company Ever Page, Connected assets is empty, broad partner access exists, and no payment method is set. Correct these only as an intentional campaign decision. |
 | Stripe receiving account and product IDs | Observed links settle directly in the connected live account. Invoice/GHL routes and the Ghost Care offer remain unresolved; live Care pricing does not map to an observed Stripe Care product. |
 | GHL `Schedule` and call optimization | Disabled until trusted appointment/call outcomes, source attribution, and cancellation rules exist. Current read API can distinguish confirmed from cancelled but no signed webhook subscription was found. |
-| Meta collection and consent | Disabled until the privacy and consent review is resolved. |
+| Meta collection and consent | Browser Pixel and CAPI are enabled in Production for affirmative opt-in only; default off and GPC override remain. A consented homepage `PageView` network request was observed; Events Manager acceptance and genuine Lead/Contact delivery still need observation. |
 | ROAS follow-up window | 90-day pilot proposal; founder to approve or replace before business ROAS is published. |
 
 No ad-attributed ROAS or business ROAS should be asserted from clicks, public confirmation pages, hardcoded offer prices, or the existence of a Pixel alone.
