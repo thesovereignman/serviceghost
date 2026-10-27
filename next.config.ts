@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/marketing-partner-llc-full.html',
       './content/scorecard-v3/gridmark-teaser.html',
       './content/scorecard-v3/gridmark-full.html',
+      './content/scorecard-v3/pamba-full.html',
     ],
   },
   async headers() {

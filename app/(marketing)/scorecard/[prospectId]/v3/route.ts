@@ -29,6 +29,8 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // Gridmark (Oct 24, 2026): teaser on the prospect id, paid full report on its own key.
   'bd2a2c30-4fa2-41d3-a479-6fdbdd25cd9a': 'content/scorecard-v3/gridmark-teaser.html',
   'a776fc01-b2a6-4d57-8abb-870dfeec9825': 'content/scorecard-v3/gridmark-full.html',
+  // Pamba (Oct 27, 2026): full report only, no teaser (SaaS prospect, per Jason).
+  '3f8e62cf-3e06-4be3-b5e6-01fcdbab5e9f': 'content/scorecard-v3/pamba-full.html',
 }
 
 export const runtime = 'nodejs'
