@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/gridmark-full.html',
       './content/scorecard-v3/pamba-teaser.html',
       './content/scorecard-v3/pamba-full.html',
+      './content/scorecard-v3/lunaleila-teaser.html',
+      './content/scorecard-v3/lunaleila-full.html',
     ],
   },
   async headers() {
