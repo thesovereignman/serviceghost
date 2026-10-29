@@ -32,6 +32,9 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // Pamba (Oct 27, 2026): teaser on its own id, paid full report on its own key.
   'daf11a04-c03c-4ec7-87da-435cfac322da': 'content/scorecard-v3/pamba-teaser.html',
   '3f8e62cf-3e06-4be3-b5e6-01fcdbab5e9f': 'content/scorecard-v3/pamba-full.html',
+  // LunaLeila (Oct 29, 2026): teaser on its own id, paid full report on its own key.
+  '11f68e59-dfd6-4385-a7a6-3a25617fc7e4': 'content/scorecard-v3/lunaleila-teaser.html',
+  '5669657b-6b4f-40d5-846a-aaf109e89f7b': 'content/scorecard-v3/lunaleila-full.html',
 }
 
 export const runtime = 'nodejs'
