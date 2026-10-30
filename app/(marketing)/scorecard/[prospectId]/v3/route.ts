@@ -35,6 +35,8 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // LunaLeila (Oct 29, 2026): teaser on its own id, paid full report on its own key.
   '11f68e59-dfd6-4385-a7a6-3a25617fc7e4': 'content/scorecard-v3/lunaleila-teaser.html',
   '5669657b-6b4f-40d5-846a-aaf109e89f7b': 'content/scorecard-v3/lunaleila-full.html',
+  // Sebring International Golf Resort (Oct 30, 2026): open full report, no paywall.
+  '5df12ac9-687c-414d-a61e-f7f5c27398c2': 'content/scorecard-v3/siresort-full.html',
 }
 
 export const runtime = 'nodejs'
