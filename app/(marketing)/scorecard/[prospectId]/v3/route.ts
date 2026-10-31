@@ -37,6 +37,8 @@ const STATIC_V3_PAGES: Record<string, string> = {
   '5669657b-6b4f-40d5-846a-aaf109e89f7b': 'content/scorecard-v3/lunaleila-full.html',
   // Sebring International Golf Resort (Oct 30, 2026): open full report, no paywall.
   '5df12ac9-687c-414d-a61e-f7f5c27398c2': 'content/scorecard-v3/siresort-full.html',
+  // FINREIT (Oct 31, 2026): open full report, no paywall.
+  '294d918a-a374-4d05-859f-a51cb7b7e864': 'content/scorecard-v3/finreit-full.html',
 }
 
 export const runtime = 'nodejs'
