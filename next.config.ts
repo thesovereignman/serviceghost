@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/lunaleila-full.html',
       './content/scorecard-v3/siresort-full.html',
       './content/scorecard-v3/finreit-full.html',
+      './content/scorecard-v3/afirma-teaser.html',
+      './content/scorecard-v3/afirma-full.html',
     ],
   },
   async headers() {
