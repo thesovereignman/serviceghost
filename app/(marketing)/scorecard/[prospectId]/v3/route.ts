@@ -39,6 +39,9 @@ const STATIC_V3_PAGES: Record<string, string> = {
   '5df12ac9-687c-414d-a61e-f7f5c27398c2': 'content/scorecard-v3/siresort-full.html',
   // FINREIT (Oct 31, 2026): open full report, no paywall.
   '294d918a-a374-4d05-859f-a51cb7b7e864': 'content/scorecard-v3/finreit-full.html',
+  // Afirma Builders & Developers (Nov 4, 2026): teaser on its own id, paid full report on its own key.
+  '12bfea1c-86a5-4297-8490-121f13545816': 'content/scorecard-v3/afirma-teaser.html',
+  '160de311-36cd-4d93-9858-c1afdd0329c0': 'content/scorecard-v3/afirma-full.html',
 }
 
 export const runtime = 'nodejs'
