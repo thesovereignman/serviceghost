@@ -5,7 +5,8 @@ import { AUTOFLOW_FIXTURE_ID, POWER_ACCESS_CONTROL_ID, PROCEED_ACCESS_ID } from 
 import { isScorecardAutoflowFixture } from '@/lib/scorecard/autoflow/enabled'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderLockedV3Html, renderV3Html } from '@/lib/scorecard/autoflow/html'
-import { REPORT_CONTENT_SECURITY_POLICY, stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
+import { REPORT_CONTENT_SECURITY_POLICY, scorecardV3ContentSecurityPolicy, stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
+import { injectScorecardAnalytics, scorecardMetaFromPath, type ScorecardAnalyticsOptions } from '@/lib/scorecard/autoflow/report-analytics'
 
 const HTML_PATH = join(process.cwd(), 'content/scorecard-v3/proceed-access.html')
 const POWER_ACCESS_HTML_PATH = join(process.cwd(), 'content/scorecard-v3/power-access-control.html')
@@ -53,6 +54,14 @@ const NOINDEX = {
   'Content-Security-Policy': REPORT_CONTENT_SECURITY_POLICY,
 } as const
 
+/** Successful v3 pages carry PostHog (approved Nov 4, 2026; GPC honored), so their CSP opens to PostHog only. */
+function trackedResponse(html: string, analytics: ScorecardAnalyticsOptions): Response {
+  return new Response(injectScorecardAnalytics(html, analytics), {
+    status: 200,
+    headers: { ...NOINDEX, 'Content-Security-Policy': scorecardV3ContentSecurityPolicy() },
+  })
+}
+
 export async function GET(
   _request: Request,
   context: { params: Promise<{ prospectId: string }> },
@@ -63,19 +72,19 @@ export async function GET(
   }
 
   if (prospectId === PROCEED_ACCESS_ID) {
-    const body = await readFile(HTML_PATH)
-    return new Response(body, { status: 200, headers: NOINDEX })
+    const body = await readFile(HTML_PATH, 'utf8')
+    return trackedResponse(stripLegacyReportAnalytics(body), { scorecardId: prospectId, prospect: 'proceed-access', pageType: 'full' })
   }
 
   if (prospectId === POWER_ACCESS_CONTROL_ID) {
-    const body = await readFile(POWER_ACCESS_HTML_PATH)
-    return new Response(body, { status: 200, headers: NOINDEX })
+    const body = await readFile(POWER_ACCESS_HTML_PATH, 'utf8')
+    return trackedResponse(stripLegacyReportAnalytics(body), { scorecardId: prospectId, prospect: 'power-access-control', pageType: 'full' })
   }
 
   const staticPage = STATIC_V3_PAGES[prospectId]
   if (staticPage) {
-    const body = await readFile(join(process.cwd(), staticPage))
-    return new Response(body, { status: 200, headers: NOINDEX })
+    const body = await readFile(join(process.cwd(), staticPage), 'utf8')
+    return trackedResponse(stripLegacyReportAnalytics(body), { scorecardId: prospectId, ...scorecardMetaFromPath(staticPage) })
   }
 
   if (prospectId === AUTOFLOW_FIXTURE_ID && isScorecardAutoflowFixture()) {
@@ -102,7 +111,12 @@ export async function GET(
       const body = isUnlocked ? row.html : renderLockedV3Html(row.payload, prospectId)
       if (!body) return new Response(null, { status: 404, headers: NOINDEX })
       const html = injectPaywall(stripLegacyReportAnalytics(body), prospectId, isUnlocked)
-      return new Response(html, { status: 200, headers: NOINDEX })
+      const businessName = (row.payload as { businessName?: unknown } | null)?.businessName
+      return trackedResponse(html, {
+        scorecardId: prospectId,
+        prospect: typeof businessName === 'string' ? businessName.slice(0, 120) : prospectId,
+        pageType: isUnlocked ? 'full' : 'teaser',
+      })
     }
   } catch {
     console.error('[scorecard-v3] lookup failed', {

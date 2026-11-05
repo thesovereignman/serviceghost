@@ -134,12 +134,14 @@ describe('V3 route paid-content boundary', () => {
     const html = await response.text()
     for (const marker of PAID_MARKERS) expect(html).toContain(marker)
     expect(html).toContain('Report unlocked!')
-    expect(html).not.toContain('window.posthog')
+    expect(html).not.toContain('phc_old')
     expect(response.headers.get('cache-control')).toContain('no-store')
     expect(response.headers.get('content-security-policy')).toContain("connect-src 'self'")
   })
 
-  it('strips the PostHog bootstrap from a historical stored report before serving it', async () => {
+  it('replaces a historical PostHog bootstrap with the current tracked one (approved Nov 4, 2026)', async () => {
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_public_test')
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://us.i.posthog.com')
     const legacyScript = `<script>
 !function(t,e){window.posthog=e;e.init=function(){}}(document,window.posthog||[]);
 posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
@@ -153,13 +155,47 @@ posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
     const response = await get()
     const html = await response.text()
     expect(html).toContain('PAID_STORED_HTML')
-    expect(html).not.toContain('posthog.init')
-    expect(html).not.toContain('us.i.posthog.com')
+    expect(html).not.toContain('phc_old')
+    expect(html).toContain('data-sg-scorecard-analytics')
+    expect(html).toContain('phc_public_test')
+    expect(html).toContain('"page_type":"full"')
     expect(html).toContain("var tabs=document.querySelectorAll('.tab')")
-    const policy = response.headers.get('content-security-policy')
-    expect(policy).toContain("script-src 'self' 'unsafe-inline' https://unpkg.com")
-    expect(policy).toContain("connect-src 'self'")
-    expect(policy).not.toContain('posthog.com')
+    const policy = response.headers.get('content-security-policy') ?? ''
+    expect(policy).toContain("script-src 'self' 'unsafe-inline' https://unpkg.com https://us.i.posthog.com https://us-assets.i.posthog.com")
+    expect(policy).toContain("connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com")
+    expect(policy.match(/https:\/\/[^\s;]+/g)?.every((o) => o === 'https://unpkg.com' || /posthog\.com$/.test(o))).toBe(true)
+  })
+
+  it('injects PostHog with the GPC, webdriver, headless and internal guards on static v3 pages', async () => {
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_public_test')
+    const id = '12bfea1c-86a5-4297-8490-121f13545816'
+    const response = await get(id)
+    expect(response.status).toBe(200)
+    const html = await response.text()
+    const head = html.slice(0, html.search(/<\/head\s*>/i))
+    expect(head).toContain('data-sg-scorecard-analytics')
+    expect(html).toContain('"scorecard_id":"12bfea1c-86a5-4297-8490-121f13545816"')
+    expect(html).toContain('"prospect":"afirma"')
+    expect(html).toContain('"page_type":"teaser"')
+    expect(html).toContain('n.globalPrivacyControl===true')
+    expect(html).toContain('n.webdriver===true')
+    expect(html).toContain('HeadlessChrome')
+    expect(html).toContain("localStorage.setItem(LS,'1')")
+    expect(html).toContain('maskAllInputs:true')
+    for (const name of ['scorecard_fix_my_leaks_click', 'scorecard_unlock_click', 'scorecard_phone_click',
+      'scorecard_locked_section_click', 'scorecard_recap_video_view', "'scorecard_scroll_'"]) {
+      expect(html).toContain(name)
+    }
+    const script = /<script data-sg-scorecard-analytics>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? ''
+    expect(() => new Function(script)).not.toThrow()
+    expect(response.headers.get('content-security-policy')).toContain('https://us.i.posthog.com')
+  })
+
+  it('serves static v3 pages without analytics when no PostHog key is configured', async () => {
+    vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', '')
+    const response = await get('12bfea1c-86a5-4297-8490-121f13545816')
+    const html = await response.text()
+    expect(html).not.toContain('data-sg-scorecard-analytics')
   })
 
   it('applies the no-analytics CSP to raw teaser responses', async () => {
