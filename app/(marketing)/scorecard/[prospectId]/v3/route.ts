@@ -43,6 +43,8 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // Afirma Builders & Developers (Nov 4, 2026): teaser on its own id, paid full report on its own key.
   '12bfea1c-86a5-4297-8490-121f13545816': 'content/scorecard-v3/afirma-teaser.html',
   '160de311-36cd-4d93-9858-c1afdd0329c0': 'content/scorecard-v3/afirma-full.html',
+  // Ensolar USA (Nov 5, 2026): open full report, no paywall.
+  '327de5e0-82af-4910-9cc2-c830304d709a': 'content/scorecard-v3/ensolar-full.html',
 }
 
 export const runtime = 'nodejs'

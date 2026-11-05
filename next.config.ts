@@ -38,6 +38,7 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/finreit-full.html',
       './content/scorecard-v3/afirma-teaser.html',
       './content/scorecard-v3/afirma-full.html',
+      './content/scorecard-v3/ensolar-full.html',
     ],
   },
   async headers() {
