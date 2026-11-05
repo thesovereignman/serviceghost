@@ -78,3 +78,5 @@ Review [Meta Business Tools Terms](https://www.facebook.com/legal/technology_ter
 | ROAS follow-up window | 90-day pilot proposal; founder to approve or replace before business ROAS is published. |
 
 No ad-attributed ROAS or business ROAS should be asserted from clicks, public confirmation pages, hardcoded offer prices, or the existence of a Pixel alone.
+
+- Nov 4, 2026: Jason approved tracking on v3 scorecard pages without a consent prompt; GPC honored. PostHog (autocapture, masked session replay, named `scorecard_*` events) loads only on `/scorecard/<id>/v3` responses, whose CSP opens to the PostHog ingest and assets hosts only. It skips init for GPC, `navigator.webdriver`, HeadlessChrome and browsers marked with `?internal=1`. Consent behavior elsewhere on the site is unchanged.
