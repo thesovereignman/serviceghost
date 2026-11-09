@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/afirma-teaser.html',
       './content/scorecard-v3/afirma-full.html',
       './content/scorecard-v3/ensolar-full.html',
+      './content/scorecard-v3/alyeska-teaser.html',
+      './content/scorecard-v3/alyeska-full.html',
     ],
   },
   async headers() {

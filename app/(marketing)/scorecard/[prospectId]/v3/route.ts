@@ -45,6 +45,9 @@ const STATIC_V3_PAGES: Record<string, string> = {
   '160de311-36cd-4d93-9858-c1afdd0329c0': 'content/scorecard-v3/afirma-full.html',
   // Ensolar USA (Nov 5, 2026): open full report, no paywall.
   '327de5e0-82af-4910-9cc2-c830304d709a': 'content/scorecard-v3/ensolar-full.html',
+  // Alyeska Builders (Nov 9, 2026): teaser on its own id, paid full report on its own key.
+  '3db4533e-51fa-4690-ace7-5372e52aee07': 'content/scorecard-v3/alyeska-teaser.html',
+  '4f764938-13e9-4477-b11d-03257355cfb6': 'content/scorecard-v3/alyeska-full.html',
 }
 
 export const runtime = 'nodejs'
