@@ -87,6 +87,28 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
     expect(mocks.analytics).not.toHaveBeenCalled()
   })
 
+  it('keeps the after callback pending until webhook delivery settles', async () => {
+    let release!: () => void
+    mocks.alert.mockReturnValueOnce(new Promise<void>((resolve) => { release = resolve }))
+    await submitAssessment(null, form())
+    const callback = mocks.after.mock.calls.at(-1)![0]
+    const delivery = callback()
+    expect(delivery).toBeInstanceOf(Promise)
+    let settled = false
+    void delivery.then(() => { settled = true })
+    await Promise.resolve()
+    expect(settled).toBe(false)
+    release()
+    await delivery
+    expect(settled).toBe(true)
+  })
+
+  it('contains a rejected webhook without rejecting the after callback', async () => {
+    mocks.alert.mockRejectedValueOnce(new Error('fixture webhook failure'))
+    await submitAssessment(null, form())
+    await expect(mocks.after.mock.calls.at(-1)![0]()).resolves.toBeUndefined()
+  })
+
   it.each([
     ['email', 'invalid'], ['website', 'example'], ['website', 'bad..example.com'],
     ['name', ''], ['phone', '123'], ['businessName', ''], ['businessType', 'Unlisted'],

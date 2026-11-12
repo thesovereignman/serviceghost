@@ -352,8 +352,9 @@ export async function submitAssessment(
     } catch {
       console.error('[assessment] scorecard autoflow enqueue failed (non-blocking)')
     }
-    after(() => {
-      void sendScorecardFormAlert({
+    after(async () => {
+      // Keep the cloud invocation alive until the bounded webhook attempt settles.
+      await sendScorecardFormAlert({
         name: lead.name,
         email: lead.email,
         company: lead.businessName,
