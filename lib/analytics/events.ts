@@ -9,11 +9,13 @@ export const EVENT = {
   assessment_url_entered: 'assessment_url_entered',
   assessment_submitted: 'assessment_submitted',
   cta_clicked: 'cta_clicked',
+  epic_scorecard_form_started: 'epic_scorecard_form_started',
+  epic_scorecard_submitted: 'epic_scorecard_submitted',
 } as const
 
 export type AnalyticsEventName = (typeof EVENT)[keyof typeof EVENT]
 
-export type AssessmentSurface = 'page' | 'landing' | 'hero' | 'assessment' | 'start'
+export type AssessmentSurface = 'page' | 'landing' | 'hero' | 'assessment' | 'start' | 'epic'
 
 export type CtaClickedProps = {
   cta_id: string
@@ -50,7 +52,7 @@ function assessmentPageUrl(raw: string | null | undefined): string | undefined {
   try {
     const url = new URL(raw)
     if (url.protocol !== 'https:' || !['serviceghost.ai', 'www.serviceghost.ai'].includes(url.hostname)) return undefined
-    if (url.pathname !== '/assessment' && url.pathname !== '/assessment/start') return undefined
+    if (!['/assessment', '/assessment/start', '/epic'].includes(url.pathname)) return undefined
     return `https://serviceghost.ai${url.pathname}`
   } catch {
     return undefined

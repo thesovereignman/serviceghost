@@ -8,6 +8,7 @@ import { leads, type Lead } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
 import { assessmentSchema } from '@/lib/leads/assessment-schema'
 import { buildBookingRedirectUrl } from '@/lib/marketing/booking'
+import { buildEpicAttribution, epicAttributionNote, EPIC_THANKS_PATH } from '@/lib/marketing/epic'
 import {
   captureIdentifiedServerEvent,
   parseHiddenField,
@@ -16,6 +17,7 @@ import {
 } from '@/lib/analytics/posthog-server'
 import {
   buildAssessmentSubmittedProperties,
+  EVENT,
   type AssessmentSurface,
 } from '@/lib/analytics/events'
 import {
@@ -34,7 +36,7 @@ export type AssessmentState =
   | { status: 'error'; error: string; fieldErrors?: Record<string, string[]> }
   | null
 
-const SURFACES = new Set<AssessmentSurface>(['page', 'landing', 'hero', 'assessment', 'start'])
+const SURFACES = new Set<AssessmentSurface>(['page', 'landing', 'hero', 'assessment', 'start', 'epic'])
 
 /** Omit `attribution` — staged migration 0004 may not be on prod Postgres. */
 const LEAD_RETURNING = {
@@ -74,6 +76,16 @@ async function readSubmittedFirstTouch(formData: FormData): Promise<FirstTouchAt
   } catch {
     return null
   }
+}
+
+async function readEpicAttribution(formData: FormData): Promise<FirstTouchAttribution> {
+  // Static page-source attribution requires no tracking. Visitor UTMs/cookies
+  // retain the same affirmative consent requirement as the evergreen pipeline.
+  if (!(await requestHasOptionalTrackingConsent())) return buildEpicAttribution()
+  return buildEpicAttribution(
+    parseFirstTouch(formData.get('epic_attribution')),
+    await readSubmittedFirstTouch(formData),
+  )
 }
 
 async function isRepeatEmail(email: string): Promise<boolean> {
@@ -126,7 +138,9 @@ async function recordAssessmentAnalytics(opts: {
   isRepeatEmail: boolean
 }): Promise<void> {
   if (!(await requestHasOptionalTrackingConsent())) return
-  const firstTouch = await readSubmittedFirstTouch(opts.formData)
+  const firstTouch = opts.surface === 'epic'
+    ? await readEpicAttribution(opts.formData)
+    : await readSubmittedFirstTouch(opts.formData)
   if (firstTouch) await persistAttribution(opts.lead.id, firstTouch)
 
   try {
@@ -143,6 +157,14 @@ async function recordAssessmentAnalytics(opts: {
         firstTouch,
       }),
     })
+    if (opts.surface === 'epic') {
+      await captureIdentifiedServerEvent({
+        visitorDistinctId: parseVisitorDistinctId(opts.formData.get('ph_distinct_id')),
+        leadId: opts.lead.id,
+        event: EVENT.epic_scorecard_submitted,
+        properties: { surface: 'epic', landing_path: '/epic' },
+      })
+    }
   } catch {
     console.error('[assessment] posthog failed')
   }
@@ -215,7 +237,7 @@ function scheduleLeadSideEffects(opts: {
   })
 }
 
-function parseAssessmentForm(formData: FormData) {
+function parseAssessmentForm(formData: FormData, surface: AssessmentSurface) {
   return assessmentSchema.safeParse({
     website: formData.get('website'),
     name: formData.get('name'),
@@ -223,7 +245,7 @@ function parseAssessmentForm(formData: FormData) {
     phone: formData.get('phone'),
     businessName: formData.get('businessName'),
     businessType: formData.get('businessType'),
-    smsConsent: readSmsConsent(formData),
+    smsConsent: surface === 'epic' ? false : readSmsConsent(formData),
   })
 }
 
@@ -231,11 +253,14 @@ export async function submitAssessment(
   _prev: AssessmentState,
   formData: FormData
 ): Promise<AssessmentState> {
+  const surface = readSurface(formData, 'assessment')
+  const epic = surface === 'epic'
   if (formData.get('company_website')) {
+    if (epic) return { status: 'error', error: 'We could not submit this request. Please try again.' }
     return { status: 'success', bookUrl: '/book' }
   }
 
-  const parsed = parseAssessmentForm(formData)
+  const parsed = parseAssessmentForm(formData, surface)
 
   if (!parsed.success) {
     return {
@@ -246,18 +271,19 @@ export async function submitAssessment(
   }
 
   const { website, name, email, phone, businessName, businessType, smsConsent } = parsed.data
-  const surface = readSurface(formData, 'assessment')
+  const campaignAttribution = epic ? await readEpicAttribution(formData) : null
   const notes = [
     'Job Leak Assessment request',
     surface === 'hero' || surface === 'start' ? `(${surface})` : '',
     smsConsent
       ? 'SMS consent: yes — may text once with score.'
       : 'SMS consent: not given.',
+    campaignAttribution ? epicAttributionNote(campaignAttribution) : '',
   ]
     .filter(Boolean)
     .join(' ')
 
-  const bookUrl = buildBookingRedirectUrl({
+  const bookUrl = epic ? EPIC_THANKS_PATH : buildBookingRedirectUrl({
     name,
     email,
     phone,
@@ -266,6 +292,9 @@ export async function submitAssessment(
   })
 
   if (isPreviewDeploy()) {
+    if (epic) {
+      return { status: 'error', error: 'This preview does not accept scorecard requests. No request has been saved.' }
+    }
     console.log('[assessment] preview skip persist', { surface })
     return { status: 'success', bookUrl }
   }
@@ -294,6 +323,7 @@ export async function submitAssessment(
       })
       .returning(LEAD_RETURNING)
     lead = inserted as Lead
+    if (epic && !lead) throw new Error('No persisted lead')
   } catch {
     console.error('[assessment] insert failed')
     return {
