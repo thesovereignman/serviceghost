@@ -1,0 +1,233 @@
+.sg-daylight.epic-campaign { --sg-container: 1200px; }
+.epic-campaign .epic-skip { position: absolute; top: -100px; left: 20px; z-index: 100; padding: 12px 18px; background: var(--sg-ink); color: var(--sg-paper); border-radius: 8px; }
+.epic-campaign .epic-skip:focus { top: 12px; }
+.epic-campaign :where(a, button, summary, input):focus-visible { outline: 2px solid var(--sg-madder); outline-offset: 4px; }
+.epic-campaign .epic-header { border-bottom: 1px solid var(--sg-rule); background: var(--sg-paper); }
+.epic-campaign .epic-header .wrap { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.epic-campaign .epic-header-note { max-width: 280px; text-align: right; }
+.epic-campaign .epic-hero { padding: 52px 0 64px; }
+.epic-campaign .epic-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; gap: 64px; }
+.epic-campaign .epic-hero-copy { padding-top: 8px; }
+.epic-campaign .epic-podcast-label { display: inline-flex; gap: 9px; align-items: center; font: 500 12px/20px var(--sg-font-sans); background: var(--sg-sand); border: 1px solid var(--sg-rule); padding: 7px 12px; border-radius: 6px; margin-bottom: 27px; }
+.epic-campaign .epic-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sg-madder); flex: none; }
+.epic-campaign .epic-hero h1 { font-size: clamp(54px, 5.6vw, 80px); line-height: 1.02; margin: 16px 0 24px; }
+.epic-campaign em { font-style: italic; color: var(--sg-madder); }
+.epic-campaign .epic-hero .lede { font-size: 18px; line-height: 28px; max-width: 510px; }
+.epic-campaign .epic-benefits { display: grid; gap: 10px; padding: 0; margin: 25px 0 0; list-style: none; }
+.epic-campaign .epic-benefits li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.epic-campaign .epic-benefits svg { color: var(--sg-ok); flex: none; }
+.epic-campaign .epic-hero-note { display: flex; align-items: flex-start; gap: 16px; margin-top: 42px; }
+.epic-campaign .epic-hero-note p { font: 400 22px/27px var(--sg-font-serif); }
+.epic-campaign .epic-rule { height: 42px; width: 2px; background: var(--sg-madder); flex: none; }
+.epic-campaign .epic-form-panel { background: var(--sg-card); border: 1px solid var(--sg-rule); border-top: 3px solid var(--sg-madder); border-radius: 12px; box-shadow: var(--sg-shadow-form); scroll-margin-top: 24px; overflow: hidden; }
+.epic-campaign .epic-form-heading { padding: 25px 26px 0; }
+.epic-campaign .epic-form-heading h2 { font-size: 38px; line-height: 42px; margin: 7px 0 5px; }
+.epic-campaign .epic-form-heading p { font-size: 14px; line-height: 22px; }
+.epic-campaign .epic-form-panel .form { padding: 20px 26px 25px; box-shadow: none; border-radius: 0; gap: 12px; display: grid; grid-template-columns: 1fr 1fr; }
+.epic-campaign .epic-form-panel .form > :not(.fl) { grid-column: 1 / -1; }
+.epic-campaign .epic-form-panel .form > .eyebrow { display: none; }
+.epic-campaign .epic-form-panel .form .fl { font-size: 13px; line-height: 19px; min-width: 0; }
+.epic-campaign .epic-form-panel .form .fl:nth-of-type(1), .epic-campaign .epic-form-panel .form .fl:nth-of-type(6) { grid-column: 1 / -1; }
+.epic-campaign .epic-form-panel .form .input { height: 48px; border: 1px solid var(--sg-rule-strong); padding: 0 12px; }
+.epic-campaign .epic-form-panel .form .btn { white-space: normal; min-height: 56px; height: auto; padding: 12px 14px; background: var(--sg-madder); font-size: 15px; }
+.epic-campaign .epic-form-panel .form .btn:hover:not(:disabled) { background: var(--sg-madder-hover); }
+.epic-campaign .epic-form-panel .form .btn:disabled { background: var(--sg-sand); color: var(--sg-muted); }
+.epic-campaign .epic-form-panel .field-err { color: var(--sg-danger); font-size: 13px; line-height: 19px; }
+.epic-campaign .epic-form-panel .cap a, .epic-campaign .epic-inline-link { text-decoration: underline; text-underline-offset: 3px; }
+.epic-campaign .epic-mobile-jump { display: none; }
+.epic-campaign .epic-bonus-strip { border-top: 1px solid var(--sg-rule); border-bottom: 1px solid var(--sg-rule); padding: 28px 0; }
+.epic-campaign .epic-bonus-strip .wrap { display: flex; align-items: center; gap: 24px; }
+.epic-campaign .epic-bonus-icon { display: grid; place-items: center; width: 58px; height: 58px; background: var(--sg-paper); border: 1px solid var(--sg-rule); border-radius: 50%; flex: none; }
+.epic-campaign .epic-bonus-strip h2 { font: 600 18px/26px var(--sg-font-sans); margin-bottom: 5px; }
+.epic-campaign .epic-bonus-strip p { font-size: 14px; line-height: 23px; max-width: 780px; }
+.epic-campaign .epic-bonus-stamp { margin-left: auto; flex: none; font: 400 12px/20px var(--sg-font-mono); border-left: 1px solid var(--sg-rule-strong); padding-left: 25px; color: var(--sg-muted); }
+.epic-campaign .epic-bonus-stamp strong { color: var(--sg-ink); font-weight: 500; }
+.epic-campaign .epic-section { padding: 92px 0; }
+.epic-campaign .epic-section-heading { margin-bottom: 40px; }
+.epic-campaign .epic-section h2 { font-size: clamp(38px, 4.1vw, 58px); line-height: 1.07; margin-top: 13px; }
+.epic-campaign .epic-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--sg-rule); border-radius: 12px; overflow: hidden; }
+.epic-campaign .epic-tool { padding: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; background: var(--sg-card); }
+.epic-campaign .epic-tool + .epic-tool { border-left: 1px solid var(--sg-rule); }
+.epic-campaign .epic-tool-optional { background: var(--sg-paper); }
+.epic-campaign .epic-number { font: 500 11px/18px var(--sg-font-mono); letter-spacing: .05em; color: var(--sg-muted); }
+.epic-campaign .epic-tool > svg { margin-top: 6px; color: var(--sg-madder); }
+.epic-campaign .epic-tool h3 { font-size: 19px; line-height: 26px; }
+.epic-campaign .epic-tool p { font-size: 15px; line-height: 25px; }
+.epic-campaign .epic-tool-note { font-size: 12px; line-height: 19px; margin-top: auto; padding-top: 8px; color: var(--sg-muted); }
+.epic-campaign .epic-one-step { padding: 74px 0; }
+.epic-campaign .epic-step-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+.epic-campaign .epic-one-step h2 { font-size: clamp(44px, 4.2vw, 60px); line-height: 1.05; margin-top: 18px; }
+.epic-campaign .epic-one-step em { color: var(--sg-on-ink); }
+.epic-campaign .epic-step-last { margin-top: 20px; color: var(--sg-on-ink); }
+.epic-campaign .epic-process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 0; list-style: none; }
+.epic-campaign .epic-process li { display: flex; align-items: flex-start; gap: 20px; }
+.epic-campaign .epic-process li > span { font: 400 52px/1 var(--sg-font-serif); color: var(--sg-madder); }
+.epic-campaign .epic-process h3 { margin-bottom: 9px; }
+.epic-campaign .epic-process p { font-size: 15px; line-height: 25px; }
+.epic-campaign .epic-trades h2 { max-width: 760px; }
+.epic-campaign .epic-trades .chips { margin: 30px 0; max-width: 900px; }
+.epic-campaign .epic-trades .lede { max-width: 760px; font-size: 18px; line-height: 29px; }
+.epic-campaign .epic-founder { display: grid; grid-template-columns: 330px 1fr; gap: 80px; align-items: center; }
+.epic-campaign .epic-founder-photo img { width: 100%; height: 370px; object-fit: cover; object-position: center 28%; border-radius: 12px; background: var(--sg-sand); }
+.epic-campaign .epic-founder-photo .cap { display: block; margin-top: 12px; }
+.epic-campaign .epic-founder .lede { font-size: 17px; line-height: 28px; margin-top: 23px; }
+.epic-campaign .epic-founder blockquote { font: 400 30px/36px var(--sg-font-serif); border-left: 2px solid var(--sg-madder); padding-left: 24px; margin: 28px 0; max-width: 590px; }
+.epic-campaign .epic-faq-section { border-top: 1px solid var(--sg-rule); }
+.epic-campaign .epic-faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+.epic-campaign .faq summary { min-height: 64px; }
+.epic-campaign .epic-final { padding: 75px 0; text-align: center; }
+.epic-campaign .epic-final h2 { margin: 18px auto 28px; font-size: clamp(44px, 5vw, 66px); line-height: 1.06; }
+.epic-campaign .epic-final .btn { white-space: normal; height: auto; min-height: 56px; padding: 14px 24px; }
+.epic-campaign .epic-final p:last-child { margin-top: 18px; font-size: 14px; }
+.epic-campaign .epic-footer { border-top: 1px solid var(--sg-rule); padding: 24px 0; }
+.epic-campaign .epic-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.epic-campaign .epic-footer nav { display: flex; gap: 24px; }
+.epic-campaign .epic-footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.epic-campaign .epic-text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; font-weight: 500; }
+.epic-campaign .epic-thanks { max-width: 940px; padding-top: 60px; padding-bottom: 70px; }
+.epic-campaign .epic-success-mark { display: grid; place-items: center; background: var(--sg-ok-tint); color: var(--sg-ok); height: 52px; width: 52px; border-radius: 50%; margin-bottom: 24px; }
+.epic-campaign .epic-thanks h1 { font-size: clamp(44px, 5vw, 68px); line-height: 1.04; margin: 15px 0 20px; }
+.epic-campaign .epic-thanks > .lede { max-width: 730px; font-size: 18px; line-height: 28px; }
+.epic-campaign .epic-reward-card { display: grid; grid-template-columns: 170px 1fr; gap: 35px; padding: 35px; background: var(--sg-sand); border: 1px solid var(--sg-rule); border-radius: 12px; margin: 35px 0 22px; }
+.epic-campaign .epic-reward-art { background: var(--sg-paper); border: 1px solid var(--sg-rule); border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; color: var(--sg-madder); box-shadow: 5px 5px 0 var(--sg-sand-2); transform: rotate(-3deg); }
+.epic-campaign .epic-reward-art span { color: var(--sg-ink); font: 500 11px/20px var(--sg-font-mono); text-align: center; }
+.epic-campaign .epic-reward-card h2 { font-size: 38px; line-height: 42px; margin: 10px 0 15px; }
+.epic-campaign .epic-reward-card p { font-size: 15px; line-height: 24px; }
+.epic-campaign .epic-reward-actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.epic-campaign .epic-reward-actions .btn { font-size: 15px; padding: 12px 18px; min-height: 52px; height: auto; white-space: normal; }
+.epic-campaign .epic-wait-note { border-left: 2px solid var(--sg-madder); padding-left: 20px; max-width: 650px; }
+.epic-campaign .epic-optional-booking { border-top: 1px solid var(--sg-rule); margin-top: 38px; padding-top: 30px; max-width: 680px; }
+.epic-campaign .epic-optional-booking h2 { font-size: 32px; line-height: 38px; margin: 10px 0 12px; }
+.epic-campaign .epic-optional-booking .epic-text-link { margin-top: 10px; }
+.epic-campaign .epic-kit { max-width: 900px; padding-top: 52px; padding-bottom: 52px; }
+.epic-campaign .epic-kit-header h1 { font-size: clamp(48px, 6vw, 76px); line-height: 1.02; margin: 18px 0 22px; }
+.epic-campaign .epic-kit-header .lede { max-width: 650px; }
+.epic-campaign .epic-print-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; margin: 26px 0; scroll-margin-top: 24px; }
+.epic-campaign .epic-print-toolbar .cap { max-width: 240px; }
+.epic-campaign .epic-kit-intro { border-top: 1px solid var(--sg-rule); padding-top: 26px; max-width: 780px; }
+.epic-campaign .epic-script { border: 1px solid var(--sg-rule); background: var(--sg-card); border-radius: 12px; padding: 28px; margin-top: 25px; }
+.epic-campaign .epic-script-header { display: flex; align-items: center; gap: 17px; margin-bottom: 20px; }
+.epic-campaign .epic-script-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--sg-sand); color: var(--sg-madder); flex: none; }
+.epic-campaign .epic-script h2 { font-size: 32px; line-height: 37px; margin-top: 4px; }
+.epic-campaign .epic-script blockquote { background: var(--sg-sand); border-left: 2px solid var(--sg-madder); padding: 18px 20px; font-size: 16px; line-height: 27px; border-radius: 0 6px 6px 0; user-select: text; }
+.epic-campaign .epic-copy-control { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0 0; }
+.epic-campaign .epic-copy-control .btn { min-height: 44px; height: 44px; font-size: 13px; }
+.epic-campaign .epic-usage { margin-top: 18px; font-size: 13px; line-height: 22px; color: var(--sg-muted); }
+.epic-campaign .epic-followup + .epic-followup { margin-top: 24px; }
+.epic-campaign .epic-followup h3 { font-size: 15px; line-height: 23px; margin: 0 0 12px; }
+.epic-campaign .epic-checklist { margin-top: 30px; padding: 30px; border-radius: 12px; background: var(--sg-sand); }
+.epic-campaign .epic-checklist h2 { font-size: 36px; line-height: 41px; margin: 10px 0 22px; }
+.epic-campaign .epic-checklist ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.epic-campaign .epic-checklist label { display: flex; align-items: flex-start; min-height: 44px; cursor: pointer; gap: 12px; font-size: 15px; line-height: 25px; }
+.epic-campaign .epic-checklist input { width: 23px; height: 23px; margin: 2px 0 0; accent-color: var(--sg-ink); flex: none; }
+.epic-campaign .epic-kit-closing { margin: 40px 0 26px; }
+.epic-campaign .epic-kit-closing h2 { font-size: 34px; line-height: 39px; max-width: 630px; }
+.epic-campaign .epic-kit-closing p { margin: 16px 0 20px; }
+.epic-campaign .epic-kit-note { padding-top: 20px; border-top: 1px solid var(--sg-rule); }
+@media (max-width: 1024px) {
+  .epic-campaign .epic-hero-grid { gap: 32px; }
+  .epic-campaign .epic-hero h1 { font-size: 60px; }
+  .epic-campaign .epic-form-panel .form { padding: 20px; }
+  .epic-campaign .epic-form-heading { padding: 22px 20px 0; }
+  .epic-campaign .epic-hero-note { margin-top: 28px; }
+  .epic-campaign .epic-bonus-stamp { display: none; }
+  .epic-campaign .epic-step-grid, .epic-campaign .epic-faq-grid { gap: 40px; }
+  .epic-campaign .epic-tool { padding: 24px; }
+  .epic-campaign .epic-founder { grid-template-columns: 270px 1fr; gap: 40px; }
+  .epic-campaign .epic-process { gap: 24px; }
+}
+@media (max-width: 780px) {
+  .epic-campaign .epic-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .epic-campaign .epic-hero-copy { max-width: 620px; }
+  .epic-campaign .epic-hero h1 { max-width: 570px; }
+  .epic-campaign .epic-hero-note { display: none; }
+  .epic-campaign .epic-mobile-jump { display: inline-flex; margin-top: 16px; }
+  .epic-campaign .epic-tools-grid { grid-template-columns: 1fr; }
+  .epic-campaign .epic-tool + .epic-tool { border-left: 0; border-top: 1px solid var(--sg-rule); }
+  .epic-campaign .epic-process { grid-template-columns: 1fr; gap: 30px; }
+  .epic-campaign .epic-process li > span { min-width: 30px; }
+  .epic-campaign .epic-founder { grid-template-columns: 1fr; }
+  .epic-campaign .epic-founder-photo { max-width: 300px; }
+  .epic-campaign .epic-founder-photo img { height: 310px; }
+  .epic-campaign .epic-faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .epic-campaign .epic-header .wrap { min-height: 65px; }
+  .epic-campaign .epic-header-note { display: none; }
+  .epic-campaign .epic-hero { padding: 22px 0 35px; }
+  .epic-campaign .epic-hero-copy { padding-top: 0; }
+  .epic-campaign .epic-podcast-label { margin-bottom: 18px; font-size: 11px; padding: 5px 9px; }
+  .epic-campaign .epic-hero h1 { font-size: 47px; line-height: 1.01; margin: 13px 0 16px; }
+  .epic-campaign .epic-hero .lede { font-size: 16px; line-height: 25px; }
+  .epic-campaign .epic-benefits { gap: 7px; margin-top: 18px; }
+  .epic-campaign .epic-benefits li { font-size: 13px; line-height: 22px; }
+  .epic-campaign .epic-mobile-jump { margin-top: 9px; }
+  .epic-campaign .epic-hero-grid { gap: 20px; }
+  .epic-campaign .epic-form-heading h2 { font-size: 32px; line-height: 35px; }
+  .epic-campaign .epic-form-panel .form { gap: 11px; padding: 18px; }
+  .epic-campaign .epic-form-heading { padding: 20px 18px 0; }
+  .epic-campaign .epic-form-panel .form .fl { grid-column: 1 / -1; }
+  .epic-campaign .epic-bonus-strip .wrap { align-items: flex-start; gap: 16px; }
+  .epic-campaign .epic-bonus-icon { width: 42px; height: 42px; }
+  .epic-campaign .epic-bonus-strip h2 { font-size: 16px; line-height: 24px; }
+  .epic-campaign .epic-section { padding: 55px 0; }
+  .epic-campaign .epic-section-heading { margin-bottom: 28px; }
+  .epic-campaign .epic-section h2 { font-size: 38px; }
+  .epic-campaign .epic-one-step { padding: 52px 0; }
+  .epic-campaign .epic-step-grid { grid-template-columns: 1fr; gap: 24px; }
+  .epic-campaign .epic-one-step h2 { font-size: 44px; }
+  .epic-campaign .epic-trades .chip { font-size: 12px; padding: 5px 10px; }
+  .epic-campaign .epic-founder blockquote { font-size: 28px; line-height: 34px; }
+  .epic-campaign .epic-final { padding: 52px 0; }
+  .epic-campaign .epic-final .btn { width: 100%; font-size: 14px; padding: 14px; }
+  .epic-campaign .epic-footer .wrap { flex-direction: column; gap: 5px; align-items: flex-start; }
+  .epic-campaign .epic-thanks { padding-top: 32px; padding-bottom: 42px; }
+  .epic-campaign .epic-thanks h1 { font-size: 47px; }
+  .epic-campaign .epic-thanks > .lede { font-size: 16px; line-height: 25px; }
+  .epic-campaign .epic-reward-card { grid-template-columns: 1fr; padding: 24px; gap: 0; margin: 25px 0 20px; }
+  .epic-campaign .epic-reward-art { display: none; }
+  .epic-campaign .epic-reward-card h2 { font-size: 35px; line-height: 37px; }
+  .epic-campaign .epic-reward-actions { margin-top: 20px; }
+  .epic-campaign .epic-reward-actions .btn { width: 100%; font-size: 14px; padding: 12px; }
+  .epic-campaign .epic-kit { padding-top: 32px; padding-bottom: 38px; }
+  .epic-campaign .epic-kit-header h1 { font-size: 48px; }
+  .epic-campaign .epic-script { padding: 20px; }
+  .epic-campaign .epic-script h2 { font-size: 28px; line-height: 31px; }
+  .epic-campaign .epic-script-icon { width: 42px; height: 42px; }
+  .epic-campaign .epic-script-header { gap: 12px; }
+  .epic-campaign .epic-script blockquote { padding: 15px; font-size: 15px; line-height: 25px; }
+  .epic-campaign .epic-checklist { padding: 23px; }
+  .epic-campaign .epic-checklist h2 { font-size: 32px; line-height: 36px; }
+}
+@media print {
+  @page { margin: 12mm; }
+  body:has(.epic-kit) { background: white !important; }
+  body:has(.epic-kit) > :not(.epic-campaign) { box-shadow: none !important; }
+  body:has(.epic-kit) [role="dialog"], body:has(.epic-kit) [aria-label="Optional tracking preference"] { display: none !important; }
+  .epic-campaign { background: white !important; color: #161227 !important; min-height: 0; }
+  .epic-campaign .epic-header .wrap { min-height: 40px; padding: 0; }
+  .epic-campaign .epic-header-note, .epic-campaign .epic-footer, .epic-campaign .epic-print-toolbar, .epic-campaign .epic-copy-control, .epic-campaign .epic-kit-closing .btn, .epic-campaign .epic-skip { display: none !important; }
+  .epic-campaign .epic-kit { max-width: none; padding: 15px 0 0; }
+  .epic-campaign .epic-kit-header h1 { font-size: 34px; line-height: 35px; margin: 8px 0 12px; }
+  .epic-campaign .epic-kit-header h1 br { display: none; }
+  .epic-campaign .epic-kit-header h1 em::before { content: ' '; }
+  .epic-campaign .epic-kit .lede, .epic-campaign .epic-kit p, .epic-campaign .epic-kit blockquote, .epic-campaign .epic-checklist label { font-size: 10pt; line-height: 14pt; }
+  .epic-campaign .epic-kit-intro { padding-top: 12px; margin-top: 12px; }
+  .epic-campaign .epic-script { padding: 14px; margin-top: 14px; break-inside: avoid; border: 1px solid #ccc; }
+  .epic-campaign .epic-script-header { margin-bottom: 10px; }
+  .epic-campaign .epic-script-icon { width: 32px; height: 32px; }
+  .epic-campaign .epic-script h2, .epic-campaign .epic-checklist h2, .epic-campaign .epic-kit-closing h2 { font-size: 22px; line-height: 25px; }
+  .epic-campaign .epic-script blockquote { padding: 10px 12px; }
+  .epic-campaign .epic-usage { margin-top: 10px; }
+  .epic-campaign .epic-followup + .epic-followup { margin-top: 14px; }
+  .epic-campaign .epic-followup h3 { font-size: 11pt; margin-bottom: 6px; }
+  .epic-campaign .epic-checklist { break-inside: avoid; padding: 14px; margin-top: 16px; }
+  .epic-campaign .epic-checklist h2 { margin-bottom: 12px; }
+  .epic-campaign .epic-checklist ul { gap: 5px; }
+  .epic-campaign .epic-checklist label { min-height: 22px; gap: 10px; }
+  .epic-campaign .epic-checklist input { appearance: none; border: 1px solid #555; width: 12px; height: 12px; }
+  .epic-campaign .epic-checklist input:checked::after { content: '✓'; display: block; line-height: 10px; }
+  .epic-campaign .epic-kit-closing { break-inside: avoid; margin: 20px 0 12px; }
+  .epic-campaign .epic-kit-closing p { margin: 10px 0; }
+  .epic-campaign .epic-kit-note { padding-top: 12px; }
+}

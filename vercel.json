@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "codex/epic-listener-scorecard": false
+    }
+  },
   "functions": {
     "app/api/giveaway/notifications/route.ts": { "maxDuration": 60 },
     "app/api/giveaway/setup/route.ts": { "maxDuration": 60 },
