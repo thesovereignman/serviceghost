@@ -8,8 +8,13 @@
 .epic-campaign .epic-hero { padding: 52px 0 64px; }
 .epic-campaign .epic-hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; gap: 64px; }
 .epic-campaign .epic-hero-copy { padding-top: 8px; }
-.epic-campaign .epic-podcast-label { display: inline-flex; gap: 9px; align-items: center; font: 500 12px/20px var(--sg-font-sans); background: var(--sg-sand); border: 1px solid var(--sg-rule); padding: 7px 12px; border-radius: 6px; margin-bottom: 27px; }
-.epic-campaign .epic-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sg-madder); flex: none; }
+.epic-campaign .epic-podcast-partner { display: inline-flex; max-width: 100%; gap: 16px; align-items: center; margin-bottom: 28px; color: var(--sg-ink); text-decoration: none; border-radius: 6px; }
+.epic-campaign .epic-podcast-logo { display: block; width: 88px; height: 88px; flex: none; object-fit: contain; }
+.epic-campaign .epic-podcast-copy { display: grid; gap: 4px; min-width: 0; }
+.epic-campaign .epic-podcast-kicker { color: var(--sg-muted); font: 500 10px/16px var(--sg-font-sans); text-transform: uppercase; letter-spacing: .1em; }
+.epic-campaign .epic-podcast-name { max-width: 260px; font: 600 16px/22px var(--sg-font-sans); }
+.epic-campaign .epic-podcast-link { display: flex; align-items: center; gap: 4px; color: var(--sg-muted); font: 400 12px/18px var(--sg-font-sans); }
+.epic-campaign .epic-podcast-partner:hover .epic-podcast-link { color: var(--sg-ink); text-decoration: underline; text-underline-offset: 3px; }
 .epic-campaign .epic-hero h1 { font-size: clamp(54px, 5.6vw, 80px); line-height: 1.02; margin: 16px 0 24px; }
 .epic-campaign em { font-style: italic; color: var(--sg-madder); }
 .epic-campaign .epic-hero .lede { font-size: 18px; line-height: 28px; max-width: 510px; }
@@ -156,7 +161,9 @@
   .epic-campaign .epic-header-note { display: none; }
   .epic-campaign .epic-hero { padding: 22px 0 35px; }
   .epic-campaign .epic-hero-copy { padding-top: 0; }
-  .epic-campaign .epic-podcast-label { margin-bottom: 18px; font-size: 11px; padding: 5px 9px; }
+  .epic-campaign .epic-podcast-partner { margin-bottom: 22px; gap: 12px; }
+  .epic-campaign .epic-podcast-logo { width: 72px; height: 72px; }
+  .epic-campaign .epic-podcast-name { font-size: 14px; line-height: 19px; }
   .epic-campaign .epic-hero h1 { font-size: 47px; line-height: 1.01; margin: 13px 0 16px; }
   .epic-campaign .epic-hero .lede { font-size: 16px; line-height: 25px; }
   .epic-campaign .epic-benefits { gap: 7px; margin-top: 18px; }
