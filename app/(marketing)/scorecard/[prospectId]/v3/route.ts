@@ -48,6 +48,8 @@ const STATIC_V3_PAGES: Record<string, string> = {
   // Alyeska Builders (Nov 9, 2026): teaser on its own id, paid full report on its own key.
   '3db4533e-51fa-4690-ace7-5372e52aee07': 'content/scorecard-v3/alyeska-teaser.html',
   '4f764938-13e9-4477-b11d-03257355cfb6': 'content/scorecard-v3/alyeska-full.html',
+  // HYPH MIND (Nov 12, 2026): open full report, no paywall.
+  'aeb1056f-f6f7-4fd4-8dc2-a92454ced8d2': 'content/scorecard-v3/hyphmind-full.html',
 }
 
 export const runtime = 'nodejs'

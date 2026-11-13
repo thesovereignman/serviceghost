@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/ensolar-full.html',
       './content/scorecard-v3/alyeska-teaser.html',
       './content/scorecard-v3/alyeska-full.html',
+      './content/scorecard-v3/hyphmind-full.html',
     ],
   },
   async headers() {
