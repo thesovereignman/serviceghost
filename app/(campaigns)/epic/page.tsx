@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowDown, ArrowRight, Check, FileText, MessageSquareText, PhoneCall } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, FileText, MessageSquareText, PhoneCall } from 'lucide-react'
 import { AssessmentForm } from '@/components/marketing/assessment-form'
 import { EpicLandingView } from '@/components/epic/actions'
 import { pageMetadata } from '@/lib/seo/metadata'
@@ -33,7 +33,15 @@ export default function EpicPage() {
       <section className="epic-hero">
         <div className="wrap epic-hero-grid">
           <div className="epic-hero-copy">
-            <div className="epic-podcast-label"><span className="epic-dot" /> EPIC Begins With 1 Step Forward</div>
+            <a className="epic-podcast-partner" href="https://www.epicbegins.com/" target="_blank" rel="noopener noreferrer">
+              {/* Official artwork from epicbegins.com: zandersprague.com/wp-content/uploads/2023/10/Epic-Logo-1.png */}
+              <Image className="epic-podcast-logo" src="/brand/epic/epic-podcast.png" alt="" width={918} height={918} sizes="(max-width: 680px) 72px, 88px" />
+              <span className="epic-podcast-copy">
+                <span className="epic-podcast-kicker">For listeners of</span>
+                <span className="epic-podcast-name">EPIC Begins With 1 Step Forward</span>
+                <span className="epic-podcast-link">Explore the podcast <ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></span>
+              </span>
+            </a>
             <p className="eyebrow">A free listener offer from Jason Rashidnia</p>
             <h1>Find the jobs <em>leaking out</em> of your business.</h1>
             <p className="lede">Get a free Job Leak Scorecard plus the 5-Minute Job Capture Kit—copy-and-paste scripts you can use today to recover missed calls and follow up on estimates.</p>
