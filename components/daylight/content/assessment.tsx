@@ -14,7 +14,7 @@ export const ASSESSMENT_PAGE_FAQS = [
   },
   {
     question: 'When will I get it?',
-    answer: 'We email your free scorecard after reviewing the public signals we can verify. You do not need to book a call to receive it.',
+    answer: 'We review the public signals we can verify and email your free scorecard within 48 hours. You do not need to book a call to receive it.',
   },
   {
     question: 'How do I get the $97 full report?',
@@ -61,7 +61,7 @@ export function AssessmentContent({
               <div className="crumbs"><Link href="/">Home</Link> / Free scorecard</div>
               <div className="eyebrow assessment-hero-eyebrow">Free Job Leak Scorecard</div>
               <h1>See where jobs slip away.</h1>
-              <p className="lede">Send your website. Get your free Job Leak Score and up to three priority findings by email. No call required.</p>
+              <p className="lede">Send your website. Get your free Job Leak Score and up to three priority findings by email within 48 hours. No call required.</p>
               <div id="assessment-form" className="assessment-form-anchor">
                 <AssessmentForm surface="page" defaultWebsite={defaultWebsite} defaultTrade={defaultTrade} />
                 <div id="assessment-consent-slot" />
@@ -127,7 +127,7 @@ export function AssessmentContent({
               <h3>Job Leak Score + priority findings</h3>
               <ul className="check">
                 <li><CheckIcon /><span>Your score and up to three prioritized findings</span></li>
-                <li><CheckIcon /><span>Emailed after our review</span></li>
+                <li><CheckIcon /><span>Emailed within 48 hours</span></li>
                 <li><CheckIcon /><span>Yours to keep, with no call required</span></li>
               </ul>
               <a className="btn btn-m btn-primary" href="#assessment-form">Get my free scorecard</a>
@@ -157,7 +157,7 @@ export function AssessmentContent({
             <div className="steps assessment-steps">
               <div className="step"><span className="n">1</span><div><h3>We review your public paths</h3><p>We check how a customer can reach you from your site and listing.</p></div></div>
               <div className="step"><span className="n">2</span><div><h3>We prioritize the findings</h3><p>Your free scorecard names up to three places to look at first.</p></div></div>
-              <div className="step"><span className="n">3</span><div><h3>It lands in your inbox</h3><p>We email your scorecard after review. A call is optional.</p></div></div>
+              <div className="step"><span className="n">3</span><div><h3>It lands in your inbox</h3><p>We email your scorecard within 48 hours. A call is optional.</p></div></div>
             </div>
           </div>
           <div>

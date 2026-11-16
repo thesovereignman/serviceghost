@@ -23,6 +23,11 @@ export async function GET(request: NextRequest) {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
       apiVersion: '2026-09-30.endive',
     })
+    const price = await stripe.prices.retrieve(priceId)
+    if (!price.active || price.currency !== 'usd' || price.unit_amount !== 9700 || price.type !== 'one_time') {
+      console.error('[stripe-checkout] configured scorecard price does not match the $97 offer')
+      return NextResponse.json({ error: 'Scorecard unlock is temporarily unavailable' }, { status: 503 })
+    }
     
     const origin = request.nextUrl.origin
     const consented = request.headers.get('sec-gpc') !== '1'

@@ -5,7 +5,7 @@ import { type AssessmentSurface } from '@/lib/analytics/events'
 export const metadata = pageMetadata({
   title: 'Start your Job Leak Scorecard | Service Ghost',
   description:
-    'Send your website, name, email, mobile, business name and trade. Get your Job Leak Score by email after review.',
+    'Send your website, name, email, mobile, business name and trade. Get your Job Leak Score by email within 48 hours.',
   path: '/assessment/start',
   absolute: true,
   noIndex: true,
@@ -37,7 +37,7 @@ export default async function AssessmentStartPage({
             </div>
             <h1>Tell us where to send it.</h1>
             <p className="lede">
-              Website, name, email, mobile, business name and trade. The scorecard is emailed after review.
+              Website, name, email, mobile, business name and trade. The scorecard is emailed within 48 hours.
               After you send this, pick a 15-minute slot with Jason.
             </p>
           </div>

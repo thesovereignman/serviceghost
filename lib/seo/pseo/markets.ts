@@ -397,7 +397,7 @@ export function marketFaqs(market: Market): { question: string; answer: string }
     },
     {
       question: `How do I start in ${market.name}?`,
-      answer: `Get a free Job Leak Scorecard by email after review, then talk to Jason for 15 minutes if you want help. The call is free and optional. The Ghost System is $4,997 and goes live in 72 business hours of intake and access, or we work free until it is.`,
+      answer: `Get a free Job Leak Scorecard by email within 48 hours, then talk to Jason for 15 minutes if you want help. The call is free and optional. The Ghost System is $4,997 and goes live in 72 business hours of intake and access, or we work free until it is.`,
     },
   ]
 }

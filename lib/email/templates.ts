@@ -60,7 +60,7 @@ export function generateScorecardConfirmationEmail(params: {
               </p>
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
-                We'll review the public information we can verify for your business and email your personalized scorecard when it's ready. No call is required to receive it.
+                We'll review the public information we can verify for your business and email your personalized scorecard within 48 hours. No call is required to receive it.
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">

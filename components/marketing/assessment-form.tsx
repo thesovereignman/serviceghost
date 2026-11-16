@@ -107,7 +107,7 @@ export function AssessmentForm({
       return <div className="form" role="status">
         <div className="eyebrow">Request received</div>
         <h2 style={{ fontSize: 'clamp(28px, 4vw, 36px)', margin: 0 }}>Your scorecard is on its way.</h2>
-        <p>We&apos;ll email your free scorecard after review. No call is required.</p>
+        <p>We&apos;ll email your free scorecard within 48 hours. No call is required.</p>
         <a href={state.bookUrl}>Want help with the findings? Book an optional 15-minute call.</a>
       </div>
     }
@@ -223,10 +223,10 @@ export function AssessmentForm({
       </button>
       <p className="cap" style={{ textAlign: 'center' }}>
         {quick
-          ? 'Free. No call required. We email your scorecard after review.'
+          ? 'Free. No call required. We email your scorecard within 48 hours.'
           : epic
           ? `No required sales call. Your kit is ready immediately after your request is saved. The scorecard lands in ${SCORECARD_DELIVERY_TIMING}.`
-          : 'The scorecard is emailed after review. After you send this, pick a 15-minute slot with Jason.'}
+          : 'The scorecard is emailed within 48 hours. After you send this, pick a 15-minute slot with Jason.'}
       </p>
       {quick ? <p className="cap">We use your email to deliver the scorecard. <a href="/privacy">Privacy Policy</a></p> : null}
       {epic ? <p className="cap">We use these details to prepare and deliver your requested scorecard. Submitting does not opt you into marketing email or SMS. <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></p> : null}

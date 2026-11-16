@@ -147,7 +147,7 @@ export async function renderOutwardOgCard() {
                 maxWidth: 840,
               }}
             >
-              A free Job Leak Scorecard based on public signals, emailed after review.
+              A free Job Leak Scorecard based on public signals, emailed within 48 hours.
             </div>
           </div>
 
