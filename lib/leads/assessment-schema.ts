@@ -44,3 +44,20 @@ export const assessmentSchema = z.object({
     .refine(isAssessmentTrade, 'Pick a trade from the list, or Other.'),
   smsConsent: z.boolean().optional(),
 })
+
+/** The public scorecard only needs a site to inspect and an inbox for delivery. */
+export const assessmentPageSchema = z.object({
+  website: websiteField,
+  email: assessmentSchema.shape.email,
+  businessType: z.string().optional(),
+}).transform(({ website, email, businessType }) => ({
+  website,
+  email,
+  // Existing downstream systems expect a nonempty contact name; email copy
+  // can safely say "Hi there" until the prospect chooses to share a name.
+  name: 'there',
+  phone: null,
+  businessName: null,
+  businessType: businessType && isAssessmentTrade(businessType) ? businessType : null,
+  smsConsent: false,
+}))

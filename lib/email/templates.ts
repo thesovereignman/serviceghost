@@ -28,7 +28,7 @@ export function generateScorecardConfirmationEmail(params: {
   const launchCallUrl = trackedBookUrl('confirmation', params.leadId)
   
   return {
-    subject: `Your Job Leak Scorecard is being prepared — ${params.website}`,
+    subject: `We received your Job Leak Scorecard request — ${params.website}`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -44,7 +44,7 @@ export function generateScorecardConfirmationEmail(params: {
           <!-- Header -->
           <tr>
             <td style="padding:40px 40px 24px;text-align:center;border-bottom:1px solid #f0f0f0">
-              <h1 style="margin:0;font-size:28px;font-weight:600;color:#111">Job Leak Scorecard Queued</h1>
+              <h1 style="margin:0;font-size:28px;font-weight:600;color:#111">Scorecard request received</h1>
             </td>
           </tr>
           
@@ -60,13 +60,11 @@ export function generateScorecardConfirmationEmail(params: {
               </p>
               
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
-                We're analyzing your site right now to see where leads are slipping through the cracks. 
-                You'll get your personalized scorecard in the next 24 to 48 hours.
+                We'll review the public information we can verify for your business and email your personalized scorecard within 48 hours. No call is required to receive it.
               </p>
               
               <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#333">
-                In the meantime, want to fast-track this? <strong>Fix My Leaks</strong> (15 minutes, no obligation) and we'll walk 
-                through your biggest lead-capture opportunities together.
+                If you'd like help sooner, book an optional 15-minute call and we can discuss your lead-capture opportunities.
               </p>
               
               <!-- CTA Button -->

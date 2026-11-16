@@ -4,7 +4,7 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react'
 import { submitAssessment, type AssessmentState } from '@/app/(marketing)/assessment/actions'
 import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { captureEvent } from '@/lib/analytics/posthog'
-import { EVENT, type AssessmentSurface } from '@/lib/analytics/events'
+import { ASSESSMENT_PAGE_VARIANT, EVENT, type AssessmentSurface } from '@/lib/analytics/events'
 import { browserOptionalTrackingConsent } from '@/lib/analytics/consent'
 import { extractFirstTouchFromSearch } from '@/lib/analytics/first-touch'
 import { assessmentSchema } from '@/lib/leads/assessment-schema'
@@ -24,6 +24,7 @@ export function AssessmentForm({
   defaultTrade?: string
 }) {
   const epic = surface === 'epic'
+  const quick = surface === 'page'
   const id = useId()
   const formRef = useRef<HTMLFormElement>(null)
   const submitting = useRef(false)
@@ -61,7 +62,6 @@ export function AssessmentForm({
 
   useEffect(() => {
     if (state?.status !== 'success') return
-    let active = true
     if (state.leadId && trackedLead.current?.id !== state.leadId) {
       const queued = trackConfirmedMetaBrowserEvent('Lead', state.leadId)
       trackedLead.current = {
@@ -69,6 +69,8 @@ export function AssessmentForm({
         wait: queued ? waitForMetaBrowserDispatch() : Promise.resolve(false),
       }
     }
+    if (quick) return
+    let active = true
     const wait = state.leadId && trackedLead.current?.id === state.leadId
       ? trackedLead.current.wait
       : Promise.resolve(false)
@@ -80,13 +82,16 @@ export function AssessmentForm({
       }
     })
     return () => { active = false }
-  }, [state])
+  }, [state, quick])
 
   function onStarted() {
     if (started.current) return
     if (epic && browserOptionalTrackingConsent() !== 'granted') return
     started.current = true
-    captureEvent(EVENT.assessment_started, { surface })
+    captureEvent(EVENT.assessment_started, {
+      surface,
+      ...(quick ? { assessment_variant: ASSESSMENT_PAGE_VARIANT } : {}),
+    })
     if (epic) captureEvent(EVENT.epic_scorecard_form_started, { surface: 'epic' })
   }
 
@@ -98,6 +103,14 @@ export function AssessmentForm({
   })
 
   if (state?.status === 'success') {
+    if (quick) {
+      return <div className="form" role="status">
+        <div className="eyebrow">Request received</div>
+        <h2 style={{ fontSize: 'clamp(28px, 4vw, 36px)', margin: 0 }}>Your scorecard is on its way.</h2>
+        <p>We&apos;ll email your free scorecard within 48 hours. No call is required.</p>
+        <a href={state.bookUrl}>Want help with the findings? Book an optional 15-minute call.</a>
+      </div>
+    }
     return <p role="status">Scorecard request received. <a href={state.bookUrl}>{epic ? 'Open your listener bonus' : 'Continue to booking'}</a>.</p>
   }
 
@@ -106,9 +119,10 @@ export function AssessmentForm({
       if (submitting.current || pending) event.preventDefault()
       else submitting.current = true
     }}>
-      <div className="eyebrow">Your site and how to reach you</div>
+      <div className="eyebrow">{quick ? 'Get your free scorecard' : 'Your site and how to reach you'}</div>
       <PhIdentityFields />
       <input type="hidden" name="surface" value={surface} />
+      {quick ? <input type="hidden" name="businessType" value={values.businessType} /> : null}
       <input
         type="text"
         name="company_website"
@@ -127,7 +141,7 @@ export function AssessmentForm({
         error={fe?.website?.[0]}
         onFocus={onStarted}
       />
-      <Field
+      {!quick ? <Field
         {...fieldProps('name')}
         label="Your name"
         name="name"
@@ -135,7 +149,7 @@ export function AssessmentForm({
         autoComplete="name"
         error={fe?.name?.[0]}
         onFocus={onStarted}
-      />
+      /> : null}
       <Field
         {...fieldProps('email')}
         label={epic ? 'Where should we send the scorecard?' : 'Email'}
@@ -147,7 +161,7 @@ export function AssessmentForm({
         error={fe?.email?.[0]}
         onFocus={onStarted}
       />
-      <Field
+      {!quick ? <Field
         {...fieldProps('phone')}
         label="Mobile"
         name="phone"
@@ -157,8 +171,8 @@ export function AssessmentForm({
         inputMode="tel"
         error={fe?.phone?.[0]}
         onFocus={onStarted}
-      />
-      <Field
+      /> : null}
+      {!quick ? <Field
         {...fieldProps('businessName')}
         label="Business name"
         name="businessName"
@@ -166,8 +180,8 @@ export function AssessmentForm({
         autoComplete="organization"
         error={fe?.businessName?.[0]}
         onFocus={onStarted}
-      />
-      <label className="fl" htmlFor={`${id}-businessType`}>
+      /> : null}
+      {!quick ? <label className="fl" htmlFor={`${id}-businessType`}>
         Trade
         <select
           id={`${id}-businessType`}
@@ -191,8 +205,8 @@ export function AssessmentForm({
           ))}
         </select>
         {fe?.businessType?.[0] ? <div id={`${id}-businessType-error`} className="field-err">{fe.businessType[0]}</div> : null}
-      </label>
-      {!epic ? <label className="check-row">
+      </label> : null}
+      {!epic && !quick ? <label className="check-row">
         <input type="checkbox" name="smsConsent" value="on" />
         <span>
           Jason may text this mobile once with your Job Leak Score. Msg &amp; data rates may apply.
@@ -204,14 +218,17 @@ export function AssessmentForm({
           {state.error}
         </p>
       ) : null}
-      <button type="submit" disabled={pending} className="btn btn-l btn-ink">
-        {pending ? (epic ? 'Sending your request…' : 'Reading your site…') : (epic ? 'Get My Free Scorecard + Bonus Kit' : 'Send me the scorecard')}
+      <button type="submit" disabled={pending} className={quick ? 'btn btn-l btn-primary' : 'btn btn-l btn-ink'}>
+        {pending ? 'Sending your request…' : (epic ? 'Get My Free Scorecard + Bonus Kit' : quick ? 'Get my free scorecard' : 'Send me the scorecard')}
       </button>
       <p className="cap" style={{ textAlign: 'center' }}>
-        {epic
+        {quick
+          ? 'Free. No call required. We email your scorecard within 48 hours.'
+          : epic
           ? `No required sales call. Your kit is ready immediately after your request is saved. The scorecard lands in ${SCORECARD_DELIVERY_TIMING}.`
-          : `The scorecard lands in ${SCORECARD_DELIVERY_TIMING}. After you send this, pick a 15-minute slot with Jason.`}
+          : 'The scorecard is emailed within 48 hours. After you send this, pick a 15-minute slot with Jason.'}
       </p>
+      {quick ? <p className="cap">We use your email to deliver the scorecard. <a href="/privacy">Privacy Policy</a></p> : null}
       {epic ? <p className="cap">We use these details to prepare and deliver your requested scorecard. Submitting does not opt you into marketing email or SMS. <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></p> : null}
     </form>
   )

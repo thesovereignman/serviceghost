@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import {
   browserOptionalTrackingConsent,
@@ -26,14 +27,28 @@ export function useOptionalTrackingConsent(): OptionalTrackingConsent | 'unread'
 export function TrackingConsentBanner() {
   const pathname = usePathname()
   const consent = useOptionalTrackingConsent()
+  const [assessmentSlot, setAssessmentSlot] = useState<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setAssessmentSlot(pathname === '/assessment' ? document.getElementById('assessment-consent-slot') : null)
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [pathname])
+
   if (consent !== null || isInternalPath(pathname || '/')) return null
 
-  return (
+  const onAssessment = pathname === '/assessment'
+  if (onAssessment && !assessmentSlot) return null
+
+  const banner = (
     <aside
       aria-label="Optional tracking preference"
       style={{
-        position: 'fixed', bottom: 16, left: 16, right: 16, zIndex: 1000,
-        maxWidth: 720, margin: '0 auto', padding: 18, background: '#F5F0E3',
+        ...(onAssessment
+          ? { position: 'static' as const, width: '100%', margin: '16px 0 0' }
+          : { position: 'fixed' as const, bottom: 16, left: 16, right: 16, zIndex: 1000, maxWidth: 720, margin: '0 auto' }),
+        padding: 18, background: '#F5F0E3',
         color: '#1D211E', border: '1.5px solid #1D211E', boxShadow: '4px 4px 0 #1D211E',
       }}
     >
@@ -51,6 +66,7 @@ export function TrackingConsentBanner() {
       </div>
     </aside>
   )
+  return onAssessment ? createPortal(banner, assessmentSlot!) : banner
 }
 
 const buttonStyle: React.CSSProperties = {

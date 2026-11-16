@@ -7,7 +7,8 @@ import { isSafeThirdPartyUrl } from '@/lib/analytics/internal'
 /** Preserve chat on ordinary marketing pages without loading it on prefill URLs. */
 export function SafeWidgoWidget() {
   const pathname = usePathname()
-  if (typeof window === 'undefined'
+  if (pathname === '/assessment'
+    || typeof window === 'undefined'
     || !isSafeThirdPartyUrl(pathname || '/', window.location.search)) return null
 
   return (

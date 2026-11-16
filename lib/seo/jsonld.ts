@@ -246,7 +246,7 @@ export const FLAGSHIP_OFFERS: OfferInput[] = [
   {
     name: 'Job Leak Scorecard',
     description:
-      'Free scorecard: your Job Leak Score and your top 3 leaks, back in 24 to 48 hours.',
+      'Free scorecard: your Job Leak Score and up to three priority findings, emailed within 48 hours.',
     price: '0',
     url: '/assessment',
   },

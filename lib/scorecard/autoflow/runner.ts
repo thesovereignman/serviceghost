@@ -312,7 +312,8 @@ function scorecardPublicUrls(leadId: string, teaserPath: string) {
   }
 }
 
-async function deliverTeaser(
+/** Called after generation and by the retry sweep; exported for delivery regression tests. */
+export async function deliverTeaser(
   lead: { id: string; name: string; email: string; websiteUrl: string | null },
   payload: V3ReportPayload,
   teaserPath: string
@@ -343,7 +344,7 @@ async function deliverTeaser(
   }
 
   try {
-    await sendScorecardTeaserEmail({
+    const sent = await sendScorecardTeaserEmail({
       email: lead.email,
       name: lead.name,
       businessName: payload.businessName,
@@ -355,8 +356,10 @@ async function deliverTeaser(
         comparison: f.fact,
       })),
       teaserUrl: `${appUrl.replace(/\/$/, '')}${teaserPath}`,
+      fullReportUrl: `${appUrl.replace(/\/$/, '')}/scorecard/${lead.id}/v3#unlock`,
       leadId: lead.id,
     })
+    if (!sent.success) throw new Error('Scorecard teaser email was not sent')
     await db
       .update(scorecardV3Reports)
       .set({ teaserEmailSentAt: new Date(), updatedAt: new Date() })

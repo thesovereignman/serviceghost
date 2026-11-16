@@ -25,11 +25,13 @@ export function DaylightNav() {
   const servicesOn = isServicesPath(pathname)
   const careOn = isOn(pathname, '/ghost-care')
   const pricingOn = isOn(pathname, '/pricing')
+  const scorecardOn = pathname === '/assessment'
 
   const closeMobile = useCallback(() => setMobileOpen(false), [])
 
   useEffect(() => {
-    closeMobile()
+    const frame = window.requestAnimationFrame(closeMobile)
+    return () => window.cancelAnimationFrame(frame)
   }, [pathname, closeMobile])
 
   useEffect(() => {
@@ -90,12 +92,12 @@ export function DaylightNav() {
         </nav>
         <div className="nav-right">
           <TrackedLink
-            href="/book"
-            ctaId="nav_book"
-            ctaText="Fix My Leaks"
+            href={scorecardOn ? '#assessment-form' : '/book'}
+            ctaId={scorecardOn ? 'nav_scorecard' : 'nav_book'}
+            ctaText={scorecardOn ? 'Get free scorecard' : 'Fix My Leaks'}
             className="btn btn-s btn-primary"
           >
-            Fix My Leaks
+            {scorecardOn ? 'Free Scorecard' : 'Fix My Leaks'}
           </TrackedLink>
           <button
             type="button"

@@ -68,7 +68,7 @@ export function renderTeaserHtml(report: V3ReportPayload): string {
         <div class="cover-score mono"><b>${teaser.score}</b>/100<br><span>${teaser.earned} of ${teaser.measuredMax} pts measured</span></div>
       </div>
       <h1>${esc(report.verdict)}</h1>
-      <p class="cdesc">This is a teaser of your Scorecard 3.0. The remaining sections stay locked until you walk through them with Jason.</p>
+      <p class="cdesc">Your free scorecard is below. The full report has more findings and evidence and is available for $97.</p>
     </div>
   </section>
   <section class="card" id="fix">
@@ -82,9 +82,10 @@ export function renderTeaserHtml(report: V3ReportPayload): string {
   <div class="lockwrap">
     <div class="lockcta">
       <div class="lockcard">
-        <h2>The rest of the report is on the walkthrough</h2>
+        <h2>See the rest of your report</h2>
         <p>${locked.map(esc).join(', ')}, and the full receipts.</p>
-        <p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></p>
+        <p><a class="btn" href="/scorecard/${esc(encodeURIComponent(report.leadId))}/v3#unlock">See the full report option: $97</a></p>
+        <p><a href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">Want help? Book an optional 15-minute call</a>.</p>
         <p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p>
       </div>
     </div>
@@ -102,7 +103,7 @@ function lockedSectionsPlaceholder(): string {
 }
 
 function bookBlock(): string {
-  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><span>JU</span></div><div><h2>${esc(CTA_LABEL)}</h2><p>Jason Ultraman, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><div class="cal-h mono">Service Ghost calendar · 15 min walkthrough</div><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
+  return `<section class="card book" id="book"><div class="bk-l"><div class="face"><span>JR</span></div><div><h2>${esc(CTA_LABEL)}</h2><p>Jason Rashidnia, Service Ghost walks you through this scorecard: what each finding means and what to fix first. No pitch deck, no price list.</p><p class="contact">Rather talk now? Call <a class="link" href="tel:${CONTACT_PHONE_E164}">${CONTACT_PHONE_DISPLAY}</a> or <a class="link" href="sms:${CONTACT_PHONE_E164}">text Jason</a>.</p><a class="btn" href="${BOOK_URL}" target="_blank" rel="noopener noreferrer">${esc(CTA_BUTTON)}</a></div></div><div class="cal"><div class="cal-h mono">Service Ghost calendar · 15 min walkthrough</div><iframe src="${BOOKING_IFRAME_SRC}" title="Launch Call calendar" style="width:100%;height:640px;border:0" loading="lazy"></iframe></div></section>`
 }
 
 /** Used by tests: the full 3.0 HTML is generated, then the teaser is a subset. */
