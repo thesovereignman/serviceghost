@@ -64,6 +64,7 @@ export function AssessmentContent({
               <p className="lede">Send your website. Get your free Job Leak Score and up to three priority findings in 24 to 48 hours. No call required.</p>
               <div id="assessment-form" className="assessment-form-anchor">
                 <AssessmentForm surface="page" defaultWebsite={defaultWebsite} defaultTrade={defaultTrade} />
+                <div id="assessment-consent-slot" />
               </div>
             </div>
             <div className="assessment-hero-visual">
