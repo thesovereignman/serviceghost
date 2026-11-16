@@ -9,7 +9,7 @@ export const PRICING_FAQS = [
   {
     question: 'What does the free Job Leak Scorecard include?',
     answer:
-      'Your Job Leak Score and your top 3 leaks, back in 24 to 48 hours. No call required, and it is yours to keep whether or not you buy.',
+      'Your Job Leak Score and up to three priority findings, emailed after review. No call required, and it is yours to keep whether or not you buy.',
   },
   {
     question: 'Do I own my account and data?',
@@ -37,7 +37,7 @@ export const ASSESSMENT_FAQS = [
   {
     question: 'What is a Job Leak Scorecard?',
     answer:
-      'A free scorecard: your Job Leak Score and your top 3 leaks across missed calls, mobile capture, your Google listing, forms, and estimate follow-up. Back in 24 to 48 hours.',
+      'A free scorecard: your Job Leak Score and up to three priority findings from public website, local search, and AI visibility signals. Emailed after review.',
   },
   {
     question: 'Is this an SEO audit?',
@@ -47,7 +47,7 @@ export const ASSESSMENT_FAQS = [
   {
     question: 'What happens after I submit my site?',
     answer:
-      'The scan runs and the scorecard lands in your inbox in 24 to 48 hours. Want the leaks fixed? Talk to Jason for 15 minutes, free and no obligation.',
+      'We review public signals and email your scorecard afterward. A 15-minute call with Jason is optional and free.',
   },
 ] as const
 

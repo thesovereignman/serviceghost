@@ -226,7 +226,7 @@ export function AssessmentForm({
           ? 'Free. No call required. We email your scorecard after review.'
           : epic
           ? `No required sales call. Your kit is ready immediately after your request is saved. The scorecard lands in ${SCORECARD_DELIVERY_TIMING}.`
-          : `The scorecard lands in ${SCORECARD_DELIVERY_TIMING}. After you send this, pick a 15-minute slot with Jason.`}
+          : 'The scorecard is emailed after review. After you send this, pick a 15-minute slot with Jason.'}
       </p>
       {quick ? <p className="cap">We use your email to deliver the scorecard. <a href="/privacy">Privacy Policy</a></p> : null}
       {epic ? <p className="cap">We use these details to prepare and deliver your requested scorecard. Submitting does not opt you into marketing email or SMS. <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></p> : null}

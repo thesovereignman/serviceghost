@@ -65,7 +65,7 @@ export const SOLUTIONS_WHAT: SolutionsEntry[] = [
   {
     href: '/assessment',
     label: 'Free Job Leak Score',
-    description: 'Your score and top 3 leaks, back in 24 to 48 hours.',
+    description: 'Free score and up to three priority findings by email.',
   },
 ]
 

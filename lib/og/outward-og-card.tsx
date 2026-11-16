@@ -147,7 +147,7 @@ export async function renderOutwardOgCard() {
                 maxWidth: 840,
               }}
             >
-              A free assessment of your online presence, back in 24 to 48 hours.
+              A free Job Leak Scorecard based on public signals, emailed after review.
             </div>
           </div>
 
