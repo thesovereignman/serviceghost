@@ -6,7 +6,7 @@ import { breadcrumbSchema, faqPageSchema, graphSchema, serviceSchema } from '@/l
 export const metadata = pageMetadata({
   title: 'Free Job Leak Scorecard for Contractors | Service Ghost',
   description:
-    'Send your website for a free Job Leak Score and up to three priority findings. No call required. Emailed in 24 to 48 hours.',
+    'Send your website for a free Job Leak Score and up to three priority findings from public signals. No call required; your scorecard is emailed after review.',
   path: '/assessment',
   absolute: true,
 })
@@ -20,7 +20,7 @@ const assessmentJsonLd = graphSchema(
     name: 'Job Leak Scorecard',
     serviceType: 'Free website and local visibility scorecard for contractors',
     description:
-      'Free Job Leak Score and up to three prioritized findings from public website and visibility signals. Emailed in 24 to 48 hours.',
+      'Free Job Leak Score and up to three prioritized findings from public website and visibility signals. Emailed after review.',
     url: '/assessment',
     offers: [
       {
