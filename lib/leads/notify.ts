@@ -178,6 +178,7 @@ export async function sendScorecardTeaserEmail(params: {
   verdict: string
   leaks: Array<{ title: string; comparison: string }>
   teaserUrl: string
+  fullReportUrl: string
   leadId?: string
 }): Promise<{ success: boolean }> {
   if (!isSESConfigured() && !env.RESEND_API_KEY) {
@@ -193,6 +194,7 @@ export async function sendScorecardTeaserEmail(params: {
     verdict: params.verdict,
     leaks: params.leaks,
     teaserUrl: params.teaserUrl,
+    fullReportUrl: params.fullReportUrl,
     bookUrl: BOOK_URL,
     leadId: params.leadId,
   })

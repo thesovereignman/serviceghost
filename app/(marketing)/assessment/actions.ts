@@ -6,7 +6,7 @@ import { cookies } from 'next/headers'
 import { db } from '@/db'
 import { leads, type Lead } from '@/db/schema'
 import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
-import { assessmentSchema } from '@/lib/leads/assessment-schema'
+import { assessmentPageSchema, assessmentSchema } from '@/lib/leads/assessment-schema'
 import { buildBookingRedirectUrl } from '@/lib/marketing/booking'
 import { buildEpicAttribution, epicAttributionNote, EPIC_THANKS_PATH } from '@/lib/marketing/epic'
 import {
@@ -16,6 +16,7 @@ import {
   parseVisitorSessionId,
 } from '@/lib/analytics/posthog-server'
 import {
+  ASSESSMENT_PAGE_VARIANT,
   buildAssessmentSubmittedProperties,
   EVENT,
   type AssessmentSurface,
@@ -148,14 +149,17 @@ async function recordAssessmentAnalytics(opts: {
       visitorDistinctId: parseVisitorDistinctId(opts.formData.get('ph_distinct_id')),
       leadId: opts.lead.id,
       event: 'assessment_submitted',
-      properties: buildAssessmentSubmittedProperties({
-        leadId: opts.lead.id,
-        surface: opts.surface,
-        isRepeatEmail: opts.isRepeatEmail,
-        sessionId: parseVisitorSessionId(opts.formData.get('ph_session_id')),
-        currentUrl: parseHiddenField(opts.formData.get('ph_current_url'), 2000),
-        firstTouch,
-      }),
+      properties: {
+        ...buildAssessmentSubmittedProperties({
+          leadId: opts.lead.id,
+          surface: opts.surface,
+          isRepeatEmail: opts.isRepeatEmail,
+          sessionId: parseVisitorSessionId(opts.formData.get('ph_session_id')),
+          currentUrl: parseHiddenField(opts.formData.get('ph_current_url'), 2000),
+          firstTouch,
+        }),
+        ...(opts.surface === 'page' ? { assessment_variant: ASSESSMENT_PAGE_VARIANT } : {}),
+      },
     })
     if (opts.surface === 'epic') {
       await captureIdentifiedServerEvent({
@@ -238,6 +242,13 @@ function scheduleLeadSideEffects(opts: {
 }
 
 function parseAssessmentForm(formData: FormData, surface: AssessmentSurface) {
+  if (surface === 'page') {
+    return assessmentPageSchema.safeParse({
+      website: formData.get('website'),
+      email: formData.get('email'),
+      businessType: formData.get('businessType') ?? undefined,
+    })
+  }
   return assessmentSchema.safeParse({
     website: formData.get('website'),
     name: formData.get('name'),
@@ -275,6 +286,7 @@ export async function submitAssessment(
   const notes = [
     'Job Leak Assessment request',
     surface === 'hero' || surface === 'start' ? `(${surface})` : '',
+    surface === 'page' ? 'Contact name and mobile not requested; reply by email.' : '',
     smsConsent
       ? 'SMS consent: yes — may text once with score.'
       : 'SMS consent: not given.',
@@ -283,11 +295,11 @@ export async function submitAssessment(
     .filter(Boolean)
     .join(' ')
 
-  const bookUrl = epic ? EPIC_THANKS_PATH : buildBookingRedirectUrl({
+  const bookUrl = epic ? EPIC_THANKS_PATH : surface === 'page' ? '/book' : buildBookingRedirectUrl({
     name,
     email,
-    phone,
-    trade: businessType,
+    phone: phone ?? '',
+    trade: businessType ?? '',
     website,
   })
 

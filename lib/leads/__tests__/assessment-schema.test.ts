@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assessmentSchema } from '../assessment-schema'
+import { assessmentPageSchema, assessmentSchema } from '../assessment-schema'
 
 const valid = {
   website: 'https://marinosplumbing.com/contact',
@@ -28,5 +28,34 @@ describe('assessmentSchema', () => {
 
   it('accepts Other as a trade', () => {
     expect(assessmentSchema.parse({ ...valid, businessType: 'Other' }).businessType).toBe('Other')
+  })
+})
+
+describe('assessmentPageSchema', () => {
+  it('accepts only a website and email for the public scorecard', () => {
+    const parsed = assessmentPageSchema.parse({
+      website: 'https://marinosplumbing.com/contact',
+      email: 'owner@marinosplumbing.com',
+    })
+    expect(parsed).toMatchObject({
+      website: 'marinosplumbing.com',
+      email: 'owner@marinosplumbing.com',
+      name: 'there',
+      phone: null,
+      businessName: null,
+      businessType: null,
+      smsConsent: false,
+    })
+  })
+
+  it('still requires a valid website and delivery email', () => {
+    expect(assessmentPageSchema.safeParse({ website: 'not-a-domain', email: 'owner@marinosplumbing.com' }).success).toBe(false)
+    expect(assessmentPageSchema.safeParse({ website: 'marinosplumbing.com', email: 'nope' }).success).toBe(false)
+  })
+
+  it('keeps a known trade from a referring page without requiring a trade choice', () => {
+    const base = { website: 'marinosplumbing.com', email: 'owner@marinosplumbing.com' }
+    expect(assessmentPageSchema.parse({ ...base, businessType: 'Plumbing' }).businessType).toBe('Plumbing')
+    expect(assessmentPageSchema.parse({ ...base, businessType: 'unknown' }).businessType).toBeNull()
   })
 })

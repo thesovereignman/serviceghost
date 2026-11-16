@@ -12,12 +12,7 @@
  * - Line: #E7E6E1
  */
 
-import { withEmailTracking, type EmailCampaign } from '@/lib/analytics/email-links'
-import { env } from '@/lib/env'
-
-function appOrigin(appUrl = env.NEXT_PUBLIC_APP_URL): string {
-  return appUrl.replace(/\/$/, '')
-}
+import { withEmailTracking } from '@/lib/analytics/email-links'
 
 function escapeHtml(s: string): string {
   return s
@@ -32,7 +27,7 @@ const JASON_HEADSHOT_URL = 'https://serviceghost.ai/images/jason-headshot.jpg'
 const LOGO_URL = 'https://serviceghost.ai/logo.svg'
 
 /**
- * V3 Teaser Email - shows score + top 3 leaks with $97 unlock CTA
+ * V3 Teaser Email - delivers the free score and top findings, with an optional full-report link.
  */
 export function generateScorecardTeaserEmailV3(params: {
   name: string
@@ -42,14 +37,16 @@ export function generateScorecardTeaserEmailV3(params: {
   verdict: string
   leaks: Array<{ title: string; comparison: string }>
   teaserUrl: string
+  fullReportUrl: string
   bookUrl: string
   leadId?: string | null
 }): { subject: string; html: string; text: string } {
   const teaserUrl = withEmailTracking(params.teaserUrl, 'teaser', params.leadId)
+  const fullReportUrl = withEmailTracking(params.fullReportUrl, 'teaser', params.leadId)
   const bookUrl = withEmailTracking(params.bookUrl, 'teaser', params.leadId)
   const leaks = params.leaks.slice(0, 3)
 
-  const subject = `${params.businessName}: ChatGPT recommends your competitors. Here's where.`
+  const subject = `${params.businessName}: your Job Leak Scorecard is ready`
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -121,12 +118,18 @@ export function generateScorecardTeaserEmailV3(params: {
               <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
                 <tr>
                   <td align="center" style="padding:24px 0 8px">
-                    <a href="${teaserUrl}" style="display:inline-block;padding:16px 32px;background:#D84315;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-0.01em">Unlock the full report: $97</a>
+                    <a href="${teaserUrl}" style="display:inline-block;padding:16px 32px;background:#D84315;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:-0.01em">View your free scorecard</a>
                   </td>
                 </tr>
                 <tr>
                   <td align="center">
-                    <p class="text-muted" style="margin:0 0 16px;font-size:13px;color:#6B7180">Credited toward Ghost System within 30 days</p>
+                    <p class="text-muted" style="margin:0 0 16px;font-size:13px;color:#6B7180">No call or purchase required.</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center">
+                    <a href="${fullReportUrl}" style="display:inline-block;padding:12px 24px;color:#D84315;text-decoration:underline;font-size:15px;font-weight:600">See the full report option: $97</a>
+                    <p class="text-muted" style="margin:8px 0 16px;font-size:13px;color:#6B7180">Credited toward Ghost System within 30 days</p>
                   </td>
                 </tr>
               </table>
@@ -180,8 +183,11 @@ ${params.verdict}
 
 ${leaks.length > 0 ? `Top 3 leaks:\n\n${leaks.map((leak, i) => `${i + 1}. ${leak.title}\n   ${leak.comparison}`).join('\n\n')}` : ''}
 
-Unlock the full report: $97
+View your free scorecard:
 ${teaserUrl}
+
+Full report option: $97
+${fullReportUrl}
 (Credited toward Ghost System within 30 days)
 
 Fix My Leaks - 15 minutes, no obligation:

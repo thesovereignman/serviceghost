@@ -487,3 +487,43 @@ html:has(.sg-daylight .nav.is-open) body {
   .sg-daylight .book-details .card, .sg-daylight .book-details .card-sand { padding: 20px; }
   .sg-daylight .book-details .tert a, .sg-daylight .book-details a[href^="tel:"] { min-height: 44px; }
 }
+
+/* Free scorecard: keep the request ahead of other actions on narrow screens. */
+.sg-daylight .assessment-page .assessment-hero { padding-top: 40px; }
+.sg-daylight .assessment-page .assessment-hero-split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+.sg-daylight .assessment-page .assessment-hero-copy,
+.sg-daylight .assessment-page .assessment-hero-visual { min-width: 0; }
+.sg-daylight .assessment-page .assessment-hero-eyebrow { margin-top: 18px; }
+.sg-daylight .assessment-page .assessment-hero h1 { max-width: 12ch; }
+.sg-daylight .assessment-page .assessment-hero .lede { max-width: 52ch; }
+.sg-daylight .assessment-page .assessment-form-anchor { max-width: 480px; margin-top: 24px; scroll-margin-top: 24px; }
+.sg-daylight .assessment-page .assessment-hero-visual .cap { margin-top: 10px; }
+.sg-daylight .assessment-page .assessment-checks .card { display: flex; flex-direction: column; gap: 12px; }
+.sg-daylight .assessment-page .assessment-calc-intro { margin-bottom: 32px; }
+.sg-daylight .assessment-page .assessment-offer-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.sg-daylight .assessment-page .assessment-offer-card .check { margin-bottom: 12px; }
+.sg-daylight .assessment-page .assessment-offer-note { margin-top: auto; font-size: 16px; line-height: 24px; }
+.sg-daylight .assessment-page .assessment-steps { grid-template-columns: 1fr; gap: 12px; }
+.sg-daylight .assessment-page .assessment-steps .step { flex-direction: row; align-items: flex-start; gap: 16px; }
+.sg-daylight .assessment-page .assessment-steps .n { font-size: 32px; }
+.sg-daylight .assessment-page .assessment-final { text-align: center; }
+.sg-daylight .assessment-page .assessment-final h2 { margin: 0 auto 18px; }
+.sg-daylight .assessment-page .assessment-final .lede { margin: 0 auto 28px; }
+.sg-daylight .assessment-page .assessment-final-secondary { margin-top: 20px; }
+.sg-daylight .assessment-page .assessment-final-secondary a { color: var(--sg-on-ink); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 900px) {
+  .sg-daylight .assessment-page .assessment-hero { padding: 22px 0 48px; }
+  .sg-daylight .assessment-page .assessment-hero-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .sg-daylight .assessment-page .assessment-hero-eyebrow { margin-top: 8px; }
+  .sg-daylight .assessment-page .assessment-hero h1 { font-size: clamp(38px, 10vw, 44px); line-height: 1.04; margin: 8px 0 12px; }
+  .sg-daylight .assessment-page .assessment-hero .lede { font-size: 16px; line-height: 24px; }
+  .sg-daylight .assessment-page .assessment-form-anchor { margin-top: 18px; }
+  .sg-daylight .assessment-page .assessment-form-anchor .form { padding: 18px; gap: 12px; }
+  .sg-daylight .assessment-page .assessment-hero-visual .cap { font-size: 14px; line-height: 21px; }
+  .sg-daylight .assessment-page .assessment-offer-card .btn { width: 100%; }
+  .sg-daylight .assessment-page .assessment-final .btn { width: 100%; }
+}

@@ -7,6 +7,7 @@ import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_E164,
   CTA_LABEL,
+  PREPARED_BY,
 } from '../constants'
 import { fixtureV3Report } from '../fixture-report'
 import { renderV3Html } from '../html'
@@ -49,6 +50,9 @@ describe('Scorecard 3.0 HTML', () => {
     expect(html).toContain('id="appendix"')
     expect(html).toContain(CTA_LABEL)
     expect(html).toContain(`<b>${report.result.scores.total}</b>/100`)
+    expect(html).toContain(PREPARED_BY)
+    expect(html).toContain('Jason Rashidnia')
+    expect(html).not.toContain('Jason Ultraman')
     assertClean(html, 'full')
   })
 
@@ -57,6 +61,10 @@ describe('Scorecard 3.0 HTML', () => {
     expect(teaser).toContain(report.findings[0]!.title)
     expect(teaser).toContain('lockwrap')
     expect(teaser).toContain('noindex')
+    expect(teaser).toContain(PREPARED_BY)
+    expect(teaser).toContain(`/scorecard/${report.leadId}/v3#unlock`)
+    expect(teaser).toContain('Jason Rashidnia')
+    expect(teaser).not.toContain('Jason Ultraman')
     assertClean(teaser, 'teaser')
   })
 

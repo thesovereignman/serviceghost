@@ -17,6 +17,9 @@ export type AnalyticsEventName = (typeof EVENT)[keyof typeof EVENT]
 
 export type AssessmentSurface = 'page' | 'landing' | 'hero' | 'assessment' | 'start' | 'epic'
 
+/** Separates the two-field public scorecard flow from earlier page visits. */
+export const ASSESSMENT_PAGE_VARIANT = 'goodui_two_field_v1'
+
 export type CtaClickedProps = {
   cta_id: string
   cta_text: string

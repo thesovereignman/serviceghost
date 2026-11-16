@@ -10,7 +10,7 @@ export const BOOKING_IFRAME_SRC =
 export const CONTACT_PHONE_DISPLAY = '(774) 446-7821'
 export const CONTACT_PHONE_E164 = '+17744467821'
 
-export const PREPARED_BY = 'Prepared by Jason Ultraman · Service Ghost'
+export const PREPARED_BY = 'Prepared by Jason Rashidnia · Service Ghost'
 export const CTA_LABEL = 'Fix My Leaks'
 export const CTA_BUTTON = 'Fix My Leaks'
 

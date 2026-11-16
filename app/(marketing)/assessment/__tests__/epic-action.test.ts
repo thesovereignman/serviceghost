@@ -169,4 +169,33 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
     expect(values.notes).toContain('SMS consent: yes')
     expect(values.notes).not.toContain('EPIC')
   })
+
+  it('saves a two-field page request without forcing a booking or inventing SMS consent', async () => {
+    mocks.consent.mockResolvedValue(true)
+    const data = new FormData()
+    data.set('surface', 'page')
+    data.set('website', 'https://example.com/contact')
+    data.set('email', fixture.email)
+
+    expect(await submitAssessment(null, data)).toEqual({ status: 'success', bookUrl: '/book', leadId: fixture.id })
+    expect(mocks.values).toHaveBeenCalledWith(expect.objectContaining({
+      name: 'there',
+      email: fixture.email,
+      phone: null,
+      websiteUrl: 'https://example.com',
+      businessName: null,
+      businessType: null,
+    }))
+    expect(mocks.values.mock.calls[0][0].notes).toContain('Contact name and mobile not requested; reply by email.')
+    expect(mocks.values.mock.calls[0][0].notes).toContain('SMS consent: not given.')
+    await flushAfter()
+    expect(mocks.confirmation).toHaveBeenCalledOnce()
+    expect(mocks.analytics).toHaveBeenCalledWith(expect.objectContaining({
+      event: 'assessment_submitted',
+      properties: expect.objectContaining({
+        surface: 'page',
+        assessment_variant: 'goodui_two_field_v1',
+      }),
+    }))
+  })
 })
