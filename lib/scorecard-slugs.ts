@@ -22,6 +22,11 @@ export type ScorecardSlugEntry = {
   prospectId: string
   businessName: string
   kind: ScorecardSlugKind
+  /**
+   * If set, the slug route rewrites to this existing app path (200, not a
+   * redirect). Used for pre-v3 bundled pages that are not static v3 HTML.
+   */
+  rewritePath?: string
 }
 
 /**
@@ -47,6 +52,165 @@ export const SCORECARD_SLUGS: readonly ScorecardSlugEntry[] = [
     prospectId: 'aeb1056f-f6f7-4fd4-8dc2-a92454ced8d2',
     businessName: 'HYPH MIND',
     kind: 'full',
+  },
+  {
+    slug: 'proceed-access-score',
+    prospectId: '6d7c0a3a-4202-4d6a-a193-a5cf84c51027',
+    businessName: 'Proceed Access',
+    kind: 'full',
+  },
+  {
+    slug: 'power-access-control-score',
+    prospectId: 'df94e858-fc38-430e-889b-13277e222de6',
+    businessName: 'Power Access Control',
+    kind: 'full',
+  },
+  {
+    slug: 'advanced-prop-tech-score',
+    prospectId: '51d29370-2667-4876-b062-d6fce081b48f',
+    businessName: 'Advanced Prop Tech',
+    kind: 'teaser',
+  },
+  {
+    slug: 'advanced-prop-tech-full-report',
+    prospectId: '3a6bc142-42f8-410e-836e-1f6306191df7',
+    businessName: 'Advanced Prop Tech',
+    kind: 'full',
+  },
+  {
+    slug: 'clean-as-new-score',
+    prospectId: '4116f401-2738-4d10-85c0-6bd50363568e',
+    businessName: 'Clean As New',
+    kind: 'teaser',
+  },
+  {
+    slug: 'clean-as-new-full-report',
+    prospectId: '48b57233-e408-47cb-bb45-4c3595d9fee5',
+    businessName: 'Clean As New',
+    kind: 'full',
+  },
+  {
+    slug: 'bayline-mobile-notary-score',
+    prospectId: 'e334a160-ca64-46e5-a369-7d1c90f9c533',
+    businessName: 'Bayline Mobile Notary',
+    kind: 'teaser',
+  },
+  {
+    slug: 'bayline-mobile-notary-full-report',
+    prospectId: 'b06f2649-755d-4e07-b76c-56dc09d0e69a',
+    businessName: 'Bayline Mobile Notary',
+    kind: 'full',
+  },
+  {
+    slug: 'i-do-floors-score',
+    prospectId: '0c06b610-a619-412c-92de-b82d311fc655',
+    businessName: 'I Do Floors & Co',
+    kind: 'teaser',
+  },
+  {
+    slug: 'i-do-floors-full-report',
+    prospectId: '41b7c335-ba17-4d56-87e8-eaea6bd11e2b',
+    businessName: 'I Do Floors & Co',
+    kind: 'full',
+  },
+  {
+    slug: 'marketing-partner-score',
+    prospectId: 'd36c402c-056a-4fdf-b412-9ae4e609fb34',
+    businessName: 'Marketing Partner LLC',
+    kind: 'teaser',
+  },
+  {
+    slug: 'marketing-partner-full-report',
+    prospectId: 'eba7f07a-2742-4b9b-bcf5-0f25eaf24418',
+    businessName: 'Marketing Partner LLC',
+    kind: 'full',
+  },
+  {
+    slug: 'gridmark-score',
+    prospectId: 'bd2a2c30-4fa2-41d3-a479-6fdbdd25cd9a',
+    businessName: 'Gridmark',
+    kind: 'teaser',
+  },
+  {
+    slug: 'gridmark-full-report',
+    prospectId: 'a776fc01-b2a6-4d57-8abb-870dfeec9825',
+    businessName: 'Gridmark',
+    kind: 'full',
+  },
+  {
+    slug: 'pamba-score',
+    prospectId: 'daf11a04-c03c-4ec7-87da-435cfac322da',
+    businessName: 'Pamba',
+    kind: 'teaser',
+  },
+  {
+    slug: 'pamba-full-report',
+    prospectId: '3f8e62cf-3e06-4be3-b5e6-01fcdbab5e9f',
+    businessName: 'Pamba',
+    kind: 'full',
+  },
+  {
+    slug: 'lunaleila-score',
+    prospectId: '11f68e59-dfd6-4385-a7a6-3a25617fc7e4',
+    businessName: 'LunaLeila',
+    kind: 'teaser',
+  },
+  {
+    slug: 'lunaleila-full-report',
+    prospectId: '5669657b-6b4f-40d5-846a-aaf109e89f7b',
+    businessName: 'LunaLeila',
+    kind: 'full',
+  },
+  {
+    slug: 'sebring-golf-resort-score',
+    prospectId: '5df12ac9-687c-414d-a61e-f7f5c27398c2',
+    businessName: 'Sebring International Golf Resort',
+    kind: 'full',
+  },
+  {
+    slug: 'finreit-score',
+    prospectId: '294d918a-a374-4d05-859f-a51cb7b7e864',
+    businessName: 'FINREIT',
+    kind: 'full',
+  },
+  {
+    slug: 'afirma-builders-score',
+    prospectId: '12bfea1c-86a5-4297-8490-121f13545816',
+    businessName: 'Afirma Builders & Developers',
+    kind: 'teaser',
+  },
+  {
+    slug: 'afirma-builders-full-report',
+    prospectId: '160de311-36cd-4d93-9858-c1afdd0329c0',
+    businessName: 'Afirma Builders & Developers',
+    kind: 'full',
+  },
+  {
+    slug: 'ensolar-usa-score',
+    prospectId: '327de5e0-82af-4910-9cc2-c830304d709a',
+    businessName: 'Ensolar USA',
+    kind: 'full',
+  },
+  {
+    slug: 'american-pipelining-solutions-score',
+    prospectId: '50ff724e-7be5-4f4a-91ce-9a272bc75b10',
+    businessName: 'American Pipelining Solutions',
+    kind: 'full',
+    rewritePath: '/scorecard/50ff724e-7be5-4f4a-91ce-9a272bc75b10',
+  },
+  {
+    slug: 'mission-plumbing-score',
+    prospectId: '2c54f035-5eb5-4a9d-9a4b-1945175e1bfc',
+    businessName: 'Mission Plumbing LLC',
+    kind: 'full',
+    rewritePath: '/scorecard/2c54f035-5eb5-4a9d-9a4b-1945175e1bfc',
+  },
+  {
+    slug: 'your-own-bpo-score',
+    prospectId: '3dd7530b-e3b2-413f-9fd5-9505a1a8baf0',
+    businessName: 'Your Own BPO',
+    kind: 'full',
+    rewritePath: '/scorecard/3dd7530b-e3b2-413f-9fd5-9505a1a8baf0',
   },
 ]
 
@@ -82,6 +246,7 @@ export function scorecardCanonicalUrlForProspectId(prospectId: string): string |
 }
 
 export function scorecardHtmlPathForSlug(entry: ScorecardSlugEntry): string | undefined {
+  if (entry.rewritePath) return undefined
   return STATIC_V3_PAGES[entry.prospectId]
 }
 

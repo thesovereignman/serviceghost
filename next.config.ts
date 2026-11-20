@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 import { fileURLToPath } from 'node:url'
 import { dirname } from 'node:path'
+import { scorecardSlugTracingIncludes } from './lib/scorecard-slugs'
 
 const projectRoot = dirname(fileURLToPath(import.meta.url))
 
@@ -44,11 +45,7 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/hyphmind-full.html',
     ],
     // Keep in sync with SCORECARD_SLUGS in lib/scorecard-slugs.ts
-    '/[slug]': [
-      './content/scorecard-v3/alyeska-teaser.html',
-      './content/scorecard-v3/alyeska-full.html',
-      './content/scorecard-v3/hyphmind-full.html',
-    ],
+    '/[slug]': scorecardSlugTracingIncludes(),
   },
   async headers() {
     return [

@@ -1,6 +1,10 @@
 /** HTML paths for statically published v3 scorecards, keyed by prospect / report id. */
 // Static Advanced Prop Tech pages (Oct 15, 2026): teaser on the prospect id, paid full report on its own key.
 export const STATIC_V3_PAGES: Record<string, string> = {
+  // Proceed Access (Oct 8, 2026): open full report, no paywall. Also special-cased in the v3 route.
+  '6d7c0a3a-4202-4d6a-a193-a5cf84c51027': 'content/scorecard-v3/proceed-access.html',
+  // Power Access Control (Oct 9, 2026): open full report (legacy). Also special-cased in the v3 route.
+  'df94e858-fc38-430e-889b-13277e222de6': 'content/scorecard-v3/power-access-control.html',
   '51d29370-2667-4876-b062-d6fce081b48f': 'content/scorecard-v3/advanced-prop-tech-teaser.html',
   '3a6bc142-42f8-410e-836e-1f6306191df7': 'content/scorecard-v3/advanced-prop-tech-full.html',
   // Clean As New (Oct 18, 2026): teaser on the prospect id, paid full report on its own key.

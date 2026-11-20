@@ -41,12 +41,16 @@ export async function GET(
 
   if (prospectId === PROCEED_ACCESS_ID) {
     const body = await readFile(HTML_PATH, 'utf8')
-    return trackedResponse(stripLegacyReportAnalytics(body), { scorecardId: prospectId, prospect: 'proceed-access', pageType: 'full' })
+    const canonicalUrl = scorecardCanonicalUrlForProspectId(prospectId)
+    const html = canonicalUrl ? applyScorecardCanonical(body, canonicalUrl) : body
+    return trackedResponse(stripLegacyReportAnalytics(html), { scorecardId: prospectId, prospect: 'proceed-access', pageType: 'full' })
   }
 
   if (prospectId === POWER_ACCESS_CONTROL_ID) {
     const body = await readFile(POWER_ACCESS_HTML_PATH, 'utf8')
-    return trackedResponse(stripLegacyReportAnalytics(body), { scorecardId: prospectId, prospect: 'power-access-control', pageType: 'full' })
+    const canonicalUrl = scorecardCanonicalUrlForProspectId(prospectId)
+    const html = canonicalUrl ? applyScorecardCanonical(body, canonicalUrl) : body
+    return trackedResponse(stripLegacyReportAnalytics(html), { scorecardId: prospectId, prospect: 'power-access-control', pageType: 'full' })
   }
 
   const staticPage = STATIC_V3_PAGES[prospectId]

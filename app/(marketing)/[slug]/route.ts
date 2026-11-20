@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { NextResponse } from 'next/server'
 import { REPORT_CONTENT_SECURITY_POLICY, scorecardV3ContentSecurityPolicy, stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
 import { injectScorecardAnalytics, scorecardMetaFromPath } from '@/lib/scorecard/autoflow/report-analytics'
 import {
@@ -25,13 +26,19 @@ const NOINDEX = {
  * Old /scorecard/<uuid>/v3 URLs stay unchanged.
  */
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await context.params
   const entry = getScorecardSlug(slug)
-  const htmlPath = entry ? scorecardHtmlPathForSlug(entry) : undefined
-  if (!entry || !htmlPath) {
+  if (!entry) {
+    return new Response(null, { status: 404, headers: NOINDEX })
+  }
+  if (entry.rewritePath) {
+    return NextResponse.rewrite(new URL(entry.rewritePath, request.url))
+  }
+  const htmlPath = scorecardHtmlPathForSlug(entry)
+  if (!htmlPath) {
     return new Response(null, { status: 404, headers: NOINDEX })
   }
 
