@@ -43,6 +43,12 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/alyeska-full.html',
       './content/scorecard-v3/hyphmind-full.html',
     ],
+    // Keep in sync with SCORECARD_SLUGS in lib/scorecard-slugs.ts
+    '/[slug]': [
+      './content/scorecard-v3/alyeska-teaser.html',
+      './content/scorecard-v3/alyeska-full.html',
+      './content/scorecard-v3/hyphmind-full.html',
+    ],
   },
   async headers() {
     return [
@@ -58,6 +64,8 @@ const nextConfig: NextConfig = {
       { source: '/assessment/start', headers: noindexHeaders },
       { source: '/giveaway/:path*', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }, ...noindexHeaders] },
       { source: '/api/giveaway/:path*', headers: noindexHeaders },
+      { source: '/:slug(.*-score)', headers: noindexHeaders },
+      { source: '/:slug(.*-full-report)', headers: noindexHeaders },
     ]
   },
 }
