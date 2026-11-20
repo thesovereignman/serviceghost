@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next'
 import { fileURLToPath } from 'node:url'
 import { dirname } from 'node:path'
-import { scorecardSlugTracingIncludes } from './lib/scorecard-slugs'
+import { scorecardSlugRewrites, scorecardSlugTracingIncludes } from './lib/scorecard-slugs'
 
 const projectRoot = dirname(fileURLToPath(import.meta.url))
 
@@ -46,6 +46,10 @@ const nextConfig: NextConfig = {
     ],
     // Keep in sync with SCORECARD_SLUGS in lib/scorecard-slugs.ts
     '/[slug]': scorecardSlugTracingIncludes(),
+  },
+  async rewrites() {
+    // beforeFiles so these named URLs never hit /[slug], which only serves static v3 HTML.
+    return { beforeFiles: scorecardSlugRewrites() }
   },
   async headers() {
     return [

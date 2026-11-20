@@ -23,8 +23,9 @@ export type ScorecardSlugEntry = {
   businessName: string
   kind: ScorecardSlugKind
   /**
-   * If set, the slug route rewrites to this existing app path (200, not a
-   * redirect). Used for pre-v3 bundled pages that are not static v3 HTML.
+   * If set, next.config beforeFiles rewrites this slug to the existing app
+   * path (200, not a redirect). Used for pre-v3 bundled pages that are not
+   * static v3 HTML. The /[slug] route does not serve these entries.
    */
   rewritePath?: string
 }
@@ -248,6 +249,14 @@ export function scorecardCanonicalUrlForProspectId(prospectId: string): string |
 export function scorecardHtmlPathForSlug(entry: ScorecardSlugEntry): string | undefined {
   if (entry.rewritePath) return undefined
   return STATIC_V3_PAGES[entry.prospectId]
+}
+
+/** beforeFiles rewrites for pre-v3 bundled pages (not served as static HTML). */
+export function scorecardSlugRewrites(): { source: string; destination: string }[] {
+  return SCORECARD_SLUGS.filter((entry) => entry.rewritePath).map((entry) => ({
+    source: `/${entry.slug}`,
+    destination: entry.rewritePath as string,
+  }))
 }
 
 /** HTML files the `/[slug]` route must include in the serverless trace. */

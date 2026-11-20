@@ -11,6 +11,7 @@ import {
   isScorecardSlugFormat,
   scorecardCanonicalUrlForProspectId,
   scorecardHtmlPathForSlug,
+  scorecardSlugRewrites,
   scorecardSlugTracingIncludes,
   scorecardSlugUrl,
 } from '@/lib/scorecard-slugs'
@@ -129,6 +130,20 @@ describe('SCORECARD_SLUGS map', () => {
       if (htmlPath) expect(tracing).toContain(`./${htmlPath}`)
       else expect(entry.rewritePath, entry.slug).toBeTruthy()
     }
+    const rewrites = scorecardSlugRewrites()
+    expect(rewrites).toEqual(
+      SCORECARD_SLUGS.filter((entry) => entry.rewritePath).map((entry) => ({
+        source: `/${entry.slug}`,
+        destination: entry.rewritePath as string,
+      })),
+    )
+    expect(rewrites.map((row) => row.source)).toEqual(
+      expect.arrayContaining([
+        '/american-pipelining-solutions-score',
+        '/mission-plumbing-score',
+        '/your-own-bpo-score',
+      ]),
+    )
   })
 })
 
