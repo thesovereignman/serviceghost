@@ -213,6 +213,18 @@ export const SCORECARD_SLUGS: readonly ScorecardSlugEntry[] = [
     kind: 'full',
     rewritePath: '/scorecard/3dd7530b-e3b2-413f-9fd5-9505a1a8baf0',
   },
+  {
+    slug: 'audet-and-partners-score',
+    prospectId: '5ef190cf-f2b6-4c18-b826-62b517984dab',
+    businessName: 'Audet & Partners',
+    kind: 'teaser',
+  },
+  {
+    slug: 'audet-and-partners-full-report',
+    prospectId: '6d50d388-daca-4728-9c19-a670a69e88c7',
+    businessName: 'Audet & Partners',
+    kind: 'full',
+  },
 ]
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*-(?:score|full-report)$/
