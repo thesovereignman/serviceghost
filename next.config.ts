@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/alyeska-teaser.html',
       './content/scorecard-v3/alyeska-full.html',
       './content/scorecard-v3/hyphmind-full.html',
+      './content/scorecard-v3/audet-and-partners-teaser.html',
+      './content/scorecard-v3/audet-and-partners-full.html',
     ],
     // Keep in sync with SCORECARD_SLUGS in lib/scorecard-slugs.ts
     '/[slug]': scorecardSlugTracingIncludes(),

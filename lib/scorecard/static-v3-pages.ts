@@ -42,5 +42,8 @@ export const STATIC_V3_PAGES: Record<string, string> = {
   '4f764938-13e9-4477-b11d-03257355cfb6': 'content/scorecard-v3/alyeska-full.html',
   // HYPH MIND (Nov 12, 2026): open full report, no paywall.
   'aeb1056f-f6f7-4fd4-8dc2-a92454ced8d2': 'content/scorecard-v3/hyphmind-full.html',
+  // Audet & Partners, LLP (Nov 20, 2026): teaser on its own id, paid full report on its own key.
+  '5ef190cf-f2b6-4c18-b826-62b517984dab': 'content/scorecard-v3/audet-and-partners-teaser.html',
+  '6d50d388-daca-4728-9c19-a670a69e88c7': 'content/scorecard-v3/audet-and-partners-full.html',
 }
 
