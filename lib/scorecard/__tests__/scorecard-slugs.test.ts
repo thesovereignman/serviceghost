@@ -11,6 +11,7 @@ import {
   isScorecardSlugFormat,
   scorecardCanonicalUrlForProspectId,
   scorecardHtmlPathForSlug,
+  scorecardSlugRewrites,
   scorecardSlugTracingIncludes,
   scorecardSlugUrl,
 } from '@/lib/scorecard-slugs'
@@ -65,6 +66,13 @@ describe('scorecard slug format', () => {
     expect(getScorecardSlug('hyph-mind-score')?.prospectId).toBe(
       'aeb1056f-f6f7-4fd4-8dc2-a92454ced8d2',
     )
+    expect(getScorecardSlug('proceed-access-score')?.prospectId).toBe(
+      '6d7c0a3a-4202-4d6a-a193-a5cf84c51027',
+    )
+    expect(getScorecardSlug('i-do-floors-score')?.kind).toBe('teaser')
+    expect(getScorecardSlug('american-pipelining-solutions-score')?.rewritePath).toBe(
+      '/scorecard/50ff724e-7be5-4f4a-91ce-9a272bc75b10',
+    )
     expect(getScorecardSlug('foo-score')).toBeUndefined()
     expect(getScorecardSlug('aptspeed-scorecard')).toBeUndefined()
     expect(getScorecardSlug('book')).toBeUndefined()
@@ -80,6 +88,11 @@ describe('SCORECARD_SLUGS map', () => {
 
     for (const entry of SCORECARD_SLUGS) {
       expect(isScorecardSlugFormat(entry.slug), entry.slug).toBe(true)
+      if (entry.rewritePath) {
+        expect(entry.rewritePath, entry.slug).toBe(`/scorecard/${entry.prospectId}`)
+        expect(scorecardHtmlPathForSlug(entry), entry.slug).toBeUndefined()
+        continue
+      }
       const htmlPath = scorecardHtmlPathForSlug(entry)
       expect(htmlPath, entry.slug).toBe(STATIC_V3_PAGES[entry.prospectId])
       expect(htmlPath, entry.slug).toBeTruthy()
@@ -102,12 +115,35 @@ describe('SCORECARD_SLUGS map', () => {
     expect(scorecardCanonicalUrlForProspectId('3db4533e-51fa-4690-ace7-5372e52aee07')).toBe(
       `${SCORECARD_PUBLIC_ORIGIN}/alyeska-builders-score`,
     )
+    expect(scorecardCanonicalUrlForProspectId('6d7c0a3a-4202-4d6a-a193-a5cf84c51027')).toBe(
+      `${SCORECARD_PUBLIC_ORIGIN}/proceed-access-score`,
+    )
     expect(scorecardCanonicalUrlForProspectId('00000000-0000-0000-0000-000000000000')).toBeUndefined()
-    expect(scorecardSlugTracingIncludes().sort()).toEqual([
-      './content/scorecard-v3/alyeska-full.html',
-      './content/scorecard-v3/alyeska-teaser.html',
-      './content/scorecard-v3/hyphmind-full.html',
-    ])
+    const tracing = scorecardSlugTracingIncludes().sort()
+    expect(tracing).toContain('./content/scorecard-v3/alyeska-teaser.html')
+    expect(tracing).toContain('./content/scorecard-v3/proceed-access.html')
+    expect(tracing).toContain('./content/scorecard-v3/i-do-floors-co-full.html')
+    expect(tracing).not.toContain(undefined as unknown as string)
+    expect(new Set(tracing).size).toBe(tracing.length)
+    for (const entry of SCORECARD_SLUGS) {
+      const htmlPath = scorecardHtmlPathForSlug(entry)
+      if (htmlPath) expect(tracing).toContain(`./${htmlPath}`)
+      else expect(entry.rewritePath, entry.slug).toBeTruthy()
+    }
+    const rewrites = scorecardSlugRewrites()
+    expect(rewrites).toEqual(
+      SCORECARD_SLUGS.filter((entry) => entry.rewritePath).map((entry) => ({
+        source: `/${entry.slug}`,
+        destination: entry.rewritePath as string,
+      })),
+    )
+    expect(rewrites.map((row) => row.source)).toEqual(
+      expect.arrayContaining([
+        '/american-pipelining-solutions-score',
+        '/mission-plumbing-score',
+        '/your-own-bpo-score',
+      ]),
+    )
   })
 })
 

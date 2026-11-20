@@ -30,8 +30,11 @@ export async function GET(
 ) {
   const { slug } = await context.params
   const entry = getScorecardSlug(slug)
-  const htmlPath = entry ? scorecardHtmlPathForSlug(entry) : undefined
-  if (!entry || !htmlPath) {
+  if (!entry) {
+    return new Response(null, { status: 404, headers: NOINDEX })
+  }
+  const htmlPath = scorecardHtmlPathForSlug(entry)
+  if (!htmlPath) {
     return new Response(null, { status: 404, headers: NOINDEX })
   }
 
