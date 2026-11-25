@@ -6,6 +6,9 @@ import { GET as GET_TEASER } from '@/app/(marketing)/scorecard/[prospectId]/teas
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderV3Html } from '@/lib/scorecard/autoflow/html'
 import { renderTeaserHtml } from '@/lib/scorecard/autoflow/teaser'
+import { injectGoogleTagManager } from '@/lib/analytics/gtm'
+import { stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
+import { applyScorecardCanonical, scorecardCanonicalUrlForProspectId } from '@/lib/scorecard-slugs'
 
 const mocks = vi.hoisted(() => ({ select: vi.fn(), limit: vi.fn() }))
 vi.mock('@/db', () => ({
@@ -163,7 +166,15 @@ posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
     const policy = response.headers.get('content-security-policy') ?? ''
     expect(policy).toContain("script-src 'self' 'unsafe-inline' https://unpkg.com https://us.i.posthog.com https://us-assets.i.posthog.com")
     expect(policy).toContain("connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com")
-    expect(policy.match(/https:\/\/[^\s;]+/g)?.every((o) => o === 'https://unpkg.com' || /posthog\.com$/.test(o))).toBe(true)
+    expect(policy.match(/https:\/\/[^\s;]+/g)?.every((o) =>
+      o === 'https://unpkg.com'
+      || /posthog\.com$/.test(o)
+      || /googletagmanager\.com$/.test(o)
+      || /google-analytics\.com$/.test(o)
+      || /analytics\.google\.com$/.test(o)
+    )).toBe(true)
+    expect(policy).toContain('https://www.googletagmanager.com')
+    expect(policy).toContain('https://www.google-analytics.com')
   })
 
   it('injects PostHog with the GPC, webdriver, headless and internal guards on static v3 pages', async () => {
@@ -174,6 +185,10 @@ posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
     const html = await response.text()
     const head = html.slice(0, html.search(/<\/head\s*>/i))
     expect(head).toContain('data-sg-scorecard-analytics')
+    expect(head).toContain('GTM-KFQ9MKGD')
+    expect(head).toContain('gtm.start')
+    const bodyAt = html.search(/<body\b/i)
+    expect(html.slice(bodyAt, bodyAt + 400)).toContain('https://www.googletagmanager.com/ns.html?id=GTM-KFQ9MKGD')
     expect(html).toContain('"scorecard_id":"12bfea1c-86a5-4297-8490-121f13545816"')
     expect(html).toContain('"prospect":"afirma"')
     expect(html).toContain('"page_type":"teaser"')
@@ -196,9 +211,10 @@ posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
     const response = await get('12bfea1c-86a5-4297-8490-121f13545816')
     const html = await response.text()
     expect(html).not.toContain('data-sg-scorecard-analytics')
+    expect(html).toContain('GTM-KFQ9MKGD')
   })
 
-  it('applies the no-analytics CSP to raw teaser responses', async () => {
+  it('applies the report CSP, including GTM and excluding PostHog, to raw teaser responses', async () => {
     const response = await GET_TEASER(
       new Request(`https://serviceghost.ai/scorecard/${ID}/teaser`),
       { params: Promise.resolve({ prospectId: ID }) },
@@ -206,6 +222,8 @@ posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
     expect(response.status).toBe(200)
     const policy = response.headers.get('content-security-policy')
     expect(policy).toContain("script-src 'self' 'unsafe-inline' https://unpkg.com")
+    expect(policy).toContain('https://www.googletagmanager.com')
+    expect(policy).toContain('https://www.google-analytics.com')
     expect(policy).toContain("connect-src 'self'")
     expect(policy).not.toContain('posthog.com')
   })
@@ -248,7 +266,10 @@ posthog.init('phc_old',{api_host:'https://us.i.posthog.com'})
   ])('preserves the static bearer-key mapping for %s', async (id, file) => {
     const response = await get(id)
     expect(response.status).toBe(200)
-    expect(await response.text()).toBe(await readFile(join(process.cwd(), `content/scorecard-v3/${file}.html`), 'utf8'))
+    let expected = await readFile(join(process.cwd(), `content/scorecard-v3/${file}.html`), 'utf8')
+    const canonical = scorecardCanonicalUrlForProspectId(id)
+    if (canonical) expected = applyScorecardCanonical(expected, canonical)
+    expect(await response.text()).toBe(injectGoogleTagManager(stripLegacyReportAnalytics(expected)))
     expect(mocks.select).not.toHaveBeenCalled()
   })
 })
