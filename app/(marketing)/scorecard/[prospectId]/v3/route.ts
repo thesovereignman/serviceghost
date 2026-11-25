@@ -7,6 +7,7 @@ import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderLockedV3Html, renderV3Html } from '@/lib/scorecard/autoflow/html'
 import { REPORT_CONTENT_SECURITY_POLICY, scorecardV3ContentSecurityPolicy, stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
 import { injectScorecardAnalytics, scorecardMetaFromPath, type ScorecardAnalyticsOptions } from '@/lib/scorecard/autoflow/report-analytics'
+import { injectGoogleTagManager } from '@/lib/analytics/gtm'
 import { STATIC_V3_PAGES } from '@/lib/scorecard/static-v3-pages'
 import { applyScorecardCanonical, scorecardCanonicalUrlForProspectId } from '@/lib/scorecard-slugs'
 
@@ -24,7 +25,7 @@ const NOINDEX = {
 
 /** Successful v3 pages carry PostHog (approved Nov 4, 2026; GPC honored), so their CSP opens to PostHog only. */
 function trackedResponse(html: string, analytics: ScorecardAnalyticsOptions): Response {
-  return new Response(injectScorecardAnalytics(html, analytics), {
+  return new Response(injectGoogleTagManager(injectScorecardAnalytics(html, analytics)), {
     status: 200,
     headers: { ...NOINDEX, 'Content-Security-Policy': scorecardV3ContentSecurityPolicy() },
   })
@@ -63,7 +64,7 @@ export async function GET(
 
   if (prospectId === AUTOFLOW_FIXTURE_ID && isScorecardAutoflowFixture()) {
     const html = renderV3Html(fixtureV3Report(prospectId), { locked: false })
-    return new Response(html, { status: 200, headers: NOINDEX })
+    return new Response(injectGoogleTagManager(html), { status: 200, headers: NOINDEX })
   }
 
   try {

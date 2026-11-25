@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { REPORT_CONTENT_SECURITY_POLICY, scorecardV3ContentSecurityPolicy, stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
 import { injectScorecardAnalytics, scorecardMetaFromPath } from '@/lib/scorecard/autoflow/report-analytics'
+import { injectGoogleTagManager } from '@/lib/analytics/gtm'
 import {
   applyScorecardCanonical,
   getScorecardSlug,
@@ -41,10 +42,10 @@ export async function GET(
   const body = await readFile(join(process.cwd(), htmlPath), 'utf8')
   const html = applyScorecardCanonical(body, scorecardSlugUrl(entry.slug))
   return new Response(
-    injectScorecardAnalytics(stripLegacyReportAnalytics(html), {
+    injectGoogleTagManager(injectScorecardAnalytics(stripLegacyReportAnalytics(html), {
       scorecardId: entry.prospectId,
       ...scorecardMetaFromPath(htmlPath),
-    }),
+    })),
     {
       status: 200,
       headers: { ...NOINDEX, 'Content-Security-Policy': scorecardV3ContentSecurityPolicy() },

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
+import { GoogleTagManagerNoScript, GoogleTagManagerScript } from "@/components/analytics/GoogleTagManager";
 import { WhopPixel } from "@/components/analytics/WhopPixel";
 import { TrackingConsentBanner } from "@/components/analytics/TrackingConsent";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -90,7 +91,11 @@ export default function RootLayout({
       lang="en"
       className={`h-full antialiased ${instrumentSerif.variable} ${geistSans.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <GoogleTagManagerScript />
+      </head>
       <body className="min-h-full flex flex-col">
+        <GoogleTagManagerNoScript />
         <JsonLd data={rootJsonLd} />
         <WhopPixel />
         <AnalyticsProviders>{children}</AnalyticsProviders>

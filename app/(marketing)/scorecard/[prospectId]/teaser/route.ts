@@ -4,6 +4,7 @@ import { isScorecardAutoflowFixture } from '@/lib/scorecard/autoflow/enabled'
 import { fixtureV3Report } from '@/lib/scorecard/autoflow/fixture-report'
 import { renderTeaserHtml } from '@/lib/scorecard/autoflow/teaser'
 import { REPORT_CONTENT_SECURITY_POLICY } from '@/lib/scorecard/autoflow/report-security'
+import { injectGoogleTagManager } from '@/lib/analytics/gtm'
 import type { V3ReportPayload } from '@/lib/scorecard/autoflow/types'
 
 export const runtime = 'nodejs'
@@ -22,7 +23,7 @@ export async function GET(
   const { prospectId } = await context.params
 
   if (prospectId === AUTOFLOW_FIXTURE_ID && isScorecardAutoflowFixture()) {
-    return new Response(renderTeaserHtml(fixtureV3Report(prospectId)), {
+    return new Response(injectGoogleTagManager(renderTeaserHtml(fixtureV3Report(prospectId))), {
       status: 200,
       headers: NOINDEX,
     })
@@ -37,7 +38,7 @@ export async function GET(
       .where(eq(scorecardV3Reports.id, prospectId))
       .limit(1)
     if (row?.payload && row.status === 'ready') {
-      return new Response(renderTeaserHtml(row.payload as V3ReportPayload), {
+      return new Response(injectGoogleTagManager(renderTeaserHtml(row.payload as V3ReportPayload)), {
         status: 200,
         headers: NOINDEX,
       })
