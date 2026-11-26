@@ -3,7 +3,9 @@ import { and, eq, gte, inArray, isNull, lt, or, sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { leads, scorecardV3Reports } from '@/db/schema'
 import { env } from '@/lib/env'
-import { sendScorecardTeaserEmail } from '@/lib/leads/notify'
+import { sendScorecardConfirmation, sendScorecardTeaserEmail } from '@/lib/leads/notify'
+import { leadEmailConfirmed, markReceiptSent } from '@/lib/email/lead-consent'
+import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { addTags, isGhlSyncEnabled, upsertContact } from '@/lib/ghl/client'
 import { syncScorecardToGhl } from '@/lib/ghl/sync-scorecard'
 import { BOOK_URL } from './constants'
@@ -240,29 +242,33 @@ export async function runScorecardJob(
       })
       .where(eq(scorecardV3Reports.leadId, leadId))
 
-    try {
-      const urls = scorecardPublicUrls(lead.id, teaser.teaserPath)
-      const built = await syncScorecardToGhl({
-        email: lead.email,
-        name: lead.name,
-        website: lead.websiteUrl ?? payload.website,
-        teaserUrl: urls.teaserUrl,
-        fullUrl: urls.fullUrl,
-        score: payload.result.scores.total,
-        topLeak: payload.verdict || payload.findings[0]?.title,
-        trade: payload.trade,
-        date: payload.generatedAt || payload.capturedAt,
-        stripeLink: urls.stripeLink,
-        stage: 'built',
-      })
-      if (!built.synced) {
-        console.log('[ghl-scorecard-sync] built skipped', { leadId: lead.id, reason: built.reason })
+    if (await leadEmailConfirmed(lead.id)) {
+      try {
+        const urls = scorecardPublicUrls(lead.id, teaser.teaserPath)
+        const built = await syncScorecardToGhl({
+          email: lead.email,
+          name: lead.name,
+          website: lead.websiteUrl ?? payload.website,
+          teaserUrl: urls.teaserUrl,
+          fullUrl: urls.fullUrl,
+          score: payload.result.scores.total,
+          topLeak: payload.verdict || payload.findings[0]?.title,
+          trade: payload.trade,
+          date: payload.generatedAt || payload.capturedAt,
+          stripeLink: urls.stripeLink,
+          stage: 'built',
+        })
+        if (!built.synced) {
+          console.log('[ghl-scorecard-sync] built skipped', { leadId: lead.id, reason: built.reason })
+        }
+      } catch (err) {
+        console.error('[ghl-scorecard-sync] built failed (non-blocking)', {
+          leadId: lead.id,
+          error: err instanceof Error ? err.message : 'unknown',
+        })
       }
-    } catch (err) {
-      console.error('[ghl-scorecard-sync] built failed (non-blocking)', {
-        leadId: lead.id,
-        error: err instanceof Error ? err.message : 'unknown',
-      })
+    } else {
+      console.log('[ghl-scorecard-sync] built held until email is confirmed', { leadId: lead.id })
     }
 
     after(() => {
@@ -317,7 +323,7 @@ export async function deliverTeaser(
   lead: { id: string; name: string; email: string; websiteUrl: string | null },
   payload: V3ReportPayload,
   teaserPath: string
-): Promise<void> {
+): Promise<boolean> {
   const [existing] = await db
     .select({ teaserEmailSentAt: scorecardV3Reports.teaserEmailSentAt })
     .from(scorecardV3Reports)
@@ -326,7 +332,12 @@ export async function deliverTeaser(
 
   if (existing?.teaserEmailSentAt) {
     console.log('[scorecard-autoflow] teaser email already sent', { leadId: lead.id })
-    return
+    return false
+  }
+
+  if (!(await leadEmailConfirmed(lead.id))) {
+    console.log('[scorecard-autoflow] teaser held until email is confirmed', { leadId: lead.id })
+    return false
   }
 
   const preview = isPreviewDeploy()
@@ -340,7 +351,7 @@ export async function deliverTeaser(
       .update(scorecardV3Reports)
       .set({ teaserEmailSentAt: new Date(), updatedAt: new Date() })
       .where(and(eq(scorecardV3Reports.leadId, lead.id), isNull(scorecardV3Reports.teaserEmailSentAt)))
-    return
+    return true
   }
 
   try {
@@ -390,7 +401,7 @@ export async function deliverTeaser(
     throw err
   }
 
-  if (!isGhlSyncEnabled()) return
+  if (!isGhlSyncEnabled()) return true
   try {
     const contact = await upsertContact({
       name: lead.name,
@@ -415,6 +426,69 @@ export async function deliverTeaser(
       error: err instanceof Error ? err.message : 'unknown',
     })
   }
+  return true
+}
+
+/** After a confirm click: marketing list, then the teaser or a short receipt. Never before confirm. */
+export async function releaseConfirmedScorecard(leadId: string): Promise<void> {
+  const [lead] = await db.select().from(leads).where(eq(leads.id, leadId)).limit(1)
+  if (!lead?.emailConfirmedAt) return
+
+  try {
+    const ghl = await syncMarketingLeadToGhl(lead)
+    if (!ghl.synced) {
+      console.log('[ghl-lead-sync] confirmed skipped', { leadId, reason: ghl.reason })
+    }
+  } catch {
+    console.error('[email] marketing sync after confirm failed', { leadId })
+  }
+
+  const [report] = await db
+    .select({
+      status: scorecardV3Reports.status,
+      payload: scorecardV3Reports.payload,
+      teaser: scorecardV3Reports.teaser,
+      teaserEmailSentAt: scorecardV3Reports.teaserEmailSentAt,
+    })
+    .from(scorecardV3Reports)
+    .where(eq(scorecardV3Reports.leadId, leadId))
+    .limit(1)
+
+  if (report?.teaserEmailSentAt) return
+  const payload = report?.payload as V3ReportPayload | null
+  const teaser = report?.teaser as { teaserPath?: string } | null
+  if (report?.status === 'ready' && payload && teaser?.teaserPath) {
+    try {
+      const urls = scorecardPublicUrls(leadId, teaser.teaserPath)
+      await syncScorecardToGhl({
+        email: lead.email,
+        name: lead.name,
+        website: lead.websiteUrl ?? payload.website,
+        teaserUrl: urls.teaserUrl,
+        fullUrl: urls.fullUrl,
+        score: payload.result.scores.total,
+        topLeak: payload.verdict || payload.findings[0]?.title,
+        trade: payload.trade,
+        date: payload.generatedAt || payload.capturedAt,
+        stripeLink: urls.stripeLink,
+        stage: 'built',
+      })
+    } catch {
+      console.error('[ghl-scorecard-sync] built after confirm failed', { leadId })
+    }
+    await deliverTeaser(lead, payload, teaser.teaserPath)
+    return
+  }
+
+  if (lead.emailReceiptSentAt) return
+  const website = (lead.websiteUrl ?? '').replace(/^https?:\/\//i, '').replace(/\/$/, '') || 'your site'
+  const sent = await sendScorecardConfirmation({
+    email: lead.email,
+    name: lead.name,
+    website,
+    leadId: lead.id,
+  })
+  if (sent) await markReceiptSent(lead.id)
 }
 
 export async function drainQueuedJobs(limit = 2): Promise<{ ran: number; errors: string[]; emailsSent: number }> {
@@ -473,8 +547,7 @@ export async function drainQueuedJobs(limit = 2): Promise<{ ran: number; errors:
         const payload = row.payload as V3ReportPayload | null
         const teaser = row.teaser as { teaserPath: string } | null
         if (!payload || !teaser?.teaserPath) continue
-        await deliverTeaser(lead, payload, teaser.teaserPath)
-        emailsSent += 1
+        if (await deliverTeaser(lead, payload, teaser.teaserPath)) emailsSent += 1
       } catch (err) {
         console.error('[scorecard-autoflow] sweep teaser delivery failed', {
           leadId: row.leadId,

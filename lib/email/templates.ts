@@ -20,15 +20,97 @@ function escapeHtml(s: string): string {
 /**
  * Generate the customer confirmation email HTML for assessment/scorecard submission.
  */
+export function generateScorecardOptInEmail(params: {
+  name: string
+  email: string
+  website: string
+  confirmUrl: string
+}): { subject: string; html: string; text: string } {
+  const confirmUrl = params.confirmUrl
+  const subject = 'Confirm your email for your Job Leak Scorecard'
+  const text = `Hi ${params.name},
+
+Confirm ${params.email} so we can send your Job Leak Scorecard for ${params.website}.
+
+Confirm my email:
+${confirmUrl}
+
+This link expires in 48 hours and works once. If you did not request a scorecard, you can ignore this email.
+
+Service Ghost`
+  const html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;background:#fafafa">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#fafafa;padding:40px 20px">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px">
+          <tr>
+            <td style="padding:40px 40px 24px;text-align:center;border-bottom:1px solid #f0f0f0">
+              <h1 style="margin:0;font-size:28px;font-weight:600;color:#111">Confirm your email</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 40px">
+              <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">Hi ${escapeHtml(params.name)},</p>
+              <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
+                Confirm <strong>${escapeHtml(params.email)}</strong> so we can send your Job Leak Scorecard for <strong>${escapeHtml(params.website)}</strong>.
+              </p>
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" style="padding:8px 0 24px">
+                    <a href="${escapeHtml(confirmUrl)}"
+                       style="display:inline-block;padding:16px 32px;background:#111;color:#fff;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600">
+                      Confirm my email
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#666">
+                This link expires in 48 hours and works once. If you did not request a scorecard, you can ignore this email.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 40px;background:#fafafa;border-radius:0 0 8px 8px">
+              <p style="margin:0;font-size:13px;color:#888;text-align:center">Service Ghost</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
+  return { subject, html, text }
+}
+
 export function generateScorecardConfirmationEmail(params: {
   name: string
   website: string
   leadId?: string | null
-}): { subject: string; html: string } {
+}): { subject: string; html: string; text: string } {
   const launchCallUrl = trackedBookUrl('confirmation', params.leadId)
-  
+  const text = `Hi ${params.name},
+
+Thanks for requesting a Job Leak Scorecard for ${params.website}.
+
+We will review the public information we can verify for your business and email your personalized scorecard within 48 hours. No call is required to receive it.
+
+If you want help sooner, book an optional 15-minute call:
+${launchCallUrl}
+
+Questions? Just reply to this email.
+
+Service Ghost`
+
   return {
-    subject: `We received your Job Leak Scorecard request — ${params.website}`,
+    subject: `We received your Job Leak Scorecard request for ${params.website}`,
     html: `
 <!DOCTYPE html>
 <html>
@@ -99,6 +181,7 @@ export function generateScorecardConfirmationEmail(params: {
   </table>
 </body>
 </html>`,
+    text,
   }
 }
 
@@ -249,7 +332,7 @@ export function generateLeadNotificationEmail(lead: {
   ]
 
   const html = `
-    <h2 style="margin:0 0 12px">New lead: ${escapeHtml(lead.name)}${lead.businessName ? ` — ${escapeHtml(lead.businessName)}` : ''}</h2>
+    <h2 style="margin:0 0 12px">New lead: ${escapeHtml(lead.name)}${lead.businessName ? ` (${escapeHtml(lead.businessName)})` : ''}</h2>
     <table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
       ${rows
         .filter(([, v]) => v)

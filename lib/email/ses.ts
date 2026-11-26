@@ -1,27 +1,39 @@
-import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2'
+import {
+  ListConfigurationSetsCommand,
+  SESv2Client,
+  SendEmailCommand,
+} from '@aws-sdk/client-sesv2'
 import { env } from '@/lib/env'
+import { buildSesSendInput, type OutboundKind } from '@/lib/email/outbound'
+import { getSesClient, isSESConfigured } from '@/lib/email/ses-client'
+import { isEmailSuppressed, isSuppressedSendError, rememberSuppression } from '@/lib/email/suppression'
 
-let sesClient: SESv2Client | null = null
+export { getSesClient, isSESConfigured }
 
-/**
- * Get or create the SES client. Returns null if AWS credentials are not configured.
- */
-function getSESClient(): SESv2Client | null {
-  if (!env.AWS_ACCESS_KEY_ID || !env.AWS_SECRET_ACCESS_KEY) {
-    return null
-  }
+let marketingSetLookup: Promise<boolean> | null = null
 
-  if (!sesClient) {
-    sesClient = new SESv2Client({
-      region: env.AWS_REGION,
-      credentials: {
-        accessKeyId: env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
-      },
+/** True when the sg-news configuration set is present in this SES account. */
+export async function marketingConfigurationSetAvailable(): Promise<boolean> {
+  const client = getSesClient()
+  if (!client) return false
+  if (!marketingSetLookup) {
+    marketingSetLookup = listHasConfigurationSet(client, 'sg-news').catch(() => {
+      marketingSetLookup = null
+      console.error('[ses] could not list configuration sets')
+      return false
     })
   }
+  return marketingSetLookup
+}
 
-  return sesClient
+async function listHasConfigurationSet(client: SESv2Client, name: string): Promise<boolean> {
+  let token: string | undefined
+  do {
+    const page = await client.send(new ListConfigurationSetsCommand({ NextToken: token, PageSize: 100 }))
+    if (page.ConfigurationSets?.includes(name)) return true
+    token = page.NextToken
+  } while (token)
+  return false
 }
 
 export interface SendEmailParams {
@@ -30,89 +42,64 @@ export interface SendEmailParams {
   html: string
   text?: string
   replyTo?: string
+  kind?: OutboundKind
+  listUnsubscribeUrl?: string
 }
 
 /**
- * Send an email via AWS SES. Never throws — returns success/error status.
- * Logs sandbox-rejection errors clearly. Use this when AWS credentials are configured.
+ * Send an email via AWS SES. Never throws.
+ * Skips addresses on the local or account suppression list instead of retrying them.
  */
 export async function sendEmailViaSES(
   params: SendEmailParams
 ): Promise<{ success: boolean; messageId?: string; error?: string }> {
-  const client = getSESClient()
-
+  const client = getSesClient()
   if (!client) {
-    return {
-      success: false,
-      error: 'AWS SES credentials not configured',
+    return { success: false, error: 'AWS SES credentials not configured' }
+  }
+
+  for (const recipient of params.to) {
+    if (await isEmailSuppressed(recipient)) {
+      console.error('[ses] skipped suppressed recipient')
+      return { success: false, error: 'suppressed' }
     }
   }
 
+  const kind = params.kind ?? 'transactional'
+  const marketingSetExists = kind === 'marketing' ? await marketingConfigurationSetAvailable() : false
+  const input = buildSesSendInput({
+    from: env.SES_FROM_EMAIL || 'Service Ghost <scorecards@news.serviceghostmail.com>',
+    to: params.to,
+    subject: params.subject,
+    html: params.html,
+    text: params.text,
+    replyTo: params.replyTo || env.SES_REPLY_TO_EMAIL,
+    kind,
+    marketingSetExists,
+    listUnsubscribeUrl: params.listUnsubscribeUrl,
+  })
+
   try {
-    const command = new SendEmailCommand({
-      FromEmailAddress: env.SES_FROM_EMAIL,
-      Destination: {
-        ToAddresses: params.to,
-      },
-      Content: {
-        Simple: {
-          Subject: {
-            Data: params.subject,
-            Charset: 'UTF-8',
-          },
-          Body: {
-            Html: {
-              Data: params.html,
-              Charset: 'UTF-8',
-            },
-            Text: params.text ? {
-              Data: params.text,
-              Charset: 'UTF-8',
-            } : undefined,
-          },
-        },
-      },
-      ReplyToAddresses: params.replyTo ? [params.replyTo] : undefined,
-    })
-
-    const response = await client.send(command)
-
-    return {
-      success: true,
-      messageId: response.MessageId,
+    const response = await client.send(new SendEmailCommand(input))
+    return { success: true, messageId: response.MessageId }
+  } catch (err) {
+    const errorMsg = err instanceof Error ? err.message : String(err)
+    if (isSuppressedSendError(err)) {
+      for (const recipient of params.to) {
+        await rememberSuppression(recipient, 'ses_suppression', 'send rejected')
+      }
+      console.error('[ses] recipient is on the SES suppression list')
+      return { success: false, error: 'suppressed' }
     }
-  } catch (err: any) {
-    const errorMsg = err?.message || String(err)
-    
-    // Detect sandbox rejections clearly
     if (
       errorMsg.includes('not verified') ||
       errorMsg.includes('MessageRejected') ||
       errorMsg.includes('Email address is not verified')
     ) {
-      console.error(
-        `[ses] SES SANDBOX REJECTION — recipient not verified. ` +
-        `In SES Sandbox, only verified email addresses can receive mail. ` +
-        `To: ${params.to.join(', ')}. ` +
-        `Error: ${errorMsg}`
-      )
-      return {
-        success: false,
-        error: `SES Sandbox: recipient email not verified (${params.to.join(', ')})`,
-      }
+      console.error('[ses] SES sandbox rejection for an unverified recipient')
+      return { success: false, error: 'SES Sandbox: recipient email not verified' }
     }
-
-    console.error('[ses] send failed', err)
-    return {
-      success: false,
-      error: errorMsg,
-    }
+    console.error('[ses] send failed')
+    return { success: false, error: errorMsg }
   }
-}
-
-/**
- * Check if SES is configured and should be preferred over Resend.
- */
-export function isSESConfigured(): boolean {
-  return !!(env.AWS_ACCESS_KEY_ID && env.AWS_SECRET_ACCESS_KEY)
 }

@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
+import { verifiedLeadEmail } from '@/lib/email/guard'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { readMetaRequestContext, sendConfirmedMetaEvent } from '@/lib/analytics/meta-server'
 
@@ -50,7 +51,13 @@ export async function submitContactLead(
     }
   }
 
-  const { firstName, lastName, email, company, phone, businessType, message } = parsed.data
+  const verified = await verifiedLeadEmail(parsed.data.email)
+  if (!verified.ok) {
+    return { status: 'error', error: verified.error, fieldErrors: verified.fieldErrors }
+  }
+
+  const { firstName, lastName, company, phone, businessType, message } = parsed.data
+  const email = verified.email
 
   let insertedLeadId: string | undefined
   try {

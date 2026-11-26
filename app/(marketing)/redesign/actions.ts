@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
+import { verifiedLeadEmail } from '@/lib/email/guard'
 
 const leadSchema = z.object({
   name: z.string().min(2, 'Tell us your name').max(120).trim(),
@@ -49,7 +50,13 @@ export async function submitRedesignLead(
     }
   }
 
-  const { name, email, websiteUrl, businessName, notes } = parsed.data
+  const verified = await verifiedLeadEmail(parsed.data.email)
+  if (!verified.ok) {
+    return { status: 'error', error: verified.error, fieldErrors: verified.fieldErrors }
+  }
+
+  const { name, websiteUrl, businessName, notes } = parsed.data
+  const email = verified.email
 
   try {
     const [lead] = await db

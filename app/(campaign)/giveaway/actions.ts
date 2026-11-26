@@ -3,6 +3,7 @@
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { entrySchema, CampaignError } from '@/lib/giveaway/model'
+import { verifiedLeadEmail } from '@/lib/email/guard'
 import { rateLimit, submitEntry } from '@/lib/giveaway/store'
 import { rateKey, receiptToken } from '@/lib/giveaway/security'
 
@@ -18,6 +19,9 @@ export async function enterGiveaway(_state: FormState, form: FormData): Promise<
     rulesVersion: form.get('rulesVersion'), websiteConfirm: form.get('websiteConfirm') ?? '', source: form.get('source') ?? '',
   })
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Review the form and try again.' }
+  const verified = await verifiedLeadEmail(parsed.data.email)
+  if (!verified.ok) return { error: verified.fieldErrors.email[0] ?? verified.error }
+  parsed.data.email = verified.email
   if (process.env.GIVEAWAY_SMS_ENABLED !== 'true' && (parsed.data.smsConsent || parsed.data.adminSmsConsent)) return { error: 'Text notifications are not enabled. Please enter using email notifications.' }
   try {
     const requestHeaders = await headers()

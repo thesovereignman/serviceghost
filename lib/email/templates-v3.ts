@@ -23,7 +23,6 @@ function escapeHtml(s: string): string {
 }
 
 // Absolute URLs for email (Outlook/Gmail have poor WebP support)
-const JASON_HEADSHOT_URL = 'https://serviceghost.ai/images/jason-headshot.jpg'
 const LOGO_URL = 'https://serviceghost.ai/logo.svg'
 
 /**
@@ -40,6 +39,7 @@ export function generateScorecardTeaserEmailV3(params: {
   fullReportUrl: string
   bookUrl: string
   leadId?: string | null
+  unsubscribeUrl?: string
 }): { subject: string; html: string; text: string } {
   const teaserUrl = withEmailTracking(params.teaserUrl, 'teaser', params.leadId)
   const fullReportUrl = withEmailTracking(params.fullReportUrl, 'teaser', params.leadId)
@@ -151,20 +151,10 @@ export function generateScorecardTeaserEmailV3(params: {
             </td>
           </tr>
 
-          <!-- Sign-off with Jason's headshot -->
           <tr>
             <td style="padding:32px;border-top:1px solid #E7E6E1" class="card-border">
-              <table cellpadding="0" cellspacing="0" border="0" role="presentation">
-                <tr>
-                  <td style="padding-right:16px;vertical-align:middle">
-                    <img src="${JASON_HEADSHOT_URL}" alt="Jason" width="64" height="64" style="border-radius:50%;display:block">
-                  </td>
-                  <td style="vertical-align:middle">
-                    <p class="text-body" style="margin:0;font-size:15px;font-weight:600;color:#16181D">Jason, Service Ghost</p>
-                    <p class="text-muted" style="margin:4px 0 0;font-size:14px;color:#6B7180">Questions? Just reply to this email.</p>
-                  </td>
-                </tr>
-              </table>
+              <p class="text-muted" style="margin:0;font-size:14px;color:#6B7180">Questions? Just reply to this email.</p>
+              ${params.unsubscribeUrl ? `<p class="text-muted" style="margin:12px 0 0;font-size:13px;color:#6B7180"><a href="${escapeHtml(params.unsubscribeUrl)}" style="color:#6B7180">Unsubscribe</a></p>` : ''}
             </td>
           </tr>
 
@@ -193,8 +183,7 @@ ${fullReportUrl}
 Fix My Leaks - 15 minutes, no obligation:
 ${bookUrl}
 
-Jason, Service Ghost
-Questions? Just reply to this email.`
+Questions? Just reply to this email.${params.unsubscribeUrl ? `\n\nUnsubscribe:\n${params.unsubscribeUrl}` : ''}`
 
   return { subject, html, text }
 }
@@ -303,20 +292,9 @@ export function generateUnlockReceiptEmailV3(params: {
             </td>
           </tr>
 
-          <!-- Sign-off -->
           <tr>
-            <td style="padding:32px;border-top:1px solid #E7E6E1" class="card-border">
-              <table cellpadding="0" cellspacing="0" border="0" role="presentation">
-                <tr>
-                  <td style="padding-right:16px;vertical-align:middle">
-                    <img src="${JASON_HEADSHOT_URL}" alt="Jason" width="64" height="64" style="border-radius:50%;display:block">
-                  </td>
-                  <td style="vertical-align:middle">
-                    <p class="text-body" style="margin:0;font-size:15px;font-weight:600;color:#16181D">Jason, Service Ghost</p>
-                    <p class="text-muted" style="margin:4px 0 0;font-size:14px;color:#6B7180">Questions? Just reply to this email.</p>
-                  </td>
-                </tr>
-              </table>
+            <td style="padding:24px 32px;border-top:1px solid #E7E6E1" class="card-border">
+              <p class="text-muted" style="margin:0;font-size:14px;color:#6B7180">Questions? Just reply to this email.</p>
             </td>
           </tr>
 
@@ -349,7 +327,6 @@ ${bookUrl}
 Your $97 credit:
 Your payment will be credited toward the Ghost System ($4,997) within 30 days of purchase.
 
-Jason, Service Ghost
 Questions? Just reply to this email.`
 
   return { subject, html, text }

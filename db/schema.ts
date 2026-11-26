@@ -179,6 +179,22 @@ export const leads = pgTable('leads', {
   status: text('status').notNull().default('new'),
   // First-touch UTMs / click ids. Staged migration 0004 — do not apply until Jason says yes.
   attribution: jsonb('attribution').$type<FirstTouchAttribution>(),
+  // Set when the visitor clicks the double opt-in link. Migration 0006.
+  emailConfirmedAt: timestamp('email_confirmed_at', { withTimezone: true }),
+  // Current unused confirm-token id. Cleared when the link is used.
+  emailOptInJti: text('email_opt_in_jti'),
+  // "Scorecard is on the way" receipt, sent only after confirm if the teaser is not ready.
+  emailReceiptSentAt: timestamp('email_receipt_sent_at', { withTimezone: true }),
+})
+
+// Addresses we must not email again: unsubscribes, hard bounces, SES suppression hits.
+export const emailSuppressions = pgTable('email_suppressions', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  email: text('email').notNull().unique(),
+  // hard_bounce | unsubscribe | complaint | ses_suppression
+  reason: text('reason').notNull(),
+  detail: text('detail'),
 })
 
 // Scorecard 3.0 autoflow reports (one per assessment lead). Staged migration
@@ -307,6 +323,7 @@ export type AiOutput = typeof aiOutputs.$inferSelect
 export type NewAiOutput = typeof aiOutputs.$inferInsert
 export type Lead = typeof leads.$inferSelect
 export type NewLead = typeof leads.$inferInsert
+export type EmailSuppression = typeof emailSuppressions.$inferSelect
 export type ScorecardV3Report = typeof scorecardV3Reports.$inferSelect
 export type NewScorecardV3Report = typeof scorecardV3Reports.$inferInsert
 export type Tenant = typeof tenants.$inferSelect

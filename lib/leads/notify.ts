@@ -1,7 +1,15 @@
 import { env } from '@/lib/env'
 import type { Lead } from '@/db/schema'
 import { sendEmailViaSES, isSESConfigured } from '@/lib/email/ses'
-import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardReadyEmail } from '@/lib/email/templates'
+import type { OutboundKind } from '@/lib/email/outbound'
+import { verifyEmailAddress } from '@/lib/email/verify'
+import {
+  UNSUBSCRIBE_TTL_SECONDS,
+  emailTokenSecret,
+  newTokenId,
+  signEmailToken,
+} from '@/lib/email/tokens'
+import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardOptInEmail, generateScorecardReadyEmail } from '@/lib/email/templates'
 import { generateScorecardTeaserEmailV3 } from '@/lib/email/templates-v3'
 import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
 
@@ -9,12 +17,37 @@ import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
  * Send an email via SES (preferred) or Resend (fallback).
  * Never throws — returns success status.
  */
+function appOrigin(): string {
+  return (env.NEXT_PUBLIC_APP_URL || 'https://serviceghost.ai').replace(/\/$/, '')
+}
+
+function unsubscribeUrl(params: { leadId: string; email: string }): string | undefined {
+  try {
+    const token = signEmailToken(
+      {
+        purpose: 'unsubscribe',
+        leadId: params.leadId,
+        email: params.email.trim().toLowerCase(),
+        exp: Math.floor(Date.now() / 1000) + UNSUBSCRIBE_TTL_SECONDS,
+        jti: newTokenId(),
+      },
+      emailTokenSecret()
+    )
+    return `${appOrigin()}/api/email/unsubscribe?token=${encodeURIComponent(token)}`
+  } catch {
+    console.error('[email] could not sign unsubscribe link')
+    return undefined
+  }
+}
+
 async function sendEmail(params: {
   to: string[]
   subject: string
   html: string
   text?: string
   replyTo?: string
+  kind?: OutboundKind
+  listUnsubscribeUrl?: string
 }): Promise<boolean> {
   // Prefer SES when configured
   if (isSESConfigured()) {
@@ -24,8 +57,8 @@ async function sendEmail(params: {
       return true
     }
     console.error('[email] SES failed')
-    // Don't fall back to Resend on sandbox rejections — those are expected
-    if (result.error?.includes('Sandbox')) {
+    // Sandbox rejections and suppressed addresses must not be retried on another provider.
+    if (result.error?.includes('Sandbox') || result.error === 'suppressed') {
       return false
     }
   }
@@ -50,6 +83,12 @@ async function sendEmail(params: {
         subject: params.subject,
         html: params.html,
         text: params.text,
+        headers: params.listUnsubscribeUrl
+          ? {
+              'List-Unsubscribe': `<${params.listUnsubscribeUrl}>`,
+              'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+            }
+          : undefined,
       }),
     })
     
@@ -92,33 +131,59 @@ export async function notifyNewLead(lead: Lead): Promise<void> {
  * Send a customer confirmation email for scorecard/assessment submission.
  * Never throws — logs failures but doesn't block the form submission.
  */
+export async function sendScorecardOptInEmail(params: {
+  email: string
+  name: string
+  website: string
+  confirmUrl: string
+}): Promise<boolean> {
+  if (!isSESConfigured() && !env.RESEND_API_KEY) {
+    console.log('[leads] no email provider configured; skipping confirm email')
+    return false
+  }
+  const { subject, html, text } = generateScorecardOptInEmail(params)
+  const success = await sendEmail({
+    to: [params.email],
+    subject,
+    html,
+    text,
+    replyTo: env.SES_REPLY_TO_EMAIL,
+    kind: 'transactional',
+  })
+  if (!success) console.error('[leads] failed to send confirm email')
+  return success
+}
+
 export async function sendScorecardConfirmation(params: {
   email: string
   name: string
   website: string
   leadId?: string
-}): Promise<void> {
+}): Promise<boolean> {
   if (!isSESConfigured() && !env.RESEND_API_KEY) {
-    console.log('[leads] no email provider configured — skipping customer confirmation')
-    return
+    console.log('[leads] no email provider configured; skipping customer confirmation')
+    return false
   }
 
-  const { subject, html } = generateScorecardConfirmationEmail({
+  const { subject, html, text } = generateScorecardConfirmationEmail({
     name: params.name,
     website: params.website,
     leadId: params.leadId,
   })
-  
+
   const success = await sendEmail({
     to: [params.email],
     subject,
     html,
+    text,
     replyTo: env.SES_REPLY_TO_EMAIL,
+    kind: 'transactional',
   })
 
   if (!success) {
     console.error('[leads] failed to send scorecard confirmation; lead is still saved')
   }
+  return success
 }
 
 /**
@@ -138,6 +203,11 @@ export async function sendScorecardReadyEmail(params: {
     }
   }
 
+  const verified = await verifyEmailAddress(params.email)
+  if (!verified.ok) {
+    return { success: false, error: verified.message }
+  }
+
   const { subject, html } = generateScorecardReadyEmail({
     name: params.name,
     prospectId: params.prospectId,
@@ -146,10 +216,11 @@ export async function sendScorecardReadyEmail(params: {
   })
   
   const success = await sendEmail({
-    to: [params.email],
+    to: [verified.email],
     subject,
     html,
     replyTo: env.SES_REPLY_TO_EMAIL,
+    kind: 'transactional',
   })
 
   if (!success) {
@@ -186,6 +257,9 @@ export async function sendScorecardTeaserEmail(params: {
     return { success: false }
   }
 
+  const listUnsubscribeUrl = params.leadId
+    ? unsubscribeUrl({ leadId: params.leadId, email: params.email })
+    : undefined
   const { subject, html, text } = generateScorecardTeaserEmailV3({
     name: params.name,
     businessName: params.businessName,
@@ -197,6 +271,7 @@ export async function sendScorecardTeaserEmail(params: {
     fullReportUrl: params.fullReportUrl,
     bookUrl: BOOK_URL,
     leadId: params.leadId,
+    unsubscribeUrl: listUnsubscribeUrl,
   })
 
   const success = await sendEmail({
@@ -205,6 +280,8 @@ export async function sendScorecardTeaserEmail(params: {
     html,
     text,
     replyTo: env.SES_REPLY_TO_EMAIL,
+    kind: 'marketing',
+    listUnsubscribeUrl,
   })
 
   if (!success) {

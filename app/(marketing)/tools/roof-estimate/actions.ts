@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
+import { verifiedLeadEmail } from '@/lib/email/guard'
 import { captureServerEvent } from '@/lib/analytics/posthog-server'
 import { requestHasOptionalTrackingConsent } from '@/lib/analytics/consent-server'
 import {
@@ -75,7 +76,12 @@ export async function submitRoofEstimateLead(
     }
   }
 
-  const data = parsed.data
+  const verified = await verifiedLeadEmail(parsed.data.email)
+  if (!verified.ok) {
+    return { status: 'error', error: verified.error, fieldErrors: verified.fieldErrors }
+  }
+
+  const data = { ...parsed.data, email: verified.email }
   const estimate = estimateRoofReplacement({
     sizeBand: data.sizeBand as SizeBand,
     material: data.material as Material,

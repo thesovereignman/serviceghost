@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({
   limit: vi.fn(), values: vi.fn(), returning: vi.fn(), set: vi.fn(), updateWhere: vi.fn(),
   after: vi.fn(), consent: vi.fn(), cookies: vi.fn(),
-  notify: vi.fn(), confirmation: vi.fn(), ghl: vi.fn(), enqueue: vi.fn(), alert: vi.fn(),
+  notify: vi.fn(), confirmation: vi.fn(), optIn: vi.fn(), verify: vi.fn(), ghl: vi.fn(), enqueue: vi.fn(), alert: vi.fn(),
   analytics: vi.fn(), metaContext: vi.fn(), metaSend: vi.fn(),
 }))
 
@@ -15,6 +15,8 @@ vi.mock('@/db', () => ({ db: {
   update: () => ({ set: mocks.set }),
 } }))
 vi.mock('@/lib/leads/notify', () => ({ notifyNewLead: mocks.notify, sendScorecardConfirmation: mocks.confirmation }))
+vi.mock('@/lib/email/guard', () => ({ verifiedLeadEmail: (email: string) => mocks.verify(email) }))
+vi.mock('@/lib/email/opt-in', () => ({ sendOptInForLead: mocks.optIn }))
 vi.mock('@/lib/ghl', () => ({ syncMarketingLeadToGhl: mocks.ghl }))
 vi.mock('@/lib/scorecard/autoflow/runner', () => ({ enqueueScorecardAutoflow: mocks.enqueue }))
 vi.mock('@/lib/leads/scorecard-form-alert', () => ({ sendScorecardFormAlert: mocks.alert }))
@@ -61,6 +63,8 @@ beforeEach(() => {
   mocks.cookies.mockResolvedValue({ get: () => undefined })
   mocks.notify.mockResolvedValue(undefined)
   mocks.confirmation.mockResolvedValue(undefined)
+  mocks.optIn.mockResolvedValue(undefined)
+  mocks.verify.mockImplementation(async (email: string) => ({ ok: true, email: email.trim().toLowerCase() }))
   mocks.ghl.mockResolvedValue({ synced: false, reason: 'fixture' })
   mocks.alert.mockResolvedValue(undefined)
   mocks.analytics.mockResolvedValue(undefined)
@@ -81,10 +85,24 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
     expect(mocks.enqueue).toHaveBeenCalledWith(fixture)
     await flushAfter()
     expect(mocks.notify).toHaveBeenCalledWith(fixture)
-    expect(mocks.confirmation).toHaveBeenCalledOnce()
-    expect(mocks.ghl).toHaveBeenCalledWith(fixture)
+    expect(mocks.optIn).toHaveBeenCalledOnce()
+    expect(mocks.confirmation).not.toHaveBeenCalled()
+    expect(mocks.ghl).not.toHaveBeenCalled()
     expect(mocks.alert).toHaveBeenCalledOnce()
     expect(mocks.analytics).not.toHaveBeenCalled()
+  })
+
+  it('shows an inline email error and saves nothing when verification fails', async () => {
+    mocks.verify.mockResolvedValueOnce({
+      ok: false,
+      error: 'Check the email and try again.',
+      fieldErrors: { email: ['Use a real inbox. Addresses like test@ or noreply@ can\'t receive your scorecard.'] },
+    })
+    const result = await submitAssessment(null, form({ email: 'test@example.com' }))
+    expect(result?.status).toBe('error')
+    if (result?.status === 'error') expect(result.fieldErrors?.email?.[0]).toMatch(/test@/)
+    expect(mocks.values).not.toHaveBeenCalled()
+    expect(mocks.optIn).not.toHaveBeenCalled()
   })
 
   it.each([
@@ -189,7 +207,8 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
     expect(mocks.values.mock.calls[0][0].notes).toContain('Contact name and mobile not requested; reply by email.')
     expect(mocks.values.mock.calls[0][0].notes).toContain('SMS consent: not given.')
     await flushAfter()
-    expect(mocks.confirmation).toHaveBeenCalledOnce()
+    expect(mocks.optIn).toHaveBeenCalledOnce()
+    expect(mocks.confirmation).not.toHaveBeenCalled()
     expect(mocks.analytics).toHaveBeenCalledWith(expect.objectContaining({
       event: 'assessment_submitted',
       properties: expect.objectContaining({
