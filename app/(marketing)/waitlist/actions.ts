@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
+import { verifiedLeadEmail } from '@/lib/email/guard'
 
 const waitlistSchema = z.object({
   email: z.string().email("That email doesn't look complete.").max(200).trim(),
@@ -39,7 +40,13 @@ export async function submitWaitlist(
     }
   }
 
-  const { email, company, intent } = parsed.data
+  const verified = await verifiedLeadEmail(parsed.data.email)
+  if (!verified.ok) {
+    return { status: 'error', error: verified.error, fieldErrors: verified.fieldErrors }
+  }
+
+  const { company, intent } = parsed.data
+  const email = verified.email
 
   try {
     const [lead] = await db

@@ -5,7 +5,9 @@ import { eq, sql } from 'drizzle-orm'
 import { cookies } from 'next/headers'
 import { db } from '@/db'
 import { leads, type Lead } from '@/db/schema'
-import { notifyNewLead, sendScorecardConfirmation } from '@/lib/leads/notify'
+import { notifyNewLead } from '@/lib/leads/notify'
+import { verifiedLeadEmail } from '@/lib/email/guard'
+import { sendOptInForLead } from '@/lib/email/opt-in'
 import { assessmentPageSchema, assessmentSchema } from '@/lib/leads/assessment-schema'
 import { buildBookingRedirectUrl } from '@/lib/marketing/booking'
 import { buildEpicAttribution, epicAttributionNote, EPIC_THANKS_PATH } from '@/lib/marketing/epic'
@@ -26,7 +28,6 @@ import {
   parseFirstTouch,
   type FirstTouchAttribution,
 } from '@/lib/analytics/first-touch'
-import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
 import { sendScorecardFormAlert } from '@/lib/leads/scorecard-form-alert'
 import { requestHasOptionalTrackingConsent } from '@/lib/analytics/consent-server'
@@ -176,13 +177,12 @@ async function recordAssessmentAnalytics(opts: {
 
 function scheduleLeadSideEffects(opts: {
   lead: Lead
-  website: string
   surface: AssessmentSurface
   formData: FormData
   isRepeatEmail: boolean
   metaContext: MetaRequestContext | null
 }): void {
-  const { lead, website, surface, formData, isRepeatEmail: repeat, metaContext } = opts
+  const { lead, surface, formData, isRepeatEmail: repeat, metaContext } = opts
   const preview = isPreviewDeploy()
   after(async () => {
     if (preview) {
@@ -196,24 +196,9 @@ function scheduleLeadSideEffects(opts: {
         console.error('[assessment] notify failed')
       }
       try {
-        await sendScorecardConfirmation({
-          email: lead.email,
-          name: lead.name,
-          website,
-          leadId: lead.id,
-        })
+        await sendOptInForLead(lead)
       } catch {
-        console.error('[assessment] confirmation email failed')
-      }
-      try {
-        const ghl = await syncMarketingLeadToGhl(lead)
-        if (ghl.synced) {
-          console.log('[ghl-lead-sync] ok', { leadId: lead.id })
-        } else {
-          console.log('[ghl-lead-sync] skipped', { leadId: lead.id, reason: ghl.reason })
-        }
-      } catch {
-        console.error('[assessment] ghl sync failed')
+        console.error('[assessment] confirm email failed')
       }
     }
     try {
@@ -281,7 +266,13 @@ export async function submitAssessment(
     }
   }
 
-  const { website, name, email, phone, businessName, businessType, smsConsent } = parsed.data
+  const verified = await verifiedLeadEmail(parsed.data.email)
+  if (!verified.ok) {
+    return { status: 'error', error: verified.error, fieldErrors: verified.fieldErrors }
+  }
+
+  const { website, name, phone, businessName, businessType, smsConsent } = parsed.data
+  const email = verified.email
   const campaignAttribution = epic ? await readEpicAttribution(formData) : null
   const notes = [
     'Job Leak Assessment request',
@@ -353,7 +344,6 @@ export async function submitAssessment(
     }
     scheduleLeadSideEffects({
       lead,
-      website,
       surface,
       formData,
       isRepeatEmail: repeat,

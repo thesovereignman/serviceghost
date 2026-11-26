@@ -14,7 +14,7 @@ export const ASSESSMENT_PAGE_FAQS = [
   },
   {
     question: 'When will I get it?',
-    answer: 'We review the public signals we can verify and email your free scorecard within 48 hours. You do not need to book a call to receive it.',
+    answer: 'Confirm the email we send, and we email your free scorecard within 48 hours. You do not need to book a call to receive it.',
   },
   {
     question: 'How do I get the $97 full report?',
@@ -61,7 +61,7 @@ export function AssessmentContent({
               <div className="crumbs"><Link href="/">Home</Link> / Free scorecard</div>
               <div className="eyebrow assessment-hero-eyebrow">Free Job Leak Scorecard</div>
               <h1>See where jobs slip away.</h1>
-              <p className="lede">Send your website. Get your free Job Leak Score and up to three priority findings by email within 48 hours. No call required.</p>
+              <p className="lede">Send your website. Confirm your email. Get your free Job Leak Score and up to three priority findings within 48 hours. No call required.</p>
               <div id="assessment-form" className="assessment-form-anchor">
                 <AssessmentForm surface="page" defaultWebsite={defaultWebsite} defaultTrade={defaultTrade} />
                 <div id="assessment-consent-slot" />
@@ -157,7 +157,7 @@ export function AssessmentContent({
             <div className="steps assessment-steps">
               <div className="step"><span className="n">1</span><div><h3>We review your public paths</h3><p>We check how a customer can reach you from your site and listing.</p></div></div>
               <div className="step"><span className="n">2</span><div><h3>We prioritize the findings</h3><p>Your free scorecard names up to three places to look at first.</p></div></div>
-              <div className="step"><span className="n">3</span><div><h3>It lands in your inbox</h3><p>We email your scorecard within 48 hours. A call is optional.</p></div></div>
+              <div className="step"><span className="n">3</span><div><h3>It lands in your inbox</h3><p>Confirm your email. We send the scorecard within 48 hours. A call is optional.</p></div></div>
             </div>
           </div>
           <div>

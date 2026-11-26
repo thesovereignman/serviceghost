@@ -161,7 +161,7 @@ async function sendUnlockEmail(params: {
 }) {
   const { email, name, businessName, score, scorecardId, leadId } = params
   const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://serviceghost.ai'
-  const SES_REPLY_TO_EMAIL = process.env.SES_REPLY_TO_EMAIL || 'hello@serviceghost.co'
+  const SES_REPLY_TO_EMAIL = process.env.SES_REPLY_TO_EMAIL || 'team@serviceghost.co'
   
   const reportUrl = `${APP_URL}/scorecard/${scorecardId}/v3?unlocked=true`
 

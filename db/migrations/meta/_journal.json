@@ -36,6 +36,13 @@
       "when": 1788417910134,
       "tag": "0004_leads_attribution",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1788417910135,
+      "tag": "0006_email_opt_in",
+      "breakpoints": true
     }
   ]
 }

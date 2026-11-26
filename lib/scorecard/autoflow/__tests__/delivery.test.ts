@@ -28,7 +28,7 @@ describe('scorecard email delivery', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mocks.select.mockReturnValue({
-      from: () => ({ where: () => ({ limit: async () => [{ teaserEmailSentAt: null }] }) }),
+      from: () => ({ where: () => ({ limit: async () => [{ teaserEmailSentAt: null, emailConfirmedAt: new Date('2026-01-01T00:00:00Z') }] }) }),
     })
     mocks.update.mockReturnValue({ set: () => ({ where: async () => [] }) })
     mocks.sync.mockResolvedValue({ synced: false, reason: 'disabled' })
@@ -39,6 +39,15 @@ describe('scorecard email delivery', () => {
     await expect(deliverTeaser(lead, fixtureV3Report(), `/scorecard/${lead.id}/teaser`)).rejects.toThrow('not sent')
     expect(mocks.update).not.toHaveBeenCalled()
     expect(mocks.sync).not.toHaveBeenCalled()
+  })
+
+  it('holds the teaser until the address is confirmed', async () => {
+    mocks.select.mockReturnValue({
+      from: () => ({ where: () => ({ limit: async () => [{ teaserEmailSentAt: null, emailConfirmedAt: null }] }) }),
+    })
+    await expect(deliverTeaser(lead, fixtureV3Report(), `/scorecard/${lead.id}/teaser`)).resolves.toBe(false)
+    expect(mocks.send).not.toHaveBeenCalled()
+    expect(mocks.update).not.toHaveBeenCalled()
   })
 
   it('records delivery only after the provider reports success', async () => {
