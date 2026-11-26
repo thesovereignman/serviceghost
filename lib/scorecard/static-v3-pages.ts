@@ -45,5 +45,7 @@ export const STATIC_V3_PAGES: Record<string, string> = {
   // Audet & Partners, LLP (Nov 20, 2026): teaser on its own id, paid full report on its own key.
   '5ef190cf-f2b6-4c18-b826-62b517984dab': 'content/scorecard-v3/audet-and-partners-teaser.html',
   '6d50d388-daca-4728-9c19-a670a69e88c7': 'content/scorecard-v3/audet-and-partners-full.html',
+  // Mitra Art Cake (Nov 25, 2026): open full report, no paywall.
+  'afbb5d0d-1157-4384-aefa-f3c4d85cd571': 'content/scorecard-v3/mitra-art-cake-full.html',
 }
 
