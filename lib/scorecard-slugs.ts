@@ -225,6 +225,12 @@ export const SCORECARD_SLUGS: readonly ScorecardSlugEntry[] = [
     businessName: 'Audet & Partners',
     kind: 'full',
   },
+  {
+    slug: 'mitra-art-cake-score',
+    prospectId: 'afbb5d0d-1157-4384-aefa-f3c4d85cd571',
+    businessName: 'Mitra Art Cake',
+    kind: 'full',
+  },
 ]
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*-(?:score|full-report)$/
