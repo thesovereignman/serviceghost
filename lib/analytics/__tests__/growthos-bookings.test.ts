@@ -1,7 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PgDialect } from 'drizzle-orm/pg-core'
 import type { SQL } from 'drizzle-orm'
-import { GROWTHOS_CALENDAR, GROWTHOS_CALENDARS, GROWTHOS_LOCATION } from '../booking/calendar'
+import {
+  GROWTHOS_CALENDAR,
+  GROWTHOS_CALENDARS,
+  GROWTHOS_LOCATION,
+  GROWTHOS_WIDGET_URL,
+  updateReportBookingLinks,
+} from '../booking/calendar'
 import { firstBookingReference } from '../booking/context'
 import { normalizeAppointment, syncGrowthOsBookings } from '../booking/sync'
 import { campaignCron } from '../campaign-cron'
@@ -125,6 +131,23 @@ afterEach(() => {
 })
 
 describe('GrowthOS booking outcomes', () => {
+  it('opens the GrowthOS audit calendar on archived reports, preserving other embedded content', async () => {
+    const old = 'https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi'
+    const html =
+      '<iframe src="' +
+      old +
+      '?embed=true"></iframe><a href="' +
+      old +
+      '">book</a><iframe src="https://example.org/widget"></iframe>'
+    expect(updateReportBookingLinks(html)).toBe(
+      '<iframe src="/api/campaign-tracking/booking-embed"></iframe><a href="https://serviceghost.ai/book">book</a><iframe src="https://example.org/widget"></iframe>',
+    )
+    const { GET } = await import('@/app/api/campaign-tracking/booking-embed/route')
+    const response = await GET(new Request('https://serviceghost.ai/api/campaign-tracking/booking-embed'))
+    expect(response.status).toBe(302)
+    expect(response.headers.get('location')).toBe(GROWTHOS_WIDGET_URL + '?embed=true')
+    expect(mocks.execute).not.toHaveBeenCalled()
+  })
   it('requires the original calendar-specific reference', () => {
     expect(firstBookingReference(attribution, GROWTHOS_CALENDAR)).toBe(ref)
     expect(

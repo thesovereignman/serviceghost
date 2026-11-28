@@ -265,6 +265,7 @@ export async function syncGrowthOsBookings() {
   }
   return {
     source: 'growthos_ghl',
+    company: location.location.companyId,
     location: GROWTHOS_LOCATION,
     calendars: Object.keys(GROWTHOS_CALENDARS),
     appointments: revisions.size,

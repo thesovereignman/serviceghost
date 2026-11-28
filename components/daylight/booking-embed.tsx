@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { launchCallEmbedUrlWithPrefill, type BookingPrefill } from '@/lib/marketing/booking'
-import { GROWTHOS_WIDGET_URL } from '@/lib/analytics/booking/calendar'
+import { GROWTHOS_WIDGET_URL, widgetWithContext } from '@/lib/analytics/booking/calendar'
 import { captureFirstTouchInBrowser, readFirstTouchCookie } from '@/lib/analytics/first-touch'
 import { useOptionalTrackingConsent } from '@/components/analytics/TrackingConsent'
 
@@ -34,11 +34,7 @@ export function BookingEmbed({ prefill = {} }: { prefill?: BookingPrefill }) {
         controller.signal.aborted
       )
         return
-      url.searchParams.set('utm_content', ctx.reference)
-      url.searchParams.set('utm_source', ctx.source)
-      if (ctx.medium) url.searchParams.set('utm_medium', ctx.medium)
-      if (ctx.campaign) url.searchParams.set('utm_campaign', ctx.campaign)
-      setTagged({ base, src: url.toString() })
+      setTagged({ base, src: widgetWithContext(url, ctx) })
     })().catch(() => {})
     return () => controller.abort()
   }, [base, consent])

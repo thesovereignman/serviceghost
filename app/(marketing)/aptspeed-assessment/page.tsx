@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
   aptStatewideRanks,
@@ -61,7 +60,7 @@ export default function AptSpeedAssessmentPage() {
             <p className="apt-kicker">Service Ghost · Private assessment</p>
             <p className="apt-mark">aptspeed.com</p>
           </div>
-          <a href={LAUNCH_CALL_URL} className="apt-btn">
+          <a href="/book" className="apt-btn">
             Book a walkthrough
           </a>
         </div>
@@ -83,7 +82,7 @@ export default function AptSpeedAssessmentPage() {
             </p>
           </div>
           <div className="apt-actions">
-            <a href={LAUNCH_CALL_URL} className="apt-btn">
+            <a href="/book" className="apt-btn">
               Book a walkthrough
             </a>
             <Link href="/aptspeed-scorecard" className="apt-btn apt-btn-ghost">
@@ -533,7 +532,7 @@ export default function AptSpeedAssessmentPage() {
             so after-practice calls still book the $15 eval.
           </p>
           <div className="apt-actions">
-            <a href={LAUNCH_CALL_URL} className="apt-btn">
+            <a href="/book" className="apt-btn">
               Book a walkthrough
             </a>
             <Link href="/book" className="apt-cal">

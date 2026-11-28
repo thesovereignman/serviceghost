@@ -1,6 +1,10 @@
 import { safeSecretEqual } from '@/lib/giveaway/security'
 
-export async function campaignCron(request: Request, name: string, run: () => Promise<unknown>) {
+export async function campaignCron(
+  request: Request,
+  name: string,
+  run: () => Promise<Record<string, unknown>>,
+) {
   const auth = request.headers.get('authorization')
   if (
     process.env.VERCEL_ENV !== 'production' ||
@@ -10,6 +14,22 @@ export async function campaignCron(request: Request, name: string, run: () => Pr
     return new Response(null, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   try {
     const result = await run()
+    const summary = Object.fromEntries(
+      Object.entries(result).filter(([key]) =>
+        [
+          'source',
+          'company',
+          'location',
+          'calendars',
+          'appointments',
+          'movements',
+          'emitted',
+          'skipped',
+          'deferred',
+        ].includes(key),
+      ),
+    )
+    console.info('[campaign-tracking]', name, JSON.stringify(summary))
     return Response.json(result, { headers: { 'Cache-Control': 'no-store' } })
   } catch (e) {
     // Only explicit, allowlisted error codes can leave the server.
