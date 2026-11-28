@@ -48,30 +48,17 @@ NEXT_PUBLIC_POSTHOG_KEY=phc_…
 NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 ```
 
-Production on Vercel project **prospectinghub**. Preview deploys and localhost do not capture (code-side).
+Production on the **coolcompany / serviceghost** Vercel project. Preview deploys and localhost do not capture (code-side).
 
-## The one number
+## Production booking and payment outcomes
 
-Assessments submitted are confirmed by DB insert. Booked calls require a trusted GHL appointment outcome; the public confirmation page sends no analytics event. Do not sum these funnels or treat Ghost System checkout clicks as paid revenue.
+The authenticated booking poll reads the Service Ghost location `DTafylVf1SnoEKcB82ZB` in GrowthOS. It checks the 15-minute Audit Call and the 30-minute Service Ghost Appointments calendars every 30 minutes, covering appointments scheduled within the past or next 90 days. Its dedicated private integration has read-only access to location, calendar, appointment and contact records.
 
----
+Group `ghl_appointment_state` by `appointment_key`. Choose the highest `state_version` before filtering by `booked_at` and status. `scheduled_for` identifies the calendar slot. Reschedules, cancellations, removals and a move outside the two calendars update the same appointment. `source_unavailable` identifies a previously observed appointment whose detail now returns 404. `calendar_id` and `calendar_name` identify the sales calendar. Public /book visits, calendar callbacks and submitted forms remain separate events.
 
-## Jason — do this outside the repo
+The public booking widget can pass a one-time-generated opaque reference in `utm_content` after the visitor allows analytics. The server accepts a match only when HighLevel returns this reference inside the contact’s first calendar attribution, on the same calendar as the appointment, and the stored acquisition falls within 90 days of booking. `matched_contact_acquisition` means original acquisition. An existing contact, direct calendar visit, missing source tag, or declined tracking can appear as `unmatched`. A booking proceeds even if the attribution lookup fails. PostHog receives the source, medium, campaign and an opaque appointment key.
 
-Code alone cannot turn a public page visit into a verified GHL appointment. Keep booked-call reporting pending until a trusted GHL appointment source is connected.
-
-### 1. GHL calendar thank-you redirect (required)
-
-Calendar id: `eoNaOAb4piFQtpRhoXsi` (`NEXT_PUBLIC_LAUNCH_CALL_URL`).
-
-1. Sales location → **Calendars** → open the Launch Call calendar.
-2. **Calendar settings** → confirmation / additional options.
-3. After booking, **redirect to a custom URL** (not only an in-widget message):
-   - `https://serviceghost.ai/book/confirmed`
-4. Save. Book a test slot (then cancel it).
-5. You should land on `/book/confirmed` (full page, not stuck inside the iframe). The page sends no analytics event. Check GHL itself for the appointment record.
-
-**Why redirect plus postMessage:** the LeadConnector iframe is another origin. The widget may post `['msgsndr-booking-complete', { calendarId }]` to the parent (`/book` listens and sends the visitor to `/book/confirmed`). Many GHL embeds never change the parent URL, so the thank-you redirect is a fallback. `/book/confirmed` is public and `noindex`; it sends no analytics event.
+The separate payment poll records Stripe cash movements and refunds in `sg_stripe_cash_movement`. See [the Stripe integration](STRIPE.md) for its reconciliation rules.
 
 ### 2. PostHog project settings (project 105971)
 
@@ -85,7 +72,7 @@ Code already skips internal paths and preview hosts. Mirror that in the project 
 3. A navigation funnel may use `$pageview` on `/book` as booking-page interest only.
 4. Funnel to save: `assessment_started` → `assessment_submitted` (use the event; do not require a client duplicate). Filter `source = server` if any old client events remain.
 
-Do **not** change PostHog API keys, reverse proxy, session recording, GHL, Vercel env, or the database from this PR. Migration `0004_leads_attribution` stays staged until you say yes.
+The isolated booking and Stripe migrations are documented with this integration.
 
 ### 3. `/team` is noindex, not password-gated
 
