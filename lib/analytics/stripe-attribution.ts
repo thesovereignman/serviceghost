@@ -43,12 +43,16 @@ export function acquisitionLabels(input: FirstTouchAttribution | null): RevenueA
   return { source: 'referral', medium: 'referral', campaign: null, basis: 'external_referrer' }
 }
 
-export async function issueCheckoutReference(offer: string, labels: RevenueAttribution | null) {
-  if (!labels) return null
+export async function issueCheckoutReference(offer: string, touch: FirstTouchAttribution | null) {
+  const labels = acquisitionLabels(touch)
+  const acquiredAt = Date.parse(touch?.captured_at ?? '')
+  const now = Date.now()
+  if (!labels || !Number.isFinite(acquiredAt) || acquiredAt > now + 5000 || acquiredAt < now - 90 * 86400000)
+    return null
   const { db } = await import('@/db')
   const id = randomUUID()
-  await db.execute(sql`INSERT INTO sg_checkout_attribution (id, offer, source, medium, campaign, basis)
-    VALUES (${id}, ${offer}, ${labels.source}, ${labels.medium}, ${labels.campaign}, ${labels.basis})`)
+  await db.execute(sql`INSERT INTO sg_checkout_attribution (id, acquired_at, offer, source, medium, campaign, basis)
+    VALUES (${id}, ${new Date(Math.min(now, acquiredAt)).toISOString()}, ${offer}, ${labels.source}, ${labels.medium}, ${labels.campaign}, ${labels.basis})`)
   return 'sg_' + id
 }
 
@@ -59,6 +63,6 @@ export async function lookupCheckoutReference(ref: string | null, offer: string,
     await db.execute<RevenueAttribution>(sql`SELECT source, medium, campaign, basis FROM sg_checkout_attribution
     WHERE id=${ref.slice(3)} AND offer=${offer}
       AND created_at <= to_timestamp(${sessionCreated + 5})
-      AND created_at >= to_timestamp(${sessionCreated}) - interval '90 days'`)
+      AND acquired_at >= to_timestamp(${sessionCreated}) - interval '90 days'`)
   return rows[0] ?? null
 }

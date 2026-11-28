@@ -1,4 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { PgDialect } from 'drizzle-orm/pg-core'
+import type { SQL } from 'drizzle-orm'
+import type { RevenueAttribution } from '../stripe-attribution'
+import type { FirstTouchAttribution } from '../first-touch'
 import { acquisitionLabels } from '../stripe-attribution'
 import {
   movementType,
@@ -13,6 +17,7 @@ const api = vi.hoisted(() => ({
   sessions: vi.fn(),
   charge: vi.fn(),
   transactions: vi.fn(),
+  transaction: vi.fn(),
   current: vi.fn(),
   refund: vi.fn(),
   dispute: vi.fn(),
@@ -27,7 +32,7 @@ vi.mock('@/db', () => ({ db: { execute: api.db } }))
 vi.mock('stripe', () => ({
   default: class {
     accounts = { retrieveCurrent: api.current }
-    balanceTransactions = { list: api.transactions }
+    balanceTransactions = { list: api.transactions, retrieve: api.transaction }
     charges = { retrieve: api.charge }
     refunds = { retrieve: api.refund }
     disputes = { retrieve: api.dispute }
@@ -37,7 +42,14 @@ vi.mock('stripe', () => ({
   },
 }))
 
-const charge = { id: 'ch_TEST', payment_intent: 'pi_TEST', paid: true, captured: true, livemode: true }
+const charge = {
+  id: 'ch_TEST',
+  created: 9950,
+  payment_intent: 'pi_TEST',
+  paid: true,
+  captured: true,
+  livemode: true,
+}
 const movement = {
   id: 'txn_TEST',
   source: 'ch_TEST',
@@ -54,6 +66,52 @@ const session = {
   payment_status: 'paid',
 }
 const cursor = { since_seconds: 0, until_seconds: null, page_cursor: null, version: 0 }
+function fakeDatabase() {
+  const state = {
+    contexts: new Map<
+      string,
+      { offer: string; labels: RevenueAttribution | null; appointment: string | null }
+    >(),
+    delivered: new Set<string>(),
+    pending: new Set<string>(),
+    expired: false,
+    bookings: [] as { labels: RevenueAttribution | null }[],
+    leads: [] as { attribution: FirstTouchAttribution | null }[],
+  }
+  const dialect = new PgDialect()
+  api.db.mockImplementation(async (query: SQL) => {
+    const { sql, params } = dialect.sqlToQuery(query)
+    const first = String(params[0])
+    if (sql.includes('FROM sg_stripe_sync')) return [cursor]
+    if (sql.includes('SELECT transaction_id FROM sg_stripe_pending'))
+      return [...state.pending].map((transaction_id) => ({ transaction_id }))
+    if (sql.includes('FROM sg_stripe_delivered')) return state.delivered.has(first) ? [{}] : []
+    if (sql.includes('FROM sg_stripe_payment_context'))
+      return state.contexts.has(first) ? [state.contexts.get(first)] : []
+    if (sql.includes('FROM sg_booking_state')) return state.bookings
+    if (sql.includes('FROM scorecard_v3_reports')) return state.leads
+    if (sql.includes('INSERT INTO sg_stripe_payment_context')) {
+      if (!state.contexts.has(first))
+        state.contexts.set(first, {
+          offer: String(params[1]),
+          labels: params[2] ? JSON.parse(String(params[2])) : null,
+          appointment: params[3] as string | null,
+        })
+      return [state.contexts.get(first)]
+    }
+    if (sql.includes('INSERT INTO sg_stripe_pending')) {
+      state.pending.add(first)
+      return [{ expired: state.expired }]
+    }
+    if (sql.includes('INSERT INTO sg_stripe_delivered')) {
+      state.delivered.add(first)
+      state.pending.delete(String(params[1]))
+    }
+    return []
+  })
+  return state
+}
+let state: ReturnType<typeof fakeDatabase>
 describe('Stripe cash reconciliation', () => {
   beforeEach(() => {
     vi.resetAllMocks()
@@ -63,11 +121,12 @@ describe('Stripe cash reconciliation', () => {
     vi.stubEnv('NEXT_PUBLIC_POSTHOG_HOST', 'https://us.i.posthog.com')
     api.current.mockResolvedValue({ id: 'acct_1TMOvpILIFxrXu7c' })
     api.transactions.mockResolvedValue({ has_more: false, data: [movement] })
+    api.transaction.mockResolvedValue(movement)
     api.charge.mockResolvedValue(charge)
     api.sessions.mockResolvedValue({ has_more: false, data: [session] })
     api.items.mockReturnValue([{ price: { product: 'prod_Vaz18o9p6f863d' } }])
     api.ingest.mockResolvedValue({ ok: true })
-    api.db.mockResolvedValueOnce([cursor]).mockResolvedValue([])
+    state = fakeDatabase()
   })
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -75,7 +134,7 @@ describe('Stripe cash reconciliation', () => {
   })
 
   it('credits only captured allowlisted products and never guesses an acquisition source', async () => {
-    expect(await syncStripeRevenue()).toEqual({ movements: 1, emitted: 1, skipped: 0 })
+    expect(await syncStripeRevenue()).toEqual({ movements: 1, emitted: 1, skipped: 0, deferred: 0 })
     const evt = api.ingest.mock.calls[0][0]
     expect(evt).toMatchObject({
       event: 'sg_stripe_cash_movement',
@@ -93,15 +152,15 @@ describe('Stripe cash reconciliation', () => {
     })
     expect(JSON.stringify(evt)).not.toContain('ch_TEST')
     expect(JSON.stringify(evt)).not.toContain('pi_TEST')
-    expect(api.db).toHaveBeenCalledTimes(4)
+    expect(state.delivered.size).toBe(1)
   })
   it('keeps a failed delivery retryable', async () => {
     api.ingest.mockRejectedValue(new Error('503'))
     await expect(syncStripeRevenue()).rejects.toThrow('503')
-    expect(api.db).toHaveBeenCalledTimes(2)
+    expect(state.delivered.size).toBe(0)
   })
   it('skips a previously delivered movement', async () => {
-    api.db.mockReset().mockResolvedValueOnce([cursor]).mockResolvedValueOnce([{}]).mockResolvedValue([])
+    state.delivered.add(opaqueStripeId(movement.id))
     expect((await syncStripeRevenue()).emitted).toBe(0)
     expect(api.ingest).not.toHaveBeenCalled()
   })
@@ -139,20 +198,66 @@ describe('Stripe cash reconciliation', () => {
     await expect(syncStripeRevenue()).rejects.toThrow('Unexpected Stripe merchant')
     expect(api.transactions).not.toHaveBeenCalled()
   })
+  it('lets new movements advance while a booking syncs and reuses the final acquisition for refunds', async () => {
+    api.charge.mockResolvedValue({
+      ...charge,
+      metadata: { serviceghost_appointment_id: 'test_pending_booking' },
+    })
+    expect((await syncStripeRevenue()).deferred).toBe(1)
+    expect(state.pending.has(movement.id)).toBe(true)
+    expect(api.ingest).not.toHaveBeenCalled()
+
+    api.transactions.mockResolvedValue({ data: [], has_more: false })
+    state.bookings = [
+      { labels: { source: 'google', medium: 'organic', campaign: null, basis: 'search_referrer' } },
+    ]
+    expect((await syncStripeRevenue()).emitted).toBe(1)
+    expect(api.transaction).toHaveBeenCalledWith(movement.id)
+    const first = api.ingest.mock.calls[0][0].properties
+    expect(first).toMatchObject({ utm_source: 'google', attribution_basis: 'growthos_booking' })
+    expect(state.pending.size).toBe(0)
+
+    api.transactions.mockResolvedValue({
+      data: [
+        { ...movement, id: 'txn_REFUND', source: 're_TEST', reporting_category: 'refund', amount: -29700 },
+      ],
+      has_more: false,
+    })
+    api.refund.mockResolvedValue({ charge: charge.id })
+    api.charge.mockResolvedValue(charge)
+    state.bookings = []
+    await syncStripeRevenue()
+    expect(api.ingest.mock.calls[1][0].properties).toMatchObject({
+      amount_major: -297,
+      movement_type: 'refund',
+      utm_source: 'google',
+      appointment_key: first.appointment_key,
+    })
+  })
+  it('records the money after the retry window even when the appointment never resolves', async () => {
+    api.charge.mockResolvedValue({
+      ...charge,
+      metadata: { serviceghost_appointment_id: 'test_missing_booking' },
+    })
+    expect((await syncStripeRevenue()).deferred).toBe(1)
+    state.expired = true
+    expect((await syncStripeRevenue()).emitted).toBe(1)
+    expect(api.ingest.mock.calls[0][0].properties).toMatchObject({
+      amount_major: 297,
+      attribution_status: 'unattributed',
+    })
+    expect(api.ingest.mock.calls[0][0].properties.appointment_key).toBeUndefined()
+    expect(state.pending.size).toBe(0)
+  })
   it('joins an explicitly referenced GrowthOS booking on an invoice without exposing its raw ID', async () => {
     const id = 'test_verified_appointment'
     api.sessions.mockResolvedValue({ data: [], has_more: false })
     api.invoicePayments.mockResolvedValue({ data: [{ invoice: 'in_TEST' }], has_more: false })
     api.invoice.mockResolvedValue({ livemode: true, metadata: { serviceghost_appointment_id: id } })
     api.invoiceLines.mockReturnValue([{ pricing: { price_details: { product: 'prod_Vaz18o9p6f863d' } } }])
-    api.db
-      .mockReset()
-      .mockResolvedValueOnce([cursor])
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([
-        { labels: { source: 'meta', medium: 'paid_social', campaign: 'winter', basis: 'tagged' } },
-      ])
-      .mockResolvedValue([])
+    state.bookings = [
+      { labels: { source: 'meta', medium: 'paid_social', campaign: 'winter', basis: 'tagged' } },
+    ]
     await syncStripeRevenue()
     const props = api.ingest.mock.calls[0][0].properties
     expect(props).toMatchObject({
@@ -180,12 +285,7 @@ describe('Stripe cash reconciliation', () => {
         },
       ],
     })
-    api.db
-      .mockReset()
-      .mockResolvedValueOnce([cursor])
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([{ attribution: { utm_source: 'epic', captured_at } }])
-      .mockResolvedValue([])
+    state.leads = [{ attribution: { utm_source: 'epic', captured_at: captured_at as string | undefined } }]
     await syncStripeRevenue()
     expect(api.ingest.mock.calls[0][0].properties.attribution_status).toBe(status)
   })

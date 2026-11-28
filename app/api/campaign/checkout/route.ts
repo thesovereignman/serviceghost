@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { OPTIONAL_TRACKING_COOKIE } from '@/lib/analytics/consent'
 import { FIRST_TOUCH_COOKIE, parseFirstTouch } from '@/lib/analytics/first-touch'
-import { acquisitionLabels, issueCheckoutReference } from '@/lib/analytics/stripe-attribution'
+import { issueCheckoutReference } from '@/lib/analytics/stripe-attribution'
 import { STRIPE_CHECKOUT_URL } from '@/lib/marketing/urls'
 
 export const dynamic = 'force-dynamic'
@@ -12,12 +12,13 @@ export async function GET(request: NextRequest) {
   if (
     process.env.VERCEL_ENV === 'production' &&
     destination.origin === 'https://buy.stripe.com' &&
+    !destination.searchParams.has('client_reference_id') &&
     request.headers.get('sec-gpc') !== '1' &&
     request.cookies.get(OPTIONAL_TRACKING_COOKIE)?.value === 'granted'
   ) {
     try {
-      const labels = acquisitionLabels(parseFirstTouch(request.cookies.get(FIRST_TOUCH_COOKIE)?.value))
-      const reference = await issueCheckoutReference('ghost_system', labels)
+      const touch = parseFirstTouch(request.cookies.get(FIRST_TOUCH_COOKIE)?.value)
+      const reference = await issueCheckoutReference('ghost_system', touch)
       if (reference) destination.searchParams.set('client_reference_id', reference)
     } catch {
       console.warn('[checkout] optional campaign reference unavailable')

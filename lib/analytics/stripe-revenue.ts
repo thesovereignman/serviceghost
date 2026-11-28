@@ -163,10 +163,14 @@ async function classifyCharge(stripe: Stripe, charge: Stripe.Charge) {
     labels = await lookupCheckoutReference(session.client_reference_id, offer, session.created)
     if (!labels && offer === 'scorecard') labels = await scorecardAcquisition(session)
   }
-  const booking = bookingIds.size === 1 ? await trustedBooking([...bookingIds][0], charge.created) : null
+  const bookingId = bookingIds.size === 1 ? [...bookingIds][0] : null
+  const booking = bookingId ? await trustedBooking(bookingId, charge.created) : null
+  const awaitBooking = Boolean(
+    bookingId && /^[A-Za-z0-9_-]{10,80}$/.test(bookingId) && (!booking || (!labels && !booking.labels)),
+  )
   if (!labels && booking?.labels) labels = { ...booking.labels, basis: 'growthos_booking' }
   if (!labels && leadIds.size === 1) labels = await trustedLeadAcquisition([...leadIds][0], charge.created)
-  return { offer, labels, appointment: booking?.key }
+  return { offer, labels, appointment: booking?.key ?? null, awaitBooking }
 }
 
 async function originalCharge(stripe: Stripe, t: Stripe.BalanceTransaction) {
@@ -185,6 +189,38 @@ type Cursor = {
   page_cursor: string | null
   version: string | number
 }
+type PaymentContext = { offer: string; labels: RevenueAttribution | null; appointment: string | null }
+type Database = Pick<typeof import('@/db').db, 'execute'>
+
+async function paymentContext(
+  db: Database,
+  stripe: Stripe,
+  charge: Stripe.Charge,
+  payment: string,
+  transaction: string,
+) {
+  const [prior] = await db.execute<PaymentContext>(
+    sql`SELECT offer,labels,appointment FROM sg_stripe_payment_context WHERE payment_id=${payment}`,
+  )
+  if (prior) return prior
+  const candidate = await classifyCharge(stripe, charge)
+  if (!candidate) return null
+  if (candidate.awaitBooking) {
+    // Stripe can collect before the GHL polling job first sees the appointment.
+    const [pending] = await db.execute<{
+      expired: boolean
+    }>(sql`INSERT INTO sg_stripe_pending(transaction_id,next_attempt_at)
+      VALUES(${transaction},now()+interval '25 minutes') ON CONFLICT(transaction_id) DO UPDATE SET
+      next_attempt_at=excluded.next_attempt_at RETURNING first_seen_at <= now()-interval '48 hours' AS expired`)
+    if (!pending.expired) return 'pending'
+  }
+  const [saved] =
+    await db.execute<PaymentContext>(sql`INSERT INTO sg_stripe_payment_context(payment_id,offer,labels,appointment)
+    VALUES(${payment},${candidate.offer},${candidate.labels ? JSON.stringify(candidate.labels) : null}::jsonb,${candidate.appointment})
+    ON CONFLICT(payment_id) DO UPDATE SET payment_id=excluded.payment_id RETURNING offer,labels,appointment`)
+  return saved
+}
+
 export async function syncStripeRevenue() {
   if (process.env.VERCEL_ENV !== 'production') throw Error('Stripe reconciliation requires production')
   const key = process.env.STRIPE_SECRET_KEY
@@ -204,8 +240,15 @@ export async function syncStripeRevenue() {
     limit: 10,
     ...(cursor.page_cursor ? { starting_after: cursor.page_cursor } : {}),
   })
-  const summary = { movements: page.data.length, emitted: 0, skipped: 0 }
-  for (const t of page.data) {
+  const due = await db.execute<{ transaction_id: string }>(sql`SELECT transaction_id FROM sg_stripe_pending
+    WHERE next_attempt_at <= now() ORDER BY next_attempt_at, transaction_id LIMIT 5`)
+  const items = new Map(page.data.map((t) => [t.id, t]))
+  for (const row of due) {
+    if (!items.has(row.transaction_id))
+      items.set(row.transaction_id, await stripe.balanceTransactions.retrieve(row.transaction_id))
+  }
+  const summary = { movements: items.size, emitted: 0, skipped: 0, deferred: 0 }
+  for (const t of items.values()) {
     const type = movementType(t.reporting_category, t.amount)
     if (!type) {
       summary.skipped++
@@ -215,12 +258,22 @@ export async function syncStripeRevenue() {
     const delivered = await db.execute(sql`SELECT 1 FROM sg_stripe_delivered WHERE movement_id=${movement}`)
     if (delivered.length) continue
     const charge = await originalCharge(stripe, t)
-    const scoped = charge && (await classifyCharge(stripe, charge))
-    if (!charge || !scoped) {
+    if (!charge) {
       summary.skipped++
       continue
     }
     const payment = opaqueStripeId(charge.id)
+    const scoped = await paymentContext(db, stripe, charge, payment, t.id)
+    if (!scoped) {
+      summary.skipped++
+      if (due.some((row) => row.transaction_id === t.id))
+        await db.execute(sql`DELETE FROM sg_stripe_pending WHERE transaction_id=${t.id}`)
+      continue
+    }
+    if (scoped === 'pending') {
+      summary.deferred++
+      continue
+    }
     const { offer, labels, appointment } = scoped
     const exponent = stripeCurrencyExponent(t.currency)
     await sendCampaignEvent({
@@ -252,7 +305,8 @@ export async function syncStripeRevenue() {
       },
     })
     await db.execute(
-      sql`INSERT INTO sg_stripe_delivered (movement_id) VALUES (${movement}) ON CONFLICT DO NOTHING`,
+      sql`WITH saved AS (INSERT INTO sg_stripe_delivered (movement_id) VALUES (${movement}) ON CONFLICT DO NOTHING)
+        DELETE FROM sg_stripe_pending WHERE transaction_id=${t.id}`,
     )
     summary.emitted++
   }

@@ -10,7 +10,12 @@ vi.mock('../stripe-attribution', async (original) => ({
 }))
 describe('consented Stripe redirect', () => {
   const campaign = encodeURIComponent(
-    JSON.stringify({ utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'winter' }),
+    JSON.stringify({
+      utm_source: 'google',
+      utm_medium: 'cpc',
+      utm_campaign: 'winter',
+      captured_at: '2026-10-25T00:00:00Z',
+    }),
   )
   const req = (choice: string, gpc = '0') =>
     new NextRequest('https://serviceghost.ai/api/campaign/checkout?url=https://example.org', {
@@ -28,10 +33,10 @@ describe('consented Stripe redirect', () => {
     expect(location.origin + location.pathname).toBe(STRIPE_CHECKOUT_URL)
     expect([...location.searchParams.keys()]).toEqual(['client_reference_id'])
     expect(issue).toHaveBeenCalledWith('ghost_system', {
-      source: 'google',
-      medium: 'cpc',
-      campaign: 'winter',
-      basis: 'tagged',
+      utm_source: 'google',
+      utm_medium: 'cpc',
+      utm_campaign: 'winter',
+      captured_at: '2026-10-25T00:00:00Z',
     })
     expect(response.headers.get('cache-control')).toContain('no-store')
   })
