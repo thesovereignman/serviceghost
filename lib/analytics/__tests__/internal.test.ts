@@ -65,6 +65,22 @@ describe('isSafePublicTrackingUrl', () => {
     expect(isSafePublicTrackingUrl('/', '?utm_source=meta&fbclid=IwARabc123456789.opaque_token', 'serviceghost.ai')).toBe(true)
   })
 
+  it('accepts platform IDs only on explicitly tagged Meta paid links', () => {
+    const ids = 'utm_campaign=120235678901234567&adset_id=120235678901234568&ad_id=12023567890123'
+    expect(isSafeThirdPartyUrl('/', `?utm_source=meta&utm_medium=paid_social&${ids}`)).toBe(true)
+    expect(isSafeThirdPartyUrl('/', `?utm_source=ig&utm_medium=paid_social&${ids}`)).toBe(true)
+    expect(isSafeThirdPartyUrl('/', `?${ids}`)).toBe(false)
+    expect(isSafeThirdPartyUrl('/', '?utm_source=meta&utm_medium=paid_social&utm_campaign=5551234567')).toBe(false)
+    expect(isSafeThirdPartyUrl('/', '?utm_source=meta&utm_medium=paid_social&ad_id=owner%40example.com')).toBe(false)
+  })
+
+  it('accepts auto-tagged Google Ads fields only for tagged paid Google visits', () => {
+    const google = '?utm_source=google&utm_medium=cpc&gad_source=1&gad_campaignid=12345678901&gbraid=Abc1234567890defgh&wbraid=Abc1234567890defgh'
+    expect(isSafeThirdPartyUrl('/', google)).toBe(true)
+    expect(isSafeThirdPartyUrl('/', google.replace('utm_medium=cpc', 'utm_medium=email'))).toBe(false)
+    expect(isSafeThirdPartyUrl('/', google.replace('gad_source=1', 'gad_source=person'))).toBe(false)
+  })
+
   it('blocks prefill, report, confirmation, preview and internal routes', () => {
     expect(isSafePublicTrackingUrl('/assessment/start', '?website=example.com', 'serviceghost.ai')).toBe(false)
     expect(isSafePublicTrackingUrl('/book', '?email=owner%40example.com', 'serviceghost.ai')).toBe(false)

@@ -1,5 +1,7 @@
 'use server'
 
+import { after } from 'next/server'
+import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
 import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
@@ -63,7 +65,14 @@ export async function submitWaitlist(
       })
       .returning()
 
-    if (lead) await notifyNewLead(lead)
+    if (lead) {
+      after(() => capturePersistedFormLead('waitlist_submitted', lead.id, formData, { intent }))
+      try {
+        await notifyNewLead(lead)
+      } catch {
+        console.warn('[waitlist] notification failed after insert')
+      }
+    }
   } catch (err) {
     console.error('[waitlist] insert failed', err)
     return {

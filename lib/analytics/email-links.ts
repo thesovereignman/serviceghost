@@ -25,7 +25,11 @@ export function withEmailTracking(
   if (!parsed.searchParams.get('utm_campaign')) {
     parsed.searchParams.set('utm_campaign', TRACKING[campaign].utm_campaign)
   }
-  if (leadId && !parsed.searchParams.get('lid')) {
+  // The public booking page does not consume a lead ID. Keep tagged email visits
+  // measurable without exposing an identifier to third-party scripts.
+  if (parsed.pathname === '/book' && ['serviceghost.ai', 'www.serviceghost.ai'].includes(parsed.hostname)) {
+    parsed.searchParams.delete('lid')
+  } else if (leadId && !parsed.searchParams.get('lid')) {
     parsed.searchParams.set('lid', leadId)
   }
 

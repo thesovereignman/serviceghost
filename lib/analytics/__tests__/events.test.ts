@@ -15,6 +15,7 @@ describe('event property builders', () => {
       isRepeatEmail: false,
       sessionId: '123e4567-e89b-12d3-a456-426614174000',
       currentUrl: 'https://serviceghost.ai/assessment?utm_source=ig',
+      sessionTouch: { utm_source: 'newsletter', utm_medium: 'email' },
       firstTouch: {
         utm_source: 'ig',
         utm_medium: 'social',
@@ -29,12 +30,22 @@ describe('event property builders', () => {
       is_repeat_email: false,
       $session_id: '123e4567-e89b-12d3-a456-426614174000',
       $current_url: 'https://serviceghost.ai/assessment',
-      utm_source: 'ig',
-      utm_medium: 'social',
-      fbclid: 'IwARabc123456789.opaque_token',
+      utm_source: 'newsletter',
+      utm_medium: 'email',
+      first_touch_utm_source: 'ig',
+      first_touch_utm_medium: 'social',
+      first_touch_fbclid: 'IwARabc123456789.opaque_token',
     })
     expect(props).not.toHaveProperty('landing_path')
     expect(props).not.toHaveProperty('domain')
+  })
+
+  it('does not use historical UTMs as the current campaign when the session is unknown', () => {
+    const props = buildAssessmentSubmittedProperties({
+      surface: 'page', firstTouch: { utm_source: 'meta' }, sessionTouch: { utm_source: 'unchecked' },
+    })
+    expect(props).toHaveProperty('first_touch_utm_source', 'meta')
+    expect(props).not.toHaveProperty('utm_source')
   })
 
   it('omits empty session and utm keys', () => {

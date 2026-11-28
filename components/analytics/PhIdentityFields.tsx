@@ -6,7 +6,7 @@ import {
   readFirstTouchCookie,
   serializeFirstTouch,
 } from '@/lib/analytics/first-touch'
-import { getVisitorDistinctId, isPostHogReady, peekSessionId } from '@/lib/analytics/posthog'
+import { getVisitorDistinctId, isPostHogReady, peekSessionId, readSessionAttribution } from '@/lib/analytics/posthog'
 import { useOptionalTrackingConsent } from '@/components/analytics/TrackingConsent'
 
 /** Hidden PostHog + first-touch fields. Does not force client init (keeps LCP deferral). */
@@ -14,12 +14,13 @@ export function PhIdentityFields() {
   const consent = useOptionalTrackingConsent()
   const distinctRef = useRef<HTMLInputElement>(null)
   const sessionRef = useRef<HTMLInputElement>(null)
+  const sessionTouchRef = useRef<HTMLInputElement>(null)
   const ftRef = useRef<HTMLInputElement>(null)
   const urlRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (consent !== 'granted') {
-      for (const ref of [distinctRef, sessionRef, ftRef, urlRef]) {
+      for (const ref of [distinctRef, sessionRef, sessionTouchRef, ftRef, urlRef]) {
         if (ref.current) ref.current.value = ''
       }
       return
@@ -30,22 +31,30 @@ export function PhIdentityFields() {
       if (urlRef.current) urlRef.current.value = `${window.location.origin}${window.location.pathname}`
       const distinctId = getVisitorDistinctId()
       const sessionId = peekSessionId()
-      if (distinctRef.current && distinctId) distinctRef.current.value = distinctId
-      if (sessionRef.current && sessionId) sessionRef.current.value = sessionId
+      if (distinctRef.current) distinctRef.current.value = distinctId
+      if (sessionRef.current) sessionRef.current.value = sessionId ?? ''
+      const sessionTouch = sessionId ? readSessionAttribution() : null
+      if (sessionTouchRef.current) sessionTouchRef.current.value = sessionTouch ? serializeFirstTouch(sessionTouch) : ''
     }
 
     fill()
+    const form = distinctRef.current?.form
+    form?.addEventListener('submit', fill, true)
     const id = window.setInterval(() => {
       fill()
       if (isPostHogReady() && getVisitorDistinctId()) window.clearInterval(id)
     }, 400)
-    return () => window.clearInterval(id)
+    return () => {
+      form?.removeEventListener('submit', fill, true)
+      window.clearInterval(id)
+    }
   }, [consent])
 
   return (
     <>
       <input ref={distinctRef} type="hidden" name="ph_distinct_id" />
       <input ref={sessionRef} type="hidden" name="ph_session_id" />
+      <input ref={sessionTouchRef} type="hidden" name="ph_session_campaign" />
       <input ref={ftRef} type="hidden" name="sg_ft" />
       <input ref={urlRef} type="hidden" name="ph_current_url" />
     </>

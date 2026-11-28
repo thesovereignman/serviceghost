@@ -1,6 +1,6 @@
 /** First-touch UTM / click-id cookie (`sg_ft`, 90 days, first-party). */
 import { browserOptionalTrackingConsent } from '@/lib/analytics/consent'
-import { isSafeCampaignQueryValue } from '@/lib/analytics/internal'
+import { paidPlatform, type PaidPlatform, GOOGLE_AD_KEYS, isSafeCampaignQueryValue, isSafePublicTrackingUrl, META_ID_KEYS } from '@/lib/analytics/internal'
 
 export const FIRST_TOUCH_COOKIE = 'sg_ft'
 export const FIRST_TOUCH_MAX_AGE_DAYS = 90
@@ -13,25 +13,20 @@ export const FIRST_TOUCH_KEYS = [
   'utm_term',
   'gclid',
   'fbclid',
+  ...META_ID_KEYS,
+  ...GOOGLE_AD_KEYS,
 ] as const
 
 export type FirstTouchKey = (typeof FIRST_TOUCH_KEYS)[number]
 
-export type FirstTouchAttribution = {
-  utm_source?: string
-  utm_medium?: string
-  utm_campaign?: string
-  utm_content?: string
-  utm_term?: string
-  gclid?: string
-  fbclid?: string
+export type FirstTouchAttribution = Partial<Record<FirstTouchKey, string>> & {
   landing_path?: string
   referrer?: string
   captured_at?: string
 }
 
 const MAX_VALUE_LEN = 200
-const MAX_COOKIE_LEN = 1500
+const MAX_COOKIE_LEN = 3800
 
 function clean(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined
@@ -40,16 +35,17 @@ function clean(value: unknown): string | undefined {
   return trimmed.slice(0, MAX_VALUE_LEN)
 }
 
-function cleanCampaign(key: FirstTouchKey, value: unknown): string | undefined {
+function cleanCampaign(key: FirstTouchKey, value: unknown, platform: PaidPlatform): string | undefined {
   if (typeof value !== 'string') return undefined
   const trimmed = value.trim()
-  return isSafeCampaignQueryValue(key, trimmed) ? trimmed : undefined
+  return isSafeCampaignQueryValue(key, trimmed, platform) ? trimmed : undefined
 }
 
 function cleanLandingPath(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined
   const firstSegment = value.trim().split(/[?#]/)[0]?.split('/').filter(Boolean)[0]
-  return firstSegment ? `/${firstSegment.slice(0, MAX_VALUE_LEN - 1)}` : '/'
+  if (!firstSegment) return '/'
+  return /^[a-z][a-z0-9-]{0,79}$/i.test(firstSegment) ? `/${firstSegment}` : undefined
 }
 
 function cleanReferrerOrigin(value: unknown): string | undefined {
@@ -67,8 +63,12 @@ export function compactFirstTouch(
 ): FirstTouchAttribution | null {
   if (!input) return null
   const out: FirstTouchAttribution = {}
+  const platform = paidPlatform(
+    typeof input.utm_source === 'string' ? input.utm_source : null,
+    typeof input.utm_medium === 'string' ? input.utm_medium : null,
+  )
   for (const key of FIRST_TOUCH_KEYS) {
-    const value = cleanCampaign(key, input[key])
+    const value = cleanCampaign(key, input[key], platform)
     if (value) out[key] = value
   }
   const landing = input.landing_path ? cleanLandingPath(input.landing_path) : undefined
@@ -103,7 +103,9 @@ export function serializeFirstTouch(ft: FirstTouchAttribution): string {
   const compact = compactFirstTouch(ft)
   if (!compact) return ''
   const encoded = encodeURIComponent(JSON.stringify(compact))
-  return encoded.length > MAX_COOKIE_LEN ? encoded.slice(0, MAX_COOKIE_LEN) : encoded
+  // Do not save a truncated JSON or percent escape. Drop optional context first.
+  if (encoded.length <= MAX_COOKIE_LEN) return encoded
+  return encodeURIComponent(JSON.stringify(firstTouchUtmProps(compact)))
 }
 
 export function extractFirstTouchFromSearch(
@@ -111,9 +113,10 @@ export function extractFirstTouchFromSearch(
   extras?: { landing_path?: string; referrer?: string; now?: string }
 ): FirstTouchAttribution | null {
   const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
+  const platform = paidPlatform(params.get('utm_source'), params.get('utm_medium'))
   const incoming: FirstTouchAttribution = {}
   for (const key of FIRST_TOUCH_KEYS) {
-    const value = cleanCampaign(key, params.get(key))
+    const value = cleanCampaign(key, params.get(key), platform)
     if (value) incoming[key] = value
   }
   if (extras?.landing_path) incoming.landing_path = extras.landing_path
@@ -161,6 +164,8 @@ export function writeFirstTouchCookie(ft: FirstTouchAttribution, maxAgeDays = FI
 export function captureFirstTouchInBrowser(now = new Date().toISOString()): FirstTouchAttribution | null {
   if (typeof window === 'undefined') return null
   if (browserOptionalTrackingConsent() !== 'granted') return null
+  const { pathname, search, hostname } = window.location
+  if (!isSafePublicTrackingUrl(pathname, search, hostname)) return null
   const existing = readFirstTouchCookie()
   if (existing) return existing
   const incoming = extractFirstTouchFromSearch(window.location.search, {
@@ -183,5 +188,27 @@ export function firstTouchUtmProps(
     const value = compact[key]
     if (value) props[key] = value
   }
+  return props
+}
+
+/** Original consented source, distinct from PostHog's current-session properties. */
+export function firstTouchEventProps(ft: FirstTouchAttribution | null | undefined): Record<string, string> {
+  const compact = compactFirstTouch(ft)
+  if (!compact) return {}
+  const props: Record<string, string> = {}
+  for (const [key, value] of Object.entries(firstTouchUtmProps(compact))) {
+    props[`first_touch_${key}`] = value
+  }
+  if (compact.landing_path) props.first_touch_landing_path = compact.landing_path
+  if (compact.referrer) props.first_touch_referring_domain = new URL(compact.referrer).hostname
+  return props
+}
+
+/** Only the observed session entry can populate current conversion attribution. */
+export function sessionAttributionProps(touch: FirstTouchAttribution | null | undefined): Record<string, string> {
+  const compact = compactFirstTouch(touch)
+  if (!compact) return {}
+  const props = firstTouchUtmProps(compact)
+  if (compact.referrer) props.$referring_domain = new URL(compact.referrer).hostname
   return props
 }

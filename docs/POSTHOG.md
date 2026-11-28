@@ -11,6 +11,9 @@ SDK is mounted in root layout via `AnalyticsProviders` → pageviews on public p
 | `$pageview` | `PostHogPageView` | Consent-gated; skipped on `/team`, `/dashboard`, `/login`, `/ops`, `/giveaway`, localhost, `*.vercel.app`. Query strings are removed. |
 | `assessment_started` | Assessment + hero form first focus | Live |
 | `assessment_submitted` | **Server only**, after persisted lead and optional-tracking consent; visitor ID is aliased to opaque `lead_<id>` | Live — includes safe first-touch UTMs, UUID `$session_id`, path-only `$current_url`; no submitted website/contact details |
+| `waitlist_submitted` | Persisted capacity waitlist or seat claim with consent | `intent` is `waitlist` or `claim-seat`. |
+| `roof_estimate_submitted` | Persisted roof-estimate lead with consent | `intent` separates homeowner estimates and contractor requests; historical events also had a browser duplicate. |
+| `contact_submitted` | Server only, after the contact lead row is created and optional tracking is granted | Includes opaque lead ID, browser/session correlation when available, and consented first-touch properties. |
 | `cta_clicked` | `Fix My Leaks with Jason` (`TrackedLink`) and checkout | Live |
 | Booked call | GHL appointment outcome | Not sent from the public site. Verify an appointment through GHL before reporting it. |
 | `assessment_delivered` | When report email sends | TODO (notify path) |
@@ -29,10 +32,12 @@ Deliberately off (handoff): session replay, heatmaps, scroll-depth ad cookies �
 
 Cookie `sg_ft` (90 days, `SameSite=Lax`, first write wins) is written only after optional-tracking consent: `utm_*`, `gclid`, `fbclid`, landing path, referrer.
 
-- Client writes on the first consented public pageview (`captureFirstTouchInBrowser`) and `register_once`s UTM props.
+- The browser records the first eligible, consented landing. Browser events and server assessment/contact events receive `first_touch_utm_*`, `first_touch_referring_domain` (hostname), and `first_touch_landing_path` (top-level section) when available. If a visitor first allows measurement on a later page, the earlier landing is unknown.
+- Use native session-entry properties for the current visit. New server assessment/contact events put the SDK session entry’s validated campaign tags in `utm_*` only when a browser session is available. Earlier assessment events used these keys for first touch.
+- Meta Ads URL Parameters: `utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.id}}&adset_id={{adset.id}}&ad_id={{ad.id}}`. Use canonical numeric Meta object IDs (14–20 digits) in these fields. Tagged Google CPC links accept gclid, gad_source, gad_campaignid, gbraid and wbraid. For other channels, use safe source/medium/campaign slugs. Untagged organic visits rely on the incoming referrer.
 - Assessment + hero forms post hidden `ph_distinct_id`, `ph_session_id`, `sg_ft`, `ph_current_url`.
 - Server `assessment_submitted` copies first-touch UTMs onto the event. DB write to `leads.attribution` is try/catch so a missing column does not break the form.
-- Email book + scorecard links go to `serviceghost.ai/book` (not the GHL widget) with `utm_source=serviceghost`, `utm_medium=email`, campaign `confirmation` / `teaser` / `pathA`, plus `lid`.
+- Email book + scorecard links go to `serviceghost.ai/book` (not the GHL widget) with `utm_source=serviceghost`, `utm_medium=email`, campaign `confirmation` / `teaser` / `pathA`, without a lead identifier. Older booking links drop `lid` before rendering.
 
 **Staged only — do not apply:** `db/migrations/0004_leads_attribution.sql` (`leads.attribution` jsonb). Numbered 0004 so it does not clash with draft PR #79’s 0003. Do not run `db:migrate` / `db:push` from this PR.
 

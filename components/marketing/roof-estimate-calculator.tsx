@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useEffect, useRef, useState, useTransition } from 'react'
+import { useActionState, useRef, useState, useTransition } from 'react'
 import {
   COMPLEXITY_OPTIONS,
   MATERIAL_OPTIONS,
@@ -16,6 +16,7 @@ import {
   submitRoofEstimateLead,
   type RoofEstimateLeadState,
 } from '@/app/(marketing)/tools/roof-estimate/actions'
+import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { captureEvent } from '@/lib/analytics/posthog'
 
 const STEPS = [
@@ -57,15 +58,6 @@ export function RoofEstimateCalculator({
       squaresNum && Number.isFinite(squaresNum) && squaresNum > 0 ? squaresNum : undefined,
   })
   const conf = confidenceCopy(estimate.confidence)
-
-  useEffect(() => {
-    if (leadState?.status !== 'success' || leadState.email === 'ok') return
-    captureEvent('roof_estimate_submitted', {
-      intent: leadState.intent,
-      low: leadState.low,
-      high: leadState.high,
-    })
-  }, [leadState])
 
   function markStarted() {
     if (started.current) return
@@ -339,6 +331,7 @@ export function RoofEstimateCalculator({
             body="Demo captures the lead for Service Ghost ops. On a real install this posts to the contractor’s CRM."
           >
             <form action={action} style={{ display: 'grid', gap: 12 }}>
+              <PhIdentityFields />
               <input type="hidden" name="address" value={address} />
               <input type="hidden" name="sizeBand" value={sizeBand} />
               <input type="hidden" name="material" value={material} />
@@ -423,6 +416,7 @@ export function ContractorInterestForm() {
         gap: 12,
       }}
     >
+      <PhIdentityFields />
       <input type="hidden" name="intent" value="contractor" />
       <input type="hidden" name="address" value="contractor-demo" />
       <input type="hidden" name="sizeBand" value="typical" />

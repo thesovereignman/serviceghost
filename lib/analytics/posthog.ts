@@ -1,9 +1,11 @@
 import posthog from 'posthog-js'
-import { isSafePublicTrackingUrl } from '@/lib/analytics/internal'
+import { isSafePublicTrackingUrl, META_ID_KEYS, GOOGLE_AD_KEYS } from '@/lib/analytics/internal'
 import { browserOptionalTrackingConsent } from '@/lib/analytics/consent'
 import {
   captureFirstTouchInBrowser,
-  firstTouchUtmProps,
+  FIRST_TOUCH_KEYS,
+  firstTouchEventProps,
+  extractFirstTouchFromSearch,
   readFirstTouchCookie,
 } from '@/lib/analytics/first-touch'
 
@@ -29,6 +31,7 @@ export function initPostHog() {
     api_host: POSTHOG_HOST,
     ui_host: POSTHOG_UI_HOST,
     person_profiles: 'identified_only',
+    custom_campaign_params: [...META_ID_KEYS, ...GOOGLE_AD_KEYS],
     capture_pageview: false,
     capture_pageleave: true,
     autocapture: false,
@@ -57,11 +60,13 @@ export function initPostHog() {
         delete event.properties.$referrer
         delete event.properties.$referring_domain
       }
+      Object.assign(event.properties, firstTouchEventProps(firstTouch))
       return event
     },
     loaded: (ph) => {
-      const props = firstTouchUtmProps(firstTouch)
-      if (Object.keys(props).length) ph.register_once(props)
+      // Older site versions persisted first-touch UTMs as ordinary event properties.
+      // PostHog manages session campaign data in separate session persistence.
+      for (const key of FIRST_TOUCH_KEYS) ph.unregister(key)
     },
   })
   initialized = true
@@ -105,6 +110,24 @@ export function peekSessionId(): string | undefined {
     return posthog.get_session_id()
   } catch {
     return undefined
+  }
+}
+
+// Read the SDK's entry URL for this session, including custom Meta IDs. Pass
+// only validated attribution to the server. A missing entry stays unattributed.
+export function readSessionAttribution() {
+  if (!getVisitorDistinctId()) return null
+  const props = posthog.sessionPropsManager?.getSessionProps()
+  const raw = props?.$session_entry_url
+  if (!props || typeof raw !== 'string') return null
+  try {
+    const entry = new URL(raw)
+    if (entry.origin !== window.location.origin || !isSafePublicTrackingUrl(entry.pathname, entry.search, entry.hostname)) return null
+    return extractFirstTouchFromSearch(entry.search, {
+      referrer: typeof props.$session_entry_referrer === 'string' ? props.$session_entry_referrer : undefined,
+    })
+  } catch {
+    return null
   }
 }
 

@@ -8,6 +8,7 @@ import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { readMetaRequestContext, sendConfirmedMetaEvent } from '@/lib/analytics/meta-server'
+import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
 
 const contactSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(80).trim(),
@@ -83,6 +84,7 @@ export async function submitContactLead(
         console.warn('[contact-lead] optional Meta context unavailable')
       }
       after(async () => {
+        await capturePersistedFormLead('contact_submitted', lead.id, formData)
         try {
           if (!metaContext) return
           await sendConfirmedMetaEvent({

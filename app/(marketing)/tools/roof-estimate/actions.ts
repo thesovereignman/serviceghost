@@ -5,8 +5,8 @@ import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
-import { captureServerEvent } from '@/lib/analytics/posthog-server'
-import { requestHasOptionalTrackingConsent } from '@/lib/analytics/consent-server'
+import { after } from 'next/server'
+import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
 import {
   estimateRoofReplacement,
   type Complexity,
@@ -100,7 +100,6 @@ export async function submitRoofEstimateLead(
     .filter(Boolean)
     .join('\n')
 
-  let insertedLeadId: string | undefined
   try {
     const [lead] = await db
       .insert(leads)
@@ -121,20 +120,7 @@ export async function submitRoofEstimateLead(
       .returning()
 
     if (lead) {
-      insertedLeadId = lead.id
-      await notifyNewLead(lead)
-    }
-  } catch {
-    console.error('[roof-estimate] insert failed')
-    return {
-      status: 'error',
-      error: 'Something went wrong on our end — please try again in a minute.',
-    }
-  }
-
-  try {
-    if (insertedLeadId && await requestHasOptionalTrackingConsent()) {
-      await captureServerEvent(insertedLeadId, 'roof_estimate_submitted', {
+      after(() => capturePersistedFormLead('roof_estimate_submitted', lead.id, formData, {
         intent: data.intent,
         sizeBand: data.sizeBand,
         material: data.material,
@@ -142,10 +128,19 @@ export async function submitRoofEstimateLead(
         low: estimate.low,
         high: estimate.high,
         confidence: estimate.confidence,
-      })
+      }))
+      try {
+        await notifyNewLead(lead)
+      } catch {
+        console.warn('[roof-estimate] notification failed after insert')
+      }
     }
   } catch {
-    console.error('[roof-estimate] posthog failed')
+    console.error('[roof-estimate] insert failed')
+    return {
+      status: 'error',
+      error: 'Something went wrong on our end — please try again in a minute.',
+    }
   }
 
   return {

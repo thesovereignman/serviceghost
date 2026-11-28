@@ -1,5 +1,6 @@
 'use client'
 
+import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { useActionState } from 'react'
 import Link from 'next/link'
 import { submitWaitlist, type WaitlistState } from '@/app/(marketing)/waitlist/actions'
@@ -45,6 +46,7 @@ export function WaitlistForm({
 
   return (
     <form action={formAction} style={{ display: 'grid', gap: 14, maxWidth: 420 }}>
+      <PhIdentityFields />
       <input
         type="text"
         name="company_website"

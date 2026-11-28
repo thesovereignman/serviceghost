@@ -8,13 +8,31 @@
 const INTERNAL_PATH_PREFIXES = ['/team', '/dashboard', '/ops', '/giveaway', '/scorecard'] as const
 const INTERNAL_PATHS = new Set(['/login', '/team', '/dashboard', '/ops'])
 const SAFE_TRACKING_QUERY_KEYS = new Set([
-  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid',
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid',
 ])
 
+export const META_ID_KEYS = ['utm_id', 'adset_id', 'ad_id'] as const
+
+export const GOOGLE_AD_KEYS = ['gad_source', 'gad_campaignid', 'gbraid', 'wbraid'] as const
+export type PaidPlatform = 'meta' | 'google' | undefined
+
+export function paidPlatform(source?: string | null, medium?: string | null): PaidPlatform {
+  if (source?.toLowerCase() === 'google' && ['cpc', 'ppc', 'paid_search'].includes(medium?.toLowerCase() ?? '')) return 'google'
+  if (['meta', 'fb', 'ig', 'msg', 'an', 'facebook', 'instagram'].includes(source?.toLowerCase() ?? '')
+    && medium?.toLowerCase() === 'paid_social') return 'meta'
+  return undefined
+}
+
 /** Campaign values are untrusted input, even when their key is familiar. */
-export function isSafeCampaignQueryValue(key: string, value: string): boolean {
-  if (!SAFE_TRACKING_QUERY_KEYS.has(key) || !value) return false
-  if (key === 'fbclid' || key === 'gclid') {
+export function isSafeCampaignQueryValue(key: string, value: string, platform?: PaidPlatform): boolean {
+  if (platform === 'meta' && (key === 'utm_campaign' || META_ID_KEYS.some((idKey) => idKey === key))
+    && /^\d{14,20}$/.test(value)) return true
+  if (platform === 'google' && key === 'gad_source') return /^[1-9]$/.test(value)
+  if (platform === 'google' && key === 'gad_campaignid') return /^\d{1,14}$/.test(value)
+  const braid = platform === 'google' && (key === 'gbraid' || key === 'wbraid')
+  if (!braid && !SAFE_TRACKING_QUERY_KEYS.has(key)) return false
+  if (!value) return false
+  if (key === 'fbclid' || key === 'gclid' || braid) {
     // Click IDs are opaque and often contain dots or long digit runs. Require
     // a plausible token shape while excluding free text, URLs and email.
     return value.length >= 16
@@ -54,8 +72,10 @@ export function shouldCaptureAnalytics(pathname?: string, hostname?: string): bo
 export function isSafeThirdPartyUrl(pathname: string, search: string): boolean {
   if (isInternalPath(pathname)) return false
   if (/^\/(?:book\/confirmed|portal|api)(?:\/|$)/.test(pathname)) return false
-  return [...new URLSearchParams(search)].every(
-    ([key, value]) => isSafeCampaignQueryValue(key, value)
+  const params = new URLSearchParams(search)
+  const platform = paidPlatform(params.get('utm_source'), params.get('utm_medium'))
+  return [...params].every(
+    ([key, value]) => isSafeCampaignQueryValue(key, value, platform)
   )
 }
 

@@ -156,6 +156,7 @@ async function recordAssessmentAnalytics(opts: {
           surface: opts.surface,
           isRepeatEmail: opts.isRepeatEmail,
           sessionId: parseVisitorSessionId(opts.formData.get('ph_session_id')),
+          sessionTouch: parseFirstTouch(opts.formData.get('ph_session_campaign')),
           currentUrl: parseHiddenField(opts.formData.get('ph_current_url'), 2000),
           firstTouch,
         }),
