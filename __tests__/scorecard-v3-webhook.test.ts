@@ -91,9 +91,25 @@ describe('Stripe report unlock', () => {
       expect(mocks.analytics).toHaveBeenCalledWith(`lead_${LEAD_ID}`, 'unlock_paid', expect.objectContaining({
         scorecard_id: ID, amount_cents: 9700, currency: 'USD', $insert_id: `scorecard-unlock-${ID}`,
       }))
-      expect(mocks.sync).toHaveBeenCalledWith(expect.objectContaining({ stage: 'paid' }))
+      expect(mocks.sync).toHaveBeenCalledWith({ leadId: LEAD_ID, stage: 'paid' })
+      expect(mocks.sync).toHaveBeenCalledWith(expect.objectContaining({ leadId: LEAD_ID, stage: 'delivered' }))
     },
   )
+
+  it('does not enqueue test-mode Stripe stages in the production CRM', async () => {
+    const incoming = event()
+    incoming.data.object.livemode = false
+    mocks.constructEvent.mockReturnValue(incoming)
+    expect((await POST(request())).status).toBe(200)
+    expect(mocks.email).toHaveBeenCalledOnce()
+    expect(mocks.sync).not.toHaveBeenCalled()
+  })
+
+  it('keeps paid but omits delivered when the email provider rejects the receipt', async () => {
+    mocks.email.mockResolvedValue({ success: false })
+    expect((await POST(request())).status).toBe(200)
+    expect(mocks.sync).toHaveBeenCalledExactlyOnceWith({ leadId: LEAD_ID, stage: 'paid' })
+  })
 
   it('supports delayed settlement after an unpaid checkout completion', async () => {
     mocks.constructEvent.mockReturnValueOnce(event('checkout.session.completed', 'unpaid'))

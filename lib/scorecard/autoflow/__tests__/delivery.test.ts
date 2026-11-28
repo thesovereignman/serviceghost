@@ -12,7 +12,7 @@ vi.mock('@/db', () => ({
   db: { select: mocks.select, update: mocks.update },
 }))
 vi.mock('@/lib/leads/notify', () => ({ sendScorecardTeaserEmail: mocks.send }))
-vi.mock('@/lib/ghl/client', () => ({ isGhlSyncEnabled: () => false, addTags: vi.fn(), upsertContact: vi.fn() }))
+vi.mock('@/lib/ghl', () => ({ syncMarketingLeadToGhl: vi.fn() }))
 vi.mock('@/lib/ghl/sync-scorecard', () => ({ syncScorecardToGhl: mocks.sync }))
 
 import { deliverTeaser } from '../runner'
@@ -57,6 +57,8 @@ describe('scorecard email delivery', () => {
       fullReportUrl: `https://serviceghost.ai/scorecard/${lead.id}/v3#unlock`,
     }))
     expect(mocks.update).toHaveBeenCalledTimes(1)
-    expect(mocks.sync).toHaveBeenCalledTimes(1)
+    expect(mocks.sync).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+      leadId: lead.id, stage: 'sent', sentTeaser: expect.objectContaining({ bookingUrl: 'https://serviceghost.ai/book' }),
+    }))
   })
 })
