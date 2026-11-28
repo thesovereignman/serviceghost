@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { initPostHog, isPostHogReady, posthog, POSTHOG_KEY } from '@/lib/analytics/posthog'
 import { isSafePublicTrackingUrl } from '@/lib/analytics/internal'
 import { useOptionalTrackingConsent } from '@/components/analytics/TrackingConsent'
+import { captureClientReferenceIdInBrowser } from '@/lib/analytics/first-touch'
 
 /** Defer the first SDK load, then capture each eligible App Router navigation once. */
 export function PostHogPageView() {
@@ -14,6 +15,9 @@ export function PostHogPageView() {
   const lastLocation = useRef<string | null>(null)
 
   useEffect(() => {
+    // Capture a consented cross-site referral before the deferred PostHog load,
+    // including when a prior first-touch cookie already exists.
+    if (consent === 'granted') captureClientReferenceIdInBrowser()
     if (!POSTHOG_KEY || !pathname) return
     const { search, hostname, origin } = window.location
     if (consent !== 'granted' || !isSafePublicTrackingUrl(pathname, search, hostname)) {

@@ -1,5 +1,5 @@
 /** First-touch UTM / click-id cookie (`sg_ft`, 90 days, first-party). */
-import { browserOptionalTrackingConsent } from '@/lib/analytics/consent'
+import { browserOptionalTrackingConsent, CLIENT_REFERENCE_SESSION_KEY } from '@/lib/analytics/consent'
 import { paidPlatform, type PaidPlatform, GOOGLE_AD_KEYS, isSafeCampaignQueryValue, isSafePublicTrackingUrl, META_ID_KEYS } from '@/lib/analytics/internal'
 
 export const FIRST_TOUCH_COOKIE = 'sg_ft'
@@ -20,6 +20,7 @@ export const FIRST_TOUCH_KEYS = [
 export type FirstTouchKey = (typeof FIRST_TOUCH_KEYS)[number]
 
 export type FirstTouchAttribution = Partial<Record<FirstTouchKey, string>> & {
+  client_reference_id?: string
   landing_path?: string
   referrer?: string
   captured_at?: string
@@ -27,6 +28,30 @@ export type FirstTouchAttribution = Partial<Record<FirstTouchKey, string>> & {
 
 const MAX_VALUE_LEN = 200
 const MAX_COOKIE_LEN = 3800
+
+/** Cross-site reference is an opaque UUID, never a name, email, or free-text field. */
+export function parseClientReferenceId(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const id = value.trim()
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+    ? id.toLowerCase()
+    : undefined
+}
+
+/** Keep the current referring visit within this tab, separately from an older first-touch cookie. */
+export function captureClientReferenceIdInBrowser(): string | undefined {
+  if (typeof window === 'undefined' || browserOptionalTrackingConsent() !== 'granted') return undefined
+  const { pathname, search, hostname } = window.location
+  if (!isSafePublicTrackingUrl(pathname, search, hostname)) return undefined
+  const current = parseClientReferenceId(new URLSearchParams(search).get('client_reference_id'))
+  try {
+    if (current) window.sessionStorage.setItem(CLIENT_REFERENCE_SESSION_KEY, current)
+    return current ?? parseClientReferenceId(window.sessionStorage.getItem(CLIENT_REFERENCE_SESSION_KEY))
+  } catch {
+    // Browser storage is optional; a direct landing URL still carries its ID.
+    return current
+  }
+}
 
 function clean(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined
@@ -71,6 +96,8 @@ export function compactFirstTouch(
     const value = cleanCampaign(key, input[key], platform)
     if (value) out[key] = value
   }
+  const clientReferenceId = parseClientReferenceId(input.client_reference_id)
+  if (clientReferenceId) out.client_reference_id = clientReferenceId
   const landing = input.landing_path ? cleanLandingPath(input.landing_path) : undefined
   const referrer = cleanReferrerOrigin(input.referrer)
   const captured = clean(input.captured_at)
@@ -105,7 +132,10 @@ export function serializeFirstTouch(ft: FirstTouchAttribution): string {
   const encoded = encodeURIComponent(JSON.stringify(compact))
   // Do not save a truncated JSON or percent escape. Drop optional context first.
   if (encoded.length <= MAX_COOKIE_LEN) return encoded
-  return encodeURIComponent(JSON.stringify(firstTouchUtmProps(compact)))
+  return encodeURIComponent(JSON.stringify({
+    ...firstTouchUtmProps(compact),
+    ...(compact.client_reference_id ? { client_reference_id: compact.client_reference_id } : {}),
+  }))
 }
 
 export function extractFirstTouchFromSearch(
@@ -119,10 +149,12 @@ export function extractFirstTouchFromSearch(
     const value = cleanCampaign(key, params.get(key), platform)
     if (value) incoming[key] = value
   }
+  const clientReferenceId = parseClientReferenceId(params.get('client_reference_id'))
+  if (clientReferenceId) incoming.client_reference_id = clientReferenceId
   if (extras?.landing_path) incoming.landing_path = extras.landing_path
   if (extras?.referrer) incoming.referrer = extras.referrer
   incoming.captured_at = extras?.now ?? new Date().toISOString()
-  const hasClick = FIRST_TOUCH_KEYS.some((key) => incoming[key])
+  const hasClick = FIRST_TOUCH_KEYS.some((key) => incoming[key]) || Boolean(incoming.client_reference_id)
   if (!hasClick && !incoming.landing_path && !incoming.referrer) return null
   return compactFirstTouch(incoming)
 }
@@ -166,6 +198,7 @@ export function captureFirstTouchInBrowser(now = new Date().toISOString()): Firs
   if (browserOptionalTrackingConsent() !== 'granted') return null
   const { pathname, search, hostname } = window.location
   if (!isSafePublicTrackingUrl(pathname, search, hostname)) return null
+  captureClientReferenceIdInBrowser()
   const existing = readFirstTouchCookie()
   if (existing) return existing
   const incoming = extractFirstTouchFromSearch(window.location.search, {
@@ -199,6 +232,7 @@ export function firstTouchEventProps(ft: FirstTouchAttribution | null | undefine
   for (const [key, value] of Object.entries(firstTouchUtmProps(compact))) {
     props[`first_touch_${key}`] = value
   }
+  if (compact.client_reference_id) props.first_touch_client_reference_id = compact.client_reference_id
   if (compact.landing_path) props.first_touch_landing_path = compact.landing_path
   if (compact.referrer) props.first_touch_referring_domain = new URL(compact.referrer).hostname
   return props
@@ -209,6 +243,7 @@ export function sessionAttributionProps(touch: FirstTouchAttribution | null | un
   const compact = compactFirstTouch(touch)
   if (!compact) return {}
   const props = firstTouchUtmProps(compact)
+  if (compact.client_reference_id) props.client_reference_id = compact.client_reference_id
   if (compact.referrer) props.$referring_domain = new URL(compact.referrer).hostname
   return props
 }

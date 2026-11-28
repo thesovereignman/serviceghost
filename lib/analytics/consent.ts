@@ -1,6 +1,7 @@
 /** One affirmative preference for optional site analytics and advertising measurement. */
 export const OPTIONAL_TRACKING_COOKIE = 'sg_optional_tracking'
 export const OPTIONAL_TRACKING_MAX_AGE_DAYS = 180
+export const CLIENT_REFERENCE_SESSION_KEY = 'sg_client_reference_id'
 
 export type OptionalTrackingConsent = 'granted' | 'denied' | null
 
@@ -37,6 +38,7 @@ export function setOptionalTrackingConsent(value: Exclude<OptionalTrackingConsen
   document.cookie = `${OPTIONAL_TRACKING_COOKIE}=${value}; Max-Age=${OPTIONAL_TRACKING_MAX_AGE_DAYS * 86400}; Path=/; SameSite=Lax${secure}`
   if (value === 'denied') {
     expireCookie('sg_ft')
+    try { window.sessionStorage.removeItem(CLIENT_REFERENCE_SESSION_KEY) } catch { /* Storage may be unavailable. */ }
     expireCookie('_fbp')
     expireCookie('_fbc')
   }
