@@ -10,7 +10,7 @@ export type CampaignEvent = {
   properties: Record<string, unknown>
 }
 
-export async function sendCampaignEvent(event: CampaignEvent) {
+export function serviceGhostCampaignToken() {
   const token = process.env.NEXT_PUBLIC_POSTHOG_KEY
   const host = (process.env.NEXT_PUBLIC_POSTHOG_HOST || US_HOST).replace(/\/$/, '')
   if (
@@ -19,8 +19,13 @@ export async function sendCampaignEvent(event: CampaignEvent) {
     host !== US_HOST ||
     createHash('sha256').update(token).digest('hex') !== SERVICE_GHOST_TOKEN_HASH
   ) {
-    throw Error('Unexpected Service Ghost PostHog destination')
+    throw Error('POSTHOG_PROJECT_MISMATCH')
   }
+  return token
+}
+
+export async function sendCampaignEvent(event: CampaignEvent) {
+  const token = serviceGhostCampaignToken()
   const distinctId = event.properties.distinct_id
   if (!event.event || typeof distinctId !== 'string' || !distinctId) throw Error('Incomplete campaign event')
   const res = await fetch(US_HOST + '/batch/', {

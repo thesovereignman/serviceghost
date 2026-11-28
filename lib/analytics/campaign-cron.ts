@@ -1,3 +1,4 @@
+import { serviceGhostCampaignToken } from './campaign-sink'
 import { safeSecretEqual } from '@/lib/giveaway/security'
 
 export async function campaignCron(
@@ -13,10 +14,12 @@ export async function campaignCron(
   )
     return new Response(null, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   try {
-    const result = await run()
+    serviceGhostCampaignToken()
+    const result = { ...(await run()), posthog_project: 105971 }
     const summary = Object.fromEntries(
       Object.entries(result).filter(([key]) =>
         [
+          'posthog_project',
           'source',
           'company',
           'location',
@@ -33,7 +36,10 @@ export async function campaignCron(
     return Response.json(result, { headers: { 'Cache-Control': 'no-store' } })
   } catch (e) {
     // Only explicit, allowlisted error codes can leave the server.
-    const code = e instanceof Error && /^GHL_[A-Z0-9_]+$/.test(e.message) ? e.message : 'SYNC_FAILED'
+    const code =
+      e instanceof Error && /^(?:GHL_[A-Z0-9_]+|POSTHOG_PROJECT_MISMATCH)$/.test(e.message)
+        ? e.message
+        : 'SYNC_FAILED'
     console.error('[campaign-tracking]', name, code)
     return Response.json({ error: code }, { status: 503, headers: { 'Cache-Control': 'no-store' } })
   }
