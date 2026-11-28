@@ -94,22 +94,54 @@ function assertRecipient(
     throw new Error('Giveaway contact does not match its assigned location and recipient.')
 }
 
-async function lookupRecipient(sender: GiveawaySender, email: string) {
-  const query = new URLSearchParams({ locationId: locationFor(sender), email })
-  const found = await ghl<{ contact?: GhlContact; contacts?: GhlContact[] }>(
-    sender,
-    '/contacts/search/duplicate?' + query,
+// A sparse lookup or create response provides only a candidate. Never link an
+// entry or send using the candidate until Get Contact confirms its identity.
+function candidateId(sender: GiveawaySender, contact: GhlContact | undefined, email: string) {
+  if (!contact || typeof contact.id !== 'string' || !contact.id.trim())
+    throw new RecipientReadPending('Giveaway contact lookup returned no usable ID.')
+  if (
+    (contact.locationId !== undefined && contact.locationId !== locationFor(sender)) ||
+    (contact.email !== undefined && contact.email?.trim().toLowerCase() !== email.trim().toLowerCase())
   )
-  const matches = found.contacts ?? (found.contact ? [found.contact] : [])
-  if (matches.length > 1) throw new Error('Giveaway recipient is ambiguous.')
-  if (!matches.length) return null
-  const contact = matches[0]
-  assertRecipient(sender, contact, email)
+    throw new Error('Giveaway contact does not match its assigned location and recipient.')
   return contact.id
 }
 
+// Only throw this before the message POST, when repeating verification is safe.
+export class RecipientReadPending extends Error {}
+
+async function recipientRead<T>(sender: GiveawaySender, path: string): Promise<T> {
+  try {
+    return await ghl<T>(sender, path)
+  } catch {
+    throw new RecipientReadPending('Giveaway contact read is unavailable.')
+  }
+}
+
+async function lookupRecipient(sender: GiveawaySender, email: string) {
+  const query = new URLSearchParams({ locationId: locationFor(sender), email })
+  const found = await recipientRead<{ contact?: GhlContact | null; contacts?: GhlContact[] }>(
+    sender,
+    '/contacts/search/duplicate?' + query,
+  )
+  if (found?.contact) {
+    if (found.contacts !== undefined) throw new Error('Giveaway duplicate lookup returned conflicting results.')
+    return candidateId(sender, found.contact, email)
+  }
+  if (Array.isArray(found?.contacts)) {
+    if (found.contacts.length > 1) throw new Error('Giveaway recipient is ambiguous.')
+    if (found.contacts.length) return candidateId(sender, found.contacts[0], email)
+    return null
+  }
+  if (found?.contact === null) return null
+  throw new RecipientReadPending('Giveaway duplicate lookup returned no result status.')
+}
+
 async function verifiedContact(sender: GiveawaySender, id: string, email: string) {
-  const { contact } = await ghl<{ contact?: GhlContact }>(sender, '/contacts/' + encodeURIComponent(id))
+  const result = await recipientRead<{ contact?: GhlContact }>(sender, '/contacts/' + encodeURIComponent(id))
+  const contact = result?.contact
+  if (!contact?.id || !contact.locationId || !contact.email)
+    throw new RecipientReadPending('Giveaway contact read is missing recipient identity.')
   assertRecipient(sender, contact, email)
   if (contact.id !== id) throw new Error('Giveaway contact ID mismatch.')
   return contact
@@ -138,8 +170,16 @@ async function getContact(entry: Entry, sender: GiveawaySender): Promise<GhlCont
         source: 'Golden Ticket Giveaway',
       }),
     })
-    assertRecipient(sender, contact, entry.email)
-    id = contact.id
+    try {
+      id = candidateId(sender, contact, entry.email)
+      // A create has reached the provider. If verification fails, require a
+      // reviewed retry to prevent a second create while lookup is catching up.
+      const created = await verifiedContact(sender, id, entry.email)
+      await contactLinked(entry.id, created.id)
+      return created
+    } catch {
+      throw new Error('Giveaway contact creation needs reconciliation before retry.')
+    }
   }
   const contact = await verifiedContact(sender, id, entry.email)
   if (!entry.ghl_contact_id) await contactLinked(entry.id, contact.id)
@@ -147,8 +187,20 @@ async function getContact(entry: Entry, sender: GiveawaySender): Promise<GhlCont
 }
 
 function optOut(contact: GhlContact, channel: 'Email' | 'SMS') {
-  const status = contact.dndSettings?.[channel]?.status
-  return contact.dnd !== false || (status !== undefined && status.toLowerCase() !== 'inactive')
+  // Get Contact (2021-07-28): an omitted global flag is false, an omitted
+  // channel is inactive. Unknown values are not evidence of an opt-out.
+  if (contact.dnd === true) return true
+  const settings = contact.dndSettings
+  const value = settings?.[channel]
+  const status = value?.status
+  if (status === 'active' || status === 'permanent') return true
+  if (
+    (contact.dnd !== undefined && contact.dnd !== false) ||
+    (settings !== undefined && (!settings || typeof settings !== 'object' || Array.isArray(settings))) ||
+    (value !== undefined && status !== 'inactive')
+  )
+    throw new RecipientReadPending('Giveaway contact communication preferences could not be verified.')
+  return false
 }
 
 async function deliver(item: ClaimedNotification) {
@@ -261,10 +313,11 @@ export async function dispatchOutbox(limit = 2) {
       else if (result?.outcome === 'suppressed') suppressed++
       else if (result) failed++
     } catch (error) {
-      // A network failure after POST may have been accepted by GHL. Never auto-retry
-      // uncertain sends; that can double-notify. Leave an operator-visible outcome.
+      // Only failed pre-message reads are safe to check again automatically.
+      // A lost acknowledgement after POST requires operator reconciliation.
       const reason = error instanceof Error ? error.message.slice(0, 300) : 'Notification failed.'
-      await notificationOutcome(item.outbox_id, 'uncertain', null, reason, item.attempts)
+      const outcome = error instanceof RecipientReadPending ? 'deferred' : 'uncertain'
+      await notificationOutcome(item.outbox_id, outcome, null, reason, item.attempts)
       failed++
     }
   }
