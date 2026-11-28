@@ -13,7 +13,7 @@ export function CheckoutStripeButton({
   return (
     <a
       className="btn btn-l btn-primary"
-      href={href}
+      href={href.startsWith('https://buy.stripe.com/') ? '/api/campaign/checkout' : href}
       style={{ width: '100%', textAlign: 'center' }}
       onClick={() => {
         captureEvent('checkout_cta_click', {
