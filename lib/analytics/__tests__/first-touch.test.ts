@@ -5,6 +5,7 @@ import {
   extractFirstTouchFromSearch,
   firstTouchEventProps,
   keepFirstTouch,
+  parseClientReferenceId,
   parseFirstTouch,
   serializeFirstTouch,
 } from '../first-touch'
@@ -91,5 +92,17 @@ describe('first-touch cookie helpers', () => {
       landing_path: '/assessment',
     }
     expect(parseFirstTouch(serializeFirstTouch(original))).toMatchObject(original)
+  })
+
+  it('keeps a UUID referral reference without accepting personal data', () => {
+    const id = '00000000-0000-4000-8000-000000000002'
+    const touch = extractFirstTouchFromSearch(`?utm_source=jasonrashidnia.com&client_reference_id=${id}`)
+    expect(parseFirstTouch(serializeFirstTouch(touch!))).toMatchObject({
+      utm_source: 'jasonrashidnia.com',
+      client_reference_id: id,
+    })
+    expect(firstTouchEventProps(touch).first_touch_client_reference_id).toBe(id)
+    expect(parseClientReferenceId('owner@example.com')).toBeUndefined()
+    expect(extractFirstTouchFromSearch('?client_reference_id=owner%40example.com')).toBeNull()
   })
 })

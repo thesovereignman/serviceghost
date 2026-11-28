@@ -221,4 +221,40 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
       }),
     }))
   })
+
+  it('persists a consented Jason referral ID beside first-touch UTMs', async () => {
+    mocks.consent.mockResolvedValue(true)
+    const id = '00000000-0000-4000-8000-000000000002'
+    await submitAssessment(null, form({
+      surface: 'page',
+      client_reference_id: id,
+      sg_ft: JSON.stringify({ utm_source: 'jasonrashidnia.com', utm_medium: 'referral' }),
+    }))
+    await flushAfter()
+    expect(mocks.set).toHaveBeenCalledWith({ attribution: expect.objectContaining({
+      utm_source: 'jasonrashidnia.com',
+      client_reference_id: id,
+    }) })
+    expect(mocks.analytics).toHaveBeenCalledWith(expect.objectContaining({
+      properties: expect.objectContaining({ client_reference_id: id }),
+    }))
+  })
+
+  it('does not save a referral ID without tracking consent', async () => {
+    await submitAssessment(null, form({
+      surface: 'page',
+      client_reference_id: '00000000-0000-4000-8000-000000000002',
+    }))
+    await flushAfter()
+    expect(mocks.set).not.toHaveBeenCalled()
+    expect(mocks.analytics).not.toHaveBeenCalled()
+  })
+
+  it('rejects personal data masquerading as a referral ID', async () => {
+    mocks.consent.mockResolvedValue(true)
+    await submitAssessment(null, form({ surface: 'page', client_reference_id: 'owner@example.com' }))
+    await flushAfter()
+    expect(mocks.set).not.toHaveBeenCalled()
+    expect(JSON.stringify(mocks.analytics.mock.calls)).not.toContain('owner@example.com')
+  })
 })

@@ -65,6 +65,15 @@ describe('isSafePublicTrackingUrl', () => {
     expect(isSafePublicTrackingUrl('/', '?utm_source=meta&fbclid=IwARabc123456789.opaque_token', 'serviceghost.ai')).toBe(true)
   })
 
+  it('allows only opaque UUIDs in cross-site referral IDs', () => {
+    expect(isSafePublicTrackingUrl('/assessment',
+      '?utm_source=jasonrashidnia.com&client_reference_id=00000000-0000-4000-8000-000000000002',
+      'serviceghost.ai')).toBe(true)
+    expect(isSafePublicTrackingUrl('/assessment',
+      '?utm_source=jasonrashidnia.com&client_reference_id=owner%40example.com',
+      'serviceghost.ai')).toBe(false)
+  })
+
   it('accepts platform IDs only on explicitly tagged Meta paid links', () => {
     const ids = 'utm_campaign=120235678901234567&adset_id=120235678901234568&ad_id=12023567890123'
     expect(isSafeThirdPartyUrl('/', `?utm_source=meta&utm_medium=paid_social&${ids}`)).toBe(true)

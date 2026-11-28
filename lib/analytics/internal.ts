@@ -25,6 +25,9 @@ export function paidPlatform(source?: string | null, medium?: string | null): Pa
 
 /** Campaign values are untrusted input, even when their key is familiar. */
 export function isSafeCampaignQueryValue(key: string, value: string, platform?: PaidPlatform): boolean {
+  if (key === 'client_reference_id')
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
+  if (key === 'utm_source' && value === 'jasonrashidnia.com') return true
   if (platform === 'meta' && (key === 'utm_campaign' || META_ID_KEYS.some((idKey) => idKey === key))
     && /^\d{14,20}$/.test(value)) return true
   if (platform === 'google' && key === 'gad_source') return /^[1-9]$/.test(value)

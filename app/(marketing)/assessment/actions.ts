@@ -27,6 +27,7 @@ import {
 import {
   FIRST_TOUCH_COOKIE,
   parseFirstTouch,
+  parseClientReferenceId,
   type FirstTouchAttribution,
 } from '@/lib/analytics/first-touch'
 import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
@@ -144,7 +145,13 @@ async function recordAssessmentAnalytics(opts: {
   const firstTouch = opts.surface === 'epic'
     ? await readEpicAttribution(opts.formData)
     : await readSubmittedFirstTouch(opts.formData)
-  if (firstTouch) await persistAttribution(opts.lead.id, firstTouch)
+  const currentClientReferenceId = parseClientReferenceId(opts.formData.get('client_reference_id'))
+  // Preserve the original campaign touch while recording this assessment's
+  // referring visit ID, even when a prior Service Ghost cookie already exists.
+  const attribution = currentClientReferenceId
+    ? { ...firstTouch, client_reference_id: currentClientReferenceId }
+    : firstTouch
+  if (attribution) await persistAttribution(opts.lead.id, attribution)
 
   try {
     await captureIdentifiedServerEvent({
@@ -161,6 +168,7 @@ async function recordAssessmentAnalytics(opts: {
           currentUrl: parseHiddenField(opts.formData.get('ph_current_url'), 2000),
           firstTouch,
         }),
+        ...(currentClientReferenceId ? { client_reference_id: currentClientReferenceId } : {}),
         ...(opts.surface === 'page' ? { assessment_variant: ASSESSMENT_PAGE_VARIANT } : {}),
       },
     })
