@@ -9,7 +9,7 @@ import { GROWTHOS_LOCATION } from '@/lib/analytics/booking/calendar'
 type Transaction = TransactionSql
 export type GiveawaySender = 'growthos' | 'original'
 export type ClaimedNotification = Entry & { sender:GiveawaySender; outbox_id:string; entry_id:string; kind:'receipt'|'potential_winner'|'result'; channel:'email'|'sms'; attempts:number }
-export type NotificationResult = { outcome:'accepted'|'suppressed'|'uncertain'|'failed'; providerId?:string|null; reason?:string|null }
+export type NotificationResult = { outcome:'accepted'|'suppressed'|'uncertain'|'failed'|'deferred'; providerId?:string|null; reason?:string|null }
 type OutboxClaim = { id:string; entry_id:string; kind:ClaimedNotification['kind']; channel:ClaimedNotification['channel']; state:string; attempts:number; expired?:boolean }
 
 function suppressionReason(item: Pick<OutboxClaim,'kind'|'channel'>, entry: Entry, c: Campaign) {
@@ -20,7 +20,10 @@ function suppressionReason(item: Pick<OutboxClaim,'kind'|'channel'>, entry: Entr
 }
 
 async function recordOutcome(tx: Transaction, row: OutboxClaim, result: NotificationResult) {
-  const [updated] = await tx`update giveaway_outbox set state=${result.outcome},provider_id=${result.providerId ?? null},last_error=${result.reason ?? null},claimed_at=null
+  const deferred = result.outcome === 'deferred'
+  const [updated] = await tx`update giveaway_outbox set state=${deferred ? 'pending' : result.outcome},
+    available_at=case when ${deferred} then now()+interval '15 minutes' else available_at end,
+    provider_id=${result.providerId ?? null},last_error=${result.reason ?? null},claimed_at=null
     where id=${row.id} and state='processing' and attempts=${row.attempts} returning id`
   if (!updated) throw new CampaignError('Notification claim is no longer current.')
   await tx`insert into giveaway_events(campaign_id,kind,entry_id,detail) select e.campaign_id,'notification_'||${result.outcome},e.id,

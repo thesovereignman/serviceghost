@@ -38,6 +38,7 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
   let contactHook: (() => Promise<void>) | undefined
   let messageHook: (() => Promise<void>) | undefined
   let contactDnd: Record<string,unknown>
+  let sparseCandidate = false
   const originalLocation='NYmYVqVZwVYD1f0hE3Qa'
   let originalNotFound=false
   let wrongOriginalAgency=false
@@ -62,7 +63,7 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
     vi.stubEnv('GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT','mock-only-giveaway-token')
     vi.stubEnv('GHL_PIT_TOKEN','')
     vi.stubEnv('GHL_LOCATION_ID','')
-    originalNotFound=false;wrongOriginalAgency=false
+    originalNotFound=false;wrongOriginalAgency=false;sparseCandidate=false
     vi.stubEnv('GIVEAWAY_SMS_ENABLED', 'true')
     posts=[]; contactHook=undefined; messageHook=undefined; contactDnd={}
     vi.stubGlobal('fetch', vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
@@ -78,6 +79,7 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
         if (old && originalNotFound && url.pathname.includes('search/duplicate')) return Response.json({contacts:[]})
         const id = lookup === 'hello@serviceghost.co' ? 'mock-growthos-owner' : lookup ? 'mock-contact-'+lookup.split('@')[0] : decodeURIComponent(url.pathname.split('/').at(-1)!)
         const email = id === 'mock-growthos-owner' ? 'hello@serviceghost.co' : id.replace('mock-contact-','')+'@example.test'
+        if (sparseCandidate && lookup) return Response.json({contact:{id}})
         return Response.json({contact:{id,email,phone:input.phone,locationId,dnd:false,...contactDnd}})
       }
       if (target.endsWith('/conversations/messages') && init?.method==='POST') {
@@ -198,7 +200,7 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
     await markOriginal(id)
     await db()`update giveaway_entries set ghl_contact_id=null where id=${id}`
     await entrant(2)
-    originalNotFound=true;useOriginalSender();vi.stubEnv('GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT','')
+    originalNotFound=true;sparseCandidate=true;useOriginalSender();vi.stubEnv('GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT','')
     await dispatchOutbox(2)
     expect(posts).toHaveLength(1)
     expect(posts[0]).toMatchObject({fixtureSender:'original',emailTo:'entrant-1@example.test'})
@@ -206,6 +208,55 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
     expect(creates).toHaveLength(1)
     expect(JSON.parse(String(creates[0][1]?.body))).toMatchObject({locationId:originalLocation,email:'entrant-1@example.test'})
     expect((await entryById(id))?.ghl_contact_id).toBe('mock-contact-entrant-1')
+  })
+  it('resolves an ID-only lookup with a full read and honors the documented unset DND defaults',async()=>{
+    const id=await entrant(1)
+    await db()`update giveaway_entries set ghl_contact_id=null where id=${id}`
+    sparseCandidate=true;contactDnd={dnd:undefined}
+    expect(await dispatchOutbox(2)).toMatchObject({accepted:1,failed:0})
+    const paths=vi.mocked(fetch).mock.calls.map(([u])=>new URL(String(u)).pathname)
+    expect(paths).toContain('/contacts/search/duplicate')
+    expect(paths).not.toContain('/contacts/')
+    expect(paths.indexOf('/contacts/mock-contact-entrant-1')).toBeGreaterThan(paths.indexOf('/contacts/search/duplicate'))
+    expect(paths.indexOf('/conversations/messages')).toBeGreaterThan(paths.indexOf('/contacts/mock-contact-entrant-1'))
+    expect((await entryById(id))?.ghl_contact_id).toBe('mock-contact-entrant-1')
+    await dispatchOutbox(2);expect(posts).toHaveLength(1)
+  })
+  it('never repeats an acknowledged contact creation whose read-back cannot verify the recipient',async()=>{
+    const id=await entrant(1);await markOriginal(id);useOriginalSender()
+    await db()`update giveaway_entries set ghl_contact_id=null where id=${id}`
+    originalNotFound=true;sparseCandidate=true;contactDnd={locationId:undefined}
+    await dispatchOutbox(2);await dispatchOutbox(2)
+    expect((await db()`select state from giveaway_outbox`)[0].state).toBe('uncertain')
+    expect(vi.mocked(fetch).mock.calls.filter(([u,i])=>String(u).endsWith('/contacts/') && i?.method==='POST')).toHaveLength(1)
+    expect((await entryById(id))?.ghl_contact_id).toBeNull()
+    expect(posts).toHaveLength(0)
+  })
+  it.each([
+    {locationId:'wrong-location'}, {email:'other@example.test'}, {id:'other-id'},
+  ])('never links or messages the wrong full contact after a sparse lookup %j',async wrong=>{
+    const id=await entrant(1)
+    await db()`update giveaway_entries set ghl_contact_id=null where id=${id}`
+    sparseCandidate=true;contactDnd=wrong
+    await dispatchOutbox(2)
+    expect(posts).toHaveLength(0)
+    expect((await entryById(id))?.ghl_contact_id).toBeNull()
+    expect(vi.mocked(fetch).mock.calls.some(([u,i])=>String(u).endsWith('/contacts/') && i?.method==='POST')).toBe(false)
+  })
+  it.each([
+    {locationId:undefined}, {dnd:'unknown'}, {dndSettings:{Email:{status:'unknown'}}},
+    {dndSettings:{Email:{}}}, {dndSettings:null},
+  ])('keeps an incomplete full read pending and sends once after verification recovers %j',async incomplete=>{
+    await entrant(1)
+    sparseCandidate=true;contactDnd=incomplete
+    expect(await dispatchOutbox(2)).toMatchObject({accepted:0,failed:1,suppressed:0})
+    expect((await db()`select state,attempts,claimed_at,available_at>now() as deferred from giveaway_outbox`)[0])
+      .toMatchObject({state:'pending',attempts:1,claimed_at:null,deferred:true})
+    await dispatchOutbox(2);expect(posts).toHaveLength(0)
+    contactDnd={dnd:undefined,dndSettings:{Email:{status:'inactive'}}}
+    await db()`update giveaway_outbox set available_at=now()`
+    expect(await dispatchOutbox(2)).toMatchObject({accepted:1,failed:0})
+    await dispatchOutbox(2);expect(posts).toHaveLength(1)
   })
   it('dispatches each receipt once and stores provider acceptance', async () => {
     await entrant(1); await entrant(2)
@@ -319,7 +370,8 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
     } finally {release.resolve();await sending;await revoking}
     expect((await entryById(id))!.admin_sms_consent).toBe(false);expect(posts).toHaveLength(1)
   })
-  it.each([{dnd:true},{dndSettings:{SMS:{status:'active'}}}])('honors provider SMS suppression %j', async dnd => {
+  it.each([{dnd:true},{dnd:true,dndSettings:{SMS:{status:'inactive'}}},
+    {dnd:undefined,dndSettings:{SMS:{status:'permanent'}}},{dndSettings:{SMS:{status:'active'}}}])('honors provider SMS suppression %j', async dnd => {
     await entrant(1,true);await db()`delete from giveaway_outbox where channel='email'`;contactDnd=dnd
     expect(await dispatchOutbox(1)).toEqual({accepted:0,failed:0,suppressed:1});expect(posts).toHaveLength(0)
   })
@@ -470,6 +522,7 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
       }
     },10000)
     it('audits before the fixed TEST ONLY sends and ignores caller recipient overrides', async () => {
+      sparseCandidate=true;contactDnd={dnd:undefined}
       for(const kind of ['receipt','result']) {
         messageHook=async()=>{
           const [event]=await db()`select detail from giveaway_events where kind=${`readiness_${kind}`}`
@@ -509,6 +562,16 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
       expect(await retry.json()).toMatchObject({alreadyAttempted:true,result:{state:'accepted'}})
       expect(posts).toHaveLength(1)
       expect(await db()`select id from giveaway_events where kind='readiness_receipt'`).toHaveLength(1)
+    })
+    it('allows a fresh owner verification after an incomplete read, with a single message POST',async()=>{
+      sparseCandidate=true;contactDnd={dndSettings:{Email:{status:'unknown'}}}
+      const run=()=>setupPOST(setupRequest({action:'test-owner-email',kind:'receipt'}))
+      expect((await run()).status).toBe(503)
+      expect((await db()`select detail from giveaway_events where kind='readiness_receipt'`)[0].detail.state).toBe('verification_pending')
+      expect(posts).toHaveLength(0)
+      contactDnd={dnd:undefined}
+      expect((await run()).status).toBe(200)
+      await run();expect(posts).toHaveLength(1)
     })
     it('never resends an owner test after an ambiguous provider failure', async () => {
       messageHook=async()=>{throw new Error('Mock response lost after sending')}

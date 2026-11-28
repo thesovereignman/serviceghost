@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { giveawayDb } from '@/lib/giveaway/database'
 import { safeSecretEqual } from '@/lib/giveaway/security'
-import { checkGhlConnection, GIVEAWAY_DESTINATION, sendOwnerReadinessEmail } from '@/lib/giveaway/ghl'
+import { checkGhlConnection, GIVEAWAY_DESTINATION, RecipientReadPending, sendOwnerReadinessEmail } from '@/lib/giveaway/ghl'
 import { launchDraft } from '@/lib/giveaway/launch-draft'
 import { saveConfig } from '@/lib/giveaway/store'
 import { CAMPAIGN_ID, type Campaign } from '@/lib/giveaway/model'
@@ -31,13 +31,21 @@ export async function POST(request: Request) {
       const claimed = await giveawayDb().begin(async tx => {
         await tx`select pg_advisory_xact_lock(hashtext('sg-giveaway-owner-test'))`
         const [existing] = await tx`select id,detail from giveaway_events where campaign_id=${CAMPAIGN_ID} and kind=${eventKind} and detail->>'locationId'=${GIVEAWAY_DESTINATION.locationId} and detail->>'companyId'=${GIVEAWAY_DESTINATION.companyId}`
+        if (existing?.detail?.state === 'verification_pending') {
+          await tx`update giveaway_events set detail=jsonb_set(detail,'{state}','"attempted"') where id=${existing.id}`
+          return {id:existing.id}
+        }
         if (existing) return {existing:existing.detail}
         const [event] = await tx`insert into giveaway_events(campaign_id,kind,detail) values(${CAMPAIGN_ID},${eventKind},${tx.json({state:'attempted',...GIVEAWAY_DESTINATION})}) returning id`
         return {id:event.id}
       })
       if ('existing' in claimed) return Response.json({alreadyAttempted:true,result:claimed.existing},{headers})
       // Attempt is durably recorded before POST. An ambiguous send is never auto-retried.
-      const result = await sendOwnerReadinessEmail(kind)
+      const result = await sendOwnerReadinessEmail(kind).catch(async error => {
+        if (error instanceof RecipientReadPending)
+          await giveawayDb()`update giveaway_events set detail=jsonb_set(detail,'{state}','"verification_pending"') where id=${claimed.id}`
+        throw error
+      })
       await giveawayDb()`update giveaway_events set detail=${giveawayDb().json({state:'accepted',...result})} where id=${claimed.id}`
       return Response.json({accepted:true,...result},{headers})
     }
