@@ -3,7 +3,7 @@
 import { after } from 'next/server'
 import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
 import { z } from 'zod'
-import { db } from '@/db'
+import { websiteFormWrite } from '@/lib/ghl/website-write'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
@@ -51,7 +51,7 @@ export async function submitWaitlist(
   const email = verified.email
 
   try {
-    const [lead] = await db
+    const [lead] = await websiteFormWrite(writer => writer
       .insert(leads)
       .values({
         name: company?.trim() || email.split('@')[0] || 'Waitlist',
@@ -63,7 +63,7 @@ export async function submitWaitlist(
             : 'Capacity waitlist — week full',
         source: intent === 'claim-seat' ? 'capacity-claim' : 'waitlist',
       })
-      .returning()
+      .returning())
 
     if (lead) {
       after(() => capturePersistedFormLead('waitlist_submitted', lead.id, formData, { intent }))

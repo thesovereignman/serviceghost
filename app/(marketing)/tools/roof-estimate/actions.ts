@@ -1,7 +1,7 @@
 'use server'
 
 import { z } from 'zod'
-import { db } from '@/db'
+import { websiteFormWrite } from '@/lib/ghl/website-write'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
@@ -101,7 +101,7 @@ export async function submitRoofEstimateLead(
     .join('\n')
 
   try {
-    const [lead] = await db
+    const [lead] = await websiteFormWrite(writer => writer
       .insert(leads)
       .values({
         name: data.name,
@@ -117,7 +117,7 @@ export async function submitRoofEstimateLead(
         notes,
         source: data.intent === 'contractor' ? 'roof-estimate-contractor' : 'roof-estimate',
       })
-      .returning()
+      .returning())
 
     if (lead) {
       after(() => capturePersistedFormLead('roof_estimate_submitted', lead.id, formData, {

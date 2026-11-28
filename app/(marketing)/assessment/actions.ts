@@ -3,6 +3,7 @@
 import { after } from 'next/server'
 import { eq, sql } from 'drizzle-orm'
 import { cookies } from 'next/headers'
+import { websiteFormWrite } from '@/lib/ghl/website-write'
 import { db } from '@/db'
 import { leads, type Lead } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
@@ -313,7 +314,7 @@ export async function submitAssessment(
   let lead: Lead | undefined
 
   try {
-    const [inserted] = await db
+    const [inserted] = await websiteFormWrite(writer => writer
       .insert(leads)
       .values({
         name,
@@ -325,7 +326,7 @@ export async function submitAssessment(
         notes,
         source: 'assessment',
       })
-      .returning(LEAD_RETURNING)
+      .returning(LEAD_RETURNING))
     lead = inserted as Lead
     if (epic && !lead) throw new Error('No persisted lead')
   } catch {

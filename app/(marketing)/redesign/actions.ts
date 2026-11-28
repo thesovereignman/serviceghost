@@ -1,7 +1,7 @@
 'use server'
 
 import { z } from 'zod'
-import { db } from '@/db'
+import { websiteFormWrite } from '@/lib/ghl/website-write'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
@@ -59,7 +59,7 @@ export async function submitRedesignLead(
   const email = verified.email
 
   try {
-    const [lead] = await db
+    const [lead] = await websiteFormWrite(writer => writer
       .insert(leads)
       .values({
         name,
@@ -69,7 +69,7 @@ export async function submitRedesignLead(
         notes: notes ?? null,
         source: 'redesign',
       })
-      .returning()
+      .returning())
 
     if (lead) await notifyNewLead(lead)
   } catch (err) {

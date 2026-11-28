@@ -2,7 +2,7 @@
 
 import { after } from 'next/server'
 import { z } from 'zod'
-import { db } from '@/db'
+import { websiteFormWrite } from '@/lib/ghl/website-write'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
@@ -62,7 +62,7 @@ export async function submitContactLead(
 
   let insertedLeadId: string | undefined
   try {
-    const [lead] = await db
+    const [lead] = await websiteFormWrite(writer => writer
       .insert(leads)
       .values({
         name: `${firstName} ${lastName}`,
@@ -73,7 +73,7 @@ export async function submitContactLead(
         notes: message ?? null,
         source: 'contact',
       })
-      .returning()
+      .returning())
 
     if (lead) {
       insertedLeadId = lead.id
@@ -103,11 +103,7 @@ export async function submitContactLead(
       } catch {
         console.warn('[contact-lead] notification failed after insert')
       }
-      try {
-        await syncMarketingLeadToGhl(lead)
-      } catch {
-        console.warn('[contact-lead] GHL sync failed after insert')
-      }
+      after(async () => { await syncMarketingLeadToGhl(lead) })
     }
   } catch {
     console.error('[contact-lead] insert failed')
