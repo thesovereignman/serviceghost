@@ -17,7 +17,7 @@ if (!belongsToProject || (process.env.VERCEL_PROJECT_ID && process.env.VERCEL_PR
 }
 const migrations = [
   { file: 'campaign-ghl-bookings.sql', tables: ['sg_booking_context', 'sg_booking_state'] },
-  { file: 'campaign-stripe-revenue.sql', tables: ['sg_checkout_attribution', 'sg_stripe_sync', 'sg_stripe_delivered'] },
+  { file: 'campaign-stripe-revenue.sql', tables: ['sg_checkout_attribution', 'sg_stripe_sync', 'sg_stripe_delivered', 'sg_stripe_payment_context', 'sg_stripe_pending'] },
 ]
 const sql = postgres(connection, { max: 1, prepare: false, connect_timeout: 20, onnotice() {} })
 try {
