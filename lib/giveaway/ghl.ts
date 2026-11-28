@@ -6,6 +6,7 @@ import {
   notificationOutcome,
   recoverStaleNotifications,
   type ClaimedNotification,
+  type GiveawaySender,
 } from './store'
 import { receiptToken } from './security'
 import { CAMPAIGN_ID, type Entry } from './model'
@@ -14,6 +15,10 @@ import { GROWTHOS_COMPANY, GROWTHOS_LOCATION } from '@/lib/analytics/booking/cal
 
 const API = 'https://services.leadconnectorhq.com'
 export const GIVEAWAY_DESTINATION = { locationId: GROWTHOS_LOCATION, companyId: GROWTHOS_COMPANY }
+const ORIGINAL_COMPANY = '4U7OsA9YtQCwdeFkCADe'
+const ORIGINAL_LOCATION = 'NYmYVqVZwVYD1f0hE3Qa'
+const locationFor = (sender: GiveawaySender) =>
+  sender === 'original' ? ORIGINAL_LOCATION : GROWTHOS_LOCATION
 const OWNER_EMAIL = 'hello@serviceghost.co'
 type GhlContact = {
   id: string
@@ -28,9 +33,18 @@ export function ghlConfigured() {
   return Boolean(process.env.GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT)
 }
 
-async function ghl<T>(path: string, init?: RequestInit): Promise<T> {
-  const token = process.env.GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT
-  if (!token) throw new Error('GrowthOS giveaway sender is not configured.')
+function originalSenderConfigured() {
+  return Boolean(process.env.GHL_PIT_TOKEN) && process.env.GHL_LOCATION_ID === ORIGINAL_LOCATION
+}
+
+async function ghl<T>(sender: GiveawaySender, path: string, init?: RequestInit): Promise<T> {
+  const token =
+    sender === 'growthos'
+      ? process.env.GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT
+      : originalSenderConfigured()
+        ? process.env.GHL_PIT_TOKEN
+        : undefined
+  if (!token) throw new Error('Giveaway sender is not configured.')
   const response = await fetch(API + path, {
     ...init,
     headers: {
@@ -47,12 +61,16 @@ async function ghl<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>
 }
 
-export async function checkGhlConnection() {
-  if (!ghlConfigured()) return false
-  const data = await ghl<{ location?: { id?: string; companyId?: string } }>(
-    '/locations/' + GROWTHOS_LOCATION,
+async function verifySender(sender: GiveawaySender) {
+  const id = locationFor(sender)
+  const data = await ghl<{ location?: { id?: string; companyId?: string } }>(sender, '/locations/' + id)
+  return (
+    data.location?.id === id &&
+    data.location.companyId === (sender === 'original' ? ORIGINAL_COMPANY : GROWTHOS_COMPANY)
   )
-  return data.location?.id === GROWTHOS_LOCATION && data.location.companyId === GROWTHOS_COMPANY
+}
+export async function checkGhlConnection() {
+  return ghlConfigured() && (await verifySender('growthos'))
 }
 
 export async function hasScopedSenderReadiness() {
@@ -63,47 +81,54 @@ export async function hasScopedSenderReadiness() {
   return state?.ready === true
 }
 
-function assertRecipient(contact: GhlContact | undefined, email: string): asserts contact is GhlContact {
+function assertRecipient(
+  sender: GiveawaySender,
+  contact: GhlContact | undefined,
+  email: string,
+): asserts contact is GhlContact {
   if (
     !contact?.id ||
-    contact.locationId !== GROWTHOS_LOCATION ||
+    contact.locationId !== locationFor(sender) ||
     contact.email?.trim().toLowerCase() !== email.trim().toLowerCase()
   )
-    throw new Error('Giveaway contact does not match this GrowthOS location and recipient.')
+    throw new Error('Giveaway contact does not match its assigned location and recipient.')
 }
 
-async function lookupRecipient(email: string) {
-  const query = new URLSearchParams({ locationId: GROWTHOS_LOCATION, email })
+async function lookupRecipient(sender: GiveawaySender, email: string) {
+  const query = new URLSearchParams({ locationId: locationFor(sender), email })
   const found = await ghl<{ contact?: GhlContact; contacts?: GhlContact[] }>(
+    sender,
     '/contacts/search/duplicate?' + query,
   )
   const matches = found.contacts ?? (found.contact ? [found.contact] : [])
   if (matches.length > 1) throw new Error('Giveaway recipient is ambiguous.')
   if (!matches.length) return null
   const contact = matches[0]
-  assertRecipient(contact, email)
+  assertRecipient(sender, contact, email)
   return contact.id
 }
 
-async function verifiedContact(id: string, email: string) {
-  const { contact } = await ghl<{ contact?: GhlContact }>('/contacts/' + encodeURIComponent(id))
-  assertRecipient(contact, email)
+async function verifiedContact(sender: GiveawaySender, id: string, email: string) {
+  const { contact } = await ghl<{ contact?: GhlContact }>(sender, '/contacts/' + encodeURIComponent(id))
+  assertRecipient(sender, contact, email)
   if (contact.id !== id) throw new Error('Giveaway contact ID mismatch.')
   return contact
 }
 
-async function getContact(entry: Entry): Promise<GhlContact> {
-  let id = await lookupRecipient(entry.email)
-  // An old saved ID is never a destination. Existing links require an exact
-  // independent match in GrowthOS; conflicting history is left for review.
+async function getContact(entry: Entry, sender: GiveawaySender): Promise<GhlContact> {
+  if (sender === 'original' && entry.ghl_contact_id)
+    return verifiedContact(sender, entry.ghl_contact_id, entry.email)
+  let id = await lookupRecipient(sender, entry.email)
+  // A saved ID can be reused only in the entrant’s original scope. Reject a
+  // conflicting GrowthOS link rather than replacing an existing identity.
   if (entry.ghl_contact_id && entry.ghl_contact_id !== id)
     throw new Error('Historical giveaway contact needs reconciliation.')
   if (!id) {
     const [firstName, ...rest] = entry.name.split(/\s+/)
-    const { contact } = await ghl<{ contact?: GhlContact }>('/contacts/', {
+    const { contact } = await ghl<{ contact?: GhlContact }>(sender, '/contacts/', {
       method: 'POST',
       body: JSON.stringify({
-        locationId: GROWTHOS_LOCATION,
+        locationId: locationFor(sender),
         firstName,
         lastName: rest.join(' '),
         name: entry.name,
@@ -113,10 +138,10 @@ async function getContact(entry: Entry): Promise<GhlContact> {
         source: 'Golden Ticket Giveaway',
       }),
     })
-    assertRecipient(contact, entry.email)
+    assertRecipient(sender, contact, entry.email)
     id = contact.id
   }
-  const contact = await verifiedContact(id, entry.email)
+  const contact = await verifiedContact(sender, id, entry.email)
   if (!entry.ghl_contact_id) await contactLinked(entry.id, contact.id)
   return contact
 }
@@ -133,16 +158,16 @@ async function deliver(item: ClaimedNotification) {
       outcome: 'suppressed',
       reason: 'Giveaway text notifications are disabled.',
     }))
-  const contact = await getContact(item)
+  const contact = await getContact(item, item.sender)
   return dispatchClaimedNotification(item, async (entry, c) => {
     if (smsDisabled()) return { outcome: 'suppressed', reason: 'Giveaway text notifications are disabled.' }
     const channel = item.channel === 'sms' ? 'SMS' : 'Email'
-    assertRecipient(contact, entry.email)
+    assertRecipient(item.sender, contact, entry.email)
     if (
       channel === 'SMS' &&
       (!entry.phone || !contact.phone || entry.phone.replace(/\D/g, '') !== contact.phone.replace(/\D/g, ''))
     )
-      return { outcome: 'suppressed' as const, reason: 'GrowthOS recipient phone does not match the entry.' }
+      return { outcome: 'suppressed' as const, reason: 'CRM recipient phone does not match the entry.' }
     if (optOut(contact, channel))
       return { outcome: 'suppressed' as const, reason: `${channel} is suppressed in GoHighLevel.` }
     const token = receiptToken(entry.id)
@@ -176,10 +201,14 @@ async function deliver(item: ClaimedNotification) {
       payload.message = message
       payload.toNumber = entry.phone
     }
-    const result = await ghl<{ messageId?: string; message?: { id?: string } }>('/conversations/messages', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    })
+    const result = await ghl<{ messageId?: string; message?: { id?: string } }>(
+      item.sender,
+      '/conversations/messages',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    )
     const providerId = result.messageId ?? result.message?.id
     if (!providerId) throw new Error('GoHighLevel did not acknowledge the message.')
     return { outcome: 'accepted' as const, providerId, reason: null }
@@ -189,14 +218,42 @@ export async function dispatchOutbox(limit = 2) {
   let accepted = 0,
     failed = 0,
     suppressed = 0
-  if (!ghlConfigured() || !(await hasScopedSenderReadiness()) || !(await checkGhlConnection()))
-    return { accepted, failed, suppressed, paused: true }
-  const [campaign] =
-    await giveawayDb()`select config->>'messagingTested'='true' and phase<>'draft' as ready from giveaway_campaigns where id=${CAMPAIGN_ID}`
-  if (!campaign?.ready) return { accepted, failed, suppressed, paused: true }
+  if (process.env.VERCEL_ENV !== 'production') return { accepted, failed, suppressed, paused: true }
+  let growthos = false
+  if (ghlConfigured()) {
+    try {
+      const [campaign] =
+        await giveawayDb()`select config->>'messagingTested'='true' and phase<>'draft' as ready
+        from giveaway_campaigns where id=${CAMPAIGN_ID}`
+      growthos = Boolean(
+        campaign?.ready && (await hasScopedSenderReadiness()) && (await checkGhlConnection()),
+      )
+    } catch {
+      // New-sender configuration or provider availability cannot hold an original entrant's result.
+    }
+  }
+  let original = false
+  if (originalSenderConfigured()) {
+    // The former location is touched only for an outstanding notice on a recorded original entry.
+    const [pending] =
+      await giveawayDb()`select exists(select 1 from giveaway_outbox o join giveaway_entries e on e.id=o.entry_id
+      join giveaway_events v on v.campaign_id=e.campaign_id and v.entry_id=e.id and v.kind='entry_received'
+      where e.campaign_id=${CAMPAIGN_ID} and ((o.state='pending' and o.available_at<=now())
+        or (o.state='processing' and o.claimed_at<clock_timestamp()-interval '2 minutes'))
+      and not(v.detail ? 'senderLocationId') and not(v.detail ? 'senderEnvironment')
+      and v.detail->>'rulesAccepted'='true' and v.detail->>'rulesVersion'=e.rules_version) as needed`
+    if (pending?.needed) {
+      try {
+        original = await verifySender('original')
+      } catch {
+        /* Keep existing notices pending. */
+      }
+    }
+  }
+  if (!original && !growthos) return { accepted, failed, suppressed, paused: true }
   await recoverStaleNotifications()
   for (let n = 0; n < Math.min(2, Math.max(1, limit)); n++) {
-    const item = await claimNotification()
+    const item = await claimNotification({ growthos, original })
     if (!item) break
     try {
       const result = await deliver(item)
@@ -217,9 +274,9 @@ export async function dispatchOutbox(limit = 2) {
 // accepts a recipient from a request or creates an entry/public winner.
 export async function sendOwnerReadinessEmail(kind: 'receipt' | 'result') {
   if (!(await checkGhlConnection())) throw new Error('Unexpected giveaway sender location.')
-  const id = await lookupRecipient(OWNER_EMAIL)
+  const id = await lookupRecipient('growthos', OWNER_EMAIL)
   if (!id) throw new Error('Owner contact is not present in GrowthOS.')
-  const contact = await verifiedContact(id, OWNER_EMAIL)
+  const contact = await verifiedContact('growthos', id, OWNER_EMAIL)
   if (optOut(contact, 'Email')) throw new Error('Owner receipt recipient is unavailable.')
   const subject = `[TEST ONLY] Golden Ticket ${kind === 'receipt' ? 'entry confirmation' : 'winner result'} — launch verification`
   const text =
@@ -227,6 +284,7 @@ export async function sendOwnerReadinessEmail(kind: 'receipt' | 'result') {
       ? 'This is a TEST ONLY entry-confirmation email from the deployed Golden Ticket application through GoHighLevel. No contest entry has been created. Real entrant emails will confirm receipt and link to their private receipt and Official Rules.'
       : 'This is a TEST ONLY result-notification email from the deployed Golden Ticket application through GoHighLevel. No winner has been drawn or published. Real result emails will name the verified, accepted winner and link to the campaign result.'
   const result = await ghl<{ messageId?: string; message?: { id?: string }; conversationId?: string }>(
+    'growthos',
     '/conversations/messages',
     {
       method: 'POST',

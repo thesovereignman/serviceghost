@@ -38,6 +38,9 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
   let contactHook: (() => Promise<void>) | undefined
   let messageHook: (() => Promise<void>) | undefined
   let contactDnd: Record<string,unknown>
+  const originalLocation='NYmYVqVZwVYD1f0hE3Qa'
+  let originalNotFound=false
+  let wrongOriginalAgency=false
   const input: EntryInput = { name:'Test Entrant', email:'one@example.test', phone:'+18135550101', business:'Test Plumbing', businessType:'contractor', trade:'plumbing', state:'California', website:'https://example.test', track:'jobs', challenge:'Synthetic test entry only.', inquiryMethod:'mixed', attribution:{}, emailConsent:true, smsConsent:true, adminSmsConsent:false, eligible:true, rulesAccepted:true, rulesVersion:'TEST-v1', websiteConfirm:'', source:'test' }
 
   beforeAll(async () => {
@@ -55,22 +58,30 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
   })
   afterAll(async () => { await closeGiveawayDb(); vi.unstubAllEnvs(); vi.unstubAllGlobals() })
   beforeEach(async () => {
+    vi.stubEnv('VERCEL_ENV','production')
+    vi.stubEnv('GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT','mock-only-giveaway-token')
+    vi.stubEnv('GHL_PIT_TOKEN','')
+    vi.stubEnv('GHL_LOCATION_ID','')
+    originalNotFound=false;wrongOriginalAgency=false
     vi.stubEnv('GIVEAWAY_SMS_ENABLED', 'true')
     posts=[]; contactHook=undefined; messageHook=undefined; contactDnd={}
     vi.stubGlobal('fetch', vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
       const target=String(url)
       if (!target.startsWith('https://services.leadconnectorhq.com/')) throw new Error('Unexpected fetch; network disabled')
-      if (target.includes('/locations/')) return Response.json({location:{id:GIVEAWAY_DESTINATION.locationId, companyId:GIVEAWAY_DESTINATION.companyId}})
+      const old=new Headers(init?.headers).get('Authorization')==='Bearer mock-original'
+      const locationId=old?originalLocation:GIVEAWAY_DESTINATION.locationId
+      if (target.includes('/locations/')) return Response.json({location:{id:locationId, companyId:old && !wrongOriginalAgency?'4U7OsA9YtQCwdeFkCADe':GIVEAWAY_DESTINATION.companyId}})
       if (target.includes('/contacts/')) {
         await contactHook?.()
         const url = new URL(target)
-        const lookup = url.searchParams.get('email')
+        const lookup = url.searchParams.get('email') ?? (init?.method==='POST' ? JSON.parse(String(init.body)).email : null)
+        if (old && originalNotFound && url.pathname.includes('search/duplicate')) return Response.json({contacts:[]})
         const id = lookup === 'hello@serviceghost.co' ? 'mock-growthos-owner' : lookup ? 'mock-contact-'+lookup.split('@')[0] : decodeURIComponent(url.pathname.split('/').at(-1)!)
         const email = id === 'mock-growthos-owner' ? 'hello@serviceghost.co' : id.replace('mock-contact-','')+'@example.test'
-        return Response.json({contact:{id,email,phone:input.phone,locationId:GIVEAWAY_DESTINATION.locationId,dnd:false,...contactDnd}})
+        return Response.json({contact:{id,email,phone:input.phone,locationId,dnd:false,...contactDnd}})
       }
       if (target.endsWith('/conversations/messages') && init?.method==='POST') {
-        posts.push(JSON.parse(String(init.body)))
+        posts.push({...JSON.parse(String(init.body)),fixtureSender:old?'original':'growthos'})
         await messageHook?.()
         return Response.json({messageId:`mock-message-${posts.length}`})
       }
@@ -142,6 +153,59 @@ describe.skipIf(!testUrl)('giveaway launch regression (isolated PostgreSQL; mock
     expect((await entryById(id))?.ghl_contact_id).toBe('legacy-contact-only')
     expect(vi.mocked(fetch).mock.calls.some(([u])=>String(u).includes('legacy-contact-only'))).toBe(false)
     expect(posts).toHaveLength(0)
+  })
+  const markOriginal=(id:string)=>db()`update giveaway_events set detail=detail-'senderLocationId'-'senderEnvironment'
+    where kind='entry_received' and entry_id=${id}`
+  function useOriginalSender() { vi.stubEnv('GHL_LOCATION_ID',originalLocation); vi.stubEnv('GHL_PIT_TOKEN','mock-original') }
+
+  it('keeps an original result deliverable while new entrants wait for their own sender',async()=>{
+    const [id]=await draw(1)
+    await markOriginal(id)
+    await publishWinner(id,'Test Winner','Isolated acceptance proof for the pre-cutover test entrant.')
+    vi.stubEnv('GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT','')
+    useOriginalSender()
+    await dispatchOutbox(2)
+    expect(posts.length).toBeGreaterThan(0)
+    expect(posts.every(p=>p.fixtureSender==='original' && p.emailTo==='entrant-1@example.test')).toBe(true)
+    expect(posts.some(p=>p.subject==='The Golden Ticket giveaway result')).toBe(true)
+  })
+  it('never delivers a new, preview or ambiguous entry through an available original sender',async()=>{
+    await entrant(1)
+    vi.stubEnv('VERCEL_ENV','preview')
+    await entrant(2)
+    const ambiguous=await entrant(3)
+    vi.stubEnv('VERCEL_ENV','production')
+    await db()`delete from giveaway_events where kind='entry_received' and entry_id=${ambiguous}`
+    useOriginalSender()
+    vi.stubEnv('GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT','')
+    expect((await dispatchOutbox(2)).accepted).toBe(0)
+    expect(posts).toHaveLength(0)
+    expect((await db()`select state,attempts from giveaway_outbox`).every(r=>r.state==='pending' && r.attempts===0)).toBe(true)
+  })
+  it('keeps the original entrant pending when the legacy credential reports a mismatched agency',async()=>{
+    const id=await entrant(1);await markOriginal(id);useOriginalSender();wrongOriginalAgency=true
+    expect((await dispatchOutbox(2)).accepted).toBe(0)
+    expect(posts).toHaveLength(0)
+    expect((await db()`select state,attempts from giveaway_outbox where entry_id=${id}`)[0]).toMatchObject({state:'pending',attempts:0})
+  })
+  it('honors the original contact’s DND without crossing senders',async()=>{
+    const id=await entrant(1);await markOriginal(id);useOriginalSender();contactDnd={dnd:true}
+    expect(await dispatchOutbox(2)).toMatchObject({accepted:0,suppressed:1})
+    expect(posts).toHaveLength(0)
+  })
+  it('can create the original contact for a pre-cutover entrant’s promised receipt only',async()=>{
+    const id=await entrant(1)
+    await markOriginal(id)
+    await db()`update giveaway_entries set ghl_contact_id=null where id=${id}`
+    await entrant(2)
+    originalNotFound=true;useOriginalSender();vi.stubEnv('GROWTHOS_SERVICEGHOST_GIVEAWAY_PIT','')
+    await dispatchOutbox(2)
+    expect(posts).toHaveLength(1)
+    expect(posts[0]).toMatchObject({fixtureSender:'original',emailTo:'entrant-1@example.test'})
+    const creates=vi.mocked(fetch).mock.calls.filter(([u,i])=>String(u).endsWith('/contacts/') && i?.method==='POST')
+    expect(creates).toHaveLength(1)
+    expect(JSON.parse(String(creates[0][1]?.body))).toMatchObject({locationId:originalLocation,email:'entrant-1@example.test'})
+    expect((await entryById(id))?.ghl_contact_id).toBe('mock-contact-entrant-1')
   })
   it('dispatches each receipt once and stores provider acceptance', async () => {
     await entrant(1); await entrant(2)
