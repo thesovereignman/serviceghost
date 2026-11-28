@@ -22,6 +22,8 @@ vi.mock('@/lib/analytics/posthog-server', async () => ({
 }))
 
 import { submitContactLead } from '../actions'
+import { submitWaitlist } from '../../waitlist/actions'
+import { submitRoofEstimateLead } from '../../tools/roof-estimate/actions'
 
 const leadId = '10000000-0000-4000-8000-000000000001'
 const sessionId = '20000000-0000-4000-8000-000000000001'
@@ -63,10 +65,33 @@ describe('contact conversion', () => {
     expect(mocks.capture).not.toHaveBeenCalled()
   })
 
+  it.each(['claim-seat', 'waitlist'])('preserves waitlist intent %s after a successful insert', async (intent) => {
+    const form = contactForm()
+    form.set('intent', intent)
+    await submitWaitlist(null, form)
+    await mocks.after.mock.calls[0]![0]()
+    expect(mocks.capture).toHaveBeenCalledWith(expect.objectContaining({
+      event: 'waitlist_submitted', leadId, properties: expect.objectContaining({ intent, utm_source: 'partner' }),
+    }))
+  })
+
+  it.each(['homeowner', 'contractor'])('preserves roof estimate intent %s and omits private address', async (intent) => {
+    const form = contactForm()
+    for (const [key, val] of Object.entries({ name: 'Fixture', phone: '5550000000',
+      address: 'Private address', sizeBand: 'typical', material: 'metal', complexity: 'hip', stories: '1', intent })) form.set(key, val)
+    await submitRoofEstimateLead(null, form)
+    await mocks.after.mock.calls[0]![0]()
+    const payload = mocks.capture.mock.calls[0]![0]
+    expect(payload).toMatchObject({ event: 'roof_estimate_submitted', leadId, properties: { intent, utm_source: 'partner' } })
+    expect(JSON.stringify(payload)).not.toContain('Private address')
+  })
+
   it('does not count a honeypot or an empty insert result', async () => {
     const form = contactForm()
     form.set('company_website', 'bot')
     await submitContactLead(null, form)
+    await submitWaitlist(null, form)
+    await submitRoofEstimateLead(null, form)
     mocks.returning.mockResolvedValue([])
     await submitContactLead(null, contactForm())
     expect(mocks.after).not.toHaveBeenCalled()

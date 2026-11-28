@@ -1,7 +1,6 @@
 'use server'
 
 import { after } from 'next/server'
-import { headers } from 'next/headers'
 import { z } from 'zod'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
@@ -9,9 +8,7 @@ import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { readMetaRequestContext, sendConfirmedMetaEvent } from '@/lib/analytics/meta-server'
-import { requestHasOptionalTrackingConsent } from '@/lib/analytics/consent-server'
-import { firstTouchEventProps, sessionAttributionProps, parseFirstTouch, readFirstTouchCookie } from '@/lib/analytics/first-touch'
-import { captureIdentifiedServerEvent, parseVisitorDistinctId, parseVisitorSessionId } from '@/lib/analytics/posthog-server'
+import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
 
 const contactSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(80).trim(),
@@ -87,26 +84,7 @@ export async function submitContactLead(
         console.warn('[contact-lead] optional Meta context unavailable')
       }
       after(async () => {
-        try {
-          if (await requestHasOptionalTrackingConsent()) {
-            const firstTouch = readFirstTouchCookie((await headers()).get('cookie') ?? '')
-            const sessionId = parseVisitorSessionId(formData.get('ph_session_id'))
-            await captureIdentifiedServerEvent({
-              leadId: lead.id,
-              visitorDistinctId: parseVisitorDistinctId(formData.get('ph_distinct_id')),
-              event: 'contact_submitted',
-              properties: {
-                lead_id: lead.id,
-                $session_id: sessionId,
-                $current_url: 'https://serviceghost.ai/contact',
-                ...sessionAttributionProps(sessionId ? parseFirstTouch(formData.get('ph_session_campaign')) : null),
-                ...firstTouchEventProps(firstTouch),
-              },
-            })
-          }
-        } catch {
-          console.warn('[contact-lead] optional PostHog delivery failed')
-        }
+        await capturePersistedFormLead('contact_submitted', lead.id, formData)
         try {
           if (!metaContext) return
           await sendConfirmedMetaEvent({

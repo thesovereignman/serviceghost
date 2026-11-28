@@ -11,6 +11,8 @@ SDK is mounted in root layout via `AnalyticsProviders` → pageviews on public p
 | `$pageview` | `PostHogPageView` | Consent-gated; skipped on `/team`, `/dashboard`, `/login`, `/ops`, `/giveaway`, localhost, `*.vercel.app`. Query strings are removed. |
 | `assessment_started` | Assessment + hero form first focus | Live |
 | `assessment_submitted` | **Server only**, after persisted lead and optional-tracking consent; visitor ID is aliased to opaque `lead_<id>` | Live — includes safe first-touch UTMs, UUID `$session_id`, path-only `$current_url`; no submitted website/contact details |
+| `waitlist_submitted` | Persisted capacity waitlist or seat claim with consent | `intent` is `waitlist` or `claim-seat`. |
+| `roof_estimate_submitted` | Persisted roof-estimate lead with consent | `intent` separates homeowner estimates and contractor requests; historical events also had a browser duplicate. |
 | `contact_submitted` | Server only, after the contact lead row is created and optional tracking is granted | Includes opaque lead ID, browser/session correlation when available, and consented first-touch properties. |
 | `cta_clicked` | `Fix My Leaks with Jason` (`TrackedLink`) and checkout | Live |
 | Booked call | GHL appointment outcome | Not sent from the public site. Verify an appointment through GHL before reporting it. |
