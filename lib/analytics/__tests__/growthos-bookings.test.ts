@@ -4,6 +4,7 @@ import type { SQL } from 'drizzle-orm'
 import {
   GROWTHOS_CALENDAR,
   GROWTHOS_CALENDARS,
+  GROWTHOS_COMPANY,
   GROWTHOS_LOCATION,
   GROWTHOS_WIDGET_URL,
   updateReportBookingLinks,
@@ -39,7 +40,7 @@ const attribution = { utmContent: 'sgb_' + ref, medium: 'calendar', mediumId: GR
 
 function fixture() {
   let current = [row]
-  let companyId = 'test-growthos'
+  let companyId = GROWTHOS_COMPANY
   let missing = false
   const states = new Map<string, Record<string, unknown>>()
   const dialect = new PgDialect()
@@ -111,8 +112,8 @@ function fixture() {
     setMissing: () => {
       missing = true
     },
-    useLegacy: () => {
-      companyId = '4U7OsA9YtQCwdeFkCADe'
+    useCompany: (id: string) => {
+      companyId = id
     },
     fetchMock,
   }
@@ -165,12 +166,26 @@ describe('GrowthOS booking outcomes', () => {
     expect(normalizeAppointment({ ...row, appointmentStatus: 'new status' }).status).toBe('unknown')
     expect(normalizeAppointment({ ...row, deleted: true }).status).toBe('deleted')
   })
-  it('refuses a migrated location served by the old agency', async () => {
+  it.each(['4U7OsA9YtQCwdeFkCADe', 'unrelated-agency'])(
+    'refuses a migrated location served by another agency (%s)',
+    async (company) => {
+      const source = fixture()
+      source.useCompany(company)
+      await expect(syncGrowthOsBookings()).rejects.toThrow('LOCATION_SCOPE_MISMATCH')
+      expect(source.fetchMock).toHaveBeenCalledTimes(1)
+      expect(mocks.send).not.toHaveBeenCalled()
+    },
+  )
+  it('skips blocked-time rows while reporting actual appointments returned by the same scoped API', async () => {
     const source = fixture()
-    source.useLegacy()
-    await expect(syncGrowthOsBookings()).rejects.toThrow('LOCATION_SCOPE_MISMATCH')
-    expect(source.fetchMock).toHaveBeenCalledTimes(1)
-    expect(mocks.send).not.toHaveBeenCalled()
+    source.update([{ ...row, id: 'calendar-block', contactId: '', appointmentStatus: '' }, row])
+    expect(await syncGrowthOsBookings()).toMatchObject({
+      appointments: 1,
+      emitted: 1,
+      non_appointment_rows: 6,
+    })
+    expect(mocks.send).toHaveBeenCalledTimes(1)
+    expect(mocks.send.mock.lastCall?.[0].properties.appointment_status).toBe('confirmed')
   })
   it('deduplicates overlapping windows and retries, preserves attribution across revisions and rejects older state', async () => {
     const source = fixture()

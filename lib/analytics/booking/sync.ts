@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import { sendCampaignEvent } from '../campaign-sink'
 import { GHL_API_BASE } from '@/lib/ghl/client'
-import { GROWTHOS_CALENDARS, GROWTHOS_LOCATION, isGrowthOsCalendar } from './calendar'
+import { GROWTHOS_CALENDARS, GROWTHOS_COMPANY, GROWTHOS_LOCATION, isGrowthOsCalendar } from './calendar'
 import { bookingLabels, firstBookingReference } from './context'
 import type { RevenueAttribution } from '../stripe-attribution'
 
@@ -196,17 +196,14 @@ export async function syncGrowthOsBookings() {
   const location = await read<{ location: { id: string; companyId?: string } }>(
     '/locations/' + GROWTHOS_LOCATION,
   )
-  if (
-    location?.location?.id !== GROWTHOS_LOCATION ||
-    !location.location.companyId ||
-    location.location.companyId === '4U7OsA9YtQCwdeFkCADe'
-  )
+  if (location?.location?.id !== GROWTHOS_LOCATION || location.location.companyId !== GROWTHOS_COMPANY)
     throw Error('GHL_LOCATION_SCOPE_MISMATCH')
   const { db } = await import('@/db')
   const now = Date.now(),
     start = now - 90 * DAY,
     end = now + 90 * DAY
   const revisions = new Map<string, Normalized>()
+  let nonAppointmentRows = 0
   for (const calendarId of Object.keys(GROWTHOS_CALENDARS)) {
     const calendar = await read<{ calendar: { id: string; locationId: string } }>('/calendars/' + calendarId)
     if (calendar?.calendar?.id !== calendarId || calendar.calendar.locationId !== GROWTHOS_LOCATION)
@@ -221,6 +218,12 @@ export async function syncGrowthOsBookings() {
       const result = await read<{ events: SourceEvent[] }>('/calendars/events?' + params)
       if (!Array.isArray(result?.events)) throw Error('GHL_EVENTS_RESPONSE_INVALID')
       for (const row of result.events) {
+        // Availability and blocked-time rows have no customer booking to report.
+        // A previously observed appointment still gets its authenticated detail check below.
+        if (!row?.contactId || !row.appointmentStatus) {
+          nonAppointmentRows++
+          continue
+        }
         if (row.calendarId !== calendarId) throw Error('GHL_APPOINTMENT_SCOPE_MISMATCH')
         const e = normalizeAppointment(row),
           existing = revisions.get(e.id)
@@ -248,7 +251,11 @@ export async function syncGrowthOsBookings() {
       (detail.event?.id !== prior.appointment_id || detail.event.locationId !== GROWTHOS_LOCATION)
     )
       throw Error('GHL_DETAIL_SCOPE_MISMATCH')
-    if (detail && isGrowthOsCalendar(detail.event.calendarId)) {
+    if (
+      detail?.event.contactId &&
+      detail.event.appointmentStatus &&
+      isGrowthOsCalendar(detail.event.calendarId)
+    ) {
       if (await record(normalizeAppointment(detail.event), true)) emitted++
     } else {
       const e = {
@@ -258,7 +265,11 @@ export async function syncGrowthOsBookings() {
         booked: iso(prior.booked_at),
         updated: detail ? iso(detail.event.dateUpdated) : iso(prior.source_updated_at),
         slot: iso(prior.scheduled_for),
-        status: detail ? 'moved_calendar' : 'source_unavailable',
+        status: detail?.event.deleted
+          ? 'deleted'
+          : detail && !isGrowthOsCalendar(detail.event.calendarId)
+            ? 'moved_calendar'
+            : 'source_unavailable',
       }
       if (await record(e, false, prior.contact_key)) emitted++
     }
@@ -269,6 +280,7 @@ export async function syncGrowthOsBookings() {
     location: GROWTHOS_LOCATION,
     calendars: Object.keys(GROWTHOS_CALENDARS),
     appointments: revisions.size,
+    non_appointment_rows: nonAppointmentRows,
     emitted,
   }
 }
