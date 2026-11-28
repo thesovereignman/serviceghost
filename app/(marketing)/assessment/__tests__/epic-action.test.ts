@@ -7,6 +7,10 @@ const mocks = vi.hoisted(() => ({
   analytics: vi.fn(), metaContext: vi.fn(), metaSend: vi.fn(),
 }))
 
+vi.mock('@/lib/ghl/website-write', async () => {
+  const { db } = await import('@/db')
+  return { websiteFormWrite: <T,>(save: (writer: typeof db) => Promise<T>) => save(db) }
+})
 vi.mock('next/server', () => ({ after: mocks.after }))
 vi.mock('next/headers', () => ({ cookies: mocks.cookies }))
 vi.mock('@/db', () => ({ db: {

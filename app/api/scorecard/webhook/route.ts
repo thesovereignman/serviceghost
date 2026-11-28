@@ -82,22 +82,12 @@ export async function POST(request: NextRequest) {
           .limit(1)
 
         if (lead?.email) {
-          try {
-            const paid = await syncScorecardToGhl({
-              email: lead.email,
-              name: lead.name,
-              stage: 'paid',
-            })
-            if (!paid.synced) {
-              console.log('[ghl-scorecard-sync] paid skipped', {
-                scorecardId,
-                reason: paid.reason,
-              })
+          if (session.livemode) {
+            try {
+              await syncScorecardToGhl({ leadId: report.leadId, stage: 'paid' })
+            } catch {
+              console.error('[ghl-scorecard-sync] paid enqueue failed', { scorecardId })
             }
-          } catch {
-            console.error('[ghl-scorecard-sync] paid failed (non-blocking)', {
-              scorecardId,
-            })
           }
 
           const receipt = receiptDetails(report.payload)
@@ -108,6 +98,7 @@ export async function POST(request: NextRequest) {
             score: receipt.score,
             scorecardId,
             leadId: report.leadId,
+            livePayment: session.livemode,
           })
           
           // Signed Stripe session metadata records a site opt-in at checkout.
@@ -158,6 +149,7 @@ async function sendUnlockEmail(params: {
   score: number
   scorecardId: string
   leadId: string
+  livePayment: boolean
 }) {
   const { email, name, businessName, score, scorecardId, leadId } = params
   const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://serviceghost.ai'
@@ -185,24 +177,12 @@ async function sendUnlockEmail(params: {
 
     if (result.success) {
       console.log('[email] Unlock email sent via V3 template', { scorecardId })
-      try {
-        const delivered = await syncScorecardToGhl({
-          email,
-          name,
-          fullUrl: reportUrl,
-          score,
-          stage: 'delivered',
-        })
-        if (!delivered.synced) {
-          console.log('[ghl-scorecard-sync] delivered skipped', {
-            scorecardId,
-            reason: delivered.reason,
-          })
+      if (params.livePayment) {
+        try {
+          await syncScorecardToGhl({ leadId, fullUrl: reportUrl, score, stage: 'delivered' })
+        } catch {
+          console.error('[ghl-scorecard-sync] delivered enqueue failed', { scorecardId })
         }
-      } catch {
-        console.error('[ghl-scorecard-sync] delivered failed (non-blocking)', {
-          scorecardId,
-        })
       }
     } else {
       console.error('[email] Failed to send unlock email', { scorecardId })

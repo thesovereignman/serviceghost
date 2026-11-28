@@ -4,9 +4,11 @@ import type { TransactionSql } from 'postgres'
 import { giveawayDb } from './database'
 import { ADMIN_NOTICE, approvalGaps, businessKey, CAMPAIGN_ID, campaignSchema, CampaignError, CONSENT_VERSION, EMAIL_CONSENT, entrySchema, isEntryOpen, SMS_CONSENT, type Campaign, type Entry } from './model'
 import { hash } from './security'
+import { GROWTHOS_LOCATION } from '@/lib/analytics/booking/calendar'
 
 type Transaction = TransactionSql
-export type ClaimedNotification = Entry & { outbox_id:string; entry_id:string; kind:'receipt'|'potential_winner'|'result'; channel:'email'|'sms'; attempts:number }
+export type GiveawaySender = 'growthos' | 'original'
+export type ClaimedNotification = Entry & { sender:GiveawaySender; outbox_id:string; entry_id:string; kind:'receipt'|'potential_winner'|'result'; channel:'email'|'sms'; attempts:number }
 export type NotificationResult = { outcome:'accepted'|'suppressed'|'uncertain'|'failed'; providerId?:string|null; reason?:string|null }
 type OutboxClaim = { id:string; entry_id:string; kind:ClaimedNotification['kind']; channel:ClaimedNotification['channel']; state:string; attempts:number; expired?:boolean }
 
@@ -64,7 +66,7 @@ export async function submitEntry(input: unknown): Promise<string | null> {
     const id = randomUUID()
     await tx`insert into giveaway_entries(id,campaign_id,name,email,phone,business,business_type,trade,state,website,business_key,track,challenge,inquiry_method,attribution,source,rules_version,consent_version,consent_text,email_consent,sms_consent,admin_sms_consent)
       values(${id},${CAMPAIGN_ID},${data.name},${data.email},${data.phone},${data.business},${data.businessType},${data.trade},${data.state},${data.website},${businessKey(data.business,data.state)},${data.track},${data.challenge},${data.inquiryMethod},${tx.json(data.attribution)},${data.source},${data.rulesVersion},${CONSENT_VERSION},${tx.json({ email: EMAIL_CONSENT, sms: SMS_CONSENT, administrative: ADMIN_NOTICE, adminSms: data.adminSmsConsent })},${data.emailConsent},${data.smsConsent},${data.adminSmsConsent})`
-    await tx`insert into giveaway_events(campaign_id,kind,entry_id,detail) values(${CAMPAIGN_ID},'entry_received',${id},${tx.json({ rulesVersion: data.rulesVersion, eligibleAttestation: true, rulesAccepted: true, consentVersion: CONSENT_VERSION })})`
+    await tx`insert into giveaway_events(campaign_id,kind,entry_id,detail) values(${CAMPAIGN_ID},'entry_received',${id},${tx.json({ rulesVersion: data.rulesVersion, eligibleAttestation: true, rulesAccepted: true, consentVersion: CONSENT_VERSION, senderLocationId:GROWTHOS_LOCATION, senderEnvironment:process.env.VERCEL_ENV ?? 'development' })})`
     await tx`insert into giveaway_outbox(id,entry_id,kind) values(${randomUUID()},${id},'receipt')`
     if(data.adminSmsConsent) await tx`insert into giveaway_outbox(id,entry_id,kind,channel) values(${randomUUID()},${id},'receipt','sms')`
     return id
@@ -161,12 +163,21 @@ export async function publishWinner(expectedWinnerId: string, display: string, e
     await tx`insert into giveaway_outbox(id,entry_id,kind,channel) select gen_random_uuid(),id,'result','sms' from giveaway_entries where campaign_id=${CAMPAIGN_ID} and admin_sms_consent=true and phone<>'' on conflict do nothing`
   })
 }
-export async function claimNotification() {
+export async function claimNotification(senders = { growthos:true, original:true }) {
   return giveawayDb().begin(async tx => {
     const [row] = await tx<ClaimedNotification[]>`
-      select o.id as outbox_id,o.entry_id,o.kind,o.channel,o.attempts,e.* from giveaway_outbox o
+      select o.id as outbox_id,o.entry_id,o.kind,o.channel,o.attempts,e.*,lineage.sender from giveaway_outbox o
       join giveaway_entries e on e.id=o.entry_id join giveaway_campaigns c on c.id=e.campaign_id
-      where c.id=${CAMPAIGN_ID} and o.state='pending' and o.available_at<=now()
+      cross join lateral (
+        select case
+          when count(*)=1 and bool_and(detail->>'senderLocationId'=${GROWTHOS_LOCATION} and detail->>'senderEnvironment'='production') then 'growthos'
+          when count(*)=1 and bool_and(not (detail ? 'senderLocationId') and not (detail ? 'senderEnvironment')
+            and detail->>'rulesAccepted'='true' and detail->>'rulesVersion'=e.rules_version) then 'original'
+        end as sender from giveaway_events
+        where entry_id=e.id and campaign_id=e.campaign_id and kind='entry_received'
+      ) lineage
+      where c.id=${CAMPAIGN_ID} and ((lineage.sender='growthos' and ${senders.growthos}::boolean)
+        or (lineage.sender='original' and ${senders.original}::boolean)) and o.state='pending' and o.available_at<=now()
         and (o.kind='receipt' or (o.kind='potential_winner' and c.phase='drawn' and c.winner_id=e.id) or (o.kind='result' and c.phase='published'))
       order by o.created_at,o.id for update of o skip locked limit 1`
     if (!row) return null

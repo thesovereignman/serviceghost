@@ -1,153 +1,110 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  GHL_FIELD_NICHE_TRADE,
-  GHL_FIELD_SCORECARD_BIGGEST_LEAK,
-  GHL_FIELD_SCORECARD_DATE,
-  GHL_FIELD_SCORECARD_FULL_REPORT_URL,
-  GHL_FIELD_SCORECARD_NEXT_STEP,
-  GHL_FIELD_SCORECARD_SCORE,
-  GHL_FIELD_SCORECARD_STAGE,
-  GHL_FIELD_SCORECARD_STATUS_DO_NOT_WRITE,
-  GHL_FIELD_SCORECARD_STRIPE_LINK,
-  GHL_FIELD_SCORECARD_TEASER_URL,
-} from '@/lib/ghl/fields'
-import { SCORECARD_NEXT_STEP } from '@/lib/ghl/sync-scorecard'
+import { SCORECARD_NEXT_STEP, syncScorecardToGhl } from '../sync-scorecard'
 
-const upsertContact = vi.fn()
-const addTags = vi.fn()
-const isGhlSyncEnabled = vi.fn()
+const queue = vi.hoisted(() => vi.fn())
+vi.mock('@/lib/ghl/forms-outbox', () => ({ queueScorecardStage: queue }))
+const leadId = '11111111-1111-4111-8111-111111111111'
 
-vi.mock('@/lib/ghl/client', () => ({
-  upsertContact: (...args: unknown[]) => upsertContact(...args),
-  addTags: (...args: unknown[]) => addTags(...args),
-  isGhlSyncEnabled: (...args: unknown[]) => isGhlSyncEnabled(...args),
-}))
-
-const { syncScorecardToGhl } = await import('@/lib/ghl/sync-scorecard')
-
-const built = {
-  email: 'owner@harborhvac.com',
-  name: 'Pat Harbor',
-  website: 'https://harborhvac.com',
-  teaserUrl: 'https://serviceghost.ai/scorecard/lead-1/teaser',
-  fullUrl: 'https://serviceghost.ai/scorecard/lead-1/v3',
-  score: 41,
-  topLeak: 'Missed after-hours calls',
-  trade: 'hvac',
-  date: '2026-10-21T15:04:05.000Z',
-  stripeLink: 'https://serviceghost.ai/api/scorecard/unlock?id=lead-1',
-  stage: 'built' as const,
-}
-
-function fieldMap(fields: Array<{ id?: string; fieldValue?: string | number }>) {
-  return Object.fromEntries(fields.map((f) => [f.id, f.fieldValue]))
-}
-
-describe('syncScorecardToGhl', () => {
+describe('scorecard lifecycle delivery', () => {
   beforeEach(() => {
-    upsertContact.mockReset()
-    addTags.mockReset()
-    isGhlSyncEnabled.mockReset()
-    isGhlSyncEnabled.mockReturnValue(true)
-    upsertContact.mockResolvedValue({ id: 'ghl-1' })
-    addTags.mockResolvedValue(undefined)
+    queue.mockReset()
   })
 
-  it('writes built-stage field ids and values without replacing tags', async () => {
-    const result = await syncScorecardToGhl(built)
-    expect(result).toEqual({ synced: true, contactId: 'ghl-1' })
-
-    const body = upsertContact.mock.calls[0][0]
-    expect(body.email).toBe(built.email)
-    expect(body.name).toBe(built.name)
-    expect(body.website).toBe(built.website)
-    expect(body.tags).toBeUndefined()
-
-    const fields = fieldMap(body.customFields)
-    expect(fields[GHL_FIELD_SCORECARD_TEASER_URL]).toBe(built.teaserUrl)
-    expect(fields[GHL_FIELD_SCORECARD_FULL_REPORT_URL]).toBe(built.fullUrl)
-    expect(fields[GHL_FIELD_SCORECARD_SCORE]).toBe(41)
-    expect(fields[GHL_FIELD_SCORECARD_BIGGEST_LEAK]).toBe(built.topLeak)
-    expect(fields[GHL_FIELD_NICHE_TRADE]).toBe('hvac')
-    expect(fields[GHL_FIELD_SCORECARD_DATE]).toBe('2026-10-21')
-    expect(fields[GHL_FIELD_SCORECARD_STRIPE_LINK]).toBe(built.stripeLink)
-    expect(fields[GHL_FIELD_SCORECARD_STAGE]).toBe('built')
-    expect(fields[GHL_FIELD_SCORECARD_NEXT_STEP]).toBe(SCORECARD_NEXT_STEP.built)
-    expect(fields[GHL_FIELD_SCORECARD_STATUS_DO_NOT_WRITE]).toBeUndefined()
-
-    expect(addTags).toHaveBeenCalledWith('ghl-1', ['scorecard-built'])
-  })
-
-  it('sent writes only passed fields and adds scorecard-sent', async () => {
+  it('enqueues the built stage under the website lead ID with location-independent field keys', async () => {
     await syncScorecardToGhl({
-      email: built.email,
-      teaserUrl: built.teaserUrl,
+      leadId,
+      stage: 'built',
+      teaserUrl: 'https://serviceghost.ai/teaser',
+      fullUrl: 'https://serviceghost.ai/report',
+      score: 0,
+      topLeak: 'Missed calls',
+      trade: 'hvac',
+      date: '2026-10-21T15:04:05Z',
+      stripeLink: 'https://serviceghost.ai/unlock',
+    })
+    expect(queue).toHaveBeenCalledWith(
+      leadId,
+      'built',
+      {
+        'contact.scorecard_stage': 'built',
+        'contact.scorecard_next_step': SCORECARD_NEXT_STEP.built,
+        'contact.scorecard_url': 'https://serviceghost.ai/teaser',
+        'contact.scorecard_full_report_url': 'https://serviceghost.ai/report',
+        'contact.job_capture_score': 0,
+        'contact.scorecard_biggest_leak': 'Missed calls',
+        'contact.niche__trade': 'hvac',
+        'contact.scorecard_date': '2026-10-21',
+        'contact.scorecard_97_stripe_link': 'https://serviceghost.ai/unlock',
+      },
+      ['scorecard-built'],
+    )
+  })
+
+  it('consolidates the confirmed teaser into one delivery, retaining fields and both tags', async () => {
+    await syncScorecardToGhl({
+      leadId,
       stage: 'sent',
+      teaserUrl: 'https://serviceghost.ai/teaser',
+      sentTeaser: {
+        score: 41,
+        grade: 'C',
+        primaryLeak: 'x'.repeat(300),
+        findings: ['One', '', 'Three', 'omit'],
+        bookingUrl: 'https://serviceghost.ai/book',
+      },
     })
-
-    const fields = fieldMap(upsertContact.mock.calls[0][0].customFields)
-    expect(Object.keys(fields)).toEqual([
-      GHL_FIELD_SCORECARD_TEASER_URL,
-      GHL_FIELD_SCORECARD_STAGE,
-      GHL_FIELD_SCORECARD_NEXT_STEP,
-    ])
-    expect(fields[GHL_FIELD_SCORECARD_STAGE]).toBe('sent')
-    expect(fields[GHL_FIELD_SCORECARD_NEXT_STEP]).toBe(SCORECARD_NEXT_STEP.sent)
-    expect(fields[GHL_FIELD_SCORECARD_SCORE]).toBeUndefined()
-    expect(addTags).toHaveBeenCalledWith('ghl-1', ['scorecard-sent'])
+    expect(queue).toHaveBeenCalledExactlyOnceWith(
+      leadId,
+      'sent',
+      {
+        'contact.scorecard_stage': 'sent',
+        'contact.scorecard_next_step': SCORECARD_NEXT_STEP.sent,
+        'contact.scorecard_url': 'https://serviceghost.ai/teaser',
+        'contact.sg_scorecard_score': '41',
+        'contact.sg_scorecard_grade': 'C',
+        'contact.sg_scorecard_primary_leak': 'x'.repeat(255),
+        'contact.sg_scorecard_finding_1': 'One',
+        'contact.sg_scorecard_finding_3': 'Three',
+        'contact.sg_booking_link': 'https://serviceghost.ai/book',
+      },
+      ['scorecard-sent', 'sg-scorecard-teaser-ready'],
+    )
   })
 
-  it('paid and delivered add scorecard-unlocked and default next steps', async () => {
-    await syncScorecardToGhl({ email: built.email, stage: 'paid' })
+  it('emits only the paid/delivered fields supplied for each stage', async () => {
+    await syncScorecardToGhl({ leadId, stage: 'paid' })
     await syncScorecardToGhl({
-      email: built.email,
-      fullUrl: built.fullUrl,
-      score: 41,
+      leadId,
       stage: 'delivered',
+      score: 41,
+      fullUrl: 'https://serviceghost.ai/report',
     })
-
-    expect(addTags.mock.calls[0][1]).toEqual(['scorecard-unlocked'])
-    expect(addTags.mock.calls[1][1]).toEqual(['scorecard-unlocked'])
-
-    const paid = fieldMap(upsertContact.mock.calls[0][0].customFields)
-    const delivered = fieldMap(upsertContact.mock.calls[1][0].customFields)
-    expect(paid[GHL_FIELD_SCORECARD_STAGE]).toBe('paid')
-    expect(paid[GHL_FIELD_SCORECARD_NEXT_STEP]).toBe(SCORECARD_NEXT_STEP.paid)
-    expect(delivered[GHL_FIELD_SCORECARD_STAGE]).toBe('delivered')
-    expect(delivered[GHL_FIELD_SCORECARD_NEXT_STEP]).toBe(SCORECARD_NEXT_STEP.delivered)
-    expect(delivered[GHL_FIELD_SCORECARD_FULL_REPORT_URL]).toBe(built.fullUrl)
-    expect(delivered[GHL_FIELD_SCORECARD_SCORE]).toBe(41)
+    expect(queue).toHaveBeenNthCalledWith(
+      1,
+      leadId,
+      'paid',
+      {
+        'contact.scorecard_stage': 'paid',
+        'contact.scorecard_next_step': SCORECARD_NEXT_STEP.paid,
+      },
+      ['scorecard-unlocked'],
+    )
+    expect(queue).toHaveBeenNthCalledWith(
+      2,
+      leadId,
+      'delivered',
+      {
+        'contact.scorecard_stage': 'delivered',
+        'contact.scorecard_next_step': SCORECARD_NEXT_STEP.delivered,
+        'contact.scorecard_full_report_url': 'https://serviceghost.ai/report',
+        'contact.job_capture_score': 41,
+      },
+      ['scorecard-unlocked'],
+    )
   })
 
-  it('does not throw when GHL fails', async () => {
-    upsertContact.mockRejectedValue(new Error('timeout'))
-    await expect(syncScorecardToGhl(built)).resolves.toEqual({
-      synced: false,
-      reason: 'sync_failed',
-    })
-    expect(addTags).not.toHaveBeenCalled()
-  })
-
-  it('does not throw when addTags fails', async () => {
-    addTags.mockRejectedValue(new Error('tag failed'))
-    await expect(syncScorecardToGhl(built)).resolves.toEqual({
-      synced: false,
-      reason: 'sync_failed',
-    })
-  })
-
-  it('skips when sync is disabled or email is blank', async () => {
-    isGhlSyncEnabled.mockReturnValue(false)
-    await expect(syncScorecardToGhl(built)).resolves.toEqual({
-      synced: false,
-      reason: 'sync_disabled',
-    })
-
-    isGhlSyncEnabled.mockReturnValue(true)
-    await expect(syncScorecardToGhl({ ...built, email: '  ' })).resolves.toEqual({
-      synced: false,
-      reason: 'missing_email',
-    })
-    expect(upsertContact).not.toHaveBeenCalled()
+  it('makes a failed durable enqueue visible to the caller', async () => {
+    queue.mockRejectedValue(new Error('outbox unavailable'))
+    await expect(syncScorecardToGhl({ leadId, stage: 'paid' })).rejects.toThrow('outbox unavailable')
   })
 })

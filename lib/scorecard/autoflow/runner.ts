@@ -6,7 +6,6 @@ import { env } from '@/lib/env'
 import { sendScorecardConfirmation, sendScorecardTeaserEmail } from '@/lib/leads/notify'
 import { leadEmailConfirmed, markReceiptSent } from '@/lib/email/lead-consent'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
-import { addTags, isGhlSyncEnabled, upsertContact } from '@/lib/ghl/client'
 import { syncScorecardToGhl } from '@/lib/ghl/sync-scorecard'
 import { BOOK_URL } from './constants'
 import { isScorecardAutoflowEnabled, hasDataForSeoCreds } from './enabled'
@@ -245,10 +244,8 @@ export async function runScorecardJob(
     if (await leadEmailConfirmed(lead.id)) {
       try {
         const urls = scorecardPublicUrls(lead.id, teaser.teaserPath)
-        const built = await syncScorecardToGhl({
-          email: lead.email,
-          name: lead.name,
-          website: lead.websiteUrl ?? payload.website,
+        await syncScorecardToGhl({
+          leadId: lead.id,
           teaserUrl: urls.teaserUrl,
           fullUrl: urls.fullUrl,
           score: payload.result.scores.total,
@@ -258,9 +255,6 @@ export async function runScorecardJob(
           stripeLink: urls.stripeLink,
           stage: 'built',
         })
-        if (!built.synced) {
-          console.log('[ghl-scorecard-sync] built skipped', { leadId: lead.id, reason: built.reason })
-        }
       } catch (err) {
         console.error('[ghl-scorecard-sync] built failed (non-blocking)', {
           leadId: lead.id,
@@ -377,16 +371,18 @@ export async function deliverTeaser(
       .where(and(eq(scorecardV3Reports.leadId, lead.id), isNull(scorecardV3Reports.teaserEmailSentAt)))
     try {
       const urls = scorecardPublicUrls(lead.id, teaserPath)
-      const sent = await syncScorecardToGhl({
-        email: lead.email,
-        name: lead.name,
-        website: lead.websiteUrl ?? payload.website,
+      await syncScorecardToGhl({
+        leadId: lead.id,
         teaserUrl: urls.teaserUrl,
         stage: 'sent',
+        sentTeaser: {
+          score: payload.result.scores.total,
+          grade: payload.result.scores.grade,
+          primaryLeak: payload.verdict,
+          findings: payload.findings.slice(0, 3).map(finding => finding.title),
+          bookingUrl: BOOK_URL,
+        },
       })
-      if (!sent.synced) {
-        console.log('[ghl-scorecard-sync] sent skipped', { leadId: lead.id, reason: sent.reason })
-      }
     } catch (err) {
       console.error('[ghl-scorecard-sync] sent failed (non-blocking)', {
         leadId: lead.id,
@@ -401,31 +397,6 @@ export async function deliverTeaser(
     throw err
   }
 
-  if (!isGhlSyncEnabled()) return true
-  try {
-    const contact = await upsertContact({
-      name: lead.name,
-      email: lead.email,
-      website: lead.websiteUrl ?? undefined,
-      companyName: payload.businessName,
-      customFields: [
-        { key: 'hub_lead_id', fieldValue: lead.id },
-        { key: 'sg_scorecard_score', fieldValue: String(payload.result.scores.total) },
-        { key: 'sg_scorecard_grade', fieldValue: payload.result.scores.grade },
-        { key: 'sg_scorecard_primary_leak', fieldValue: payload.verdict.slice(0, 255) },
-        { key: 'sg_scorecard_finding_1', fieldValue: payload.findings[0]?.title ?? '' },
-        { key: 'sg_scorecard_finding_2', fieldValue: payload.findings[1]?.title ?? '' },
-        { key: 'sg_scorecard_finding_3', fieldValue: payload.findings[2]?.title ?? '' },
-        { key: 'sg_booking_link', fieldValue: BOOK_URL },
-      ],
-    })
-    if (contact?.id) await addTags(contact.id, ['sg-scorecard-teaser-ready'])
-  } catch (err) {
-    console.error('[scorecard-autoflow] GHL teaser sync failed (non-blocking)', {
-      leadId: lead.id,
-      error: err instanceof Error ? err.message : 'unknown',
-    })
-  }
   return true
 }
 
@@ -461,9 +432,7 @@ export async function releaseConfirmedScorecard(leadId: string): Promise<void> {
     try {
       const urls = scorecardPublicUrls(leadId, teaser.teaserPath)
       await syncScorecardToGhl({
-        email: lead.email,
-        name: lead.name,
-        website: lead.websiteUrl ?? payload.website,
+        leadId: lead.id,
         teaserUrl: urls.teaserUrl,
         fullUrl: urls.fullUrl,
         score: payload.result.scores.total,
