@@ -6,10 +6,11 @@ import { db } from '@/db'
  */
 export async function websiteFormWrite<T>(
   save: (writer: Pick<typeof db, 'insert' | 'update'>) => PromiseLike<T>,
+  provenance: 'production' | 'confirmed_opt_in' = 'production',
 ): Promise<T> {
   if (process.env.VERCEL_ENV !== 'production') return save(db)
   return db.transaction(async (tx) => {
-    await tx.execute(sql`SELECT set_config('serviceghost.website_form_write','production',true)`)
+    await tx.execute(sql`SELECT set_config('serviceghost.website_form_write',${provenance},true)`)
     return save(tx)
   })
 }

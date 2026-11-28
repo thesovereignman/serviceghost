@@ -29,16 +29,20 @@ END $privileges$;
 CREATE OR REPLACE FUNCTION public.sg_queue_growthos_website_lead() RETURNS trigger
 LANGUAGE plpgsql SET search_path = pg_catalog, public AS $fn$
 BEGIN
-  IF current_setting('serviceghost.website_form_write',true) IS DISTINCT FROM 'production' THEN RETURN NEW; END IF;
   IF NEW.source NOT IN ('assessment','scorecard','contact','waitlist','capacity-claim','roof-estimate',
                         'roof-estimate-contractor','redesign') THEN RETURN NEW; END IF;
-  IF TG_OP='INSERT' THEN
+  IF TG_OP='INSERT' AND current_setting('serviceghost.website_form_write',true) = 'production' THEN
     INSERT INTO public.sg_growthos_form_outbox(lead_id,released)
       VALUES(NEW.id, NEW.source NOT IN ('assessment','scorecard') OR NEW.email_confirmed_at IS NOT NULL)
       ON CONFLICT DO NOTHING;
-  ELSIF OLD.email_confirmed_at IS NULL AND NEW.email_confirmed_at IS NOT NULL THEN
-    UPDATE public.sg_growthos_form_outbox SET released=true, next_attempt_at=now()
-      WHERE lead_id=NEW.id AND NOT released;
+  ELSIF TG_OP='UPDATE' AND current_setting('serviceghost.website_form_write',true)='confirmed_opt_in'
+     AND OLD.source IN ('assessment','scorecard') AND OLD.source=NEW.source AND OLD.email=NEW.email
+     AND OLD.email_confirmed_at IS NULL AND NEW.email_confirmed_at IS NOT NULL
+     AND OLD.email_opt_in_jti IS NOT NULL AND NEW.email_opt_in_jti IS NULL THEN
+    -- A fresh, signed confirmation may also belong to a request submitted before cutover.
+    INSERT INTO public.sg_growthos_form_outbox(lead_id,released) VALUES(NEW.id,true)
+      ON CONFLICT (lead_id) DO UPDATE SET released=true,next_attempt_at=now()
+        WHERE NOT sg_growthos_form_outbox.released;
   END IF;
   RETURN NEW;
 END $fn$;

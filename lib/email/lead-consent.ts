@@ -34,11 +34,15 @@ export async function storeOptInJti(leadId: string, jti: string): Promise<boolea
 
 /** Single-use: only the matching unused token wins. */
 export async function claimEmailConfirmation(leadId: string, jti: string): Promise<boolean> {
-  const updated = await websiteFormWrite(writer => writer
-    .update(leads)
-    .set({ emailConfirmedAt: new Date(), emailOptInJti: null })
-    .where(and(eq(leads.id, leadId), eq(leads.emailOptInJti, jti), isNull(leads.emailConfirmedAt)))
-    .returning({ id: leads.id }))
+  const updated = await websiteFormWrite(
+    (writer) =>
+      writer
+        .update(leads)
+        .set({ emailConfirmedAt: new Date(), emailOptInJti: null })
+        .where(and(eq(leads.id, leadId), eq(leads.emailOptInJti, jti), isNull(leads.emailConfirmedAt)))
+        .returning({ id: leads.id }),
+    'confirmed_opt_in',
+  )
   return updated.length > 0
 }
 

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { sql } from 'drizzle-orm'
+import { claimEmailConfirmation } from '@/lib/email/lead-consent'
 import { drainWebsiteForms, queueScorecardStage } from '../forms-outbox'
 import { websiteFormWrite } from '../website-write'
 import { leads } from '@/db/schema'
@@ -69,12 +69,8 @@ describe.skipIf(!db)('durable website CRM queue (isolated local Postgres)', () =
     )
     await queueScorecardStage(id, 'paid', { 'contact.scorecard_stage': 'paid' }, ['scorecard-unlocked'])
     expect((await drainWebsiteForms(id)).delivered).toBe(0)
-    await websiteFormWrite((writer) =>
-      writer
-        .update(leads)
-        .set({ emailConfirmedAt: new Date() })
-        .where(sql`id=${id}`),
-    )
+    await db!`update leads set email_opt_in_jti='fixture-token' where id=${id}`
+    expect(await claimEmailConfirmation(id, 'fixture-token')).toBe(true)
     await queueScorecardStage(id, 'delivered', { 'contact.scorecard_stage': 'delivered' }, [
       'scorecard-unlocked',
     ])
@@ -108,6 +104,32 @@ describe.skipIf(!db)('durable website CRM queue (isolated local Postgres)', () =
         await db!`select contact_id,delivered_revision,revision from sg_growthos_form_outbox where lead_id=${id}`
       )[0],
     ).toMatchObject({ contact_id: 'fixture-growthos-contact', delivered_revision: before.revision })
+    await db!`delete from leads where id=${id}`
+  })
+  it('accepts a fresh live signed confirmation of a pending pre-cutover submission just once', async () => {
+    const id = randomUUID()
+    await db!`insert into leads(id,name,email,source,email_opt_in_jti)
+      values(${id},'fixture','opt-in@example.test','assessment','proof')`
+    expect(await claimEmailConfirmation(id, 'wrong')).toBe(false)
+    expect(await db!`select 1 from sg_growthos_form_outbox where lead_id=${id}`).toHaveLength(0)
+    expect(await claimEmailConfirmation(id, 'proof')).toBe(true)
+    expect(await claimEmailConfirmation(id, 'proof')).toBe(false)
+    expect(await db!`select released,revision from sg_growthos_form_outbox where lead_id=${id}`).toEqual([
+      { released: true, revision: 1 },
+    ])
+    await db!`delete from leads where id=${id}`
+  })
+  it('does not enroll a lead when a preview handles the confirmation', async () => {
+    const id = randomUUID()
+    await db!`insert into leads(id,name,email,source,email_opt_in_jti)
+      values(${id},'fixture','preview@example.test','assessment','proof')`
+    vi.stubEnv('VERCEL_ENV', 'preview')
+    try {
+      expect(await claimEmailConfirmation(id, 'proof')).toBe(true)
+    } finally {
+      vi.stubEnv('VERCEL_ENV', 'production')
+    }
+    expect(await db!`select 1 from sg_growthos_form_outbox where lead_id=${id}`).toHaveLength(0)
     await db!`delete from leads where id=${id}`
   })
   it('cannot enroll an existing admin/preview lead by replaying a lifecycle stage', async () => {
