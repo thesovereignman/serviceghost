@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { giveawayDb } from '@/lib/giveaway/database'
 import { safeSecretEqual } from '@/lib/giveaway/security'
-import { checkGhlConnection, sendOwnerReadinessEmail } from '@/lib/giveaway/ghl'
+import { checkGhlConnection, GIVEAWAY_DESTINATION, sendOwnerReadinessEmail } from '@/lib/giveaway/ghl'
 import { launchDraft } from '@/lib/giveaway/launch-draft'
 import { saveConfig } from '@/lib/giveaway/store'
 import { CAMPAIGN_ID, type Campaign } from '@/lib/giveaway/model'
@@ -27,11 +27,12 @@ export async function POST(request: Request) {
     if (body?.action === 'test-owner-email' && ['receipt','result'].includes(body.kind)) {
       const kind = body.kind as 'receipt'|'result'
       const eventKind = `readiness_${kind}`
+      if (!await checkGhlConnection()) throw new Error('Unexpected giveaway sender location')
       const claimed = await giveawayDb().begin(async tx => {
         await tx`select pg_advisory_xact_lock(hashtext('sg-giveaway-owner-test'))`
-        const [existing] = await tx`select id,detail from giveaway_events where campaign_id=${CAMPAIGN_ID} and kind=${eventKind}`
+        const [existing] = await tx`select id,detail from giveaway_events where campaign_id=${CAMPAIGN_ID} and kind=${eventKind} and detail->>'locationId'=${GIVEAWAY_DESTINATION.locationId} and detail->>'companyId'=${GIVEAWAY_DESTINATION.companyId}`
         if (existing) return {existing:existing.detail}
-        const [event] = await tx`insert into giveaway_events(campaign_id,kind,detail) values(${CAMPAIGN_ID},${eventKind},${tx.json({state:'attempted'})}) returning id`
+        const [event] = await tx`insert into giveaway_events(campaign_id,kind,detail) values(${CAMPAIGN_ID},${eventKind},${tx.json({state:'attempted',...GIVEAWAY_DESTINATION})}) returning id`
         return {id:event.id}
       })
       if ('existing' in claimed) return Response.json({alreadyAttempted:true,result:claimed.existing},{headers})
@@ -48,11 +49,11 @@ export async function POST(request: Request) {
         // Keep validation, approval and opening under the same lock used by dashboard saves.
         if (Object.entries(launchDraft).some(([key,value]) => key !== 'messagingTested' && current.config?.[key as keyof typeof launchDraft] !== value)) throw new Error('Approved config differs')
         if (current.phase === 'open') return
-        const tests = await tx`select distinct kind from giveaway_events where campaign_id=${CAMPAIGN_ID} and kind in ('readiness_receipt','readiness_result') and detail->>'state'='accepted'`
+        const tests = await tx`select distinct kind from giveaway_events where campaign_id=${CAMPAIGN_ID} and kind in ('readiness_receipt','readiness_result') and detail->>'state'='accepted' and detail->>'locationId'=${GIVEAWAY_DESTINATION.locationId} and detail->>'companyId'=${GIVEAWAY_DESTINATION.companyId} and length(detail->>'messageId')>0`
         const [{now}] = await tx`select clock_timestamp() as now`
         if (tests.length !== 2 || now.getTime() >= Date.parse(launchDraft.endsAt)) throw new Error('Delivery or schedule prerequisites incomplete')
         await tx`update giveaway_campaigns set config=${tx.json({...launchDraft,messagingTested:true})},phase='open' where id=${CAMPAIGN_ID}`
-        await tx`insert into giveaway_events(campaign_id,kind,detail) values(${CAMPAIGN_ID},'owner_delivery_verified',${tx.json({channel:'email',operatorConfirmed:true,rulesVersion:launchDraft.rulesVersion})})`
+        await tx`insert into giveaway_events(campaign_id,kind,detail) values(${CAMPAIGN_ID},'owner_delivery_verified',${tx.json({channel:'email',operatorConfirmed:true,rulesVersion:launchDraft.rulesVersion,...GIVEAWAY_DESTINATION})})`
         await tx`insert into giveaway_events(campaign_id,kind,detail) values(${CAMPAIGN_ID},'phase_open',${tx.json({rulesVersion:launchDraft.rulesVersion,source:'approved_launch'})})`
       })
       return Response.json({phase:'open',startsAt:launchDraft.startsAt,endsAt:launchDraft.endsAt,smsEnabled:process.env.GIVEAWAY_SMS_ENABLED === 'true'},{headers})

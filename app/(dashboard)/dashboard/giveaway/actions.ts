@@ -6,7 +6,7 @@ import { revalidatePath } from 'next/cache'
 import { campaignSchema, CampaignError } from '@/lib/giveaway/model'
 import { changePhase, publishWinner, rejectPotentialWinner, retryNotification, reviewEntry, saveConfig } from '@/lib/giveaway/store'
 import { dispatchOutbox } from '@/lib/giveaway/ghl'
-import { ghlConfigured } from '@/lib/giveaway/ghl'
+import { checkGhlConnection, hasScopedSenderReadiness } from '@/lib/giveaway/ghl'
 
 async function requireOwner() { if (!await isAuthenticated()) redirect('/login') }
 const value = (f: FormData, key: string) => String(f.get(key) ?? '').trim()
@@ -27,7 +27,7 @@ export async function saveCampaignAction(f: FormData): Promise<void> {
 }
 export async function campaignControlAction(f: FormData) {
   await requireOwner()
-  try { const action=value(f,'action') as 'open'|'pause'|'freeze'|'draw'; const gaps=action==='open' ? [...(!ghlConfigured()?['GHL API credentials for the verified Service Ghost sales location']:[]),(!process.env.GIVEAWAY_TOKEN_SECRET || process.env.GIVEAWAY_TOKEN_SECRET.length<32?'Stable 32+ character receipt-token secret':''),(!process.env.NEXT_PUBLIC_APP_URL?.startsWith('https://')?'HTTPS production site URL':'')].filter(Boolean) : []; await changePhase(action,gaps); revalidatePath('/dashboard/giveaway'); revalidatePath('/giveaway'); revalidatePath('/giveaway/rules') }
+  try { const action=value(f,'action') as 'open'|'pause'|'freeze'|'draw'; const gaps=action==='open' ? [...((!await checkGhlConnection() || !await hasScopedSenderReadiness())?['Verify the GrowthOS Service Ghost giveaway sender and both owner test receipts']:[]),(!process.env.GIVEAWAY_TOKEN_SECRET || process.env.GIVEAWAY_TOKEN_SECRET.length<32?'Stable 32+ character receipt-token secret':''),(!process.env.NEXT_PUBLIC_APP_URL?.startsWith('https://')?'HTTPS production site URL':'')].filter(Boolean) : []; await changePhase(action,gaps); revalidatePath('/dashboard/giveaway'); revalidatePath('/giveaway'); revalidatePath('/giveaway/rules') }
   catch (e) { redirect(`/dashboard/giveaway?error=${encodeURIComponent(e instanceof Error ? e.message : 'Action failed')}`) }
   redirect('/dashboard/giveaway?updated=1')
 }
