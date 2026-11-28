@@ -1,3 +1,5 @@
+import { updateReportBookingLinks } from '@/lib/analytics/booking/calendar'
+
 /**
  * Teaser and other raw report HTML outside the v3 route keep no optional analytics
  * besides the site GTM container.
@@ -39,7 +41,7 @@ export function scorecardV3ContentSecurityPolicy(): string {
 
 /** Older saved reports may contain the former inline PostHog bootstrap; remove it before injecting the current one. */
 export function stripLegacyReportAnalytics(html: string): string {
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, (script) => {
+  return updateReportBookingLinks(html).replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, (script) => {
     if (/data-sg-scorecard-analytics/.test(script)) return script
     return /\b(?:window\.)?posthog\b/i.test(script)
       || /(?:us\.i\.posthog\.com|eu\.i\.posthog\.com)\//i.test(script)

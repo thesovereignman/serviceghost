@@ -1,11 +1,10 @@
+import { GROWTHOS_WIDGET_URL } from '@/lib/analytics/booking/calendar'
 /**
  * Public marketing URLs — Lightning path.
  * Env overrides win; defaults keep local/preview usable when Vercel env lags.
  */
 
-export const LAUNCH_CALL_URL =
-  process.env.NEXT_PUBLIC_LAUNCH_CALL_URL ||
-  'https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi'
+export const LAUNCH_CALL_URL = GROWTHOS_WIDGET_URL
 
 /** Ghost System: $4,997 (month 1 of Ghost Care included). */
 export const STRIPE_CHECKOUT_URL =

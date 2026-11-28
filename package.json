@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/migrate-campaign-tracking.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

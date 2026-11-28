@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { LAUNCH_CALL_URL } from '@/lib/marketing/urls'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export const metadata = pageMetadata({
@@ -91,7 +90,7 @@ export default function AptSpeedScorecardPage() {
               <i style={{ width: '53%' }} />
             </div>
           </div>
-          <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
+          <a href="/book" className="sg-btn sg-btn-primary apt-btn">
             Book a walkthrough
           </a>
         </div>
@@ -208,7 +207,7 @@ export default function AptSpeedScorecardPage() {
           This page is private — not in Google, not in the sitemap. Share it with DJ if you want him in
           the room. Jason Rashidnia, Service Ghost.
         </p>
-        <a href={LAUNCH_CALL_URL} className="sg-btn sg-btn-primary apt-btn">
+        <a href="/book" className="sg-btn sg-btn-primary apt-btn">
           Book a walkthrough
         </a>
         <div>
@@ -223,7 +222,7 @@ export default function AptSpeedScorecardPage() {
         <span>Private scorecard · aptspeed.com · not indexed.</span>
       </footer>
 
-      <a id="apt-sticky" className="apt-sticky" href={LAUNCH_CALL_URL}>
+      <a id="apt-sticky" className="apt-sticky" href="/book">
         <span className="apt-s-score">42</span>
         <span>Book a walkthrough</span>
       </a>

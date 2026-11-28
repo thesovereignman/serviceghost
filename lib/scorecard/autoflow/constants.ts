@@ -1,11 +1,12 @@
+import { BOOKING_EMBED_PATH } from '@/lib/analytics/booking/calendar'
+
 /** Real booking + contact defaults from the Scorecard 3.0 skill. Never placeholders. */
 
 export const SCORECARD_V3_VERSION = '3.0'
 
 export const BOOK_URL = 'https://serviceghost.ai/book'
 
-export const BOOKING_IFRAME_SRC =
-  'https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi?embed=true'
+export const BOOKING_IFRAME_SRC = BOOKING_EMBED_PATH
 
 export const CONTACT_PHONE_DISPLAY = '(774) 446-7821'
 export const CONTACT_PHONE_E164 = '+17744467821'

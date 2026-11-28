@@ -19,6 +19,16 @@ export async function capturePersistedFormLead(
   try {
     if (!(await requestHasOptionalTrackingConsent())) return
     const firstTouch = readFirstTouchCookie((await headers()).get('cookie') ?? '')
+    if (firstTouch?.captured_at) {
+      try {
+        const { db } = await import('@/db')
+        const { leads } = await import('@/db/schema')
+        const { eq } = await import('drizzle-orm')
+        await db.update(leads).set({ attribution: firstTouch }).where(eq(leads.id, leadId))
+      } catch {
+        console.warn('[marketing-lead] optional acquisition storage unavailable')
+      }
+    }
     const sessionId = parseVisitorSessionId(form.get('ph_session_id'))
     await captureIdentifiedServerEvent({
       leadId, event,

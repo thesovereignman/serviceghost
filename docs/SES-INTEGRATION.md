@@ -81,7 +81,7 @@ SES_REPLY_TO_EMAIL=hello@serviceghost.co
 LEAD_NOTIFY_EMAIL=jason@coolestcompanyever.com
 
 # Launch Call booking URL (used in customer confirmation CTA)
-NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi
+NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/aEIKtWO9w0fY8BzcAsZT
 ```
 
 ### Optional (Resend Fallback)
@@ -136,7 +136,7 @@ While production access removes sandbox restrictions, still recommended:
    SES_FROM_EMAIL=Service Ghost <scorecards@news.serviceghostmail.com>
    SES_REPLY_TO_EMAIL=hello@serviceghost.co
    LEAD_NOTIFY_EMAIL=<your-verified-email>
-   NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi
+   NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/aEIKtWO9w0fY8BzcAsZT
    ```
 
 2. **Verify your test email** in AWS SES Console:
@@ -194,7 +194,7 @@ AWS_REGION=us-west-2
 SES_FROM_EMAIL=Service Ghost <scorecards@news.serviceghostmail.com>
 SES_REPLY_TO_EMAIL=hello@serviceghost.co
 LEAD_NOTIFY_EMAIL=jason@coolestcompanyever.com
-NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/eoNaOAb4piFQtpRhoXsi
+NEXT_PUBLIC_LAUNCH_CALL_URL=https://api.leadconnectorhq.com/widget/booking/aEIKtWO9w0fY8BzcAsZT
 
 # Optional Resend fallback
 RESEND_API_KEY=<backup-key>
