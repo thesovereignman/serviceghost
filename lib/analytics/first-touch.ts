@@ -1,5 +1,5 @@
 /** First-touch UTM / click-id cookie (`sg_ft`, 90 days, first-party). */
-import { browserOptionalTrackingConsent } from '@/lib/analytics/consent'
+import { browserOptionalTrackingConsent, CLIENT_REFERENCE_SESSION_KEY } from '@/lib/analytics/consent'
 import { paidPlatform, type PaidPlatform, GOOGLE_AD_KEYS, isSafeCampaignQueryValue, isSafePublicTrackingUrl, META_ID_KEYS } from '@/lib/analytics/internal'
 
 export const FIRST_TOUCH_COOKIE = 'sg_ft'
@@ -36,6 +36,21 @@ export function parseClientReferenceId(value: unknown): string | undefined {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
     ? id.toLowerCase()
     : undefined
+}
+
+/** Keep the current referring visit within this tab, separately from an older first-touch cookie. */
+export function captureClientReferenceIdInBrowser(): string | undefined {
+  if (typeof window === 'undefined' || browserOptionalTrackingConsent() !== 'granted') return undefined
+  const { pathname, search, hostname } = window.location
+  if (!isSafePublicTrackingUrl(pathname, search, hostname)) return undefined
+  const current = parseClientReferenceId(new URLSearchParams(search).get('client_reference_id'))
+  try {
+    if (current) window.sessionStorage.setItem(CLIENT_REFERENCE_SESSION_KEY, current)
+    return current ?? parseClientReferenceId(window.sessionStorage.getItem(CLIENT_REFERENCE_SESSION_KEY))
+  } catch {
+    // Browser storage is optional; a direct landing URL still carries its ID.
+    return current
+  }
 }
 
 function clean(value: unknown): string | undefined {
@@ -183,6 +198,7 @@ export function captureFirstTouchInBrowser(now = new Date().toISOString()): Firs
   if (browserOptionalTrackingConsent() !== 'granted') return null
   const { pathname, search, hostname } = window.location
   if (!isSafePublicTrackingUrl(pathname, search, hostname)) return null
+  captureClientReferenceIdInBrowser()
   const existing = readFirstTouchCookie()
   if (existing) return existing
   const incoming = extractFirstTouchFromSearch(window.location.search, {

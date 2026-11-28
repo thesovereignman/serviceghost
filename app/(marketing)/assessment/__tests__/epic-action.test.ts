@@ -34,6 +34,7 @@ vi.mock('@/lib/analytics/posthog-server', () => ({
 }))
 
 import { submitAssessment } from '../actions'
+import { captureClientReferenceIdInBrowser, captureFirstTouchInBrowser, serializeFirstTouch } from '@/lib/analytics/first-touch'
 
 const fixture = {
   id: '00000000-0000-4000-8000-000000000001', createdAt: new Date('2026-11-12T12:00:00Z'),
@@ -74,7 +75,10 @@ beforeEach(() => {
   mocks.analytics.mockResolvedValue(undefined)
   mocks.metaContext.mockResolvedValue(null)
 })
-afterEach(() => vi.unstubAllEnvs())
+afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
+})
 
 describe('EPIC through the shared assessment pipeline (all integrations mocked)', () => {
   it('saves a real lead before returning a clean reward path and schedules existing fulfillment', async () => {
@@ -238,6 +242,48 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
     expect(mocks.analytics).toHaveBeenCalledWith(expect.objectContaining({
       properties: expect.objectContaining({ client_reference_id: id }),
     }))
+  })
+
+  it('carries a Jason referral through an internal route despite an older first-touch cookie', async () => {
+    const id = '00000000-0000-4000-8000-000000000002'
+    const prior = { utm_source: 'google', utm_medium: 'cpc' }
+    const store = new Map<string, string>()
+    const location = {
+      pathname: '/assessment',
+      search: `?utm_source=jasonrashidnia.com&utm_medium=referral&client_reference_id=${id}`,
+      hostname: 'serviceghost.ai',
+    }
+    vi.stubGlobal('document', {
+      cookie: `sg_optional_tracking=granted; sg_ft=${serializeFirstTouch(prior)}`,
+      referrer: '',
+    })
+    vi.stubGlobal('navigator', { globalPrivacyControl: false })
+    vi.stubGlobal('window', {
+      location,
+      sessionStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => { store.set(key, value) },
+        removeItem: (key: string) => { store.delete(key) },
+      },
+    })
+
+    expect(captureFirstTouchInBrowser()).toMatchObject(prior)
+    location.pathname = '/assessment/start'
+    location.search = ''
+    const retainedId = captureClientReferenceIdInBrowser()
+    expect(retainedId).toBe(id)
+
+    mocks.consent.mockResolvedValue(true)
+    await submitAssessment(null, form({
+      surface: 'start',
+      sg_ft: serializeFirstTouch(prior),
+      client_reference_id: retainedId ?? '',
+    }))
+    await flushAfter()
+    expect(mocks.set).toHaveBeenCalledWith({ attribution: expect.objectContaining({
+      utm_source: 'google',
+      client_reference_id: id,
+    }) })
   })
 
   it('does not save a referral ID without tracking consent', async () => {

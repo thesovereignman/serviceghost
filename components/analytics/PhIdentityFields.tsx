@@ -5,7 +5,7 @@ import {
   captureFirstTouchInBrowser,
   readFirstTouchCookie,
   serializeFirstTouch,
-  parseClientReferenceId,
+  captureClientReferenceIdInBrowser,
 } from '@/lib/analytics/first-touch'
 import { getVisitorDistinctId, isPostHogReady, peekSessionId, readSessionAttribution } from '@/lib/analytics/posthog'
 import { useOptionalTrackingConsent } from '@/components/analytics/TrackingConsent'
@@ -33,9 +33,8 @@ export function PhIdentityFields() {
       if (urlRef.current) urlRef.current.value = `${window.location.origin}${window.location.pathname}`
       if (clientReferenceRef.current) {
         // Current referral wins over an older Service Ghost first-touch cookie.
-        clientReferenceRef.current.value = parseClientReferenceId(
-          new URLSearchParams(window.location.search).get('client_reference_id')
-        ) ?? ft?.client_reference_id ?? ''
+        clientReferenceRef.current.value = captureClientReferenceIdInBrowser()
+          ?? ft?.client_reference_id ?? ''
       }
       const distinctId = getVisitorDistinctId()
       const sessionId = peekSessionId()
