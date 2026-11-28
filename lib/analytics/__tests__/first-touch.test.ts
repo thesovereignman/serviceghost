@@ -3,6 +3,7 @@ import {
   FIRST_TOUCH_COOKIE,
   FIRST_TOUCH_MAX_AGE_DAYS,
   extractFirstTouchFromSearch,
+  firstTouchEventProps,
   keepFirstTouch,
   parseFirstTouch,
   serializeFirstTouch,
@@ -31,6 +32,29 @@ describe('first-touch cookie helpers', () => {
     })
     expect(keepFirstTouch(first, later)?.utm_source).toBe('ig')
     expect(keepFirstTouch(null, later)?.gclid).toBe('EAIaIQobChMI12345678901234567AB')
+  })
+
+  it('preserves numeric Meta tags through form serialization with explicit first-touch names', () => {
+    const ft = extractFirstTouchFromSearch(
+      '?utm_source=meta&utm_medium=paid_social&utm_campaign=120235678901234567&adset_id=120235678901234568&ad_id=120235678901234569',
+      { landing_path: '/assessment/start', referrer: 'https://m.facebook.com/path' },
+    )
+    expect(firstTouchEventProps(parseFirstTouch(serializeFirstTouch(ft!)))).toMatchObject({
+      first_touch_utm_source: 'meta',
+      first_touch_utm_medium: 'paid_social',
+      first_touch_utm_campaign: '120235678901234567',
+      first_touch_adset_id: '120235678901234568',
+      first_touch_ad_id: '120235678901234569',
+      first_touch_landing_path: '/assessment',
+      first_touch_referring_domain: 'm.facebook.com',
+    })
+  })
+
+  it('attributes an untagged search visit to the referrer domain without sharing the query', () => {
+    const props = firstTouchEventProps(extractFirstTouchFromSearch('', {
+      landing_path: '/resources', referrer: 'https://www.google.com/search?q=private',
+    }))
+    expect(props).toEqual({ first_touch_referring_domain: 'www.google.com', first_touch_landing_path: '/resources' })
   })
 
   it('uses a 90-day first-party cookie name', () => {

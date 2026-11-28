@@ -21,7 +21,7 @@ describe('withEmailTracking', () => {
     expect(parsed.searchParams.get('utm_source')).toBe('ig')
     expect(parsed.searchParams.get('utm_medium')).toBe('social')
     expect(parsed.searchParams.get('utm_campaign')).toBe('confirmation')
-    expect(parsed.searchParams.get('lid')).toBe('lead-1')
+    expect(parsed.searchParams.has('lid')).toBe(false)
   })
 
   it('maps confirmation and pathA campaign names', () => {
@@ -35,7 +35,7 @@ describe('withEmailTracking', () => {
 
   it('keeps relative /book links on-site so sg_ft can capture', () => {
     expect(withEmailTracking('/book', 'confirmation', 'lead-9')).toBe(
-      '/book?utm_source=serviceghost&utm_medium=email&utm_campaign=confirmation&lid=lead-9'
+      '/book?utm_source=serviceghost&utm_medium=email&utm_campaign=confirmation'
     )
   })
 })

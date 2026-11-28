@@ -24,14 +24,13 @@ function getClient(): PostHog | null {
   return client
 }
 
-async function hostIsInternal(): Promise<boolean> {
+async function requestHostname(): Promise<string | undefined> {
   try {
     const { headers } = await import('next/headers')
     const host = (await headers()).get('host')
-    if (!host) return false
-    return isInternalHost(host.split(',')[0]!.trim())
+    return host?.split(',')[0]?.trim().toLowerCase().split(':')[0]
   } catch {
-    return false
+    return undefined
   }
 }
 
@@ -43,11 +42,14 @@ export async function captureServerEvent(
   if (!distinctId) return
   const ph = getClient()
   if (!ph) return
-  if (await hostIsInternal()) return
+  const host = await requestHostname()
+  if (host && isInternalHost(host)) return
+  const productionSite = process.env.VERCEL_ENV === 'production'
+    && host && ['serviceghost.ai', 'www.serviceghost.ai', 'serviceghost.co', 'www.serviceghost.co'].includes(host)
   ph.capture({
     distinctId,
     event,
-    properties: { ...properties, source: 'server' },
+    properties: { ...properties, source: 'server', ...(productionSite ? { environment: 'production', $host: host } : {}) },
   })
   await ph.flush()
 }
@@ -80,7 +82,8 @@ export async function captureIdentifiedServerEvent({
 
     const ph = getClient()
     if (!ph) return
-    if (await hostIsInternal()) return
+    const host = await requestHostname()
+    if (host && isInternalHost(host)) return
 
     if (visitor && visitor !== leadIdentity) {
       ph.alias({

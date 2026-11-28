@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef } from 'react'
 import { submitContactLead, type ContactLeadState } from '@/app/(marketing)/contact/actions'
+import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { trackConfirmedMetaBrowserEvent } from '@/components/analytics/MetaPixel'
 
 const initial: ContactLeadState = null
@@ -35,6 +36,7 @@ export function ContactForm() {
 
   return (
     <form action={formAction} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <PhIdentityFields />
       <input
         type="text"
         name="company_website"

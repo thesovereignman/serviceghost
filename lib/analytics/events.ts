@@ -1,5 +1,6 @@
 import {
-  firstTouchUtmProps,
+  sessionAttributionProps,
+  firstTouchEventProps,
   type FirstTouchAttribution,
 } from '@/lib/analytics/first-touch'
 
@@ -69,15 +70,17 @@ export function buildAssessmentSubmittedProperties(input: {
   sessionId?: string | null
   currentUrl?: string | null
   firstTouch?: FirstTouchAttribution | null
+  sessionTouch?: FirstTouchAttribution | null
 }): AssessmentSubmittedProps {
   const props: AssessmentSubmittedProps = {
     surface: input.surface,
-    ...firstTouchUtmProps(input.firstTouch),
+    ...firstTouchEventProps(input.firstTouch),
   }
   if (input.leadId) props.lead_id = input.leadId
   if (typeof input.isRepeatEmail === 'boolean') props.is_repeat_email = input.isRepeatEmail
   if (input.sessionId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(input.sessionId)) {
     props.$session_id = input.sessionId
+    Object.assign(props, sessionAttributionProps(input.sessionTouch))
   }
   const currentUrl = assessmentPageUrl(input.currentUrl)
   if (currentUrl) props.$current_url = currentUrl
