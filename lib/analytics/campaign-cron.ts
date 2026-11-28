@@ -25,6 +25,7 @@ export async function campaignCron(
           'location',
           'calendars',
           'appointments',
+          'non_appointment_rows',
           'movements',
           'emitted',
           'skipped',

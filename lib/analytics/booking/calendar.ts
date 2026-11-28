@@ -1,5 +1,6 @@
 // The Service Ghost location under GrowthOS. The older Virtual AgentOS location
 // has a separate sales token used by unrelated workflows.
+export const GROWTHOS_COMPANY = 'mI1lME0ZasvvMFrB0S2H'
 export const GROWTHOS_LOCATION = 'DTafylVf1SnoEKcB82ZB'
 export const GROWTHOS_CALENDAR = 'aEIKtWO9w0fY8BzcAsZT'
 export const GROWTHOS_WIDGET_URL = 'https://api.leadconnectorhq.com/widget/booking/' + GROWTHOS_CALENDAR
