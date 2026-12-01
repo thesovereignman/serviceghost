@@ -2,9 +2,16 @@
 
 import { z } from 'zod'
 import { websiteFormWrite } from '@/lib/ghl/website-write'
+import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
+import {
+  evaluateEarlyGate,
+  evaluateEmailRateLimit,
+  isPreviewDeploy,
+  scoreLeadContent,
+} from '@/lib/leads/spam-gate'
 
 const leadSchema = z.object({
   name: z.string().min(2, 'Tell us your name').max(120).trim(),
@@ -29,10 +36,9 @@ export async function submitRedesignLead(
   _prev: RedesignLeadState,
   formData: FormData
 ): Promise<RedesignLeadState> {
-  // Honeypot: real visitors never see or fill this field.
-  if (formData.get('company_website')) {
-    return { status: 'success' }
-  }
+  const early = await evaluateEarlyGate(formData)
+  if (early.decision === 'drop') return { status: 'success' }
+  if (early.decision === 'retry') return { status: 'error', error: early.error }
 
   const parsed = leadSchema.safeParse({
     name: formData.get('name'),
@@ -58,20 +64,30 @@ export async function submitRedesignLead(
   const { name, websiteUrl, businessName, notes } = parsed.data
   const email = verified.email
 
-  try {
-    const [lead] = await websiteFormWrite(writer => writer
-      .insert(leads)
-      .values({
-        name,
-        email,
-        websiteUrl: normalizeUrl(websiteUrl),
-        businessName: businessName ?? null,
-        notes: notes ?? null,
-        source: 'redesign',
-      })
-      .returning())
+  const emailGate = await evaluateEmailRateLimit(email)
+  if (emailGate.decision === 'drop') return { status: 'success' }
 
-    if (lead) await notifyNewLead(lead)
+  const content = scoreLeadContent({ message: notes, name, company: businessName })
+  const status = content.status
+
+  if (isPreviewDeploy()) {
+    return { status: 'success' }
+  }
+
+  try {
+    const values = {
+      name,
+      email,
+      websiteUrl: normalizeUrl(websiteUrl),
+      businessName: businessName ?? null,
+      notes: notes ?? null,
+      source: 'redesign' as const,
+      status,
+    }
+    const insert = (writer: Pick<typeof db, 'insert' | 'update'>) => writer.insert(leads).values(values).returning()
+    const [lead] = status === 'spam' ? await insert(db) : await websiteFormWrite(insert)
+
+    if (lead && status !== 'spam') await notifyNewLead(lead)
   } catch (err) {
     console.error('[redesign-lead] insert failed', err)
     return {

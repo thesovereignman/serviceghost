@@ -39,7 +39,7 @@ export async function queueScorecardStage(
       tags=ARRAY(SELECT DISTINCT unnest(q.tags || event.tags)),
       stage_rank=greatest(q.stage_rank,event.rank),revision=q.revision+1,next_attempt_at=now(),attempts=0
     FROM event,leads l WHERE q.lead_id=${leadId} AND l.id=q.lead_id AND q.released
-      AND l.source IN ('assessment','scorecard') AND l.email_confirmed_at IS NOT NULL
+      AND l.source IN ('assessment','scorecard') AND l.email_confirmed_at IS NOT NULL AND l.status IS DISTINCT FROM 'spam'
       AND (q.fields IS DISTINCT FROM (CASE WHEN event.rank>=q.stage_rank THEN q.fields || event.fields ELSE event.fields || q.fields END)
         OR NOT(q.tags @> event.tags) OR event.rank>q.stage_rank)`)
 }
@@ -60,7 +60,7 @@ export async function drainWebsiteForms(leadId?: string) {
     const outcome = await db.transaction(async (tx) => {
       const [lead] =
         await tx.execute<Row>(sql`SELECT q.*,l.name,l.email,l.phone,l.website_url,l.business_name,l.business_type,l.source,
-         (l.source NOT IN ('assessment','scorecard') OR l.email_confirmed_at IS NOT NULL) AS eligible,
+         (l.status IS DISTINCT FROM 'spam' AND (l.source NOT IN ('assessment','scorecard') OR l.email_confirmed_at IS NOT NULL)) AS eligible,
          EXISTS(SELECT 1 FROM email_suppressions s WHERE lower(s.email)=lower(l.email)) AS suppressed
         FROM sg_growthos_form_outbox q JOIN leads l ON l.id=q.lead_id
         WHERE q.released AND q.delivered_revision<q.revision AND q.next_attempt_at<=now()

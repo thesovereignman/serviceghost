@@ -175,7 +175,7 @@ export const leads = pgTable('leads', {
   // 'assessment' | 'scorecard' | 'contact' | 'waitlist' | 'capacity-claim' | 'redesign' (parked)
   // | 'roof-estimate' | 'roof-estimate-contractor' (Ideabrowser lab)
   source: text('source').notNull().default('redesign'),
-  // new → contacted → won | lost
+  // new → contacted → won | lost, or spam (stored, never emailed or sent to GHL)
   status: text('status').notNull().default('new'),
   // First-touch UTMs / click ids. Staged migration 0004 — do not apply until Jason says yes.
   attribution: jsonb('attribution').$type<FirstTouchAttribution>(),
@@ -186,6 +186,14 @@ export const leads = pgTable('leads', {
   // "Scorecard is on the way" receipt, sent only after confirm if the teaser is not ready.
   emailReceiptSentAt: timestamp('email_receipt_sent_at', { withTimezone: true }),
 })
+
+// Per-IP and per-email caps for public lead forms. Migration form-rate-limits-and-spam-outbox.sql.
+export const formRateLimits = pgTable('sg_form_rate_limits', {
+  key: text('key').primaryKey(),
+  windowStart: timestamp('window_start', { withTimezone: true }).notNull(),
+  attempts: integer('attempts').notNull(),
+})
+
 
 // Addresses we must not email again: unsubscribes, hard bounces, SES suppression hits.
 export const emailSuppressions = pgTable('email_suppressions', {

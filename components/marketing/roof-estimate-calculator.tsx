@@ -18,6 +18,7 @@ import {
 } from '@/app/(marketing)/tools/roof-estimate/actions'
 import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { captureEvent } from '@/lib/analytics/posthog'
+import { SpamGateFields } from '@/components/marketing/spam-gate-fields'
 
 const STEPS = [
   'Address',
@@ -339,14 +340,7 @@ export function RoofEstimateCalculator({
               <input type="hidden" name="stories" value={stories} />
               <input type="hidden" name="knownSquares" value={knownSquares} />
               <input type="hidden" name="intent" value="homeowner" />
-              <input
-                type="text"
-                name="company_website"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden
-                style={{ position: 'absolute', left: -9999, height: 0, width: 0, opacity: 0 }}
-              />
+              <SpamGateFields />
 
               <Field label="Name" name="name" placeholder="Alex Rivera" autoComplete="name" />
               <Field
@@ -423,14 +417,7 @@ export function ContractorInterestForm() {
       <input type="hidden" name="material" value="architectural" />
       <input type="hidden" name="complexity" value="simple" />
       <input type="hidden" name="stories" value="1" />
-      <input
-        type="text"
-        name="company_website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden
-        style={{ position: 'absolute', left: -9999, height: 0, width: 0, opacity: 0 }}
-      />
+      <SpamGateFields />
 
       <Field label="Your name" name="name" placeholder="Jordan Lee" autoComplete="name" />
       <Field

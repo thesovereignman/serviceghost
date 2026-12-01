@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from 'react'
 import { submitContactLead, type ContactLeadState } from '@/app/(marketing)/contact/actions'
 import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { trackConfirmedMetaBrowserEvent } from '@/components/analytics/MetaPixel'
+import { SpamGateFields } from '@/components/marketing/spam-gate-fields'
 
 const initial: ContactLeadState = null
 
@@ -37,14 +38,7 @@ export function ContactForm() {
   return (
     <form action={formAction} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <PhIdentityFields />
-      <input
-        type="text"
-        name="company_website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden
-        style={{ display: 'none' }}
-      />
+      <SpamGateFields />
       <div className="eyebrow">Write to us</div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
         <Field label="First name" name="firstName" required error={fe?.firstName?.[0]} />

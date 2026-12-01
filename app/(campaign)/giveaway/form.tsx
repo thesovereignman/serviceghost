@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 import { enterGiveaway, type FormState } from './actions'
 import { EMAIL_CONSENT, SMS_CONSENT } from '@/lib/giveaway/model'
 import styles from './giveaway.module.css'
+import { SpamGateFields } from '@/components/marketing/spam-gate-fields'
 
 const initial: FormState = {}
 export function GiveawayForm({ rulesVersion, smsEnabled = false, attribution = {} }: { rulesVersion: string; smsEnabled?: boolean; attribution?: Record<string,string> }) {
@@ -20,6 +21,7 @@ export function GiveawayForm({ rulesVersion, smsEnabled = false, attribution = {
     <label>What does your business want more of?<select name="track" required defaultValue=""><option value="" disabled>Select one</option><option value="jobs">Qualified job inquiries</option><option value="appointments">Appointments</option><option value="consultations">Consultations</option></select></label>
     <label>How do customers usually reach you?<select name="inquiryMethod" required defaultValue=""><option value="" disabled>Select one</option><option value="phone">Phone calls</option><option value="website">Website forms</option><option value="booking">Online bookings</option><option value="mixed">A mix of these</option><option value="other">Other</option></select></label>
     <label>What is the biggest challenge you face turning inquiries into booked work?<textarea name="challenge" required minLength={10} maxLength={1200} rows={3}/></label>
+    <SpamGateFields />
     <input type="hidden" name="rulesVersion" value={rulesVersion}/>
     <input type="hidden" name="source" value="website"/>
     {Object.entries(attribution).map(([key,value])=><input key={key} type="hidden" name={key} value={value}/>)}

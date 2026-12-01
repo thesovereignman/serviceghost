@@ -33,6 +33,11 @@ import { enqueueScorecardAutoflow } from '@/lib/scorecard/autoflow/runner'
 import { sendScorecardFormAlert } from '@/lib/leads/scorecard-form-alert'
 import { requestHasOptionalTrackingConsent } from '@/lib/analytics/consent-server'
 import { readMetaRequestContext, sendConfirmedMetaEvent, type MetaRequestContext } from '@/lib/analytics/meta-server'
+import {
+  evaluateEarlyGate,
+  evaluateEmailRateLimit,
+  scoreLeadContent,
+} from '@/lib/leads/spam-gate'
 
 export type AssessmentState =
   | { status: 'success'; bookUrl: string; leadId?: string }
@@ -253,10 +258,10 @@ export async function submitAssessment(
 ): Promise<AssessmentState> {
   const surface = readSurface(formData, 'assessment')
   const epic = surface === 'epic'
-  if (formData.get('company_website')) {
-    if (epic) return { status: 'error', error: 'We could not submit this request. Please try again.' }
-    return { status: 'success', bookUrl: '/book' }
-  }
+  const dropUrl = epic ? EPIC_THANKS_PATH : '/book'
+  const early = await evaluateEarlyGate(formData)
+  if (early.decision === 'drop') return { status: 'success', bookUrl: dropUrl }
+  if (early.decision === 'retry') return { status: 'error', error: early.error }
 
   const parsed = parseAssessmentForm(formData, surface)
 
@@ -275,6 +280,14 @@ export async function submitAssessment(
 
   const { website, name, phone, businessName, businessType, smsConsent } = parsed.data
   const email = verified.email
+
+  const emailGate = await evaluateEmailRateLimit(email)
+  if (emailGate.decision === 'drop') {
+    return { status: 'success', bookUrl: epic ? EPIC_THANKS_PATH : '/book' }
+  }
+  const content = scoreLeadContent({ name, company: businessName })
+  const leadStatus = content.status
+
   const campaignAttribution = epic ? await readEpicAttribution(formData) : null
   const notes = [
     'Job Leak Assessment request',
@@ -314,19 +327,20 @@ export async function submitAssessment(
   let lead: Lead | undefined
 
   try {
-    const [inserted] = await websiteFormWrite(writer => writer
-      .insert(leads)
-      .values({
-        name,
-        email,
-        phone,
-        websiteUrl: `https://${website}`,
-        businessName,
-        businessType,
-        notes,
-        source: 'assessment',
-      })
-      .returning(LEAD_RETURNING))
+    const values = {
+      name,
+      email,
+      phone,
+      websiteUrl: `https://${website}`,
+      businessName,
+      businessType,
+      notes,
+      source: 'assessment' as const,
+      status: leadStatus,
+    }
+    const insert = (writer: Pick<typeof db, 'insert' | 'update'>) =>
+      writer.insert(leads).values(values).returning(LEAD_RETURNING)
+    const [inserted] = leadStatus === 'spam' ? await insert(db) : await websiteFormWrite(insert)
     lead = inserted as Lead
     if (epic && !lead) throw new Error('No persisted lead')
   } catch {
@@ -337,7 +351,7 @@ export async function submitAssessment(
     }
   }
 
-  if (lead) {
+  if (lead && leadStatus !== 'spam') {
     let metaContext: MetaRequestContext | null = null
     try {
       metaContext = await readMetaRequestContext()

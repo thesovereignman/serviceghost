@@ -11,6 +11,7 @@ import { assessmentSchema } from '@/lib/leads/assessment-schema'
 import { SCORECARD_DELIVERY_TIMING } from '@/lib/leads/scorecard-copy'
 import { ASSESSMENT_TRADE_OPTIONS } from '@/lib/leads/trades'
 import { trackConfirmedMetaBrowserEvent, waitForMetaBrowserDispatch } from '@/components/analytics/MetaPixel'
+import { SpamGateFields } from '@/components/marketing/spam-gate-fields'
 
 const initial: AssessmentState = null
 
@@ -123,14 +124,7 @@ export function AssessmentForm({
       <PhIdentityFields />
       <input type="hidden" name="surface" value={surface} />
       {quick ? <input type="hidden" name="businessType" value={values.businessType} /> : null}
-      <input
-        type="text"
-        name="company_website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden
-        style={{ display: 'none' }}
-      />
+      <SpamGateFields />
       <Field
         {...fieldProps('website')}
         label={epic ? 'Business website' : 'Website'}

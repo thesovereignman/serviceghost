@@ -3,12 +3,19 @@
 import { after } from 'next/server'
 import { z } from 'zod'
 import { websiteFormWrite } from '@/lib/ghl/website-write'
+import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
 import { syncMarketingLeadToGhl } from '@/lib/ghl'
 import { readMetaRequestContext, sendConfirmedMetaEvent } from '@/lib/analytics/meta-server'
 import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
+import {
+  evaluateEarlyGate,
+  evaluateEmailRateLimit,
+  isPreviewDeploy,
+  scoreLeadContent,
+} from '@/lib/leads/spam-gate'
 
 const contactSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(80).trim(),
@@ -29,10 +36,9 @@ export async function submitContactLead(
   _prev: ContactLeadState,
   formData: FormData
 ): Promise<ContactLeadState> {
-  // Honeypot: real visitors never see or fill this field.
-  if (formData.get('company_website')) {
-    return { status: 'success' }
-  }
+  const early = await evaluateEarlyGate(formData)
+  if (early.decision === 'drop') return { status: 'success' }
+  if (early.decision === 'retry') return { status: 'error', error: early.error }
 
   const parsed = contactSchema.safeParse({
     firstName: formData.get('firstName'),
@@ -60,22 +66,36 @@ export async function submitContactLead(
   const { firstName, lastName, company, phone, businessType, message } = parsed.data
   const email = verified.email
 
+  const emailGate = await evaluateEmailRateLimit(email)
+  if (emailGate.decision === 'drop') return { status: 'success' }
+
+  const content = scoreLeadContent({
+    message,
+    name: `${firstName} ${lastName}`,
+    company,
+  })
+  const status = content.status
+
+  if (isPreviewDeploy()) {
+    return { status: 'success' }
+  }
+
   let insertedLeadId: string | undefined
   try {
-    const [lead] = await websiteFormWrite(writer => writer
-      .insert(leads)
-      .values({
-        name: `${firstName} ${lastName}`,
-        email,
-        phone: phone ?? null,
-        businessName: company,
-        businessType: businessType ?? null,
-        notes: message ?? null,
-        source: 'contact',
-      })
-      .returning())
+    const values = {
+      name: `${firstName} ${lastName}`,
+      email,
+      phone: phone ?? null,
+      businessName: company,
+      businessType: businessType ?? null,
+      notes: message ?? null,
+      source: 'contact' as const,
+      status,
+    }
+    const insert = (writer: Pick<typeof db, 'insert' | 'update'>) => writer.insert(leads).values(values).returning()
+    const [lead] = status === 'spam' ? await insert(db) : await websiteFormWrite(insert)
 
-    if (lead) {
+    if (lead && status !== 'spam') {
       insertedLeadId = lead.id
       let metaContext = null
       try {
