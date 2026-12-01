@@ -489,7 +489,6 @@ html:has(.sg-daylight .nav.is-open) body {
 }
 
 /* Free scorecard: keep the request ahead of other actions on narrow screens. */
-body:has(.assessment-page) #widgo-root { display: none !important; }
 .sg-daylight .assessment-page .assessment-hero { padding-top: 40px; }
 .sg-daylight .assessment-page .assessment-hero-split {
   grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
