@@ -4,6 +4,7 @@ import { PhIdentityFields } from '@/components/analytics/PhIdentityFields'
 import { useActionState } from 'react'
 import Link from 'next/link'
 import { submitWaitlist, type WaitlistState } from '@/app/(marketing)/waitlist/actions'
+import { SpamGateFields } from '@/components/marketing/spam-gate-fields'
 
 const initial: WaitlistState = null
 
@@ -47,14 +48,7 @@ export function WaitlistForm({
   return (
     <form action={formAction} style={{ display: 'grid', gap: 14, maxWidth: 420 }}>
       <PhIdentityFields />
-      <input
-        type="text"
-        name="company_website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden
-        style={{ display: 'none' }}
-      />
+      <SpamGateFields />
       <input type="hidden" name="intent" value={isFull ? 'waitlist' : 'claim-seat'} />
       <label style={{ display: 'block' }}>
         <span className="sg-label" style={{ letterSpacing: '0.08em' }}>

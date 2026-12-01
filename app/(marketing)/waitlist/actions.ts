@@ -4,9 +4,16 @@ import { after } from 'next/server'
 import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
 import { z } from 'zod'
 import { websiteFormWrite } from '@/lib/ghl/website-write'
+import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
+import {
+  evaluateEarlyGate,
+  evaluateEmailRateLimit,
+  isPreviewDeploy,
+  scoreLeadContent,
+} from '@/lib/leads/spam-gate'
 
 const waitlistSchema = z.object({
   email: z.string().email("That email doesn't look complete.").max(200).trim(),
@@ -23,9 +30,9 @@ export async function submitWaitlist(
   _prev: WaitlistState,
   formData: FormData
 ): Promise<WaitlistState> {
-  if (formData.get('company_website')) {
-    return { status: 'success', intent: 'waitlist' }
-  }
+  const early = await evaluateEarlyGate(formData)
+  if (early.decision === 'drop') return { status: 'success', intent: 'waitlist' }
+  if (early.decision === 'retry') return { status: 'error', error: early.error }
 
   const intentRaw = formData.get('intent')
   const parsed = waitlistSchema.safeParse({
@@ -50,22 +57,32 @@ export async function submitWaitlist(
   const { company, intent } = parsed.data
   const email = verified.email
 
-  try {
-    const [lead] = await websiteFormWrite(writer => writer
-      .insert(leads)
-      .values({
-        name: company?.trim() || email.split('@')[0] || 'Waitlist',
-        email,
-        businessName: company?.trim() || null,
-        notes:
-          intent === 'claim-seat'
-            ? 'Capacity claim — seats remaining this week'
-            : 'Capacity waitlist — week full',
-        source: intent === 'claim-seat' ? 'capacity-claim' : 'waitlist',
-      })
-      .returning())
+  const emailGate = await evaluateEmailRateLimit(email)
+  if (emailGate.decision === 'drop') return { status: 'success', intent }
 
-    if (lead) {
+  const content = scoreLeadContent({ name: company, company, message: company })
+  const status = content.status
+
+  if (isPreviewDeploy()) {
+    return { status: 'success', intent }
+  }
+
+  try {
+    const values = {
+      name: company?.trim() || email.split('@')[0] || 'Waitlist',
+      email,
+      businessName: company?.trim() || null,
+      notes:
+        intent === 'claim-seat'
+          ? 'Capacity claim — seats remaining this week'
+          : 'Capacity waitlist — week full',
+      source: (intent === 'claim-seat' ? 'capacity-claim' : 'waitlist') as 'capacity-claim' | 'waitlist',
+      status,
+    }
+    const insert = (writer: Pick<typeof db, 'insert' | 'update'>) => writer.insert(leads).values(values).returning()
+    const [lead] = status === 'spam' ? await insert(db) : await websiteFormWrite(insert)
+
+    if (lead && status !== 'spam') {
       after(() => capturePersistedFormLead('waitlist_submitted', lead.id, formData, { intent }))
       try {
         await notifyNewLead(lead)

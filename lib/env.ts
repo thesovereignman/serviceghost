@@ -109,6 +109,14 @@ const Env = z.object({
   // or other prefix is added.
   SCORECARD_FORM_ALERT_SECRET: z.string().min(1).optional(),
 
+  // --- Form spam gate (optional) -----------------------------------------
+  // Cloudflare Turnstile. The widget and server check stay off unless BOTH
+  // keys are set. Create a Managed / Invisible widget in the Cloudflare
+  // dashboard, then add these to Vercel Production and Preview.
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
+  TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
+
+
   // --- Scorecard 3.0 autoflow (OFF by default) --------------------------
   // Master switch. Anything other than the string "true" leaves the live
   // assessment form unchanged (lead + emails + GHL + PostHog only).

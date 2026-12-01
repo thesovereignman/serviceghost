@@ -35,6 +35,7 @@ function contactForm() {
     ph_session_campaign: JSON.stringify({ utm_source: 'partner', utm_medium: 'referral' }),
     message: 'Private message body', ph_session_id: sessionId, ph_distinct_id: 'untrusted ID',
   })) form.set(key, value)
+  form.set('sg_form_started', String(Date.now() - 5_000))
   return form
 }
 

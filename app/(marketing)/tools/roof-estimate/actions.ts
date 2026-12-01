@@ -2,11 +2,18 @@
 
 import { z } from 'zod'
 import { websiteFormWrite } from '@/lib/ghl/website-write'
+import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { notifyNewLead } from '@/lib/leads/notify'
 import { verifiedLeadEmail } from '@/lib/email/guard'
 import { after } from 'next/server'
 import { capturePersistedFormLead } from '@/lib/analytics/form-lead'
+import {
+  evaluateEarlyGate,
+  evaluateEmailRateLimit,
+  isPreviewDeploy,
+  scoreLeadContent,
+} from '@/lib/leads/spam-gate'
 import {
   estimateRoofReplacement,
   type Complexity,
@@ -47,10 +54,11 @@ export async function submitRoofEstimateLead(
   _prev: RoofEstimateLeadState,
   formData: FormData
 ): Promise<RoofEstimateLeadState> {
-  // Honeypot
-  if (formData.get('company_website')) {
+  const early = await evaluateEarlyGate(formData)
+  if (early.decision === 'drop') {
     return { status: 'success', email: 'ok', low: 0, high: 0, intent: 'homeowner' }
   }
+  if (early.decision === 'retry') return { status: 'error', error: early.error }
 
   const rawSquares = formData.get('knownSquares')
   const parsed = leadSchema.safeParse({
@@ -100,26 +108,52 @@ export async function submitRoofEstimateLead(
     .filter(Boolean)
     .join('\n')
 
-  try {
-    const [lead] = await websiteFormWrite(writer => writer
-      .insert(leads)
-      .values({
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        websiteUrl: data.website
-          ? data.website.startsWith('http')
-            ? data.website
-            : `https://${data.website}`
-          : null,
-        businessName: data.intent === 'contractor' ? data.name : null,
-        businessType: 'roofing',
-        notes,
-        source: data.intent === 'contractor' ? 'roof-estimate-contractor' : 'roof-estimate',
-      })
-      .returning())
+  const emailGate = await evaluateEmailRateLimit(data.email)
+  if (emailGate.decision === 'drop') {
+    return {
+      status: 'success',
+      email: data.email,
+      low: estimate.low,
+      high: estimate.high,
+      intent: data.intent,
+    }
+  }
 
-    if (lead) {
+  const content = scoreLeadContent({ name: data.name, company: data.name, message: notes })
+  const status = content.status
+
+  if (isPreviewDeploy()) {
+    return {
+      status: 'success',
+      email: data.email,
+      low: estimate.low,
+      high: estimate.high,
+      intent: data.intent,
+    }
+  }
+
+  try {
+    const values = {
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      websiteUrl: data.website
+        ? data.website.startsWith('http')
+          ? data.website
+          : `https://${data.website}`
+        : null,
+      businessName: data.intent === 'contractor' ? data.name : null,
+      businessType: 'roofing',
+      notes,
+      source: (data.intent === 'contractor' ? 'roof-estimate-contractor' : 'roof-estimate') as
+        | 'roof-estimate-contractor'
+        | 'roof-estimate',
+      status,
+    }
+    const insert = (writer: Pick<typeof db, 'insert' | 'update'>) => writer.insert(leads).values(values).returning()
+    const [lead] = status === 'spam' ? await insert(db) : await websiteFormWrite(insert)
+
+    if (lead && status !== 'spam') {
       after(() => capturePersistedFormLead('roof_estimate_submitted', lead.id, formData, {
         intent: data.intent,
         sizeBand: data.sizeBand,

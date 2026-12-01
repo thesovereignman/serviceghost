@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import { submitRedesignLead, type RedesignLeadState } from '@/app/(marketing)/redesign/actions'
 import { captureEvent } from '@/lib/analytics/posthog'
+import { SpamGateFields } from '@/components/marketing/spam-gate-fields'
 
 const inputStyle: CSSProperties = {
   background: 'var(--sg-bg)',
@@ -91,15 +92,7 @@ export function RedesignLeadForm() {
         See your redesigned homepage — free
       </div>
 
-      {/* Honeypot — hidden from real visitors */}
-      <input
-        type="text"
-        name="company_website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }}
-      />
+      <SpamGateFields />
 
       <label style={{ display: 'grid', gap: 6 }}>
         <span style={labelTextStyle}>Your website</span>

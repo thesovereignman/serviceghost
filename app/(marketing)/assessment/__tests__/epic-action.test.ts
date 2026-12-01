@@ -46,7 +46,8 @@ function form(overrides: Record<string, string> = {}) {
   const data = new FormData()
   for (const [key, value] of Object.entries({
     surface: 'epic', website: 'example.com', name: fixture.name, email: fixture.email,
-    phone: '2025550123', businessName: fixture.businessName, businessType: 'Other', ...overrides,
+    phone: '2025550123', businessName: fixture.businessName, businessType: 'Other',
+    sg_form_started: String(Date.now() - 5_000), ...overrides,
   })) data.set(key, value)
   return data
 }
@@ -144,7 +145,10 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
   })
 
   it('keeps the honeypot from creating a lead or claiming a saved campaign request', async () => {
-    expect((await submitAssessment(null, form({ company_website: 'bot' })))?.status).toBe('error')
+    expect(await submitAssessment(null, form({ company_website: 'bot' }))).toEqual({
+      status: 'success',
+      bookUrl: '/epic/thanks',
+    })
     expect(mocks.values).not.toHaveBeenCalled()
     expect(mocks.after).not.toHaveBeenCalled()
   })
@@ -198,6 +202,7 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
     data.set('surface', 'page')
     data.set('website', 'https://example.com/contact')
     data.set('email', fixture.email)
+    data.set('sg_form_started', String(Date.now() - 5_000))
 
     expect(await submitAssessment(null, data)).toEqual({ status: 'success', bookUrl: '/book', leadId: fixture.id })
     expect(mocks.values).toHaveBeenCalledWith(expect.objectContaining({
@@ -220,5 +225,27 @@ describe('EPIC through the shared assessment pipeline (all integrations mocked)'
         assessment_variant: 'goodui_two_field_v1',
       }),
     }))
+  })
+
+  it('returns success without saving a too-fast fill', async () => {
+    expect(await submitAssessment(null, form({ sg_form_started: String(Date.now()) }))).toEqual({
+      status: 'success',
+      bookUrl: '/epic/thanks',
+    })
+    expect(mocks.values).not.toHaveBeenCalled()
+    expect(mocks.notify).not.toHaveBeenCalled()
+    expect(mocks.optIn).not.toHaveBeenCalled()
+    expect(mocks.enqueue).not.toHaveBeenCalled()
+  })
+
+  it('stores a bot-like name as spam and skips email, GHL, and autoflow', async () => {
+    const result = await submitAssessment(null, form({ name: 'uOkfYhwDbvtmzChoqY', businessName: 'Enlogxx LLC' }))
+    expect(result?.status).toBe('success')
+    expect(mocks.values).toHaveBeenCalledWith(expect.objectContaining({ status: 'spam', source: 'assessment' }))
+    expect(mocks.after).not.toHaveBeenCalled()
+    expect(mocks.notify).not.toHaveBeenCalled()
+    expect(mocks.optIn).not.toHaveBeenCalled()
+    expect(mocks.enqueue).not.toHaveBeenCalled()
+    expect(mocks.alert).not.toHaveBeenCalled()
   })
 })
