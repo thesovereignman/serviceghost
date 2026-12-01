@@ -4,7 +4,6 @@ import { DaylightNav } from '@/components/daylight/nav'
 import { DaylightFooter } from '@/components/daylight/footer'
 import { OptionalMarketingScripts } from '@/components/analytics/OptionalMarketingScripts'
 import { MetaPixel } from '@/components/analytics/MetaPixel'
-import { SafeWidgoWidget } from '@/components/analytics/SafeWidgoWidget'
 
 export const metadata: Metadata = {
   title: { template: '%s — Service Ghost', default: 'Service Ghost' },
@@ -21,7 +20,6 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <DaylightFooter />
       <OptionalMarketingScripts />
       <MetaPixel />
-      <SafeWidgoWidget />
     </div>
   )
 }
