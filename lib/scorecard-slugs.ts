@@ -231,6 +231,18 @@ export const SCORECARD_SLUGS: readonly ScorecardSlugEntry[] = [
     businessName: 'Mitra Art Cake',
     kind: 'full',
   },
+  {
+    slug: 'no-bullshit-marketing-score',
+    prospectId: '405d056e-eb55-415a-86e1-1617143336ce',
+    businessName: 'No Bullshit Marketing',
+    kind: 'teaser',
+  },
+  {
+    slug: 'no-bullshit-marketing-full-report',
+    prospectId: 'ba064331-e1e9-422d-9977-13ae03d6fa0f',
+    businessName: 'No Bullshit Marketing',
+    kind: 'full',
+  },
 ]
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*-(?:score|full-report)$/

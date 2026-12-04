@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
       './content/scorecard-v3/audet-and-partners-teaser.html',
       './content/scorecard-v3/audet-and-partners-full.html',
       './content/scorecard-v3/mitra-art-cake-full.html',
+      './content/scorecard-v3/no-bullshit-marketing-teaser.html',
+      './content/scorecard-v3/no-bullshit-marketing-full.html',
     ],
     // Keep in sync with SCORECARD_SLUGS in lib/scorecard-slugs.ts
     '/[slug]': scorecardSlugTracingIncludes(),
