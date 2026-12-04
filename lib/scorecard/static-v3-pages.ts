@@ -47,5 +47,7 @@ export const STATIC_V3_PAGES: Record<string, string> = {
   '6d50d388-daca-4728-9c19-a670a69e88c7': 'content/scorecard-v3/audet-and-partners-full.html',
   // Mitra Art Cake (Nov 25, 2026): open full report, no paywall.
   'afbb5d0d-1157-4384-aefa-f3c4d85cd571': 'content/scorecard-v3/mitra-art-cake-full.html',
+  // No Bullshit Marketing (Dec 4, 2026): teaser on its own id, paid full report on its own key.
+  '405d056e-eb55-415a-86e1-1617143336ce': 'content/scorecard-v3/no-bullshit-marketing-teaser.html',
+  'ba064331-e1e9-422d-9977-13ae03d6fa0f': 'content/scorecard-v3/no-bullshit-marketing-full.html',
 }
-
