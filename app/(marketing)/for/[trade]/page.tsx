@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
     title,
     description:
       description ||
-      `Stop missed after-hours calls for ${trade.headlineNoun}. Ghost System installs a website you own plus phone coverage — free Job Leak Scorecard to start.`,
+      `Stop missed after-hours calls for ${trade.headlineNoun}. Ghost System installs a website you own plus phone coverage. Free Job Leak Scorecard to start.`,
     path: `/for/${trade.slug}`,
     absolute: true,
   })

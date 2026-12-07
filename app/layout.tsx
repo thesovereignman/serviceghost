@@ -40,11 +40,11 @@ const metaDomainVerification = process.env.SG_META_DOMAIN_VERIFICATION
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: `%s — ${SITE_NAME}`,
-    default: `${SITE_NAME} — Ghost System for high-ticket trades`,
+    template: `%s | ${SITE_NAME}`,
+    default: `${SITE_NAME}: Ghost System for high-ticket trades`,
   },
   description:
-    "Missed and after-hours calls get answered and handed off to your lead manager. Live lead-capture site in 72 business hours for high-ticket trades — across the US.",
+    "Missed and after-hours calls get answered and handed off to your lead manager. Live lead-capture site in 72 business hours for high-ticket trades across the US.",
   // Brand ghost mark — SVG + generated app/icon.png (file convention). No blank default .ico.
   icons: {
     icon: [

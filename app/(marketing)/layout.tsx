@@ -6,7 +6,7 @@ import { OptionalMarketingScripts } from '@/components/analytics/OptionalMarketi
 import { MetaPixel } from '@/components/analytics/MetaPixel'
 
 export const metadata: Metadata = {
-  title: { template: '%s — Service Ghost', default: 'Service Ghost' },
+  title: { template: '%s | Service Ghost', default: 'Service Ghost' },
   description:
     'Ghost System for high-ticket trades: a website you own, a phone agent, and a Google profile that works. Live in 72 business hours. Across the US.',
 }

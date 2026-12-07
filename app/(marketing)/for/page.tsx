@@ -89,7 +89,7 @@ export default function ForTradesHubPage() {
           If you service homes or buildings, your calls leak the same way.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost builds the Ghost System for owner-ops where missed and after-hours calls leak revenue —{' '}
+          Service Ghost builds the Ghost System for owner-ops where missed and after-hours calls leak revenue:{' '}
           {TRADES.length} trade pages below. Same offer everywhere: a website you own plus phone coverage, starting
           with a free Job Leak Scorecard.
         </p>
@@ -102,7 +102,7 @@ export default function ForTradesHubPage() {
         <p style={{ fontSize: 16, color: 'var(--sg-muted)', margin: '8px 0 0' }}>
           Expanding into a growth metro?{' '}
           <Link href="/markets" className="tap-row" style={{ color: 'var(--sg-ink)' }}>
-            See markets →
+            See markets
           </Link>
         </p>
       </section>
