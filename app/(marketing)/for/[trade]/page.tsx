@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { TradeTemplateContent } from '@/components/daylight/trade-template'
+import { TradePageV2 } from '@/components/trade-v2/TradePageV2'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageMetadata } from '@/lib/seo/metadata'
 import {
@@ -10,6 +11,7 @@ import {
   serviceSchema,
 } from '@/lib/seo/jsonld'
 import { getTrade, TRADES } from '@/lib/seo/pseo/trades'
+import { getTradeV2 } from '@/lib/seo/pseo/trade-v2'
 
 export const dynamicParams = false
 
@@ -23,6 +25,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const { trade: slug } = await params
   const trade = getTrade(slug)
   if (!trade) return {}
+  const v2 = getTradeV2(slug)
+  if (v2) {
+    return pageMetadata({
+      title: v2.seoTitle,
+      description: v2.metaDescription,
+      path: `/for/${trade.slug}`,
+      absolute: true,
+    })
+  }
   const title = trade.seoTitle ?? `${trade.name} Answering Service + Website | Service Ghost`
   const description = (trade.metaDescription ?? '').replace(
     /book the job/gi,
@@ -44,6 +55,8 @@ export default async function TradePage({ params }: { params: Promise<Params> })
   if (!trade) notFound()
 
   const path = `/for/${trade.slug}`
+  const v2 = getTradeV2(slug)
+  const faqs = v2 ? v2.faqs : trade.faqs
   const jsonLd = graphSchema(
     breadcrumbSchema([
       { name: 'Home', path: '/' },
@@ -59,7 +72,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
       areaServed: ['United States'],
     }),
     faqPageSchema(
-      trade.faqs.map((faq) => ({
+      faqs.map((faq) => ({
         ...faq,
         answer: faq.answer.replace(/book the job/gi, 'write it up and send it to you'),
       }))
@@ -69,7 +82,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
   return (
     <>
       <JsonLd data={jsonLd} />
-      <TradeTemplateContent trade={trade} />
+      {v2 ? <TradePageV2 trade={v2} /> : <TradeTemplateContent trade={trade} />}
     </>
   )
 }
