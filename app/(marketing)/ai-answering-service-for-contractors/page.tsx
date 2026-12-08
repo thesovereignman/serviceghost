@@ -4,13 +4,22 @@ import { AI_ANSWERING_HREF, AI_ANSWERING_LABEL } from '@/lib/marketing/solutions
 import { pageMetadata } from '@/lib/seo/metadata'
 import { breadcrumbSchema, faqPageSchema, graphSchema } from '@/lib/seo/jsonld'
 
-export const metadata = pageMetadata({
-  title: 'AI Answering Service for Contractors | Service Ghost',
-  description:
-    'Missed-call text back vs an AI receptionist vs Ghost System. What each one does, what it costs, and which leaks it actually closes for contractors.',
+const title = 'AI Answering Service for Contractors: Prices Compared'
+const description =
+  'AI answering, live answering and Ghost System side by side, with prices. Ghost System is $4,997, then Ghost Care $497/mo, no contract. Free Job Leak Score.'
+
+const pageMeta = pageMetadata({
+  title,
+  description,
   path: '/ai-answering-service-for-contractors',
   absolute: true,
 })
+
+export const metadata = {
+  ...pageMeta,
+  openGraph: { ...pageMeta.openGraph, title, description },
+  twitter: { ...pageMeta.twitter, title, description },
+}
 
 const FAQS = [
   {
