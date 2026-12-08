@@ -688,6 +688,9 @@ export const TRADES: Trade[] = [
       'Mobile sites that can’t request a site survey',
     ],
     urgency: 'Outage spikes are pure after-hours demand.',
+    seoTitle: 'Generator Answering Service for Installers | Service Ghost',
+    metaDescription:
+      'Generator inquiries after outages get answered, written up, and sent to you, even after hours. Ghost System adds a website you own for $4,997. Free score.',
     primaryKeywords: [
       'missed calls generator company',
       'lead capture website generator install',
@@ -792,6 +795,9 @@ export const TRADES: Trade[] = [
       'Brochure sites with no mobile request path',
     ],
     urgency: 'Seasonal peaks and equipment failures don’t respect office hours.',
+    seoTitle: 'Pool and Hot Tub Answering Service | Service Ghost',
+    metaDescription:
+      'Pool and spa service and remodel calls you miss get answered, written up, and sent to you. Ghost System installs a website you own in 72 business hours.',
     primaryKeywords: [
       'missed calls pool service company',
       'lead capture website pool contractor',
@@ -1002,6 +1008,9 @@ export const TRADES: Trade[] = [
       'Catalog sites that don’t capture a request on a phone',
     ],
     urgency: 'Move-in and remodel timelines punish slow first response.',
+    seoTitle: 'Flooring Answering Service for Missed Calls | Service Ghost',
+    metaDescription:
+      'Missed and after-hours flooring calls get answered, written up, and sent to you. Ghost System installs a website you own in 72 business hours. Free score.',
     primaryKeywords: [
       'lead capture website flooring company',
       'missed calls flooring contractor',
@@ -1158,6 +1167,9 @@ export const TRADES: Trade[] = [
       'Thin sites with no request path',
     ],
     urgency: 'New-build metros create evening estimate demand.',
+    seoTitle: 'Fence Contractor Answering Service | Service Ghost',
+    metaDescription:
+      'Evening fence estimate and storm repair calls get answered, written up, and sent to you. Ghost System installs a website you own for $4,997. Free score.',
     primaryKeywords: [
       'lead capture website fence company',
       'missed calls fencing contractor',
@@ -1262,6 +1274,9 @@ export const TRADES: Trade[] = [
       'Missed calls while techs are on prior jobs',
     ],
     urgency: 'Broken appliances create evening call spikes.',
+    seoTitle: 'Appliance Repair Answering Service + Website | Service Ghost',
+    metaDescription:
+      'Appliance repair calls you miss or that come in after hours get answered, written up, and sent to you. Ghost System: $4,997, live in 72 business hours.',
     primaryKeywords: [
       'missed calls appliance repair',
       'lead capture website appliance repair',
