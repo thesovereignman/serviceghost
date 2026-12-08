@@ -33,7 +33,7 @@ export function AboutContent() {
             <div>
               <div className="ph r45">
                 <img
-                  src="/brand/jason-rashidnia.png"
+                  src="/brand/jason-rashidnia.webp"
                   alt="Jason Rashidnia, founder of Service Ghost"
                   style={{ objectPosition: 'center top' }}
                 />

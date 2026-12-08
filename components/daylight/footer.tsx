@@ -29,7 +29,7 @@ export function DaylightFooter() {
             </p>
           </div>
           <div>
-            <h4>Offer</h4>
+            <h3 className="foot-h">Offer</h3>
             <ul>
               <li>
                 <Link href="/ghost-system">Ghost System</Link>
@@ -49,7 +49,7 @@ export function DaylightFooter() {
             </ul>
           </div>
           <div>
-            <h4>Trades</h4>
+            <h3 className="foot-h">Trades</h3>
             <ul>
               <li>
                 <Link href="/for/plumbing">Plumbing</Link>
@@ -69,7 +69,7 @@ export function DaylightFooter() {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h3 className="foot-h">Company</h3>
             <ul>
               <li>
                 <Link href="/about">About</Link>
@@ -94,7 +94,7 @@ export function DaylightFooter() {
         </div>
         <div className="legal">
           <span className="cap">
-            © 2026 Service Ghost. Photos marked “Illustrative photo” are not clients.
+            © 2026 Service Ghost. Photos and sample write-ups on this site are illustrations, not client records.
           </span>
           <span className="cap">You own the site, the accounts, and the data.</span>
         </div>

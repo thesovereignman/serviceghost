@@ -57,7 +57,6 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
                   alt="Contractor walking a job site with a phone in hand"
                   style={{ objectPosition: '60% 50%' }}
                 />
-                <span className="tag">Illustrative photo</span>
               </div>
             </div>
           </div>
@@ -106,7 +105,6 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
             </ul>
             <div className="ph r43">
               <img src="/daylight/img/S2-T3.jpg" alt="Close-up of a contractor at work" />
-              <span className="tag">Illustrative photo</span>
             </div>
           </div>
         </div>

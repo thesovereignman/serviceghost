@@ -25,7 +25,7 @@ export default function GrowMoringaPage() {
 
       <section className="sg-pad" style={{ paddingTop: 68, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          Case study · one client, named
+          Case study · a business Jason co-founded
         </div>
         <h1
           style={{

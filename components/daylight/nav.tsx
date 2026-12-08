@@ -26,6 +26,8 @@ export function DaylightNav() {
   const careOn = isOn(pathname, '/ghost-care')
   const pricingOn = isOn(pathname, '/pricing')
   const scorecardOn = pathname === '/assessment'
+  // Trade pages (/for/<trade>) use the v2 template, which sits on Asphalt.
+  const ink = /^\/for\/[^/]+\/?$/.test(pathname)
 
   const closeMobile = useCallback(() => setMobileOpen(false), [])
 
@@ -74,7 +76,7 @@ export function DaylightNav() {
   }, [mobileOpen])
 
   return (
-    <header className={`nav${mobileOpen ? ' is-open' : ''}`}>
+    <header className={`nav${ink ? ' nav-ink' : ''}${mobileOpen ? ' is-open' : ''}`}>
       <div className="wrap">
         <Link href="/" className="lockup">
           <GhostMark size={24} />

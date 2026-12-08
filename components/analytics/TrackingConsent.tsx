@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import {
@@ -31,6 +31,42 @@ export function TrackingConsentBanner() {
   // Wait until the visitor scrolls past the first screen, so the banner never
   // sits on top of the hero CTA. Optional trackers stay off until consent either way.
   const [pastHero, setPastHero] = useState(false)
+  // Once the footer is on screen the banner drops into the page flow below it,
+  // so it never covers the footer. While it floats, its height is published as
+  // --sg-consent-h so phone sticky bars can sit above it instead of under it.
+  const [atFooter, setAtFooter] = useState(false)
+  const ref = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const check = () => {
+      const foot = document.querySelector('footer')
+      setAtFooter(!!foot && foot.getBoundingClientRect().top < window.innerHeight)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [])
+
+  useEffect(() => {
+    const root = document.documentElement
+    const el = ref.current
+    if (!el || atFooter) {
+      root.style.removeProperty('--sg-consent-h')
+      return
+    }
+    const publish = () => root.style.setProperty('--sg-consent-h', `${el.offsetHeight + 12}px`)
+    publish()
+    const ro = new ResizeObserver(publish)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--sg-consent-h')
+    }
+  })
 
   useEffect(() => {
     if (pastHero) return
@@ -62,10 +98,13 @@ export function TrackingConsentBanner() {
 
   const banner = (
     <aside
+      ref={ref}
       aria-label="Optional tracking preference"
       style={{
         ...(onAssessment
           ? { position: 'static' as const, width: '100%', margin: '16px 0 0' }
+          : atFooter
+          ? { position: 'static' as const, maxWidth: 760, margin: '12px auto' }
           : { position: 'fixed' as const, bottom: 12, left: 12, right: 12, zIndex: 1000, maxWidth: 760, margin: '0 auto' }),
         padding: '12px 14px', background: '#F5F0E3', fontFamily: 'var(--sg-font-sans)',
         color: '#1D211E', border: '1.5px solid #1D211E', boxShadow: '3px 3px 0 #1D211E',
@@ -91,7 +130,7 @@ export function TrackingConsentBanner() {
 
 const buttonStyle: React.CSSProperties = {
   border: '1.5px solid currentColor', background: 'transparent', color: 'inherit',
-  padding: '7px 12px', cursor: 'pointer', font: 'inherit', fontSize: 13,
+  padding: '7px 12px', cursor: 'pointer', font: 'inherit', fontSize: 13, minHeight: 44,
 }
 
 export function TrackingConsentSettings() {

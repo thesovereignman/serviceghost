@@ -1,3 +1,5 @@
+import { MORE_TRADES_V2 } from './trade-v2-more'
+
 /**
  * Trade page template v2: per-trade copy for the conversion layout in
  * components/trade-v2. Only trades listed here use v2; every other slug keeps
@@ -11,7 +13,7 @@
 export type TradeV2Mode = 'emergency' | 'estimate'
 
 export type TradeV2CallType = {
-  kind: 'Emergency' | 'Service' | 'Inspection' | 'Estimate'
+  kind: 'Emergency' | 'Urgent' | 'Service' | 'Inspection' | 'Estimate'
   examples: string
   ghost: string
 }
@@ -24,7 +26,10 @@ export type TradeV2 = {
   seoTitle: string
   metaDescription: string
   eyebrow: string
+  /** Category H1, 8 words or fewer, naming the trade. */
   h1: string
+  /** The trade-specific promise shown under the H1. */
+  hook: string
   lede: string
   hero: { src: string; alt: string; position?: string }
   scene: { src: string; alt: string; position?: string }
@@ -47,14 +52,14 @@ export type TradeV2 = {
 }
 
 const PRICE_FAQ = (trade: string) => ({
-  question: `What does it cost for a ${trade} company?`,
+  question: `How much does it cost for ${trade} companies?`,
   answer:
     'Ghost System is $4,997 one time, with month 1 of Ghost Care included, live in 72 business hours after intake and access. Then Ghost Care is $497/mo or $4,970/yr, no contract.',
 })
 
 const HANDOFF = 'by text, Slack, email or CRM alert'
 
-export const TRADES_V2: TradeV2[] = [
+const FIRST_FOUR: TradeV2[] = [
   {
     slug: 'roofing',
     name: 'Roofing',
@@ -63,7 +68,8 @@ export const TRADES_V2: TradeV2[] = [
     metaDescription:
       'Storm and leak calls answered while your crew is on a roof, written up and sent to you. Ghost System gives roofers a website they own and phone coverage. Free Job Leak Scorecard to start.',
     eyebrow: 'Roofing answering service + website',
-    h1: 'Roofers: stop losing storm calls to the next number.',
+    h1: 'Answering service for roofers',
+    hook: 'Roofers: stop losing storm calls to the next number.',
     lede: 'When a storm rolls through, the leak calls come while your crew is on a roof. The Ghost answers the ones you miss, gets the address and what is leaking, and sends it to you.',
     hero: {
       src: '/daylight/img/trades/roofing/roofing-hero.jpg',
@@ -87,7 +93,7 @@ export const TRADES_V2: TradeV2[] = [
     },
     answerQuestion: 'What does an answering service for roofing companies do?',
     answer: `An answering service for roofing companies picks up the calls you can't: the leak call during a tear-off, the hail inspection request at 8 PM, the replacement quote while you're on a ladder. It finds out what is leaking and where, and sends the details to your assigned lead manager ${HANDOFF}, instead of voicemail.`,
-    leaksHeading: 'The storm calls that go to the next roofer.',
+    leaksHeading: 'Where roofing calls leak',
     leaks: [
       'Leak calls that ring out while the crew is on a roof',
       'Inspection requests after hail that sit until Monday',
@@ -124,14 +130,14 @@ export const TRADES_V2: TradeV2[] = [
     ],
     season: {
       eyebrow: 'Storm season',
-      heading: 'The day after the storm is the expensive one.',
+      heading: 'Storm season for roofers',
       body: [
         'The day after hail or high wind brings more calls than one crew can take. Every one that rings out is a homeowner calling the next number on Google.',
         "The Ghost answers those calls the same way at 7 AM as at 7 PM. It gets the address and the damage, writes up what can wait, and sends what can't to your lead manager.",
       ],
     },
     estimate: {
-      heading: "Replacement quotes that don't go cold.",
+      heading: 'Replacement quote follow-up',
       body: [
         'A full replacement is real money, and the homeowner usually gets two or three bids. The roofer who responds first, and follows up, gets a fair shot at the job.',
         'Replacement and claim estimate requests get written up with the details the homeowner gave, and followed up, so they do not sit cold in a voicemail box.',
@@ -171,7 +177,8 @@ export const TRADES_V2: TradeV2[] = [
     metaDescription:
       'No-heat and no-AC calls answered while your techs are on a job, written up and sent to your on-call lead manager. Ghost System for HVAC: a website you own and phone coverage.',
     eyebrow: 'HVAC answering service + website',
-    h1: 'HVAC: no-heat and no-AC calls answered while your techs are on a job.',
+    h1: 'Answering service for HVAC companies',
+    hook: 'HVAC: no-heat and no-AC calls answered while your techs are on a job.',
     lede: 'The 9 PM no-heat call and the 4 PM no-AC call both ring while your techs are busy. The Ghost answers the ones you miss, asks what the system is doing, and sends it to your on-call lead manager.',
     hero: {
       src: '/daylight/img/trades/hvac/hvac-hero.jpg',
@@ -195,7 +202,7 @@ export const TRADES_V2: TradeV2[] = [
     },
     answerQuestion: 'What does an answering service for HVAC companies do?',
     answer: `An answering service for HVAC companies picks up the calls you can't: the no-heat call at 9 PM, the no-AC call during a compressor swap, the replacement quote at lunch. It asks what the system is doing and how bad it is inside, and sends the details to your assigned lead manager ${HANDOFF}, instead of voicemail.`,
-    leaksHeading: 'The comfort calls that go to the next shop.',
+    leaksHeading: 'Where HVAC calls leak',
     leaks: [
       'No-heat and no-AC calls after hours',
       'Calls that ring out while every tech is on a job',
@@ -232,14 +239,14 @@ export const TRADES_V2: TradeV2[] = [
     ],
     season: {
       eyebrow: 'Busy season',
-      heading: 'The first cold snap is the expensive week.',
+      heading: 'Cold snaps and heat waves',
       body: [
         'The first cold snap and the first heat wave land in the same weeks every year. That is when every tech is booked and the phone rings the most.',
         "The Ghost answers those calls the same way at 9 PM as at 9 AM. It gets what the system is doing, writes up what can wait, and sends what can't to your on-call lead manager.",
       ],
     },
     estimate: {
-      heading: "Replacement quotes that don't go cold.",
+      heading: 'Replacement quote follow-up',
       body: [
         'A system replacement is a big decision, and the homeowner usually gets more than one quote. The shop that responds first, and follows up, gets a fair shot.',
         'Replacement and heat pump requests get written up with system age and what the homeowner wants, and followed up, so they do not sit cold.',
@@ -279,10 +286,11 @@ export const TRADES_V2: TradeV2[] = [
     metaDescription:
       'Burst-pipe and after-hours calls answered, written up and sent to you. Ghost System for plumbers: a website you own, phone coverage and a Google profile that works. Free Job Leak Scorecard to start.',
     eyebrow: 'Plumbing answering service + website',
-    h1: 'Plumbers: burst-pipe calls answered, written up, and sent to you.',
+    h1: 'Answering service for plumbers',
+    hook: 'Plumbers: burst-pipe calls answered, written up, and sent to you.',
     lede: 'Emergency and after-hours calls answered, written up, and sent to you, a website you own, and a Google profile that sends the call to you. Live in 72 business hours after intake and access.',
     hero: {
-      src: '/daylight/img/S1-B.jpg',
+      src: '/daylight/img/trades/plumbing/plumbing-hero.jpg',
       alt: 'Contractor walking a job site with a phone in hand',
       position: '60% 50%',
     },
@@ -303,7 +311,7 @@ export const TRADES_V2: TradeV2[] = [
     },
     answerQuestion: 'What does an answering service for plumbing contractors do?',
     answer: `An answering service for plumbing contractors picks up the calls you can't: the burst pipe at 9 PM, the water heater quote at lunch, the drain call while you're under a sink. It finds out what's wrong and sends the details to your assigned lead manager ${HANDOFF}, instead of voicemail.`,
-    leaksHeading: 'The calls that go to the next name.',
+    leaksHeading: 'Where plumbing calls leak',
     leaks: [
       'Burst-pipe and drain emergencies after hours',
       'Water heater quote requests that sit cold',
@@ -340,14 +348,14 @@ export const TRADES_V2: TradeV2[] = [
     ],
     season: {
       eyebrow: 'After hours and seasons',
-      heading: 'The 9 PM call is the expensive one.',
+      heading: 'After-hours and seasonal plumbing calls',
       body: [
         "Emergencies don't keep business hours. A frozen-pipe week or a holiday weekend can bring more calls than you can take. Every one that rings out is a homeowner calling the next number on Google.",
         "The Ghost answers those calls the same way at 9 PM as at 9 AM. It gets the address and the problem, writes up what can wait, and sends what can't to your lead manager.",
       ],
     },
     estimate: {
-      heading: "Water heater quotes that don't go cold.",
+      heading: 'Water heater quote follow-up',
       body: [
         'A water heater replacement or a repipe is real money. The homeowner usually gets two or three quotes. The plumber who responds first, and follows up, gets a fair shot at the job.',
         'Quote requests get written up with what the homeowner needs and followed up, so your team can set the visit when the homeowner is ready.',
@@ -387,7 +395,8 @@ export const TRADES_V2: TradeV2[] = [
     metaDescription:
       'Outage and panel calls you miss get answered, written up and sent to you, with unsafe calls flagged for your on-call person. Ghost System for electricians: a website you own and phone coverage.',
     eyebrow: 'Electrician answering service + website',
-    h1: 'Electricians: the calls you miss in a panel get answered.',
+    h1: 'Answering service for electricians',
+    hook: 'Electricians: the calls you miss in a panel get answered.',
     lede: 'Outages, tripped breakers and EV charger quotes call while you are in an attic. The Ghost answers the ones you miss, flags anything that sounds unsafe for your on-call person, and writes up the rest.',
     hero: {
       src: '/daylight/img/trades/electrical/electrical-hero.jpg',
@@ -411,7 +420,7 @@ export const TRADES_V2: TradeV2[] = [
     },
     answerQuestion: 'What does an answering service for electricians do?',
     answer: `An answering service for electricians picks up the calls you can't: the outage call while you're in a panel, the EV charger quote at lunch, the burning smell at 8 PM. It asks what is happening and flags anything that sounds unsafe, then sends the details to your assigned lead manager ${HANDOFF}, instead of voicemail.`,
-    leaksHeading: 'The calls that ring out while your hands are in a panel.',
+    leaksHeading: 'Where electrical calls leak',
     leaks: [
       'Outage and breaker calls after hours',
       'Calls that ring out while you are in an attic or a panel',
@@ -448,14 +457,14 @@ export const TRADES_V2: TradeV2[] = [
     ],
     season: {
       eyebrow: 'Storms and quote season',
-      heading: 'Outage nights and quote season, at the same time.',
+      heading: 'Outage nights and quote season',
       body: [
         'Outage calls stack up after storms, and charger and panel quotes come in all year. Both ring while you are on a job.',
         "The Ghost answers those calls the same way at 8 PM as at 8 AM. It gets what is happening, writes up what can wait, and sends what can't to your on-call lead manager.",
       ],
     },
     estimate: {
-      heading: "Panel and charger quotes that don't go cold.",
+      heading: 'Panel and charger quote follow-up',
       body: [
         'A panel upgrade or EV charger install is real money, and the homeowner often gets a few bids. The electrician who responds first, and follows up, gets a fair shot.',
         'Quote requests get written up with the property and what the homeowner wants installed, and followed up, so they do not sit cold.',
@@ -489,24 +498,32 @@ export const TRADES_V2: TradeV2[] = [
   },
 ]
 
+/** All 23 trades. The four above were written by hand; the rest live in trade-v2-more.ts. */
+export const TRADES_V2: TradeV2[] = [
+  ...FIRST_FOUR,
+  ...MORE_TRADES_V2.map((t) => ({ ...t, faqs: [...t.faqs, PRICE_FAQ(t.name.toLowerCase().replace('&', 'and'))] })),
+]
+
 export function getTradeV2(slug: string): TradeV2 | undefined {
   return TRADES_V2.find((t) => t.slug === slug)
 }
 
-/** Section order. Estimate-led trades lead with first response and follow-up, not urgency. */
-export type TradeV2Section =
-  | 'answer'
-  | 'leaks'
-  | 'callTypes'
-  | 'asks'
-  | 'estimate'
-  | 'season'
-  | 'offer'
-  | 'examples'
-  | 'faq'
+/**
+ * Section order. Estimate-led trades lead with first response and follow-up, not urgency,
+ * and list the urgent call type last. The mid-page CTA band follows the third section.
+ */
+export type TradeV2Section = 'answer' | 'leaks' | 'calls' | 'followup' | 'offer' | 'faq'
 
 export function sectionOrder(mode: TradeV2Mode): TradeV2Section[] {
   return mode === 'estimate'
-    ? ['answer', 'estimate', 'leaks', 'asks', 'callTypes', 'offer', 'examples', 'season', 'faq']
-    : ['answer', 'leaks', 'callTypes', 'asks', 'estimate', 'season', 'offer', 'examples', 'faq']
+    ? ['followup', 'answer', 'calls', 'leaks', 'offer', 'faq']
+    : ['answer', 'leaks', 'calls', 'followup', 'offer', 'faq']
+}
+
+/** Call types in display order: urgent first for emergency trades, last for estimate trades. */
+export function orderedCallTypes(t: TradeV2): TradeV2CallType[] {
+  const urgent = (c: TradeV2CallType) => c.kind === 'Emergency' || c.kind === 'Urgent'
+  const rest = t.callTypes.filter((c) => !urgent(c))
+  const hot = t.callTypes.filter(urgent)
+  return t.mode === 'estimate' ? [...rest, ...hot] : [...hot, ...rest]
 }

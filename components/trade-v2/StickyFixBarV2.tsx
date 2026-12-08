@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import s from './trade-v2.module.css'
 
 /**
@@ -40,9 +41,9 @@ export function StickyFixBarV2() {
   return (
     <div className={`${s.stickyFix} ${show ? s.stickyOn : ''}`} aria-hidden={!show}>
       <span>15 minutes, no obligation</span>
-      <a className={s.btnPrimary} href="/book" tabIndex={show ? 0 : -1}>
+      <Link className={s.btnPrimary} href="/book" tabIndex={show ? 0 : -1}>
         Fix My Leaks
-      </a>
+      </Link>
     </div>
   )
 }
