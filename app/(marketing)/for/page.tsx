@@ -55,7 +55,7 @@ function TradeList({ tier }: { tier: 'core' | 'A' | 'B' }) {
                   </span>
                 ) : null}
                 <span className={h.name}>{t.name}</span>
-                <span className={h.kw}>{t.primaryKeywords[0]}</span>
+                {v2 ? <span className={h.kw}>{v2.callTypes[0].examples}</span> : null}
               </Link>
             </li>
           )
@@ -89,9 +89,9 @@ export default function ForTradesHubPage() {
           If you service homes or buildings, your calls leak the same way.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '54ch', margin: 0 }}>
-          Service Ghost builds the Ghost System for owner-ops where missed and after-hours calls leak revenue:{' '}
-          {TRADES.length} trade pages below. Same offer everywhere: a website you own plus phone coverage, starting
-          with a free Job Leak Scorecard.
+          Service Ghost builds the Ghost System for owner-operators whose missed and after-hours calls leak
+          jobs. Pick your trade below. Same offer for every trade: a website you own plus phone coverage, starting
+          with a free Job Leak Score.
         </p>
       </section>
 

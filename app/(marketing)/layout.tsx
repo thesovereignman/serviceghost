@@ -20,9 +20,8 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         Skip to content
       </a>
       <DaylightNav />
-      <div id="main-content" tabIndex={-1}>
-        {children}
-      </div>
+      <span id="main-content" tabIndex={-1} className="skip-target" />
+      {children}
       <DaylightFooter />
       <OptionalMarketingScripts />
       <MetaPixel />

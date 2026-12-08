@@ -67,7 +67,7 @@
 .root .heroPrice a { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; }
 .heroMedia { --hm: min(680px, calc(100svh - var(--nav-h) - 72px)); position: relative; height: var(--hm); width: min(calc(var(--hm) * 0.8), 40vw); }
 .photo.heroPhoto { position: absolute; inset: 0; }
-.heroCard { position: absolute; left: -40px; right: 24px; bottom: 24px; }
+.heroCard { position: absolute; left: 16px; right: 16px; bottom: 16px; }
 @keyframes tv2-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 .photo { position: relative; border-radius: 6px; overflow: hidden; background: var(--plate); }
@@ -165,7 +165,7 @@
   font-family: var(--sg-font-sans); font-weight: 600; font-size: 16px; text-decoration: none;
   transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
-.root .btnPrimary { background: var(--ticket); color: var(--bone); border: 1.5px solid var(--ticket); }
+.root .btnPrimary { background: var(--ticket); color: #fff; border: 1.5px solid var(--ticket); } /* white on Ticket: 5.3:1 */
 .root .btnPrimary:hover { background: #a93022; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(194, 58, 40, 0.3); }
 .root .btnSecondary { background: transparent; color: var(--bone); border: 1.5px solid rgba(237, 232, 216, 0.7); }
 .root .btnSecondary:hover { border-color: var(--bone); transform: translateY(-1px); }
@@ -179,8 +179,7 @@
 .midInner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .root .midLine { margin: 0; font-size: 20px; font-weight: 600; max-width: 40ch; }
 .midCta .ctaRow { margin-top: 0; }
-.root .midCta .btnPrimary { background: var(--asphalt); border-color: var(--asphalt); color: var(--bone); }
-.root .midCta .btnPrimary:hover { background: #262a22; box-shadow: none; }
+
 
 /* closer */
 .closer { padding: 88px 0 96px; text-align: left; }
@@ -199,7 +198,6 @@
 
 @media (max-width: 1024px) {
   .heroGrid { gap: 36px; }
-  .heroCard { left: -24px; }
   .split { gap: 40px; }
 }
 @media (max-width: 900px) {
@@ -282,7 +280,7 @@
   }
   .stickyOn { transform: none; opacity: 1; pointer-events: auto; }
   .stickyFix span { font-size: 15px; line-height: 20px; }
-  .root .stickyFix a, .stickyFix a { width: auto; min-height: 48px; padding: 0 20px; background: var(--ticket); color: var(--bone); }
+  .root .stickyFix a, .stickyFix a { width: auto; min-height: 48px; padding: 0 20px; background: var(--ticket); color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .heroCopy { animation: none; }

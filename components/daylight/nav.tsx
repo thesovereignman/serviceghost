@@ -78,7 +78,7 @@ export function DaylightNav() {
   return (
     <header className={`nav${ink ? ' nav-ink' : ''}${mobileOpen ? ' is-open' : ''}`}>
       <div className="wrap">
-        <Link href="/" className="lockup">
+        <Link href="/" className="lockup" prefetch={false}>
           <GhostMark size={24} />
           <span className="wordmark">Service Ghost</span>
         </Link>

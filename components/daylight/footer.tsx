@@ -9,7 +9,7 @@ export function DaylightFooter() {
       <div className="wrap">
         <div className="cols">
           <div>
-            <Link href="/" className="lockup">
+            <Link href="/" className="lockup" prefetch={false}>
               <GhostMark size={24} />
               <span className="wordmark">Service Ghost</span>
             </Link>

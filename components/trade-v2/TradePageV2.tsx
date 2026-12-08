@@ -78,7 +78,9 @@ function Hero({ trade }: { trade: TradeV2 }) {
       <div className={`${s.wrap} ${s.heroGrid}`}>
         <div className={s.heroCopy}>
           <nav className={s.crumbs} aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/" prefetch={false}>
+              Home
+            </Link>
             <span aria-hidden> / </span>
             <Link href="/for">Trades</Link>
             <span aria-hidden> / </span>
