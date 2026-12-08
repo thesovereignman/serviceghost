@@ -10,7 +10,7 @@ export const defaultOgImages = [
     url: absoluteUrl(OG_IMAGE_PATH),
     width: 1200,
     height: 630,
-    alt: 'Where are your jobs leaking? Free Job Leak Scorecard — serviceghost.ai',
+    alt: 'Where are your jobs leaking? Free Job Leak Scorecard, serviceghost.ai',
     type: 'image/png',
   },
 ] as const
@@ -44,7 +44,7 @@ export function pageMetadata({
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path)
   const fullTitle = title.includes(SITE_NAME) ? title : undefined
-  const resolvedTitle = fullTitle ?? `${title} — ${SITE_NAME}`
+  const resolvedTitle = fullTitle ?? `${title} | ${SITE_NAME}`
 
   return {
     title: absolute ? { absolute: title } : title,

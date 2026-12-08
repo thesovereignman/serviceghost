@@ -11,7 +11,7 @@ const LEAKS = [
 const PILLARS = [
   {
     title: 'Capture site',
-    body: 'SEO/AEO-optimized website you own. Live in 72 hours, built to convert — and to be cited.',
+    body: 'SEO/AEO-optimized website you own. Live in 72 hours, built to convert and to be cited.',
   },
   {
     title: 'Voice agent',
@@ -118,7 +118,7 @@ export function LeadLoop() {
         </div>
       </div>
       <div style={{ ...mono, marginTop: 14 }}>
-        One leak · one fix · one system — installed in 72 business hours, then managed monthly.
+        One leak · one fix · one system, installed in 72 business hours, then managed monthly.
       </div>
     </div>
   )

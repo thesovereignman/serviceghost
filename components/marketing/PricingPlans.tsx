@@ -176,7 +176,7 @@ export function PricingPlans() {
                       marginBottom: 24,
                     }}
                   >
-                    {tier.cta} →
+                    {tier.cta}
                   </Link>
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
                     {tier.features.map((feature) => (

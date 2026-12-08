@@ -198,7 +198,7 @@ export function personSchema() {
     jobTitle: 'Founder',
     worksFor: { '@id': ORG_ID },
     description:
-      'Founder of Service Ghost. Builds Ghost System installs for high-ticket trades and home services — across the US.',
+      'Founder of Service Ghost. Builds Ghost System installs for high-ticket trades and home services across the US.',
     sameAs: [...FOUNDER_SAME_AS],
   }
 }
