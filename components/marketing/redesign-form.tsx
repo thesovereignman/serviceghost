@@ -67,7 +67,7 @@ export function RedesignLeadForm() {
         </div>
         <p style={{ fontSize: 14, color: 'var(--sg-muted)', lineHeight: 1.6, margin: 0 }}>
           We&apos;ll email you a private link to your redesigned homepage. No payment, no call,
-          no obligation — just look at it. If you love it, it goes live within 24 hours of your
+          no obligation. Just look at it. If you love it, it goes live within 24 hours of your
           go-ahead.
         </p>
       </div>
@@ -89,7 +89,7 @@ export function RedesignLeadForm() {
       }}
     >
       <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--sg-ink)' }}>
-        See your redesigned homepage — free
+        See your redesigned homepage, free
       </div>
 
       <SpamGateFields />
@@ -149,7 +149,7 @@ export function RedesignLeadForm() {
           opacity: pending ? 0.6 : 1,
         }}
       >
-        {pending ? 'Sending…' : 'Show me my new website →'}
+        {pending ? 'Sending…' : 'Show me my new website'}
       </button>
 
       <div style={{ fontSize: 12, color: 'var(--sg-muted)', lineHeight: 1.5 }}>

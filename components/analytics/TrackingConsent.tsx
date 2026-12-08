@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import {
@@ -28,6 +28,60 @@ export function TrackingConsentBanner() {
   const pathname = usePathname()
   const consent = useOptionalTrackingConsent()
   const [assessmentSlot, setAssessmentSlot] = useState<HTMLElement | null>(null)
+  // Wait until the visitor scrolls past the first screen, so the banner never
+  // sits on top of the hero CTA. Optional trackers stay off until consent either way.
+  const [pastHero, setPastHero] = useState(false)
+  // Once the footer is on screen the banner drops into the page flow below it,
+  // so it never covers the footer. While it floats, its height is published as
+  // --sg-consent-h so phone sticky bars can sit above it instead of under it.
+  const [atFooter, setAtFooter] = useState(false)
+  const ref = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const check = () => {
+      const foot = document.querySelector('footer')
+      setAtFooter(!!foot && foot.getBoundingClientRect().top < window.innerHeight)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [])
+
+  useEffect(() => {
+    const root = document.documentElement
+    const el = ref.current
+    if (!el || atFooter) {
+      root.style.removeProperty('--sg-consent-h')
+      return
+    }
+    const publish = () => root.style.setProperty('--sg-consent-h', `${el.offsetHeight + 12}px`)
+    publish()
+    const ro = new ResizeObserver(publish)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--sg-consent-h')
+    }
+  })
+
+  useEffect(() => {
+    if (pastHero) return
+    const check = () => {
+      const tall = document.documentElement.scrollHeight > window.innerHeight * 1.4
+      if (!tall || window.scrollY > window.innerHeight * 0.6) setPastHero(true)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [pastHero])
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -40,23 +94,28 @@ export function TrackingConsentBanner() {
 
   const onAssessment = pathname === '/assessment'
   if (onAssessment && !assessmentSlot) return null
+  if (!onAssessment && !pastHero) return null
 
   const banner = (
     <aside
+      ref={ref}
       aria-label="Optional tracking preference"
       style={{
         ...(onAssessment
           ? { position: 'static' as const, width: '100%', margin: '16px 0 0' }
-          : { position: 'fixed' as const, bottom: 16, left: 16, right: 16, zIndex: 1000, maxWidth: 720, margin: '0 auto' }),
-        padding: 18, background: '#F5F0E3',
-        color: '#1D211E', border: '1.5px solid #1D211E', boxShadow: '4px 4px 0 #1D211E',
+          : atFooter
+          ? { position: 'static' as const, maxWidth: 760, margin: '12px auto' }
+          : { position: 'fixed' as const, bottom: 12, left: 12, right: 12, zIndex: 1000, maxWidth: 760, margin: '0 auto' }),
+        padding: '12px 14px', background: '#F5F0E3', fontFamily: 'var(--sg-font-sans)',
+        color: '#1D211E', border: '1.5px solid #1D211E', boxShadow: '3px 3px 0 #1D211E',
+        display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 16px',
       }}
     >
-      <p style={{ margin: '0 0 12px', fontSize: 14, lineHeight: 1.5 }}>
+      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.45, flex: '1 1 320px' }}>
         Optional analytics and advertising measurement help us understand visits and requests. We only load
         those trackers if you allow them. Read the <a href="/privacy" style={{ textDecoration: 'underline' }}>privacy notice</a>.
       </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         <button type="button" onClick={() => setOptionalTrackingConsent('granted')} style={buttonStyle}>
           Allow optional tracking
         </button>
@@ -71,7 +130,7 @@ export function TrackingConsentBanner() {
 
 const buttonStyle: React.CSSProperties = {
   border: '1.5px solid currentColor', background: 'transparent', color: 'inherit',
-  padding: '9px 14px', cursor: 'pointer', font: 'inherit', fontSize: 13,
+  padding: '7px 12px', cursor: 'pointer', font: 'inherit', fontSize: 13, minHeight: 44,
 }
 
 export function TrackingConsentSettings() {

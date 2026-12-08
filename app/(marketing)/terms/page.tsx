@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 export const metadata = pageMetadata({
   title: 'Terms',
   description:
-    'Service Ghost terms — scope, payment, cancellation, ownership, and what we do not promise.',
+    'Service Ghost terms: scope, payment, cancellation, ownership, and what we do not promise.',
   path: '/terms',
 })
 
@@ -43,7 +43,7 @@ export default function TermsPage() {
           [
             [
               '01 · What we agree to do',
-              'The scope named in your engagement — Ghost System or Ghost Care — as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
+              'The scope named in your engagement (Ghost System or Ghost Care) as described on the pricing page on the day you bought it. Scope changes get quoted before work starts, in writing.',
             ],
             [
               '02 · Payment',
@@ -93,7 +93,7 @@ export default function TermsPage() {
         ))}
 
         <p style={{ fontSize: 13, color: 'var(--sg-muted)', marginTop: 32 }}>
-          Not legal advice — have a U.S. lawyer review before treating this as final. Also see{' '}
+          Not legal advice. Have a U.S. lawyer review before treating this as final. Also see{' '}
           <Link href="/privacy" style={{ color: 'var(--sg-ink)' }}>
             Privacy
           </Link>

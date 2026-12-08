@@ -48,7 +48,7 @@ export function AssessmentForm({
       }
       return await submitAssessment(prev, data)
     } catch {
-      return { status: 'error', error: 'We could not connect. Your details are still here — please try again.' }
+      return { status: 'error', error: 'We could not connect. Your details are still here. Please try again.' }
     } finally {
       submitting.current = false
     }

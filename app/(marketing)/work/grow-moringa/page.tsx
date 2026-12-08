@@ -4,9 +4,9 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { breadcrumbSchema, graphSchema } from '@/lib/seo/jsonld'
 
 export const metadata = pageMetadata({
-  title: 'Grow Moringa — Kendrick Henry',
+  title: 'Grow Moringa: Kendrick Henry',
   description:
-    "Kendrick Henry tripled Grow Moringa's annual revenue with email, SMS, and better VSLs — no new hires.",
+    "Kendrick Henry tripled Grow Moringa's annual revenue with email, SMS, and better VSLs, with no new hires.",
   path: '/work/grow-moringa',
 })
 
@@ -25,7 +25,7 @@ export default function GrowMoringaPage() {
 
       <section className="sg-pad" style={{ paddingTop: 68, paddingBottom: 72, borderBottom: '1.5px solid var(--sg-ink)' }}>
         <div className="sg-eyebrow" style={{ color: 'var(--sg-madder)', marginBottom: 20 }}>
-          Case study · one client, named
+          Case study · a business Jason co-founded
         </div>
         <h1
           style={{
@@ -40,7 +40,7 @@ export default function GrowMoringaPage() {
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 28px' }}>
           Email and SMS automations, plus better video sales letters on social. No new hires, no ad budget
-          experiment — the existing audience, worked properly.
+          experiment: the existing audience, worked properly.
         </p>
         <div
           style={{
@@ -63,10 +63,6 @@ export default function GrowMoringaPage() {
       </section>
 
       <section className="sg-pad" style={{ paddingTop: 40, paddingBottom: 56, borderBottom: '1.5px solid var(--sg-ink)' }}>
-        <p style={{ fontSize: 15, color: 'var(--sg-muted)', maxWidth: '56ch', margin: '0 0 24px' }}>
-          This is the only case study that ships on the site. Naming Grow Moringa and Kendrick Henry publicly is
-          cleared. No invented logos, no “600+ SMBs.”
-        </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <Link href="/assessment" className="sg-btn sg-btn-primary" style={{ padding: '14px 22px' }}>
             Get Scorecard

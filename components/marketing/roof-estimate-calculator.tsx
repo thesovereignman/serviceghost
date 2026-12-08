@@ -98,7 +98,7 @@ export function RoofEstimateCalculator({
         <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--sg-muted)', margin: 0 }}>
           {leadState.intent === 'contractor'
             ? `We emailed ${leadState.email}. Expect a short note with the embed path and pricing.`
-            : `Ballpark ${formatUsd(leadState.low)}–${formatUsd(leadState.high)} saved. ${demoBrand} will confirm a window at ${leadState.email}.`}
+            : `Ballpark ${formatUsd(leadState.low)} to ${formatUsd(leadState.high)} saved. ${demoBrand} will confirm a window at ${leadState.email}.`}
         </p>
       </div>
     )
@@ -165,7 +165,7 @@ export function RoofEstimateCalculator({
         {step === 0 && (
           <StepShell
             title="Where’s the roof?"
-            body="Street address is enough for a ballpark. Satellite measuring comes later — this demo prices from your answers."
+            body="Street address is enough for a ballpark. Satellite measuring comes later. This demo prices from your answers."
           >
             <label className="sg-label" htmlFor="roof-address">
               Job site address
@@ -308,7 +308,7 @@ export function RoofEstimateCalculator({
                   letterSpacing: '-0.02em',
                 }}
               >
-                {formatUsd(estimate.low)}–{formatUsd(estimate.high)}
+                {formatUsd(estimate.low)} to {formatUsd(estimate.high)}
               </div>
               <div style={{ marginTop: 10, fontSize: 14, color: 'var(--sg-muted)' }}>
                 Midpoint ~{formatUsd(estimate.mid)} · ~{estimate.squares} squares · {conf.label}
@@ -393,7 +393,7 @@ export function ContractorInterestForm() {
           Demo notes are on the way.
         </h3>
         <p style={{ margin: 0, color: 'var(--sg-muted)', fontSize: 15, lineHeight: 1.55 }}>
-          Sent to {state.email}. We’ll show the embed on your site — no CRM swap required.
+          Sent to {state.email}. We’ll show the embed on your site. No CRM swap required.
         </p>
       </div>
     )

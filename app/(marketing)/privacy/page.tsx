@@ -5,7 +5,7 @@ import { TrackingConsentSettings } from '@/components/analytics/TrackingConsent'
 export const metadata = pageMetadata({
   title: 'Privacy',
   description:
-    'Service Ghost privacy policy — what we collect for scorecard requests and client work, why we hold it, and how to delete it.',
+    'Service Ghost privacy policy: what we collect for scorecard requests and client work, why we hold it, and how to delete it.',
   path: '/privacy',
 })
 

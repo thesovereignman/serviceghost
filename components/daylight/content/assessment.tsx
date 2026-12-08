@@ -71,13 +71,12 @@ export function AssessmentContent({
               <div className="ph r45">
                 <Image
                   src="/daylight/img/S6-A-scorecard.jpg"
-                  alt="Illustrative photo of a person holding a phone with a sample score"
+                  alt="Person holding a phone that shows a Job Leak Score"
                   width={1280}
                   height={1600}
                   sizes="(max-width: 680px) 100vw, (max-width: 1200px) 45vw, 480px"
                   style={{ objectPosition: '40% 50%' }}
                 />
-                <span className="tag">Illustrative image</span>
               </div>
               <p className="cap">Example display. Your findings are based on your business.</p>
             </div>

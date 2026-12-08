@@ -1,6 +1,34 @@
 import { DaylightCtas } from '@/components/daylight/ctas'
 import { GHOST_CARE_FAQS } from '@/lib/seo/faqs'
 
+const REPORT_ROWS: [string, string][] = [
+  ['Phone agent', 'Missed and after-hours calls answered, written up and sent'],
+  ['Write-ups', 'Each call listed with what the Ghost asked'],
+  ['Google profile', 'Checked, with any fixes listed'],
+  ['Next month', 'The leaks to close next, in plain words'],
+]
+
+/** What the monthly leak report covers. An illustration of the layout, not a client report. */
+function ReportCard() {
+  return (
+    <div className="card" style={{ maxWidth: 460, justifySelf: 'end', width: '100%' }}>
+      <h2 style={{ fontSize: 20, lineHeight: 1.3, margin: 0 }}>Monthly leak report</h2>
+      <p className="cap" style={{ marginTop: 6 }}>What the report covers each month</p>
+      <dl style={{ margin: '16px 0 0', display: 'grid', gap: 0 }}>
+        {REPORT_ROWS.map(([k, v]) => (
+          <div
+            key={k}
+            style={{ display: 'grid', gridTemplateColumns: '130px 1fr', gap: 12, padding: '12px 0', borderTop: 'var(--sg-border-hairline)' }}
+          >
+            <dt style={{ fontWeight: 600, color: 'var(--sg-ink)' }}>{k}</dt>
+            <dd style={{ margin: 0, color: 'var(--sg-ink-2)' }}>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 export function GhostCareContent() {
   return (
     <>
@@ -9,6 +37,8 @@ export function GhostCareContent() {
           <div className="crumbs">
             <a href="/">Home</a> / Ghost Care
           </div>
+          <div className="grid2" style={{ alignItems: 'center' }}>
+          <div>
           <div className="eyebrow" style={{ marginTop: 18 }}>
             Monthly · Ghost Care
           </div>
@@ -24,6 +54,9 @@ export function GhostCareContent() {
               Need the install first? <a href="/ghost-system">Ghost System is $4,997</a>, and month 1
               of Ghost Care is included.
             </div>
+          </div>
+          </div>
+          <ReportCard />
           </div>
         </div>
       </section>
