@@ -1,6 +1,8 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
 import { Barlow_Condensed } from 'next/font/google'
 import { sectionOrder, type TradeV2, type TradeV2Section } from '@/lib/seo/pseo/trade-v2'
+import { StickyFixBarV2 } from './StickyFixBarV2'
 import s from './trade-v2.module.css'
 
 /** Display face for the v2 trade template only. Body stays Geist, numbers IBM Plex Mono. */
@@ -14,9 +16,9 @@ const display = Barlow_Condensed({
 const PHONE_DISPLAY = '(774) 446-7821'
 const PHONE_TEL = '+17744467821'
 
-function Ctas({ light }: { light?: boolean }) {
+function Ctas({ light, where }: { light?: boolean; where: 'hero' | 'mid' | 'offer' | 'closer' }) {
   return (
-    <div className={`${s.ctaRow} ${light ? s.light : ''}`}>
+    <div className={`${s.ctaRow} ${light ? s.light : ''}`} data-tv2-cta={where}>
       <a className={s.btnPrimary} href="/book">
         Fix My Leaks
       </a>
@@ -40,7 +42,11 @@ function Hero({ trade }: { trade: TradeV2 }) {
             <div className={s.eyebrow}>{trade.eyebrow}</div>
             <h1 className={s.display}>{trade.h1}</h1>
             <p className={s.lede}>{trade.lede}</p>
-            <Ctas />
+            <Ctas where="hero" />
+            <p className={s.heroPrice}>
+              Ghost System $4,997 one time, with month 1 of Ghost Care included. Then Ghost Care is $497/mo, no
+              contract. <a href="/pricing">See pricing</a>
+            </p>
           </div>
           <div className={`${s.photo} ${s.r45}`}>
             <img
@@ -251,7 +257,7 @@ function Offer({ trade }: { trade: TradeV2 }) {
                 <div className={s.priceSub}>month 1 included, no contract</div>
               </div>
             </div>
-            <Ctas light />
+            <Ctas light where="offer" />
           </div>
         </div>
       </div>
@@ -336,13 +342,25 @@ function Closer({ trade }: { trade: TradeV2 }) {
           {trade.closer}
         </h2>
         <p>Fifteen minutes with Jason. You will know where the calls leak and what to fix first.</p>
-        <Ctas />
+        <Ctas where="closer" />
         <p>
           Prefer to talk? Call{' '}
           <a className={s.tel} href={`tel:${PHONE_TEL}`}>
             {PHONE_DISPLAY}
           </a>
         </p>
+      </div>
+    </section>
+  )
+}
+
+/** Repeats the one primary action partway down a long page. */
+function MidCta() {
+  return (
+    <section className={`${s.midCta} ${s.light}`} aria-label="Book the call">
+      <div className={s.wrap}>
+        <p className={s.midLine}>See where your calls leak. Fifteen minutes with Jason, no obligation.</p>
+        <Ctas light where="mid" />
       </div>
     </section>
   )
@@ -365,11 +383,17 @@ export function TradePageV2({ trade }: { trade: TradeV2 }) {
   return (
     <div className={`${s.root} ${display.variable}`} data-template="trade-v2" data-mode={trade.mode}>
       <Hero trade={trade} />
-      {sectionOrder(trade.mode).map((key) => {
+      {sectionOrder(trade.mode).map((key, i) => {
         const Section = SECTIONS[key]
-        return <Section key={key} trade={trade} />
+        return (
+          <Fragment key={key}>
+            <Section trade={trade} />
+            {i === 2 ? <MidCta /> : null}
+          </Fragment>
+        )
       })}
       <Closer trade={trade} />
+      <StickyFixBarV2 />
     </div>
   )
 }

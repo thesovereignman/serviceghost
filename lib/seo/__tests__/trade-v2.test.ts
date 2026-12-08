@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { getTradeV2, sectionOrder, TRADES_V2 } from '@/lib/seo/pseo/trade-v2'
@@ -48,5 +48,18 @@ describe('trade template v2 content', () => {
     const emg = sectionOrder('emergency')
     expect(emg.indexOf('callTypes')).toBeLessThan(emg.indexOf('estimate'))
     expect(getTradeV2('roofing')?.mode).toBe('emergency')
+  })
+
+  it('keeps the template components free of dashes, arrows and unpublished prices', () => {
+    for (const f of ['TradePageV2.tsx', 'StickyFixBarV2.tsx']) {
+      const src = readFileSync(join(process.cwd(), 'components/trade-v2', f), 'utf8')
+      expect(src, f).not.toMatch(/[\u2013\u2014\u2192\u2190\u2713\u2714\u2728]/)
+      for (const p of src.match(/\$[\d,]+/g) ?? []) expect(['$4,997', '$497', '$4,970']).toContain(p)
+    }
+  })
+
+  it('repeats the primary CTA in the hero, mid page, offer and closer', () => {
+    const src = readFileSync(join(process.cwd(), 'components/trade-v2/TradePageV2.tsx'), 'utf8')
+    for (const where of ['hero', 'mid', 'offer', 'closer']) expect(src).toContain(`where="${where}"`)
   })
 })
