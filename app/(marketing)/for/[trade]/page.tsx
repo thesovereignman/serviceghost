@@ -26,24 +26,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const trade = getTrade(slug)
   if (!trade) return {}
   const v2 = getTradeV2(slug)
-  if (v2) {
-    return pageMetadata({
-      title: v2.seoTitle,
-      description: v2.metaDescription,
-      path: `/for/${trade.slug}`,
-      absolute: true,
-    })
-  }
-  const title = trade.seoTitle ?? `${trade.name} Answering Service + Website | Service Ghost`
-  const description = (trade.metaDescription ?? '').replace(
-    /book the job/gi,
-    'write it up and send it to you'
-  )
+  const title =
+    trade.seoTitle ??
+    v2?.seoTitle ??
+    `${trade.name} Answering Service + Website | Service Ghost`
+  const description =
+    trade.metaDescription ??
+    v2?.metaDescription ??
+    `Stop missed after-hours calls for ${trade.headlineNoun}. Ghost System installs a website you own plus phone coverage. Free Job Leak Scorecard to start.`
   return pageMetadata({
     title,
-    description:
-      description ||
-      `Stop missed after-hours calls for ${trade.headlineNoun}. Ghost System installs a website you own plus phone coverage. Free Job Leak Scorecard to start.`,
+    description,
     path: `/for/${trade.slug}`,
     absolute: true,
   })
