@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo/metadata'
 export const metadata = pageMetadata({
   title: 'The Ledger',
   description:
-    'Cleared proof from Service Ghost installs — what changed, what didn’t, and what the numbers actually say.',
+    'Cleared proof from Service Ghost installs: what changed, what didn’t, and what the numbers actually say.',
   path: '/ledger',
 })
 
@@ -31,7 +31,7 @@ const ENTRIES: LedgerEntry[] = [
     trade: 'Agriculture / DTC',
     market: 'US',
     status: 'cleared',
-    headline: 'Grow Moringa — outbound that actually booked calls',
+    headline: 'Grow Moringa: outbound that actually booked calls',
     body: 'Full case study: list strategy, offer framing, and what held after the first wave. Cleared for public use.',
     metric: 'Cleared',
     metricLabel: 'Proof status',
@@ -43,8 +43,8 @@ const ENTRIES: LedgerEntry[] = [
     trade: 'Home services',
     market: 'Across the US',
     status: 'ours',
-    headline: 'Service Ghost — building in public on our own stack',
-    body: 'We run Ghost System on ourselves first. Scorecard → deposit → install capacity. This page will fill with client ledgers as installs clear for publication.',
+    headline: 'Service Ghost: building in public on our own stack',
+    body: 'We run Ghost System on ourselves first. Scorecard, then deposit, then install capacity. This page will fill with client ledgers as installs clear for publication.',
     metric: 'Live',
     metricLabel: 'Operator status',
     href: '/assessment',
@@ -98,7 +98,7 @@ export default function LedgerPage() {
           Cleared proof only.
         </h1>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--sg-muted)', maxWidth: '46ch', margin: 0 }}>
-          No invented trades. No borrowed logos. Entries appear here when the client clears them —
+          No invented trades. No borrowed logos. Entries appear here when the client clears them,
           or when we publish our own operator numbers.
         </p>
       </section>

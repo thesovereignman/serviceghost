@@ -5,7 +5,7 @@ import { LaunchCallBooked } from './launch-call-booked'
 
 export const metadata = noIndexMetadata(
   'You are booked',
-  'Thanks — your call with Jason is on the calendar.'
+  'Thanks. Your call with Jason is on the calendar.'
 )
 
 export default function BookConfirmedPage() {

@@ -30,7 +30,7 @@ export function HeroScanForm() {
       .replace(/\/.*$/, '')
     if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(raw) || raw.includes('..')) {
       setClientErr(
-        "That doesn't look like a full business address — include the domain, e.g. marinosplumbing.com"
+        "That doesn't look like a full business address. Include the domain, e.g. marinosplumbing.com"
       )
       return
     }
@@ -71,7 +71,7 @@ export function HeroScanForm() {
         </p>
       ) : (
         <p className="cap" style={{ marginTop: 14 }}>
-          Free Job Leak Scorecard. Send your website and get your Job Leak Score and top 3 leaks — in 24
+          Free Job Leak Scorecard. Send your website and get your Job Leak Score and top 3 leaks in 24
           to 48 hours. Then fix them with Jason in a free 15-minute call.
         </p>
       )}

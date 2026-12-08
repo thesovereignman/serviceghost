@@ -70,7 +70,7 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
             <h2>What does an answering service for {trade.headlineNoun} do?</h2>
           </div>
           <p className="answer">
-            It picks up the calls you can&apos;t — missed and after hours — finds out what the job is, writes it
+            It picks up the calls you can&apos;t (missed and after hours), finds out what the job is, writes it
             up, and sends the details to your assigned lead manager by text, Slack, email or CRM alert, instead
             of voicemail.
           </p>
@@ -115,7 +115,7 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
         <section className="sec band-sand tight">
           <div className="wrap">
             <div className="sec-head">
-              <div className="eyebrow">Real {trade.name.toLowerCase()} jobs</div>
+              <div className="eyebrow">Example jobs</div>
               <h2>The calls that get answered, written up, and sent to you.</h2>
             </div>
             <ul className="check">
@@ -152,7 +152,7 @@ export function TradeTemplateContent({ trade }: { trade: Trade }) {
             <div className="card">
               <h3>Phone agent on your lines</h3>
               <p style={{ marginTop: 8 }}>
-                Missed and after-hours calls get answered, written up, and sent to you — your lead manager gets
+                Missed and after-hours calls get answered, written up, and sent to you. Your lead manager gets
                 the details.
               </p>
             </div>
