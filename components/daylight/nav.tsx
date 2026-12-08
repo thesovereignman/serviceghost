@@ -85,10 +85,10 @@ export function DaylightNav() {
         <nav className="nav-links" aria-label="Primary">
           <WhoWeServeDesktop active={whoOn} />
           <ServicesDesktop active={servicesOn} />
-          <Link href="/ghost-care" className={careOn ? 'on' : undefined}>
+          <Link prefetch={false} href="/ghost-care" className={careOn ? 'on' : undefined}>
             Ghost Care
           </Link>
-          <Link href="/pricing" className={pricingOn ? 'on' : undefined}>
+          <Link prefetch={false} href="/pricing" className={pricingOn ? 'on' : undefined}>
             Pricing
           </Link>
         </nav>
@@ -118,14 +118,14 @@ export function DaylightNav() {
         <div className="wrap">
           <WhoWeServeAccordion active={whoOn} />
           <ServicesAccordion active={servicesOn} />
-          <Link
+          <Link prefetch={false}
             href="/ghost-care"
             className={careOn ? 'on' : undefined}
             onClick={closeMobile}
           >
             Ghost Care
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/pricing"
             className={pricingOn ? 'on' : undefined}
             onClick={closeMobile}

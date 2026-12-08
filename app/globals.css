@@ -658,3 +658,14 @@
   font-family: var(--sg-font-serif);
   font-weight: 400;
 }
+
+/* Keyboard focus and in-page anchors scroll clear of the floating tracking banner. */
+html {
+  scroll-padding-bottom: var(--sg-consent-h, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  aside[aria-label='Optional tracking preference'] {
+    transition: none !important;
+  }
+}

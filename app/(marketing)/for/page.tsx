@@ -42,15 +42,17 @@ function TradeList({ tier }: { tier: 'core' | 'A' | 'B' }) {
           const v2 = getTradeV2(t.slug)
           return (
             <li key={t.slug}>
-              <Link href={`/for/${t.slug}`} className={h.card}>
+              <Link prefetch={false} href={`/for/${t.slug}`} className={h.card}>
                 {v2 ? (
                   <span className={h.ph}>
                     <Image
-                      src={v2.hero.src}
+                      src={v2.hero.src.replace('-hero.jpg', '-thumb.jpg')}
                       alt=""
                       fill
+                      unoptimized
                       sizes="(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 280px"
                       loading="lazy"
+                      decoding="async"
                     />
                   </span>
                 ) : null}
@@ -101,7 +103,7 @@ export default function ForTradesHubPage() {
         <TradeList tier="B" />
         <p style={{ fontSize: 16, color: 'var(--sg-muted)', margin: '8px 0 0' }}>
           Expanding into a growth metro?{' '}
-          <Link href="/markets" className="tap-row" style={{ color: 'var(--sg-ink)' }}>
+          <Link prefetch={false} href="/markets" className="tap-row" style={{ color: 'var(--sg-ink)' }}>
             See markets
           </Link>
         </p>

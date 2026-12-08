@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
     // beforeFiles so these named URLs never hit /[slug], which only serves static v3 HTML.
     return { beforeFiles: scorecardSlugRewrites() }
   },
+  async redirects() {
+    // The trades hub lives at /for. /trades was linked from old breadcrumbs and 404ed.
+    return [{ source: '/trades', destination: '/for', statusCode: 301 }]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: safeReferrerHeaders },
