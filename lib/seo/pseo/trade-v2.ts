@@ -1,4 +1,5 @@
 import { MORE_TRADES_V2 } from './trade-v2-more'
+import { getTrade } from './trades'
 
 /**
  * Trade page template v2: per-trade copy for the conversion layout in
@@ -498,9 +499,43 @@ const FIRST_FOUR: TradeV2[] = [
   },
 ]
 
+/**
+ * The four hand-written pages carry four FAQs, and the FAQPage schema reads the same list the page
+ * shows. The older template had six. Two of its answers per trade come back here so the visible FAQ
+ * and the schema stay identical at six. Answers are taken verbatim from trades.ts. The older answers
+ * that promised a go-live deadline with free work are left out on purpose.
+ */
+const RESTORED_FAQ_QUESTIONS: Record<string, string[]> = {
+  roofing: [
+    'Can this handle insurance claim volume during storm season?',
+    'Does the Ghost answer every roofing call?',
+  ],
+  hvac: [
+    'Can the Ghost tell a homeowner when a tech will arrive?',
+    'What happens when a no-heat call comes in at midnight?',
+  ],
+  plumbing: [
+    'Does the Ghost handle drain cleaning and water heater calls the same way?',
+    'Does the Ghost answer every plumbing call?',
+  ],
+  electrical: [
+    'Can the Ghost handle panel and service upgrade calls?',
+    'Does the Ghost answer every electrical call?',
+  ],
+}
+
+function withRestoredFaqs(t: TradeV2): TradeV2 {
+  const wanted = RESTORED_FAQ_QUESTIONS[t.slug]
+  const older = getTrade(t.slug)?.faqs
+  if (!wanted || !older) return t
+  const restored = wanted.map((q) => older.find((f) => f.question === q)).filter((f): f is { question: string; answer: string } => !!f)
+  const price = t.faqs.slice(-1)
+  return { ...t, faqs: [...t.faqs.slice(0, -1), ...restored, ...price] }
+}
+
 /** All 23 trades. The four above were written by hand; the rest live in trade-v2-more.ts. */
 export const TRADES_V2: TradeV2[] = [
-  ...FIRST_FOUR,
+  ...FIRST_FOUR.map(withRestoredFaqs),
   ...MORE_TRADES_V2.map((t) => ({ ...t, faqs: [...t.faqs, PRICE_FAQ(t.name.toLowerCase().replace('&', 'and'))] })),
 ]
 

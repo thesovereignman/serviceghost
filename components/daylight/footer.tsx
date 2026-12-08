@@ -32,19 +32,19 @@ export function DaylightFooter() {
             <h3 className="foot-h">Offer</h3>
             <ul>
               <li>
-                <Link href="/ghost-system">Ghost System</Link>
+                <Link prefetch={false} href="/ghost-system">Ghost System</Link>
               </li>
               <li>
-                <Link href="/ghost-care">Ghost Care</Link>
+                <Link prefetch={false} href="/ghost-care">Ghost Care</Link>
               </li>
               <li>
-                <Link href="/pricing">Pricing</Link>
+                <Link prefetch={false} href="/pricing">Pricing</Link>
               </li>
               <li>
-                <Link href="/how-it-works">How it works</Link>
+                <Link prefetch={false} href="/how-it-works">How it works</Link>
               </li>
               <li>
-                <Link href="/assessment">Free scorecard</Link>
+                <Link prefetch={false} href="/assessment">Free scorecard</Link>
               </li>
             </ul>
           </div>
@@ -52,19 +52,19 @@ export function DaylightFooter() {
             <h3 className="foot-h">Trades</h3>
             <ul>
               <li>
-                <Link href="/for/plumbing">Plumbing</Link>
+                <Link prefetch={false} href="/for/plumbing">Plumbing</Link>
               </li>
               <li>
-                <Link href="/for/hvac">HVAC</Link>
+                <Link prefetch={false} href="/for/hvac">HVAC</Link>
               </li>
               <li>
-                <Link href="/for/roofing">Roofing</Link>
+                <Link prefetch={false} href="/for/roofing">Roofing</Link>
               </li>
               <li>
-                <Link href="/for/electrical">Electrical</Link>
+                <Link prefetch={false} href="/for/electrical">Electrical</Link>
               </li>
               <li>
-                <Link href="/for">All trades</Link>
+                <Link prefetch={false} href="/for">All trades</Link>
               </li>
             </ul>
           </div>
@@ -72,22 +72,22 @@ export function DaylightFooter() {
             <h3 className="foot-h">Company</h3>
             <ul>
               <li>
-                <Link href="/about">About</Link>
+                <Link prefetch={false} href="/about">About</Link>
               </li>
               <li>
-                <Link href="/contact">Contact</Link>
+                <Link prefetch={false} href="/contact">Contact</Link>
               </li>
               <li>
-                <Link href={AI_ANSWERING_HREF}>{AI_ANSWERING_LABEL}</Link>
+                <Link prefetch={false} href={AI_ANSWERING_HREF}>{AI_ANSWERING_LABEL}</Link>
               </li>
               <li>
-                <Link href="/how-it-works">Straight answers</Link>
+                <Link prefetch={false} href="/how-it-works">Straight answers</Link>
               </li>
               <li>
-                <Link href="/privacy">Privacy</Link>
+                <Link prefetch={false} href="/privacy">Privacy</Link>
               </li>
               <li>
-                <Link href="/terms">Terms</Link>
+                <Link prefetch={false} href="/terms">Terms</Link>
               </li>
             </ul>
           </div>

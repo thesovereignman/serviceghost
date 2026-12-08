@@ -35,6 +35,10 @@ export function TrackingConsentBanner() {
   // so it never covers the footer. While it floats, its height is published as
   // --sg-consent-h so phone sticky bars can sit above it instead of under it.
   const [atFooter, setAtFooter] = useState(false)
+  // While the floating banner would sit on top of an in-page button or link, it
+  // slides out of the way. It comes back as soon as the visitor scrolls on, so
+  // the choice is still offered but never covers a call to action.
+  const [covering, setCovering] = useState(false)
   const ref = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
@@ -52,9 +56,50 @@ export function TrackingConsentBanner() {
   }, [])
 
   useEffect(() => {
+    const el = ref.current
+    if (!el || atFooter || !pastHero) {
+      setCovering(false)
+      return
+    }
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const box = el.getBoundingClientRect()
+      const height = el.offsetHeight
+      const top = window.innerHeight - 12 - height
+      const left = box.left
+      const right = box.right
+      const controls = document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary')
+      let hit = false
+      for (const control of Array.from(controls)) {
+        if (el.contains(control) || control.closest('[class*="sticky"], [class*="Sticky"], [aria-hidden="true"]')) continue
+        const r = control.getBoundingClientRect()
+        if (r.width === 0 || r.height === 0) continue
+        if (typeof control.checkVisibility === 'function' && !control.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue
+        if (r.bottom > top - 8 && r.top < window.innerHeight && r.right > left && r.left < right) {
+          hit = true
+          break
+        }
+      }
+      setCovering(hit)
+    }
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure)
+    }
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [atFooter, pastHero, pathname, consent])
+
+  useEffect(() => {
     const root = document.documentElement
     const el = ref.current
-    if (!el || atFooter) {
+    if (!el || atFooter || covering) {
       root.style.removeProperty('--sg-consent-h')
       return
     }
@@ -66,7 +111,7 @@ export function TrackingConsentBanner() {
       ro.disconnect()
       root.style.removeProperty('--sg-consent-h')
     }
-  })
+  }, [atFooter, covering, pastHero, pathname, consent])
 
   useEffect(() => {
     if (pastHero) return
@@ -105,7 +150,13 @@ export function TrackingConsentBanner() {
           ? { position: 'static' as const, width: '100%', margin: '16px 0 0' }
           : atFooter
           ? { position: 'static' as const, maxWidth: 760, margin: '12px auto' }
-          : { position: 'fixed' as const, bottom: 12, left: 12, right: 12, zIndex: 1000, maxWidth: 760, margin: '0 auto' }),
+          : {
+              position: 'fixed' as const, bottom: 12, left: 12, right: 12, zIndex: 1000, maxWidth: 760, margin: '0 auto',
+              transition: 'transform 160ms ease, opacity 160ms ease, visibility 0s linear 160ms',
+              ...(covering
+                ? { transform: 'translateY(calc(100% + 24px))', opacity: 0, visibility: 'hidden' as const }
+                : { transform: 'none', opacity: 1, visibility: 'visible' as const, transitionDelay: '0s' }),
+            }),
         padding: '12px 14px', background: '#F5F0E3', fontFamily: 'var(--sg-font-sans)',
         color: '#1D211E', border: '1.5px solid #1D211E', boxShadow: '3px 3px 0 #1D211E',
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 16px',
