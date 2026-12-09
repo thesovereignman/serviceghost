@@ -1,0 +1,74 @@
+{
+  "businessHost": "advancedproptech.com",
+  "observedAt": "2026-10-08",
+  "kind": "maps",
+  "title": "Google Maps results for access control installation in Atlanta",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "lib/scorecard/fixtures/maps_live_advanced__access_control_installation_7d8d.json",
+      "sha256": "df42301ccec6c16b400f178360e91caf75e4062d29ab41910a4407aed453002e"
+    }
+  ],
+  "extract": {
+    "query": "access control installation",
+    "location": "Atlanta,Georgia,United States",
+    "capturedAtUtc": "2026-10-08 05:57:33 +00:00",
+    "rankedBusinessNames": [
+      "Security One Services",
+      "True Protection Home Security and Alarm Atlanta",
+      "Electrician Atlanta",
+      "Shade Tree AV",
+      "Southeastern Power Systems",
+      "RS Innovation Services | Security Cameras Installation | Security System Installation | Alpharetta GA",
+      "Pro Tech Multimedia Solutions LLC",
+      "Right Way Systems",
+      "Mounted-Up",
+      "The Camera Guys",
+      "LockDownProtection Inc.",
+      "Atlanta TV Install",
+      "INEX Systems and Designs, inc.",
+      "Atlanta Burglar Bars",
+      "AUTOMATE HOUSE - Security & Home Automation Atlanta",
+      "InstaPros TV Mounting",
+      "Atlanta Metro Electric",
+      "High Tech House Calls",
+      "210 Solutions",
+      "Koapaka Fire & Security"
+    ],
+    "rankedDomains": [
+      "www.sosyes.com",
+      "www.truehomeprotection.com",
+      "www.electrician-atlanta.net",
+      "www.shadetreeav.com",
+      "www.sepower.net",
+      "www.rsinnovationservices.net",
+      "www.protechmultimedia.com",
+      "www.rightwaysystems.com",
+      "www.mountedup.com",
+      "thecameraguysatl.com",
+      "www.lockdownprotection.com",
+      "www.atlantatvinstall.com",
+      "inexsystemsdesigns.com",
+      "www.atlantaburglarbars.org",
+      null,
+      "instaprostvs.com",
+      "www.atlanta-electrician.com",
+      "www.hthcatlanta.com",
+      "www.210solutions.com",
+      "www.koapakafiresecurity.com"
+    ],
+    "targetPlaceId": "ChIJAQBQ-IEL9YgRzq_3OoJuVQc",
+    "matchingTargetPlaceIds": 0,
+    "scope": "One desktop search from Atlanta. This is not a citywide grid."
+  },
+  "observations": {
+    "mapRank": {
+      "query": "access control installation",
+      "market": "Atlanta, Georgia",
+      "positions": [
+        "outside_top_20"
+      ]
+    }
+  }
+}

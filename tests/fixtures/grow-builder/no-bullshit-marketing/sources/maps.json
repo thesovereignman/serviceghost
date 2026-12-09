@@ -1,0 +1,31 @@
+{
+  "businessHost": "nobullshitmarketing.com",
+  "observedAt": "2026-12-04",
+  "kind": "maps",
+  "title": "Signed-out Google Maps search for a marketing agency near Millersville",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/maps_dom2.json",
+      "sha256": "793dc1b07256033131fdee8beaae7df3f9abb1235ed5ce6d7b3007d6e91be292"
+    }
+  ],
+  "extract": {
+    "query": "marketing agency near Millersville, MD",
+    "origin": "Map viewport anchored near Millersville, Maryland",
+    "recordedAt": "Dec 4 2026 2:27 AM PT",
+    "totalResultsCaptured": 62,
+    "matchedListingName": "No Bullsh!t Marketing",
+    "matchingPosition": 21,
+    "scope": "One observed search location. Rank 21 is outside this rubric’s first 20 results."
+  },
+  "observations": {
+    "mapRank": {
+      "query": "marketing agency near Millersville, MD",
+      "market": "Millersville, Maryland",
+      "positions": [
+        "outside_top_20"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "businessHost": "advancedproptech.com",
+  "observedAt": "2026-10-07",
+  "kind": "site",
+  "title": "Six-page website crawl and rendered contact page",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "lib/scorecard/fixtures/crawl-advanced-prop-tech_dd8c.json",
+      "sha256": "7e49eda114b4cb9416dfdd0ff532904f9ff2ad21851bcaa12be3d0c1cadec2b8"
+    }
+  ],
+  "extract": {
+    "captureTime": "2026-10-07T23:31:37-07:00",
+    "requestedWebsite": "https://advancedproptech.com/",
+    "pagesChecked": [
+      "https://www.advancedproptech.com/",
+      "https://www.advancedproptech.com/about/",
+      "https://www.advancedproptech.com/contact/",
+      "https://www.advancedproptech.com/careers/",
+      "https://www.advancedproptech.com/blog/",
+      "https://www.advancedproptech.com/privacy-policy/"
+    ],
+    "method": "Read-only public crawl and rendered homepage/contact inspection. The crawler bypassed a certificate warning to inspect the page. No inquiry or call was placed.",
+    "certificateValid": false,
+    "certificateExpiredAt": "2026-08-31T16:12:49Z",
+    "telephoneLinks": 0,
+    "contactFormPresent": true,
+    "bookingWidgetDetected": false,
+    "chatWidgetRendered": true,
+    "dedicatedServicePagesInSixPageSitemap": 0,
+    "structuredDataTypes": [
+      "WebPage",
+      "ImageObject",
+      "BreadcrumbList",
+      "WebSite",
+      "Organization"
+    ],
+    "trackingTagsObserved": {
+      "ga4": true,
+      "gtm": false,
+      "pixel": false
+    }
+  },
+  "observations": {
+    "tapToCall": false,
+    "bookingForm": "form_only",
+    "chat": true,
+    "https": false,
+    "servicePages": 0,
+    "schema": {
+      "unavailable": "The crawl identified Organization markup without local address details. A validation result for the business markup was not captured."
+    },
+    "tracking": {
+      "ga4": true,
+      "gtm": false,
+      "pixel": false
+    }
+  }
+}

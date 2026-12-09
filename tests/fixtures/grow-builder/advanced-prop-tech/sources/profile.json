@@ -1,0 +1,29 @@
+{
+  "businessHost": "advancedproptech.com",
+  "observedAt": "2026-10-08",
+  "kind": "profile",
+  "title": "Google listing matched by business name, website and Atlanta address",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "lib/scorecard/fixtures/gbp-advanced-prop-tech.json",
+      "sha256": "4d387f6d3b24a3bd3d14f21826f2425e2c29ab6d475344af689948e16eaa72c1"
+    }
+  ],
+  "extract": {
+    "businessName": "Advanced Prop Tech",
+    "websiteOnListing": "https://www.advancedproptech.com/contact/",
+    "city": "Atlanta",
+    "googlePlaceId": "ChIJAQBQ-IEL9YgRzq_3OoJuVQc",
+    "captureTimeUtc": "2026-10-08 06:06:25 +00:00",
+    "claimed": false,
+    "photoCount": 1,
+    "ratingField": null,
+    "hoursFieldPresent": false,
+    "scope": "The provider returned no star rating and omitted the hours field. Neither field was scored."
+  },
+  "observations": {
+    "gbpClaim": "unclaimed",
+    "gbpPhotos": 1
+  }
+}

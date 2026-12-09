@@ -24,6 +24,8 @@ vi.mock('@/lib/scorecard-slugs', async original => {
 })
 import { verifiedGrowPreview } from './grow-preview-proof'
 import { renderStaticScorecardSlug } from './static-v3-html'
+import { evaluateGrow } from './grow-builder/evaluate.mjs'
+import { renderReport, teaserTitle } from './grow-builder/render.mjs'
 
 const live = vi.fn<typeof fetch>()
 const official = 'https://serviceghost.ai/fixture-score'
@@ -46,6 +48,27 @@ describe('reviewed Grow publications', () => {
   it('verifies a reviewed local teaser against the exact live HTTPS page, without following redirects', async () => {
     expect(await verifiedGrowPreview(site, proof())).toBe(official)
     expect(live).toHaveBeenCalledWith(official, expect.objectContaining({ redirect: 'error', credentials: 'omit' }))
+  })
+  it('verifies a rendered measured-zero teaser and holds a rendered teaser with no measured checks', async () => {
+    const business = { host: new URL(site).hostname, name: 'Fixture', market: 'Fresno', trade: 'Bookshop' }
+    const asOf = '2025-08-02'
+    const packet = { business, asOf, mode: 'fixture', sources: [{
+      host: business.host, id: 'mobile', kind: 'site', title: 'Archived mobile inspection',
+      observedAt: asOf, reference: 'sources/mobile.json', observations: { tapToCall: false },
+    }] }
+    const options = { teaser: true, teaserId: fixture.teaser, approvedForPreview: new Set(['mobile']) }
+    const zero = evaluateGrow(packet, business.host)
+    expect([zero.score, zero.measuredCount, zero.possible]).toEqual([0, 1, 4])
+    fixture.body = renderReport(zero, options)
+    expect(await verifiedGrowPreview(site, proof({ score: 0, title: teaserTitle(zero) }))).toBe(official)
+
+    live.mockClear()
+    const empty = evaluateGrow({ ...packet, sources: [] }, business.host)
+    expect(empty.score).toBeNull()
+    fixture.body = renderReport(empty, options)
+    // Even a reviewed manifest that incorrectly labels this as zero cannot release it.
+    expect(await verifiedGrowPreview(site, proof({ score: 0, title: teaserTitle(empty) }))).toBeNull()
+    expect(live).not.toHaveBeenCalled()
   })
   it('rejects the wrong business, full ID, different hash, missing score, title, marker and paid-report references', async () => {
     for (const change of [{ businessHost: 'wrong.example.com' }, { teaserId: fixture.full },
