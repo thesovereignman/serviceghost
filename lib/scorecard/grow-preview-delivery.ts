@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { sendGrowTransactionalEmail } from '@/lib/email/grow-transactional'
+import { growPreviewReadyEmail } from '@/lib/email/grow-emails'
 import { isEmailSuppressed } from '@/lib/email/suppression'
 import { confirmedGrowRecipientDigest } from './confirmed-grow-config'
 import { GROW_PREVIEW_PUBLICATIONS } from './grow-preview-publications'
@@ -33,11 +34,11 @@ export async function deliverPublishedGrowPreviews() {
   const previewUrl = await verifiedGrowPreview(job.website_url, proof)
   if (!previewUrl) return 'unpublished'
   // Resolve the current owner only after the live artifact is verified.
-  const [eligible] = await db.execute<{email: string; recipient_digest: string}>(sql`
-    SELECT l.email, j.recipient_digest FROM leads l JOIN sg_grow_scorecard_jobs j ON j.lead_id=l.id
+  const [eligible] = await db.execute<{email: string; recipient_digest: string; source: string}>(sql`
+    SELECT l.email, j.recipient_digest, j.source FROM leads l JOIN sg_grow_scorecard_jobs j ON j.lead_id=l.id
       WHERE j.lead_id=${job.lead_id}::uuid AND j.state='accepted' AND j.delivery_id IS NULL
-        AND l.source='jason-report-grow' AND l.status <> 'spam'
-        AND l.email_confirmed_at IS NOT NULL AND l.website_url=${job.website_url}
+        AND l.source=j.source AND l.status <> 'spam'
+        AND l.email_confirmed_at IS NOT NULL AND lower(l.website_url)=${job.website_url}
   `)
   if (!eligible) return 'ineligible'
   if (eligible.recipient_digest !== confirmedGrowRecipientDigest(eligible.email) || await isEmailSuppressed(eligible.email, true)) {
@@ -50,17 +51,17 @@ export async function deliverPublishedGrowPreviews() {
   const sending = await db.execute(sql`
     UPDATE sg_grow_scorecard_jobs j SET delivery_started_at=COALESCE(j.delivery_started_at, now())
       FROM leads l WHERE j.lead_id=${job.lead_id}::uuid AND l.id=j.lead_id AND j.state='accepted'
-        AND j.delivery_id IS NULL AND l.email=${eligible.email} AND l.website_url=${job.website_url}
-        AND l.source='jason-report-grow' AND l.status <> 'spam' AND l.email_confirmed_at IS NOT NULL
+        AND j.delivery_id IS NULL AND l.email=${eligible.email} AND lower(l.website_url)=${job.website_url}
+        AND l.source=j.source AND l.status <> 'spam' AND l.email_confirmed_at IS NOT NULL
         AND (j.delivery_started_at IS NULL OR j.delivery_started_at > now()-interval '23 hours')
         AND NOT EXISTS (SELECT 1 FROM email_suppressions s WHERE s.email=lower(l.email))
       RETURNING j.lead_id
   `)
   if (!sending.length) return 'ineligible'
-  const subject = 'Your jason.report Growth scorecard preview is ready'
-  const text = `Your Growth scorecard preview for ${proof.businessHost} is ready.\n\nRead your preview: ${previewUrl}\n\nService Ghost for jason.report`
-  const html = `<p>Your Growth scorecard preview for ${proof.businessHost} is ready.</p><p><a href="${previewUrl}">Read your preview</a></p><p>Service Ghost for jason.report</p>`
-  const id = await sendGrowTransactionalEmail(eligible.email, { subject, html, text }, 'jason-grow-preview-' + job.lead_id)
+  const message = growPreviewReadyEmail({
+    businessHost: proof.businessHost, previewUrl, brand: eligible.source === 'assessment' ? 'Service Ghost' : 'jason.report',
+  })
+  const id = await sendGrowTransactionalEmail(eligible.email, message, 'jason-grow-preview-' + job.lead_id)
   const rows = await db.execute(sql`UPDATE sg_grow_scorecard_jobs SET state='delivered', delivery_id=${id}, delivered_at=now()
     WHERE lead_id=${job.lead_id}::uuid AND state='accepted' AND delivery_id IS NULL RETURNING lead_id`)
   return rows.length ? 'delivered' : 'already'

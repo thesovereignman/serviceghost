@@ -17,6 +17,7 @@ export async function POST(request: Request) {
   const result = await completeScorecardOptIn(typeof token === 'string' && token.length <= 4096 ? token : '')
   const query = new URLSearchParams({ status: result.status })
   if (result.grow) query.set('report', 'grow')
+  if (result.held) query.set('queue', 'held')
   return new Response(null, { status: 303, headers: {
     Location: '/email/confirmed?' + query, 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer',
   } })

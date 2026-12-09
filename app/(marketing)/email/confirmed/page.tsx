@@ -12,9 +12,9 @@ const STATUSES = new Set<OptInStatus>(['confirmed', 'already', 'expired', 'inval
 export default async function EmailConfirmedPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; report?: string }>
+  searchParams: Promise<{ status?: string; report?: string; queue?: string }>
 }) {
-  const { status, report } = await searchParams
+  const { status, report, queue } = await searchParams
   const resolved = STATUSES.has(status as OptInStatus) ? (status as OptInStatus) : 'invalid'
-  return <EmailConfirmView status={resolved} grow={report === 'grow'} />
+  return <EmailConfirmView status={resolved} grow={report === 'grow'} held={queue === 'held'} />
 }

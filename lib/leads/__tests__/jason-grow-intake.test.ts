@@ -139,8 +139,8 @@ describe.skipIf(!localUrl)('Grow intake on PostgreSQL', () => {
       const email = randomUUID() + '@example.test'
       const [lead] = await pool`INSERT INTO leads (source, name, email, website_url, email_confirmed_at)
         VALUES ('jason-report-grow','there',${email},'https://fixture.example.com',now()) RETURNING id`
-      await pool`INSERT INTO sg_grow_scorecard_jobs (lead_id, state, accepted_at, recipient_digest, website_url)
-        VALUES (${lead.id}, 'accepted', now(), ${confirmedGrowRecipientDigest(email)}, 'https://fixture.example.com')`
+      await pool`INSERT INTO sg_grow_scorecard_jobs (lead_id, state, accepted_at, recipient_digest, website_url, business_host)
+        VALUES (${lead.id}, 'accepted', now(), ${confirmedGrowRecipientDigest(email)}, 'https://fixture.example.com', 'fixture.example.com')`
       return { id: lead.id, email }
     }
     const metadata = { businessHost: 'fixture.example.com' }

@@ -2,9 +2,11 @@ import Link from 'next/link'
 import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
 import type { OptInStatus } from '@/lib/email/opt-in'
 
-export function EmailConfirmView({ status, grow = false }: { status: OptInStatus; grow?: boolean }) {
+export function EmailConfirmView({ status, grow = false, held = false }: { status: OptInStatus; grow?: boolean; held?: boolean }) {
   const success = status === 'confirmed' || status === 'already'
-  const title = success && grow ? 'Your Grow scorecard request is confirmed.' : success
+  // Held = stored but over a build limit. Make no promise that a scorecard is coming.
+  const heldCopy = success && held
+  const title = heldCopy ? 'Your email is confirmed.' : success && grow ? 'Your Grow scorecard request is confirmed.' : success
     ? 'Your scorecard is on its way.'
     : status === 'expired'
       ? 'That confirm link expired.'
@@ -14,7 +16,9 @@ export function EmailConfirmView({ status, grow = false }: { status: OptInStatus
   const growBody = status === 'already'
     ? 'This address is already confirmed for your scorecard preview.'
     : 'We’ll email your Grow scorecard preview to this address after the report is reviewed.'
-  const body = success && grow ? growBody : success
+  const body = heldCopy
+    ? 'Thanks. Jason has your request and will look at it personally.'
+    : success && grow ? growBody : success
     ? 'We will email it to the address you confirmed. You can keep using the scorecard on this site.'
     : status === 'expired'
       ? 'Submit the form again and we will send a new link. It lasts 48 hours.'

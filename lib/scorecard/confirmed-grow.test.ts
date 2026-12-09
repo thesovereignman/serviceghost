@@ -9,9 +9,12 @@ import { signEmailToken, signPrivateConfirmToken, type EmailTokenPayload } from 
 const localUrl = process.env.GROW_CONFIRM_TEST_DATABASE_URL
 const secret = 'grow-local-only-signed-token-fixture'
 const legacyRelease = vi.fn()
+const alert = vi.fn<(alert: unknown) => Promise<boolean>>(async () => true)
+const transport = vi.fn<(to: string, message: { subject: string; html: string; text: string }, key: string) => Promise<string>>(async () => 'fixture-message-id')
 let fixture: ReturnType<typeof postgres>
 let queue: typeof import('@/lib/scorecard/confirmed-grow-queue')
 let complete: typeof import('@/lib/email/opt-in').completeScorecardOptIn
+let notices: typeof import('@/lib/scorecard/grow-notices')
 
 describe.skipIf(!localUrl)('Grow confirmation in disposable Postgres', () => {
   beforeAll(async () => {
@@ -38,13 +41,15 @@ describe.skipIf(!localUrl)('Grow confirmation in disposable Postgres', () => {
     }
     vi.doMock('@/db', () => ({ db: drizzle(fixture) }))
     vi.doMock('@/lib/email/ses-client', () => ({ getSesClient: () => null }))
-    vi.doMock('@/lib/leads/notify', () => ({ sendScorecardOptInEmail: vi.fn() }))
+    vi.doMock('@/lib/leads/notify', () => ({ sendScorecardOptInEmail: vi.fn(), sendGrowRequestAlert: alert }))
+    vi.doMock('@/lib/email/grow-transactional', () => ({ sendGrowTransactionalEmail: transport }))
     vi.doMock('@/lib/scorecard/autoflow/runner', () => ({ releaseConfirmedScorecard: legacyRelease }))
     vi.stubEnv('SESSION_SECRET', secret)
     vi.stubEnv('VERCEL_ENV', 'test')
     const optIn = await import('@/lib/email/opt-in')
     complete = optIn.completeScorecardOptIn
     queue = await import('@/lib/scorecard/confirmed-grow-queue')
+    notices = await import('@/lib/scorecard/grow-notices')
   })
   beforeEach(async () => {
     vi.unstubAllGlobals()
@@ -52,6 +57,10 @@ describe.skipIf(!localUrl)('Grow confirmation in disposable Postgres', () => {
     vi.stubEnv('SCORECARD_GROW_WEBHOOK_URL', 'https://api2.cursor.sh/hooks/local-test')
     vi.stubEnv('SCORECARD_GROW_WEBHOOK_SECRET', 'Bearer fixture')
     vi.stubEnv('CRON_SECRET', 'local-cron-fixture')
+    vi.stubEnv('SCORECARD_GROW_DAILY_CAP', '')
+    alert.mockClear()
+    transport.mockClear()
+    legacyRelease.mockClear()
     await fixture.unsafe('TRUNCATE public.sg_grow_scorecard_jobs, public.leads, public.email_suppressions').simple()
   })
   afterAll(async () => {
@@ -59,15 +68,15 @@ describe.skipIf(!localUrl)('Grow confirmation in disposable Postgres', () => {
     vi.unstubAllEnvs()
     if (fixture) await fixture.end()
   })
-  async function pending(source = 'jason-report-grow'): Promise<EmailTokenPayload> {
+  async function pending(source = 'jason-report-grow', site = 'https://contractor.example.com'): Promise<EmailTokenPayload> {
     const id = randomUUID()
     const payload: EmailTokenPayload = {
       purpose: 'confirm', leadId: id, jti: randomUUID(), email: id + '@example.test',
-      ...(source === 'jason-report-grow' ? { websiteOrigin: 'https://contractor.example.com' } : {}),
+      ...(source === 'jason-report-grow' ? { websiteOrigin: site } : {}),
       exp: Math.floor(Date.now() / 1000) + 3600,
     }
     await fixture`INSERT INTO leads (id, source, email, email_opt_in_jti, website_url)
-      VALUES (${id}, ${source}, ${payload.email}, ${payload.jti}, 'https://contractor.example.com')`
+      VALUES (${id}, ${source}, ${payload.email}, ${payload.jti}, ${site})`
     return payload
   }
   const submit = (p: EmailTokenPayload) => complete(signEmailToken(p, secret))
@@ -118,7 +127,7 @@ describe.skipIf(!localUrl)('Grow confirmation in disposable Postgres', () => {
   it('keeps the signed link usable when the queue insert fails', async () => {
     const lead = await pending()
     // Deliberately create a conflicting row to make the queue insert fail.
-    await fixture`INSERT INTO sg_grow_scorecard_jobs(lead_id, website_url, recipient_digest) VALUES (${lead.leadId}, 'https://contractor.example.com', ${confirmedGrowRecipientDigest(lead.email)})`
+    await fixture`INSERT INTO sg_grow_scorecard_jobs(lead_id, website_url, recipient_digest, business_host) VALUES (${lead.leadId}, 'https://contractor.example.com', ${confirmedGrowRecipientDigest(lead.email)}, 'contractor.example.com')`
     expect(await submit(lead)).toMatchObject({ status: 'error' })
     const [stillPending] = await fixture`SELECT email_confirmed_at, email_opt_in_jti FROM leads WHERE id = ${lead.leadId}`
     expect(stillPending).toEqual({ email_confirmed_at: null, email_opt_in_jti: lead.jti })
@@ -240,10 +249,111 @@ describe.skipIf(!localUrl)('Grow confirmation in disposable Postgres', () => {
     expect(await jobs(lead.leadId)).toEqual([{ state: 'suppressed' }])
     expect(send).not.toHaveBeenCalled()
   })
-  it('keeps the existing assessment confirmation on its original fulfillment path', async () => {
+  it('keeps the existing assessment confirmation on its original fulfillment path while the lane is off', async () => {
+    vi.stubEnv('SCORECARD_GROW_ENABLED', '')
     const lead = await pending('assessment')
     expect(await submit(lead)).toMatchObject({ status: 'confirmed' })
     expect(legacyRelease).toHaveBeenCalledExactlyOnceWith(lead.leadId)
     expect(await jobs(lead.leadId)).toHaveLength(0)
+  })
+  it('queues the same durable job for a confirmed assessment and dispatches the unchanged payload', async () => {
+    const lead = await pending('assessment', 'https://Contractor.Example.com')
+    expect(await submit(lead)).toEqual({ status: 'confirmed' })
+    expect(legacyRelease).not.toHaveBeenCalled()
+    const [row] = await fixture`SELECT state, source, business_host, website_url, skip_reason FROM sg_grow_scorecard_jobs WHERE lead_id=${lead.leadId}`
+    expect(row).toEqual({ state: 'queued', source: 'assessment', business_host: 'contractor.example.com',
+      website_url: 'https://contractor.example.com', skip_reason: null })
+    expect(await submit(lead)).toEqual({ status: 'already' })
+    const send = vi.fn<(url: string, init: RequestInit) => Promise<Response>>().mockResolvedValue(new Response(null, { status: 202 }))
+    vi.stubGlobal('fetch', send)
+    expect(await queue.dispatchConfirmedGrow()).toBe('accepted')
+    expect(JSON.parse(String(send.mock.calls[0][1].body))).toEqual({
+      type: 'jason.report.grow.confirmed', job_id: lead.leadId, website: 'https://contractor.example.com',
+    })
+  })
+  it('confirms an assessment it cannot build for without a job or a build promise', async () => {
+    const lead = await pending('assessment', 'not a url')
+    expect(await submit(lead)).toEqual({ status: 'confirmed', held: true })
+    expect(await jobs(lead.leadId)).toHaveLength(0)
+    expect(legacyRelease).not.toHaveBeenCalled()
+  })
+  it('allows one job per business host per 30 days across sources, emails and www', async () => {
+    const first = await pending('jason-report-grow', 'https://www.contractor.example.com')
+    expect(await submit(first)).toEqual({ status: 'confirmed', grow: true })
+    const second = await pending('assessment', 'https://contractor.example.com')
+    expect(await submit(second)).toEqual({ status: 'confirmed', held: true })
+    const [row] = await fixture`SELECT state, skip_reason FROM sg_grow_scorecard_jobs WHERE lead_id=${second.leadId}`
+    expect(row).toEqual({ state: 'skipped', skip_reason: 'host_30d' })
+    // Older than 30 days no longer blocks.
+    await fixture`UPDATE sg_grow_scorecard_jobs SET created_at = now() - interval '31 days' WHERE lead_id=${first.leadId}`
+    const third = await pending('jason-report-grow', 'https://contractor.example.com')
+    expect(await submit(third)).toEqual({ status: 'confirmed', grow: true })
+  })
+  it('stores requests over the daily cap as skipped and never dispatches them', async () => {
+    vi.stubEnv('SCORECARD_GROW_DAILY_CAP', '2')
+    const results = []
+    for (const host of ['a', 'b', 'c']) results.push(await submit(await pending('jason-report-grow', `https://${host}.example.com`)))
+    expect(results).toEqual([
+      { status: 'confirmed', grow: true }, { status: 'confirmed', grow: true }, { status: 'confirmed', held: true, grow: true },
+    ])
+    const states = await fixture`SELECT business_host, state, skip_reason FROM sg_grow_scorecard_jobs ORDER BY business_host`
+    expect(states.map(r => [r.business_host, r.state, r.skip_reason])).toEqual([
+      ['a.example.com', 'queued', null], ['b.example.com', 'queued', null], ['c.example.com', 'skipped', 'daily_cap'],
+    ])
+    const send = vi.fn<(url: string, init: RequestInit) => Promise<Response>>().mockResolvedValue(new Response(null, { status: 202 }))
+    vi.stubGlobal('fetch', send)
+    expect(await queue.dispatchConfirmedGrow()).toBe('accepted')
+    expect(await queue.dispatchConfirmedGrow()).toBe('accepted')
+    expect(await queue.dispatchConfirmedGrow()).toBe('idle')
+    expect(send.mock.calls.map(([, req]) => JSON.parse(String(req.body)).website).sort())
+      .toEqual(['https://a.example.com', 'https://b.example.com'])
+  })
+  it('never exceeds the daily cap under concurrent confirmations', async () => {
+    vi.stubEnv('SCORECARD_GROW_DAILY_CAP', '3')
+    const leads = await Promise.all(Array.from({ length: 8 }, (_, i) => pending('jason-report-grow', `https://shop${i}.example.com`)))
+    await Promise.all(leads.map(submit))
+    const [row] = await fixture`SELECT count(*) FILTER (WHERE state='queued')::int AS queued, count(*) FILTER (WHERE state='skipped')::int AS skipped FROM sg_grow_scorecard_jobs`
+    expect(row).toEqual({ queued: 3, skipped: 5 })
+  })
+  it('alerts Jason for every request, emails the building notice once, and makes no promise for skipped ones', async () => {
+    vi.stubEnv('SCORECARD_GROW_DAILY_CAP', '1')
+    const queued = await pending('assessment', 'https://queued.example.com')
+    const skipped = await pending('jason-report-grow', 'https://skipped.example.com')
+    await submit(queued)
+    await submit(skipped)
+    expect(await notices.processGrowNotices()).toEqual({ alerts: 2, acks: 1, errors: 0 })
+    expect(alert).toHaveBeenCalledTimes(2)
+    const alerts = alert.mock.calls.map(([a]) => a as { businessHost: string; state: string; skipReason: string | null; maskedEmail: string })
+    expect(alerts.find(a => a.businessHost === 'skipped.example.com')).toMatchObject({ state: 'skipped', skipReason: 'daily_cap' })
+    for (const a of alerts) expect(JSON.stringify(a)).not.toContain(queued.email)
+    expect(alerts.every(a => /^.\*\*\*@example\.test$/.test(a.maskedEmail))).toBe(true)
+    expect(transport).toHaveBeenCalledTimes(1)
+    const [to, message, key] = transport.mock.calls[0]
+    expect(to).toBe(queued.email)
+    expect(key).toBe('jason-grow-building-' + queued.leadId)
+    expect(message.text).toContain('queued.example.com')
+    expect(message.text).toContain('Jason Rashidnia')
+    expect(message.text).toContain('5411 Doc Pricher Rd. Plant City, FL 33565')
+    expect(message.text).not.toMatch(/\$|stripe|checkout|http/i)
+    await fixture`UPDATE sg_grow_scorecard_jobs SET notices_claimed_at = now() - interval '1 hour'`
+    expect(await notices.processGrowNotices()).toEqual({ alerts: 0, acks: 0, errors: 0 })
+  })
+  it('holds the building notice for an inbox suppressed after confirming but still alerts Jason', async () => {
+    const lead = await pending()
+    await submit(lead)
+    await fixture`INSERT INTO email_suppressions(email, reason) VALUES (${lead.email}, 'complaint')`
+    expect(await notices.processGrowNotices()).toEqual({ alerts: 1, acks: 0, errors: 0 })
+    expect(transport).not.toHaveBeenCalled()
+  })
+  it('retries a failed alert on a later run and reports stuck accepted jobs', async () => {
+    alert.mockResolvedValueOnce(false)
+    const lead = await pending()
+    await submit(lead)
+    expect(await notices.processGrowNotices()).toMatchObject({ alerts: 0, acks: 1, errors: 1 })
+    await fixture`UPDATE sg_grow_scorecard_jobs SET notices_claimed_at = now() - interval '5 minutes'`
+    expect(await notices.processGrowNotices()).toMatchObject({ alerts: 1, acks: 0 })
+    expect(await notices.countStuckGrowJobs()).toBe(0)
+    await fixture`UPDATE sg_grow_scorecard_jobs SET state='accepted', accepted_at = now() - interval '25 hours'`
+    expect(await notices.countStuckGrowJobs()).toBe(1)
   })
 })

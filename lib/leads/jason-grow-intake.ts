@@ -2,6 +2,7 @@ import { and, desc, eq, gte, sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { leads } from '@/db/schema'
 import { sendGrowTransactionalEmail } from '@/lib/email/grow-transactional'
+import { getSesClient } from '@/lib/email/ses-client'
 import { generateScorecardOptInEmail } from '@/lib/email/templates'
 import { CONFIRM_TTL_SECONDS, emailTokenSecret, newTokenId, signPrivateConfirmToken } from '@/lib/email/tokens'
 import { env } from '@/lib/env'
@@ -29,7 +30,7 @@ async function reserve(websiteUrl: string, email: string) {
 }
 
 export async function requestGrowConfirmation(host: string, email: string): Promise<void> {
-  if (!env.RESEND_API_KEY) throw new Error('Confirmation delivery unavailable')
+  if (!getSesClient() && !env.RESEND_API_KEY) throw new Error('Confirmation delivery unavailable')
   const secret = emailTokenSecret()
   const websiteOrigin = `https://${host}`
   const lead = await reserve(websiteOrigin, email)

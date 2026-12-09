@@ -33,8 +33,8 @@ export async function claimConfirmedGrow(): Promise<GrowLease | null> {
 /** Recheck immediately before every dispatch or delivery, including resumed work. */
 export async function eligibleGrowRecipient(lease: Pick<GrowLease, 'lead_id' | 'lease_id'>): Promise<string | null> {
   const [lead] = await db.execute<{ email: string; recipient_digest: string; eligible: boolean }>(sql`
-    SELECT l.email, j.recipient_digest, (l.email_confirmed_at IS NOT NULL AND l.source = 'jason-report-grow'
-                     AND l.status <> 'spam' AND l.website_url = j.website_url) AS eligible
+    SELECT l.email, j.recipient_digest, (l.email_confirmed_at IS NOT NULL AND l.source = j.source
+                     AND l.status <> 'spam' AND lower(l.website_url) = j.website_url) AS eligible
       FROM leads l JOIN sg_grow_scorecard_jobs j ON j.lead_id = l.id
      WHERE j.lead_id = ${lease.lead_id}::uuid AND j.lease_id = ${lease.lease_id}::uuid
        AND j.state = 'running' AND j.next_attempt_at > now()
