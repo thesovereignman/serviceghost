@@ -1,12 +1,11 @@
 import { noIndexMetadata } from '@/lib/seo/metadata'
 import { EmailConfirmView } from '@/components/marketing/email-confirm-view'
-import { confirmEmailAction } from './actions'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata = noIndexMetadata(
   'Confirm your email',
-  'Confirm your email to receive your Job Leak Scorecard.'
+  'Confirm your email to receive your requested scorecard.'
 )
 
 export default async function ConfirmEmailPage({
@@ -27,12 +26,12 @@ export default async function ConfirmEmailPage({
         <div style={{ maxWidth: 640 }}>
           <div className="sg-eyebrow" style={{ marginBottom: 20 }}>Confirm your email</div>
           <h1 style={{ fontSize: 'clamp(36px, 5vw, 52px)', lineHeight: 1.04, margin: '0 0 16px' }}>
-            One click sends the scorecard.
+            Confirm your scorecard request.
           </h1>
           <p style={{ fontSize: 17, marginBottom: 28 }}>
-            Click the button and we will email your Job Leak Scorecard.
+            Confirm this email address so we can prepare and send the scorecard you requested.
           </p>
-          <form action={confirmEmailAction}>
+          <form method="post" action="/email/confirm/submit">
             <input type="hidden" name="token" value={token} />
             <button type="submit" className="sg-btn sg-btn-primary">Confirm my email</button>
           </form>

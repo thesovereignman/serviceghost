@@ -192,7 +192,7 @@ export async function evaluateEmailRateLimit(
   return { decision: 'continue' }
 }
 
-export async function verifyTurnstileToken(token: string, ip: string): Promise<boolean> {
+export async function verifyTurnstileToken(token: string, ip: string, expectedHostname?: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY
   if (!secret) return false
   try {
@@ -204,8 +204,8 @@ export async function verifyTurnstileToken(token: string, ip: string): Promise<b
       body,
     })
     if (!res.ok) return false
-    const data = (await res.json()) as { success?: boolean }
-    return data.success === true
+    const data = (await res.json()) as { success?: boolean; hostname?: string }
+    return data.success === true && (!expectedHostname || data.hostname === expectedHostname)
   } catch {
     console.error('[spam-gate] turnstile verify failed')
     return false
@@ -217,6 +217,7 @@ export async function consumeFormRateLimit(
   key: string,
   limit: number,
   windowMs: number,
+  requireCounter = false,
 ): Promise<boolean> {
   try {
     const { db } = await import('@/db')
@@ -236,9 +237,11 @@ export async function consumeFormRateLimit(
         END
       RETURNING attempts
     `)
+    if (!row && requireCounter) throw new Error('Rate limit counter unavailable')
     if (!row) return true
     return Number(row.attempts) <= limit
   } catch {
+    if (requireCounter) throw new Error('Rate limit counter unavailable')
     console.warn('[spam-gate] rate limit check skipped')
     return true
   }

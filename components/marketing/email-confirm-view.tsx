@@ -2,16 +2,19 @@ import Link from 'next/link'
 import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
 import type { OptInStatus } from '@/lib/email/opt-in'
 
-export function EmailConfirmView({ status }: { status: OptInStatus }) {
+export function EmailConfirmView({ status, grow = false }: { status: OptInStatus; grow?: boolean }) {
   const success = status === 'confirmed' || status === 'already'
-  const title = success
+  const title = success && grow ? 'Your Grow scorecard request is confirmed.' : success
     ? 'Your scorecard is on its way.'
     : status === 'expired'
       ? 'That confirm link expired.'
       : status === 'error'
         ? 'We could not confirm that email.'
         : 'That confirm link is not valid.'
-  const body = success
+  const growBody = status === 'already'
+    ? 'This address is already confirmed for your scorecard preview.'
+    : 'We’ll email your Grow scorecard preview to this address after the report is reviewed.'
+  const body = success && grow ? growBody : success
     ? 'We will email it to the address you confirmed. You can keep using the scorecard on this site.'
     : status === 'expired'
       ? 'Submit the form again and we will send a new link. It lasts 48 hours.'
@@ -30,7 +33,9 @@ export function EmailConfirmView({ status }: { status: OptInStatus }) {
             {title}
           </h1>
           <p style={{ fontSize: 17, color: 'var(--sg-muted)', marginBottom: 28, maxWidth: 520 }}>{body}</p>
-          {success ? (
+          {grow ? (
+            <p><a href="https://jason.report/" className="sg-btn sg-btn-primary">Return to jason.report</a></p>
+          ) : success ? (
             <p>
               <a href={BOOK_URL} className="sg-btn sg-btn-primary">
                 Fix My Leaks

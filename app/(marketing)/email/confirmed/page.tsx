@@ -4,7 +4,7 @@ import type { OptInStatus } from '@/lib/email/opt-in'
 
 export const metadata = noIndexMetadata(
   'Email confirmed',
-  'Your Job Leak Scorecard email is on its way.'
+  'Check the status of your scorecard request.'
 )
 
 const STATUSES = new Set<OptInStatus>(['confirmed', 'already', 'expired', 'invalid', 'error'])
@@ -12,9 +12,9 @@ const STATUSES = new Set<OptInStatus>(['confirmed', 'already', 'expired', 'inval
 export default async function EmailConfirmedPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>
+  searchParams: Promise<{ status?: string; report?: string }>
 }) {
-  const { status } = await searchParams
+  const { status, report } = await searchParams
   const resolved = STATUSES.has(status as OptInStatus) ? (status as OptInStatus) : 'invalid'
-  return <EmailConfirmView status={resolved} />
+  return <EmailConfirmView status={resolved} grow={report === 'grow'} />
 }

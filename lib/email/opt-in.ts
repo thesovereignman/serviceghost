@@ -5,6 +5,7 @@ import { decideConfirm } from '@/lib/email/confirm-decision'
 import { claimEmailConfirmation, storeOptInJti } from '@/lib/email/lead-consent'
 import { sendScorecardOptInEmail } from '@/lib/leads/notify'
 import { releaseConfirmedScorecard } from '@/lib/scorecard/autoflow/runner'
+import { confirmGrowRequest } from '@/lib/scorecard/confirmed-grow'
 import {
   CONFIRM_TTL_SECONDS,
   emailTokenSecret,
@@ -60,7 +61,7 @@ export async function sendOptInForLead(lead: {
   })
 }
 
-export async function completeScorecardOptIn(token: string): Promise<{ status: OptInStatus }> {
+export async function completeScorecardOptIn(token: string): Promise<{ status: OptInStatus; grow?: true }> {
   let secret: string
   try {
     secret = emailTokenSecret()
@@ -72,6 +73,7 @@ export async function completeScorecardOptIn(token: string): Promise<{ status: O
   let lead: {
     id: string
     email: string
+    source: string
     emailOptInJti: string | null
     emailConfirmedAt: Date | null
   } | null = null
@@ -81,6 +83,7 @@ export async function completeScorecardOptIn(token: string): Promise<{ status: O
         .select({
           id: leads.id,
           email: leads.email,
+          source: leads.source,
           emailOptInJti: leads.emailOptInJti,
           emailConfirmedAt: leads.emailConfirmedAt,
         })
@@ -100,10 +103,16 @@ export async function completeScorecardOptIn(token: string): Promise<{ status: O
       ? { id: lead.id, email: lead.email, jti: lead.emailOptInJti, confirmedAt: lead.emailConfirmedAt }
       : null
   )
-  if (decision.status !== 'confirm') return { status: decision.status }
+  if (decision.status !== 'confirm') {
+    return lead?.source === 'jason-report-grow' ? { status: decision.status, grow: true } : { status: decision.status }
+  }
   if (!parsed.ok) return { status: 'invalid' }
 
   try {
+    // This request authorizes the Grow content only. Its confirmation and job must commit together.
+    if (lead?.source === 'jason-report-grow' || parsed.payload.websiteOrigin !== undefined) {
+      return { status: await confirmGrowRequest(parsed.payload), grow: true }
+    }
     const claimed = await claimEmailConfirmation(parsed.payload.leadId, parsed.payload.jti)
     if (!claimed) {
       const [again] = await db
