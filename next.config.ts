@@ -11,6 +11,9 @@ const noindexHeaders = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
 const safeReferrerHeaders = [{ key: 'Referrer-Policy', value: 'strict-origin' }]
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   turbopack: {
     root: projectRoot,
   },
