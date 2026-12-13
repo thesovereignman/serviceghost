@@ -24,7 +24,18 @@ Former host repo: `prospecting-hub` (README redirect only — GitHub-Archive whe
 
 ## Domains
 
-`vercel.json` redirects `serviceghost.co` / `www.*` → `serviceghost.ai`. Keep those domains on the same Vercel project.
+Public canonical host is **`serviceghost.ai`**.
+
+`serviceghost.co`, `www.serviceghost.co`, and `www.serviceghost.ai` **308 to `https://serviceghost.ai`** (path + query kept).
+
+**Source of truth (live now):** Vercel project `prospectinghub` domain records with `redirect=serviceghost.ai` / `308`. Do **not** `vercel alias set` `.co` onto a specific deployment — that pinned `.co/` to a 20-day-old production build (`dpl_ABy8L1jtFUoMvfR4upb2HQfbdB1V`) and served the old “Marketing on autopilot” homepage while inner paths still redirected.
+
+**In-repo belt-and-suspenders** (in case a domain redirect is removed):
+
+- `vercel.json` — host redirects. **Must include `source: "/"`** as well as `/:path*` (`/:path*` does not match the homepage).
+- `proxy.ts` — same alias allowlist, 308 to apex.
+
+Keep `.co` on this same project. Do not point it at the unused Vercel project named `serviceghost`.
 
 ## Still open (founder)
 
