@@ -1,0 +1,142 @@
+/**
+ * Build a per-prospect v3 scorecard JSON from the bundled v2 record plus
+ * in-repo fixtures. No paid APIs. Usage:
+ *   npx tsx scripts/generate-v3-scorecard.ts [prospectId]
+ */
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'fs'
+import { join } from 'path'
+import { loadV2ScorecardData } from '../lib/scorecard/v2-data-loader'
+import { buildV3FromV2, type V3BuildExtras } from '../lib/scorecard/v3/from-v2'
+import { parseReviewsResponse } from '../lib/scorecard/parsers/dataforseo-reviews'
+
+const ROOT = join(process.cwd())
+const FIX = join(ROOT, 'lib/scorecard/fixtures')
+const OUT_DIR = join(ROOT, 'lib/scorecard/v3/v3-data')
+
+const APT = '51d29370-2667-4876-b062-d6fce081b48f'
+
+interface Pack {
+  crawl?: string
+  lighthouseMobile?: string
+  lighthouseDesktop?: string
+  gbp?: string
+  maps: Record<string, string>
+  ownReviews?: string
+  competitorReviews: Array<{ file: string; name: string }>
+  sslNotAfter?: string
+  brand?: V3BuildExtras['brand']
+}
+
+const PACKS: Record<string, Pack> = {
+  [APT]: {
+    crawl: 'crawl-advanced-prop-tech_dd8c.json',
+    lighthouseMobile: 'lighthouse-local-mobile-advanced-prop-tech_e9bf.json',
+    lighthouseDesktop: 'lighthouse-local-desktop-advanced-prop-tech_615c.json',
+    gbp: 'gbp-advanced-prop-tech.json',
+    maps: {
+      'access control installation': 'maps_live_advanced__access_control_installation_7d8d.json',
+      'security camera installation': 'maps_live_advanced__security_camera_installation_fc8b.json',
+      'commercial low voltage contractor': 'maps_live_advanced__commercial_low_voltage_contractor_984e.json',
+    },
+    ownReviews: 'reviews-advanced-prop-tech.json',
+    competitorReviews: [
+      { file: 'reviews-security-one-services.json', name: 'Security One Services' },
+      { file: 'reviews-true-protection.json', name: 'True Protection' },
+      { file: 'reviews-electrician-atlanta.json', name: 'Electrician Atlanta' },
+    ],
+    sslNotAfter: '2026-08-31',
+    brand: {
+      primary: '#F56600',
+      logoUrl: '/scorecard/v3/apt/logo.png',
+      logoMarkUrl: '/scorecard/v3/apt/logo-mark.png',
+      faviconUrl: '/scorecard/v3/apt/logo-mark.png',
+    },
+  },
+}
+
+function readJson(name: string): unknown {
+  return JSON.parse(readFileSync(join(FIX, name), 'utf8'))
+}
+
+function gbpExtras(raw: unknown): V3BuildExtras['gbp'] {
+  const item = (raw as { tasks?: Array<{ result?: Array<{ items?: Array<Record<string, unknown>> }> }> })
+    .tasks?.[0]?.result?.[0]?.items?.[0]
+  if (!item) return undefined
+  const cats = [item.category, ...((item.additional_categories as string[] | null) ?? [])].filter(Boolean) as string[]
+  return {
+    isClaimed: Boolean(item.is_claimed),
+    workTime: item.work_time ?? null,
+    address: (item.address as string) ?? null,
+    phone: (item.phone as string) ?? null,
+    website: (item.url as string) ?? null,
+    categories: cats,
+    photos: (item.total_photos as number) ?? 0,
+    qaCount: (item.questions_and_answers_count as number | null) ?? null,
+    bookOnline: Boolean(item.book_online_url),
+    coverPhotoUrl: (item.main_image as string) ?? null,
+    logoUrl: (item.logo as string) ?? null,
+    mapsUrl: `https://www.google.com/maps?cid=${item.cid}`,
+    lat: (item.latitude as number) ?? null,
+    lng: (item.longitude as number) ?? null,
+  }
+}
+
+function generateOne(prospectId: string) {
+  const v2 = loadV2ScorecardData(prospectId)
+  if (!v2) throw new Error(`No v2 record for ${prospectId}`)
+  const pack = PACKS[prospectId]
+  if (!pack) throw new Error(`No v3 fixture pack for ${prospectId}`)
+
+  const extras: V3BuildExtras = {
+    crawlFacts: pack.crawl ? (readJson(pack.crawl) as { facts: V3BuildExtras['crawlFacts'] }).facts : undefined,
+    lighthouseMobile: pack.lighthouseMobile ? readJson(pack.lighthouseMobile) : undefined,
+    lighthouseDesktop: pack.lighthouseDesktop ? readJson(pack.lighthouseDesktop) : undefined,
+    gbp: pack.gbp ? gbpExtras(readJson(pack.gbp)) : undefined,
+    mapsByKeyword: Object.fromEntries(
+      Object.entries(pack.maps).map(([kw, file]) => [kw, readJson(file)]),
+    ),
+    reviewsOwn: pack.ownReviews ? parseReviewsResponse(readJson(pack.ownReviews)) : null,
+    reviewsCompetitors: pack.competitorReviews.map(c => ({
+      ...parseReviewsResponse(readJson(c.file)),
+      sourceName: c.name,
+    })),
+    sslNotAfter: pack.sslNotAfter ?? null,
+    brand: pack.brand,
+  }
+
+  const record = buildV3FromV2(v2, extras)
+  const outPath = join(OUT_DIR, `${prospectId}.json`)
+  writeFileSync(outPath, `${JSON.stringify(record, null, 2)}\n`)
+  console.log(
+    `${v2.business.name}: ${record.scores.earnedPoints}/${record.scores.measuredMax} → ${record.scores.total}/100  (${outPath})`,
+  )
+  return prospectId
+}
+
+function writeIndex(ids: string[]) {
+  const imports = ids.map(id => {
+    const ident = `record_${id.replace(/-/g, '_')}`
+    return { id, ident, file: `./${id}.json` }
+  })
+  const body =
+    `// Generated by scripts/generate-v3-scorecard.ts. Do not edit by hand.\n` +
+    `import type { V3ScorecardRecord } from '../types'\n` +
+    imports.map(i => `import ${i.ident} from '${i.file}'\n`).join('') +
+    `\nexport const V3_SCORECARDS: Record<string, V3ScorecardRecord> = {\n` +
+    imports.map(i => `  '${i.id}': ${i.ident} as unknown as V3ScorecardRecord,\n`).join('') +
+    `}\n`
+  writeFileSync(join(OUT_DIR, 'index.ts'), body)
+}
+
+const only = process.argv[2]
+const ids = only ? [only] : Object.keys(PACKS)
+for (const id of ids) {
+  if (!existsSync(join(FIX, PACKS[id]!.gbp ?? 'missing')) && PACKS[id]!.gbp) {
+    console.warn(`skip ${id}: fixture missing`)
+    continue
+  }
+  generateOne(id)
+}
+const written = readdirSync(OUT_DIR).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''))
+writeIndex(written)
+console.log(`index: ${written.length} v3 records`)
