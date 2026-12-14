@@ -20,14 +20,14 @@ export const STRIPE_ASSESSMENT_URL =
  * Public business line. Env override wins; default is the founder's
  * published business number so call CTAs work without extra config.
  */
-export const SUPPORT_PHONE_RAW = process.env.NEXT_PUBLIC_SUPPORT_PHONE || '+17744467821'
+export const SUPPORT_PHONE_RAW = process.env.NEXT_PUBLIC_SUPPORT_PHONE || '+17275945690'
 
 /** tel: href derived from SUPPORT_PHONE_RAW (digits + leading + only). */
 export const SUPPORT_PHONE_HREF = SUPPORT_PHONE_RAW
   ? `tel:${SUPPORT_PHONE_RAW.replace(/[^+\d]/g, '')}`
   : ''
 
-/** Human-readable display form, e.g. (774) 446-7821. Falls back to raw. */
+/** Human-readable display form, e.g. (727) 594-5690. Falls back to raw. */
 export const SUPPORT_PHONE_DISPLAY = formatPhoneDisplay(SUPPORT_PHONE_RAW)
 
 function formatPhoneDisplay(raw: string): string {
