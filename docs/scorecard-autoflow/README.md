@@ -111,7 +111,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000/scorecard/0000000
 # Fixture 3.0 (switch + fixture flags)
 curl -sD - http://localhost:3000/scorecard/e2e00000-0000-4000-a000-000000000003/v3 -o /tmp/v3.html
 curl -sD - http://localhost:3000/scorecard/e2e00000-0000-4000-a000-000000000003/teaser -o /tmp/teaser.html
-# both 200, noindex, iframe /api/campaign-tracking/booking-embed, /book, tel:+17744467821
+# both 200, noindex, iframe /api/campaign-tracking/booking-embed, /book, tel:+17275945690
 ```
 
 Do not POST the assessment form against production or preview.
