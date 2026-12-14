@@ -104,8 +104,8 @@ export default function DemoScorecardPage() {
             Book a walkthrough
           </a>
           <p className="apt-now">
-            Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or{' '}
-            <a href="sms:+17744467821">text Jason</a>
+            Rather talk now? Call <a href="tel:+17275945690">(727) 594-5690</a> or{' '}
+            <a href="sms:+17275945690">text Jason</a>
           </p>
         </div>
         <p className="apt-lede">
@@ -174,8 +174,8 @@ export default function DemoScorecardPage() {
           Book a walkthrough
         </a>
         <p className="apt-now">
-          Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or{' '}
-          <a href="sms:+17744467821">text Jason</a>
+          Rather talk now? Call <a href="tel:+17275945690">(727) 594-5690</a> or{' '}
+          <a href="sms:+17275945690">text Jason</a>
         </p>
         <div>
           <Link href="/book" className="apt-cal">

@@ -424,8 +424,8 @@ export function generateScorecardTeaserEmail(params: {
                 </tr>
               </table>
               <p style="margin:0;font-size:14px;line-height:1.6;color:#666;border-top:1px solid #f0f0f0;padding-top:24px">
-                Rather talk now? Call <a href="tel:+17744467821">(774) 446-7821</a> or
-                <a href="sms:+17744467821">text Jason</a>. This email only goes to the address you submitted.
+                Rather talk now? Call <a href="tel:+17275945690">(727) 594-5690</a> or
+                <a href="sms:+17275945690">text Jason</a>. This email only goes to the address you submitted.
               </p>
             </td>
           </tr>
