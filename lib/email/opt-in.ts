@@ -5,6 +5,12 @@ import { decideConfirm } from '@/lib/email/confirm-decision'
 import { claimEmailConfirmation, storeOptInJti } from '@/lib/email/lead-consent'
 import { sendScorecardOptInEmail } from '@/lib/leads/notify'
 import { releaseConfirmedScorecard } from '@/lib/scorecard/autoflow/runner'
+import { syncMarketingLeadToGhl } from '@/lib/ghl'
+import {
+  confirmAssessmentGrowRequest,
+  confirmGrowRequest,
+  isConfirmedGrowDeliveryConfigured,
+} from '@/lib/scorecard/confirmed-grow'
 import {
   CONFIRM_TTL_SECONDS,
   emailTokenSecret,
@@ -60,7 +66,43 @@ export async function sendOptInForLead(lead: {
   })
 }
 
-export async function completeScorecardOptIn(token: string): Promise<{ status: OptInStatus }> {
+export type OptInResult = { status: OptInStatus; grow?: true; held?: true }
+
+/** Map a confirmed-lane outcome onto the public confirm page status. `held` = stored, over a limit, no build promised. */
+function growResult(outcome: 'confirmed' | 'held' | 'already' | 'invalid', grow: boolean): OptInResult {
+  const base: OptInResult = outcome === 'held' ? { status: 'confirmed', held: true } : { status: outcome }
+  return grow ? { ...base, grow: true } : base
+}
+
+/**
+ * Assessment confirm while the confirmed-scorecard lane is on: the confirmation and the
+ * durable job commit together. The legacy "on its way" receipt is not sent on this path;
+ * the cron sends one "we're building it" email instead (or nothing for a held request).
+ */
+async function completeAssessmentWithJob(lead: { id: string; email: string; websiteUrl: string | null }, jti: string): Promise<OptInResult> {
+  const outcome = await confirmAssessmentGrowRequest({ ...lead, jti })
+  if (outcome === null) {
+    const [again] = await db
+      .select({ emailConfirmedAt: leads.emailConfirmedAt })
+      .from(leads)
+      .where(eq(leads.id, lead.id))
+      .limit(1)
+    return { status: again?.emailConfirmedAt ? 'already' : 'invalid' }
+  }
+  // Same marketing-list sync the legacy confirm path runs (production only, as before).
+  if (process.env.VERCEL_ENV === 'production') try {
+    const [row] = await db.select().from(leads).where(eq(leads.id, lead.id)).limit(1)
+    if (row) {
+      const ghl = await syncMarketingLeadToGhl(row)
+      if (!ghl.synced) console.log('[ghl-lead-sync] confirmed skipped', { leadId: lead.id, reason: ghl.reason })
+    }
+  } catch {
+    console.error('[email] marketing sync after confirm failed', { leadId: lead.id })
+  }
+  return outcome === 'unscheduled' ? { status: 'confirmed', held: true } : growResult(outcome, false)
+}
+
+export async function completeScorecardOptIn(token: string): Promise<OptInResult> {
   let secret: string
   try {
     secret = emailTokenSecret()
@@ -72,6 +114,8 @@ export async function completeScorecardOptIn(token: string): Promise<{ status: O
   let lead: {
     id: string
     email: string
+    source: string
+    websiteUrl: string | null
     emailOptInJti: string | null
     emailConfirmedAt: Date | null
   } | null = null
@@ -81,6 +125,8 @@ export async function completeScorecardOptIn(token: string): Promise<{ status: O
         .select({
           id: leads.id,
           email: leads.email,
+          source: leads.source,
+          websiteUrl: leads.websiteUrl,
           emailOptInJti: leads.emailOptInJti,
           emailConfirmedAt: leads.emailConfirmedAt,
         })
@@ -100,10 +146,19 @@ export async function completeScorecardOptIn(token: string): Promise<{ status: O
       ? { id: lead.id, email: lead.email, jti: lead.emailOptInJti, confirmedAt: lead.emailConfirmedAt }
       : null
   )
-  if (decision.status !== 'confirm') return { status: decision.status }
+  if (decision.status !== 'confirm') {
+    return lead?.source === 'jason-report-grow' ? { status: decision.status, grow: true } : { status: decision.status }
+  }
   if (!parsed.ok) return { status: 'invalid' }
 
   try {
+    // This request authorizes the Grow content only. Its confirmation and job must commit together.
+    if (lead?.source === 'jason-report-grow' || parsed.payload.websiteOrigin !== undefined) {
+      return growResult(await confirmGrowRequest(parsed.payload), true)
+    }
+    if (lead?.source === 'assessment' && isConfirmedGrowDeliveryConfigured()) {
+      return await completeAssessmentWithJob(lead, parsed.payload.jti)
+    }
     const claimed = await claimEmailConfirmation(parsed.payload.leadId, parsed.payload.jti)
     if (!claimed) {
       const [again] = await db

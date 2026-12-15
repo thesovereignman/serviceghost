@@ -29,6 +29,7 @@ const MESSAGES = {
 
 export type VerifyDeps = {
   dns: MailDns
+  requireSuppressionCheck?: boolean
   isSuppressed: (email: string) => Promise<boolean>
   disposableDomains?: ReadonlySet<string>
 }
@@ -131,6 +132,7 @@ export async function verifyEmailAddress(raw: string, deps?: Partial<VerifyDeps>
     const suppressed = await (deps?.isSuppressed ?? defaultIsSuppressed)(parsed.email)
     if (suppressed) return { ok: false, code: 'suppressed', message: MESSAGES.suppressed }
   } catch {
+    if (deps?.requireSuppressionCheck) throw new Error('Email suppression check unavailable')
     console.error('[email] suppression lookup failed during verification')
   }
 

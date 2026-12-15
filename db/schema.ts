@@ -183,6 +183,7 @@ export const leads = pgTable('leads', {
   emailConfirmedAt: timestamp('email_confirmed_at', { withTimezone: true }),
   // Current unused confirm-token id. Cleared when the link is used.
   emailOptInJti: text('email_opt_in_jti'),
+  emailOptInDeliveryId: text('email_opt_in_delivery_id'),
   // "Scorecard is on the way" receipt, sent only after confirm if the teaser is not ready.
   emailReceiptSentAt: timestamp('email_receipt_sent_at', { withTimezone: true }),
 })

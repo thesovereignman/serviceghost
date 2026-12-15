@@ -1,0 +1,50 @@
+{
+  "businessHost": "nobullshitmarketing.com",
+  "observedAt": "2026-12-04",
+  "kind": "performance",
+  "title": "Median of three local mobile Lighthouse runs on the agency homepage",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/website/lh-mobile-1.json",
+      "sha256": "0115170c7db362f4130324ddd17acc75abd6dc0168d221e60eb11f6bf8a94fb1"
+    },
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/website/lh-mobile-2.json",
+      "sha256": "97b55068540c43ab1b97dc7af5d9be2f3cc37d63dc6aa6347aa97f7c885a8d52"
+    },
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/website/lh-mobile-3.json",
+      "sha256": "7000751eafd554765faa3e619c0710c674974bfe479eca9a563bd1a98e17135d"
+    }
+  ],
+  "extract": {
+    "runs": [
+      {
+        "url": "https://nobullshitmarketing.com/",
+        "fetchedAtUtc": "2026-12-04T10:21:32.735Z",
+        "lighthouseVersion": "12.8.2",
+        "formFactor": "mobile",
+        "performance": 38
+      },
+      {
+        "url": "https://nobullshitmarketing.com/",
+        "fetchedAtUtc": "2026-12-04T10:21:49.364Z",
+        "lighthouseVersion": "12.8.2",
+        "formFactor": "mobile",
+        "performance": 31
+      },
+      {
+        "url": "https://nobullshitmarketing.com/",
+        "fetchedAtUtc": "2026-12-04T10:22:05.892Z",
+        "lighthouseVersion": "12.8.2",
+        "formFactor": "mobile",
+        "performance": 40
+      }
+    ],
+    "statistic": "Median of completed mobile lab runs. Field Core Web Vitals were not measured."
+  },
+  "observations": {
+    "mobilePerformance": 38
+  }
+}

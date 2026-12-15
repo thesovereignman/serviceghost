@@ -5,7 +5,7 @@
  * Project-level test-account filters still need Jason to set them — see docs/POSTHOG.md.
  */
 
-const INTERNAL_PATH_PREFIXES = ['/team', '/dashboard', '/ops', '/giveaway', '/scorecard'] as const
+const INTERNAL_PATH_PREFIXES = ['/team', '/dashboard', '/ops', '/giveaway', '/scorecard', '/email'] as const
 const INTERNAL_PATHS = new Set(['/login', '/team', '/dashboard', '/ops'])
 const SAFE_TRACKING_QUERY_KEYS = new Set([
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid',

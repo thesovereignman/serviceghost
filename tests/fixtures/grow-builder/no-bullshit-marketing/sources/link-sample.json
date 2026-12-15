@@ -1,0 +1,29 @@
+{
+  "businessHost": "nobullshitmarketing.com",
+  "observedAt": "2026-12-04",
+  "kind": "site",
+  "title": "HTTP status checks for 510 URLs on the agency website",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/verify/links.json",
+      "sha256": "7275e10c294598bc66f9b1a3e202f43cadf34f522093cc53e01f86450d9d6167"
+    }
+  ],
+  "extract": {
+    "businessHost": "nobullshitmarketing.com",
+    "captureTime": "Dec 4 2026 2:30 AM PT",
+    "checkedUrlCount": 510,
+    "sitemapUrlCount": 2763,
+    "httpStatusCounts": {
+      "200": 510
+    },
+    "scope": "A sample of the sitemap. Each tested URL belongs to the agency host."
+  },
+  "observations": {
+    "brokenLinks": {
+      "checked": 510,
+      "broken": 0
+    }
+  }
+}

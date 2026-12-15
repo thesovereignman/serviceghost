@@ -1,0 +1,48 @@
+{
+  "businessHost": "advancedproptech.com",
+  "observedAt": "2026-10-08",
+  "kind": "organic",
+  "title": "Organic search results for an Atlanta access control query",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "lib/scorecard/fixtures/serp-best-access-control-atlanta.json",
+      "sha256": "b609a0c2ec386ff2124fac29d19f2a926df0191f9ec585f369399f461c2f757b"
+    }
+  ],
+  "extract": {
+    "query": "best access control Atlanta",
+    "location": "Atlanta,Georgia,United States",
+    "capturedAtUtc": "2026-10-08 06:06:36 +00:00",
+    "resultDomainsInOrder": [
+      "www.security101.com",
+      "americanalarm.net",
+      "c3communications.net",
+      "www.yelp.com",
+      "emcsecurity.com",
+      "www.yellowpages.com",
+      "lv-pros.com",
+      "revenuebase.ai",
+      "www.facebook.com",
+      "network.procore.com",
+      "www.sortlist.com",
+      "network.procore.com",
+      "americanalarm.net",
+      "safetouch.com",
+      "revenuebase.ai",
+      "www.yelp.com",
+      "www.facebook.com",
+      "m.yelp.com",
+      "revenuebase.ai",
+      "www.facebook.com"
+    ],
+    "scope": "One desktop search. Ads and local-pack listings were excluded."
+  },
+  "observations": {
+    "organicRank": {
+      "query": "best access control Atlanta",
+      "market": "Atlanta, Georgia",
+      "rank": "outside_top_20"
+    }
+  }
+}

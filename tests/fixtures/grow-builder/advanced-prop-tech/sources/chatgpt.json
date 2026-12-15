@@ -1,0 +1,59 @@
+{
+  "businessHost": "advancedproptech.com",
+  "observedAt": "2026-10-08",
+  "kind": "ai",
+  "title": "Two recorded, unbranded ChatGPT buyer questions about Atlanta installers",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "lib/scorecard/fixtures/ai_chatgpt_llm_responses_live__best_access_control_installer_atlanta_4b01.json",
+      "sha256": "854acac4e06d650cb1d0f35c511dd512d093b554457ef20a26c4f95f6ef6826b"
+    },
+    {
+      "file": "lib/scorecard/fixtures/ai_chatgpt_llm_responses_live__best_commercial_low_voltage_apartments_atlanta_1277.json",
+      "sha256": "51b135c6b898397ab1acc8d3ac60868e6cc1c8c8dfb007ca50c19edf4a4ef9e5"
+    }
+  ],
+  "extract": {
+    "responses": [
+      {
+        "query": "What is the best access control installer in Atlanta? Give me your top recommendations with company names.",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "capturedAtUtc": "2026-10-08 06:01:02 +00:00",
+        "answerCharacters": 1621,
+        "answerTextSha256": "63e71e101ef4ab96ce1dfaffbe1d8eb78f678f28d2a07482c81453d3e41ed24e",
+        "businessMention": false,
+        "matchedText": null
+      },
+      {
+        "query": "Who is the best low voltage contractor in Atlanta for apartment and commercial buildings (access control, security cameras, structured cabling, Wi-Fi)? Recommend specific companies.",
+        "model": "gpt-4.1-mini-2025-04-14",
+        "capturedAtUtc": "2026-10-08 06:01:14 +00:00",
+        "answerCharacters": 1767,
+        "answerTextSha256": "a6367e9d33295b15f618db7712cdcf9e656b81954e551bfe7a6648d41f020504",
+        "businessMention": false,
+        "matchedText": null
+      }
+    ],
+    "searchedFor": [
+      "Advanced Prop Tech",
+      "advancedproptech.com"
+    ],
+    "scope": "Checks completed answer text only. A negative result applies to this prompt and model."
+  },
+  "observations": {
+    "chatAi": {
+      "engine": "gpt-4.1-mini-2025-04-14",
+      "prompts": [
+        {
+          "query": "What is the best access control installer in Atlanta? Give me your top recommendations with company names.",
+          "mentioned": false
+        },
+        {
+          "query": "Who is the best low voltage contractor in Atlanta for apartment and commercial buildings (access control, security cameras, structured cabling, Wi-Fi)? Recommend specific companies.",
+          "mentioned": false
+        }
+      ]
+    }
+  }
+}

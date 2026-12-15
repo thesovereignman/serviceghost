@@ -1,6 +1,7 @@
 import { env } from '@/lib/env'
 import type { Lead } from '@/db/schema'
 import { sendEmailViaSES, isSESConfigured } from '@/lib/email/ses'
+import { productionSenderAllowed } from '@/lib/email/sender-guard'
 import type { OutboundKind } from '@/lib/email/outbound'
 import { verifyEmailAddress } from '@/lib/email/verify'
 import {
@@ -12,6 +13,7 @@ import {
 import { generateLeadNotificationEmail, generateScorecardConfirmationEmail, generateScorecardOptInEmail, generateScorecardReadyEmail } from '@/lib/email/templates'
 import { generateScorecardTeaserEmailV3 } from '@/lib/email/templates-v3'
 import { BOOK_URL } from '@/lib/scorecard/autoflow/constants'
+import { growRequestAlertEmail, type GrowAlertInput } from '@/lib/email/grow-emails'
 
 /**
  * Send an email via SES (preferred) or Resend (fallback).
@@ -66,6 +68,10 @@ async function sendEmail(params: {
   // Fall back to Resend
   if (!env.RESEND_API_KEY) {
     console.log('[email] no email provider configured (neither SES nor Resend)')
+    return false
+  }
+  if (!productionSenderAllowed(env.RESEND_FROM)) {
+    console.error('[email] refusing to send from the resend.dev sandbox domain in production')
     return false
   }
 
@@ -125,6 +131,17 @@ export async function notifyNewLead(lead: Lead): Promise<void> {
     html,
     replyTo: lead.email,
   })
+}
+
+/**
+ * Internal alert to Jason for each confirmed scorecard request (queued or skipped).
+ * Same internal path as notifyNewLead (LEAD_NOTIFY_EMAIL). Masked address only.
+ * Never throws; returns whether a provider accepted it.
+ */
+export async function sendGrowRequestAlert(alert: GrowAlertInput): Promise<boolean> {
+  if (!isSESConfigured() && !env.RESEND_API_KEY) return false
+  const { subject, html, text } = growRequestAlertEmail(alert)
+  return sendEmail({ to: [env.LEAD_NOTIFY_EMAIL], subject, html, text })
 }
 
 /**
