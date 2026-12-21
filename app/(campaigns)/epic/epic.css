@@ -24,20 +24,12 @@
 .epic-campaign .epic-hero-note { display: flex; align-items: flex-start; gap: 16px; margin-top: 42px; }
 .epic-campaign .epic-hero-note p { font: 400 22px/27px var(--sg-font-serif); }
 .epic-campaign .epic-rule { height: 42px; width: 2px; background: var(--sg-madder); flex: none; }
-.epic-campaign .epic-form-panel { background: var(--sg-card); border: 1px solid var(--sg-rule); border-top: 3px solid var(--sg-madder); border-radius: 12px; box-shadow: var(--sg-shadow-form); scroll-margin-top: 24px; overflow: hidden; }
+.epic-campaign .epic-form-panel { background: var(--sg-card); border: 1px solid var(--sg-rule); border-top: 3px solid var(--sg-madder); border-radius: 12px; box-shadow: var(--sg-shadow-form); scroll-margin-top: 24px; overflow: visible; }
 .epic-campaign .epic-form-heading { padding: 25px 26px 0; }
 .epic-campaign .epic-form-heading h2 { font-size: 38px; line-height: 42px; margin: 7px 0 5px; }
 .epic-campaign .epic-form-heading p { font-size: 14px; line-height: 22px; }
-.epic-campaign .epic-form-panel .form { padding: 20px 26px 25px; box-shadow: none; border-radius: 0; gap: 12px; display: grid; grid-template-columns: 1fr 1fr; }
-.epic-campaign .epic-form-panel .form > :not(.fl) { grid-column: 1 / -1; }
-.epic-campaign .epic-form-panel .form > .eyebrow { display: none; }
-.epic-campaign .epic-form-panel .form .fl { font-size: 13px; line-height: 19px; min-width: 0; }
-.epic-campaign .epic-form-panel .form .fl:nth-of-type(1), .epic-campaign .epic-form-panel .form .fl:nth-of-type(6) { grid-column: 1 / -1; }
-.epic-campaign .epic-form-panel .form .input { height: 48px; border: 1px solid var(--sg-rule-strong); padding: 0 12px; }
-.epic-campaign .epic-form-panel .form .btn { white-space: normal; min-height: 56px; height: auto; padding: 12px 14px; background: var(--sg-madder); font-size: 15px; }
-.epic-campaign .epic-form-panel .form .btn:hover:not(:disabled) { background: var(--sg-madder-hover); }
-.epic-campaign .epic-form-panel .form .btn:disabled { background: var(--sg-sand); color: var(--sg-muted); }
-.epic-campaign .epic-form-panel .field-err { color: var(--sg-danger); font-size: 13px; line-height: 19px; }
+.epic-campaign .epic-form-embed { padding: 20px 26px 25px; min-height: 12rem; overflow: visible; }
+.epic-campaign .epic-form-embed iframe { display: block; width: 100%; max-width: 100%; border: 0; overflow: hidden; }
 .epic-campaign .epic-form-panel .cap a, .epic-campaign .epic-inline-link { text-decoration: underline; text-underline-offset: 3px; }
 .epic-campaign .epic-mobile-jump { display: none; }
 .epic-campaign .epic-bonus-strip { border-top: 1px solid var(--sg-rule); border-bottom: 1px solid var(--sg-rule); padding: 28px 0; }
@@ -132,7 +124,7 @@
 @media (max-width: 1024px) {
   .epic-campaign .epic-hero-grid { gap: 32px; }
   .epic-campaign .epic-hero h1 { font-size: 60px; }
-  .epic-campaign .epic-form-panel .form { padding: 20px; }
+  .epic-campaign .epic-form-embed { padding: 20px; }
   .epic-campaign .epic-form-heading { padding: 22px 20px 0; }
   .epic-campaign .epic-hero-note { margin-top: 28px; }
   .epic-campaign .epic-bonus-stamp { display: none; }
@@ -171,9 +163,8 @@
   .epic-campaign .epic-mobile-jump { margin-top: 9px; }
   .epic-campaign .epic-hero-grid { gap: 20px; }
   .epic-campaign .epic-form-heading h2 { font-size: 32px; line-height: 35px; }
-  .epic-campaign .epic-form-panel .form { gap: 11px; padding: 18px; }
+  .epic-campaign .epic-form-embed { padding: 18px; }
   .epic-campaign .epic-form-heading { padding: 20px 18px 0; }
-  .epic-campaign .epic-form-panel .form .fl { grid-column: 1 / -1; }
   .epic-campaign .epic-bonus-strip .wrap { align-items: flex-start; gap: 16px; }
   .epic-campaign .epic-bonus-icon { width: 42px; height: 42px; }
   .epic-campaign .epic-bonus-strip h2 { font-size: 16px; line-height: 24px; }

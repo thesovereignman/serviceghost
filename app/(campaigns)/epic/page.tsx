@@ -1,6 +1,6 @@
 import Image from 'next/image'
+import Script from 'next/script'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, FileText, MessageSquareText, PhoneCall } from 'lucide-react'
-import { AssessmentForm } from '@/components/marketing/assessment-form'
 import { EpicLandingView } from '@/components/epic/actions'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { SCORECARD_DELIVERY_TIMING } from '@/lib/leads/scorecard-copy'
@@ -55,7 +55,14 @@ export default function EpicPage() {
           </div>
           <div className="epic-form-panel" id="scorecard-form">
             <div className="epic-form-heading"><span className="eyebrow">Your next useful step</span><h2>Find your first leak.</h2><p>Free scorecard. Practical scripts. Yours to keep.</p></div>
-            <AssessmentForm surface="epic" />
+            <div className="epic-form-embed">
+              <Script
+                src="https://go.companyarc.com/embed.js"
+                data-team="companyarc"
+                strategy="afterInteractive"
+              />
+              <div data-talk-form="are-we-a-fit" />
+            </div>
           </div>
         </div>
       </section>
