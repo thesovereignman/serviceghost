@@ -4,25 +4,8 @@ export const SITE_URL =
 
 export const SITE_NAME = 'Service Ghost'
 
-/** Indexable marketing paths only — used by sitemap + crawl allowlist docs. */
-export const SITEMAP_PATHS = [
-  '/',
-  '/pricing',
-  '/assessment',
-  '/about',
-  '/book',
-  '/contact',
-  '/ledger',
-  '/work/grow-moringa',
-  '/how-it-works',
-  '/ghost-system',
-  '/ghost-care',
-  '/privacy',
-  '/terms',
-  '/for',
-  '/markets',
-  '/ai-answering-service-for-contractors',
-] as const
+/** Indexable paths only. Post-acquisition sitemap lists the home page alone. */
+export const SITEMAP_PATHS = ['/'] as const
 
 export type SitemapPath = (typeof SITEMAP_PATHS)[number]
 

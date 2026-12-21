@@ -3,20 +3,18 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 /**
- * Outward Set.dc.html — OG card (2a)
- * 1200 × 630 · wool paper · display mark · Free madder chip · one variant only
+ * Outward Set.dc.html OG card (2a)
+ * 1200 x 630, wool paper, display mark, one variant only
  */
 export const ogSize = { width: 1200, height: 630 } as const;
 
-export const ogAlt =
-  "Where are your jobs leaking? Free Job Leak Assessment — serviceghost.ai";
+export const ogAlt = "Service Ghost has been acquired by CompanyArc";
 
 export const ogContentType = "image/png";
 
 const PAPER = "#F5F0E3";
 const INK = "#1A162E";
 const MUTED = "#54505F";
-const MADDER = "#9A2929";
 
 async function loadFonts() {
   const fontsDir = join(process.cwd(), "brand/exports/fonts");
@@ -43,8 +41,8 @@ async function logoDataUri() {
 export async function renderOutwardOgCard() {
   const [fonts, logoSrc] = await Promise.all([loadFonts(), logoDataUri()]);
 
-  // Thick ink frame (not a 1–3px edge border). Facebook / LinkedIn often crop
-  // the outer pixels of OG images — an inset panel keeps the frame reading solid.
+  // Thick ink frame (not a 1-3px edge border). Facebook / LinkedIn often crop
+  // the outer pixels of OG images; an inset panel keeps the frame reading solid.
   const FRAME = 14;
 
   return new ImageResponse(
@@ -72,7 +70,6 @@ export async function renderOutwardOgCard() {
             boxSizing: "border-box",
           }}
         >
-          {/* Wool grain — ink / 0.16 dots @ 3px, film 0.35 */}
           <div
             style={{
               position: "absolute",
@@ -100,21 +97,6 @@ export async function renderOutwardOgCard() {
               height={82}
               style={{ width: 82, height: 82 }}
             />
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "IBM Plex Mono",
-                fontSize: 24,
-                fontWeight: 500,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                backgroundColor: MADDER,
-                color: PAPER,
-                padding: "12px 20px",
-              }}
-            >
-              Free
-            </div>
           </div>
 
           <div
@@ -127,7 +109,7 @@ export async function renderOutwardOgCard() {
             <div
               style={{
                 fontFamily: "Instrument Serif",
-                fontSize: 92,
+                fontSize: 72,
                 lineHeight: 0.99,
                 letterSpacing: "-0.025em",
                 color: INK,
@@ -135,19 +117,19 @@ export async function renderOutwardOgCard() {
                 maxWidth: 960,
               }}
             >
-              Where are your jobs leaking?
+              Service Ghost has been acquired by CompanyArc.
             </div>
             <div
               style={{
                 fontFamily: "Instrument Sans",
-                fontSize: 38,
+                fontSize: 34,
                 fontWeight: 500,
                 lineHeight: 1.28,
                 color: INK,
                 maxWidth: 840,
               }}
             >
-              A free Job Leak Scorecard based on public signals, emailed within 48 hours.
+              Visit companyarc.com/service-ghost to read our story.
             </div>
           </div>
 
@@ -171,7 +153,7 @@ export async function renderOutwardOgCard() {
                 color: MUTED,
               }}
             >
-              Job Leak Assessment
+              CompanyArc
             </div>
             <div
               style={{

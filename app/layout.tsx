@@ -5,8 +5,6 @@ import { AnalyticsProviders } from "@/components/analytics/AnalyticsProviders";
 import { GoogleTagManagerNoScript, GoogleTagManagerScript } from "@/components/analytics/GoogleTagManager";
 import { WhopPixel } from "@/components/analytics/WhopPixel";
 import { TrackingConsentBanner } from "@/components/analytics/TrackingConsent";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { graphSchema, organizationSchema, personSchema, websiteSchema } from "@/lib/seo/jsonld";
 import { defaultOgImages } from "@/lib/seo/metadata";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo/site";
 
@@ -41,11 +39,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: `%s | ${SITE_NAME}`,
-    default: `${SITE_NAME}: Ghost System for high-ticket trades`,
+    default: "Service Ghost has been acquired by CompanyArc",
   },
   description:
-    "Missed and after-hours calls get answered and handed off to your lead manager. Live lead-capture site in 72 business hours for high-ticket trades across the US.",
-  // Brand ghost mark — SVG + generated app/icon.png (file convention). No blank default .ico.
+    "Service Ghost has been acquired by CompanyArc. Submit a request below or visit CompanyArc to read our story.",
+  // Brand ghost mark: SVG + generated app/icon.png (file convention). No blank default .ico.
   icons: {
     icon: [
       { url: "/brand/favicon.svg", type: "image/svg+xml" },
@@ -54,16 +52,21 @@ export const metadata: Metadata = {
     apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     shortcut: "/brand/favicon.svg",
   },
-  // Outward Set.dc.html §2a — explicit images so page-level openGraph never drops the card
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
     url: `${SITE_URL}/`,
+    title: "Service Ghost has been acquired by CompanyArc",
+    description:
+      "Service Ghost has been acquired by CompanyArc. Submit a request below or visit CompanyArc to read our story.",
     images: [...defaultOgImages],
   },
   twitter: {
     card: "summary_large_image",
+    title: "Service Ghost has been acquired by CompanyArc",
+    description:
+      "Service Ghost has been acquired by CompanyArc. Submit a request below or visit CompanyArc to read our story.",
     images: [absoluteUrl("/twitter-image")],
   },
   alternates: {
@@ -74,12 +77,10 @@ export const metadata: Metadata = {
   },
 };
 
-/** Wool paper chrome — Logo Assets.dc.html */
+/** Wool paper chrome from Logo Assets.dc.html */
 export const viewport: Viewport = {
   themeColor: "#F5F0E3",
 };
-
-const rootJsonLd = graphSchema(organizationSchema(), websiteSchema(), personSchema());
 
 export default function RootLayout({
   children,
@@ -96,7 +97,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <GoogleTagManagerNoScript />
-        <JsonLd data={rootJsonLd} />
         <WhopPixel />
         <AnalyticsProviders>{children}</AnalyticsProviders>
         <TrackingConsentBanner />
