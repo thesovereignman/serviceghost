@@ -9,7 +9,6 @@ import {
   websiteSchema,
 } from '@/lib/seo/jsonld'
 import { SITEMAP_PATHS } from '@/lib/seo/site'
-import { allMarketPaths, allTradePaths, pseoSitemapPaths } from '@/lib/seo/pseo'
 
 const FOUNDER_SAME_AS = [
   'https://www.linkedin.com/in/jasonrashidnia',
@@ -266,16 +265,9 @@ describe('Offer JSON-LD', () => {
 })
 
 describe('sitemap allowlist', () => {
-  it('includes ghost-system and ghost-care, omits markets children', () => {
-    expect(SITEMAP_PATHS).toContain('/ghost-system')
-    expect(SITEMAP_PATHS).toContain('/ghost-care')
-    expect(SITEMAP_PATHS).toContain('/ai-answering-service-for-contractors')
+  it('lists only the home page after the CompanyArc acquisition', () => {
+    expect(SITEMAP_PATHS).toEqual(['/'])
     expect(SITEMAP_PATHS).not.toContain('/ghost-managed')
     expect(SITEMAP_PATHS).not.toContain('/job-capture')
-    expect(allMarketPaths().length).toBeGreaterThanOrEqual(19)
-    const allow = new Set<string>(SITEMAP_PATHS)
-    expect(allMarketPaths().every((p) => !allow.has(p))).toBe(true)
-    expect(pseoSitemapPaths()).toEqual(['/for', ...allTradePaths()])
-    expect(pseoSitemapPaths().some((p) => p.startsWith('/markets/'))).toBe(false)
   })
 })

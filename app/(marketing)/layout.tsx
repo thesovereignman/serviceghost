@@ -9,7 +9,7 @@ import { displayFont } from '@/lib/fonts/display'
 export const metadata: Metadata = {
   title: { template: '%s | Service Ghost', default: 'Service Ghost' },
   description:
-    'Ghost System for high-ticket trades: a website you own, a phone agent, and a Google profile that works. Live in 72 business hours. Across the US.',
+    'Service Ghost has been acquired by CompanyArc. Submit a request below or visit CompanyArc to read our story.',
 }
 
 /** Marketing shell: Paper Ghost Daylight. The skip link is the first focusable element. */

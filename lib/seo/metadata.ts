@@ -10,7 +10,7 @@ export const defaultOgImages = [
     url: absoluteUrl(OG_IMAGE_PATH),
     width: 1200,
     height: 630,
-    alt: 'Where are your jobs leaking? Free Job Leak Scorecard, serviceghost.ai',
+    alt: 'Service Ghost has been acquired by CompanyArc',
     type: 'image/png',
   },
 ] as const
@@ -30,7 +30,7 @@ type PageMetaInput = {
 
 /**
  * Per-page metadata with canonical + Open Graph + Twitter.
- * Always includes OG/Twitter images — setting openGraph without images
+ * Always includes OG/Twitter images. Setting openGraph without images
  * would otherwise wipe Next.js file-convention og:image injection.
  */
 export function pageMetadata({

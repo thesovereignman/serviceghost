@@ -40,26 +40,11 @@
       "destination": "https://serviceghost.ai/:path*",
       "permanent": true
     },
-    { "source": "/scorecard", "destination": "/assessment", "statusCode": 301 },
-    { "source": "/job-capture", "destination": "/ghost-system", "statusCode": 301 },
-    { "source": "/job-capture/:path*", "destination": "/ghost-system", "statusCode": 301 },
-    { "source": "/website-launch", "destination": "/ghost-system", "statusCode": 301 },
-    { "source": "/ghost-agent", "destination": "/ghost-care", "statusCode": 301 },
-    { "source": "/ghost-managed", "destination": "/ghost-care", "statusCode": 301 },
-    { "source": "/blog", "destination": "/how-it-works", "statusCode": 301 },
-    { "source": "/blog/:path*", "destination": "/how-it-works", "statusCode": 301 },
-    { "source": "/solutions", "destination": "/for", "statusCode": 301 },
-    { "source": "/solutions/:path*", "destination": "/for", "statusCode": 301 },
-    { "source": "/customers", "destination": "/ledger", "statusCode": 301 },
-    { "source": "/manifesto", "destination": "/about", "statusCode": 301 },
-    { "source": "/redesign", "destination": "/how-it-works", "statusCode": 301 },
-    { "source": "/products", "destination": "/pricing", "statusCode": 301 },
-    { "source": "/products/:path*", "destination": "/pricing", "statusCode": 301 },
-    { "source": "/our-services", "destination": "/pricing", "statusCode": 301 },
-    { "source": "/consult", "destination": "/book", "statusCode": 301 },
-    { "source": "/faq", "destination": "/pricing", "statusCode": 301 },
-    { "source": "/dealone", "destination": "/pricing", "statusCode": 301 },
-    { "source": "/work", "destination": "/work/grow-moringa", "statusCode": 301 }
+    {
+      "source": "/:path((?!robots\\.txt$|sitemap\\.xml$|llms\\.txt$|favicon\\.ico$|_next(?:/|$)|assets(?:/|$)|api(?:/|$)|opengraph-image$|twitter-image$|.*\\.(?:png|jpe?g|svg|ico|woff2|css|js)$).+)",
+      "destination": "https://serviceghost.ai/",
+      "statusCode": 301
+    }
   ],
   "crons": [
     { "path": "/api/campaign-tracking/website-forms", "schedule": "*/5 * * * *" },
