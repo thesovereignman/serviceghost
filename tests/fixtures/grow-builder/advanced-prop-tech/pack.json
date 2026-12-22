@@ -1,0 +1,107 @@
+{
+  "business": {
+    "name": "Advanced Prop Tech",
+    "host": "advancedproptech.com",
+    "market": "Atlanta, Georgia",
+    "trade": "Commercial access control installation"
+  },
+  "mode": "offline",
+  "asOf": "2026-10-08",
+  "sources": [
+    {
+      "id": "advanced-prop-tech-website",
+      "host": "advancedproptech.com",
+      "kind": "site",
+      "title": "Six-page website crawl and rendered contact page",
+      "observedAt": "2026-10-07",
+      "reference": "sources/website.json",
+      "sha256": "b78e6ed3f7c5439c67b010c9987c0958656e98abfec20b391bf1f4c489c64477",
+      "observations": {
+        "tapToCall": false,
+        "bookingForm": "form_only",
+        "chat": true,
+        "https": false,
+        "servicePages": 0,
+        "schema": {
+          "unavailable": "The crawl identified Organization markup without local address details. A validation result for the business markup was not captured."
+        },
+        "tracking": {
+          "ga4": true,
+          "gtm": false,
+          "pixel": false
+        }
+      }
+    },
+    {
+      "id": "advanced-prop-tech-profile",
+      "host": "advancedproptech.com",
+      "kind": "profile",
+      "title": "Google listing matched by business name, website and Atlanta address",
+      "observedAt": "2026-10-08",
+      "reference": "sources/profile.json",
+      "sha256": "bcf0c55ac12c87ebc26c64912508efb994dac74420b26022e89a2d15e985e6c3",
+      "observations": {
+        "gbpClaim": "unclaimed",
+        "gbpPhotos": 1
+      }
+    },
+    {
+      "id": "advanced-prop-tech-maps",
+      "host": "advancedproptech.com",
+      "kind": "maps",
+      "title": "Google Maps results for access control installation in Atlanta",
+      "observedAt": "2026-10-08",
+      "reference": "sources/maps.json",
+      "sha256": "2c6202b11995534070875f893bc8d637f68250ffd28870fe777fdf27444ba528",
+      "observations": {
+        "mapRank": {
+          "query": "access control installation",
+          "market": "Atlanta, Georgia",
+          "positions": [
+            "outside_top_20"
+          ]
+        }
+      }
+    },
+    {
+      "id": "advanced-prop-tech-organic",
+      "host": "advancedproptech.com",
+      "kind": "organic",
+      "title": "Organic search results for an Atlanta access control query",
+      "observedAt": "2026-10-08",
+      "reference": "sources/organic.json",
+      "sha256": "322cf98e2b402f1f7f07e28620071c2bca22670353daaeb0d7c789cdc27e37e6",
+      "observations": {
+        "organicRank": {
+          "query": "best access control Atlanta",
+          "market": "Atlanta, Georgia",
+          "rank": "outside_top_20"
+        }
+      }
+    },
+    {
+      "id": "advanced-prop-tech-chatgpt",
+      "host": "advancedproptech.com",
+      "kind": "ai",
+      "title": "Two recorded, unbranded ChatGPT buyer questions about Atlanta installers",
+      "observedAt": "2026-10-08",
+      "reference": "sources/chatgpt.json",
+      "sha256": "67c2c690c7a340c762ae20821f52cb448a20bea4d389c568f309db10eeed690e",
+      "observations": {
+        "chatAi": {
+          "engine": "gpt-4.1-mini-2025-04-14",
+          "prompts": [
+            {
+              "query": "What is the best access control installer in Atlanta? Give me your top recommendations with company names.",
+              "mentioned": false
+            },
+            {
+              "query": "Who is the best low voltage contractor in Atlanta for apartment and commercial buildings (access control, security cameras, structured cabling, Wi-Fi)? Recommend specific companies.",
+              "mentioned": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

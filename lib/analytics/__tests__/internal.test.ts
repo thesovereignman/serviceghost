@@ -21,6 +21,8 @@ describe('isInternalPath', () => {
     expect(isInternalPath('/ops')).toBe(true)
     expect(isInternalPath('/ops/triage')).toBe(true)
     expect(isInternalPath('/scorecard/123/v3')).toBe(true)
+    expect(isInternalPath('/email/confirm')).toBe(true)
+    expect(isInternalPath('/email/confirmed')).toBe(true)
   })
 
   it('leaves public marketing routes alone', () => {

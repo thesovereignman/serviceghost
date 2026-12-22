@@ -1,0 +1,125 @@
+{
+  "business": {
+    "name": "No Bullshit Marketing",
+    "host": "nobullshitmarketing.com",
+    "market": "Millersville, Maryland",
+    "trade": "Marketing agency for home-service businesses"
+  },
+  "mode": "offline",
+  "asOf": "2026-12-04",
+  "sources": [
+    {
+      "id": "no-bullshit-marketing-website",
+      "host": "nobullshitmarketing.com",
+      "kind": "site",
+      "title": "Mobile homepage and contact page with three service-page captures",
+      "observedAt": "2026-12-04",
+      "reference": "sources/website.json",
+      "sha256": "a1c7097ea55e89d6ea8613c7c6aac5d664783056a166e9bdf7d0e6c0ca6715d1",
+      "observations": {
+        "tapToCall": true,
+        "bookingForm": "buried",
+        "chat": {
+          "unavailable": "The mobile probe found no chat control but did request a chat-related host. Whether a visitor could use chat or text was not established."
+        },
+        "schema": {
+          "unavailable": "The page included a LocalBusiness type. Its validity and required fields were not verified in this capture."
+        },
+        "tracking": {
+          "ga4": true,
+          "gtm": true,
+          "pixel": false
+        }
+      }
+    },
+    {
+      "id": "no-bullshit-marketing-link-sample",
+      "host": "nobullshitmarketing.com",
+      "kind": "site",
+      "title": "HTTP status checks for 510 URLs on the agency website",
+      "observedAt": "2026-12-04",
+      "reference": "sources/link-sample.json",
+      "sha256": "df201f37c667bac89109f35c69601170ae1fc05f0a2f65740f802f71a63b713e",
+      "observations": {
+        "brokenLinks": {
+          "checked": 510,
+          "broken": 0
+        }
+      }
+    },
+    {
+      "id": "no-bullshit-marketing-lighthouse",
+      "host": "nobullshitmarketing.com",
+      "kind": "performance",
+      "title": "Median of three local mobile Lighthouse runs on the agency homepage",
+      "observedAt": "2026-12-04",
+      "reference": "sources/lighthouse.json",
+      "sha256": "c19e02aa2e4f8a5a10cdf660d674c82dd85f5b64de4953e800aa5b707261c7c4",
+      "observations": {
+        "mobilePerformance": 38
+      }
+    },
+    {
+      "id": "no-bullshit-marketing-rating",
+      "host": "nobullshitmarketing.com",
+      "kind": "reviews",
+      "title": "Star rating visible on the agency’s public listing and matching Maps result",
+      "observedAt": "2026-12-04",
+      "reference": "sources/rating.json",
+      "sha256": "7809b3ab4b24946aaaa3e20f3c5b29a5e4c0bbe52b06c810abcfa608e8506df5",
+      "observations": {
+        "starRating": 4.8
+      }
+    },
+    {
+      "id": "no-bullshit-marketing-maps",
+      "host": "nobullshitmarketing.com",
+      "kind": "maps",
+      "title": "Signed-out Google Maps search for a marketing agency near Millersville",
+      "observedAt": "2026-12-04",
+      "reference": "sources/maps.json",
+      "sha256": "7578ed694fb8538d9e070baed2cdb533028794990918151ce3f34ae8181dcb31",
+      "observations": {
+        "mapRank": {
+          "query": "marketing agency near Millersville, MD",
+          "market": "Millersville, Maryland",
+          "positions": [
+            "outside_top_20"
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-bullshit-marketing-chatgpt",
+      "host": "nobullshitmarketing.com",
+      "kind": "ai",
+      "title": "Four unbranded ChatGPT buyer questions about Maryland marketing agencies",
+      "observedAt": "2026-12-04",
+      "reference": "sources/chatgpt.json",
+      "sha256": "b67a2ecc6e7b6903063b41a787a16aedc998a7b799bc779d92f91f500e637545",
+      "observations": {
+        "chatAi": {
+          "engine": "openai/gpt-5.4-mini",
+          "prompts": [
+            {
+              "query": "Who are the best marketing agencies for home service companies (plumbers, HVAC, electricians) in Maryland?",
+              "mentioned": false
+            },
+            {
+              "query": "I own an HVAC company near Annapolis, Maryland. Which digital marketing agency should I hire to get more leads?",
+              "mentioned": false
+            },
+            {
+              "query": "Can you recommend a fractional CMO or marketing agency for contractors in Anne Arundel County, Maryland?",
+              "mentioned": false
+            },
+            {
+              "query": "Which marketing agencies near Millersville, MD specialize in plumbers, electricians and other home service businesses?",
+              "mentioned": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "businessHost": "nobullshitmarketing.com",
+  "observedAt": "2026-12-04",
+  "kind": "site",
+  "title": "Mobile homepage and contact page with three service-page captures",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/website/probe-all.json",
+      "sha256": "31b54305f2f036803a43fd5ab7ab09d8525e88e9db89910fcb4bc2a1fa84e8c5"
+    }
+  ],
+  "extract": {
+    "sampledPages": [
+      {
+        "viewport": "mobile",
+        "url": "https://nobullshitmarketing.com/",
+        "httpStatus": 200,
+        "visiblePhoneLinks": 4,
+        "firstScreenTelephoneLinks": 3,
+        "renderedForms": 0,
+        "chatDetected": false,
+        "schemaTypes": [
+          "WebSite",
+          "Organization",
+          "LocalBusiness"
+        ]
+      },
+      {
+        "viewport": "mobile",
+        "url": "https://nobullshitmarketing.com/contact-us",
+        "httpStatus": 200,
+        "visiblePhoneLinks": 5,
+        "firstScreenTelephoneLinks": 3,
+        "renderedForms": 0,
+        "chatDetected": false,
+        "schemaTypes": [
+          "WebSite",
+          "Organization",
+          "LocalBusiness"
+        ]
+      },
+      {
+        "viewport": "desktop",
+        "url": "https://nobullshitmarketing.com/website-design",
+        "httpStatus": 200,
+        "visiblePhoneLinks": 4,
+        "firstScreenTelephoneLinks": 2,
+        "renderedForms": 1,
+        "chatDetected": false,
+        "schemaTypes": [
+          "WebSite",
+          "Organization",
+          "LocalBusiness"
+        ]
+      },
+      {
+        "viewport": "desktop",
+        "url": "https://nobullshitmarketing.com/google-ads",
+        "httpStatus": 200,
+        "visiblePhoneLinks": 4,
+        "firstScreenTelephoneLinks": 2,
+        "renderedForms": 1,
+        "chatDetected": false,
+        "schemaTypes": [
+          "WebSite",
+          "Organization",
+          "LocalBusiness"
+        ]
+      },
+      {
+        "viewport": "desktop",
+        "url": "https://nobullshitmarketing.com/reputation-management-home-service",
+        "httpStatus": 200,
+        "visiblePhoneLinks": 5,
+        "firstScreenTelephoneLinks": 2,
+        "renderedForms": 1,
+        "chatDetected": false,
+        "schemaTypes": [
+          "WebSite",
+          "Organization",
+          "LocalBusiness"
+        ]
+      }
+    ],
+    "mobileViewportHeightPx": 844,
+    "desktopViewportHeightPx": 900,
+    "chatRelatedHostRequested": true,
+    "trackingTagsObserved": {
+      "ga4": true,
+      "gtm": true,
+      "pixel": false
+    },
+    "scope": "Browser DOM on the capture date. A visible control proves that it was rendered. No inquiry was submitted and no delivery timing was observed."
+  },
+  "observations": {
+    "tapToCall": true,
+    "bookingForm": "buried",
+    "chat": {
+      "unavailable": "The mobile probe found no chat control but did request a chat-related host. Whether a visitor could use chat or text was not established."
+    },
+    "schema": {
+      "unavailable": "The page included a LocalBusiness type. Its validity and required fields were not verified in this capture."
+    },
+    "tracking": {
+      "ga4": true,
+      "gtm": true,
+      "pixel": false
+    }
+  }
+}

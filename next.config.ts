@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   outputFileTracingIncludes: {
+    '/api/scorecard/drain': ['./content/scorecard-v3/*-teaser.html'],
     '/api/giveaway/setup': ['./db/migrations/manual_giveaway.sql'],
     '/scorecard/[prospectId]/v3': [
       './content/scorecard-v3/proceed-access.html',
@@ -71,6 +72,14 @@ const nextConfig: NextConfig = {
       { source: '/ops/:path*', headers: noindexHeaders },
       { source: '/book/confirmed', headers: noindexHeaders },
       { source: '/assessment/start', headers: noindexHeaders },
+      // A confirm link is a private bearer credential. Keep it off pixels,
+      // tag-manager frames and referrers even when tracking consent was granted.
+      { source: '/email/:path*', headers: [
+        ...noindexHeaders,
+        { key: 'Referrer-Policy', value: 'no-referrer' },
+        { key: 'Cache-Control', value: 'private, no-store' },
+        { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+      ] },
       { source: '/giveaway/:path*', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }, ...noindexHeaders] },
       { source: '/api/giveaway/:path*', headers: noindexHeaders },
       { source: '/:slug(.*-score)', headers: noindexHeaders },

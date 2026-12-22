@@ -1,0 +1,98 @@
+{
+  "businessHost": "nobullshitmarketing.com",
+  "observedAt": "2026-12-04",
+  "kind": "ai",
+  "title": "Four unbranded ChatGPT buyer questions about Maryland marketing agencies",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/ai/chatgpt_p1.json",
+      "sha256": "08301e2c0a0b414934563a083cf5e27ab52ec5d4321f090b3671f0dd6619359a"
+    },
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/ai/chatgpt_p2.json",
+      "sha256": "c6d9b44762068d2d737bceccd98af128cb267c191f8127a601b98ce9f7723061"
+    },
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/ai/chatgpt_p3.json",
+      "sha256": "a723f5ed065b255a63ff47517758cdd35cce4354cbd40b8cb15719195595c08f"
+    },
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/ai/chatgpt_p4.json",
+      "sha256": "37fa22edd3853361dccf35d09f55f0b882f1aebe19b20f8f38c28408d98acff1"
+    }
+  ],
+  "extract": {
+    "responses": [
+      {
+        "query": "Who are the best marketing agencies for home service companies (plumbers, HVAC, electricians) in Maryland?",
+        "model": "openai/gpt-5.4-mini",
+        "capturedAt": "2026-12-04 02:15:51 PT",
+        "completion": "stop",
+        "answerCharacters": 4670,
+        "answerTextSha256": "49479ea56f5baaf4c140a4f990c5bd4e7dbe4ef3ef4e1a40309fec66634550c5",
+        "businessMention": false,
+        "matchedText": null
+      },
+      {
+        "query": "I own an HVAC company near Annapolis, Maryland. Which digital marketing agency should I hire to get more leads?",
+        "model": "openai/gpt-5.4-mini",
+        "capturedAt": "2026-12-04 02:15:48 PT",
+        "completion": "stop",
+        "answerCharacters": 1793,
+        "answerTextSha256": "a1f88e9b1da851ce82f428f6cba6194598ac23e53b2b04fd0225fa891d8c4d59",
+        "businessMention": false,
+        "matchedText": null
+      },
+      {
+        "query": "Can you recommend a fractional CMO or marketing agency for contractors in Anne Arundel County, Maryland?",
+        "model": "openai/gpt-5.4-mini",
+        "capturedAt": "2026-12-04 02:15:53 PT",
+        "completion": "stop",
+        "answerCharacters": 2549,
+        "answerTextSha256": "6e8db18ea75eae2bdba31a769bd6c43d3b8bf9665b91cf7995d09509ea4c1a67",
+        "businessMention": false,
+        "matchedText": null
+      },
+      {
+        "query": "Which marketing agencies near Millersville, MD specialize in plumbers, electricians and other home service businesses?",
+        "model": "openai/gpt-5.4-mini",
+        "capturedAt": "2026-12-04 02:16:06 PT",
+        "completion": "stop",
+        "answerCharacters": 1285,
+        "answerTextSha256": "ccba1a685fe961bc891209108d75cb7531aad93ab8cc7d5d0c4453716cce7558",
+        "businessMention": true,
+        "matchedText": "No Bullshit Marketing"
+      }
+    ],
+    "nameSearch": [
+      "No Bullshit Marketing and punctuation variants",
+      "nobullshitmarketing.com",
+      "ASMM Digital Marketing"
+    ],
+    "scope": "The fifth archived prompt named the agency and was excluded to avoid inflating discovery. Only assistant answer text is assessed."
+  },
+  "observations": {
+    "chatAi": {
+      "engine": "openai/gpt-5.4-mini",
+      "prompts": [
+        {
+          "query": "Who are the best marketing agencies for home service companies (plumbers, HVAC, electricians) in Maryland?",
+          "mentioned": false
+        },
+        {
+          "query": "I own an HVAC company near Annapolis, Maryland. Which digital marketing agency should I hire to get more leads?",
+          "mentioned": false
+        },
+        {
+          "query": "Can you recommend a fractional CMO or marketing agency for contractors in Anne Arundel County, Maryland?",
+          "mentioned": false
+        },
+        {
+          "query": "Which marketing agencies near Millersville, MD specialize in plumbers, electricians and other home service businesses?",
+          "mentioned": true
+        }
+      ]
+    }
+  }
+}

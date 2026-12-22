@@ -25,15 +25,20 @@ export function generateScorecardOptInEmail(params: {
   email: string
   website: string
   confirmUrl: string
+  fromJasonReport?: boolean
 }): { subject: string; html: string; text: string } {
   const confirmUrl = params.confirmUrl
-  const subject = 'Confirm your email for your Job Leak Scorecard'
+  const scorecardName = params.fromJasonReport ? 'jason.report Grow scorecard' : 'Job Leak Scorecard'
+  const subject = params.fromJasonReport
+    ? 'Confirm your email for your jason.report Growth scorecard preview from Service Ghost'
+    : `Confirm your email for your ${scorecardName}`
+  const nextStep = 'On the page that opens, select “Confirm my email” to start your scorecard.'
   const text = `Hi ${params.name},
 
-Confirm ${params.email} so we can send your Job Leak Scorecard for ${params.website}.
+Confirm ${params.email} so we can send your ${scorecardName} for ${params.website}.
 
 Confirm my email:
-${confirmUrl}
+${confirmUrl}${params.fromJasonReport ? `\n\n${nextStep}` : ''}
 
 This link expires in 48 hours and works once. If you did not request a scorecard, you can ignore this email.
 
@@ -59,7 +64,7 @@ Service Ghost`
             <td style="padding:32px 40px">
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">Hi ${escapeHtml(params.name)},</p>
               <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#333">
-                Confirm <strong>${escapeHtml(params.email)}</strong> so we can send your Job Leak Scorecard for <strong>${escapeHtml(params.website)}</strong>.
+                Confirm <strong>${escapeHtml(params.email)}</strong> so we can send your ${scorecardName} for <strong>${escapeHtml(params.website)}</strong>.
               </p>
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
@@ -72,7 +77,7 @@ Service Ghost`
                 </tr>
               </table>
               <p style="margin:0;font-size:14px;line-height:1.6;color:#666">
-                This link expires in 48 hours and works once. If you did not request a scorecard, you can ignore this email.
+                ${params.fromJasonReport ? `${nextStep}<br><br>` : ''}This link expires in 48 hours and works once. If you did not request a scorecard, you can ignore this email.
               </p>
             </td>
           </tr>

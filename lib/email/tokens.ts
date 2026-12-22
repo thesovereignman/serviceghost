@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 
 export const CONFIRM_TTL_SECONDS = 48 * 60 * 60
 export const UNSUBSCRIBE_TTL_SECONDS = 180 * 24 * 60 * 60
@@ -11,6 +11,8 @@ export type EmailTokenPayload = {
   email: string
   exp: number
   jti: string
+  // Present on Grow-only content requests; legacy confirmation and unsubscribe tokens omit it.
+  websiteOrigin?: string
 }
 
 export type EmailTokenRead =
@@ -36,7 +38,31 @@ export function signEmailToken(payload: EmailTokenPayload, secret: string): stri
   return `${body}.${sig}`
 }
 
+// The Grow lane replays the same provider request on an ambiguous send. Keep
+// its bearer link stable without putting the recipient in cleartext in the URL.
+export function signPrivateConfirmToken(payload: EmailTokenPayload & { purpose: 'confirm'; websiteOrigin: string }, secret: string): string {
+  const signed = signEmailToken(payload, secret)
+  const key = createHmac('sha256', secret).update('grow-confirm-encryption-v1').digest()
+  const ivKey = createHmac('sha256', secret).update('grow-confirm-iv-v1').digest()
+  const iv = createHmac('sha256', ivKey).update(signed).digest().subarray(0, 12)
+  const cipher = createCipheriv('aes-256-gcm', key, iv)
+  const ciphertext = Buffer.concat([cipher.update(signed, 'utf8'), cipher.final()])
+  return 'grow1.' + Buffer.concat([iv, cipher.getAuthTag(), ciphertext]).toString('base64url')
+}
+
 export function readEmailToken(token: string, secret: string, now = Date.now()): EmailTokenRead {
+  if (token.startsWith('grow1.')) {
+    try {
+      if (token.length > 4096) return { ok: false, reason: 'invalid' }
+      const bytes = Buffer.from(token.slice(6), 'base64url')
+      const key = createHmac('sha256', secret).update('grow-confirm-encryption-v1').digest()
+      const decipher = createDecipheriv('aes-256-gcm', key, bytes.subarray(0, 12))
+      decipher.setAuthTag(bytes.subarray(12, 28))
+      token = Buffer.concat([decipher.update(bytes.subarray(28)), decipher.final()]).toString('utf8')
+    } catch {
+      return { ok: false, reason: 'invalid' }
+    }
+  }
   const parts = token.split('.')
   if (parts.length !== 2 || !parts[0] || !parts[1]) return { ok: false, reason: 'malformed' }
   const [body, sig] = parts
@@ -70,6 +96,7 @@ function isPayload(value: unknown): value is EmailTokenPayload {
     typeof row.exp === 'number' &&
     Number.isFinite(row.exp) &&
     typeof row.jti === 'string' &&
-    row.jti.length > 0
+    row.jti.length > 0 &&
+    (row.websiteOrigin === undefined || typeof row.websiteOrigin === 'string')
   )
 }

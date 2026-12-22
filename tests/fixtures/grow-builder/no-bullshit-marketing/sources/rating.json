@@ -1,0 +1,30 @@
+{
+  "businessHost": "nobullshitmarketing.com",
+  "observedAt": "2026-12-04",
+  "kind": "reviews",
+  "title": "Star rating visible on the agency’s public listing and matching Maps result",
+  "publicForPreview": true,
+  "provenance": [
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/gbp_dom.json",
+      "sha256": "275a7a0b5b1a65151321a7bc3e7d6d91c04693d5560ac425e2d6d2f643588fe0"
+    },
+    {
+      "file": "scorecard-handoff-2026-12-08.zip!examples/no-bullshit-marketing/inputs/fixtures/maps_dom2.json",
+      "sha256": "793dc1b07256033131fdee8beaae7df3f9abb1235ed5ce6d7b3007d6e91be292"
+    }
+  ],
+  "extract": {
+    "listingName": "No Bullsh!t Marketing",
+    "placeGoogleSearch": "marketing agency near Millersville, MD",
+    "displayedCategory": "Marketing consultant",
+    "displayedRating": 4.8,
+    "mapsAccessibleLabel": "4.8 stars",
+    "profileCaptureTime": "Dec 4 2026 2:24 AM PT",
+    "websiteTextShownOnListing": "nobullshtmarketing.com",
+    "identityCheck": "The listing display name matches the business and the business telephone in the website capture. The listing website field uses a different spelling."
+  },
+  "observations": {
+    "starRating": 4.8
+  }
+}

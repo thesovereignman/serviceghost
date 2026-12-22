@@ -1,13 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { REPORT_CONTENT_SECURITY_POLICY, scorecardV3ContentSecurityPolicy, stripLegacyReportAnalytics } from '@/lib/scorecard/autoflow/report-security'
-import { injectScorecardAnalytics, scorecardMetaFromPath } from '@/lib/scorecard/autoflow/report-analytics'
-import { injectGoogleTagManager } from '@/lib/analytics/gtm'
+import { REPORT_CONTENT_SECURITY_POLICY, scorecardV3ContentSecurityPolicy } from '@/lib/scorecard/autoflow/report-security'
+import { renderStaticScorecardSlug } from '@/lib/scorecard/static-v3-html'
 import {
-  applyScorecardCanonical,
   getScorecardSlug,
   scorecardHtmlPathForSlug,
-  scorecardSlugUrl,
 } from '@/lib/scorecard-slugs'
 
 export const runtime = 'nodejs'
@@ -40,12 +37,8 @@ export async function GET(
   }
 
   const body = await readFile(join(process.cwd(), htmlPath), 'utf8')
-  const html = applyScorecardCanonical(body, scorecardSlugUrl(entry.slug))
   return new Response(
-    injectGoogleTagManager(injectScorecardAnalytics(stripLegacyReportAnalytics(html), {
-      scorecardId: entry.prospectId,
-      ...scorecardMetaFromPath(htmlPath),
-    })),
+    renderStaticScorecardSlug(body, htmlPath, entry),
     {
       status: 200,
       headers: { ...NOINDEX, 'Content-Security-Policy': scorecardV3ContentSecurityPolicy() },

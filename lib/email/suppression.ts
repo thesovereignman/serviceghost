@@ -10,7 +10,7 @@ function normalized(email: string): string {
   return email.trim().toLowerCase()
 }
 
-export async function isLocallySuppressed(email: string): Promise<boolean> {
+export async function isLocallySuppressed(email: string, strict = false): Promise<boolean> {
   try {
     const [row] = await db
       .select({ id: emailSuppressions.id })
@@ -19,6 +19,7 @@ export async function isLocallySuppressed(email: string): Promise<boolean> {
       .limit(1)
     return Boolean(row)
   } catch {
+    if (strict) throw new Error('Email suppression check unavailable')
     console.error('[email] local suppression lookup failed')
     return false
   }
@@ -45,7 +46,7 @@ function isNotFound(err: unknown): boolean {
 }
 
 /** Account-level SES suppression. SES also blocks the send; this avoids attempting it. */
-export async function isSesSuppressed(email: string): Promise<boolean> {
+export async function isSesSuppressed(email: string, strict = false): Promise<boolean> {
   const client = getSesClient()
   if (!client) return false
   try {
@@ -54,14 +55,15 @@ export async function isSesSuppressed(email: string): Promise<boolean> {
     return true
   } catch (err) {
     if (isNotFound(err)) return false
+    if (strict) throw new Error('Provider suppression check unavailable')
     console.error('[email] SES suppression lookup failed')
     return false
   }
 }
 
-export async function isEmailSuppressed(email: string): Promise<boolean> {
-  if (await isLocallySuppressed(email)) return true
-  return isSesSuppressed(email)
+export async function isEmailSuppressed(email: string, strict = false): Promise<boolean> {
+  if (await isLocallySuppressed(email, strict)) return true
+  return isSesSuppressed(email, strict)
 }
 
 export function isSuppressedSendError(err: unknown): boolean {
