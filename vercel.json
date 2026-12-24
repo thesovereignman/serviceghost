@@ -41,7 +41,7 @@
       "permanent": true
     },
     {
-      "source": "/:path((?!robots\\.txt$|sitemap\\.xml$|llms\\.txt$|favicon\\.ico$|_next(?:/|$)|assets(?:/|$)|api(?:/|$)|opengraph-image$|twitter-image$|epic(?:/|$)|email/confirm(?:ed)?$|book(?:/|$)|privacy$|terms$|assessment(?:/|$)|.*\\.(?:png|jpe?g|svg|ico|woff2|css|js)$).+)",
+      "source": "/:path((?!robots\\.txt$|sitemap\\.xml$|llms\\.txt$|favicon\\.ico$|icon\\.png$|opengraph-image$|twitter-image$|_next(?:/|$)|assets(?:/|$)|brand(?:/|$)|api(?:/|$)|.*\\.(?:png|jpe?g|gif|svg|webp|ico|woff2?|ttf|otf|css|js|map|txt|xml|json|webmanifest)$).+)",
       "destination": "https://serviceghost.ai/",
       "statusCode": 301
     }
