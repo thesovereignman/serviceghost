@@ -49,7 +49,7 @@ export function pageMetadata({
   return {
     title: absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    ...(path === '/' ? {} : { alternates: { canonical: url } }),
     openGraph: {
       type: ogType,
       siteName: SITE_NAME,

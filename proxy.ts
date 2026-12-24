@@ -6,6 +6,10 @@ import {
   getSessionAgeSeconds,
   sessionCookieOptions,
 } from '@/lib/auth/password'
+import {
+  acquisitionHomeUrl,
+  shouldSkipAcquisitionRedirect,
+} from '@/lib/acquisition-redirect'
 
 /**
  * Next 16 file convention: `proxy.ts` (formerly `middleware.ts`).
@@ -60,8 +64,13 @@ export function proxy(request: NextRequest) {
   const isProduction = process.env.NODE_ENV === 'production'
   const { pathname } = request.nextUrl
 
-  // --- 1. Tenant subdomain rewrite --------------------------------------
+  // --- 0. Acquisition: every public subpage 301s to the root landing page.
   const slug = tenantSlugFromHost(request.headers.get('host'))
+  if (!slug && !shouldSkipAcquisitionRedirect(pathname)) {
+    return NextResponse.redirect(acquisitionHomeUrl(request.nextUrl.search), 301)
+  }
+
+  // --- 1. Tenant subdomain rewrite --------------------------------------
   if (slug && !pathname.startsWith('/t/') && !pathname.startsWith('/api/')) {
     const url = request.nextUrl.clone()
     url.pathname = `/t/${slug}${pathname === '/' ? '' : pathname}`
@@ -110,6 +119,6 @@ export const config = {
   // rewrite must see every page request. The auth gate narrows itself
   // back down via the needsAuth check above.
   matcher: [
-    '/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|txt|xml)$).*)',
+    '/((?!_next/static|_next/image|favicon\\.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|woff2|css|js|txt|xml)$).*)',
   ],
 }

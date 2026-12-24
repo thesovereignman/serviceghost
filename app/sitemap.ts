@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: 'https://serviceghost.ai/',
       lastModified: new Date('2026-12-21T00:00:00.000Z'),
-      changeFrequency: 'yearly',
+      changeFrequency: 'weekly',
       priority: 1,
     },
   ]
