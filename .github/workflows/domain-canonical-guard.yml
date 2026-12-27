@@ -1,0 +1,54 @@
+name: Domain Canonical Guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+jobs:
+  config-guard:
+    name: Config guard (vercel + proxy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate canonical redirect config
+        run: node scripts/validate-domain-redirect-config.mjs
+
+  runtime-guard:
+    name: Runtime guard (live domain behavior)
+    runs-on: ubuntu-latest
+    steps:
+      - name: serviceghost.co homepage must 308 to .ai
+        run: |
+          set -euo pipefail
+          location="$(curl -sI --max-redirs 0 "https://serviceghost.co/" | awk 'BEGIN{IGNORECASE=1} /^location:/{print $2}' | tr -d '\r')"
+          code="$(curl -sI --max-redirs 0 "https://serviceghost.co/" | awk 'NR==1{print $2}')"
+          test "$code" = "308"
+          test "$location" = "https://serviceghost.ai/"
+
+      - name: serviceghost.co path+query must preserve on redirect
+        run: |
+          set -euo pipefail
+          location="$(curl -sI --max-redirs 0 "https://serviceghost.co/scorecard?utm=ci" | awk 'BEGIN{IGNORECASE=1} /^location:/{print $2}' | tr -d '\r')"
+          code="$(curl -sI --max-redirs 0 "https://serviceghost.co/scorecard?utm=ci" | awk 'NR==1{print $2}')"
+          test "$code" = "308"
+          test "$location" = "https://serviceghost.ai/scorecard?utm=ci"
+
+      - name: www aliases must 308 to apex .ai
+        run: |
+          set -euo pipefail
+          code_www_co="$(curl -sI --max-redirs 0 "https://www.serviceghost.co/" | awk 'NR==1{print $2}')"
+          location_www_co="$(curl -sI --max-redirs 0 "https://www.serviceghost.co/" | awk 'BEGIN{IGNORECASE=1} /^location:/{print $2}' | tr -d '\r')"
+          test "$code_www_co" = "308"
+          test "$location_www_co" = "https://serviceghost.ai/"
+
+          code_www_ai="$(curl -sI --max-redirs 0 "https://www.serviceghost.ai/" | awk 'NR==1{print $2}')"
+          location_www_ai="$(curl -sI --max-redirs 0 "https://www.serviceghost.ai/" | awk 'BEGIN{IGNORECASE=1} /^location:/{print $2}' | tr -d '\r')"
+          test "$code_www_ai" = "308"
+          test "$location_www_ai" = "https://serviceghost.ai/"

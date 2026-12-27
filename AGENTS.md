@@ -26,6 +26,7 @@ This is the **single tree** for Service Ghost product code + strategy + brand + 
 - **Fonts (production):** Instrument Serif + Satoshi/Geist — **not** Klim/Untitled trial fonts
 - **Proof:** No “600+ SMBs,” fake logos, or fictional trade case studies
 - **GHL docs brain:** `research/ghl-docs/` + `docs/GHL-API.md`
+- **Public domain canonical:** `serviceghost.ai` only — `serviceghost.co`, `www.serviceghost.co`, and `www.serviceghost.ai` must 308 to apex `.ai` (see `docs/VERCEL-CUTOVER.md` + CI workflow `domain-canonical-guard.yml`).
 
 ## Fences
 
