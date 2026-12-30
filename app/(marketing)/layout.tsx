@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import '@/app/daylight.css'
-import { DaylightNav } from '@/components/daylight/nav'
-import { DaylightFooter } from '@/components/daylight/footer'
+import { MarketingChrome } from '@/components/daylight/marketing-chrome'
 import { OptionalMarketingScripts } from '@/components/analytics/OptionalMarketingScripts'
 import { MetaPixel } from '@/components/analytics/MetaPixel'
 import { displayFont } from '@/lib/fonts/display'
@@ -19,10 +18,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <DaylightNav />
-      <span id="main-content" tabIndex={-1} className="skip-target" />
-      {children}
-      <DaylightFooter />
+      <MarketingChrome>{children}</MarketingChrome>
       <OptionalMarketingScripts />
       <MetaPixel />
     </div>
