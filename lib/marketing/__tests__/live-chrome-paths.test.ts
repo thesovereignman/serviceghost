@@ -44,9 +44,12 @@ describe('usesLiveSiteChrome', () => {
     expect(usesLiveSiteChrome('/assessment/start')).toBe(true)
   })
 
-  it('leaves book and other marketing routes on the full daylight chrome for now', () => {
-    expect(usesLiveSiteChrome('/book')).toBe(false)
-    expect(usesLiveSiteChrome('/book/confirmed')).toBe(false)
+  it('enables live chrome for book routes', () => {
+    expect(usesLiveSiteChrome('/book')).toBe(true)
+    expect(usesLiveSiteChrome('/book/confirmed')).toBe(true)
+  })
+
+  it('leaves other marketing routes on the full daylight chrome for now', () => {
     expect(usesLiveSiteChrome('/privacy')).toBe(false)
     expect(usesLiveSiteChrome('/terms')).toBe(false)
   })
