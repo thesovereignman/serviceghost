@@ -5,21 +5,21 @@ import { SYSTEM_PROMPT, buildUserPrompt, type ProspectPromptInput } from './prom
 /**
  * xAI Grok model configuration.
  * Reads from XAI_MODEL env var with sensible default.
- * Default is grok-4.3 (cost-optimized choice for scorecard writeup).
+ * Default is grok-4.7 (latest reasoning model; Jason wants the highest Grok).
  */
-const MODEL = process.env.XAI_MODEL || 'grok-4.3'
-const MAX_TOKENS = 1500
+const MODEL = process.env.XAI_MODEL || 'grok-4.7'
+const MAX_TOKENS = 8000
 
 /**
- * xAI Grok 4.3 pricing per 1M tokens (USD).
- * Short context (<200k tokens): $1.25 input / $2.50 output
+ * xAI Grok 4.7 pricing per 1M tokens (USD).
+ * $2.00 input / $6.00 output
  * Source: https://docs.x.ai/developers/pricing
  */
-const PRICE_PER_M_INPUT = 1.25
-const PRICE_PER_M_OUTPUT = 2.50
+const PRICE_PER_M_INPUT = 2.00
+const PRICE_PER_M_OUTPUT = 6.00
 
 /**
- * Strict-JSON schema for what Claude must return. Field names mirror the
+ * Strict-JSON schema for what Grok must return. Field names mirror the
  * snake_case used in the prompt; we map to camelCase columns at the call site.
  */
 const aiOutputSchema = z.object({
@@ -47,7 +47,7 @@ function getClient(): OpenAI {
 }
 
 /**
- * Strip code fences if Claude defies the "no markdown fences" rule.
+ * Strip code fences if Grok defies the "no markdown fences" rule.
  * Hedge against schema retries — cheap to do.
  */
 function stripFences(s: string): string {
@@ -98,6 +98,8 @@ export async function generateForProspect(
   }
 
   // Calculate cost based on xAI pricing
+  // For reasoning models, reasoning tokens are reported in completion_tokens_details
+  // and already included in completion_tokens, so no double-billing.
   const usage = response.usage
   const cost_usd = usage
     ? (usage.prompt_tokens / 1_000_000) * PRICE_PER_M_INPUT +
