@@ -41,6 +41,9 @@ function founderRef() {
   }
 }
 
+const COMPANYARC_ORG_ID = 'https://www.companyarc.com/#organization'
+const COMPANYARC_STORY_URL = 'https://www.companyarc.com/service-ghost'
+
 export function organizationSchema() {
   return {
     '@type': 'Organization',
@@ -78,6 +81,50 @@ export function organizationSchema() {
       telephone: SUPPORT_PHONE_RAW,
     },
     sameAs: [...ORG_SAME_AS],
+  }
+}
+
+/** Organization JSON-LD for the acquisition landing page. */
+export function acquisitionOrganizationSchema() {
+  return {
+    '@type': 'Organization',
+    '@id': ORG_ID,
+    name: SITE_NAME,
+    alternateName: 'ServiceGhost',
+    url: `${SITE_URL}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/brand/logo.png'),
+      width: 180,
+      height: 180,
+    },
+    image: absoluteUrl('/brand/logo.png'),
+    description:
+      'Service Ghost has been acquired by CompanyArc. Service Ghost is now part of CompanyArc and focused on helping businesses get seen in AI search.',
+    email: 'team@companyarc.com',
+    parentOrganization: {
+      '@type': 'Organization' as const,
+      '@id': COMPANYARC_ORG_ID,
+      name: 'CompanyArc',
+      url: 'https://www.companyarc.com/',
+    },
+    sameAs: [COMPANYARC_STORY_URL, ...ORG_SAME_AS],
+  }
+}
+
+/** WebPage JSON-LD for the acquisition landing page. */
+export function acquisitionWebPageSchema() {
+  return {
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/#webpage`,
+    name: 'Service Ghost has been acquired by CompanyArc',
+    url: `${SITE_URL}/`,
+    description:
+      'Service Ghost has been acquired by CompanyArc. Submit a request below or visit CompanyArc to read our story.',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': ORG_ID },
+    mainEntity: { '@id': ORG_ID },
+    relatedLink: COMPANYARC_STORY_URL,
   }
 }
 

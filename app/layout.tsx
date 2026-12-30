@@ -38,12 +38,10 @@ const metaDomainVerification = process.env.SG_META_DOMAIN_VERIFICATION
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: `%s | ${SITE_NAME}`,
-    default: "Service Ghost has been acquired by CompanyArc",
+    absolute: "Service Ghost has been acquired by CompanyArc",
   },
   description:
     "Service Ghost has been acquired by CompanyArc. Submit a request below or visit CompanyArc to read our story.",
-  // Brand ghost mark: SVG + generated app/icon.png (file convention). No blank default .ico.
   icons: {
     icon: [
       { url: "/brand/favicon.svg", type: "image/svg+xml" },
@@ -69,15 +67,11 @@ export const metadata: Metadata = {
       "Service Ghost has been acquired by CompanyArc. Submit a request below or visit CompanyArc to read our story.",
     images: [absoluteUrl("/twitter-image")],
   },
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
   verification: {
     other: { "facebook-domain-verification": metaDomainVerification },
   },
 };
 
-/** Wool paper chrome from Logo Assets.dc.html */
 export const viewport: Viewport = {
   themeColor: "#F5F0E3",
 };
